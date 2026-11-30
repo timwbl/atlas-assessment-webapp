@@ -177,14 +177,7 @@ main[tabindex="-1"]:focus,
 }
 
 .atlas-dropdown-chevron {
-  width: .55rem;
-  height: .55rem;
-  margin: 0 .4rem .2rem .25rem;
-  border-right: 2px solid currentColor;
-  border-bottom: 2px solid currentColor;
-  border-radius: 0;
-  background: none;
-  rotate: 45deg;
+  margin-inline: .25rem;
 }
 
 .atlas-dropdown-menu {
@@ -761,12 +754,9 @@ a.dashboard-study-row:active {
 
   .atlas-sheet-handle:active { cursor: grabbing; }
 
-  .atlas-sheet-handle::before {
-    width: 2rem;
-    height: .25rem;
-    border-radius: .25rem;
-    background: var(--atlas-secondary-text);
-    content: "";
+  .atlas-sheet-handle .atlas-icon {
+    color: var(--atlas-secondary-text);
+    pointer-events: none;
   }
 }
 
@@ -1086,23 +1076,6 @@ a.dashboard-study-row:active {
   font-weight: 650;
 }
 
-:is(.progress-data-tools, .quiz-session-options) > summary::-webkit-details-marker { display: none; }
-
-:is(.progress-data-tools, .quiz-session-options) > summary::after {
-  width: .5rem;
-  height: .5rem;
-  flex: 0 0 auto;
-  margin-inline-end: .3rem;
-  border: solid currentColor;
-  border-width: 0 1.5px 1.5px 0;
-  rotate: 45deg;
-  content: "";
-}
-
-:is(.progress-data-tools, .quiz-session-options)[open] > summary::after {
-  rotate: 225deg;
-}
-
 .progress-data-tools .progress-tools {
   padding: .25rem 0 .65rem;
 }
@@ -1179,11 +1152,7 @@ a.dashboard-study-row:active {
 
 .quiz-step-complete {
   position: absolute;
-  inset: .25rem .25rem auto auto;
-  width: .35rem;
-  height: .35rem;
-  border-radius: 50%;
-  background: currentColor;
+  inset: .2rem .2rem auto auto;
 }
 
 .quiz-session-options {
@@ -1581,14 +1550,6 @@ a.dashboard-study-row:active {
   padding-inline: .45rem;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
-}
-
-.question-viewer-pages .atlas-icon {
-  width: 1.05rem;
-}
-
-.question-viewer-pages button:first-child .atlas-icon {
-  rotate: 180deg;
 }
 
 .question-image-editor {

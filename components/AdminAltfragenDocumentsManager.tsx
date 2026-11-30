@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
   altfragenDocumentBlockIds,
@@ -264,6 +265,9 @@ export function AdminAltfragenDocumentsManager() {
                           })}
                           type="checkbox"
                         />
+                        <span aria-hidden="true" className="atlas-checkbox-mark">
+                          <AtlasIcon name="check" size={14} />
+                        </span>
                         <span>{block.title}</span>
                       </label>
                     );

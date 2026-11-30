@@ -71,7 +71,7 @@ function QuestionThumbnail({ item, onOpen }: {
           {/* The assessed source may be embedded or hosted on an author-provided HTTPS origin. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img alt={item.alt} decoding="async" loading="lazy" onError={() => setFailedSource(item.src)} ref={image} referrerPolicy="no-referrer" src={item.src} />
-          <span aria-hidden="true" className="question-figure-expand">↗</span>
+          <span aria-hidden="true" className="question-figure-expand"><AtlasIcon name="maximize" size={16} /></span>
         </button>
       )}
       {item.caption && <figcaption>{item.caption}</figcaption>}
@@ -274,7 +274,9 @@ function ImageViewer({
     <>
       <header className="question-viewer-header">
         <h2>{total > 1 ? `Abbildung ${index + 1} von ${total}` : "Abbildung"}</h2>
-        <button aria-label="Bildbetrachter schliessen" className="question-viewer-close btn-secondary" onClick={(event) => onClose(event.detail > 0)} type="button">×</button>
+        <button aria-label="Bildbetrachter schliessen" className="question-viewer-close btn-secondary" onClick={(event) => onClose(event.detail > 0)} type="button">
+          <AtlasIcon name="x" size={20} />
+        </button>
       </header>
       <div
         aria-label="Bildfläche. Mit Plus und Minus zoomen, mit den Pfeiltasten verschieben."
@@ -300,14 +302,18 @@ function ImageViewer({
       <footer className="question-viewer-toolbar">
         {total > 1 && (
           <div aria-label="Abbildungen durchblättern" className="question-viewer-pages" role="group">
-            <button aria-label="Vorherige Abbildung" className="btn-secondary" disabled={index === 0} onClick={() => navigate(index - 1)} type="button"><AtlasIcon name="chevronRight" /></button>
+            <button aria-label="Vorherige Abbildung" className="btn-secondary" disabled={index === 0} onClick={() => navigate(index - 1)} type="button"><AtlasIcon name="chevronLeft" /></button>
             <button aria-label="Nächste Abbildung" className="btn-secondary" disabled={index + 1 === total} onClick={() => navigate(index + 1)} type="button"><AtlasIcon name="chevronRight" /></button>
           </div>
         )}
         <div aria-label="Bildgrösse" className="question-viewer-zoom" role="group">
-          <button aria-label="Verkleinern" className="btn-secondary" disabled={failed || zoom <= 1} onClick={() => applyZoom(view.current.scale - 0.5)} type="button">−</button>
+          <button aria-label="Verkleinern" className="btn-secondary" disabled={failed || zoom <= 1} onClick={() => applyZoom(view.current.scale - 0.5)} type="button">
+            <AtlasIcon name="minus" size={18} />
+          </button>
           <button aria-label={`Bild einpassen, ${Math.round(zoom * 100)} Prozent`} className="btn-secondary" disabled={failed} onClick={() => applyZoom(1)} type="button">{Math.round(zoom * 100)} %</button>
-          <button aria-label="Vergrössern" className="btn-secondary" disabled={failed || zoom >= MAX_ZOOM} onClick={() => applyZoom(view.current.scale + 0.5)} type="button">+</button>
+          <button aria-label="Vergrössern" className="btn-secondary" disabled={failed || zoom >= MAX_ZOOM} onClick={() => applyZoom(view.current.scale + 0.5)} type="button">
+            <AtlasIcon name="plus" size={18} />
+          </button>
         </div>
       </footer>
     </>

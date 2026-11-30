@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { AtlasIcon } from "@/components/AtlasIcon";
 import {
   cloudSyncAvailable,
   getCurrentUser,
@@ -73,7 +74,10 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
 function AccountGateLoading() {
   return (
     <main className="account-gate account-gate--loading" aria-label="Anmeldung wird geprüft">
-      <div className="account-gate-spinner"><Image alt="" height={64} src="/atlas-loader-logo.svg" width={64} priority /></div>
+      <div className="account-gate-spinner">
+        <AtlasIcon name="loaderCircle" size={92} nonScalingStroke />
+        <Image alt="" height={64} src="/atlas-loader-logo.svg" width={64} priority />
+      </div>
       <p>Anmeldung wird geprüft …</p>
     </main>
   );
@@ -153,9 +157,9 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
             <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Willkommen bei ATLAS</h1>
             <p>Hier findest du Übungsfragen, Zusammenfassungen und weitere Unterlagen für das Studium.</p>
             <div className="account-gate-benefits" aria-label="Inhalte in ATLAS">
-              <div><span aria-hidden="true">✓</span><strong>Übungsfragen und Schnellquiz nach Block</strong></div>
-              <div><span aria-hidden="true">✓</span><strong>Zusammenfassungen und Downloads</strong></div>
-              <div><span aria-hidden="true">✓</span><strong>Altfragen nach persönlicher Freigabe</strong></div>
+              <div><span><AtlasIcon name="check" size={14} /></span><strong>Übungsfragen und Schnellquiz nach Block</strong></div>
+              <div><span><AtlasIcon name="check" size={14} /></span><strong>Zusammenfassungen und Downloads</strong></div>
+              <div><span><AtlasIcon name="check" size={14} /></span><strong>Altfragen nach persönlicher Freigabe</strong></div>
             </div>
             <button className="btn-primary account-gate-main-action" onClick={() => showMode("signup")} type="button">Account erstellen</button>
             <button className="btn-secondary account-gate-main-action" onClick={() => showMode("signin")} type="button">Anmelden</button>
@@ -177,7 +181,10 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
               <p>{mode === "signin" ? "Melde dich an, um mit deinem Lernfortschritt weiterzumachen." : "Erstelle ein Konto, damit dein Fortschritt sicher deinem Profil zugeordnet wird."}</p>
             </div>
 
-            <button className="account-gate-back" onClick={() => showMode("welcome")} type="button">← Zurück</button>
+            <button className="account-gate-back" onClick={() => showMode("welcome")} type="button">
+              <AtlasIcon name="arrowLeft" size={15} />
+              Zurück
+            </button>
 
             <div className="auth-tabs" role="group" aria-label="Account-Aktion">
               <button aria-pressed={mode === "signin"} className={mode === "signin" ? "is-active" : ""} onClick={() => showMode("signin")} type="button">Anmelden</button>
@@ -187,7 +194,8 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
             <div className="auth-provider-grid">
               {OAUTH_PROVIDERS.map((provider) => (
                 <button className="auth-provider-button" disabled={busy} key={provider.provider} onClick={() => void run(() => signInWithOAuthProvider(provider.provider, remember))} type="button">
-                  <span>{provider.mark}</span><strong>Mit {provider.label} fortfahren</strong>
+                  <span><Image alt="" src="/google-sign-in-mark.png" width={20} height={20} /></span>
+                  <strong>Mit {provider.label} fortfahren</strong>
                 </button>
               ))}
             </div>
@@ -197,7 +205,16 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
               {mode === "signup" && <label><span>Name</span><input className="input" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Vorname Nachname" required /></label>}
               <label><span>E-Mail</span><input className="input" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" required /></label>
               <label><span>Passwort</span><input className="input" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Passwort" required /></label>
-              <label className="auth-remember-row"><input checked={remember} onChange={(event) => setRemember(event.target.checked)} type="checkbox" /><span aria-hidden="true" className="auth-checkbox" /><span className="auth-remember-copy"><strong>Eingeloggt bleiben</strong><small>Auf diesem Gerät angemeldet bleiben.</small></span></label>
+              <label className="auth-remember-row">
+                <input checked={remember} onChange={(event) => setRemember(event.target.checked)} type="checkbox" />
+                <span aria-hidden="true" className="auth-checkbox">
+                  {remember && <AtlasIcon name="check" size={14} />}
+                </span>
+                <span className="auth-remember-copy">
+                  <strong>Eingeloggt bleiben</strong>
+                  <small>Auf diesem Gerät angemeldet bleiben.</small>
+                </span>
+              </label>
               <button className="btn-primary auth-submit" disabled={busy || !email.trim() || !password || (mode === "signup" && !name.trim())} type="submit">{busy ? "Bitte warten …" : mode === "signup" ? "Account erstellen" : "Anmelden"}</button>
               {mode === "signin" && <button className="auth-text-button" disabled={busy || !email.trim()} onClick={() => void run(() => resendSignupConfirmation(email.trim()))} type="button">Bestätigungsmail erneut senden</button>}
               {status && <p className="account-status" role="status">{status}</p>}

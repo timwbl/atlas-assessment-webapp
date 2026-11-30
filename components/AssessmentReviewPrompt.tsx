@@ -7,6 +7,7 @@ import {
   submitAssessmentReview
 } from "@/lib/assessmentReviews";
 import type { Assessment } from "@/lib/types";
+import { AtlasIcon } from "./AtlasIcon";
 
 type Props = {
   assessment: Assessment;
@@ -62,16 +63,17 @@ export function AssessmentReviewPrompt({ assessment }: Props) {
         </p>
       ) : (
         <div className="mt-4 grid gap-3">
-          <div className="review-star-row" aria-label="Bewertung">
+          <div className="review-star-row" aria-label="Bewertung" role="group">
             {[1, 2, 3, 4, 5].map((value) => (
               <button
                 aria-label={`${value} Sterne`}
+                aria-pressed={rating === value}
                 className={value <= rating ? "review-star is-active" : "review-star"}
                 key={value}
                 onClick={() => setRating(value)}
                 type="button"
               >
-                ★
+                <AtlasIcon name="star" size={24} fill={value <= rating ? "currentColor" : "none"} />
               </button>
             ))}
           </div>

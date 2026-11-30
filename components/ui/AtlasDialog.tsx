@@ -2,6 +2,7 @@
 
 import { useCallback, useLayoutEffect, useRef, type PointerEvent, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { AtlasIcon } from "@/components/AtlasIcon";
 
 const MOBILE_SHEET = "(max-width: 760px)";
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -307,7 +308,9 @@ export function AtlasDialog({
             onPointerDown={startDrag}
             onPointerMove={updateDrag}
             onPointerUp={(event) => finishDrag(event, false)}
-          />
+          >
+            <AtlasIcon name="gripHorizontal" size={24} />
+          </div>
         )}
         {typeof children === "function" ? children(dismiss) : children}
       </div>

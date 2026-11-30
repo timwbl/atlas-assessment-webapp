@@ -3,6 +3,7 @@
 import { getStructuredExplanation } from "@/lib/questionQuality";
 import { optionKey, optionLabel } from "@/lib/score";
 import type { AssessmentQuestion, UserAnswer } from "@/lib/types";
+import { AtlasIcon } from "./AtlasIcon";
 
 export function QuestionExplanationPanel({
   question,
@@ -38,14 +39,20 @@ export function QuestionExplanationPanel({
 
       {explanation?.correctReasoning && (
         <details open={!compact}>
-          <summary>Begründung der richtigen Antwort</summary>
+          <summary className="atlas-disclosure-summary">
+            Begründung der richtigen Antwort
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <p>{explanation.correctReasoning}</p>
         </details>
       )}
 
       {!!optionExplanations.length && (
         <details>
-          <summary>{question.type === "KPRIM" ? "Begründung pro Aussage" : "Warum die anderen Antworten falsch sind"}</summary>
+          <summary className="atlas-disclosure-summary">
+            {question.type === "KPRIM" ? "Begründung pro Aussage" : "Warum die anderen Antworten falsch sind"}
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <div className="question-option-rationales">
             {optionExplanations.map(({ option, explanation: text }) => {
               const chosen = question.type === "KPRIM"
@@ -73,7 +80,10 @@ export function QuestionExplanationPanel({
 
       {explanation?.commonTrap && (
         <details>
-          <summary>Typische Falle</summary>
+          <summary className="atlas-disclosure-summary">
+            Typische Falle
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <p>{explanation.commonTrap}</p>
         </details>
       )}
@@ -87,7 +97,10 @@ export function QuestionExplanationPanel({
 
       {objective && (
         <details>
-          <summary>Lernzielbezug</summary>
+          <summary className="atlas-disclosure-summary">
+            Lernzielbezug
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <p>{objective}</p>
         </details>
       )}

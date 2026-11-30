@@ -268,6 +268,7 @@ export function LibraryClient() {
           <h2>{semester ? semesterTitle(semester) : "Fachsemester wählen"}</h2>
           <Link className="exercise-profile-link" href="/settings">
             {isAdmin ? "Admin · Alle Studienjahre verfügbar" : "Fachsemester im Profil ändern"}
+            <AtlasIcon name="arrowRight" size={14} />
           </Link>
         </div>
         <div className="exercise-control-actions">
@@ -346,7 +347,7 @@ export function LibraryClient() {
                 </span>
                 <span className="exercise-block-foot">
                   <span>Öffnen</span>
-                  <span aria-hidden="true">→</span>
+                  <AtlasIcon name="arrowRight" size={16} />
                 </span>
               </button>
             ))}

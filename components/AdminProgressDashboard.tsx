@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
   cloudSyncAvailable,
@@ -187,7 +188,9 @@ export function AdminProgressDashboard() {
                 <button type="button" className={profile.closeCircle ? "btn-secondary is-close-circle" : "btn-secondary"}
                   aria-label={`${profile.displayName || profile.email}: Close Circle ${profile.closeCircle ? "entfernen" : "hinzufügen"}`}
                   aria-pressed={profile.closeCircle} disabled={saving !== null} onClick={() => void toggleCircle(profile)}>
-                  {saving === profile.id ? "Speichert …" : profile.closeCircle ? "Close Circle entfernen" : "+ Close Circle"}
+                  {saving === profile.id ? "Speichert …" : profile.closeCircle ? "Close Circle entfernen" : (
+                    <><AtlasIcon name="plus" size={13} /> Close Circle</>
+                  )}
                 </button>
               </div>
               <div><span>Rolle</span><strong>{profile.role === "admin" ? "Admin" : "User"}</strong></div>

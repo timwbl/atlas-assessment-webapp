@@ -7,7 +7,7 @@ ATLAS ist auf kurze Lerneinstiege und konzentrierte Übungssitzungen ausgelegt. 
 - Am Desktop steht die Hauptnavigation am linken Rand. Aktuelle Seiten und zugehörige Detailansichten sind sichtbar markiert. Die eingeklappte Navigation behält ihre Beschriftung für Screenreader und zeigt sie bei Mauszeigerkontakt.
 - Auf kompakten Ansichten sind Übersicht, Übungen, Training, Fortschritt und Unterlagen am unteren Rand erreichbar. Der Reiter Übungen führt auch zu den Altfragen. Ein Zugriff auf den Hauptinhalt per Tastatur steht am Anfang der Navigation.
 - Die Schrift folgt dem System des Geräts. Überschriften haben eine kompaktere Laufweite, Fragen und Antworten ausreichend Zeilenabstand. Die wiederkehrenden Schriftgrössen sind in rem definiert.
-- Inhaltsflächen sind deckend. Die Navigationsleisten dürfen durchscheinend sein und werden mit den Systemeinstellungen für weniger Transparenz oder mehr Kontrast deckend. ATLAS verwendet weiterhin das eigene Logo und die eigenen Icons.
+- Inhaltsflächen sind deckend. Die Navigationsleisten dürfen durchscheinend sein und werden mit den Systemeinstellungen für weniger Transparenz oder mehr Kontrast deckend. Die Bedienelemente verwenden Lucide-Icons mit einer Strichbreite von 2 im 24er-Raster.
 
 ## Bedienung
 

@@ -373,7 +373,7 @@ export function AltfragenLibrary() {
                             style={{ "--download-accent": altfragenBlockAccent(documentBlockIds(document)) } as CSSProperties}
                           >
                             <div className="altfragen-document-icon" aria-hidden="true">
-                              <span>{fileTypeLabel(document)}</span>
+                              <AtlasIcon name="fileText" size={22} />
                             </div>
                             <div className="altfragen-document-copy">
                               <div className="altfragen-document-tags">
@@ -470,7 +470,9 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
       <div className="altfragen-practice-footer">
         <span>{assessment.questionCount} Fragen</span>
         {exam ? <span>{examLabel(exam)}</span> : null}
-        <strong>Öffnen <span aria-hidden="true">→</span></strong>
+        <strong>
+          Öffnen <AtlasIcon name="arrowRight" size={14} />
+        </strong>
       </div>
     </Link>
   );

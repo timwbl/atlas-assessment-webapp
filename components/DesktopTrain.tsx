@@ -98,7 +98,7 @@ export function DesktopTrain() {
           </p>
           <Link className="dashboard-inline-action" href={recent ? `/assessment/${recent.id}` : "/assessments"}>
             {recent ? "Übung öffnen" : "Zu den Übungen"}
-            <span aria-hidden="true">→</span>
+            <AtlasIcon name="arrowRight" size={15} />
           </Link>
         </article>
 

@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import type { AssessmentQuestionImage } from "@/lib/types";
 import { MAX_EMBEDDED_QUESTION_IMAGE_BYTES, QUESTION_IMAGE_MIME_TYPES } from "@/lib/questionImages";
+import { AtlasIcon } from "./AtlasIcon";
 import { QuestionImages } from "./QuestionImages";
 
 export function QuestionImageEditor({
@@ -47,7 +48,10 @@ export function QuestionImageEditor({
 
   return (
     <details className="question-image-editor">
-      <summary>{images.length ? `Abbildungen (${images.length})` : "Abbildungen hinzufügen"}</summary>
+      <summary className="atlas-disclosure-summary">
+        {images.length ? `Abbildungen (${images.length})` : "Abbildungen hinzufügen"}
+        <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+      </summary>
       {images.map((image, index) => (
         <fieldset className="question-image-fields" key={index}>
           <legend>Abbildung {index + 1}</legend>

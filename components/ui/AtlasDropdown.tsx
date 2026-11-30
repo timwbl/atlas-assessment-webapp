@@ -2,6 +2,7 @@
 
 import { useCallback, useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
+import { AtlasIcon } from "../AtlasIcon";
 
 export type AtlasDropdownOption<T extends string = string> = {
   value: T;
@@ -205,7 +206,7 @@ export function AtlasDropdown<T extends string = string>({
         type="button"
       >
         <span>{options[selectedIndex]?.shortLabel || options[selectedIndex]?.label || placeholder}</span>
-        <span className="atlas-dropdown-chevron" aria-hidden="true" />
+        <AtlasIcon className="atlas-dropdown-chevron" name="chevronDown" size={14} />
       </button>
 
       {open && createPortal(
@@ -227,7 +228,7 @@ export function AtlasDropdown<T extends string = string>({
               type="button"
             >
               <span>{option.label}</span>
-              {index === selectedIndex && <span className="atlas-dropdown-check" aria-hidden="true">✓</span>}
+              {index === selectedIndex && <AtlasIcon className="atlas-dropdown-check" name="check" size={16} />}
             </button>
           ))}
         </div>,

@@ -453,13 +453,16 @@ export function QuizEngine({
                 title={`Frage ${itemIndex + 1}: ${answered ? "beantwortet" : "offen"}`}
                 onClick={() => goToQuestion(itemIndex)}
               >
-                {itemIndex + 1}{answered && <span aria-hidden="true" className="quiz-step-complete" />}
+                {itemIndex + 1}{answered && <AtlasIcon className="quiz-step-complete" name="check" size={10} />}
               </button>
             );
           })}
         </nav>
         <details className="quiz-session-options">
-          <summary>Modus und Optionen</summary>
+          <summary className="atlas-disclosure-summary">
+            Modus und Optionen
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <div className="quiz-session-option-content">
             <div className="quiz-mode-tabs atlas-quiz-mode-tabs" role="group" aria-label="Quizmodus">
               {(["training", "exam", "review"] as QuizMode[]).map((value) => (

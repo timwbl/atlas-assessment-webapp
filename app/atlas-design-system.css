@@ -483,14 +483,11 @@ body.atlas-sidebar-collapsed .account-avatar {
   padding: 10px 12px !important;
 }
 
-.assessment-launch-action::after {
+.assessment-launch-action > .assessment-launch-arrow {
   grid-column: 3;
   grid-row: 1 / span 2;
   align-self: center;
   color: var(--atlas-tertiary-text);
-  content: "→";
-  font-size: 18px;
-  font-weight: 640;
 }
 
 .assessment-launch-action > span {
@@ -499,7 +496,7 @@ body.atlas-sidebar-collapsed .account-avatar {
   border-radius: 12px !important;
 }
 
-.assessment-launch-action .atlas-icon {
+.assessment-launch-action > span .atlas-icon {
   width: 18px !important;
   height: 18px !important;
 }
@@ -1426,6 +1423,9 @@ body {
 
 .altfragen-practice-footer span,
 .altfragen-practice-footer strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--atlas-secondary-text);
   font-size: 12px;
   font-weight: 680;
@@ -2424,7 +2424,7 @@ samp {
   color: var(--atlas-blue) !important;
 }
 
-.assessment-launch-action .atlas-icon {
+.assessment-launch-action > span .atlas-icon {
   width: 20px !important;
   height: 20px !important;
 }
@@ -3179,9 +3179,27 @@ samp {
 
 .atlas-icon {
   display: inline-block;
-  width: 20px;
-  height: 20px;
   flex: 0 0 auto;
+}
+
+.atlas-disclosure-summary {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  list-style: none;
+}
+
+.atlas-disclosure-summary::-webkit-details-marker {
+  display: none;
+}
+
+.atlas-disclosure-chevron {
+  margin-inline-start: auto;
+  color: var(--atlas-secondary-text);
+}
+
+details[open] > .atlas-disclosure-summary > .atlas-disclosure-chevron {
+  transform: rotate(180deg);
 }
 
 .atlas-brand {
@@ -3370,16 +3388,7 @@ samp {
 }
 
 .atlas-dropdown-chevron {
-  display: inline-grid;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--atlas-panel-tint) 84%, transparent);
   color: var(--atlas-secondary-text);
-  font-size: 18px;
-  font-weight: 850;
-  line-height: 1;
   transition: transform var(--atlas-motion-fast) var(--atlas-ease-out);
 }
 
@@ -3438,9 +3447,7 @@ samp {
 
 .atlas-dropdown-check {
   color: var(--atlas-text);
-  font-size: 16px;
-  font-weight: 860;
-  text-align: right;
+  justify-self: end;
 }
 
 .atlas-dropdown-menu button:disabled {
@@ -3693,12 +3700,6 @@ select.input {
   line-height: 1.2;
   text-decoration: none;
   transition: color .18s ease, transform .18s ease;
-}
-
-.exercise-profile-link::after {
-  content: "→";
-  font-size: 14px;
-  font-weight: 820;
 }
 
 .exercise-profile-link:hover {
@@ -4059,10 +4060,8 @@ select.input {
   padding-top: 12px;
 }
 
-.exercise-block-foot span:last-child {
+.exercise-block-foot > .atlas-icon {
   color: color-mix(in srgb, var(--block-picker-accent, var(--atlas-blue)) 70%, var(--atlas-text));
-  font-size: 20px;
-  line-height: 1;
 }
 
 .library-assessment-grid {
@@ -5300,17 +5299,6 @@ select.input {
 
 .assessment-detail-disclosure summary::-webkit-details-marker {
   display: none;
-}
-
-.assessment-detail-disclosure summary::after {
-  float: right;
-  color: var(--atlas-tertiary-text);
-  content: "+";
-  font-weight: 850;
-}
-
-.assessment-detail-disclosure[open] summary::after {
-  content: "–";
 }
 
 .assessment-detail-disclosure p {
@@ -8857,13 +8845,6 @@ body.atlas-sidebar-collapsed .account-avatar {
   color: var(--download-accent, var(--atlas-blue)) !important;
 }
 
-.altfragen-document-icon span {
-  font-size: 10px !important;
-  font-weight: 820 !important;
-  letter-spacing: 0.02em !important;
-  text-transform: uppercase !important;
-}
-
 .altfragen-document-copy {
   min-width: 0 !important;
 }
@@ -9417,7 +9398,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 .account-gate-benefits span { display: grid; width: 25px; height: 25px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: color-mix(in srgb, var(--atlas-blue) 12%, var(--atlas-panel)); color: var(--atlas-blue); font-weight: 850; }
 .account-gate-main-action { width: 100%; min-height: 50px; }
 .account-gate-main-action + .account-gate-main-action { margin-top: 10px; }
-.account-gate-back { width: fit-content; margin: -10px 0 15px; border: 0; background: transparent; padding: 4px 0; color: var(--atlas-secondary-text); font: inherit; font-size: 13px; font-weight: 720; cursor: pointer; }
+.account-gate-back { display: inline-flex; align-items: center; gap: 5px; width: fit-content; margin: -10px 0 15px; border: 0; background: transparent; padding: 4px 0; color: var(--atlas-secondary-text); font: inherit; font-size: 13px; font-weight: 720; cursor: pointer; }
 .account-gate-back:hover { color: var(--atlas-blue); }
 .account-gate .auth-provider-grid { margin-top: 22px; }
 .account-gate-form { margin-top: 0; }
@@ -9426,21 +9407,17 @@ body.atlas-sidebar-collapsed .account-avatar {
 .account-gate-confirmation { display: grid; gap: 16px; }
 .account-gate-confirmation .btn-primary { width: 100%; margin-top: 8px; }
 .account-gate--loading { align-content: center; gap: 17px; color: var(--atlas-secondary-text); font-weight: 680; }
-.account-gate-spinner { display: grid; width: 92px; height: 92px; place-items: center; border: 2px solid color-mix(in srgb, var(--atlas-blue) 22%, transparent); border-top-color: var(--atlas-blue); border-radius: 50%; animation: account-gate-spin 1s linear infinite; }
-.account-gate-spinner img { animation: account-gate-counter-spin 1s linear infinite; }
+.account-gate-spinner { position: relative; display: grid; width: 92px; height: 92px; place-items: center; }
+.account-gate-spinner .atlas-icon { position: absolute; inset: 0; color: var(--atlas-blue); }
 
-@keyframes account-gate-spin { to { transform: rotate(360deg); } }
-@keyframes account-gate-counter-spin { to { transform: rotate(-360deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  .account-gate-spinner .atlas-icon { animation: confirmation-spin 1s linear infinite; }
+}
 
 @media (max-width: 560px) {
   .account-gate { align-items: start; padding: 18px 12px; }
   .account-gate-card { border-radius: 24px; padding: 25px 20px; }
   .account-gate-brand { margin-bottom: 27px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .account-gate-spinner,
-  .account-gate-spinner img { animation: none; }
 }
 
 .dark .library-assessment-card,
@@ -10514,7 +10491,7 @@ body.atlas-sidebar-collapsed .atlas-brand-copy { align-items: center; }
 .admin-filter-grid--users { grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(150px, 1fr)); }
 .admin-user-list article { grid-template-columns: minmax(210px, 1.5fr) minmax(165px, 1fr) repeat(5, minmax(70px, .65fr)); }
 .admin-user-identity small { color: var(--muted); font-size: 11px; }
-.admin-circle-control button { font-size: 11px; padding: 8px 10px; }
+.admin-circle-control button { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; padding: 8px 10px; }
 .admin-circle-control .is-close-circle { color: #a87913; border-color: #c9a44b; }
 .maintenance-member-login { margin-top: 24px; text-align: left; }
 .maintenance-member-login summary { cursor: pointer; font-weight: 650; }

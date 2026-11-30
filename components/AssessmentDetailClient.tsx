@@ -167,16 +167,19 @@ export function AssessmentDetailClient({ id }: { id: string }) {
               <span><AtlasIcon name="play" /></span>
               <strong>Training</strong>
               <small>Mit direktem Feedback</small>
+              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
             <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=exam${quizOrigin}`}>
               <span><AtlasIcon name="checklist" /></span>
               <strong>Prüfung</strong>
               <small>Ohne Zwischenlösung</small>
+              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
             <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=review${quizOrigin}`}>
               <span><AtlasIcon name="bookmark" /></span>
               <strong>Review</strong>
               <small>{counts.review ? `${counts.review} markiert` : "Markierte Fragen"}</small>
+              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
           </div>
         </aside>

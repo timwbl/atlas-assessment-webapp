@@ -1,349 +1,162 @@
 "use client";
 
-export type AtlasIconName =
-  | "dashboard"
-  | "book"
-  | "spark"
-  | "folder"
-  | "group"
-  | "chart"
-  | "calendar"
-  | "checklist"
-  | "archive"
-  | "play"
-  | "heart"
-  | "brain"
-  | "pulse"
-  | "target"
-  | "atom"
-  | "cells"
-  | "bone"
-  | "shield"
-  | "scale"
-  | "leaf"
-  | "people"
-  | "muscle"
-  | "dna"
-  | "clipboard"
-  | "settings"
-  | "globe"
-  | "palette"
-  | "mail"
-  | "logout"
-  | "user"
-  | "sync"
-  | "download"
-  | "pencil"
-  | "bookmark"
-  | "sidebar"
-  | "chevronRight"
-  | "ethics"
-  | "planetary"
-  | "psychosocial"
-  | "movement"
-  | "development"
-  | "cardio"
-  | "metabolism"
-  | "kidney"
-  | "blood"
-  | "endocrine"
-  | "neuro";
+import {
+  Activity,
+  Archive,
+  ArrowDown,
+  ArrowDownToLine,
+  ArrowLeft,
+  ArrowRight,
+  ArrowUp,
+  Atom,
+  Bean,
+  BicepsFlexed,
+  Bone,
+  BookOpen,
+  Bookmark,
+  Brain,
+  BrainCircuit,
+  CalendarDays,
+  ChartNoAxesCombined,
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  CircleAlert,
+  CirclePlay,
+  ClipboardList,
+  Dna,
+  Droplet,
+  Earth,
+  FileText,
+  FlaskConical,
+  Folder,
+  Globe,
+  GripHorizontal,
+  Handshake,
+  Heart,
+  HeartPulse,
+  LayoutDashboard,
+  Leaf,
+  ListChecks,
+  LoaderCircle,
+  LogOut,
+  Mail,
+  Maximize,
+  MessagesSquare,
+  Microscope,
+  Minus,
+  Palette,
+  PanelLeft,
+  Pencil,
+  PersonStanding,
+  Plus,
+  RefreshCw,
+  Scale,
+  Settings,
+  ShieldCheck,
+  Sparkles,
+  Sprout,
+  Star,
+  Target,
+  User,
+  Users,
+  UsersRound,
+  Workflow,
+  X,
+  ZoomIn,
+  ZoomOut,
+  type LucideIcon,
+  type LucideProps,
+} from "lucide-react";
 
-type AtlasIconProps = {
+const icons = {
+  dashboard: LayoutDashboard,
+  book: BookOpen,
+  spark: Sparkles,
+  folder: Folder,
+  group: UsersRound,
+  chart: ChartNoAxesCombined,
+  calendar: CalendarDays,
+  checklist: ListChecks,
+  archive: Archive,
+  play: CirclePlay,
+  heart: Heart,
+  brain: Brain,
+  pulse: Activity,
+  target: Target,
+  atom: Atom,
+  cells: Microscope,
+  bone: Bone,
+  shield: ShieldCheck,
+  scale: Scale,
+  leaf: Leaf,
+  people: Users,
+  muscle: BicepsFlexed,
+  dna: Dna,
+  clipboard: ClipboardList,
+  settings: Settings,
+  globe: Globe,
+  palette: Palette,
+  mail: Mail,
+  logout: LogOut,
+  user: User,
+  sync: RefreshCw,
+  download: ArrowDownToLine,
+  fileText: FileText,
+  pencil: Pencil,
+  bookmark: Bookmark,
+  sidebar: PanelLeft,
+  chevronRight: ChevronRight,
+  ethics: Handshake,
+  planetary: Earth,
+  psychosocial: MessagesSquare,
+  movement: PersonStanding,
+  development: Sprout,
+  cardio: HeartPulse,
+  metabolism: Workflow,
+  kidney: Bean,
+  blood: Droplet,
+  endocrine: FlaskConical,
+  neuro: BrainCircuit,
+  arrowLeft: ArrowLeft,
+  arrowRight: ArrowRight,
+  arrowUp: ArrowUp,
+  arrowDown: ArrowDown,
+  chevronDown: ChevronDown,
+  chevronLeft: ChevronLeft,
+  check: Check,
+  x: X,
+  plus: Plus,
+  minus: Minus,
+  star: Star,
+  maximize: Maximize,
+  zoomIn: ZoomIn,
+  zoomOut: ZoomOut,
+  loaderCircle: LoaderCircle,
+  circleAlert: CircleAlert,
+  gripHorizontal: GripHorizontal,
+} satisfies Record<string, LucideIcon>;
+
+export type AtlasIconName = keyof typeof icons;
+
+type AtlasIconProps = Pick<LucideProps, "className" | "fill" | "nonScalingStroke" | "size"> & {
   name: AtlasIconName;
-  className?: string;
 };
 
-const paths: Record<AtlasIconName, string[]> = {
-  dashboard: [
-    "M4 5.5A1.5 1.5 0 0 1 5.5 4h4A1.5 1.5 0 0 1 11 5.5v4A1.5 1.5 0 0 1 9.5 11h-4A1.5 1.5 0 0 1 4 9.5v-4Z",
-    "M15 5.5A1.5 1.5 0 0 1 16.5 4h2A1.5 1.5 0 0 1 20 5.5v2A1.5 1.5 0 0 1 18.5 9h-2A1.5 1.5 0 0 1 15 7.5v-2Z",
-    "M4 16.5A1.5 1.5 0 0 1 5.5 15h2A1.5 1.5 0 0 1 9 16.5v2A1.5 1.5 0 0 1 7.5 20h-2A1.5 1.5 0 0 1 4 18.5v-2Z",
-    "M13 14.5A1.5 1.5 0 0 1 14.5 13h4A1.5 1.5 0 0 1 20 14.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a1.5 1.5 0 0 1-1.5-1.5v-4Z"
-  ],
-  book: [
-    "M5.5 4.5h4.2c1.2 0 2.3.5 3.1 1.3v14.1c-.8-.8-1.9-1.3-3.1-1.3H5.5a1.5 1.5 0 0 1-1.5-1.5V6a1.5 1.5 0 0 1 1.5-1.5Z",
-    "M18.5 4.5h-4.2c-1.2 0-2.3.5-3.1 1.3v14.1c.8-.8 1.9-1.3 3.1-1.3h4.2a1.5 1.5 0 0 0 1.5-1.5V6a1.5 1.5 0 0 0-1.5-1.5Z"
-  ],
-  spark: [
-    "M12 3.5l1.5 5 5 1.5-5 1.5-1.5 5-1.5-5-5-1.5 5-1.5 1.5-5Z",
-    "M18 15.5l.7 2.1 2.1.7-2.1.7-.7 2.1-.7-2.1-2.1-.7 2.1-.7.7-2.1Z",
-    "M5.5 14.5l.5 1.6 1.6.5-1.6.5-.5 1.6-.5-1.6-1.6-.5 1.6-.5.5-1.6Z"
-  ],
-  folder: [
-    "M3.8 7.2A2.2 2.2 0 0 1 6 5h4l2 2h6a2.2 2.2 0 0 1 2.2 2.2v7.6A2.2 2.2 0 0 1 18 19H6a2.2 2.2 0 0 1-2.2-2.2V7.2Z",
-    "M4 9.5h16"
-  ],
-  group: [
-    "M8.2 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
-    "M15.8 10.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z",
-    "M3.8 19c.5-3.1 2.1-5 4.4-5s3.9 1.9 4.4 5",
-    "M13.9 14.2c1.8.3 3.2 1.8 3.7 4.3"
-  ],
-  chart: [
-    "M4 19.5h16",
-    "M5 17l4.2-4.3 3.5 2.8L19 7",
-    "M19 7v4.2",
-    "M19 7h-4.2"
-  ],
-  calendar: [
-    "M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z",
-    "M8 3.5V7",
-    "M16 3.5V7",
-    "M4 9h16"
-  ],
-  checklist: [
-    "M8.2 7.3h11",
-    "M8.2 12h11",
-    "M8.2 16.7h11",
-    "M3.8 7.2l1 1 1.8-2",
-    "M3.8 16.6l1 1 1.8-2"
-  ],
-  archive: [
-    "M5 6h14v3H5V6Z",
-    "M6.5 9h11v8.5A1.5 1.5 0 0 1 16 19H8a1.5 1.5 0 0 1-1.5-1.5V9Z",
-    "M9.2 12h5.6"
-  ],
-  play: [
-    "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z",
-    "M10.2 8.6v6.8l5.4-3.4-5.4-3.4Z"
-  ],
-  heart: [
-    "M12 20s-7.2-4.2-8.1-9.2C3.3 7.3 5.1 5 7.8 5c1.5 0 2.9.8 4.2 2.3C13.3 5.8 14.7 5 16.2 5c2.7 0 4.5 2.3 3.9 5.8C19.2 15.8 12 20 12 20Z"
-  ],
-  brain: [
-    "M8.8 18.8a3.3 3.3 0 0 1-3.2-3.5 3.2 3.2 0 0 1-1.4-5.6 3.6 3.6 0 0 1 3.9-4.9A3.2 3.2 0 0 1 12 6.1a3.2 3.2 0 0 1 3.9-1.3 3.6 3.6 0 0 1 3.9 4.9 3.2 3.2 0 0 1-1.4 5.6 3.3 3.3 0 0 1-3.2 3.5",
-    "M12 6.1v12.7",
-    "M8.2 10.1c1.2 0 2.1.6 2.7 1.5",
-    "M15.8 10.1c-1.2 0-2.1.6-2.7 1.5"
-  ],
-  pulse: [
-    "M3.5 12h3.3l1.7-4.6 3.3 9.2 2.2-5.2h2.3l1-2.4 1.6 3h1.6",
-    "M4.8 18.8h14.4"
-  ],
-  target: [
-    "M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z",
-    "M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-    "M12 12h.1"
-  ],
-  atom: [
-    "M12 12h.1",
-    "M19 12c0 2-3.1 3.6-7 3.6S5 14 5 12s3.1-3.6 7-3.6 7 1.6 7 3.6Z",
-    "M15.5 18.1c-1.7 1-4.7-1.1-6.7-4.5S6.5 6.7 8.2 5.7s4.7 1.1 6.7 4.5 2.3 6.9.6 7.9Z",
-    "M8.5 18.1c1.7 1 4.7-1.1 6.7-4.5s2.3-6.9.6-7.9-4.7 1.1-6.7 4.5-2.3 6.9-.6 7.9Z"
-  ],
-  cells: [
-    "M8 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-    "M16.4 19.5a3.6 3.6 0 1 0 0-7.2 3.6 3.6 0 0 0 0 7.2Z",
-    "M8.5 20a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"
-  ],
-  bone: [
-    "M7.3 7.4a2.3 2.3 0 1 1 2.9-2.9l5.3 5.3a2.3 2.3 0 1 1 2.9 2.9l-5.3 5.3a2.3 2.3 0 1 1-2.9-2.9L4.9 9.8a2.3 2.3 0 1 1 2.4-2.4Z"
-  ],
-  shield: [
-    "M12 3.8 19 6v5.2c0 4.4-2.8 7.5-7 9-4.2-1.5-7-4.6-7-9V6l7-2.2Z",
-    "M9 12l2 2 4-4"
-  ],
-  scale: [
-    "M12 4v16",
-    "M6 7h12",
-    "M8 7l-3 6h6L8 7Z",
-    "M16 7l-3 6h6l-3-6Z",
-    "M8 20h8"
-  ],
-  leaf: [
-    "M5 19c8.2-.3 13.5-5.4 14-14-8.7.5-13.7 5.8-14 14Z",
-    "M5 19c2.8-4 6.4-7 11-9"
-  ],
-  people: [
-    "M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
-    "M16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
-    "M3.8 19c.5-3.2 2-5 4.2-5s3.7 1.8 4.2 5",
-    "M11.8 19c.5-3.2 2-5 4.2-5s3.7 1.8 4.2 5"
-  ],
-  muscle: [
-    "M7.5 15.5c2.8-.1 5.4-1.5 7.3-4.1l1.2-1.7",
-    "M5 17.8c4.6.4 8.7-1.1 12.2-4.6l1.4-1.4",
-    "M14.8 7.2c1.3-1 2.9-.8 3.9.2s1.2 2.6.2 3.9",
-    "M6.2 14.6l-1.8 1.8a2.1 2.1 0 0 0 3 3l1.8-1.8"
-  ],
-  dna: [
-    "M7 4c6 3.2 6 13 0 16",
-    "M17 4c-6 3.2-6 13 0 16",
-    "M8.6 7.4h6.8",
-    "M7.4 12h9.2",
-    "M8.6 16.6h6.8"
-  ],
-  clipboard: [
-    "M8.5 5.5h7A2.5 2.5 0 0 1 18 8v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8a2.5 2.5 0 0 1 2.5-2.5Z",
-    "M9 5.5A3 3 0 0 1 12 3a3 3 0 0 1 3 2.5",
-    "M9 11h6",
-    "M9 15h4"
-  ],
-  settings: [
-    "M4 7h6.6",
-    "M14.4 7H20",
-    "M12.5 8.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Z",
-    "M4 12h3.6",
-    "M11.4 12H20",
-    "M9.5 13.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Z",
-    "M4 17h9.6",
-    "M17.4 17H20",
-    "M15.5 18.9a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8Z"
-  ],
-  globe: [
-    "M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17Z",
-    "M3.8 12h16.4",
-    "M12 3.5c2.2 2.2 3.3 5 3.3 8.5S14.2 18.3 12 20.5",
-    "M12 3.5C9.8 5.7 8.7 8.5 8.7 12s1.1 6.3 3.3 8.5"
-  ],
-  palette: [
-    "M12 20.5a8.5 8.5 0 1 1 8.5-8.5c0 1.5-1 2.5-2.5 2.5h-1.4a1.6 1.6 0 0 0-1.6 1.6v.5a3.9 3.9 0 0 1-3 3.9Z",
-    "M7.7 10h.1",
-    "M9.9 6.9h.1",
-    "M14.1 6.9h.1",
-    "M16.3 10h.1"
-  ],
-  mail: [
-    "M5.5 6.5h13A2.5 2.5 0 0 1 21 9v6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 15V9a2.5 2.5 0 0 1 2.5-2.5Z",
-    "m4.5 9 7.5 5 7.5-5"
-  ],
-  logout: [
-    "M10.5 5H6.8A2.8 2.8 0 0 0 4 7.8v8.4A2.8 2.8 0 0 0 6.8 19h3.7",
-    "M14 8l4 4-4 4",
-    "M18 12H9"
-  ],
-  user: [
-    "M12 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-    "M4.8 20c.7-3.8 3.2-5.8 7.2-5.8s6.5 2 7.2 5.8"
-  ],
-  sync: [
-    "M18.5 8.5A7 7 0 0 0 6.2 6.8L4 9",
-    "M4 4.8V9h4.2",
-    "M5.5 15.5a7 7 0 0 0 12.3 1.7L20 15",
-    "M20 19.2V15h-4.2"
-  ],
-  download: [
-    "M12 4v9.2",
-    "M8.2 10.2 12 14l3.8-3.8",
-    "M5.2 15.8v2.4A1.8 1.8 0 0 0 7 20h10a1.8 1.8 0 0 0 1.8-1.8v-2.4"
-  ],
-  pencil: [
-    "M5 16.9V20h3.1L18.8 9.3a2.1 2.1 0 0 0 0-3l-1.1-1.1a2.1 2.1 0 0 0-3 0L5 16.9Z",
-    "M13.7 6.2l4.1 4.1",
-    "M5.2 16.8l3.1 3.1"
-  ],
-  bookmark: [
-    "M7.3 4.5h9.4A1.7 1.7 0 0 1 18.4 6.2v13.2l-6.4-3.8-6.4 3.8V6.2a1.7 1.7 0 0 1 1.7-1.7Z",
-    "M8.7 8.2h6.6"
-  ],
-  sidebar: [
-    "M4.8 5.2h14.4a1.6 1.6 0 0 1 1.6 1.6v10.4a1.6 1.6 0 0 1-1.6 1.6H4.8a1.6 1.6 0 0 1-1.6-1.6V6.8a1.6 1.6 0 0 1 1.6-1.6Z",
-    "M9 5.2v13.6",
-    "M6 9h.1",
-    "M6 12h.1",
-    "M6 15h.1"
-  ],
-  chevronRight: [
-    "M9 5.5 15.5 12 9 18.5"
-  ],
-  ethics: [
-    "M12 4.2v15.6",
-    "M6.2 7.4h11.6",
-    "M8 7.4 5 13h6L8 7.4Z",
-    "M16 7.4 13 13h6l-3-5.6Z",
-    "M5.1 13h5.8",
-    "M13.1 13h5.8",
-    "M8.4 19.8h7.2"
-  ],
-  planetary: [
-    "M12 3.8 19 6v5.2c0 4.4-2.8 7.5-7 9-4.2-1.5-7-4.6-7-9V6l7-2.2Z",
-    "M7.8 12h2.4l1.2-3 2.4 6 1.2-3h1.2",
-    "M8.8 16.2h6.4"
-  ],
-  psychosocial: [
-    "M5.8 5.8h7.8A2.8 2.8 0 0 1 16.4 8.6v3.2a2.8 2.8 0 0 1-2.8 2.8H10l-4.2 3.2v-3.2A2.8 2.8 0 0 1 3 11.8V8.6a2.8 2.8 0 0 1 2.8-2.8Z",
-    "M16 9h2.2A2.8 2.8 0 0 1 21 11.8v2.8a2.8 2.8 0 0 1-2.8 2.8h-.7v2.4l-3.2-2.4h-2.2",
-    "M7.4 10.1h5",
-    "M7.4 12.4h3.2"
-  ],
-  movement: [
-    "M4.7 9.8v4.4",
-    "M7.2 8.2v7.6",
-    "M9.7 12h4.6",
-    "M16.8 8.2v7.6",
-    "M19.3 9.8v4.4",
-    "M4.7 12h2.5",
-    "M16.8 12h2.5"
-  ],
-  development: [
-    "M8.2 12.2a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z",
-    "M15.8 19.5a3.8 3.8 0 1 0 0-7.6 3.8 3.8 0 0 0 0 7.6Z",
-    "M8.6 19.6a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2Z",
-    "M9.8 7.4h.1",
-    "M15.8 15.7h.1",
-    "M8.6 17h.1"
-  ],
-  cardio: [
-    "M12 19s-6.5-3.8-7.3-8.2C4.2 7.7 5.8 5.7 8.2 5.7c1.3 0 2.6.7 3.8 2 1.2-1.3 2.5-2 3.8-2 2.4 0 4 2 3.5 5.1C18.5 15.2 12 19 12 19Z",
-    "M4.6 12h3l1-2.3 1.9 4.7 1.4-3.1h2.2l.8-1.6 1.2 2.3h3.3"
-  ],
-  metabolism: [
-    "M7.3 5.5h5.2a4.2 4.2 0 0 1 4.2 4.2v0a4.2 4.2 0 0 1-4.2 4.2H9.2a2.7 2.7 0 0 0 0 5.4h6.6",
-    "M7.3 5.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z",
-    "M16.7 13.7a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Z",
-    "M11.4 8.1h2.6",
-    "M10.2 16.3h2.6"
-  ],
-  kidney: [
-    "M9.3 5.3c-2.5.7-4.1 3.2-3.6 6.2.4 2.7 2 5 4.4 6.2 1.8.9 3.7-.4 3.7-2.4V9.6c0-2.7-2-5-4.5-4.3Z",
-    "M14.8 5.3c2.5.7 4.1 3.2 3.6 6.2-.4 2.7-2 5-4.4 6.2-1.8.9-3.7-.4-3.7-2.4V9.6c0-2.7 2-5 4.5-4.3Z",
-    "M12 10.5v7.8",
-    "M8.7 11.4h2.1",
-    "M13.2 11.4h2.1"
-  ],
-  blood: [
-    "M12 3.7s5.2 5.5 5.2 9.5a5.2 5.2 0 0 1-10.4 0C6.8 9.2 12 3.7 12 3.7Z",
-    "M12 8.5v7",
-    "M8.5 12h7",
-    "M16.7 6.2l2.2.8v2.1",
-    "M19 7c-.5 2-1.7 3.4-3.5 4.1"
-  ],
-  endocrine: [
-    "M7.4 5.4c2.5 1.8 2.5 5.6 0 7.4-2.5 1.8-2.5 5.6 0 7.4",
-    "M16.6 5.4c-2.5 1.8-2.5 5.6 0 7.4 2.5 1.8 2.5 5.6 0 7.4",
-    "M8.6 8h6.8",
-    "M8.6 16h6.8",
-    "M12 10.4v3.2",
-    "M10.4 12h3.2"
-  ],
-  neuro: [
-    "M8.8 16.8a3.3 3.3 0 0 1-3.1-3.4 3.1 3.1 0 0 1-1.2-5.2 3.4 3.4 0 0 1 3.7-4.4A3.1 3.1 0 0 1 12 5a3.1 3.1 0 0 1 3.8-1.2 3.4 3.4 0 0 1 3.7 4.4 3.1 3.1 0 0 1-1.2 5.2 3.3 3.3 0 0 1-3.1 3.4",
-    "M12 5v11.8",
-    "M8.1 9.2c1.1 0 2 .5 2.6 1.3",
-    "M15.9 9.2c-1.1 0-2 .5-2.6 1.3",
-    "M7.8 19.8c1.8-1.2 3.2-1.5 4.2-1.5s2.4.3 4.2 1.5"
-  ]
-};
+export function AtlasIcon({ name, className, fill = "none", nonScalingStroke, size = 20 }: AtlasIconProps) {
+  const Icon = icons[name];
 
-export function AtlasIcon({ name, className }: AtlasIconProps) {
   return (
-    <svg
+    <Icon
       aria-hidden="true"
       className={className ? `atlas-icon ${className}` : "atlas-icon"}
-      fill="none"
-      viewBox="0 0 24 24"
-    >
-      {paths[name].map((path, index) => (
-        <path
-          d={path}
-          key={index}
-          stroke="currentColor"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          strokeWidth="1.9"
-        />
-      ))}
-    </svg>
+      data-atlas-icon={name}
+      fill={fill}
+      focusable="false"
+      nonScalingStroke={nonScalingStroke}
+      size={size}
+      strokeWidth={2}
+    />
   );
 }

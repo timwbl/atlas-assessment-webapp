@@ -288,7 +288,7 @@ export function AccountMenu() {
           <p className="account-email">{accountEmail}</p>
         </div>
         <button className="account-popover-close" onClick={dismiss} type="button" aria-label="Account-Menü schliessen">
-          <span aria-hidden="true">×</span>
+          <AtlasIcon name="x" size={18} />
         </button>
       </div>
 
@@ -460,7 +460,7 @@ export function AccountMenu() {
             <>
               {!requiresName && (
                 <button className="auth-modal-close" type="button" aria-label="Schliessen" onClick={dismiss}>
-                  ×
+                  <AtlasIcon name="x" size={18} />
                 </button>
               )}
 
@@ -503,7 +503,9 @@ export function AccountMenu() {
 
               {authMode === "check-email" ? (
                 <div className="auth-confirmation-pending">
-                  <div className="auth-confirmation-icon" aria-hidden="true">✓</div>
+                  <div className="auth-confirmation-icon">
+                    <AtlasIcon name="check" size={24} />
+                  </div>
                   <p>
                     Nach der Bestätigung wirst du auf eine sichere ATLAS-Seite weitergeleitet und automatisch angemeldet.
                   </p>
@@ -531,7 +533,7 @@ export function AccountMenu() {
                           onClick={() => void startOAuth(item.provider)}
                           type="button"
                         >
-                          <span>{item.mark}</span>
+                          <span><Image alt="" src="/google-sign-in-mark.png" width={20} height={20} /></span>
                           <strong>Mit {item.label} fortfahren</strong>
                         </button>
                       ))}
@@ -592,7 +594,9 @@ export function AccountMenu() {
                         onChange={(event) => setRememberMe(event.target.checked)}
                         type="checkbox"
                       />
-                      <span aria-hidden="true" className="auth-checkbox" />
+                      <span aria-hidden="true" className="auth-checkbox">
+                        {rememberMe && <AtlasIcon name="check" size={14} />}
+                      </span>
                       <span className="auth-remember-copy">
                         <strong>Eingeloggt bleiben</strong>
                         <small>Auf diesem Gerät angemeldet bleiben.</small>

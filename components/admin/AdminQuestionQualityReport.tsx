@@ -1,6 +1,7 @@
 "use client";
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { AtlasIcon } from "../AtlasIcon";
 import { AtlasDropdown } from "../ui/AtlasDropdown";
 import { loadActiveAssessmentsWithDiagnostics } from "@/lib/assessmentClient";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
@@ -256,7 +257,10 @@ export function AdminQuestionQualityReport({
           <strong>{warnings.length} Datensatz{warnings.length === 1 ? "" : "e"} übersprungen.</strong>
           <span> Die übrigen Übungen wurden normal analysiert. Neu laden behebt veraltete Browser-Caches automatisch.</span>
           <details>
-            <summary>Details anzeigen</summary>
+            <summary className="atlas-disclosure-summary">
+              Details anzeigen
+              <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+            </summary>
             <ul>
               {warnings.slice(0, 20).map((warning) => <li key={warning}>{warning}</li>)}
             </ul>
@@ -292,7 +296,7 @@ export function AdminQuestionQualityReport({
                   title="Diesen Flag als geprüft markieren"
                   type="button"
                 >
-                  {qualityFlagLabel(item)} <span aria-hidden="true">×</span>
+                  {qualityFlagLabel(item)} <AtlasIcon name="x" size={12} />
                 </button>
               ))}
               {!row.activeFlags.length && <span className="is-clear">Alle Flags geprüft</span>}

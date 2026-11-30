@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { AtlasIcon } from "@/components/AtlasIcon";
 import { exportProgressJson, importProgressJson } from "@/lib/progressStore";
 
 export function ProgressTools({ onImported }: { onImported?: () => void }) {
@@ -31,7 +32,10 @@ export function ProgressTools({ onImported }: { onImported?: () => void }) {
 
   return (
     <details className="progress-data-tools">
-      <summary>Fortschrittsdaten verwalten</summary>
+      <summary className="atlas-disclosure-summary">
+        Fortschrittsdaten verwalten
+        <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+      </summary>
       <div className="progress-tools flex flex-wrap gap-2">
         <button className="btn-secondary" onClick={exportProgress} type="button">Fortschritt exportieren</button>
         <button className="btn-secondary" onClick={() => inputRef.current?.click()} type="button">Fortschritt importieren</button>

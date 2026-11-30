@@ -5,6 +5,7 @@ import type { CSSProperties } from "react";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
+import { AtlasIcon } from "./AtlasIcon";
 
 type Props = {
   assessment: AssessmentSummary;
@@ -31,8 +32,8 @@ export function AssessmentCard({ assessment, progress }: Props) {
           </div>
           <div className="flex shrink-0 items-center gap-2">
             {masteredInExam && (
-              <span className="assessment-card-star" aria-label="Prüfungsmodus über 90 Prozent bestanden" title="Prüfungsmodus über 90%">
-                ★
+              <span className="assessment-card-star" aria-label="Prüfungsmodus über 90 Prozent bestanden" role="img" title="Prüfungsmodus über 90%">
+                <AtlasIcon name="star" size={16} fill="currentColor" />
               </span>
             )}
           </div>
@@ -45,7 +46,7 @@ export function AssessmentCard({ assessment, progress }: Props) {
         <div className="assessment-card-meta mt-3 flex flex-wrap gap-2 text-sm text-[var(--muted)]">
           <span>{percent}% gesehen</span>
           <span>{assessment.questionCount} Fragen</span>
-          <span aria-hidden="true">→</span>
+          <span aria-hidden="true"><AtlasIcon name="arrowRight" size={16} /></span>
         </div>
       </Link>
     </article>

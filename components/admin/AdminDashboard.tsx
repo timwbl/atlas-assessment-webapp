@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { AtlasIcon } from "../AtlasIcon";
 import { loadActiveAssessments } from "@/lib/assessmentClient";
 import { loadAdminAltfragenRequests } from "@/lib/altfragenAccess";
 import { loadAdminAssessmentReviews } from "@/lib/assessmentReviews";
@@ -112,7 +113,7 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (view: AdminView) =
                   <strong>{item.title}</strong>
                   <small>{item.note}</small>
                 </span>
-                <span aria-hidden="true">›</span>
+                <AtlasIcon name="chevronRight" size={16} />
               </button>
             ))}
           </div>

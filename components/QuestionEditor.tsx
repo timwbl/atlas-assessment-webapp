@@ -1,5 +1,6 @@
 "use client";
 
+import { AtlasIcon } from "./AtlasIcon";
 import { QuestionImageEditor } from "./QuestionImageEditor";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import type { AssessmentQuestion, LearningObjective } from "@/lib/types";
@@ -53,8 +54,12 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
           />
         </div>
         <div className="flex gap-2">
-          <button className="btn-secondary" onClick={() => onMove(-1)}>↑</button>
-          <button className="btn-secondary" onClick={() => onMove(1)}>↓</button>
+          <button aria-label="Frage nach oben verschieben" className="btn-secondary" onClick={() => onMove(-1)} type="button">
+            <AtlasIcon name="arrowUp" size={18} />
+          </button>
+          <button aria-label="Frage nach unten verschieben" className="btn-secondary" onClick={() => onMove(1)} type="button">
+            <AtlasIcon name="arrowDown" size={18} />
+          </button>
           <button className="btn-danger" onClick={onDelete}>Löschen</button>
         </div>
       </div>
@@ -200,7 +205,10 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
       </div>
 
       <details className="question-explanation-editor mt-4">
-        <summary>Strukturierte Erklärung bearbeiten</summary>
+        <summary className="atlas-disclosure-summary">
+          Strukturierte Erklärung bearbeiten
+          <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+        </summary>
         <div className="mt-4 grid gap-3">
           <label>
             <span className="eyebrow">Core Idea</span>

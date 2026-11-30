@@ -6,6 +6,7 @@ import { syncMemberSession } from "@/lib/memberSession";
 import { signInWithOAuthProvider } from "@/lib/supabaseOAuth";
 import { safeReturnPath } from "@/lib/memberAccess";
 import Image from "next/image";
+import { AtlasIcon } from "@/components/AtlasIcon";
 
 export function MaintenanceScreen() {
   const [email, setEmail] = useState("");
@@ -57,7 +58,10 @@ export function MaintenanceScreen() {
         </div>
         <p className="maintenance-subtext">Bitte versuche es später nochmals.</p>
         <details className="maintenance-member-login">
-          <summary>Zugang für Close Circle & Admins</summary>
+          <summary className="atlas-disclosure-summary">
+            Zugang für Close Circle & Admins
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
           <button className="btn-secondary" disabled={busy} type="button" onClick={() => {
             setBusy(true);
             void signInWithOAuthProvider("google").catch((error) => {

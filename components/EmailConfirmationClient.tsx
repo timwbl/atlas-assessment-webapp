@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AtlasIcon } from "@/components/AtlasIcon";
 import {
   authRequest,
   getStoredSession,
@@ -98,9 +99,9 @@ export function EmailConfirmationClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" && <span className="confirmation-spinner" />}
-          {state === "success" && <span className={styles.successMark}>✓</span>}
-          {state === "error" && "!"}
+          {state === "verifying" && <AtlasIcon className="confirmation-spinner" name="loaderCircle" size={22} />}
+          {state === "success" && <AtlasIcon className={styles.successMark} name="check" size={24} />}
+          {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>
 
         <div className="eyebrow">ATLAS Account</div>

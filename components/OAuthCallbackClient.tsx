@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AtlasIcon } from "@/components/AtlasIcon";
 import { completeOAuthCallback } from "@/lib/supabaseOAuth";
 
 type OAuthCallbackState = "verifying" | "success" | "error";
@@ -48,7 +49,9 @@ export function OAuthCallbackClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" ? <span className="confirmation-spinner" /> : state === "success" ? "✓" : "!"}
+          {state === "verifying" && <AtlasIcon className="confirmation-spinner" name="loaderCircle" size={22} />}
+          {state === "success" && <AtlasIcon name="check" size={24} />}
+          {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>
 
         <div className="eyebrow">ATLAS Account</div>

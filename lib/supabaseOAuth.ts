@@ -20,9 +20,8 @@ const OAUTH_RETURN_TO_KEY = "atlas-oauth-return-to-v1";
 export const OAUTH_PROVIDERS: Array<{
   provider: AtlasOAuthProvider;
   label: string;
-  mark: string;
 }> = [
-  { provider: "google", label: "Google", mark: "G" }
+  { provider: "google", label: "Google" }
 ];
 
 let oauthClient: ReturnType<typeof createClient> | null = null;
