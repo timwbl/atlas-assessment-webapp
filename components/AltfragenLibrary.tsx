@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
 import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
+import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import {
   ALTFRAGEN_ACCESS_CHANGED_EVENT,
@@ -311,7 +312,7 @@ export function AltfragenLibrary() {
               <span className="pill">{filtered.length} Übungen</span>
             </div>
             {filtered.length ? (
-              <div className="altfragen-card-grid">
+              <div className="catalog-card-grid">
                 {filtered.map((assessment) => (
                   <AltfragenAssessmentCard
                     assessment={assessment}
@@ -444,33 +445,28 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
 
   return (
     <Link
-      className="altfragen-practice-card"
+      className="catalog-card"
       href={`/assessment/${assessment.id}?origin=altfragen`}
       prefetch={false}
-      style={{ "--altfragen-accent": accent } as CSSProperties}
+      style={{ "--catalog-accent": accent } as CSSProperties}
     >
-      <div className="altfragen-practice-top">
-        <span className="altfragen-practice-icon">
-          <AtlasIcon name={icon} />
-        </span>
-        <span className="altfragen-practice-percent">{percent}%</span>
-      </div>
-
-      <div className="altfragen-practice-copy">
-        <p className="eyebrow">{blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}</p>
-        <h3>{title}</h3>
-        <p>{mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
-          : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}</p>
-      </div>
+      <CatalogCardHeader
+        badge={`${percent}%`}
+        description={mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
+          : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
+        icon={icon}
+        label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}
+        title={title}
+      />
 
       <div className="altfragen-practice-progress" aria-label={`${percent}% gesehen`}>
         <span style={{ width: `${Math.min(percent, 100)}%` }} />
       </div>
 
-      <div className="altfragen-practice-footer">
+      <div className="catalog-card-footer">
         <span>{assessment.questionCount} Fragen</span>
         {exam ? <span>{examLabel(exam)}</span> : null}
-        <strong>
+        <strong className="catalog-card-action">
           Öffnen <AtlasIcon name="arrowRight" size={14} />
         </strong>
       </div>

@@ -1,21 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import type { CSSProperties } from "react";
-import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import type { AtlasIconName } from "./AtlasIcon";
+import { DownloadCard } from "./DownloadCard";
 import { DownloadSections } from "./DownloadSections";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { useUserStudyContext } from "./study/UserStudyProvider";
-import { blockColor } from "@/lib/blockColors";
 import {
   downloadBlocksForSemester,
   DOWNLOAD_SEMESTERS,
-  formatFileSize,
-  formatUploadDate,
   loadSummaryDownloads,
   semesterTitle,
   SUMMARY_DOWNLOADS_CHANGED_EVENT,
-  triggerSummaryDownload,
   type SemesterId,
   type SummaryDownload
 } from "@/lib/summaryDownloads";
@@ -38,7 +34,6 @@ export function DownloadLibrary() {
   const [blockId, setBlockId] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [downloadingId, setDownloadingId] = useState("");
 
   useEffect(() => {
     void refresh();
@@ -85,7 +80,6 @@ export function DownloadLibrary() {
       : null,
     [examConfig, selectedExam]
   );
-  const visibleSemesters = semester ? DOWNLOAD_SEMESTERS.filter((item) => item.id === semester) : [];
   const blockOptions = useMemo(() => {
     const profileBlockIds = selectedBlockIds(settings);
     return semester
@@ -131,18 +125,6 @@ export function DownloadLibrary() {
   useEffect(() => {
     setLocalExam(null);
   }, [semester]);
-
-  async function downloadFile(item: SummaryDownload) {
-    setDownloadingId(item.id);
-    setError("");
-    try {
-      await triggerSummaryDownload(item);
-    } catch (downloadError) {
-      setError(downloadError instanceof Error ? downloadError.message : "Download nicht verfügbar.");
-    } finally {
-      setDownloadingId("");
-    }
-  }
 
   return (
     <main id="top" className="shell library-shell summary-library-shell">
@@ -226,123 +208,45 @@ export function DownloadLibrary() {
         </div>
       </section>
 
-      {error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
-      {loading && <div className="card library-empty-card mt-5 p-5 text-[var(--muted)]">Zusammenfassungen werden geladen…</div>}
+      {error && <div className="card mt-5 border-red-300 p-4 text-red-600" role="alert">{error}</div>}
+      {loading && <div className="card library-empty-card mt-5 p-5 text-[var(--muted)]" role="status">Zusammenfassungen werden geladen…</div>}
 
-      {!loading && downloads.length === 0 && (
-        <section className="card library-empty-card summary-empty-card mt-5 p-8 text-center">
-          <div className="eyebrow">Noch leer</div>
-          <h2 className="mt-2 text-2xl font-black">Noch keine Zusammenfassungen hochgeladen</h2>
-          <p className="mt-2 text-[var(--muted)]">Sobald im Admin-Bereich Dateien hinzugefügt wurden, erscheinen sie hier nach Fachsemester und Block.</p>
-        </section>
+      {!loading && !error && downloads.length === 0 && (
+        <p className="card library-empty-card summary-empty-card mt-5 p-5">Es sind noch keine Zusammenfassungen verfügbar.</p>
       )}
 
       {!loading && downloads.length > 0 && !semester && (
-        <section className="card library-empty-card summary-empty-card mt-5 p-8 text-center">
-          <div className="eyebrow">Bereit</div>
-          <h2 className="mt-2 text-2xl font-black">Bitte wähle ein Fachsemester</h2>
-          <p className="mt-2 text-[var(--muted)]">Danach erscheinen nur die Blöcke und Zusammenfassungen des ausgewählten Fachsemesters.</p>
-        </section>
+        <p className="card library-empty-card summary-empty-card mt-5 p-5">Bitte wähle ein Fachsemester.</p>
       )}
 
       {!loading && downloads.length > 0 && semester && (
-        <section className="library-results-section mt-6 grid gap-8">
-          {visibleSemesters.map((semesterItem) => (
-            <div key={semesterItem.id}>
-              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="eyebrow">Fachsemester</div>
-                  <h2 className="text-3xl font-black">{semesterTitle(semesterItem.id)}</h2>
-                </div>
-                <span className="pill">
-                  {filtered.filter((item) => item.semester === semesterItem.id).length} Dateien
-                </span>
-              </div>
-
-              <div className="summary-download-grid">
-                {blockOptions.map((block) => {
-                  const blockDownloads = filtered
-                    .filter((item) => item.semester === semesterItem.id && item.blockId === block.id)
-                    .sort((a, b) => b.uploadDate.localeCompare(a.uploadDate));
-
-                  if (blockId && block.id !== blockId) return null;
-
-                  return (
-                    <section
-                      className="summary-block-card"
-                      key={block.id}
-                      style={{ "--download-accent": blockColor(block.canonicalBlockId || block.title) } as CSSProperties}
-                    >
-                      <div className="summary-block-card-head">
-                        <span className="summary-block-icon" aria-hidden="true">
-                          <AtlasIcon name={summaryBlockIcon(block.title, block.subtitle)} />
-                        </span>
-                        <div className="min-w-0">
-                          <h3>{block.title}</h3>
-                          {block.subtitle && <p>{block.subtitle}</p>}
-                        </div>
-                        <span className="summary-block-count">{blockDownloads.length} Datei{blockDownloads.length === 1 ? "" : "en"}</span>
-                      </div>
-
-                      <div className="summary-file-list">
-                        {blockDownloads.length === 0 ? (
-                          <div className="summary-file-empty">
-                            Keine Dateien in diesem Block.
-                          </div>
-                        ) : (
-                          blockDownloads.map((item) => (
-                            <article className="summary-file-card" key={item.id}>
-                              <span className="summary-file-icon" aria-hidden="true">
-                                <AtlasIcon name="book" />
-                              </span>
-                              <div className="min-w-0">
-                                <div className="summary-file-title-row">
-                                  <h4>{item.title}</h4>
-                                  {item.version && <span>{item.version}</span>}
-                                </div>
-                                {item.description && <p className="summary-file-description">{item.description}</p>}
-                                <div className="summary-file-meta">
-                                  <span>{item.fileName}</span>
-                                  <span>·</span>
-                                  <span>{fileTypeLabel(item)}</span>
-                                  <span>·</span>
-                                  <span>{formatFileSize(item.fileSize)}</span>
-                                  <span>·</span>
-                                  <span>{formatUploadDate(item.uploadDate)}</span>
-                                  <span>·</span>
-                                  <span>© {item.copyrightOwner}</span>
-                                </div>
-                              </div>
-                              <button
-                                className="summary-file-button"
-                                disabled={downloadingId === item.id}
-                                onClick={() => void downloadFile(item)}
-                                title={downloadingId === item.id ? "Download läuft" : "Herunterladen"}
-                                type="button"
-                              >
-                                <AtlasIcon name="download" />
-                                <span>{downloadingId === item.id ? "Lädt" : "Laden"}</span>
-                              </button>
-                            </article>
-                          ))
-                        )}
-                      </div>
-                    </section>
-                  );
-                })}
-              </div>
+        <section className="library-results-section mt-6" aria-labelledby="summary-results-heading">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-3xl font-black" id="summary-results-heading">{semesterTitle(semester)}</h2>
+            <span className="pill">{filtered.length} {filtered.length === 1 ? "Datei" : "Dateien"}</span>
+          </div>
+          {filtered.length > 0 ? (
+            <div className="catalog-card-grid">
+              {blockOptions.flatMap((block) => filtered
+                .filter((item) => item.blockId === block.id)
+                .sort((a, b) => b.uploadDate.localeCompare(a.uploadDate))
+                .map((item) => (
+                  <DownloadCard
+                    block={block}
+                    file={item}
+                    icon={summaryBlockIcon(block.title, block.subtitle)}
+                    key={item.id}
+                    showCopyright
+                  />
+                )))}
             </div>
-          ))}
+          ) : (
+            <p className="card library-empty-card summary-empty-card p-5">Keine passenden Zusammenfassungen.</p>
+          )}
         </section>
       )}
     </main>
   );
-}
-
-function fileTypeLabel(item: SummaryDownload): string {
-  const extension = item.fileName.split(".").pop()?.toUpperCase();
-  if (extension) return extension;
-  return item.fileType || "Datei";
 }
 
 function summaryBlockIcon(title: string, subtitle?: string): AtlasIconName {

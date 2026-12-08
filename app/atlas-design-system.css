@@ -1153,7 +1153,6 @@ body {
 
 .dashboard-action-card h2,
 .assessment-card-title,
-.summary-file-card h3,
 .altfragen-card h3,
 .dashboard-activity-item strong,
 .assessment-detail-objective p,
@@ -1295,13 +1294,14 @@ body {
   line-height: 1.18 !important;
 }
 
-.altfragen-card-grid {
+/* Catalog cards used by Altfragen and downloads */
+.catalog-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
   gap: 14px;
 }
 
-.altfragen-practice-card {
+.catalog-card {
   position: relative;
   display: grid;
   min-height: 214px;
@@ -1310,7 +1310,7 @@ body {
   border: 1px solid var(--atlas-hairline);
   border-radius: 22px;
   background:
-    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--altfragen-accent, var(--atlas-blue)) 7%, transparent), transparent 38%),
+    radial-gradient(circle at 10% 0%, color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 7%, transparent), transparent 38%),
     var(--atlas-panel-strong);
   padding: 18px;
   color: var(--atlas-text);
@@ -1323,36 +1323,36 @@ body {
     background-color var(--atlas-motion-fast) var(--atlas-ease-out);
 }
 
-.altfragen-practice-card:hover {
+.catalog-card:hover {
   transform: translateY(-2px);
-  border-color: color-mix(in srgb, var(--altfragen-accent, var(--atlas-blue)) 24%, var(--atlas-hairline));
+  border-color: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 24%, var(--atlas-hairline));
   box-shadow: var(--atlas-shadow-card);
 }
 
-.altfragen-practice-top,
-.altfragen-practice-footer {
+.catalog-card-top,
+.catalog-card-footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
 }
 
-.altfragen-practice-icon {
+.catalog-card-icon {
   display: grid;
   width: 42px;
   height: 42px;
   place-items: center;
   border-radius: 15px;
-  background: color-mix(in srgb, var(--altfragen-accent, var(--atlas-blue)) 13%, transparent);
-  color: var(--altfragen-accent, var(--atlas-blue));
+  background: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 13%, transparent);
+  color: var(--catalog-accent, var(--atlas-blue));
 }
 
-.altfragen-practice-icon .atlas-icon {
+.catalog-card-icon .atlas-icon {
   width: 22px;
   height: 22px;
 }
 
-.altfragen-practice-percent {
+.catalog-card-badge {
   display: inline-flex;
   min-height: 28px;
   align-items: center;
@@ -1365,13 +1365,13 @@ body {
   font-weight: 720;
 }
 
-.altfragen-practice-copy {
+.catalog-card-copy {
   display: grid;
   min-width: 0;
   gap: 5px;
 }
 
-.altfragen-practice-copy .eyebrow {
+.catalog-card-copy .eyebrow {
   margin: 0 !important;
   color: var(--atlas-secondary-text) !important;
   font-size: 11px !important;
@@ -1379,7 +1379,7 @@ body {
   letter-spacing: 0.02em !important;
 }
 
-.altfragen-practice-copy h3 {
+.catalog-card-copy h3 {
   margin: 0;
   color: var(--atlas-text);
   font-size: clamp(20px, 1.38vw, 24px);
@@ -1389,7 +1389,7 @@ body {
   text-wrap: balance;
 }
 
-.altfragen-practice-copy p:not(.eyebrow) {
+.catalog-card-copy p:not(.eyebrow) {
   display: -webkit-box;
   overflow: hidden;
   margin: 0;
@@ -1412,17 +1412,17 @@ body {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--altfragen-accent, var(--atlas-blue));
+  background: var(--catalog-accent, var(--atlas-blue));
 }
 
-.altfragen-practice-footer {
+.catalog-card-footer {
   margin-top: auto;
   border-top: 1px solid var(--atlas-hairline);
   padding-top: 12px;
 }
 
-.altfragen-practice-footer span,
-.altfragen-practice-footer strong {
+.catalog-card-footer span,
+.catalog-card-action {
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1432,10 +1432,51 @@ body {
   line-height: 1.2;
 }
 
-.altfragen-practice-footer strong {
+.catalog-card-action {
   margin-left: auto;
-  color: color-mix(in srgb, var(--altfragen-accent, var(--atlas-blue)) 50%, var(--atlas-text));
+  color: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 50%, var(--atlas-text));
   font-weight: 760;
+}
+
+.catalog-card--download {
+  grid-template-rows: auto 1fr auto;
+}
+
+.catalog-card--download .catalog-card-copy {
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
+.catalog-card-file-meta {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+  overflow-wrap: anywhere;
+}
+
+.catalog-card-download {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.catalog-card-download:hover:not(:disabled) {
+  transform: none;
+}
+
+.catalog-card-download::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.catalog-card:has(.catalog-card-download:focus-visible) {
+  outline: 2px solid var(--atlas-blue);
+  outline-offset: 3px;
+}
+
+.catalog-card-download:disabled {
+  cursor: wait;
+  opacity: .65;
 }
 
 /* Compact success state in the assessment launcher */
@@ -9043,7 +9084,7 @@ body.atlas-sidebar-collapsed .account-avatar {
   .library-block-card,
   .library-assessment-card,
   .altfragen-filter-card,
-  .altfragen-practice-card,
+  .catalog-card,
   .summary-control-card,
   .summary-info-card,
   .summary-empty-card,
@@ -9093,7 +9134,7 @@ body.atlas-sidebar-collapsed .account-avatar {
   .assessment-launch-action span,
   .dashboard-card-icon,
   .library-block-icon,
-  .altfragen-practice-icon,
+  .catalog-card-icon,
   .download-file-icon,
   .auth-modal-mark {
     border-color: color-mix(in srgb, var(--atlas-blue) 22%, var(--atlas-hairline)) !important;
@@ -9145,7 +9186,7 @@ body.atlas-sidebar-collapsed .account-avatar {
   .dashboard-progress-card h2,
   .dashboard-next-card h2,
   .dashboard-activity-card h2,
-  .altfragen-practice-card h3,
+  .catalog-card h3,
   .download-block h3,
   .download-card h3,
   .settings-page-card h2,
@@ -9422,7 +9463,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 
 .dark .library-assessment-card,
 .dark .altfragen-filter-card,
-.dark .altfragen-practice-card,
+.dark .catalog-card,
 .dark .summary-control-card,
 .dark .summary-info-card,
 .dark .summary-empty-card,
@@ -9477,7 +9518,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 .dark .assessment-launch-action span,
 .dark .dashboard-card-icon,
 .dark .library-block-icon,
-.dark .altfragen-practice-icon,
+.dark .catalog-card-icon,
 .dark .download-file-icon,
 .dark .auth-modal-mark {
   border-color: color-mix(in srgb, var(--atlas-blue) 22%, var(--atlas-hairline)) !important;
@@ -9902,259 +9943,6 @@ body.dark:has(.settings-page-shell) .settings-edit-actions,
   border-color: var(--atlas-hairline) !important;
   background: transparent !important;
   color: var(--atlas-text) !important;
-}
-/* New ATLAS summary download library */
-.summary-download-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
-  gap: 16px;
-}
-
-.summary-block-card {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid var(--atlas-hairline);
-  border-radius: 22px;
-  background: var(--surface-strong);
-  box-shadow: var(--shadow-card);
-  padding: 16px;
-}
-
-.summary-block-card::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--download-accent, var(--accent));
-  opacity: .9;
-}
-
-.summary-block-card-head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-}
-
-.summary-block-icon {
-  display: grid;
-  width: 44px;
-  height: 44px;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--download-accent, var(--accent)) 28%, transparent);
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--download-accent, var(--accent)) 12%, transparent);
-  color: var(--download-accent, var(--accent));
-}
-
-.summary-block-icon .atlas-icon {
-  width: 23px;
-  height: 23px;
-}
-
-.summary-block-card-head h3 {
-  overflow: hidden;
-  margin: 0;
-  color: var(--atlas-text);
-  font-size: 1.02rem;
-  font-weight: 750;
-  letter-spacing: 0;
-  line-height: 1.18;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.summary-block-card-head p {
-  overflow: hidden;
-  margin: 3px 0 0;
-  color: var(--muted);
-  font-size: .88rem;
-  font-weight: 560;
-  line-height: 1.35;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.summary-block-count {
-  border: 1px solid var(--atlas-hairline);
-  border-radius: 999px;
-  background: var(--control);
-  color: var(--muted);
-  font-size: .78rem;
-  font-weight: 720;
-  line-height: 1;
-  padding: 8px 10px;
-  white-space: nowrap;
-}
-
-.summary-file-list {
-  display: grid;
-  gap: 10px;
-  margin-top: 14px;
-}
-
-.summary-file-card,
-.summary-file-empty {
-  border: 1px solid var(--atlas-hairline);
-  border-radius: 17px;
-  background: color-mix(in srgb, var(--surface-strong) 88%, var(--control));
-}
-
-.summary-file-card {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 12px;
-  padding: 12px;
-}
-
-.summary-file-empty {
-  color: var(--muted);
-  font-size: .9rem;
-  font-weight: 600;
-  padding: 14px;
-}
-
-.summary-file-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 12px;
-  background: var(--control);
-  color: var(--download-accent, var(--accent));
-}
-
-.summary-file-icon .atlas-icon {
-  width: 20px;
-  height: 20px;
-}
-
-.summary-file-title-row {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
-}
-
-.summary-file-title-row h4 {
-  overflow: hidden;
-  margin: 0;
-  color: var(--atlas-text);
-  font-size: .98rem;
-  font-weight: 750;
-  line-height: 1.2;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.summary-file-title-row span {
-  border-radius: 999px;
-  background: var(--control);
-  color: var(--muted);
-  font-size: .72rem;
-  font-weight: 720;
-  line-height: 1;
-  padding: 5px 8px;
-  white-space: nowrap;
-}
-
-.summary-file-description {
-  display: -webkit-box;
-  overflow: hidden;
-  margin: 4px 0 0;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  color: var(--muted);
-  font-size: .84rem;
-  font-weight: 520;
-  line-height: 1.35;
-}
-
-.summary-file-meta {
-  display: flex;
-  overflow: hidden;
-  gap: 6px;
-  margin-top: 6px;
-  color: var(--muted);
-  font-size: .78rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.summary-file-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
-  border-radius: 14px;
-  background: var(--accent);
-  color: #fff;
-  font-size: .86rem;
-  font-weight: 760;
-  line-height: 1;
-  min-height: 40px;
-  padding: 0 15px;
-  transition: transform .18s ease, background-color .18s ease, opacity .18s ease;
-  white-space: nowrap;
-}
-
-.summary-file-button .atlas-icon {
-  width: 17px;
-  height: 17px;
-}
-
-.summary-file-button:hover {
-  background: color-mix(in srgb, var(--accent) 88%, #000);
-  transform: translateY(-1px);
-}
-
-.summary-file-button:disabled {
-  cursor: wait;
-  opacity: .55;
-  transform: none;
-}
-
-@media (max-width: 760px) {
-  .summary-block-card-head,
-  .summary-file-card {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-
-  .summary-block-count {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .summary-file-button {
-    grid-column: 1 / -1;
-    justify-self: stretch;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  .summary-block-card {
-    background: var(--surface-strong);
-    box-shadow: none;
-  }
-
-  .summary-file-card,
-  .summary-file-empty {
-    background: color-mix(in srgb, var(--surface-strong) 78%, #000);
-  }
-}
-
-.dark .summary-block-card {
-  background: var(--surface-strong);
-  box-shadow: none;
-}
-
-.dark .summary-file-card,
-.dark .summary-file-empty {
-  background: color-mix(in srgb, var(--surface-strong) 78%, #000);
 }
 
 /* Lecture-to-summary linking */

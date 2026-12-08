@@ -1,13 +1,12 @@
 "use client";
 
-import { useEffect, useState, type CSSProperties } from "react";
-import { blockColor } from "@/lib/blockColors";
+import { useEffect, useState } from "react";
 import {
   DOWNLOAD_SEMESTERS, SUMMARY_DOWNLOADS_CHANGED_EVENT, downloadBlocksForSemester,
-  formatFileSize, formatUploadDate, getSummaryBlock, loadAnkiDownloads, triggerSummaryDownload, type SummaryDownload
+  getSummaryBlock, loadAnkiDownloads, type SummaryDownload
 } from "@/lib/summaryDownloads";
 import { legacySemesterId, normalizedBlockId, selectedBlockIds } from "@/lib/studyProgram";
-import { AtlasIcon } from "./AtlasIcon";
+import { DownloadCard } from "./DownloadCard";
 import { DownloadSections } from "./DownloadSections";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 
@@ -80,62 +79,14 @@ export function AnkiDownloads() {
               <p className="eyebrow">{semester.id}</p>
               <h2 className="text-2xl font-black" id={semester.id}>{semester.title}</h2>
             </div>
-            <div className="summary-download-grid">
-              {downloadBlocksForSemester(semester.id).map((block) => {
-                const blockDecks = items.filter((deck) => deck.blockId === block.id);
-                if (!blockDecks.length) return null;
-                return (
-                  <section className="summary-block-card" key={block.id} style={{ "--download-accent": blockColor(block.canonicalBlockId || block.title) } as CSSProperties}>
-                    <div className="summary-block-card-head">
-                      <span className="summary-block-icon" aria-hidden="true"><AtlasIcon name="layers" /></span>
-                      <div className="min-w-0">
-                        <h3>{block.title}</h3>
-                        {block.subtitle && <p>{block.subtitle}</p>}
-                      </div>
-                    </div>
-                    <div className="summary-file-list">
-                      {blockDecks.map((deck) => <DeckFile deck={deck} key={deck.id} />)}
-                    </div>
-                  </section>
-                );
-              })}
+            <div className="catalog-card-grid">
+              {downloadBlocksForSemester(semester.id).flatMap((block) => items
+                .filter((deck) => deck.blockId === block.id)
+                .map((deck) => <DownloadCard block={block} file={deck} icon="layers" key={deck.id} />))}
             </div>
           </section>
         );
       })}
     </main>
-  );
-}
-
-function DeckFile({ deck }: { deck: SummaryDownload }) {
-  const [progress, setProgress] = useState<number | null>(null);
-  const [error, setError] = useState("");
-
-  async function download() {
-    setError("");
-    setProgress(0);
-    try {
-      await triggerSummaryDownload(deck, (fraction) => setProgress(Math.round(fraction * 100)));
-    } catch {
-      setError("Der Stapel konnte nicht vollständig geladen werden. Bitte versuche es erneut.");
-    } finally {
-      setProgress(null);
-    }
-  }
-
-  return (
-    <article className="anki-file">
-      <h4 className="font-bold">{deck.title}</h4>
-      {deck.description && <p className="summary-file-description">{deck.description}</p>}
-      <p className="anki-file-meta">
-        {[deck.version, "APKG", formatFileSize(deck.fileSize), formatUploadDate(deck.uploadDate)].filter(Boolean).join(" · ")}
-      </p>
-      <button className="summary-file-button" type="button" disabled={progress !== null} onClick={download}
-        aria-label={`${deck.blockTitle}, ${deck.title} herunterladen`}>
-        <AtlasIcon name="download" />
-        <span>{progress === null ? "Stapel herunterladen" : `Lädt … ${progress} %`}</span>
-      </button>
-      {error && <p className="mt-2 text-sm" role="alert">{error}</p>}
-    </article>
   );
 }
