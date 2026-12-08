@@ -12,7 +12,7 @@ import { DownloadSections } from "./DownloadSections";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 
 export function AnkiDownloads() {
-  const { hydrated, settings } = useUserStudyContext();
+  const { hydrated, contentSettings: settings } = useUserStudyContext();
   const [decks, setDecks] = useState<SummaryDownload[] | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
