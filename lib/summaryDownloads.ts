@@ -285,13 +285,18 @@ export function formatUploadDate(value: string): string {
   return date.toLocaleDateString("de-CH", { day: "2-digit", month: "2-digit", year: "numeric" });
 }
 
-export function validateSummaryFile(file: File): string | null {
+export function validateSummaryFile(file: File, kind: "document" | "anki" = "document"): string | null {
   if (!file) return "Bitte wähle eine Datei aus.";
   if (file.size > MAX_SUMMARY_FILE_SIZE) {
     return `Die Datei ist zu gross. Maximal erlaubt sind ${formatFileSize(MAX_SUMMARY_FILE_SIZE)}.`;
   }
 
   const extension = file.name.split(".").pop()?.toLowerCase() || "";
+  if (kind === "anki") {
+    if (extension !== "apkg" || !file.size) return "Bitte wähle ein Anki-Paket (.apkg) mit Inhalt aus.";
+    return null;
+  }
+  if (extension === "apkg") return "Anki-Pakete gehören in den Bereich Anki-Stapel.";
   if (!ALLOWED_EXTENSIONS.has(extension) && !ALLOWED_TYPES.has(file.type)) {
     return "Dieser Dateityp wird für Downloads nicht unterstützt.";
   }
@@ -310,7 +315,16 @@ export function fileToDataUrl(file: File): Promise<string> {
 
 export async function loadSummaryDownloads(): Promise<SummaryDownload[]> {
   const downloads = await loadAllDownloads();
-  return downloads.filter((item) => !isAltfragenDocument(item));
+  return downloads.filter((item) => !isAltfragenDocument(item) && !isAnkiPackage(item));
+}
+
+function isAnkiPackage(download: Pick<SummaryDownload, "fileName">): boolean {
+  return /\.apkg$/i.test(download.fileName);
+}
+
+export async function loadAnkiDownloads(): Promise<SummaryDownload[]> {
+  const downloads = await loadCloudDownloads("&file_name=ilike.*.apkg&block_id=not.like.altfragen-*");
+  return downloads.filter((item) => !isAltfragenDocument(item) && isAnkiPackage(item));
 }
 
 export async function loadAltfragenDocuments(): Promise<AltfragenDocument[]> {
@@ -318,13 +332,17 @@ export async function loadAltfragenDocuments(): Promise<AltfragenDocument[]> {
   return downloads.filter(isAltfragenDocument);
 }
 
+async function loadCloudDownloads(filter = ""): Promise<SummaryDownload[]> {
+  const rows = await restRequest<SummaryDownloadRow[]>(
+    "summary_downloads?select=id,title,semester,block_id,block_title,description,version,file_name,file_type,file_size,upload_date,copyright_owner,file_path,download_url,created_at,updated_at&order=semester.asc,block_id.asc,created_at.desc" + filter
+  );
+  return sortSummaryDownloads(rows.map(fromRow));
+}
+
 async function loadAllDownloads(): Promise<SummaryDownload[]> {
   if (isSupabaseConfigured()) {
     try {
-      const rows = await restRequest<SummaryDownloadRow[]>(
-        "summary_downloads?select=id,title,semester,block_id,block_title,description,version,file_name,file_type,file_size,upload_date,copyright_owner,file_path,download_url,created_at,updated_at&order=semester.asc,block_id.asc,created_at.desc"
-      );
-      return sortSummaryDownloads(rows.map(fromRow));
+      return await loadCloudDownloads();
     } catch {
       return readLocalDownloads();
     }
@@ -364,6 +382,7 @@ export async function saveSummaryDownload(download: SummaryDownload): Promise<Su
     }
   }
 
+  if (isAnkiPackage(normalized)) throw new Error("Zum Veröffentlichen eines Anki-Stapels ist ein Supabase-Admin-Konto erforderlich.");
   const items = readLocalDownloads();
   const existingIndex = items.findIndex((item) => item.id === normalized.id);
   const next = existingIndex >= 0
@@ -381,7 +400,7 @@ export async function saveAltfragenDocument(document: AltfragenDocument): Promis
   return saveSummaryDownload(document);
 }
 
-export async function deleteSummaryDownload(id: string): Promise<void> {
+export async function deleteSummaryDownload(id: string, cloudOnly = false): Promise<void> {
   if (isSupabaseConfigured()) {
     const profile = await getCurrentProfile().catch(() => null);
     if (profile?.role === "admin") {
@@ -395,12 +414,13 @@ export async function deleteSummaryDownload(id: string): Promise<void> {
     }
   }
 
+  if (cloudOnly) throw new Error("Zum Entfernen eines veröffentlichten Stapels ist ein Supabase-Admin-Konto erforderlich.");
   writeLocalDownloads(readLocalDownloads().filter((item) => item.id !== id));
   notifyDownloadsChanged();
 }
 
-export async function triggerSummaryDownload(summary: SummaryDownload): Promise<void> {
-  const complete = summary.fileData ? summary : await loadSummaryDownloadFile(summary.id);
+export async function triggerSummaryDownload(summary: SummaryDownload, onProgress?: (fraction: number) => void): Promise<void> {
+  const complete = summary.fileData || summary.filePath || summary.downloadUrl ? summary : await loadSummaryDownloadFile(summary.id);
   if (!complete?.fileData && !complete?.downloadUrl && !complete?.filePath) {
     throw new Error("Download ist nicht verfügbar.");
   }
@@ -408,7 +428,9 @@ export async function triggerSummaryDownload(summary: SummaryDownload): Promise<
   const link = document.createElement("a");
   const chunkManifest = decodeChunkManifest(complete.filePath);
   if (chunkManifest) {
-    link.href = await createChunkDownloadUrl(chunkManifest);
+    link.href = await createChunkDownloadUrl(chunkManifest, onProgress);
+  } else if (isAnkiPackage(complete) && complete.filePath) {
+    link.href = publicStorageUrl(STORAGE_BUCKET, complete.filePath) + "?download=" + encodeURIComponent(complete.fileName);
   } else {
     link.href = complete.fileData || complete.downloadUrl || (complete.filePath ? publicStorageUrl(STORAGE_BUCKET, complete.filePath) : "");
   }
@@ -465,7 +487,7 @@ export async function uploadSummaryFileToStorage(file: File, summaryId: string):
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 70) || "zusammenfassung";
-  const filePath = `${summaryId}/${safeName}-${Date.now()}.${extension}`;
+  const filePath = `${summaryId}/${safeName}-${crypto.randomUUID()}.${extension}`;
 
   if (file.size > STORAGE_CHUNK_SIZE) {
     const parts = await uploadSummaryFileInChunks(file, summaryId, safeName, extension);
@@ -632,7 +654,7 @@ async function deleteSummaryStorageObject(filePath: string): Promise<void> {
 async function uploadSummaryFileInChunks(file: File, summaryId: string, safeName: string, extension: string): Promise<string[]> {
   const uploadedParts: string[] = [];
   const totalChunks = Math.ceil(file.size / STORAGE_CHUNK_SIZE);
-  const stamp = Date.now();
+  const stamp = crypto.randomUUID();
 
   try {
     for (let index = 0; index < totalChunks; index += 1) {
@@ -669,14 +691,22 @@ async function deleteSummaryStorageParts(parts: string[]): Promise<void> {
   });
 }
 
-async function createChunkDownloadUrl(manifest: ChunkManifest): Promise<string> {
-  const blobs = await Promise.all(manifest.parts.map(async (partPath) => {
-    const response = await fetch(publicStorageUrl(STORAGE_BUCKET, partPath));
-    if (!response.ok) throw new Error("Ein Dateiteil konnte nicht geladen werden.");
-    return response.blob();
-  }));
-
-  return URL.createObjectURL(new Blob(blobs, { type: manifest.fileType || "application/octet-stream" }));
+async function createChunkDownloadUrl(manifest: ChunkManifest, onProgress?: (fraction: number) => void): Promise<string> {
+  const blobs: Blob[] = [];
+  let received = 0;
+  for (let start = 0; start < manifest.parts.length; start += 4) {
+    const batch = await Promise.all(manifest.parts.slice(start, start + 4).map(async (partPath) => {
+      const response = await fetch(publicStorageUrl(STORAGE_BUCKET, partPath));
+      if (!response.ok) throw new Error("Ein Dateiteil konnte nicht geladen werden. Bitte versuche es erneut.");
+      return response.blob();
+    }));
+    blobs.push(...batch);
+    received += batch.reduce((bytes, part) => bytes + part.size, 0);
+    if (manifest.fileSize > 0) onProgress?.(Math.min(received / manifest.fileSize, 1));
+  }
+  const file = new Blob(blobs, { type: manifest.fileType || "application/octet-stream" });
+  if (file.size !== manifest.fileSize) throw new Error("Der Download ist unvollständig. Bitte versuche es erneut.");
+  return URL.createObjectURL(file);
 }
 
 function encodeChunkManifest(manifest: ChunkManifest): string {

@@ -1615,3 +1615,51 @@ a.dashboard-study-row:active {
       max(.5rem, env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left));
   }
 }
+
+.download-sections {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 24px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--control);
+}
+
+.download-sections a {
+  display: inline-flex;
+  min-height: 40px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  padding: 0 14px;
+  color: var(--muted);
+  font-size: .875rem;
+  font-weight: 650;
+}
+
+.download-sections a[aria-current="page"] {
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-card);
+  color: var(--text);
+}
+
+.anki-file {
+  padding: 12px 0 2px;
+  border-top: 1px solid var(--line);
+}
+
+.anki-file-meta {
+  margin: 5px 0 12px;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.anki-file .summary-file-button { min-height: 44px; }
+
+@media (max-width: 600px) {
+  .anki-file .summary-file-button { width: 100%; }
+}

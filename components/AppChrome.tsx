@@ -173,6 +173,7 @@ function topbarLabel(pathname: string, isAltfragenContext: boolean): string {
   }
   if (pathname.startsWith("/train")) return "Trainieren";
   if (pathname.startsWith("/progress")) return "Lernfortschritt";
+  if (pathname === "/downloads/anki") return "Anki-Stapel";
   if (pathname.startsWith("/downloads")) return "Zusammenfassungen";
   if (pathname.startsWith("/altfragen")) return "Altfragen";
   if (pathname.startsWith("/settings")) return "Einstellungen";

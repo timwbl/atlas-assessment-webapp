@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { AtlasIcon } from "@/components/AtlasIcon";
@@ -33,7 +34,7 @@ const PUBLIC_PATHS = [
 
 export function AtlasAccountGate({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  const isPublicPath = PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
+  const isPublicPath = pathname === "/downloads/anki" || PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   const [checked, setChecked] = useState(false);
   const [user, setUser] = useState<CloudUser | null>(null);
 
@@ -163,6 +164,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
             </div>
             <button className="btn-primary account-gate-main-action" onClick={() => showMode("signup")} type="button">Account erstellen</button>
             <button className="btn-secondary account-gate-main-action" onClick={() => showMode("signin")} type="button">Anmelden</button>
+            <Link className="auth-text-button mt-3 inline-block" href="/downloads/anki">Anki-Stapel ohne Anmeldung herunterladen</Link>
           </div>
         ) : mode === "check-email" ? (
           <div className="account-gate-confirmation">

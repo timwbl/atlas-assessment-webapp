@@ -53,6 +53,8 @@ Der Tab `Zusammenfassungen` zeigt Block-Zusammenfassungen nach `HS2025` und `FS2
 
 Ohne Supabase werden Uploads lokal im Browser gespeichert. Für eine öffentlich geteilte Netlify-Seite solltest du Supabase konfigurieren und das aktuelle `supabase/schema.sql` ausführen. Dann speichert die App Dateien bis 300 MB in einem öffentlichen Supabase-Storage-Bucket `summary-downloads` und nur die Metadaten in der Tabelle `summary_downloads`. Grosse Dateien werden automatisch in kleine Storage-Teile zerlegt und beim Download wieder zusammengesetzt, damit das Bucket-Limit nicht mehr blockiert.
 
+Unter `/downloads/anki` sind veröffentlichte Anki-Pakete auch für Gäste verfügbar. ATLAS schlägt Stapel für das gewählte Fachsemester und die Prüfungsauswahl vor. Mit «Alle Stapel» lässt sich das gesamte Angebot öffnen. Supabase-Admins veröffentlichen oder ersetzen .apkg-Dateien unter «Dateien verwalten → Anki-Stapel». Pakete nutzen denselben Bucket und dieselbe Metadatentabelle wie die übrigen Unterlagen.
+
 Beim Speichern wird `Copyright: Tim Weibel` verpflichtend in den App-Metadaten hinterlegt und im Downloadbereich angezeigt.
 
 ## Block-Empfehlungen

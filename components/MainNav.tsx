@@ -6,7 +6,7 @@ const items = [
   { href: "/assessments", icon: "book", label: "Übungen" },
   { href: "/train", icon: "play", label: "Trainieren" },
   { href: "/progress", icon: "chart", label: "Lernfortschritt" },
-  { href: "/downloads", icon: "folder", label: "Zusammenfassungen" },
+  { href: "/downloads", icon: "folder", label: "Unterlagen" },
   { href: "/altfragen", icon: "archive", label: "Altfragen" }
 ] as const;
 
@@ -18,6 +18,7 @@ type NavProps = {
 export function mainNavLocation({ pathname, isAltfragenContext }: NavProps): string {
   if (pathname.startsWith("/assessment/")) return isAltfragenContext ? "/altfragen" : "/assessments";
   if (pathname.startsWith("/blocks/")) return "/assessments";
+  if (pathname.startsWith("/downloads/")) return "/downloads";
   return pathname;
 }
 

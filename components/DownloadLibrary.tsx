@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { DownloadSections } from "./DownloadSections";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { blockColor } from "@/lib/blockColors";
@@ -152,6 +153,7 @@ export function DownloadLibrary() {
         </div>
       </header>
 
+      <DownloadSections active="summaries" />
       <section className="summary-control-card" aria-label="Zusammenfassungen filtern">
         <div className="summary-control-head">
           <div>

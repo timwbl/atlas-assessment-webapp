@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AdminAltfragenDocumentsManager } from "./AdminAltfragenDocumentsManager";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
@@ -13,6 +13,7 @@ import {
   formatFileSize,
   formatUploadDate,
   getSummaryBlock,
+  loadAnkiDownloads,
   loadSummaryDownloadFile,
   loadSummaryDownloads,
   MAX_SUMMARY_FILE_SIZE,
@@ -51,7 +52,7 @@ const emptyDraft = (): Draft => {
 };
 
 export function AdminDownloadsManager() {
-  const [area, setArea] = useState<"summaries" | "altfragen">("summaries");
+  const [area, setArea] = useState<"summaries" | "anki" | "altfragen">("summaries");
 
   return (
     <div className="grid gap-4">
@@ -60,24 +61,27 @@ export function AdminDownloadsManager() {
           <div className="eyebrow">Downloadbibliotheken</div>
           <h2 className="mt-1 text-2xl font-black">Dateien verwalten</h2>
           <p className="mt-2 text-sm text-[var(--muted)]">
-            Zusammenfassungen sind öffentlich. Altfragen-Dokumente erscheinen ausschliesslich im geschützten Altfragen-Bereich.
+            Anki-Stapel stehen auch Gästen zur Verfügung. Altfragen-Dokumente erscheinen im geschützten Altfragen-Bereich.
           </p>
         </div>
         <div className="study-filter-chips mt-4" aria-label="Downloadbereich auswählen">
           <button className={area === "summaries" ? "is-active" : ""} onClick={() => setArea("summaries")} type="button">
             Zusammenfassungen
           </button>
+          <button className={area === "anki" ? "is-active" : ""} onClick={() => setArea("anki")} type="button">
+            Anki-Stapel
+          </button>
           <button className={area === "altfragen" ? "is-active" : ""} onClick={() => setArea("altfragen")} type="button">
             Altfragen-Dokumente
           </button>
         </div>
       </section>
-      {area === "summaries" ? <SummaryDownloadsManager /> : <AdminAltfragenDocumentsManager />}
+      {area === "altfragen" ? <AdminAltfragenDocumentsManager /> : <SummaryDownloadsManager key={area} anki={area === "anki"} />}
     </div>
   );
 }
 
-function SummaryDownloadsManager() {
+function SummaryDownloadsManager({ anki }: { anki: boolean }) {
   const [downloads, setDownloads] = useState<SummaryDownload[]>([]);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft());
   const [editing, setEditing] = useState<SummaryDownload | null>(null);
@@ -88,6 +92,18 @@ function SummaryDownloadsManager() {
   const [query, setQuery] = useState("");
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setError("");
+    try {
+      setDownloads(await (anki ? loadAnkiDownloads() : loadSummaryDownloads()));
+    } catch (loadError) {
+      setError(loadError instanceof Error ? loadError.message : "Downloads konnten nicht geladen werden.");
+    } finally {
+      setLoading(false);
+    }
+  }, [anki]);
+
   useEffect(() => {
     void refresh();
 
@@ -97,7 +113,7 @@ function SummaryDownloadsManager() {
 
     window.addEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, onChange);
     return () => window.removeEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, onChange);
-  }, []);
+  }, [refresh]);
 
   const blockOptions = useMemo(() => downloadBlocksForSemester(draft.semester), [draft.semester]);
   const filteredDownloads = useMemo(() => {
@@ -110,18 +126,6 @@ function SummaryDownloadsManager() {
       semesterTitle(item.semester)
     ].join(" ").toLowerCase().includes(needle));
   }, [downloads, query]);
-
-  async function refresh() {
-    setLoading(true);
-    setError("");
-    try {
-      setDownloads(await loadSummaryDownloads());
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Downloads konnten nicht geladen werden.");
-    } finally {
-      setLoading(false);
-    }
-  }
 
   function resetForm() {
     setDraft(emptyDraft());
@@ -167,7 +171,7 @@ function SummaryDownloadsManager() {
       let fileSize = editing?.fileSize || 0;
 
       if (draft.file) {
-        const fileError = validateSummaryFile(draft.file);
+        const fileError = validateSummaryFile(draft.file, anki ? "anki" : "document");
         if (fileError) throw new Error(fileError);
         fileName = draft.file.name;
         fileType = draft.file.type || "application/octet-stream";
@@ -177,6 +181,8 @@ function SummaryDownloadsManager() {
           filePath = uploaded.filePath;
           downloadUrl = uploaded.downloadUrl;
           fileData = undefined;
+        } else if (anki) {
+          throw new Error("Bitte melde dich mit deinem Supabase-Admin-Konto an, um den Stapel zu veröffentlichen.");
         } else {
           fileData = await fileToDataUrl(draft.file);
           filePath = undefined;
@@ -205,7 +211,7 @@ function SummaryDownloadsManager() {
         fileName,
         fileType,
         fileSize,
-        uploadDate: editing?.uploadDate || now,
+        uploadDate: anki && draft.file ? now : editing?.uploadDate || now,
         copyrightOwner: COPYRIGHT_OWNER,
         fileData,
         filePath,
@@ -217,7 +223,7 @@ function SummaryDownloadsManager() {
       await saveSummaryDownload(summary);
       await refresh();
       resetForm();
-      setMessage("Zusammenfassung gespeichert. © Tim Weibel wurde in den App-Metadaten hinterlegt.");
+      setMessage(anki ? "Anki-Stapel veröffentlicht." : "Zusammenfassung gespeichert. © Tim Weibel wurde in den App-Metadaten hinterlegt.");
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "Speichern fehlgeschlagen.");
     } finally {
@@ -229,7 +235,7 @@ function SummaryDownloadsManager() {
     if (!confirm(`"${item.title}" wirklich löschen?`)) return;
     setError("");
     try {
-      await deleteSummaryDownload(item.id);
+      await deleteSummaryDownload(item.id, anki);
       setDownloads((current) => current.filter((download) => download.id !== item.id));
       if (editing?.id === item.id) resetForm();
     } catch (removeError) {
@@ -242,17 +248,17 @@ function SummaryDownloadsManager() {
       <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="eyebrow">Admin Downloads</div>
-          <h2 className="mt-1 text-2xl font-black">Zusammenfassungen verwalten</h2>
+          <h2 className="mt-1 text-2xl font-black">{anki ? "Anki-Stapel verwalten" : "Zusammenfassungen verwalten"}</h2>
           <p className="mt-2 max-w-2xl text-sm text-[var(--muted)]">
-            Dateien werden Block-Zusammenfassungen zugeordnet, nicht einzelnen Vorlesungen. Speicher: {storageModeLabel()}
+            {anki ? "Ordne das Anki-Paket einem Fachsemester und Block zu." : storageModeLabel()}
           </p>
         </div>
-        <a className="btn-secondary inline-flex items-center" href="/downloads">Downloadbereich öffnen</a>
+        <a className="btn-secondary inline-flex items-center" href={anki ? "/downloads/anki" : "/downloads"}>Downloadbereich öffnen</a>
       </div>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
         <div className="rounded-[22px] border border-[var(--line)] bg-[var(--surface-strong)] p-4">
-          <h3 className="font-black">{editing ? "Zusammenfassung bearbeiten" : "Neue Zusammenfassung"}</h3>
+          <h3 className="font-black">{anki ? (editing ? "Stapel bearbeiten" : "Neuer Stapel") : (editing ? "Zusammenfassung bearbeiten" : "Neue Zusammenfassung")}</h3>
           <div className="mt-4 grid gap-3">
             <label>
               <span className="eyebrow">Titel</span>
@@ -296,10 +302,10 @@ function SummaryDownloadsManager() {
                 ref={fileInputRef}
                 className="input mt-2 py-2"
                 type="file"
-                accept=".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.zip"
+                accept={anki ? ".apkg" : ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.md,.zip"}
                 onChange={(event) => setDraft({ ...draft, file: event.target.files?.[0] || null })}
               />
-              <span className="mt-2 block text-xs text-[var(--muted)]">Maximal {formatFileSize(MAX_SUMMARY_FILE_SIZE)}. Copyright wird als App-Metadatum erzwungen.</span>
+              <span className="mt-2 block text-xs text-[var(--muted)]">{anki && "Anki-Paket (.apkg). "}Maximal {formatFileSize(MAX_SUMMARY_FILE_SIZE)}.</span>
             </label>
 
             {error && <p className="rounded-2xl border border-red-300 bg-red-500/10 p-3 text-sm text-red-600">{error}</p>}
@@ -333,7 +339,7 @@ function SummaryDownloadsManager() {
               <div className="admin-loading" aria-label="Downloads werden geladen"><span /><span /><span /></div>
             ) : filteredDownloads.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--line)] p-4 text-sm text-[var(--muted)]">
-                {downloads.length ? "Keine passenden Zusammenfassungen gefunden." : "Noch keine Zusammenfassungen hochgeladen."}
+                {downloads.length ? "Keine passenden Dateien gefunden." : "Noch keine Dateien hochgeladen."}
               </div>
             ) : (
               filteredDownloads.map((item) => (
