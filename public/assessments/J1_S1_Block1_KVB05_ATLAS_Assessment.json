@@ -94,8 +94,8 @@
     {
       "id": "j1_s1_b1_kvb05_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -191,12 +191,12 @@
           "id": "D"
         },
         {
-          "text": "Die Kernhülle muss bei jedem Import vollständig zerfallen.",
+          "text": "Die NLS hebt die Grössenselektivität der Kernpore für alle Proteine im Cytosol gleichzeitig auf.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der rezeptorvermittelte Import kann bei intakter Kernhülle erfolgen. B: Klassischer Kernimport erfolgt durch Kernporen und nicht wie ER-Translokation. C: Intakte Proteine werden rezeptorvermittelt transportiert. D: Zielsignale können die Lokalisation eines Proteins verändern. E: Kernporen ermöglichen selektiven Transport. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "A: Der rezeptorvermittelte Import kann bei intakter Kernhülle erfolgen. B: Klassischer Kernimport erfolgt durch Kernporen und nicht wie ER-Translokation. C: Intakte Proteine werden rezeptorvermittelt transportiert. D: Zielsignale können die Lokalisation eines Proteins verändern. E: Die NLS adressiert die markierte Fracht über passende Importrezeptoren; sie macht die Kernpore nicht allgemein für alle Proteine frei durchlässig. Quelle: Originalunterlagen, PDF-S. 6–7.",
       "trap": "",
       "tags": [
         "J1",
@@ -219,7 +219,7 @@
           "A": "Der rezeptorvermittelte Import kann bei intakter Kernhülle erfolgen.",
           "B": "Klassischer Kernimport erfolgt durch Kernporen und nicht wie ER-Translokation.",
           "C": "Intakte Proteine werden rezeptorvermittelt transportiert.",
-          "E": "Kernporen ermöglichen selektiven Transport."
+          "E": "Die NLS adressiert die markierte Fracht über passende Importrezeptoren; sie macht die Kernpore nicht allgemein für alle Proteine frei durchlässig."
         }
       }
     },
@@ -252,7 +252,7 @@
           "id": "C"
         },
         {
-          "text": "Es hydrolysiert GTP wie ein GAP.",
+          "text": "Es verknüpft GTP kovalent mit dem G-Protein und hält den Schalter dadurch dauerhaft aktiv.",
           "correct": false,
           "id": "D"
         },
@@ -262,7 +262,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: GEFs fördern gerade den Nukleotidaustausch. B: Die Hydrolyse wird durch GAPs gefördert. C: Der GEF-Mechanismus ist Austausch, nicht diese direkte Phosphorylierung. D: GAPs fördern die abschaltende Hydrolyse. E: GTP-Beladung entspricht bei diesem Schalter der aktiven Form. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "A: GEFs fördern gerade den Nukleotidaustausch. B: Die Hydrolyse wird durch GAPs gefördert. C: Der GEF-Mechanismus ist Austausch, nicht diese direkte Phosphorylierung. D: GEFs fördern die Freisetzung von GDP und den anschliessenden nichtkovalenten Austausch gegen GTP; eine dauerhafte kovalente GTP-Verknüpfung gehört nicht zu diesem Mechanismus. E: GTP-Beladung entspricht bei diesem Schalter der aktiven Form. Quelle: Originalunterlagen, PDF-S. 8.",
       "trap": "",
       "tags": [
         "J1",
@@ -285,7 +285,7 @@
           "A": "GEFs fördern gerade den Nukleotidaustausch.",
           "B": "Die Hydrolyse wird durch GAPs gefördert.",
           "C": "Der GEF-Mechanismus ist Austausch, nicht diese direkte Phosphorylierung.",
-          "D": "GAPs fördern die abschaltende Hydrolyse."
+          "D": "GEFs fördern die Freisetzung von GDP und den anschliessenden nichtkovalenten Austausch gegen GTP; eine dauerhafte kovalente GTP-Verknüpfung gehört nicht zu diesem Mechanismus."
         }
       }
     },
@@ -432,35 +432,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVB05",
-      "stem": "Welche Abfolge passt zum cotranslationalen Import eines sekretorischen Proteins?",
+      "stem": "Ein Defekt verhindert spezifisch die Bindung des SRP an den ER-membranständigen SRP-Rezeptor. Welcher im Schema dargestellte Schritt fällt dadurch unmittelbar aus?",
       "options": [
         {
-          "text": "SRP erkennt das entstehende ER-Signal, vermittelt Andocken und die Kette wird durch einen Translokator weiter synthetisiert.",
+          "text": "Das Andocken des Ribosom–mRNA–Polypeptid-Komplexes an die ER-Membran.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Das Protein muss zunächst vollständig im Cytosol falten, bevor SRP das verdeckte Signal erkennen kann.",
+          "text": "Die Bindung des SRP an die bereits aus dem Ribosom herausragende ER-Signalsequenz.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "SRP entfernt die Signalsequenz noch vor deren Erkennung durch den ER-Rezeptor.",
+          "text": "Die Spaltung der Signalsequenz durch eine Signalpeptidase im ER-Lumen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein freies Ribosom muss dauerhaft seine mRNA abgeben, bevor die Kette ins ER gelangen kann.",
+          "text": "Die initiale Bildung der Peptidkette an einem cytosolischen Ribosom.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das ER-Signal wird ausschliesslich von Exportinen im Kern erkannt.",
+          "text": "Die spätere Abspaltung einer Vesikelhülle vor der Golgi-Fusion.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Transport ist mit der laufenden Translation gekoppelt. B: SRP erkennt die entstehende Signalsequenz cotranslational. C: Erkennung und Andocken gehen der gegebenenfalls späteren Signalspaltung voraus. D: Ribosom, mRNA und naszierende Kette werden mit dem Translokationssystem gekoppelt. E: SRP ist der hier relevante Erkennungsfaktor. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "A: Im gezeigten SRP-abhängigen Weg vermittelt die Bindung an den SRP-Rezeptor das Andocken des Komplexes und seine Übergabe an den Translokationskanal. B: Diese Erkennung liegt vor dem Andocken und wird durch einen spezifischen Defekt der SRP-Rezeptor-Bindung nicht unmittelbar aufgehoben. C: Die Signalspaltung ist ein nachgeschalteter Schritt. Der unmittelbare Defekt betrifft das Andocken; fehlender Import kann die spätere Spaltung sekundär verhindern. D: Die Synthese beginnt bereits vor der SRP-Rezeptor-Interaktion im Cytosol und kann bis zur Signalexposition erfolgen. E: Vesikelentmantelung gehört zum späteren vesikulären Transport und ist keine unmittelbare Funktion des SRP-Rezeptors. Quelle: Originalunterlagen, PDF-S. 13,15–16.",
       "trap": "",
       "tags": [
         "J1",
@@ -478,20 +478,27 @@
       "questionGoal": "SRP",
       "structuredExplanation": {
         "coreIdea": "SRP",
-        "correctReasoning": "Der Transport ist mit der laufenden Translation gekoppelt.",
+        "correctReasoning": "Im gezeigten SRP-abhängigen Weg vermittelt die Bindung an den SRP-Rezeptor das Andocken des Komplexes und seine Übergabe an den Translokationskanal.",
         "wrongAnswerExplanations": {
-          "B": "SRP erkennt die entstehende Signalsequenz cotranslational.",
-          "C": "Erkennung und Andocken gehen der gegebenenfalls späteren Signalspaltung voraus.",
-          "D": "Ribosom, mRNA und naszierende Kette werden mit dem Translokationssystem gekoppelt.",
-          "E": "SRP ist der hier relevante Erkennungsfaktor."
+          "B": "Diese Erkennung liegt vor dem Andocken und wird durch einen spezifischen Defekt der SRP-Rezeptor-Bindung nicht unmittelbar aufgehoben.",
+          "C": "Die Signalspaltung ist ein nachgeschalteter Schritt. Der unmittelbare Defekt betrifft das Andocken; fehlender Import kann die spätere Spaltung sekundär verhindern.",
+          "D": "Die Synthese beginnt bereits vor der SRP-Rezeptor-Interaktion im Cytosol und kann bis zur Signalexposition erfolgen.",
+          "E": "Vesikelentmantelung gehört zum späteren vesikulären Transport und ist keine unmittelbare Funktion des SRP-Rezeptors."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2025-b1-kvb05-srp.png",
+          "alt": "Originalskizze eines Ribosom–SRP-Komplexes am SRP-Rezeptor und Translokationskanal der ER-Membran",
+          "caption": "Originalabbildung aus Müller-Esterl, Biochemie (2004); Kukulski, KVB05 HS2025, PDF-S. 13, Ausschnitt des ER-Imports."
+        }
+      ]
     },
     {
       "id": "j1_s1_b1_kvb05_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -688,8 +695,8 @@
     {
       "id": "j1_s1_b1_kvb05_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -820,8 +827,8 @@
     {
       "id": "j1_s1_b1_kvb05_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -831,8 +838,8 @@
       "stem": "Eine neu synthetisierte Proteinkette wird gefaltet und modifiziert. Welche Aussagen stimmen?",
       "options": [
         {
-          "text": "Chaperone ersetzen die Sequenzinformation durch eine beliebige neue Proteinstruktur.",
-          "correct": false,
+          "text": "Chaperone können die Faltung unterstützen, ohne die Aminosäuresequenz zu verändern.",
+          "correct": true,
           "id": "A"
         },
         {
@@ -851,7 +858,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Sie erleichtern Faltung, legen aber keine neue Primärstruktur fest. B: Dies vermindert unerwünschte intermolekulare Kontakte. C: Lipidanker und Zucker können funktionelle Modifikationen sein. D: Dies wird als cotranslationale Faltung bezeichnet. Quelle: Originalunterlagen, PDF-S. 3–5.",
+      "explanation": "A: Sie erleichtern das Erreichen einer geeigneten Faltung und vermindern Aggregation; die Primärsequenz wird dadurch nicht ersetzt. B: Dies vermindert unerwünschte intermolekulare Kontakte. C: Lipidanker und Zucker können funktionelle Modifikationen sein. D: Dies wird als cotranslationale Faltung bezeichnet. Quelle: Originalunterlagen, PDF-S. 3–5.",
       "trap": "",
       "tags": [
         "J1",
@@ -869,9 +876,9 @@
       "questionGoal": "Faltung und Modifikation",
       "structuredExplanation": {
         "coreIdea": "Faltung und Modifikation",
-        "correctReasoning": "Dies vermindert unerwünschte intermolekulare Kontakte. Dies wird als cotranslationale Faltung bezeichnet.",
+        "correctReasoning": "Sie erleichtern das Erreichen einer geeigneten Faltung und vermindern Aggregation; die Primärsequenz wird dadurch nicht ersetzt. Dies vermindert unerwünschte intermolekulare Kontakte. Dies wird als cotranslationale Faltung bezeichnet.",
         "wrongAnswerExplanations": {
-          "A": "Sie erleichtern Faltung, legen aber keine neue Primärstruktur fest.",
+          "A": "Sie erleichtern das Erreichen einer geeigneten Faltung und vermindern Aggregation; die Primärsequenz wird dadurch nicht ersetzt.",
           "B": "Dies vermindert unerwünschte intermolekulare Kontakte.",
           "C": "Lipidanker und Zucker können funktionelle Modifikationen sein.",
           "D": "Dies wird als cotranslationale Faltung bezeichnet."
@@ -897,8 +904,8 @@
           "id": "A"
         },
         {
-          "text": "Kernporentransport und Vesikeltransport sind verschiedene Mechanismen.",
-          "correct": true,
+          "text": "Rezeptorvermittelter Kernimport erfolgt im üblichen sekretorischen Vesikelverkehr.",
+          "correct": false,
           "id": "B"
         },
         {
@@ -912,7 +919,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Ihr Proteinimport erfolgt hauptsächlich anders. B: Sie nutzen unterschiedliche Strukturen. C: Ihr Ziel wird durch geeignete Sequenzen bestimmt. D: Nicht alle Zielsignale werden entfernt. Quelle: Originalunterlagen, PDF-S. 6–12.",
+      "explanation": "A: Ihr Proteinimport erfolgt hauptsächlich anders. B: Kernimport nutzt Kernporen und Importrezeptoren. Der ER-Golgi-Vesikelverkehr ist ein anderer Transportmechanismus. C: Ihr Ziel wird durch geeignete Sequenzen bestimmt. D: Nicht alle Zielsignale werden entfernt. Quelle: Originalunterlagen, PDF-S. 6–12.",
       "trap": "",
       "tags": [
         "J1",
@@ -930,10 +937,10 @@
       "questionGoal": "Transportmechanismen",
       "structuredExplanation": {
         "coreIdea": "Transportmechanismen",
-        "correctReasoning": "Sie nutzen unterschiedliche Strukturen. Ihr Ziel wird durch geeignete Sequenzen bestimmt.",
+        "correctReasoning": "Ihr Ziel wird durch geeignete Sequenzen bestimmt.",
         "wrongAnswerExplanations": {
           "A": "Ihr Proteinimport erfolgt hauptsächlich anders.",
-          "B": "Sie nutzen unterschiedliche Strukturen.",
+          "B": "Kernimport nutzt Kernporen und Importrezeptoren. Der ER-Golgi-Vesikelverkehr ist ein anderer Transportmechanismus.",
           "C": "Ihr Ziel wird durch geeignete Sequenzen bestimmt.",
           "D": "Nicht alle Zielsignale werden entfernt."
         }
@@ -1090,12 +1097,12 @@
           "id": "C"
         },
         {
-          "text": "N-Glykosylierung beginnt grundsätzlich erst nach der Ankunft im trans-Golgi.",
-          "correct": false,
+          "text": "Die typische N-Glykosylierung sekretorischer Proteine beginnt im ER und kann im Golgi weiterverarbeitet werden.",
+          "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Fracht muss beim Transport nicht durch die Lipidschicht treten. B: Die Topologie wird im Allgemeinen erhalten. C: Hier werden verschiedene Zielwege organisiert. D: Sie beginnt im ER und wird später weiter modifiziert. Quelle: Originalunterlagen, PDF-S. 14–16.",
+      "explanation": "A: Fracht muss beim Transport nicht durch die Lipidschicht treten. B: Die Topologie wird im Allgemeinen erhalten. C: Hier werden verschiedene Zielwege organisiert. D: Der N-verknüpfte Zucker wird im ER übertragen; anschliessend folgen unter anderem im Golgi weitere Modifikationen. Quelle: Originalunterlagen, PDF-S. 14–16.",
       "trap": "",
       "tags": [
         "J1",
@@ -1113,20 +1120,20 @@
       "questionGoal": "Sortierung und Topologie",
       "structuredExplanation": {
         "coreIdea": "Sortierung und Topologie",
-        "correctReasoning": "Fracht muss beim Transport nicht durch die Lipidschicht treten. Hier werden verschiedene Zielwege organisiert.",
+        "correctReasoning": "Fracht muss beim Transport nicht durch die Lipidschicht treten. Hier werden verschiedene Zielwege organisiert. Der N-verknüpfte Zucker wird im ER übertragen; anschliessend folgen unter anderem im Golgi weitere Modifikationen.",
         "wrongAnswerExplanations": {
           "A": "Fracht muss beim Transport nicht durch die Lipidschicht treten.",
           "B": "Die Topologie wird im Allgemeinen erhalten.",
           "C": "Hier werden verschiedene Zielwege organisiert.",
-          "D": "Sie beginnt im ER und wird später weiter modifiziert."
+          "D": "Der N-verknüpfte Zucker wird im ER übertragen; anschliessend folgen unter anderem im Golgi weitere Modifikationen."
         }
       }
     },
     {
       "id": "j1_s1_b1_kvb05_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1207,8 +1214,8 @@
           "id": "B"
         },
         {
-          "text": "E1, E2 und E3 wirken bei der Ubiquitinmarkierung zusammen.",
-          "correct": true,
+          "text": "E1, E2 und E3 sind die drei proteolytischen Untereinheiten des katalytischen Proteasomkerns.",
+          "correct": false,
           "id": "C"
         },
         {
@@ -1217,7 +1224,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Das regulierte Einfädeln ist energieabhängig. B: Ganze Organellen werden eher durch Autophagie abgebaut. C: Die Enzymkaskade vermittelt die kovalente Markierung. D: Ubiquitinierungen können weitere Signalfunktionen besitzen. Quelle: Originalunterlagen, PDF-S. 19–20.",
+      "explanation": "A: Das regulierte Einfädeln ist energieabhängig. B: Ganze Organellen werden eher durch Autophagie abgebaut. C: E1, E2 und E3 gehören zur Enzymkaskade der Ubiquitinierung. Sie markieren die Fracht und sind nicht die proteolytischen Untereinheiten des Proteasomkerns. D: Ubiquitinierungen können weitere Signalfunktionen besitzen. Quelle: Originalunterlagen, PDF-S. 19–20.",
       "trap": "",
       "tags": [
         "J1",
@@ -1235,11 +1242,11 @@
       "questionGoal": "Proteasom",
       "structuredExplanation": {
         "coreIdea": "Proteasom",
-        "correctReasoning": "Das regulierte Einfädeln ist energieabhängig. Die Enzymkaskade vermittelt die kovalente Markierung.",
+        "correctReasoning": "Das regulierte Einfädeln ist energieabhängig.",
         "wrongAnswerExplanations": {
           "A": "Das regulierte Einfädeln ist energieabhängig.",
           "B": "Ganze Organellen werden eher durch Autophagie abgebaut.",
-          "C": "Die Enzymkaskade vermittelt die kovalente Markierung.",
+          "C": "E1, E2 und E3 gehören zur Enzymkaskade der Ubiquitinierung. Sie markieren die Fracht und sind nicht die proteolytischen Untereinheiten des Proteasomkerns.",
           "D": "Ubiquitinierungen können weitere Signalfunktionen besitzen."
         }
       }
@@ -1247,8 +1254,8 @@
     {
       "id": "j1_s1_b1_kvb05_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
