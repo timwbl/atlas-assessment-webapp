@@ -5,7 +5,7 @@
   "block": "J2 Block 2",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "KV9_Vorlesung Enzyme HS2026 ml.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 02.11.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Km wird nicht pauschal mit Kd gleichgesetzt; bei kooperativer Kinetik wird S0,5 verwendet. Kovalente Hemmung und mechanismusbasierte Inaktivierung sind getrennt. Pankreaslipase und Procolipase werden unterschieden.",
+  "sourceSummary": "Universität Bern, HS2026. Vorlesung KV9 Enzyme HS2026 ml.pdf. Erneute Revision vom 10.12.2026: alle 21 Folientexte, sämtliche 642 verfügbaren Untertitelabschnitte (00:00–47:49) und alle 20 Fragen mit sämtlichen Optionen und Vollerklärungen gelesen. Fünf offizielle Lernziele auf PDF-Seite 21 abgeglichen. Drei aktive Originalgrafiken: Energieprofil, ATP-/CTP-Regulation und kompetitive Enzymkinetik. Die Stoffklasse der Enzyme wird in der Aufnahme ausdrücklich als typische Prüfungsfrage bezeichnet; diese bisher nicht direkt geprüfte Grundlage ersetzt die zusätzliche Mutationstaschenfrage. Fachnahe Regulations- und Hemmungsmechanismen ersetzen sachfremde Ablenker. Die Rechenfrage gibt die Michaelis-Menten-Beziehung ausdrücklich vor und verlangt keine Herleitung. Bereits richtige Präzisierungen bleiben erhalten: Katalyse verändert nicht die Gleichgewichtskonstante; Km ist nicht generell Kd, kooperative Halbsättigung wird als S0,5 verstanden, kovalente Hemmung ist nicht automatisch mechanismusbasierte Inaktivierung und Procolipase ist von Lipase zu unterscheiden. Frage-/Optionskennungen, Typen und richtige Kodierungen erhalten. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -40,7 +40,7 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV09",
-      "stem": "Eine Reaktion erreicht mit einem Enzym viel schneller das Gleichgewicht. Die anfänglichen Substrat- und Produktkonzentrationen sind unverändert. Welche Erklärung trifft zu?",
+      "stem": "Im Originalprofil verbinden zwei Reaktionswege dieselben Ausgangs- und Endzustände. Mit Enzym wird das Gleichgewicht schneller erreicht. Welche Erklärung trifft zu?",
       "options": [
         {
           "text": "Das Enzym wird pro Umsatz verbraucht und liefert dadurch Reaktionsenergie.",
@@ -92,7 +92,14 @@
           "D": "Hin- und Rückreaktion werden beschleunigt; die Gleichgewichtslage bleibt bestehen.",
           "E": "Eine Änderung der Reaktionsgeschwindigkeit ist keine Änderung der freien Reaktionsenthalpie."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv09-reaktionsprofil.png",
+          "alt": "Originales Energieprofil mit rotem unkatalysiertem und grünem enzymkatalysiertem Reaktionsweg zwischen denselben Substrat- und Produktzuständen sowie unterschiedlichen Aktivierungsbarrieren.",
+          "caption": "Originalabbildung: KV09, PDF-Seite 3; unveränderter Ausschnitt der Vorlesungsfolie."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv09_q02",
@@ -157,8 +164,8 @@
     {
       "id": "j2_b2_kv09_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -168,7 +175,7 @@
       "stem": "Ein Enzym folgt der Michaelis-Menten-Gleichung. Bei einer Substratkonzentration von 2 mmol/L beträgt die Anfangsgeschwindigkeit die Hälfte von Vmax. Welcher Km ergibt sich?",
       "options": [
         {
-          "text": "Der Wert von Vmax in µmol/min",
+          "text": "8 mmol/L",
           "correct": false,
           "id": "A"
         },
@@ -193,7 +200,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Km hat die Dimension einer Konzentration, nicht einer Umsatzrate. B: Damit läge die Geschwindigkeit bei S = 2 mmol/L bereits bei 0,8 Vmax. C: Das wäre nicht die Konzentration, bei der hier die halbmaximale Geschwindigkeit gemessen wurde. D: Ein Km von 4 mmol/L ergäbe bei S = 2 mmol/L erst Vmax/3. E: Bei S = Km gilt v = Vmax/2. Quelle: Vorlesungsfolien, PDF-S. 5–6.",
+      "explanation": "A: Bei einer Substratkonzentration unterhalb eines Km von 8 mmol/L wäre die Geschwindigkeit noch kleiner als halbmaximal. Gesucht ist gerade die Substratkonzentration bei Vmax/2. B: Damit läge die Geschwindigkeit bei S = 2 mmol/L bereits bei 0,8 Vmax. C: Das wäre nicht die Konzentration, bei der hier die halbmaximale Geschwindigkeit gemessen wurde. D: Ein Km von 4 mmol/L ergäbe bei S = 2 mmol/L erst Vmax/3. E: Bei S = Km gilt v = Vmax/2. Quelle: Vorlesungsfolien, PDF-S. 5–6.",
       "trap": "",
       "tags": [
         "J2",
@@ -212,7 +219,7 @@
         "coreIdea": "Halbmaximale Geschwindigkeit",
         "correctReasoning": "Bei S = Km gilt v = Vmax/2.",
         "wrongAnswerExplanations": {
-          "A": "Km hat die Dimension einer Konzentration, nicht einer Umsatzrate.",
+          "A": "Bei einer Substratkonzentration unterhalb eines Km von 8 mmol/L wäre die Geschwindigkeit noch kleiner als halbmaximal. Gesucht ist gerade die Substratkonzentration bei Vmax/2.",
           "B": "Damit läge die Geschwindigkeit bei S = 2 mmol/L bereits bei 0,8 Vmax.",
           "C": "Das wäre nicht die Konzentration, bei der hier die halbmaximale Geschwindigkeit gemessen wurde.",
           "D": "Ein Km von 4 mmol/L ergäbe bei S = 2 mmol/L erst Vmax/3."
@@ -222,8 +229,8 @@
     {
       "id": "j2_b2_kv09_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -347,8 +354,8 @@
     {
       "id": "j2_b2_kv09_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -363,7 +370,7 @@
           "id": "A"
         },
         {
-          "text": "Eine proteolytische Spaltung aller neu gebildeten Enzyme zu inaktiven Fragmenten",
+          "text": "Eine reversible Phosphorylierung bereits vorhandener Enzymmoleküle",
           "correct": false,
           "id": "B"
         },
@@ -383,7 +390,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Diese erfordert keine erhöhte Transkription und erklärt die hier beschriebene Mengenänderung nicht. B: Ein solcher Abbau würde die Zahl aktiver Enzymmoleküle vermindern. C: Dies erklärt weder die Transkriptionszunahme noch die erhöhte Kapazität. D: Mehr Enzymmoleküle erhöhen die mögliche Gesamtrate, ohne die Eigenschaften jedes Moleküls ändern zu müssen. E: Sie würde bei gleichem Substratangebot die Rate eher vermindern. Quelle: Vorlesungsfolien, PDF-S. 8–9.",
+      "explanation": "A: Diese erfordert keine erhöhte Transkription und erklärt die hier beschriebene Mengenänderung nicht. B: Dies kann die Aktivität vorhandener Moleküle regulieren. Es erklärt aber nicht den beschriebenen Transkriptionsanstieg und die dadurch zunehmende Enzymmenge. C: Dies erklärt weder die Transkriptionszunahme noch die erhöhte Kapazität. D: Mehr Enzymmoleküle erhöhen die mögliche Gesamtrate, ohne die Eigenschaften jedes Moleküls ändern zu müssen. E: Sie würde bei gleichem Substratangebot die Rate eher vermindern. Quelle: Vorlesungsfolien, PDF-S. 8–9.",
       "trap": "",
       "tags": [
         "J2",
@@ -403,7 +410,7 @@
         "correctReasoning": "Mehr Enzymmoleküle erhöhen die mögliche Gesamtrate, ohne die Eigenschaften jedes Moleküls ändern zu müssen.",
         "wrongAnswerExplanations": {
           "A": "Diese erfordert keine erhöhte Transkription und erklärt die hier beschriebene Mengenänderung nicht.",
-          "B": "Ein solcher Abbau würde die Zahl aktiver Enzymmoleküle vermindern.",
+          "B": "Dies kann die Aktivität vorhandener Moleküle regulieren. Es erklärt aber nicht den beschriebenen Transkriptionsanstieg und die dadurch zunehmende Enzymmenge.",
           "C": "Dies erklärt weder die Transkriptionszunahme noch die erhöhte Kapazität.",
           "E": "Sie würde bei gleichem Substratangebot die Rate eher vermindern."
         }
@@ -545,7 +552,7 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV09",
-      "stem": "Bei der in der Vorlesung gezeigten Aspartat-Transcarbamoylase aktiviert ATP, während CTP hemmt. Welche Erklärung verknüpft diese Effekte am besten mit dem Stoffwechsel?",
+      "stem": "Im gezeigten ATCase-Modell verschiebt ATP die Originalkurve nach links, CTP nach rechts. Welche Erklärung verknüpft diese Effekte am besten mit dem Nukleotidstoffwechsel?",
       "options": [
         {
           "text": "ATP kann einen Bedarf an ausgeglichener Nukleotidbereitstellung signalisieren, während das Pyrimidin-Endprodukt CTP rückkoppelt.",
@@ -563,17 +570,17 @@
           "id": "C"
         },
         {
-          "text": "CTP muss am aktiven Zentrum zu ATP umgesetzt werden, damit die Hemmung entsteht.",
+          "text": "CTP wirkt im dargestellten Modell durch eine irreversible kovalente Blockade des Enzyms.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "ATP und CTP erhöhen beide die Transkription des Enzymgens innerhalb jedes einzelnen Umsatzes.",
+          "text": "ATP und CTP sind hier die umgesetzten Substrate im katalytischen Zentrum und steuern den Umsatz durch ihre Spaltung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Unterschiedliche allosterische Liganden koppeln die Aktivität an den Zustand der Nukleotidpools. B: Ein Effektor ändert die Enzymaktivität, nicht die thermodynamische Bilanz der Reaktion. C: Allosterische Aktivierung erfordert keine irreversible Zymogenspaltung. D: CTP wirkt hier als regulatorischer Effektor, nicht als ATP-Vorstufe im aktiven Zentrum. E: Die dargestellte allosterische Regulation wirkt auf vorhandene Enzymmoleküle. Quelle: Vorlesungsfolien, PDF-S. 11.",
+      "explanation": "A: Unterschiedliche allosterische Liganden koppeln die Aktivität an den Zustand der Nukleotidpools. B: Ein Effektor ändert die Enzymaktivität, nicht die thermodynamische Bilanz der Reaktion. C: Allosterische Aktivierung erfordert keine irreversible Zymogenspaltung. D: CTP ist hier ein allosterischer Effektor. Die gezeigte Regulation ist keine irreversible chemische Blockierung des aktiven Zentrums. E: Die beiden Nukleotide wirken im Modell an regulatorischen Bindungsstellen. Sie werden dabei nicht als die eigentlichen ATCase-Substrate im katalytischen Zentrum umgesetzt. Quelle: Vorlesungsfolien, PDF-S. 11.",
       "trap": "",
       "tags": [
         "J2",
@@ -594,16 +601,23 @@
         "wrongAnswerExplanations": {
           "B": "Ein Effektor ändert die Enzymaktivität, nicht die thermodynamische Bilanz der Reaktion.",
           "C": "Allosterische Aktivierung erfordert keine irreversible Zymogenspaltung.",
-          "D": "CTP wirkt hier als regulatorischer Effektor, nicht als ATP-Vorstufe im aktiven Zentrum.",
-          "E": "Die dargestellte allosterische Regulation wirkt auf vorhandene Enzymmoleküle."
+          "D": "CTP ist hier ein allosterischer Effektor. Die gezeigte Regulation ist keine irreversible chemische Blockierung des aktiven Zentrums.",
+          "E": "Die beiden Nukleotide wirken im Modell an regulatorischen Bindungsstellen. Sie werden dabei nicht als die eigentlichen ATCase-Substrate im katalytischen Zentrum umgesetzt."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv09-atcase-regulation.png",
+          "alt": "Originale Geschwindigkeitskurven des gezeigten ATCase-Modells mit ATP, ohne Effektor und mit CTP sowie Markierungen der Halbsättigung.",
+          "caption": "Originalabbildung: KV09, PDF-Seite 11; unveränderter Ausschnitt der Vorlesungsfolie. Die Folie bezeichnet die apparente Halbsättigung als «Km»; für kooperative Kinetik wird hierfür genauer S₀,₅ verwendet."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv09_q10",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -688,7 +702,7 @@
           "id": "C"
         },
         {
-          "text": "Trypsin erhöht im Darmlumen die Transkription pankreatischer Gene.",
+          "text": "Enteropeptidase muss jedes Trypsinogenmolekül selbst aktivieren, weil aktives Trypsin keine weiteren Vorstufen spalten kann.",
           "correct": false,
           "id": "D"
         },
@@ -698,7 +712,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die beschriebene Aktivierung beruht auf Peptidspaltung, nicht auf Kinaseaktivität. B: Nicht alle Verdauungsenzyme sind Zymogene; pankreatische Lipase wird aktiv sezerniert. C: Eine initiale Spaltung kann so eine Aktivierungskaskade auslösen. D: Die Kaskade wirkt extrazellulär auf bereits sezernierte Vorstufen. E: Eine abgespaltene Peptidsequenz wird durch Dephosphorylierung nicht wieder angefügt. Quelle: Vorlesungsfolien, PDF-S. 13.",
+      "explanation": "A: Die beschriebene Aktivierung beruht auf Peptidspaltung, nicht auf Kinaseaktivität. B: Nicht alle Verdauungsenzyme sind Zymogene; pankreatische Lipase wird aktiv sezerniert. C: Eine initiale Spaltung kann so eine Aktivierungskaskade auslösen. D: Enteropeptidase startet die Aktivierung. Aktives Trypsin kann weiteres Trypsinogen und weitere Zymogene spalten; dadurch wird die Kaskade verstärkt. E: Eine abgespaltene Peptidsequenz wird durch Dephosphorylierung nicht wieder angefügt. Quelle: Vorlesungsfolien, PDF-S. 13.",
       "trap": "",
       "tags": [
         "J2",
@@ -719,7 +733,7 @@
         "wrongAnswerExplanations": {
           "A": "Die beschriebene Aktivierung beruht auf Peptidspaltung, nicht auf Kinaseaktivität.",
           "B": "Nicht alle Verdauungsenzyme sind Zymogene; pankreatische Lipase wird aktiv sezerniert.",
-          "D": "Die Kaskade wirkt extrazellulär auf bereits sezernierte Vorstufen.",
+          "D": "Enteropeptidase startet die Aktivierung. Aktives Trypsin kann weiteres Trypsinogen und weitere Zymogene spalten; dadurch wird die Kaskade verstärkt.",
           "E": "Eine abgespaltene Peptidsequenz wird durch Dephosphorylierung nicht wieder angefügt."
         }
       }
@@ -795,7 +809,7 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV09",
-      "stem": "Ein reversibler Inhibitor erhöht bei einem Michaelis-Menten-Enzym den apparenten Km; Vmax bleibt bei hinreichend hoher Substratkonzentration gleich. Welcher Mechanismus passt am besten?",
+      "stem": "Die Originalkurven zeigen ein Michaelis-Menten-Enzym ohne (−I) und mit (+I) einem reversiblen Inhibitor. Welcher Mechanismus passt am besten zu diesem Muster?",
       "options": [
         {
           "text": "Halbierung der eingesetzten aktiven Enzymmenge",
@@ -847,7 +861,14 @@
           "D": "Im einfachen Modell sinkt dabei Vmax, während Km gleich bleibt.",
           "E": "Diese kann eine sigmoide Kinetik erzeugen und erklärt nicht spezifisch dieses kompetitive Muster."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv09-kompetitive-kinetik.png",
+          "alt": "Originale Michaelis-Menten-Kurven ohne und mit Inhibitor mit markierter halbmaximaler Geschwindigkeit, Substratkonzentrationen und gemeinsamer maximaler Rate.",
+          "caption": "Originalabbildung: KV09, PDF-Seite 16; unveränderter Ausschnitt der Vorlesungsfolie."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv09_q14",
@@ -878,7 +899,7 @@
           "id": "C"
         },
         {
-          "text": "Die unterschiedlichen Werte beweisen eine Änderung der Aminosäuresequenz während des Assays.",
+          "text": "Nur eine veränderte Enzymmenge kann die Messunterschiede erklären; die Substratkonzentration spielt für IC50 keine Rolle.",
           "correct": false,
           "id": "D"
         },
@@ -888,7 +909,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Insbesondere bei kompetitiver Hemmung beeinflusst das Verhältnis von Substratkonzentration zu Km den Wert. B: IC50 und Ki sind nicht generell gleich. C: Zur Messung einer Umsatzhemmung wird ein definierter Substratumsatz benötigt. D: Veränderte Messbedingungen können den Unterschied ohne Mutation erklären. E: Auch reversible Inhibitoren können hohe Potenz besitzen. Quelle: Vorlesungsfolien, PDF-S. 17.",
+      "explanation": "A: Insbesondere bei kompetitiver Hemmung beeinflusst das Verhältnis von Substratkonzentration zu Km den Wert. B: IC50 und Ki sind nicht generell gleich. C: Zur Messung einer Umsatzhemmung wird ein definierter Substratumsatz benötigt. D: Auch das Substratangebot beeinflusst die gemessene Hemmkonzentration, insbesondere bei kompetitiver Hemmung. Der Befund lässt sich daher nicht ausschliesslich einer veränderten Enzymmenge zuschreiben. E: Auch reversible Inhibitoren können hohe Potenz besitzen. Quelle: Vorlesungsfolien, PDF-S. 17.",
       "trap": "",
       "tags": [
         "J2",
@@ -909,7 +930,7 @@
         "wrongAnswerExplanations": {
           "B": "IC50 und Ki sind nicht generell gleich.",
           "C": "Zur Messung einer Umsatzhemmung wird ein definierter Substratumsatz benötigt.",
-          "D": "Veränderte Messbedingungen können den Unterschied ohne Mutation erklären.",
+          "D": "Auch das Substratangebot beeinflusst die gemessene Hemmkonzentration, insbesondere bei kompetitiver Hemmung. Der Befund lässt sich daher nicht ausschliesslich einer veränderten Enzymmenge zuschreiben.",
           "E": "Auch reversible Inhibitoren können hohe Potenz besitzen."
         }
       }
@@ -917,8 +938,8 @@
     {
       "id": "j2_b2_kv09_q15",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -998,7 +1019,7 @@
           "id": "B"
         },
         {
-          "text": "Die Hemmung beruht auf einer Abnahme der Cyclooxygenase-Genkopien.",
+          "text": "Die Acetylierung hemmt ausschliesslich neu synthetisierte Cyclooxygenase; bereits vorhandene Enzymmoleküle bleiben unverändert.",
           "correct": false,
           "id": "C"
         },
@@ -1013,7 +1034,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Hemmung verändert die Reaktionsgeschwindigkeit, nicht die thermodynamische Gleichgewichtskonstante. B: Das würde eine verdrängbare reversible Bindung voraussetzen. C: Eine akute Acetylierung verändert die vorhandenen Proteinmoleküle. D: Die entscheidende Folge ist eine kovalente Enzymmodifikation, keine kontinuierliche Katalyse des Hemmstoffs. E: Die chemische Modifikation blockiert den Zugang der Arachidonsäure irreversibel für das modifizierte Molekül. Quelle: Vorlesungsfolien, PDF-S. 20.",
+      "explanation": "A: Hemmung verändert die Reaktionsgeschwindigkeit, nicht die thermodynamische Gleichgewichtskonstante. B: Das würde eine verdrängbare reversible Bindung voraussetzen. C: Acetylsalicylsäure modifiziert vorhandene Cyclooxygenasemoleküle kovalent. Eine Beschränkung auf erst nachfolgend neu synthetisierte Proteine erklärt diesen Vorgang nicht. D: Die entscheidende Folge ist eine kovalente Enzymmodifikation, keine kontinuierliche Katalyse des Hemmstoffs. E: Die chemische Modifikation blockiert den Zugang der Arachidonsäure irreversibel für das modifizierte Molekül. Quelle: Vorlesungsfolien, PDF-S. 20.",
       "trap": "",
       "tags": [
         "J2",
@@ -1034,7 +1055,7 @@
         "wrongAnswerExplanations": {
           "A": "Hemmung verändert die Reaktionsgeschwindigkeit, nicht die thermodynamische Gleichgewichtskonstante.",
           "B": "Das würde eine verdrängbare reversible Bindung voraussetzen.",
-          "C": "Eine akute Acetylierung verändert die vorhandenen Proteinmoleküle.",
+          "C": "Acetylsalicylsäure modifiziert vorhandene Cyclooxygenasemoleküle kovalent. Eine Beschränkung auf erst nachfolgend neu synthetisierte Proteine erklärt diesen Vorgang nicht.",
           "D": "Die entscheidende Folge ist eine kovalente Enzymmodifikation, keine kontinuierliche Katalyse des Hemmstoffs."
         }
       }
@@ -1050,7 +1071,7 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV09",
-      "stem": "Für ein Michaelis-Menten-Enzym gelten Vmax = 120 µmol/min und Km = 3 mmol/L. Welche Anfangsgeschwindigkeit ergibt sich bei S = 9 mmol/L?",
+      "stem": "Verwende die angegebene Beziehung v = Vmax · [S] / (Km + [S]). Für ein Michaelis-Menten-Enzym gelten Vmax = 120 µmol/min und Km = 3 mmol/L. Welche Anfangsgeschwindigkeit ergibt sich bei [S] = 9 mmol/L?",
       "options": [
         {
           "text": "120 µmol/min",
@@ -1183,7 +1204,7 @@
           "id": "A"
         },
         {
-          "text": "Eine hohe Konzentration eines kompetitiven Inhibitors muss das Enzymprotein proteolytisch abbauen.",
+          "text": "Ein kompetitiver Inhibitor senkt im einfachen Michaelis-Menten-Modell Vmax auch bei hinreichend hoher Substratkonzentration.",
           "correct": false,
           "id": "B"
         },
@@ -1198,7 +1219,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Strukturähnlichkeit kann eine kompetitive Bindung ermöglichen. B: Die reversible Besetzung eines Bindungsorts erfordert keinen Proteinabbau. C: Bindungsort und chemische Reversibilität sind unterschiedliche Eigenschaften. D: Die Vorlesung verwendet dies als Beispiel kompetitiver Hemmung. Quelle: Vorlesungsfolien, PDF-S. 14–16.",
+      "explanation": "A: Strukturähnlichkeit kann eine kompetitive Bindung ermöglichen. B: Bei reversibler kompetitiver Hemmung bleibt Vmax im einfachen Modell unverändert. Es wird eine höhere Substratkonzentration für dieselbe Rate benötigt; der apparente Km steigt. C: Bindungsort und chemische Reversibilität sind unterschiedliche Eigenschaften. D: Die Vorlesung verwendet dies als Beispiel kompetitiver Hemmung. Quelle: Vorlesungsfolien, PDF-S. 14–16.",
       "trap": "",
       "tags": [
         "J2",
@@ -1218,7 +1239,7 @@
         "correctReasoning": "Strukturähnlichkeit kann eine kompetitive Bindung ermöglichen. Die Vorlesung verwendet dies als Beispiel kompetitiver Hemmung.",
         "wrongAnswerExplanations": {
           "A": "Strukturähnlichkeit kann eine kompetitive Bindung ermöglichen.",
-          "B": "Die reversible Besetzung eines Bindungsorts erfordert keinen Proteinabbau.",
+          "B": "Bei reversibler kompetitiver Hemmung bleibt Vmax im einfachen Modell unverändert. Es wird eine höhere Substratkonzentration für dieselbe Rate benötigt; der apparente Km steigt.",
           "C": "Bindungsort und chemische Reversibilität sind unterschiedliche Eigenschaften.",
           "D": "Die Vorlesung verwendet dies als Beispiel kompetitiver Hemmung."
         }
@@ -1227,65 +1248,67 @@
     {
       "id": "j2_b2_kv09_q20",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "j2-block2",
       "lectureId": "KV09",
-      "stem": "Eine Punktmutation verändert eine Seitenkette in der Substratbindungstasche. Die gesamte Faltung und Enzymmenge bleiben erhalten, aber das bisherige Substrat bindet schlechter. Welche Deutung ist am besten begründet?",
+      "stem": "Zu welcher Stoffklasse gehört die überwiegende Mehrheit der Enzyme, deren Aktivität von einer passenden dreidimensionalen Faltung abhängt?",
       "options": [
         {
-          "text": "Die intakte Gesamtfaltung schliesst jede Änderung der Substratspezifität aus.",
+          "text": "RNA",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die lokale räumliche und chemische Komplementarität des aktiven Zentrums ist verändert.",
+          "text": "Proteine",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Eine schlechtere Substratbindung beweist einen irreversibel gebundenen Inhibitor.",
+          "text": "Triacylglycerine",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Mutation muss die Zahl der Enzymmoleküle halbiert haben.",
+          "text": "Phospholipide",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das Ergebnis beweist, dass das Enzym nun eine andere Gleichgewichtskonstante derselben Reaktion erzeugt.",
+          "text": "Polysaccharide",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die lokale Bindungstasche kann trotz erhaltener Gesamtfaltung verändert sein. B: Schon einzelne Seitenketten können die Erkennung und produktive Orientierung beeinflussen. C: Hier ist eine Sequenzänderung und kein gebundener Hemmstoff die Ursache. D: Die Enzymmenge wurde ausdrücklich als unverändert beschrieben. E: Eine veränderte Bindungseigenschaft verändert nicht die Gleichgewichtskonstante der Gesamtreaktion. Quelle: Vorlesungsfolien, PDF-S. 4.",
+      "explanation": "A: Katalytisch aktive RNA existiert als Ribozym. Sie ist die wichtige Ausnahme und bildet nicht die überwiegende Mehrheit der Enzyme. B: Die überwiegende Mehrheit der Enzyme besteht aus Proteinen. Die dreidimensionale Anordnung ihrer Aminosäureseitenketten bildet unter anderem das aktive Zentrum. C: Diese gehören zu den Speicherlipiden. Sie bilden nicht die überwiegende Klasse der biologischen Katalysatoren. D: Sie sind wichtige Membranbestandteile. Die überwiegende Mehrheit der Enzyme besteht dagegen aus Proteinen. E: Sie können Speicher- oder Strukturaufgaben übernehmen. Sie sind nicht die vorherrschende Stoffklasse der Enzyme. Quelle: Untertitel 02:52–03:36 (vom Dozenten ausdrücklich als typische Prüfungsfrage genannt); Vorlesungsfolien, PDF-S.4.",
       "trap": "",
       "tags": [
         "J2",
         "Block 2",
         "KV09",
-        "Struktur und Substraterkennung"
+        "Stoffklasse und Faltung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "recall",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Struktur und Substraterkennung"
+        "Enzymproteine",
+        "Aktives Zentrum",
+        "Ribozyme"
       ],
-      "questionGoal": "Struktur und Substraterkennung",
+      "questionGoal": "Stoffklasse und Faltung von Enzymen",
       "structuredExplanation": {
-        "coreIdea": "Struktur und Substraterkennung",
-        "correctReasoning": "Schon einzelne Seitenketten können die Erkennung und produktive Orientierung beeinflussen.",
+        "coreIdea": "Die meisten Enzyme sind Proteine; katalytische RNA ist eine Ausnahme.",
+        "correctReasoning": "Die überwiegende Mehrheit der Enzyme besteht aus Proteinen. Die dreidimensionale Anordnung ihrer Aminosäureseitenketten bildet unter anderem das aktive Zentrum.",
         "wrongAnswerExplanations": {
-          "A": "Die lokale Bindungstasche kann trotz erhaltener Gesamtfaltung verändert sein.",
-          "C": "Hier ist eine Sequenzänderung und kein gebundener Hemmstoff die Ursache.",
-          "D": "Die Enzymmenge wurde ausdrücklich als unverändert beschrieben.",
-          "E": "Eine veränderte Bindungseigenschaft verändert nicht die Gleichgewichtskonstante der Gesamtreaktion."
+          "A": "Katalytisch aktive RNA existiert als Ribozym. Sie ist die wichtige Ausnahme und bildet nicht die überwiegende Mehrheit der Enzyme.",
+          "C": "Diese gehören zu den Speicherlipiden. Sie bilden nicht die überwiegende Klasse der biologischen Katalysatoren.",
+          "D": "Sie sind wichtige Membranbestandteile. Die überwiegende Mehrheit der Enzyme besteht dagegen aus Proteinen.",
+          "E": "Sie können Speicher- oder Strukturaufgaben übernehmen. Sie sind nicht die vorherrschende Stoffklasse der Enzyme."
         }
       }
     }
