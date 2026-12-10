@@ -1294,7 +1294,7 @@ body {
   line-height: 1.18 !important;
 }
 
-/* Catalog cards used by Altfragen and downloads */
+/* Shared catalog cards for exercises, Altfragen and downloads. */
 .catalog-card-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
@@ -1401,6 +1401,7 @@ body {
   line-height: 1.38 !important;
 }
 
+.catalog-card-progress,
 .altfragen-practice-progress {
   height: 5px;
   overflow: hidden;
@@ -1408,6 +1409,7 @@ body {
   background: color-mix(in srgb, var(--atlas-panel-tint) 78%, transparent);
 }
 
+.catalog-card-progress span,
 .altfragen-practice-progress span {
   display: block;
   height: 100%;
@@ -1436,6 +1438,22 @@ body {
   margin-left: auto;
   color: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 50%, var(--atlas-text));
   font-weight: 760;
+}
+
+.catalog-card--selection {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.catalog-card--selection.is-active {
+  border-color: var(--catalog-accent, var(--atlas-blue));
+  outline: 1px solid var(--catalog-accent, var(--atlas-blue));
+  outline-offset: -1px;
+}
+
+.catalog-card-footer .catalog-card-mastery {
+  color: var(--catalog-accent, var(--atlas-blue));
 }
 
 .catalog-card--download {

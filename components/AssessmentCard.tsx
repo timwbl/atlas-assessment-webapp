@@ -5,7 +5,10 @@ import type { CSSProperties } from "react";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { AtlasIcon } from "./AtlasIcon";
+import { getAssessmentSubject } from "@/lib/assessmentCatalog";
+import { blockIdForContent } from "@/lib/studyProgram";
+import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 
 type Props = {
   assessment: AssessmentSummary;
@@ -16,39 +19,40 @@ export function AssessmentCard({ assessment, progress }: Props) {
   const seen = Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
   const masteredInExam = progress?.attempts.some((attempt) => attempt.mode === "exam" && attempt.score > 90) ?? false;
+  const icons: Record<string, AtlasIconName> = {
+    block1: "heart", block2: "cells", block3: "atom", block4: "pulse",
+    block5: "ethics", block6: "planetary", block7: "psychosocial",
+    block8: "movement", block9: "development", "j2-block1": "cardio",
+    "j2-block2": "metabolism", "j2-block3": "kidney", "j2-block4": "blood",
+    "j2-block5": "endocrine", "j2-block6": "neuro"
+  };
 
   return (
-    <article
-      className="assessment-card card group overflow-visible p-5 transition hover:-translate-y-1 hover:shadow-lift"
-      style={{ "--assessment-accent": blockColor(assessment.block) } as CSSProperties}
+    <Link
+      className="catalog-card catalog-card--assessment"
+      href={`/assessment/${assessment.id}`}
+      prefetch={false}
+      style={{ "--catalog-accent": blockColor(assessment.block) } as CSSProperties}
     >
-      <Link href={`/assessment/${assessment.id}`} className="assessment-card-main" prefetch={false}>
-        <div className="assessment-card-head flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <div className="eyebrow">
-              {assessment.lectureCode} · {formatBlockLabel(assessment.block)}
-            </div>
-            <h2 className="assessment-card-title mt-2 text-xl font-black leading-tight">{assessment.title}</h2>
-          </div>
-          <div className="flex shrink-0 items-center gap-2">
-            {masteredInExam && (
-              <span className="assessment-card-star" aria-label="Prüfungsmodus über 90 Prozent bestanden" role="img" title="Prüfungsmodus über 90%">
-                <AtlasIcon name="star" size={16} fill="currentColor" />
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="assessment-card-progress mt-5 h-2 overflow-hidden rounded-full bg-black/10 dark:bg-white/10" aria-label={`${percent}% gesehen`}>
-          <div className="h-full rounded-full" style={{ width: `${percent}%`, background: "var(--assessment-accent)" }} />
-        </div>
-
-        <div className="assessment-card-meta mt-3 flex flex-wrap gap-2 text-sm text-[var(--muted)]">
-          <span>{percent}% gesehen</span>
-          <span>{assessment.questionCount} Fragen</span>
-          <span aria-hidden="true"><AtlasIcon name="arrowRight" size={16} /></span>
-        </div>
-      </Link>
-    </article>
+      <CatalogCardHeader
+        badge={`${percent}% gesehen`}
+        description={getAssessmentSubject(assessment)}
+        icon={icons[blockIdForContent(assessment) || ""] || "book"}
+        label={`${assessment.lectureCode} · ${formatBlockLabel(assessment.block)}`}
+        title={assessment.title}
+      />
+      <div className="catalog-card-progress" aria-label={`${percent}% gesehen`}>
+        <span style={{ width: `${Math.min(percent, 100)}%` }} />
+      </div>
+      <div className="catalog-card-footer">
+        <span>{assessment.questionCount} Fragen</span>
+        {masteredInExam && (
+          <span className="catalog-card-mastery" aria-label="Prüfungsmodus über 90 Prozent bestanden" role="img" title="Prüfungsmodus über 90%">
+            <AtlasIcon name="star" size={16} fill="currentColor" />
+          </span>
+        )}
+        <strong className="catalog-card-action">Öffnen <AtlasIcon name="arrowRight" size={14} /></strong>
+      </div>
+    </Link>
   );
 }

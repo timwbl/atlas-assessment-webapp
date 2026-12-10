@@ -9,6 +9,7 @@ import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
 import { BlockReadinessCard } from "./BlockReadinessCard";
 import { PrivacyNotice } from "./PrivacyNotice";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
+import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 import { loadAssessmentSummaries } from "@/lib/assessmentClient";
 import { blockColor } from "@/lib/blockColors";
 import {
@@ -318,12 +319,13 @@ export function LibraryClient() {
             </div>
             <span className="pill">{blockCards.length} Blöcke</span>
           </div>
-          <div className="exercise-block-grid">
+          <div className="catalog-card-grid">
             {blockCards.map((item) => (
               <button
-                className={blockId === item.block.id ? "exercise-block-card is-active" : "exercise-block-card"}
+                aria-pressed={blockId === item.block.id}
+                className={`catalog-card catalog-card--selection${blockId === item.block.id ? " is-active" : ""}`}
                 key={item.block.id}
-                style={{ "--block-picker-accent": item.accent } as CSSProperties}
+                style={{ "--catalog-accent": item.accent } as CSSProperties}
                 onClick={() => {
                   setBlockId(item.block.id);
                   setTag("");
@@ -333,22 +335,17 @@ export function LibraryClient() {
                 }}
                 type="button"
               >
-                <span className="exercise-block-icon">
-                  <AtlasIcon name={item.icon} />
-                </span>
-                <span className="exercise-block-copy">
-                  <strong>{item.block.title}</strong>
-                  <small>{item.questionCount} Fragen</small>
-                  {item.block.subtitle && <small>{item.block.subtitle}</small>}
-                </span>
-                <span className="exercise-block-meta">
-                  <b>{item.exerciseCount}</b>
-                  <small>Übungen</small>
-                </span>
-                <span className="exercise-block-foot">
-                  <span>Öffnen</span>
-                  <AtlasIcon name="arrowRight" size={16} />
-                </span>
+                <CatalogCardHeader
+                  badge={`${item.exerciseCount} Übungen`}
+                  description={item.block.subtitle}
+                  icon={item.icon}
+                  label={semesterTitle(item.block.semester)}
+                  title={item.block.title}
+                />
+                <div className="catalog-card-footer">
+                  <span>{item.questionCount} Fragen</span>
+                  <strong className="catalog-card-action">Öffnen <AtlasIcon name="arrowRight" size={14} /></strong>
+                </div>
               </button>
             ))}
           </div>
@@ -450,7 +447,7 @@ export function LibraryClient() {
               </div>
             ) : (
               <>
-                <div className="library-assessment-grid mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                <div className="catalog-card-grid mt-4">
                   {visibleAssessments.map((assessment) => (
                     <AssessmentCard
                       key={assessment.id}

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useDeferredValue, useMemo, useState } from "react";
-import { AtlasIcon } from "@/components/AtlasIcon";
+import { AssessmentCard } from "@/components/AssessmentCard";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 import { AtlasDropdown } from "@/components/ui/AtlasDropdown";
 import { compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
@@ -157,20 +157,11 @@ export function MobileAssessments() {
               <h2><i aria-hidden="true" style={{ backgroundColor: blockColor(blockId) }} />{label}</h2>
               {blockId !== "other" && <Link href={`/blocks/${blockId}/fast-quiz`} prefetch={false}>Schnellquiz</Link>}
             </header>
-            {assessments.map((assessment) => {
-              const stats = data.progress[assessment.id]?.questionStats || {};
-              const seen = Object.values(stats).filter((item) => item.seen > 0).length;
-              return (
-                <Link className="mobile-assessment-row" href={`/assessment/${assessment.id}`} key={assessment.id} prefetch={false}>
-                  <div>
-                    <span>{assessment.lectureCode} · {getAssessmentSubject(assessment)}</span>
-                    <strong>{assessment.title}</strong>
-                    <small>{assessment.questionCount} Fragen{seen > 0 ? ` · ${seen} gesehen` : ""}</small>
-                  </div>
-                  <AtlasIcon name="chevronRight" />
-                </Link>
-              );
-            })}
+            <div className="catalog-card-grid">
+              {assessments.map((assessment) => (
+                <AssessmentCard assessment={assessment} progress={data.progress[assessment.id]} key={assessment.id} />
+              ))}
+            </div>
           </section>
         ))}
         {!data.loading && !data.error && resultCount === 0 && (
