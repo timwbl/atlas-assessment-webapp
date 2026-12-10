@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AtlasIcon } from "./AtlasIcon";
-import { openSummaryDownload, loadSummaryDownloads, type SummaryDownload } from "@/lib/summaryDownloads";
+import { openSummaryDownload, loadSummaryDownloads, semesterTitle, type SummaryDownload } from "@/lib/summaryDownloads";
 import {
   canEditSummaryLinks,
   createDraftSummaryLink,
@@ -72,12 +72,7 @@ export function SummaryLinkPanel({ assessment }: Props) {
   }, []);
 
   const candidates = useMemo(() => {
-    const preferred = findCandidateSummaries(assessment, downloads);
-    const preferredIds = new Set(preferred.map((item) => item.id));
-    return [
-      ...preferred,
-      ...downloads.filter((item) => !preferredIds.has(item.id)).slice(0, 12)
-    ];
+    return findCandidateSummaries(assessment, downloads);
   }, [assessment, downloads]);
 
   useEffect(() => {
@@ -182,9 +177,16 @@ export function SummaryLinkPanel({ assessment }: Props) {
                 key={item.id}
                 type="button"
                 className={item.id === selectedSummaryId ? "is-selected" : ""}
-                onClick={() => setSelectedSummaryId(item.id)}
+                onClick={() => {
+                  if (item.id !== selectedSummaryId) {
+                    setSelectedSummaryId(item.id);
+                    setPageStart("");
+                    setPageEnd("");
+                    setSectionTitle(assessment.title);
+                  }
+                }}
               >
-                <span>{item.blockTitle}</span>
+                <span>{item.blockTitle} · {semesterTitle(item.semester)}</span>
                 <strong>{item.title}</strong>
               </button>
             ))}
@@ -256,6 +258,7 @@ export function SummaryLinkButton({ assessment }: Props) {
     <button
       type="button"
       className="summary-link-quiz-button"
+      title={`${resolved.summary.title} · ${semesterTitle(resolved.summary.semester)}`}
       disabled={busy}
       onClick={() => {
         setBusy(true);

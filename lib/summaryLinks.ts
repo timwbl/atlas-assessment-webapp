@@ -3,13 +3,14 @@
 import type { Assessment } from "./types";
 import { getCurrentProfile } from "./cloudProgress";
 import {
-  DOWNLOAD_SEMESTERS,
+  SUMMARY_BLOCKS,
   getSummaryBlock,
   isAltfragenDocument,
   loadSummaryDownloads,
   type SummaryDownload
 } from "./summaryDownloads";
 import { isSupabaseConfigured, restRequest } from "./supabaseClient";
+import { blockIdForContent } from "./studyProgram";
 
 export type SummaryLink = {
   id: string;
@@ -67,11 +68,10 @@ export async function resolveSummaryLink(assessment: Assessment): Promise<Resolv
     loadSummaryDownloads(),
     loadSummaryLinks()
   ]);
-  const usableDownloads = downloads.filter((download) => !isAltfragenDocument(download));
+  const usableDownloads = findCandidateSummaries(assessment, downloads);
   const manual = findManualLink(assessment, links);
   const manualSummary = manual
     ? usableDownloads.find((download) => download.id === manual.summaryId)
-      || usableDownloads.find((download) => download.blockId === manual.blockId)
     : null;
 
   if (manual && manualSummary) {
@@ -114,6 +114,11 @@ export async function saveSummaryLink(link: SummaryLink): Promise<SummaryLink> {
     throw new Error("Nur Administrator:innen können Zusammenfassungsseiten verknüpfen.");
   }
 
+  const summary = (await loadSummaryDownloads()).find((item) => item.id === link.summaryId);
+  if (!summary || summary.blockId !== link.blockId) {
+    throw new Error("Bitte wähle eine verfügbare Zusammenfassung aus dem passenden Block.");
+  }
+
   const now = new Date().toISOString();
   const normalized: SummaryLink = {
     ...link,
@@ -147,6 +152,10 @@ export async function saveSummaryLink(link: SummaryLink): Promise<SummaryLink> {
 }
 
 export function createDraftSummaryLink(assessment: Assessment, summary: SummaryDownload, existing?: SummaryLink): SummaryLink {
+  if (!candidateBlockIds(assessment).has(summary.blockId)) {
+    throw new Error("Die Zusammenfassung gehört zu einem anderen Fachsemester oder Block.");
+  }
+  const sameSummary = existing?.summaryId === summary.id;
   const now = new Date().toISOString();
   return {
     id: existing?.id || summaryLinkId(assessment),
@@ -155,10 +164,10 @@ export function createDraftSummaryLink(assessment: Assessment, summary: SummaryD
     assessmentTitle: assessment.title,
     summaryId: summary.id,
     blockId: summary.blockId,
-    pageStart: existing?.pageStart,
-    pageEnd: existing?.pageEnd,
-    sectionTitle: existing?.sectionTitle || assessment.title,
-    note: existing?.note,
+    pageStart: sameSummary ? existing?.pageStart : undefined,
+    pageEnd: sameSummary ? existing?.pageEnd : undefined,
+    sectionTitle: (sameSummary && existing?.sectionTitle) || assessment.title,
+    note: sameSummary ? existing?.note : undefined,
     createdAt: existing?.createdAt || now,
     updatedAt: existing?.updatedAt || now
   };
@@ -177,7 +186,11 @@ export function summaryLinkLabel(resolved: ResolvedSummaryLink): string {
 export function findCandidateSummaries(assessment: Assessment, downloads: SummaryDownload[]): SummaryDownload[] {
   const candidates = candidateBlockIds(assessment);
   const scored = downloads
-    .filter((download) => !isAltfragenDocument(download))
+    .filter((download) => (
+      !isAltfragenDocument(download)
+      && candidates.has(download.blockId)
+      && getSummaryBlock(download.blockId)?.semester === download.semester
+    ))
     .map((download) => ({ download, score: scoreSummaryCandidate(download, assessment, candidates) }))
     .filter((item) => item.score > 0)
     .sort((a, b) => b.score - a.score || b.download.uploadDate.localeCompare(a.download.uploadDate));
@@ -211,25 +224,16 @@ function scoreSummaryCandidate(download: SummaryDownload, assessment: Assessment
 }
 
 function candidateBlockIds(assessment: Assessment): Set<string> {
-  const ids = new Set<string>();
-  const rawValues = [assessment.block, assessment.id, assessment.lectureCode, assessment.sourceSummary].map(String);
-  const blockNumber = rawValues.map(extractBlockNumber).find(Boolean);
-  if (blockNumber) {
-    for (const semester of DOWNLOAD_SEMESTERS) {
-      ids.add(`${semester.id}-block-${blockNumber}`);
-    }
-  }
-
-  for (const value of rawValues) {
-    const normalized = normalizeToken(value);
-    for (const semester of DOWNLOAD_SEMESTERS) {
-      if (normalized.includes(normalizeToken(semester.id))) {
-        ids.add(`${semester.id}-block-${blockNumber || ""}`);
-      }
-    }
-  }
-
-  return ids;
+  // Block numbers repeat between study years. Determine the curriculum first;
+  // title similarity or upload dates must never bridge those years.
+  const explicitYear2 = [assessment.block, assessment.id]
+    .map((value) => blockIdForContent(value))
+    .find((id) => id?.startsWith("j2-block"));
+  const canonicalId = explicitYear2 || blockIdForContent(assessment);
+  if (!canonicalId) return new Set();
+  return new Set(SUMMARY_BLOCKS
+    .filter((block) => (block.canonicalBlockId || `block${extractBlockNumber(block.id)}`) === canonicalId)
+    .map((block) => block.id));
 }
 
 function extractBlockNumber(value: unknown): number | null {
