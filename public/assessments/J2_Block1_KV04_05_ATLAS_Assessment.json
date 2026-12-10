@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "KV4&5_Herzmechanik_WS26-27.pdf, Katja Odening, PDF-S. 3–25; gemeinsame offizielle Lernziele S. 25. Gemeinsamer Katalog zur Doppelvorlesung, insgesamt genau 20 eigenständig formulierte Übungsfragen, keine Originalprüfungsfragen. Isolierte Laständerungen beziehen sich auf das vereinfachte Folienmodell; Rechenwerte sind gesetzte Modellannahmen. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert. Vollständiger erneuter Quellen- und Lösungsabgleich am 29.10.2026; Schwierigkeitsangaben redaktionell nach tatsächlichem Aufwand angepasst. Bestehende Frage-IDs beibehalten.",
+  "sourceSummary": "KV_Herzmechanik_WS26-27.pdf, Katja Odening; vollständiger Foliensatz mit 26 PDF-Seiten, gemeinsame offizielle Lernziele S. 25. Beide vollständigen vorhandenen Untertitel KV04/KV05 berücksichtigt. Alle 20 Stämme, Antwortoptionen und vollständigen Erklärungen am 10.12.2026 einzeln fachlich gelesen. Genau 20 eigenständige Übungsfragen zur gemeinsamen Doppelvorlesung, keine Originalprüfungsfragen. Laständerungen beziehen sich auf den unmittelbar betroffenen Schlag im vereinfachten Folienmodell; spätere Anpassungen werden nicht vorausgesetzt. Rechenwerte sind gesetzte Modellannahmen. Einheitenbezogene Distraktoren präzisiert; Original-PV-Diagramm ergänzt. Methoden nur entsprechend dem einführenden Lernziel, ohne klinische Verfahrensdetails. Schwierigkeit redaktionell eingeschätzt; Kennungen und Reihenfolge erhalten.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -94,7 +94,7 @@
       "concepts": [
         "Isovolumetrische Kontraktion"
       ],
-      "questionGoal": "Isovolumetrische Kontraktion",
+      "questionGoal": "Anspannungsphase anhand von Druckgradienten und konstantem EDV erkennen.",
       "structuredExplanation": {
         "coreIdea": "Isovolumetrische Kontraktion",
         "correctReasoning": "Beide Klappen sind geschlossen, während der Druck bei EDV steigt.",
@@ -160,7 +160,7 @@
       "concepts": [
         "Klappenöffnung durch Druckgradient"
       ],
-      "questionGoal": "Klappenöffnung durch Druckgradient",
+      "questionGoal": "Ende der isovolumetrischen Relaxation durch den atrioventrikulären Druckgradienten bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Klappenöffnung durch Druckgradient",
         "correctReasoning": "Der umgekehrte Gradient öffnet die Mitralklappe und erlaubt Füllung.",
@@ -221,7 +221,7 @@
       "concepts": [
         "Herztöne und mechanische Phasen"
       ],
-      "questionGoal": "Herztöne und mechanische Phasen",
+      "questionGoal": "Herztöne und Vorhofsystole dem mechanischen Herzzyklus zuordnen.",
       "structuredExplanation": {
         "coreIdea": "Herztöne und mechanische Phasen",
         "correctReasoning": "Der AV-Klappenschluss markiert den Beginn der Ventrikelsystole. Taschenklappenschluss und S2 markieren den Beginn der Ventrikeldiastole.",
@@ -245,7 +245,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "KV04/05",
-      "stem": "Zwei Herzen zeigen deckungsgleiche Druck-Volumen-Schleifen. Weitere Messdaten fehlen. Welche Grösse lässt sich daraus als gleich ableiten?",
+      "stem": "Zwei Herzen zeigen deckungsgleiche Druck-Volumen-Schleifen wie in der Originalabbildung. Ausser den Achsenwerten sind keine weiteren Messdaten bekannt. Welche Grösse ist dadurch für beide Herzen als gleich bestimmbar?",
       "options": [
         {
           "id": "A",
@@ -287,7 +287,7 @@
       "concepts": [
         "Zeitinformation der PV-Schleife"
       ],
-      "questionGoal": "Zeitinformation der PV-Schleife",
+      "questionGoal": "Aus originaler PV-Schleife bestimmbare Schlagarbeit von zeitabhängigen Grössen abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Zeitinformation der PV-Schleife",
         "correctReasoning": "Identische eingeschlossene Flächen bedeuten identische äussere Schlagarbeit.",
@@ -298,7 +298,14 @@
           "E": "Die Energie pro Minute hängt zusätzlich von der Frequenz ab."
         },
         "commonTrap": "Gleiche Arbeit pro Schlag mit gleicher Leistung gleichsetzen."
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv04-05-pv-schleife.png",
+          "alt": "Originale Druck-Volumen-Schleife mit ventrikulärem Druck auf der vertikalen und Volumen auf der horizontalen Achse; Phasen und Klappenereignisse sind markiert.",
+          "caption": "Originalabbildung: KV4/5 Herzmechanik, HS 2026, PDF-S. 10; Ausschnitt des Druck-Volumen-Diagramms."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv04_05_q05",
@@ -335,11 +342,11 @@
         },
         {
           "id": "E",
-          "text": "SV 90 ml; EF 60 %; HMV 1,125 l/min",
+          "text": "SV 90 ml; EF 60 %; HMV 72 l/min",
           "correct": false
         }
       ],
-      "explanation": "A: 150−60=90 ml; 90/150=0,60; 90×80=7200 ml/min. B: ESV ist Restvolumen, nicht ausgeworfenes Volumen. C: EF wird durch EDV, nicht ESV, dividiert. D: EDV ist nicht gleich SV. E: Für das HMV wird mit der Frequenz multipliziert, nicht dividiert. Quelle: Vorlesung, PDF-S. 10.",
+      "explanation": "A: 150−60=90 ml; 90/150=0,60; 90×80=7200 ml/min. B: ESV ist Restvolumen, nicht ausgeworfenes Volumen. C: EF wird durch EDV, nicht ESV, dividiert. D: EDV ist nicht gleich SV. E: 90 ml × 80/min = 7200 ml/min = 7,2 l/min. 72 l/min enthält einen Faktor-10-Fehler bei der Umrechnung von Millilitern in Liter. Quelle: Vorlesung, PDF-S. 10.",
       "trap": "Restvolumen als Schlagvolumen einsetzen.",
       "tags": [
         "J2",
@@ -353,7 +360,7 @@
       "concepts": [
         "SV, EF und HMV berechnen"
       ],
-      "questionGoal": "SV, EF und HMV berechnen",
+      "questionGoal": "Schlagvolumen, Ejektionsfraktion und Herzminutenvolumen aus EDV, ESV und Frequenz berechnen.",
       "structuredExplanation": {
         "coreIdea": "SV, EF und HMV berechnen",
         "correctReasoning": "150−60=90 ml; 90/150=0,60; 90×80=7200 ml/min.",
@@ -361,7 +368,7 @@
           "B": "ESV ist Restvolumen, nicht ausgeworfenes Volumen.",
           "C": "EF wird durch EDV, nicht ESV, dividiert.",
           "D": "EDV ist nicht gleich SV.",
-          "E": "Für das HMV wird mit der Frequenz multipliziert, nicht dividiert."
+          "E": "90 ml × 80/min = 7200 ml/min = 7,2 l/min. 72 l/min enthält einen Faktor-10-Fehler bei der Umrechnung von Millilitern in Liter."
         },
         "commonTrap": "Restvolumen als Schlagvolumen einsetzen."
       }
@@ -381,7 +388,7 @@
       "options": [
         {
           "id": "A",
-          "text": "0,017 W",
+          "text": "0,022 W",
           "correct": false
         },
         {
@@ -391,12 +398,12 @@
         },
         {
           "id": "C",
-          "text": "80 W",
+          "text": "79,8 W",
           "correct": false
         },
         {
           "id": "D",
-          "text": "60 W",
+          "text": "0,00133 W",
           "correct": false
         },
         {
@@ -405,7 +412,7 @@
           "correct": true
         }
       ],
-      "explanation": "A: Dies entspräche ungefähr einer falschen zusätzlichen Division durch 60. B: Etwa 1 J ist die Arbeit pro Schlag, nicht die Leistung bei 80/min. C: 80 J/min müssen noch in J/s umgerechnet werden. D: Dieser Wert folgt nicht aus Druck, SV und Frequenz. E: W≈100×133×75×10⁻⁶=0,9975 J; P≈0,9975×80/60=1,33 W. Quelle: Vorlesung, PDF-S. 12.",
+      "explanation": "A: Das ergibt sich näherungsweise aus einer zusätzlichen Division des korrekten Ergebnisses durch 60. Die Frequenz 80/min wird nur einmal in 80/60 s⁻¹ umgerechnet. B: Etwa 1 J ist die Arbeit pro Schlag, nicht die Leistung bei 80/min. C: 0,9975 J pro Schlag × 80 Schläge pro Minute ergibt 79,8 J/min. Für Watt, also J/s, muss dieser Wert durch 60 geteilt werden. D: Dieser Wert ist um den Faktor 1000 zu klein. Für die Druck-Volumen-Arbeit in SI-Einheiten entsprechen 75 ml einem Volumen von 75 × 10⁻⁶ m³. E: W≈100×133×75×10⁻⁶=0,9975 J; P≈0,9975×80/60=1,33 W. Quelle: Vorlesung, PDF-S. 12.",
       "trap": "Joule pro Schlag oder pro Minute als Watt ausgeben.",
       "tags": [
         "J2",
@@ -419,15 +426,15 @@
       "concepts": [
         "Arbeit in Leistung umrechnen"
       ],
-      "questionGoal": "Arbeit in Leistung umrechnen",
+      "questionGoal": "Druck-Volumen-Leistung mit korrekter Volumen- und Zeitumrechnung bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Arbeit in Leistung umrechnen",
         "correctReasoning": "W≈100×133×75×10⁻⁶=0,9975 J; P≈0,9975×80/60=1,33 W.",
         "wrongAnswerExplanations": {
-          "A": "Dies entspräche ungefähr einer falschen zusätzlichen Division durch 60.",
+          "A": "Das ergibt sich näherungsweise aus einer zusätzlichen Division des korrekten Ergebnisses durch 60. Die Frequenz 80/min wird nur einmal in 80/60 s⁻¹ umgerechnet.",
           "B": "Etwa 1 J ist die Arbeit pro Schlag, nicht die Leistung bei 80/min.",
-          "C": "80 J/min müssen noch in J/s umgerechnet werden.",
-          "D": "Dieser Wert folgt nicht aus Druck, SV und Frequenz."
+          "C": "0,9975 J pro Schlag × 80 Schläge pro Minute ergibt 79,8 J/min. Für Watt, also J/s, muss dieser Wert durch 60 geteilt werden.",
+          "D": "Dieser Wert ist um den Faktor 1000 zu klein. Für die Druck-Volumen-Arbeit in SI-Einheiten entsprechen 75 ml einem Volumen von 75 × 10⁻⁶ m³."
         },
         "commonTrap": "Joule pro Schlag oder pro Minute als Watt ausgeben."
       }
@@ -480,7 +487,7 @@
       "concepts": [
         "Ejektionsfraktion und Volumenstrom"
       ],
-      "questionGoal": "Ejektionsfraktion und Volumenstrom",
+      "questionGoal": "Gleiche Ejektionsfraktion von gleichem Auswurfvolumen und gleicher Inotropie unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Ejektionsfraktion und Volumenstrom",
         "correctReasoning": "60/100=96/160=0,60. SV B=96 ml und SV A=60 ml; Differenz 36 ml.",
@@ -546,7 +553,7 @@
       "concepts": [
         "Frank-Starling bei konstanter Nachlast"
       ],
-      "questionGoal": "Frank-Starling bei konstanter Nachlast",
+      "questionGoal": "Akute isolierte Vorlasterhöhung im vereinfachten PV-Modell interpretieren.",
       "structuredExplanation": {
         "coreIdea": "Frank-Starling bei konstanter Nachlast",
         "correctReasoning": "Mehr Füllung verschiebt die rechte Grenze; bei gleichen übrigen Bedingungen steigt das SV.",
@@ -612,7 +619,7 @@
       "concepts": [
         "Akute Nachlasterhöhung"
       ],
-      "questionGoal": "Akute Nachlasterhöhung",
+      "questionGoal": "Unmittelbare Folge einer Nachlasterhöhung bei festem Ausgangs-EDV erkennen.",
       "structuredExplanation": {
         "coreIdea": "Akute Nachlasterhöhung",
         "correctReasoning": "Bei begrenzter Systole und langsamerer Verkürzung bleibt mehr Restvolumen; bei gleichem EDV sinken SV und EF.",
@@ -673,7 +680,7 @@
       "concepts": [
         "Kraft-Geschwindigkeit und Nachlast"
       ],
-      "questionGoal": "Kraft-Geschwindigkeit und Nachlast",
+      "questionGoal": "Kraft-Geschwindigkeits-Beziehung, ESPVR und Schlagarbeit bei Nachlasterhöhung verknüpfen.",
       "structuredExplanation": {
         "coreIdea": "Kraft-Geschwindigkeit und Nachlast",
         "correctReasoning": "Langsamere Verkürzung bei begrenzter Zeit vermindert die Entleerung. Bei unveränderter Inotropie bleibt die zugrunde liegende ESPVR gleich.",
@@ -739,7 +746,7 @@
       "concepts": [
         "Positive Inotropie im PV-Diagramm"
       ],
-      "questionGoal": "Positive Inotropie im PV-Diagramm",
+      "questionGoal": "Positive Inotropie bei unveränderten Lastbedingungen anhand des ESV erkennen.",
       "structuredExplanation": {
         "coreIdea": "Positive Inotropie im PV-Diagramm",
         "correctReasoning": "Mehr Entleerung bei gleichen Lastbedingungen entspricht positiver Inotropie.",
@@ -805,7 +812,7 @@
       "concepts": [
         "Laständerung versus Inotropie"
       ],
-      "questionGoal": "Laständerung versus Inotropie",
+      "questionGoal": "Frank-Starling-Mechanismus und Inotropieänderung anhand von PV-Veränderungen unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Laständerung versus Inotropie",
         "correctReasoning": "X nutzt stärkere Füllung bei gleicher Inotropie; Y steigert Entleerung bei gleichen Lastbedingungen.",
@@ -866,7 +873,7 @@
       "concepts": [
         "Sarnoff-Kurven interpretieren"
       ],
-      "questionGoal": "Sarnoff-Kurven interpretieren",
+      "questionGoal": "Arbeitspunkt auf einer Herzfunktionskurve von einer Änderung der gesamten Kurve unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Sarnoff-Kurven interpretieren",
         "correctReasoning": "Bei unveränderter Inotropie folgt die Änderung derselben Frank-Starling-Kurve. Die abgesenkte Kurve kann dasselbe HMV erst bei höherer Vorlast erreichen, sofern dieser Bereich erreichbar ist.",
@@ -882,8 +889,8 @@
     {
       "id": "j2_b1_kv04_05_q14",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo7",
       "learningObjectiveIds": [
         "lo7"
@@ -932,7 +939,7 @@
       "concepts": [
         "Ausreichender Auswurf ohne Rückstau"
       ],
-      "questionGoal": "Ausreichender Auswurf ohne Rückstau",
+      "questionGoal": "Niedrigeren erforderlichen Füllungsdruck durch positiv inotrope Funktionskurve erklären.",
       "structuredExplanation": {
         "coreIdea": "Ausreichender Auswurf ohne Rückstau",
         "correctReasoning": "Eine höhere Funktionskurve erreicht dasselbe HMV bei geringerer Vorlast.",
@@ -993,7 +1000,7 @@
       "concepts": [
         "Ca²⁺ und mechanische Relaxation"
       ],
-      "questionGoal": "Ca²⁺ und mechanische Relaxation",
+      "questionGoal": "Kalziumfreisetzung, SERCA und fortgesetzte Relaxation bei Füllungsbeginn beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Ca²⁺ und mechanische Relaxation",
         "correctReasoning": "Der Ca²⁺-Einstrom aktiviert RyR und damit die Verstärkung durch das SR. Ca²⁺-Entfernung hebt die Aktivierung der kontraktilen Proteine auf.",
@@ -1009,8 +1016,8 @@
     {
       "id": "j2_b1_kv04_05_q16",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo8",
       "learningObjectiveIds": [
         "lo8"
@@ -1059,7 +1066,7 @@
       "concepts": [
         "Untersuchungsmethoden zuordnen"
       ],
-      "questionGoal": "Untersuchungsmethoden zuordnen",
+      "questionGoal": "Nichtinvasive Darstellung mechanischer Funktion von direkter invasiver Druckmessung unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Untersuchungsmethoden zuordnen",
         "correctReasoning": "Echo stellt Funktion und Volumina dar; Katheter erlaubt direkte Druckmessung.",
@@ -1125,7 +1132,7 @@
       "concepts": [
         "PV-Fläche und Frequenz kombinieren"
       ],
-      "questionGoal": "PV-Fläche und Frequenz kombinieren",
+      "questionGoal": "Gegenläufige Änderungen von Auswurfdruck und Schlagvolumen auf Arbeit und Leistung beziehen.",
       "structuredExplanation": {
         "coreIdea": "PV-Fläche und Frequenz kombinieren",
         "correctReasoning": "90×80=120×60; gleiche Arbeit pro Schlag, aber 90/60=1,5-fache Leistung.",
@@ -1186,7 +1193,7 @@
       "concepts": [
         "Druck, Volumen und Klappen simultan lesen"
       ],
-      "questionGoal": "Druck, Volumen und Klappen simultan lesen",
+      "questionGoal": "Druckgradienten und Volumen während der normalen Klappenphasen beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Druck, Volumen und Klappen simultan lesen",
         "correctReasoning": "Nach dem Auswurf bleibt das Restvolumen bis zur Mitralöffnung konstant. Der Druckgradient entscheidet; 80 mmHg ist ein Beispielwert, keine feste Öffnungsschwelle.",
@@ -1202,8 +1209,8 @@
     {
       "id": "j2_b1_kv04_05_q19",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
@@ -1252,7 +1259,7 @@
       "concepts": [
         "EF-Anstieg ohne Inotropiezunahme"
       ],
-      "questionGoal": "EF-Anstieg ohne Inotropiezunahme",
+      "questionGoal": "Lastbedingte EF-Zunahme von einem Nachweis erhöhter Inotropie unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "EF-Anstieg ohne Inotropiezunahme",
         "correctReasoning": "SV steigt von 70 auf 90 ml; 90/140≈64 %. Entlastung kann dies bei gleicher Inotropie erklären.",
@@ -1313,7 +1320,7 @@
       "concepts": [
         "Messprinzip und klinische Information"
       ],
-      "questionGoal": "Messprinzip und klinische Information",
+      "questionGoal": "Messprinzipien und Grenzen von Echo, PV-Schleife und Katheterverfahren beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Messprinzip und klinische Information",
         "correctReasoning": "Die Reflexion an Grenzflächen ist das genannte Echo-Prinzip. Die Vorlesung nennt unter anderem Dilatation/Stents und Ablation.",
