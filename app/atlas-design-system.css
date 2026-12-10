@@ -7117,6 +7117,19 @@ select.input {
     padding: 13px !important;
   }
 
+  .atlas-quiz-card .kprim-toggle-group {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .atlas-quiz-card .kprim-toggle-group button {
+    min-width: 0;
+    width: 100%;
+    white-space: nowrap;
+  }
+
   .atlas-quiz-card .quiz-action-row {
     position: sticky;
     bottom: calc(10px + env(safe-area-inset-bottom));
