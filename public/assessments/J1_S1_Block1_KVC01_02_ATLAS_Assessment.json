@@ -28,8 +28,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 1,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -94,8 +94,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -160,8 +160,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -226,8 +226,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -237,12 +237,12 @@
       "stem": "Zwei Elektronen besetzen dasselbe Orbital. Welche Eigenschaft muss sich unterscheiden?",
       "options": [
         {
-          "text": "Die magnetische Quantenzahl.",
+          "text": "Die magnetische Orbitalquantenzahl m_l.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Spinquantenzahl.",
+          "text": "Die magnetische Spinquantenzahl m_s.",
           "correct": true,
           "id": "B"
         },
@@ -262,7 +262,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Unterschiedliches m kennzeichnet eine andere Orbitalorientierung innerhalb derselben Unterschale. B: Die anderen drei Quantenzahlen stimmen überein. C: Die Protonenzahl gehört zum Atomkern; sie ist keine Quantenzahl, durch die sich zwei Elektronen desselben Orbitals unterscheiden. D: Unterschiedliches l kennzeichnet eine andere Unterschale wie s statt p und damit nicht dasselbe Orbital. E: Unterschiedliche Hauptquantenzahl n würde eine andere Schale beziehungsweise einen anderen Orbitalzustand bedeuten. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "A: Im selben räumlichen Orbital sind n, l und m_l gleich. Eine andere Orbitalquantenzahl würde einen anderen Orbitalzustand beschreiben. B: Die beiden Elektronen desselben Orbitals besitzen entgegengesetzte Spinprojektionen m_s=+1/2 und m_s=-1/2. Ihr intrinsischer Spin s ist hingegen bei beiden 1/2; die vereinfachte Bezeichnung Spinquantenzahl darf diese Unterscheidung nicht verdecken. C: Die Protonenzahl gehört zum Atomkern; sie ist keine Quantenzahl, durch die sich zwei Elektronen desselben Orbitals unterscheiden. D: Unterschiedliches l kennzeichnet eine andere Unterschale wie s statt p und damit nicht dasselbe Orbital. E: Unterschiedliche Hauptquantenzahl n würde eine andere Schale beziehungsweise einen anderen Orbitalzustand bedeuten. Quelle: Originalunterlagen, PDF-S. 13.",
       "trap": "",
       "tags": [
         "J1",
@@ -280,9 +280,9 @@
       "questionGoal": "Pauli-Prinzip",
       "structuredExplanation": {
         "coreIdea": "Pauli-Prinzip",
-        "correctReasoning": "Die anderen drei Quantenzahlen stimmen überein.",
+        "correctReasoning": "Die beiden Elektronen desselben Orbitals besitzen entgegengesetzte Spinprojektionen m_s=+1/2 und m_s=-1/2. Ihr intrinsischer Spin s ist hingegen bei beiden 1/2; die vereinfachte Bezeichnung Spinquantenzahl darf diese Unterscheidung nicht verdecken.",
         "wrongAnswerExplanations": {
-          "A": "Unterschiedliches m kennzeichnet eine andere Orbitalorientierung innerhalb derselben Unterschale.",
+          "A": "Im selben räumlichen Orbital sind n, l und m_l gleich. Eine andere Orbitalquantenzahl würde einen anderen Orbitalzustand beschreiben.",
           "C": "Die Protonenzahl gehört zum Atomkern; sie ist keine Quantenzahl, durch die sich zwei Elektronen desselben Orbitals unterscheiden.",
           "D": "Unterschiedliches l kennzeichnet eine andere Unterschale wie s statt p und damit nicht dasselbe Orbital.",
           "E": "Unterschiedliche Hauptquantenzahl n würde eine andere Schale beziehungsweise einen anderen Orbitalzustand bedeuten."
@@ -358,8 +358,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -424,8 +424,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -435,7 +435,7 @@
       "stem": "Welches Modell erklärt die elektrische Leitfähigkeit eines Metalls?",
       "options": [
         {
-          "text": "Neutrale Atomkerne transportieren den Strom.",
+          "text": "Im festen Metall übernehmen frei bewegliche positive Metallionen den Ladungstransport.",
           "correct": false,
           "id": "A"
         },
@@ -445,7 +445,7 @@
           "id": "B"
         },
         {
-          "text": "Wasserstoffbrücken tragen freie Protonen durchs Metall.",
+          "text": "Ein gerichteter Transport neutraler ganzer Metallatome trägt den elektrischen Strom.",
           "correct": false,
           "id": "C"
         },
@@ -460,7 +460,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die Kerne sind positiv und im Gitter gebunden. B: Auch der metallische Festkörper leitet. C: Das ist kein Metallbindungsmodell. D: Das erklärt die metallische Leitfähigkeit nicht. E: Mobile Ladungsträger ermöglichen Strom. Quelle: Originalunterlagen, PDF-S. 20–21.",
+      "explanation": "A: Die positiven Atomrümpfe sind im Festkörper an Gitterplätze gebunden. Die metallische elektrische Leitfähigkeit wird durch mobile Elektronen erklärt. B: Auch der metallische Festkörper leitet. C: Neutrale Atome tragen keine Nettoladung. Das Elektronengasmodell beschreibt mobile Elektronen als Ladungsträger. D: Das erklärt die metallische Leitfähigkeit nicht. E: Mobile Ladungsträger ermöglichen Strom. Quelle: Originalunterlagen, PDF-S. 20–21.",
       "trap": "",
       "tags": [
         "J1",
@@ -480,9 +480,9 @@
         "coreIdea": "Metallbindung",
         "correctReasoning": "Mobile Ladungsträger ermöglichen Strom.",
         "wrongAnswerExplanations": {
-          "A": "Die Kerne sind positiv und im Gitter gebunden.",
+          "A": "Die positiven Atomrümpfe sind im Festkörper an Gitterplätze gebunden. Die metallische elektrische Leitfähigkeit wird durch mobile Elektronen erklärt.",
           "B": "Auch der metallische Festkörper leitet.",
-          "C": "Das ist kein Metallbindungsmodell.",
+          "C": "Neutrale Atome tragen keine Nettoladung. Das Elektronengasmodell beschreibt mobile Elektronen als Ladungsträger.",
           "D": "Das erklärt die metallische Leitfähigkeit nicht."
         }
       }
@@ -501,7 +501,7 @@
       "stem": "Was begünstigt eine kovalente Bindung im Molekülorbitalmodell?",
       "options": [
         {
-          "text": "Ein beliebiger Abstand ohne Energieminimum.",
+          "text": "Gleiche Besetzung eines bindenden und des zugehörigen antibindenden Molekülorbitals erzeugt allein eine positive Bindungsordnung.",
           "correct": false,
           "id": "A"
         },
@@ -526,7 +526,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Eine stabile Bindung besitzt einen günstigen Abstand. B: Diese vermindert die Bindungsordnung. C: Sie kann die Energie gegenüber getrennten Atomen senken. D: Die Kerne stossen sich ab. E: Dann fehlt die Elektronenbindung. Quelle: Originalunterlagen, PDF-S. 23–24.",
+      "explanation": "A: Bindende und antibindende Besetzungen wirken gegensinnig. Bei gleicher Elektronenzahl in beiden ist ihr Beitrag zur Bindungsordnung null. B: Diese vermindert die Bindungsordnung. C: Sie kann die Energie gegenüber getrennten Atomen senken. D: Die Kerne stossen sich ab. E: Dann fehlt die Elektronenbindung. Quelle: Originalunterlagen, PDF-S. 23–24.",
       "trap": "",
       "tags": [
         "J1",
@@ -546,7 +546,7 @@
         "coreIdea": "Bindende Orbitale",
         "correctReasoning": "Sie kann die Energie gegenüber getrennten Atomen senken.",
         "wrongAnswerExplanations": {
-          "A": "Eine stabile Bindung besitzt einen günstigen Abstand.",
+          "A": "Bindende und antibindende Besetzungen wirken gegensinnig. Bei gleicher Elektronenzahl in beiden ist ihr Beitrag zur Bindungsordnung null.",
           "B": "Diese vermindert die Bindungsordnung.",
           "D": "Die Kerne stossen sich ab.",
           "E": "Dann fehlt die Elektronenbindung."
@@ -556,8 +556,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -622,8 +622,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -633,12 +633,12 @@
       "stem": "Warum lässt sich eine C=C-Doppelbindung unter normalen Bedingungen nicht frei verdrehen?",
       "options": [
         {
-          "text": "Rotation würde die Protonenzahl verändern.",
+          "text": "Die Rotationshemmung entsteht ausschliesslich durch Wasserstoffbrücken zwischen den Alken-C-Atomen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Beide C-Atome besitzen vier freie Elektronenpaare.",
+          "text": "Die p-Orbitale bleiben bei beliebiger Verdrehung gleich stark parallel überlappt.",
           "correct": false,
           "id": "B"
         },
@@ -658,7 +658,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Atomkerne bleiben unverändert. B: Das ist keine Alkenstruktur. C: Die π-Bindung begrenzt Rotation. D: Einfachbindungen erlauben meist Rotation. E: Sie enthält eine σ- und eine π-Bindung. Quelle: Originalunterlagen, PDF-S. 27–28.",
+      "explanation": "A: Die Rotationshemmung ist durch die seitliche Überlappung der p-Orbitale in der π-Bindung bedingt; Wasserstoffbrücken zwischen den C-Atomen erklären sie nicht. B: Die seitliche p-Orbitalüberlappung nimmt bei Verdrehung ab. Sie ist gerade von der relativen Orientierung abhängig. C: Die π-Bindung begrenzt Rotation. D: Einfachbindungen erlauben meist Rotation. E: Sie enthält eine σ- und eine π-Bindung. Quelle: Originalunterlagen, PDF-S. 27–28.",
       "trap": "",
       "tags": [
         "J1",
@@ -678,8 +678,8 @@
         "coreIdea": "Doppelbindung",
         "correctReasoning": "Die π-Bindung begrenzt Rotation.",
         "wrongAnswerExplanations": {
-          "A": "Atomkerne bleiben unverändert.",
-          "B": "Das ist keine Alkenstruktur.",
+          "A": "Die Rotationshemmung ist durch die seitliche Überlappung der p-Orbitale in der π-Bindung bedingt; Wasserstoffbrücken zwischen den C-Atomen erklären sie nicht.",
+          "B": "Die seitliche p-Orbitalüberlappung nimmt bei Verdrehung ab. Sie ist gerade von der relativen Orientierung abhängig.",
           "D": "Einfachbindungen erlauben meist Rotation.",
           "E": "Sie enthält eine σ- und eine π-Bindung."
         }
@@ -719,12 +719,12 @@
           "id": "D"
         },
         {
-          "text": "Sauerstoff besitzt keine Elektronenpaare.",
+          "text": "Die freien Elektronenpaare der O-Atome entfernen die einzelnen C=O-Bindungsdipole vollständig.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Vektorielle Addition ist entscheidend. B: Wasser ist ein Gegenbeispiel. C: Sauerstoff und Kohlenstoff unterscheiden sich in EN. D: Das Molekül ist ungeladen. E: Freie Elektronenpaare sind vorhanden. Quelle: Originalunterlagen, PDF-S. 32.",
+      "explanation": "A: Vektorielle Addition ist entscheidend. B: Wasser ist ein Gegenbeispiel. C: Sauerstoff und Kohlenstoff unterscheiden sich in EN. D: Das Molekül ist ungeladen. E: Die C=O-Bindungen bleiben polar. Das Gesamtdipolmoment verschwindet durch die vektorielle Aufhebung in der linearen symmetrischen Geometrie. Quelle: Originalunterlagen, PDF-S. 32.",
       "trap": "",
       "tags": [
         "J1",
@@ -747,7 +747,7 @@
           "B": "Wasser ist ein Gegenbeispiel.",
           "C": "Sauerstoff und Kohlenstoff unterscheiden sich in EN.",
           "D": "Das Molekül ist ungeladen.",
-          "E": "Freie Elektronenpaare sind vorhanden."
+          "E": "Die C=O-Bindungen bleiben polar. Das Gesamtdipolmoment verschwindet durch die vektorielle Aufhebung in der linearen symmetrischen Geometrie."
         }
       }
     },
@@ -820,8 +820,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 1,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -846,12 +846,12 @@
           "id": "C"
         },
         {
-          "text": "Ein Kation entsteht durch Aufnahme von Elektronen.",
+          "text": "Ein Kation besitzt bei unverändertem Atomkern mehr Elektronen als das neutrale Atom.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Z definiert das Element. B: Die Ladungen gleichen sich aus. C: Sie unterscheiden sich in Neutronen. D: Elektronenabgabe erzeugt positive Ladung. Quelle: Originalunterlagen, PDF-S. 4–9.",
+      "explanation": "A: Z definiert das Element. B: Die Ladungen gleichen sich aus. C: Sie unterscheiden sich in Neutronen. D: Ein Kation besitzt weniger Elektronen als das entsprechende neutrale Atom. Bei unverändertem Kern entsteht seine positive Ladung durch Elektronenabgabe. Quelle: Originalunterlagen, PDF-S. 4–9.",
       "trap": "",
       "tags": [
         "J1",
@@ -874,15 +874,15 @@
           "A": "Z definiert das Element.",
           "B": "Die Ladungen gleichen sich aus.",
           "C": "Sie unterscheiden sich in Neutronen.",
-          "D": "Elektronenabgabe erzeugt positive Ladung."
+          "D": "Ein Kation besitzt weniger Elektronen als das entsprechende neutrale Atom. Bei unverändertem Kern entsteht seine positive Ladung durch Elektronenabgabe."
         }
       }
     },
     {
       "id": "j1_s1_b1_kvc01_02_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -902,17 +902,17 @@
           "id": "B"
         },
         {
-          "text": "Ein Orbital kann höchstens zwei Elektronen enthalten.",
+          "text": "Ein räumliches Orbital kann höchstens zwei Elektronen mit entgegengesetzten Spinprojektionen enthalten.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Entartete Orbitale werden nach Hund zunächst einfach besetzt.",
+          "text": "Entartete Orbitale werden im Grundzustand zunächst einfach mit parallelen Spinprojektionen besetzt.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Es beschreibt einen quantenmechanischen Zustand. B: Es besitzt drei Orbitale. C: Ihre Spins müssen verschieden sein. D: Parallele Spins sind bevorzugt. Quelle: Originalunterlagen, PDF-S. 10–14.",
+      "explanation": "A: Es beschreibt einen quantenmechanischen Zustand. B: Es besitzt drei Orbitale. C: Nach dem Pauli-Prinzip können sich die beiden Elektronen bei gleichen n, l und m_l durch die beiden Werte von m_s unterscheiden. D: Dies ist die Hundsche Regel: Zunächst werden die energetisch gleichwertigen Orbitale einfach besetzt; erst danach erfolgt eine Paarung. Quelle: Originalunterlagen, PDF-S. 10–14.",
       "trap": "",
       "tags": [
         "J1",
@@ -930,12 +930,12 @@
       "questionGoal": "Orbitalbesetzung",
       "structuredExplanation": {
         "coreIdea": "Orbitalbesetzung",
-        "correctReasoning": "Ihre Spins müssen verschieden sein. Parallele Spins sind bevorzugt.",
+        "correctReasoning": "Nach dem Pauli-Prinzip können sich die beiden Elektronen bei gleichen n, l und m_l durch die beiden Werte von m_s unterscheiden. Dies ist die Hundsche Regel: Zunächst werden die energetisch gleichwertigen Orbitale einfach besetzt; erst danach erfolgt eine Paarung.",
         "wrongAnswerExplanations": {
           "A": "Es beschreibt einen quantenmechanischen Zustand.",
           "B": "Es besitzt drei Orbitale.",
-          "C": "Ihre Spins müssen verschieden sein.",
-          "D": "Parallele Spins sind bevorzugt."
+          "C": "Nach dem Pauli-Prinzip können sich die beiden Elektronen bei gleichen n, l und m_l durch die beiden Werte von m_s unterscheiden.",
+          "D": "Dies ist die Hundsche Regel: Zunächst werden die energetisch gleichwertigen Orbitale einfach besetzt; erst danach erfolgt eine Paarung."
         }
       }
     },
@@ -963,8 +963,8 @@
           "id": "B"
         },
         {
-          "text": "Die erste Ionisierungsenergie nimmt in jeder Gruppe nach unten stets zu.",
-          "correct": false,
+          "text": "Die erste Ionisierungsenergie nimmt innerhalb einer Hauptgruppe nach unten häufig ab.",
+          "correct": true,
           "id": "C"
         },
         {
@@ -973,7 +973,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Weitere Elektronenschalen kommen hinzu. B: Es gibt wichtige Ausnahmen. C: Sie nimmt häufig ab. D: Das erklärt geringe Reaktivität im Grundmodell. Quelle: Originalunterlagen, PDF-S. 15–19, 31.",
+      "explanation": "A: Weitere Elektronenschalen kommen hinzu. B: Es gibt wichtige Ausnahmen. C: Mit zusätzlichen Elektronenschalen und stärkerer Abschirmung lässt sich das äussere Elektron häufig leichter entfernen. Der Trend ist nicht als ausnahmsloses Gesetz formuliert. D: Das erklärt geringe Reaktivität im Grundmodell. Quelle: Originalunterlagen, PDF-S. 15–19, 31.",
       "trap": "",
       "tags": [
         "J1",
@@ -991,11 +991,11 @@
       "questionGoal": "Periodentrends",
       "structuredExplanation": {
         "coreIdea": "Periodentrends",
-        "correctReasoning": "Weitere Elektronenschalen kommen hinzu. Das erklärt geringe Reaktivität im Grundmodell.",
+        "correctReasoning": "Weitere Elektronenschalen kommen hinzu. Mit zusätzlichen Elektronenschalen und stärkerer Abschirmung lässt sich das äussere Elektron häufig leichter entfernen. Der Trend ist nicht als ausnahmsloses Gesetz formuliert. Das erklärt geringe Reaktivität im Grundmodell.",
         "wrongAnswerExplanations": {
           "A": "Weitere Elektronenschalen kommen hinzu.",
           "B": "Es gibt wichtige Ausnahmen.",
-          "C": "Sie nimmt häufig ab.",
+          "C": "Mit zusätzlichen Elektronenschalen und stärkerer Abschirmung lässt sich das äussere Elektron häufig leichter entfernen. Der Trend ist nicht als ausnahmsloses Gesetz formuliert.",
           "D": "Das erklärt geringe Reaktivität im Grundmodell."
         }
       }
@@ -1003,8 +1003,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -1029,12 +1029,12 @@
           "id": "C"
         },
         {
-          "text": "Eine Salzschmelze enthält bewegliche Ionen.",
-          "correct": true,
+          "text": "In einer Salzschmelze sind die Ionen wie im Kristallgitter an feste Plätze gebunden.",
+          "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Geteilte Elektronen stabilisieren. B: Im Gitter sind Ionen gebunden. C: Metalle leiten als Festkörper. D: Diese transportieren Ladung. Quelle: Originalunterlagen, PDF-S. 20–24.",
+      "explanation": "A: Geteilte Elektronen stabilisieren. B: Im Gitter sind Ionen gebunden. C: Metalle leiten als Festkörper. D: Beim Schmelzen geht die starre Gitterordnung verloren. Bewegliche Ionen können dann elektrische Ladung transportieren. Quelle: Originalunterlagen, PDF-S. 20–24.",
       "trap": "",
       "tags": [
         "J1",
@@ -1052,20 +1052,20 @@
       "questionGoal": "Bindungstypen",
       "structuredExplanation": {
         "coreIdea": "Bindungstypen",
-        "correctReasoning": "Geteilte Elektronen stabilisieren. Diese transportieren Ladung.",
+        "correctReasoning": "Geteilte Elektronen stabilisieren.",
         "wrongAnswerExplanations": {
           "A": "Geteilte Elektronen stabilisieren.",
           "B": "Im Gitter sind Ionen gebunden.",
           "C": "Metalle leiten als Festkörper.",
-          "D": "Diese transportieren Ladung."
+          "D": "Beim Schmelzen geht die starre Gitterordnung verloren. Bewegliche Ionen können dann elektrische Ladung transportieren."
         }
       }
     },
     {
       "id": "j1_s1_b1_kvc01_02_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1080,8 +1080,8 @@
           "id": "A"
         },
         {
-          "text": "Eine Dreifachbindung enthält drei σ-Bindungen.",
-          "correct": false,
+          "text": "Eine Kohlenstoff-Kohlenstoff-Dreifachbindung enthält eine σ- und zwei π-Bindungen.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -1095,7 +1095,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Es ist tetraedrisch. B: Sie enthält eine σ- und zwei π-Bindungen. C: Der Winkel beträgt ungefähr 180 Grad. D: Drei Richtungen liegen ungefähr bei 120 Grad. Quelle: Originalunterlagen, PDF-S. 25–30.",
+      "explanation": "A: Es ist tetraedrisch. B: Bei sp-hybridisierten C-Atomen entsteht die σ-Bindung entlang der Kernverbindungsachse; zwei seitliche p-Orbitalüberlappungen liefern die π-Bindungen. C: Der Winkel beträgt ungefähr 180 Grad. D: Drei Richtungen liegen ungefähr bei 120 Grad. Quelle: Originalunterlagen, PDF-S. 25–30.",
       "trap": "",
       "tags": [
         "J1",
@@ -1113,10 +1113,10 @@
       "questionGoal": "Geometrie",
       "structuredExplanation": {
         "coreIdea": "Geometrie",
-        "correctReasoning": "Der Winkel beträgt ungefähr 180 Grad. Drei Richtungen liegen ungefähr bei 120 Grad.",
+        "correctReasoning": "Bei sp-hybridisierten C-Atomen entsteht die σ-Bindung entlang der Kernverbindungsachse; zwei seitliche p-Orbitalüberlappungen liefern die π-Bindungen. Der Winkel beträgt ungefähr 180 Grad. Drei Richtungen liegen ungefähr bei 120 Grad.",
         "wrongAnswerExplanations": {
           "A": "Es ist tetraedrisch.",
-          "B": "Sie enthält eine σ- und zwei π-Bindungen.",
+          "B": "Bei sp-hybridisierten C-Atomen entsteht die σ-Bindung entlang der Kernverbindungsachse; zwei seitliche p-Orbitalüberlappungen liefern die π-Bindungen.",
           "C": "Der Winkel beträgt ungefähr 180 Grad.",
           "D": "Drei Richtungen liegen ungefähr bei 120 Grad."
         }
@@ -1141,7 +1141,7 @@
           "id": "A"
         },
         {
-          "text": "Eine Partialladung verändert die Protonenzahl.",
+          "text": "Eine positive Partialladung setzt stets die vollständige Abgabe eines Elektrons voraus.",
           "correct": false,
           "id": "B"
         },
@@ -1156,7 +1156,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Dipole werden vektoriell addiert. B: Sie beschreibt Elektronendichte. C: Symmetrie kann Dipole aufheben. D: Partialladungen genügen. Quelle: Originalunterlagen, PDF-S. 32.",
+      "explanation": "A: Dipole werden vektoriell addiert. B: Partialladungen beschreiben eine ungleiche Elektronendichteverteilung innerhalb einer Bindung. Sie erfordern keine vollständige Elektronenübertragung wie bei einer idealisierten Ionenbildung. C: Symmetrie kann Dipole aufheben. D: Partialladungen genügen. Quelle: Originalunterlagen, PDF-S. 32.",
       "trap": "",
       "tags": [
         "J1",
@@ -1177,7 +1177,7 @@
         "correctReasoning": "Dipole werden vektoriell addiert. Partialladungen genügen.",
         "wrongAnswerExplanations": {
           "A": "Dipole werden vektoriell addiert.",
-          "B": "Sie beschreibt Elektronendichte.",
+          "B": "Partialladungen beschreiben eine ungleiche Elektronendichteverteilung innerhalb einer Bindung. Sie erfordern keine vollständige Elektronenübertragung wie bei einer idealisierten Ionenbildung.",
           "C": "Symmetrie kann Dipole aufheben.",
           "D": "Partialladungen genügen."
         }
@@ -1186,8 +1186,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1207,8 +1207,8 @@
           "id": "B"
         },
         {
-          "text": "Basen können komplementäre H-Brückenmuster bilden.",
-          "correct": true,
+          "text": "Komplementäre Basenpaarung beruht ausschliesslich auf kovalenten Bindungen zwischen den beiden DNA-Strängen.",
+          "correct": false,
           "id": "C"
         },
         {
@@ -1217,7 +1217,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Die Polarität unterscheidet sich. B: Rückgratgruppen bilden H-Brücken. C: Donoren und Akzeptoren passen zusammen. D: Das Rückgrat bleibt kovalent. Quelle: Originalunterlagen, PDF-S. 32.",
+      "explanation": "A: Die Polarität unterscheidet sich. B: Rückgratgruppen bilden H-Brücken. C: Die komplementären Basen bilden Wasserstoffbrückenmuster. Die kovalenten Bindungen verlaufen dagegen im Zucker-Phosphat-Rückgrat der einzelnen Stränge. D: Das Rückgrat bleibt kovalent. Quelle: Originalunterlagen, PDF-S. 32.",
       "trap": "",
       "tags": [
         "J1",
@@ -1235,11 +1235,11 @@
       "questionGoal": "Wasserstoffbrücken",
       "structuredExplanation": {
         "coreIdea": "Wasserstoffbrücken",
-        "correctReasoning": "Rückgratgruppen bilden H-Brücken. Donoren und Akzeptoren passen zusammen.",
+        "correctReasoning": "Rückgratgruppen bilden H-Brücken.",
         "wrongAnswerExplanations": {
           "A": "Die Polarität unterscheidet sich.",
           "B": "Rückgratgruppen bilden H-Brücken.",
-          "C": "Donoren und Akzeptoren passen zusammen.",
+          "C": "Die komplementären Basen bilden Wasserstoffbrückenmuster. Die kovalenten Bindungen verlaufen dagegen im Zucker-Phosphat-Rückgrat der einzelnen Stränge.",
           "D": "Das Rückgrat bleibt kovalent."
         }
       }
@@ -1247,8 +1247,8 @@
     {
       "id": "j1_s1_b1_kvc01_02_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -1263,8 +1263,8 @@
           "id": "A"
         },
         {
-          "text": "Die Teilchenzahl eines Mols ist temperaturabhängig.",
-          "correct": false,
+          "text": "Die Teilchenzahl eines Mols ist durch die SI-Definition exakt festgelegt.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -1278,7 +1278,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Sie verbindet Masse und Stoffmenge. B: Die SI-Definition legt sie fest. C: Die Avogadro-Konstante ist gemeinsam. D: Beide enthalten dieselbe Molekülzahl, aber die molaren Massen sind etwa 18 beziehungsweise 44 g/mol. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "A: Sie verbindet Masse und Stoffmenge. B: Ein Mol enthält exakt 6,022 140 76 × 10²³ angegebene elementare Einheiten; diese Zahl ist nicht von Temperatur oder Probenmasse abhängig. C: Die Avogadro-Konstante ist gemeinsam. D: Beide enthalten dieselbe Molekülzahl, aber die molaren Massen sind etwa 18 beziehungsweise 44 g/mol. Quelle: Originalunterlagen, PDF-S. 9; aktuelle SI-Definition: BIPM (https://www.bipm.org/en/si-base-units/mole).",
       "trap": "",
       "tags": [
         "J1",
@@ -1296,10 +1296,10 @@
       "questionGoal": "Mol und Masse",
       "structuredExplanation": {
         "coreIdea": "Mol und Masse",
-        "correctReasoning": "Sie verbindet Masse und Stoffmenge. Die Avogadro-Konstante ist gemeinsam.",
+        "correctReasoning": "Sie verbindet Masse und Stoffmenge. Ein Mol enthält exakt 6,022 140 76 × 10²³ angegebene elementare Einheiten; diese Zahl ist nicht von Temperatur oder Probenmasse abhängig. Die Avogadro-Konstante ist gemeinsam.",
         "wrongAnswerExplanations": {
           "A": "Sie verbindet Masse und Stoffmenge.",
-          "B": "Die SI-Definition legt sie fest.",
+          "B": "Ein Mol enthält exakt 6,022 140 76 × 10²³ angegebene elementare Einheiten; diese Zahl ist nicht von Temperatur oder Probenmasse abhängig.",
           "C": "Die Avogadro-Konstante ist gemeinsam.",
           "D": "Beide enthalten dieselbe Molekülzahl, aber die molaren Massen sind etwa 18 beziehungsweise 44 g/mol."
         }
