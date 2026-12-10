@@ -1,0 +1,1328 @@
+{
+  "id": "assessment_j2_block3_kv10_20261210",
+  "lectureCode": "KV10",
+  "title": "Säure-Basen-Chemie und Puffersysteme",
+  "block": "J2 Block 3",
+  "subject": "Chemie und Biochemie",
+  "active": true,
+  "sourceSummary": "Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; Universität Bern, HS2026. 20 neu formulierte Übungsfragen anhand der Lernziele und Vorlesungsinhalte. Alle 20 Originalfolien einschliesslich Anhängen sowie die vollständige Originalaufzeichnung gelesen. Anhang 2/3 nur zur Einordnung; ausgeschlossene ausführliche Rechenherleitungen werden nicht abgefragt. Temperatur, pH-Skalenbereich und Endpunkt der titrierbaren Acidität fachlich präzisiert. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
+  "learningObjectives": [
+    {
+      "id": "lo1",
+      "text": "Brønsted-Säuren und -Basen sowie korrespondierende Formen biologischer Gruppen erkennen."
+    },
+    {
+      "id": "lo2",
+      "text": "Kw, Ka, pKa, Temperaturabhängigkeit und Henderson-Hasselbalch-Gleichung erläutern und einfach anwenden."
+    },
+    {
+      "id": "lo3",
+      "text": "Pufferwirkung, Verhältnis der Komponenten, Pufferbereich und Pufferkapazität unterscheiden."
+    },
+    {
+      "id": "lo4",
+      "text": "Phosphat-, CO2/Bicarbonat- und Ammoniumsystem in ihrem physiologischen Zusammenhang erklären."
+    },
+    {
+      "id": "lo5",
+      "text": "Titrierbare Acidität definieren, aus Messwerten berechnen und ihre Aussagegrenzen einordnen."
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2_b3_kv10_q01",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Essigsäure gibt in Wasser ein Proton ab. Welche Zuordnung der korrespondierenden Säure-Base-Paare stimmt?",
+      "options": [
+        {
+          "text": "CH3COOH/CH3COO− und H2O/OH− als die beiden dabei ineinander überführten Paare.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "CH3COOH/H2O und H3O+/CH3COO−.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "CH3COOH/CH3COOH2+ und H3O+/H2O als Produkte der Essigsäure-Dissoziation.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "CH3COOH/H3O+ und CH3COO−/H2O.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "CH3COOH/CH3COO− und H3O+/H2O.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Wasser wird in dieser Reaktion protoniert zu H3O+ und nicht zu OH− deprotoniert. B: Die Reaktionspartner sind nicht automatisch korrespondierende Säure und Base. C: Essigsäure gibt hier ein Proton ab und wird zu Acetat; sie nimmt keines auf. D: Diese Partner unterscheiden sich nicht nur um ein Proton und bilden keine korrespondierenden Paare. E: Jedes Paar unterscheidet sich um genau ein Proton; Wasser nimmt hier ein Proton auf. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 3.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Korrespondierende Säure und Base"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Korrespondierende Säure und Base"
+      ],
+      "questionGoal": "Korrespondierende Säure und Base",
+      "structuredExplanation": {
+        "coreIdea": "Korrespondierende Säure und Base",
+        "correctReasoning": "Jedes Paar unterscheidet sich um genau ein Proton; Wasser nimmt hier ein Proton auf.",
+        "wrongAnswerExplanations": {
+          "A": "Wasser wird in dieser Reaktion protoniert zu H3O+ und nicht zu OH− deprotoniert.",
+          "B": "Die Reaktionspartner sind nicht automatisch korrespondierende Säure und Base.",
+          "C": "Essigsäure gibt hier ein Proton ab und wird zu Acetat; sie nimmt keines auf.",
+          "D": "Diese Partner unterscheiden sich nicht nur um ein Proton und bilden keine korrespondierenden Paare."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q02",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Zwei schwache Säuren werden unter denselben Bedingungen verglichen: Säure X hat pKa = 4, Säure Y pKa = 6. Welche Aussage stimmt?",
+      "options": [
+        {
+          "text": "Y ist die stärkere Säure, weil ihr pKa-Wert grösser ist.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "X ist die stärkere Säure und besitzt die grössere Säurekonstante Ka.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die Differenz von zwei pKa-Einheiten entspricht nur dem doppelten Ka-Wert von X.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "X hat die kleinere Säurekonstante, weil 4 kleiner als 6 ist.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Beide sind gleich stark, weil beide definitionsgemäss schwache Säuren sind.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die Richtung ist umgekehrt: Mit steigender Säurestärke sinkt pKa. B: Ein kleinerer negativer Logarithmus bedeutet einen grösseren Ka-Wert und eine höhere Protonenabgabetendenz. C: Zwei logarithmische Einheiten entsprechen einem Faktor 100. D: pKa ist der negative Zehnerlogarithmus von Ka und nicht Ka selbst. E: Auch schwache Säuren können sich in ihrer Gleichgewichtslage deutlich unterscheiden. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 6.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Säurestärke und pKa"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Säurestärke und pKa"
+      ],
+      "questionGoal": "Säurestärke und pKa",
+      "structuredExplanation": {
+        "coreIdea": "Säurestärke und pKa",
+        "correctReasoning": "Ein kleinerer negativer Logarithmus bedeutet einen grösseren Ka-Wert und eine höhere Protonenabgabetendenz.",
+        "wrongAnswerExplanations": {
+          "A": "Die Richtung ist umgekehrt: Mit steigender Säurestärke sinkt pKa.",
+          "C": "Zwei logarithmische Einheiten entsprechen einem Faktor 100.",
+          "D": "pKa ist der negative Zehnerlogarithmus von Ka und nicht Ka selbst.",
+          "E": "Auch schwache Säuren können sich in ihrer Gleichgewichtslage deutlich unterscheiden."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q03",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Für eine verdünnte wässrige Lösung bei 25 °C gelten Kw = 10^−14 und c(H3O+) = 10^−5 mol/l. Welche OH−-Konzentration folgt daraus?",
+      "options": [
+        {
+          "text": "10^−19 mol/l.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "10^−9 mol/l.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "10^−5 mol/l.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "10^−7 mol/l.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "10^−14 mol/l.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Hier wurden die Konzentration und Kw multipliziert statt dividiert. B: Kw wird durch die Hydroniumkonzentration geteilt: 10^−14 / 10^−5 = 10^−9. C: Gleiche H3O+- und OH−-Konzentrationen gelten im neutralen Zustand, nicht bei diesem pH. D: Dieser Wert gehört bei 25 °C zum neutralen Wasser. E: Kw ist das Produkt beider Konzentrationen und nicht die OH−-Konzentration allein. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 6.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Ionenprodukt des Wassers"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Ionenprodukt des Wassers"
+      ],
+      "questionGoal": "Ionenprodukt des Wassers",
+      "structuredExplanation": {
+        "coreIdea": "Ionenprodukt des Wassers",
+        "correctReasoning": "Kw wird durch die Hydroniumkonzentration geteilt: 10^−14 / 10^−5 = 10^−9.",
+        "wrongAnswerExplanations": {
+          "A": "Hier wurden die Konzentration und Kw multipliziert statt dividiert.",
+          "C": "Gleiche H3O+- und OH−-Konzentrationen gelten im neutralen Zustand, nicht bei diesem pH.",
+          "D": "Dieser Wert gehört bei 25 °C zum neutralen Wasser.",
+          "E": "Kw ist das Produkt beider Konzentrationen und nicht die OH−-Konzentration allein."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q04",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Ein idealisierter Puffer hat pKa = 6,8 und ein Verhältnis c(A−)/c(HA) = 10. Welcher pH folgt näherungsweise?",
+      "options": [
+        {
+          "text": "6,8.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "8,8.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "5,8.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "7,8.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "7,1.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dieser Wert gilt bei einem Verhältnis von 1:1. B: Ein Anstieg um zwei Einheiten würde ein Verhältnis von 100:1 erfordern. C: Dies ergäbe sich aus dem umgekehrten Verhältnis von Base und Säure. D: pH = pKa + lg(10) = 6,8 + 1. E: Dieser Wert entspräche ungefähr einem Verhältnis von 2:1 und nicht 10:1. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 6,8.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Henderson-Hasselbalch anwenden"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Henderson-Hasselbalch anwenden"
+      ],
+      "questionGoal": "Henderson-Hasselbalch anwenden",
+      "structuredExplanation": {
+        "coreIdea": "Henderson-Hasselbalch anwenden",
+        "correctReasoning": "pH = pKa + lg(10) = 6,8 + 1.",
+        "wrongAnswerExplanations": {
+          "A": "Dieser Wert gilt bei einem Verhältnis von 1:1.",
+          "B": "Ein Anstieg um zwei Einheiten würde ein Verhältnis von 100:1 erfordern.",
+          "C": "Dies ergäbe sich aus dem umgekehrten Verhältnis von Base und Säure.",
+          "E": "Dieser Wert entspräche ungefähr einem Verhältnis von 2:1 und nicht 10:1."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q05",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Zu einem HA/A−-Puffer wird eine kleine Menge starker Säure gegeben. Das Volumen ändere sich vernachlässigbar. Welche Änderung erklärt die Pufferwirkung?",
+      "options": [
+        {
+          "text": "A− nimmt Protonen auf; A− nimmt ab und HA nimmt zu.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "HA gibt zusätzliche Protonen ab; A− nimmt zu und HA nimmt ab.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die Gesamtmenge HA + A− sinkt für jedes gebundene Proton um ein Molekül.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die zugegebenen Protonen bleiben frei, weil nur die vorhandenen freien H3O+-Ionen am Gleichgewicht teilnehmen.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "A− und HA nehmen beide um dieselbe Stoffmenge zu.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Ein grosser Teil der zugegebenen Protonen wird in der schwachen Säure gebunden. B: Dies wäre die Reaktion auf Basenzugabe, nicht die hauptsächliche Antwort auf Säurezugabe. C: Ein A−-Teilchen wird zu HA; die Gesamtmenge des Pufferpaares bleibt dabei erhalten. D: Die Pufferwirkung beruht auf der Protonenaufnahme durch die konjugierte Base. E: Die Komponenten werden ineinander umgewandelt; die Säurezugabe erzeugt keine neuen Puffermoleküle. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 8.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Säurezugabe zum Puffer"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Säurezugabe zum Puffer"
+      ],
+      "questionGoal": "Säurezugabe zum Puffer",
+      "structuredExplanation": {
+        "coreIdea": "Säurezugabe zum Puffer",
+        "correctReasoning": "Ein grosser Teil der zugegebenen Protonen wird in der schwachen Säure gebunden.",
+        "wrongAnswerExplanations": {
+          "B": "Dies wäre die Reaktion auf Basenzugabe, nicht die hauptsächliche Antwort auf Säurezugabe.",
+          "C": "Ein A−-Teilchen wird zu HA; die Gesamtmenge des Pufferpaares bleibt dabei erhalten.",
+          "D": "Die Pufferwirkung beruht auf der Protonenaufnahme durch die konjugierte Base.",
+          "E": "Die Komponenten werden ineinander umgewandelt; die Säurezugabe erzeugt keine neuen Puffermoleküle."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q06",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Zwei gleich grosse Pufferproben enthalten dasselbe Paar HA/A− im Verhältnis 1:1. Probe A enthält insgesamt 10 mmol/l, Probe B 100 mmol/l. Was gilt näherungsweise vor und nach derselben kleinen Säurezugabe?",
+      "options": [
+        {
+          "text": "B puffert erst dann, wenn ihr Verhältnis A−/HA von 1 auf 10 angestiegen ist.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Beide starten beim gleichen pH; B zeigt die kleinere pH-Abnahme.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die pH-Abnahmen müssen gleich sein, weil der Ausgangs-pH identisch ist.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "B startet eine pH-Einheit höher, weil ihre Gesamtpufferkonzentration zehnmal grösser ist.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "A zeigt die kleinere pH-Abnahme, weil sie weniger HA enthält, das Protonen freisetzen könnte.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Schon bei 1:1 liegt bei fester Gesamtmenge die maximale Kapazität des einfachen Pufferpaares. B: Das Verhältnis bestimmt den Ausgangs-pH, die höhere Gesamtpufferkonzentration erhöht die Belastbarkeit. C: Gleicher pH bedeutet keine gleiche Pufferkapazität. D: Bei gleichem Verhältnis und gleichem pKa bleibt der Ausgangs-pH näherungsweise gleich. E: Für die zugegebene Säure ist die verfügbare Basenmenge entscheidend; davon hat B mehr. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 8,10,17.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Gleicher pH und verschiedene Kapazität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Gleicher pH und verschiedene Kapazität"
+      ],
+      "questionGoal": "Gleicher pH und verschiedene Kapazität",
+      "structuredExplanation": {
+        "coreIdea": "Gleicher pH und verschiedene Kapazität",
+        "correctReasoning": "Das Verhältnis bestimmt den Ausgangs-pH, die höhere Gesamtpufferkonzentration erhöht die Belastbarkeit.",
+        "wrongAnswerExplanations": {
+          "A": "Schon bei 1:1 liegt bei fester Gesamtmenge die maximale Kapazität des einfachen Pufferpaares.",
+          "C": "Gleicher pH bedeutet keine gleiche Pufferkapazität.",
+          "D": "Bei gleichem Verhältnis und gleichem pKa bleibt der Ausgangs-pH näherungsweise gleich.",
+          "E": "Für die zugegebene Säure ist die verfügbare Basenmenge entscheidend; davon hat B mehr."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q07",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Ein idealisierter HA/A−-Puffer wird mit Wasser auf das zehnfache Volumen verdünnt. Nebenreaktionen und Aktivitätseffekte werden vernachlässigt. Welche Aussage trifft am besten zu?",
+      "options": [
+        {
+          "text": "Die Pufferkapazität pro Liter nimmt zu, weil mehr Lösungsmittel Protonen aufnehmen kann.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Der pH sinkt um eins, weil die Säurekonzentration kleiner wird.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Der pH steigt um eins und die Pufferkapazität pro Liter bleibt gleich.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der pH bleibt näherungsweise gleich; die Pufferkapazität pro Liter nimmt ab.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Der pKa steigt um eins, weil nun weniger Puffermoleküle vorhanden sind.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die geringere Konzentration des Pufferpaares vermindert seine Kapazität pro Liter. B: Auch die Basenkonzentration sinkt; für den Puffer-pH ist zunächst deren Verhältnis entscheidend. C: Eine gemeinsame Verdünnung verändert das Verhältnis HA/A− nicht und senkt die Kapazität pro Liter. D: Beide Pufferkonzentrationen sinken im gleichen Verhältnis, ihre Summe pro Liter wird aber kleiner. E: Bei gleichbleibenden Bedingungen ändert die Verdünnung nicht so den pKa des Paares. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 10,17.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Verdünnung und Pufferkapazität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Verdünnung und Pufferkapazität"
+      ],
+      "questionGoal": "Verdünnung und Pufferkapazität",
+      "structuredExplanation": {
+        "coreIdea": "Verdünnung und Pufferkapazität",
+        "correctReasoning": "Beide Pufferkonzentrationen sinken im gleichen Verhältnis, ihre Summe pro Liter wird aber kleiner.",
+        "wrongAnswerExplanations": {
+          "A": "Die geringere Konzentration des Pufferpaares vermindert seine Kapazität pro Liter.",
+          "B": "Auch die Basenkonzentration sinkt; für den Puffer-pH ist zunächst deren Verhältnis entscheidend.",
+          "C": "Eine gemeinsame Verdünnung verändert das Verhältnis HA/A− nicht und senkt die Kapazität pro Liter.",
+          "E": "Bei gleichbleibenden Bedingungen ändert die Verdünnung nicht so den pKa des Paares."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q08",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Rechts auf der Originalfolie sind Kapazitätskurven desselben Pufferpaares bei verschiedenen Gesamtpufferkonzentrationen gezeigt. Was erklärt die unterschiedlich hohen Maxima bei nahezu gleicher pH-Position?",
+      "options": [
+        {
+          "text": "Die höchste Kurve gehört zur geringsten Pufferkonzentration, weil weniger Moleküle leichter reagieren.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die Maxima entsprechen dem Äquivalenzpunkt, an dem sämtliche Säure in Base umgewandelt ist.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Mehr Puffermoleküle pro Liter erhöhen die Kapazität; der pKa des Paares legt die Lage des Maximums fest.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Bei gleicher Maximumsposition müssen alle Lösungen trotz der verschiedenen Höhen dieselbe Säuremenge pro Liter auffangen.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine höhere Kurve zeigt einen höheren pKa und muss deshalb stärker nach rechts verschoben sein.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Eine höhere Konzentration stellt mehr protonierbare und deprotonierbare Gruppen bereit. B: Beim Kapazitätsmaximum des einfachen Paares liegen HA und A− in vergleichbaren, hier gleichen Mengen vor. C: Konzentration und Verhältnis beziehungsweise pKa erfüllen verschiedene Aufgaben. D: Die Höhe beschreibt gerade die unterschiedliche Belastbarkeit pro Liter. E: Die Konzentration verändert die Höhe; die Maxima liegen beim selben pKa. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Kurven und Pufferbelastbarkeit"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Kurven und Pufferbelastbarkeit"
+      ],
+      "questionGoal": "Kurven und Pufferbelastbarkeit",
+      "structuredExplanation": {
+        "coreIdea": "Kurven und Pufferbelastbarkeit",
+        "correctReasoning": "Konzentration und Verhältnis beziehungsweise pKa erfüllen verschiedene Aufgaben.",
+        "wrongAnswerExplanations": {
+          "A": "Eine höhere Konzentration stellt mehr protonierbare und deprotonierbare Gruppen bereit.",
+          "B": "Beim Kapazitätsmaximum des einfachen Paares liegen HA und A− in vergleichbaren, hier gleichen Mengen vor.",
+          "D": "Die Höhe beschreibt gerade die unterschiedliche Belastbarkeit pro Liter.",
+          "E": "Die Konzentration verändert die Höhe; die Maxima liegen beim selben pKa."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b3-kv10-08.png",
+          "alt": "Originalfolie mit Titrations- und Pufferkapazitätskurven bei verschiedenen Konzentrationen",
+          "caption": "Küpfer, PDF-S. 10: Für die Aufgabe die unterschiedlich hohen Kapazitätskurven rechts vergleichen."
+        }
+      ],
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q09",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Für das CO2/HCO3−-System wird bei 37 °C mit dem scheinbaren pKa′ = 6,1 gerechnet. Welches Verhältnis c(HCO3−)/c(gelöstes CO2) passt ungefähr zu pH 7,4?",
+      "options": [
+        {
+          "text": "20:1.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "2:1.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "1:20.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "200:1.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "1:1.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: 7,4 − 6,1 = 1,3; 10^1,3 beträgt ungefähr 20. B: lg(2) ist ungefähr 0,3; der pH läge damit bei etwa 6,4. C: Dies ist die Umkehrung des benötigten Verhältnisses. D: lg(200) ist ungefähr 2,3 und ergäbe hier pH 8,4. E: Dann wäre pH ungefähr gleich dem scheinbaren pKa′, also 6,1. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 12.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Bicarbonat-CO2-Verhältnis"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Bicarbonat-CO2-Verhältnis"
+      ],
+      "questionGoal": "Bicarbonat-CO2-Verhältnis",
+      "structuredExplanation": {
+        "coreIdea": "Bicarbonat-CO2-Verhältnis",
+        "correctReasoning": "7,4 − 6,1 = 1,3; 10^1,3 beträgt ungefähr 20.",
+        "wrongAnswerExplanations": {
+          "B": "lg(2) ist ungefähr 0,3; der pH läge damit bei etwa 6,4.",
+          "C": "Dies ist die Umkehrung des benötigten Verhältnisses.",
+          "D": "lg(200) ist ungefähr 2,3 und ergäbe hier pH 8,4.",
+          "E": "Dann wäre pH ungefähr gleich dem scheinbaren pKa′, also 6,1."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q10",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Welches korrespondierende Paar bildet das in der Vorlesung hervorgehobene Phosphatpuffersystem im physiologischen pH-Bereich?",
+      "options": [
+        {
+          "text": "H3PO4 und H2PO4− als Paar mit pKa nahe 7.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "H3PO4 und PO4^3−.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "HPO4^2− und PO4^3− als Paar mit pKa nahe 7.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "H2PO4− und HCO3−.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "H2PO4− und HPO4^2−.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies ist das erste Paar der Phosphorsäure mit einem wesentlich tieferen pKa. B: Zwischen diesen Formen liegen drei Protonenabgaben; sie sind kein einzelnes korrespondierendes Paar. C: Dieses dritte Paar liegt mit seinem pKa deutlich weiter im alkalischen Bereich. D: Das sind verschiedene Puffersysteme und keine unmittelbar korrespondierenden Formen derselben Säure. E: Dieses Paar unterscheidet sich um ein Proton und hat einen passenden zweiten pKa. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 5,13.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Physiologisches Phosphatpuffer-Paar"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Physiologisches Phosphatpuffer-Paar"
+      ],
+      "questionGoal": "Physiologisches Phosphatpuffer-Paar",
+      "structuredExplanation": {
+        "coreIdea": "Physiologisches Phosphatpuffer-Paar",
+        "correctReasoning": "Dieses Paar unterscheidet sich um ein Proton und hat einen passenden zweiten pKa.",
+        "wrongAnswerExplanations": {
+          "A": "Dies ist das erste Paar der Phosphorsäure mit einem wesentlich tieferen pKa.",
+          "B": "Zwischen diesen Formen liegen drei Protonenabgaben; sie sind kein einzelnes korrespondierendes Paar.",
+          "C": "Dieses dritte Paar liegt mit seinem pKa deutlich weiter im alkalischen Bereich.",
+          "D": "Das sind verschiedene Puffersysteme und keine unmittelbar korrespondierenden Formen derselben Säure."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b3_kv10_q11",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Für 10 ml einer gut gemischten 24-h-Urinprobe werden bis pH 7,4 genau 2,0 ml NaOH mit c = 0,10 mol/l verbraucht. Das 24-h-Urinvolumen beträgt 1,5 l. Welcher titrierbaren Acidität pro 24 h entspricht dies im vereinfachten Versuchsmodell?",
+      "options": [
+        {
+          "text": "3 mmol/24 h.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "20 mmol/24 h.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "300 mmol/24 h.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "30 mmol/24 h.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "0,20 mmol/24 h.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Bei der Hochrechnung um den Faktor 150 fehlt hier ein Faktor zehn. B: 20 mmol/l ist die berechnete Konzentration; für die Tagesmenge muss mit 1,5 l multipliziert werden. C: Die korrekte Hochrechnung ergibt 30 und nicht 300 mmol. D: 2,0 ml × 0,10 mmol/ml = 0,20 mmol pro 10 ml; auf 1500 ml hochgerechnet sind das 30 mmol. E: Dies ist nur die im 10-ml-Aliquot titrierte Stoffmenge. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 14–15.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Titrierbare Acidität aus Messwerten"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Titrierbare Acidität aus Messwerten"
+      ],
+      "questionGoal": "Titrierbare Acidität aus Messwerten",
+      "structuredExplanation": {
+        "coreIdea": "Titrierbare Acidität aus Messwerten",
+        "correctReasoning": "2,0 ml × 0,10 mmol/ml = 0,20 mmol pro 10 ml; auf 1500 ml hochgerechnet sind das 30 mmol.",
+        "wrongAnswerExplanations": {
+          "A": "Bei der Hochrechnung um den Faktor 150 fehlt hier ein Faktor zehn.",
+          "B": "20 mmol/l ist die berechnete Konzentration; für die Tagesmenge muss mit 1,5 l multipliziert werden.",
+          "C": "Die korrekte Hochrechnung ergibt 30 und nicht 300 mmol.",
+          "E": "Dies ist nur die im 10-ml-Aliquot titrierte Stoffmenge."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q12",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Zwei 24-h-Urinproben haben denselben pH, aber unterschiedliche Phosphatkonzentrationen und Volumina. Welche Folgerung ist berechtigt?",
+      "options": [
+        {
+          "text": "Eine identische freie H3O+-Konzentration schliesst Unterschiede der Ammoniumausscheidung aus.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Aus dem pH lässt sich das 24-h-Volumen über die Henderson-Hasselbalch-Gleichung eindeutig berechnen.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die täglich ausgeschiedene titrierbare Säure kann verschieden sein.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Beide müssen dieselbe titrierbare Acidität pro Tag haben.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Die Probe mit weniger Phosphat muss bei gleichem pH mehr phosphatgebundene Säure pro Liter enthalten.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Ammoniummenge und freie Protonenaktivität sind verschiedene Grössen. B: Die Gleichung liefert ein Verhältnis und keine Information über das gesammelte Volumen. C: Der pH erfasst die freie Protonenaktivität, nicht die gesamte an Puffern gebundene und täglich ausgeschiedene Säuremenge. D: Pufferkonzentration und Tagesvolumen können die Menge bei gleichem pH verändern. E: Bei gleichem Verhältnis steht bei weniger Gesamtphosphat auch weniger dieses Puffers pro Liter zur Verfügung. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 10,14–16.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Urin-pH ist keine Säuremenge"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Urin-pH ist keine Säuremenge"
+      ],
+      "questionGoal": "Urin-pH ist keine Säuremenge",
+      "structuredExplanation": {
+        "coreIdea": "Urin-pH ist keine Säuremenge",
+        "correctReasoning": "Der pH erfasst die freie Protonenaktivität, nicht die gesamte an Puffern gebundene und täglich ausgeschiedene Säuremenge.",
+        "wrongAnswerExplanations": {
+          "A": "Ammoniummenge und freie Protonenaktivität sind verschiedene Grössen.",
+          "B": "Die Gleichung liefert ein Verhältnis und keine Information über das gesammelte Volumen.",
+          "D": "Pufferkonzentration und Tagesvolumen können die Menge bei gleichem pH verändern.",
+          "E": "Bei gleichem Verhältnis steht bei weniger Gesamtphosphat auch weniger dieses Puffers pro Liter zur Verfügung."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q13",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zu Protonenübertragungen.",
+      "options": [
+        {
+          "text": "Eine Brønsted-Base nimmt ein Proton auf.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Wasser kann je nach Reaktionspartner als Säure oder als Base wirken.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine Carboxylgruppe kann durch Protonenabgabe zur Carboxylatgruppe werden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Eine protonierte Aminogruppe ist die korrespondierende Base der ungeladenen Aminogruppe.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Protonenakzeptor ist die entsprechende Definition. B: Es ist ein Ampholyt. C: Dieser Strukturwechsel erklärt eine häufige organische Säurefunktion. D: Die protonierte Form ist die korrespondierende Säure. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 3–4.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Säure-Base-Eigenschaften biologischer Gruppen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Säure-Base-Eigenschaften biologischer Gruppen"
+      ],
+      "questionGoal": "Säure-Base-Eigenschaften biologischer Gruppen",
+      "structuredExplanation": {
+        "coreIdea": "Säure-Base-Eigenschaften biologischer Gruppen",
+        "correctReasoning": "Protonenakzeptor ist die entsprechende Definition. Es ist ein Ampholyt. Dieser Strukturwechsel erklärt eine häufige organische Säurefunktion.",
+        "wrongAnswerExplanations": {
+          "A": "Protonenakzeptor ist die entsprechende Definition.",
+          "B": "Es ist ein Ampholyt.",
+          "C": "Dieser Strukturwechsel erklärt eine häufige organische Säurefunktion.",
+          "D": "Die protonierte Form ist die korrespondierende Säure."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b3_kv10_q14",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zu den dargestellten biologischen Säure-Base-Paaren.",
+      "options": [
+        {
+          "text": "Bei gleicher Temperatur bedeutet ein grösserer pKb-Wert eine stärkere Base.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "H2PO4− und HPO4^2− unterscheiden sich durch den Verlust eines Elektrons ohne Protonenübertragung.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "NH4+ und NH3 unterscheiden sich um ein Proton.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Bei der Protonierung einer ungeladenen Aminogruppe nimmt deren positive Ladung ab.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: pKb ist der negative Logarithmus der Basenkonstante; eine stärkere Base besitzt einen kleineren pKb. B: Die höhere negative Ladung entsteht hier durch Abgabe eines H+. C: NH4+ ist die protonierte Säureform. D: Die Aufnahme eines H+ erhöht die formale positive Ladung. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 3–5.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Konjugierte Formen unterscheiden"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Konjugierte Formen unterscheiden"
+      ],
+      "questionGoal": "Konjugierte Formen unterscheiden",
+      "structuredExplanation": {
+        "coreIdea": "Konjugierte Formen unterscheiden",
+        "correctReasoning": "NH4+ ist die protonierte Säureform.",
+        "wrongAnswerExplanations": {
+          "A": "pKb ist der negative Logarithmus der Basenkonstante; eine stärkere Base besitzt einen kleineren pKb.",
+          "B": "Die höhere negative Ladung entsteht hier durch Abgabe eines H+.",
+          "C": "NH4+ ist die protonierte Säureform.",
+          "D": "Die Aufnahme eines H+ erhöht die formale positive Ladung."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q15",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zu pH und Gleichgewichtskonstanten.",
+      "options": [
+        {
+          "text": "In wässrigen Lösungen sind pH-Werte unter 0 oder über 14 grundsätzlich unmöglich.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ka und pKa beschreiben dieselbe Säuregleichgewichtslage in unterschiedlicher mathematischer Form.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Ein Abfall von pH 7 auf pH 6 entspricht näherungsweise einer Verzehnfachung der H3O+-Konzentration.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Kw = 10^−14 gilt unabhängig von der Temperatur exakt für jede wässrige Lösung.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: 0 bis 14 ist ein üblicher Darstellungsbereich und keine allgemeine mathematische Grenze für konzentrierte Lösungen. B: pKa = −lg(Ka). C: Die pH-Skala ist logarithmisch. D: Der angegebene Wert bezieht sich auf etwa 25 °C; Kw ist temperaturabhängig. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 5–7,18.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Logarithmen, Konstanten und Temperatur"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Logarithmen, Konstanten und Temperatur"
+      ],
+      "questionGoal": "Logarithmen, Konstanten und Temperatur",
+      "structuredExplanation": {
+        "coreIdea": "Logarithmen, Konstanten und Temperatur",
+        "correctReasoning": "pKa = −lg(Ka). Die pH-Skala ist logarithmisch.",
+        "wrongAnswerExplanations": {
+          "A": "0 bis 14 ist ein üblicher Darstellungsbereich und keine allgemeine mathematische Grenze für konzentrierte Lösungen.",
+          "B": "pKa = −lg(Ka).",
+          "C": "Die pH-Skala ist logarithmisch.",
+          "D": "Der angegebene Wert bezieht sich auf etwa 25 °C; Kw ist temperaturabhängig."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q16",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zu einem einfachen HA/A−-Puffer bei fester Gesamtpufferkonzentration.",
+      "options": [
+        {
+          "text": "Ein Gemisch aus starker Säure HCl und ihrem Chlorid bildet um pH 7 einen wirksamen konjugierten Puffer.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein flacherer Abschnitt einer Kurve pH gegen zugegebene starke Base entspricht einer höheren Pufferkapazität.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Bei pH = pKa liegen HA und A− näherungsweise im Verhältnis 1:1 vor.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "pKa ± 1 ist eine übliche Orientierung für den gut nutzbaren Pufferbereich.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: HCl ist in Wasser weitgehend dissoziiert; dieses Paar stellt um pH 7 kein geeignetes Pufferreservoir bereit. B: Für dieselbe Basenzugabe ändert sich der pH weniger; die Kapazität ist die reziproke Steigung bei entsprechender Achsenskalierung. C: Der logarithmische Term der Henderson-Hasselbalch-Gleichung ist dann null. D: An den Grenzen liegen die Komponenten etwa im Verhältnis 10:1 oder 1:10 vor. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 8–10,17.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Wirkungsbereich und Kapazität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Wirkungsbereich und Kapazität"
+      ],
+      "questionGoal": "Wirkungsbereich und Kapazität",
+      "structuredExplanation": {
+        "coreIdea": "Wirkungsbereich und Kapazität",
+        "correctReasoning": "Für dieselbe Basenzugabe ändert sich der pH weniger; die Kapazität ist die reziproke Steigung bei entsprechender Achsenskalierung. Der logarithmische Term der Henderson-Hasselbalch-Gleichung ist dann null. An den Grenzen liegen die Komponenten etwa im Verhältnis 10:1 oder 1:10 vor.",
+        "wrongAnswerExplanations": {
+          "A": "HCl ist in Wasser weitgehend dissoziiert; dieses Paar stellt um pH 7 kein geeignetes Pufferreservoir bereit.",
+          "B": "Für dieselbe Basenzugabe ändert sich der pH weniger; die Kapazität ist die reziproke Steigung bei entsprechender Achsenskalierung.",
+          "C": "Der logarithmische Term der Henderson-Hasselbalch-Gleichung ist dann null.",
+          "D": "An den Grenzen liegen die Komponenten etwa im Verhältnis 10:1 oder 1:10 vor."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q17",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zum CO2/HCO3−-System.",
+      "options": [
+        {
+          "text": "Die Lunge kann den CO2-Anteil durch veränderte Ventilation beeinflussen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die Niere beeinflusst den Bicarbonathaushalt unter anderem durch Rückresorption und Neubildung.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine Verdoppelung des gelösten CO2 bei zunächst unverändertem Bicarbonat erhöht den pH um etwa 0,3.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der scheinbare pKa′ muss genau 7,4 sein, damit ein Blut-pH von 7,4 möglich ist.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Damit ist das Puffersystem mit einem regulierbaren Gasfluss gekoppelt. B: Das offene System wird durch Lunge und Niere gemeinsam reguliert. C: Das Verhältnis Bicarbonat/CO2 halbiert sich; der pH sinkt um lg(2), also etwa 0,3. D: Ein passendes Verhältnis von Base zu Säurekomponente ermöglicht pH 7,4 auch bei pKa′ 6,1. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 11–12.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Offenes Bicarbonatpuffersystem"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Offenes Bicarbonatpuffersystem"
+      ],
+      "questionGoal": "Offenes Bicarbonatpuffersystem",
+      "structuredExplanation": {
+        "coreIdea": "Offenes Bicarbonatpuffersystem",
+        "correctReasoning": "Damit ist das Puffersystem mit einem regulierbaren Gasfluss gekoppelt. Das offene System wird durch Lunge und Niere gemeinsam reguliert.",
+        "wrongAnswerExplanations": {
+          "A": "Damit ist das Puffersystem mit einem regulierbaren Gasfluss gekoppelt.",
+          "B": "Das offene System wird durch Lunge und Niere gemeinsam reguliert.",
+          "C": "Das Verhältnis Bicarbonat/CO2 halbiert sich; der pH sinkt um lg(2), also etwa 0,3.",
+          "D": "Ein passendes Verhältnis von Base zu Säurekomponente ermöglicht pH 7,4 auch bei pKa′ 6,1."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b3_kv10_q18",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zu renalen Säureausscheidungsformen.",
+      "options": [
+        {
+          "text": "Die Protonierung von NH3 zu NH4+ bindet Protonen im Harn.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die ausgeschiedene Ammoniummenge wird durch eine Titration nur bis pH 7,4 vollständig erfasst.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Der pKa des NH4+/NH3-Paares liegt genau beim typischen sauren Urin-pH um 5.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "HPO4^2− kann im Tubuluslumen ein Proton aufnehmen und als H2PO4− ausgeschieden werden.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Dies ermöglicht einen wichtigen zusätzlichen Weg der Säureausscheidung. B: Bei diesem Endpunkt bleibt Ammonium grösstenteils protoniert und wird nicht entsprechend vollständig erfasst. C: Er liegt deutlich höher; bei saurem Urin überwiegt NH4+. D: Phosphat trägt so zur titrierbaren Säure bei. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 11,13,16.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Phosphat und Ammonium im Harn"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Phosphat und Ammonium im Harn"
+      ],
+      "questionGoal": "Phosphat und Ammonium im Harn",
+      "structuredExplanation": {
+        "coreIdea": "Phosphat und Ammonium im Harn",
+        "correctReasoning": "Dies ermöglicht einen wichtigen zusätzlichen Weg der Säureausscheidung. Phosphat trägt so zur titrierbaren Säure bei.",
+        "wrongAnswerExplanations": {
+          "A": "Dies ermöglicht einen wichtigen zusätzlichen Weg der Säureausscheidung.",
+          "B": "Bei diesem Endpunkt bleibt Ammonium grösstenteils protoniert und wird nicht entsprechend vollständig erfasst.",
+          "C": "Er liegt deutlich höher; bei saurem Urin überwiegt NH4+.",
+          "D": "Phosphat trägt so zur titrierbaren Säure bei."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q19",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Aussagen zum vereinfachten Urin-Titrationsversuch.",
+      "options": [
+        {
+          "text": "Der Verbrauch bekannter NaOH-Lösung bis pH 7,4 lässt sich über n = c × V in eine Stoffmenge umrechnen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Der Verbrauch im Aliquot ist ohne Berücksichtigung der Probengrösse bereits die 24-h-Ausscheidung.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Phosphatgebundene Protonen werden nur insoweit erfasst, wie sie bei der Titration bis zum Referenz-pH abgegeben werden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Als Endpunkt muss das gesamte H2PO4− in HPO4^2− umgewandelt sein, unabhängig vom erreichten pH.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Das Volumen muss dabei in zur Konzentration passenden Einheiten eingesetzt werden. B: Es muss auf das gesammelte Tagesvolumen hochgerechnet werden. C: Auch bei pH 7,4 ist nicht jedes Phosphat vollständig deprotoniert. D: Die Definition verwendet den Referenz-pH von etwa 7,4 und verlangt keine vollständige Umwandlung. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 14–15.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Messprinzip der titrierbaren Acidität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Messprinzip der titrierbaren Acidität"
+      ],
+      "questionGoal": "Messprinzip der titrierbaren Acidität",
+      "structuredExplanation": {
+        "coreIdea": "Messprinzip der titrierbaren Acidität",
+        "correctReasoning": "Das Volumen muss dabei in zur Konzentration passenden Einheiten eingesetzt werden. Auch bei pH 7,4 ist nicht jedes Phosphat vollständig deprotoniert.",
+        "wrongAnswerExplanations": {
+          "A": "Das Volumen muss dabei in zur Konzentration passenden Einheiten eingesetzt werden.",
+          "B": "Es muss auf das gesammelte Tagesvolumen hochgerechnet werden.",
+          "C": "Auch bei pH 7,4 ist nicht jedes Phosphat vollständig deprotoniert.",
+          "D": "Die Definition verwendet den Referenz-pH von etwa 7,4 und verlangt keine vollständige Umwandlung."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv10_q20",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV10",
+      "stem": "Beurteile die Folgerungen aus der titrierbaren Acidität des Urins.",
+      "options": [
+        {
+          "text": "Eine niedrige titrierbare Acidität allein beweist keine niedrige gesamte renale Netto-Säureausscheidung.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Zwei Proben mit gleicher titrierbarer Säuremenge müssen dieselbe Ammoniummenge enthalten.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die titrierbare Acidität entspricht ausschliesslich der im Urin frei gelösten H3O+-Menge.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Bei einem Urin-pH von 5 überwiegt im Phosphatpaar HPO4^2− gegenüber H2PO4−.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Ammoniumausscheidung und Bicarbonatverluste müssen für die gesamte Bilanz zusätzlich berücksichtigt werden. B: Die beiden Ausscheidungsformen können sich unabhängig unterscheiden. C: Ein wesentlicher Anteil stammt aus gebundenen, während der Titration freigesetzten Protonen. D: Bei einem pH deutlich unter dem zweiten pKa überwiegt die protonierte Form H2PO4−. Quelle: Küpfer: Säure-Basen-Chemie und Puffersysteme, KV10, HS2026; PDF-S. 14–16.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV10",
+        "Grenzen einer einzelnen Titrationsmessung"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Grenzen einer einzelnen Titrationsmessung"
+      ],
+      "questionGoal": "Grenzen einer einzelnen Titrationsmessung",
+      "structuredExplanation": {
+        "coreIdea": "Grenzen einer einzelnen Titrationsmessung",
+        "correctReasoning": "Ammoniumausscheidung und Bicarbonatverluste müssen für die gesamte Bilanz zusätzlich berücksichtigt werden.",
+        "wrongAnswerExplanations": {
+          "A": "Ammoniumausscheidung und Bicarbonatverluste müssen für die gesamte Bilanz zusätzlich berücksichtigt werden.",
+          "B": "Die beiden Ausscheidungsformen können sich unabhängig unterscheiden.",
+          "C": "Ein wesentlicher Anteil stammt aus gebundenen, während der Titration freigesetzten Protonen.",
+          "D": "Bei einem pH deutlich unter dem zweiten pKa überwiegt die protonierte Form H2PO4−."
+        }
+      },
+      "reviewedQualityFlags": [
+        "weak_distractor"
+      ]
+    }
+  ]
+}
