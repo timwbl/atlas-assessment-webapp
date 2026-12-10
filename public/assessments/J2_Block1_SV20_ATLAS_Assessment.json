@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "SV_Hydrostatik_WS26-27.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 29.10.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Offensichtlichen Radius-Pfeilfehler PDF-S.12 korrigiert: passive Erweiterung bedeutet Radiuszunahme und Widerstandsabnahme. Keine universelle monotone Aussage zur Viskosität bei abnehmendem Fluss: Durchmesser, Scherung, Aggregation und Messbedingungen getrennt behandelt. Abgleich der Röhrenviskosität: Pries et al.1992 https://pubmed.ncbi.nlm.nih.gov/1481902/ sowie Reinke et al.1986 https://pubmed.ncbi.nlm.nih.gov/3742742/.",
+  "sourceSummary": "SV_Hydrostatik_WS26-27.pdf; Universität Bern, HS 2026. Vollständiger Text aller 19 PDF-Seiten und vollständiger vorhandener Untertitel KV20 (Aufnahmetitel Hydrodynamik II, tatsächlicher Inhalt SV20) gelesen. Alle 20 Fragen, Optionen und vollständigen einfachen sowie strukturierten Erklärungen einzeln geprüft. Drei Originalabbildungen unterstützen Erythrozytenpassage, lokale Compliance und Druck-Fluss-Regulation. Sachfremde Optionen durch rheologische, mathematische und hämodynamisch benachbarte Fehlannahmen ersetzt. Der Radius-Pfeilfehler war bereits richtig berücksichtigt und bleibt korrigiert: passive Erweiterung bedeutet Radiuszunahme und Widerstandsabnahme. Die schon vorhandene vorsichtige Behandlung der Blutviskosität bleibt erhalten; Durchmesser, Hämatokrit, Scherung und Messbedingungen werden nicht pauschal gleichgesetzt. Weder die falsche mündliche Gleichsetzung einer newtonschen Flüssigkeit mit fehlender Viskosität noch eine generelle EPO-Zunahme bei Niereninsuffizienz wird übernommen. Eigenständige Übungsfragen, keine Originalprüfungsfragen oder klinischen Handlungsempfehlungen. Rechenannahmen ausdrücklich gesetzt, Schwierigkeit redaktionell eingeschätzt; Kennungen, Typen, Reihenfolge und richtige Schlüssel erhalten.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -78,7 +78,7 @@
       "concepts": [
         "Gemeinsamer Höhenanteil"
       ],
-      "questionGoal": "Gemeinsamer Höhenanteil",
+      "questionGoal": "Gleiche additive hydrostatische Beiträge bei der arteriovenösen Druckdifferenz herausrechnen.",
       "structuredExplanation": {
         "coreIdea": "Gemeinsamer Höhenanteil",
         "correctReasoning": "Der gleiche additive Anteil fällt bei der Differenzbildung weg.",
@@ -93,8 +93,8 @@
     {
       "id": "j2_b1_sv20_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -143,7 +143,7 @@
       "concepts": [
         "Armhöhe bei Blutdruckmessung"
       ],
-      "questionGoal": "Armhöhe bei Blutdruckmessung",
+      "questionGoal": "Hydrostatische Messabweichung einer unter Herzhöhe liegenden Manschette berechnen.",
       "structuredExplanation": {
         "coreIdea": "Armhöhe bei Blutdruckmessung",
         "correctReasoning": "Unterhalb des Referenzniveaus erhöht die Flüssigkeitssäule den Druck.",
@@ -184,12 +184,12 @@
           "id": "C"
         },
         {
-          "text": "Eine kollabierte Vene muss unbegrenzt beliebige negative transmuralen Drücke offen weiterleiten.",
+          "text": "Eine bereits kollabierte extrathorakale Vene leitet jeden weiteren Druckabfall wie ein unverändert offenes starres Rohr weiter.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Auch ihr lokaler Druck enthält einen hydrostatischen Anteil. B: Der Höhenanteil hat oberhalb der Referenz ein negatives Vorzeichen. C: Entscheidend ist der Druck relativ zur Umgebung. D: Kollaps begrenzt die einfache offene Säulenbetrachtung. Quelle: Vorlesungsfolien, PDF-S. 3–4.",
+      "explanation": "A: Auch ihr lokaler Druck enthält einen hydrostatischen Anteil. B: Der Höhenanteil hat oberhalb der Referenz ein negatives Vorzeichen. C: Entscheidend ist der Druck relativ zur Umgebung. D: Der Kollaps verändert den Querschnitt und begrenzt die einfache offene Flüssigkeitssäulenbetrachtung. Ein kollabierbares Gefäss verhält sich nicht wie ein starres, stets offenes Rohr. Quelle: Vorlesungsfolien, PDF-S. 3–4.",
       "trap": "",
       "tags": [
         "J2",
@@ -203,7 +203,7 @@
       "concepts": [
         "Venendruck über Herzhöhe"
       ],
-      "questionGoal": "Venendruck über Herzhöhe",
+      "questionGoal": "Höhenabhängigen Venendruck mit Umgebung und Kollapsgrenze verknüpfen.",
       "structuredExplanation": {
         "coreIdea": "Venendruck über Herzhöhe",
         "correctReasoning": "Der Höhenanteil hat oberhalb der Referenz ein negatives Vorzeichen. Entscheidend ist der Druck relativ zur Umgebung.",
@@ -211,15 +211,15 @@
           "A": "Auch ihr lokaler Druck enthält einen hydrostatischen Anteil.",
           "B": "Der Höhenanteil hat oberhalb der Referenz ein negatives Vorzeichen.",
           "C": "Entscheidend ist der Druck relativ zur Umgebung.",
-          "D": "Kollaps begrenzt die einfache offene Säulenbetrachtung."
+          "D": "Der Kollaps verändert den Querschnitt und begrenzt die einfache offene Flüssigkeitssäulenbetrachtung. Ein kollabierbares Gefäss verhält sich nicht wie ein starres, stets offenes Rohr."
         }
       }
     },
     {
       "id": "j2_b1_sv20_q04",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -263,7 +263,7 @@
       "concepts": [
         "Hydrostatik und Strömungsdruck"
       ],
-      "questionGoal": "Hydrostatik und Strömungsdruck",
+      "questionGoal": "Absoluten Druck, hydrostatischen Zusatz und perfusionswirksamen Gradient unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Hydrostatik und Strömungsdruck",
         "correctReasoning": "Der Widerstandsverlust ist vom Höhenanteil zu unterscheiden. Sonst kann Hydrostatik einen Unterschied vortäuschen oder überlagern. Dies setzt gleiches Niveau und offene vergleichbare Säulen voraus.",
@@ -289,7 +289,7 @@
       "stem": "Bei sonst gleichen Bedingungen steigt der Hämatokrit deutlich an. Welche Folge ist im vereinfachten Strömungsmodell am ehesten zu erwarten?",
       "options": [
         {
-          "text": "Vollständiger Ersatz der Viskosität durch Compliance",
+          "text": "Geringere Viskosität, weil zusätzliche Erythrozyten den Plasmaproteineffekt immer vollständig aufheben",
           "correct": false,
           "id": "A"
         },
@@ -304,17 +304,17 @@
           "id": "C"
         },
         {
-          "text": "Eine feste Verdopplung des Flusses unabhängig von der Änderung",
+          "text": "Unveränderter Fluss, weil Poiseuille ausschliesslich den Radius und keinen Viskositätseinfluss enthält",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Unveränderter Widerstand, weil Blut nur aus Wasser besteht",
+          "text": "Geringerer Strömungswiderstand allein deshalb, weil mehr Erythrozyten mehr Sauerstoff transportieren können",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Rheologie und Wanddehnbarkeit sind unterschiedliche Eigenschaften. B: Das ist keine allgemeine Folge erhöhten Hämatokrits. C: Ein höherer Zellanteil kann den Strömungswiderstand erhöhen. D: Eine solche universelle Bilanz folgt nicht. E: Blut enthält Zellen und Proteine. Quelle: Vorlesungsfolien, PDF-S. 5–6.",
+      "explanation": "A: Der höhere Zellvolumenanteil erhöht unter vergleichbaren Bedingungen die scheinbare Blutviskosität. Er hebt den Einfluss der Plasmaproteine nicht vollständig auf. B: Das ist keine allgemeine Folge erhöhten Hämatokrits. C: Ein höherer Zellanteil kann den Strömungswiderstand erhöhen. D: Die Viskosität steht im Poiseuille-Modell im Nenner des Volumenstroms. Ihre Änderung kann den Fluss bei gleichem Druckgefälle verändern. E: Sauerstofftransportkapazität und mechanischer Strömungswiderstand sind verschiedene Grössen. Der höhere Zellanteil kann die Viskosität und damit den Widerstand erhöhen. Quelle: Vorlesungsfolien, PDF-S. 5–6.",
       "trap": "",
       "tags": [
         "J2",
@@ -328,15 +328,15 @@
       "concepts": [
         "Hämatokrit und Widerstand"
       ],
-      "questionGoal": "Hämatokrit und Widerstand",
+      "questionGoal": "Erhöhten Hämatokrit bei vergleichbaren Bedingungen auf Viskosität und Strömungswiderstand beziehen.",
       "structuredExplanation": {
         "coreIdea": "Hämatokrit und Widerstand",
         "correctReasoning": "Ein höherer Zellanteil kann den Strömungswiderstand erhöhen.",
         "wrongAnswerExplanations": {
-          "A": "Rheologie und Wanddehnbarkeit sind unterschiedliche Eigenschaften.",
+          "A": "Der höhere Zellvolumenanteil erhöht unter vergleichbaren Bedingungen die scheinbare Blutviskosität. Er hebt den Einfluss der Plasmaproteine nicht vollständig auf.",
           "B": "Das ist keine allgemeine Folge erhöhten Hämatokrits.",
-          "D": "Eine solche universelle Bilanz folgt nicht.",
-          "E": "Blut enthält Zellen und Proteine."
+          "D": "Die Viskosität steht im Poiseuille-Modell im Nenner des Volumenstroms. Ihre Änderung kann den Fluss bei gleichem Druckgefälle verändern.",
+          "E": "Sauerstofftransportkapazität und mechanischer Strömungswiderstand sind verschiedene Grössen. Der höhere Zellanteil kann die Viskosität und damit den Widerstand erhöhen."
         }
       }
     },
@@ -354,7 +354,7 @@
       "stem": "Beurteilen Sie die Anwendung eines konstanten Viskositätswerts auf Blut.",
       "options": [
         {
-          "text": "Blut besitzt unter allen Messbedingungen dieselbe Viskosität wie Wasser.",
+          "text": "Die Viskosität des Plasmas ist grundsätzlich unabhängig von dessen Proteingehalt.",
           "correct": false,
           "id": "A"
         },
@@ -374,7 +374,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Zellen, Proteine und Strömungsbedingungen verändern sie. B: Dies verkennt das nichtnewtonsche Verhalten. C: Verformbarkeit ist gerade für enge Gefässe bedeutsam. D: Dies zeigt der Fåhraeus-Lindqvist-Effekt. Quelle: Vorlesungsfolien, PDF-S. 5–8.",
+      "explanation": "A: Auch ohne Erythrozyten beeinflussen gelöste Proteine die Plasmaviskosität. Blutviskosität ist daher nicht allein eine Frage der Zellen. B: Dies verkennt das nichtnewtonsche Verhalten. C: Verformbarkeit ist gerade für enge Gefässe bedeutsam. D: Dies zeigt der Fåhraeus-Lindqvist-Effekt. Quelle: Vorlesungsfolien, PDF-S. 5–8.",
       "trap": "",
       "tags": [
         "J2",
@@ -388,12 +388,12 @@
       "concepts": [
         "Nichtnewtonsches Blut"
       ],
-      "questionGoal": "Nichtnewtonsches Blut",
+      "questionGoal": "Einfluss von Proteinen, Scherbedingungen, Durchmesser und Zellverformbarkeit beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Nichtnewtonsches Blut",
         "correctReasoning": "Dies zeigt der Fåhraeus-Lindqvist-Effekt.",
         "wrongAnswerExplanations": {
-          "A": "Zellen, Proteine und Strömungsbedingungen verändern sie.",
+          "A": "Auch ohne Erythrozyten beeinflussen gelöste Proteine die Plasmaviskosität. Blutviskosität ist daher nicht allein eine Frage der Zellen.",
           "B": "Dies verkennt das nichtnewtonsche Verhalten.",
           "C": "Verformbarkeit ist gerade für enge Gefässe bedeutsam.",
           "D": "Dies zeigt der Fåhraeus-Lindqvist-Effekt."
@@ -414,22 +414,22 @@
       "stem": "Bei kleiner werdenden Gefässdurchmessern im Bereich oberhalb des Viskositätsminimums sinkt die scheinbare Viskosität. Welche Erklärung passt zum dargestellten Effekt?",
       "options": [
         {
-          "text": "Umwandlung von Plasma in Gas an der Gefässwand",
+          "text": "Zunehmende Konzentration der Erythrozyten unmittelbar an der Gefässwand",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Vollständige Auflösung der Erythrozyten in jedem kleinen Gefäss",
+          "text": "Notwendige dauerhafte Verminderung des Hämatokrits im gesamten Blutvolumen bei jedem kleineren Gefässdurchmesser",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Zunehmende Verdickung aller Erythrozyten zu starren Kugeln",
+          "text": "Alleinige Verdünnung des Plasmas durch Wasser, das bei kleinerem Durchmesser zwangsläufig durch die Gefässwand eintritt",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Verlust sämtlicher Plasmaproteine allein durch geringeren Durchmesser",
+          "text": "Bildung eines starren, unverformbaren Erythrozytenkerns mit vollständig reibungsfreier Passage",
           "correct": false,
           "id": "D"
         },
@@ -439,7 +439,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist kein physiologischer Rheologiemechanismus. B: Physiologische Mikrozirkulation setzt keine Hämolyse voraus. C: Dies würde die enge Passage eher erschweren. D: Die Durchmesserabhängigkeit setzt keinen generellen Proteinverlust voraus. E: Die räumliche Zellverteilung verändert den Strömungswiderstand. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
+      "explanation": "A: Die beschriebene axiale Anordnung lässt eine relativ zellarme wandnahe Plasmaschicht entstehen. Eine zunehmend dicht zellbesetzte Randschicht ist gerade nicht die gesuchte Erklärung. B: Die Durchmesserabhängigkeit der scheinbaren Viskosität kann aus lokaler Zellverteilung und Strömungsbedingungen entstehen. Sie erfordert keine dauerhafte Verminderung des systemischen Zellvolumenanteils. C: Die gezeigte Durchmesserabhängigkeit wird durch Zellverteilung und Passage erklärt. Ein obligatorischer Wassereinstrom mit Plasmaverdünnung ist dafür nicht erforderlich. D: Die Verformbarkeit der Zellen und die Wechselwirkung mit der Plasmaschicht bleiben wichtig. Blut wird durch die axiale Zellverteilung weder starr noch reibungsfrei. E: Die räumliche Zellverteilung verändert den Strömungswiderstand. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
       "trap": "",
       "tags": [
         "J2",
@@ -453,15 +453,15 @@
       "concepts": [
         "Zellarme Randschicht"
       ],
-      "questionGoal": "Zellarme Randschicht",
+      "questionGoal": "Zellarme wandnahe Plasmaschicht von ungeeigneten Erklärungen der Durchmesserabhängigkeit abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Zellarme Randschicht",
         "correctReasoning": "Die räumliche Zellverteilung verändert den Strömungswiderstand.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist kein physiologischer Rheologiemechanismus.",
-          "B": "Physiologische Mikrozirkulation setzt keine Hämolyse voraus.",
-          "C": "Dies würde die enge Passage eher erschweren.",
-          "D": "Die Durchmesserabhängigkeit setzt keinen generellen Proteinverlust voraus."
+          "A": "Die beschriebene axiale Anordnung lässt eine relativ zellarme wandnahe Plasmaschicht entstehen. Eine zunehmend dicht zellbesetzte Randschicht ist gerade nicht die gesuchte Erklärung.",
+          "B": "Die Durchmesserabhängigkeit der scheinbaren Viskosität kann aus lokaler Zellverteilung und Strömungsbedingungen entstehen. Sie erfordert keine dauerhafte Verminderung des systemischen Zellvolumenanteils.",
+          "C": "Die gezeigte Durchmesserabhängigkeit wird durch Zellverteilung und Passage erklärt. Ein obligatorischer Wassereinstrom mit Plasmaverdünnung ist dafür nicht erforderlich.",
+          "D": "Die Verformbarkeit der Zellen und die Wechselwirkung mit der Plasmaschicht bleiben wichtig. Blut wird durch die axiale Zellverteilung weder starr noch reibungsfrei."
         }
       }
     },
@@ -476,7 +476,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "SV20",
-      "stem": "Beurteilen Sie die Durchmesserabhängigkeit der scheinbaren Blutviskosität.",
+      "stem": "Die Originalaufnahme zeigt verformte Erythrozyten in einer engen Kapillare. Beurteile die Durchmesserabhängigkeit der scheinbaren Blutviskosität.",
       "options": [
         {
           "text": "Die Abnahme der Viskosität lässt sich nicht unbegrenzt bis zum Durchmesser null fortsetzen.",
@@ -484,12 +484,12 @@
           "id": "A"
         },
         {
-          "text": "Gefässdurchmesser und Hämatokrit sind definitionsgemäss dieselbe Messgrösse.",
+          "text": "Beim Eintritt in ein engeres Gefäss sinkt das Volumen jedes Erythrozyten automatisch im gleichen Verhältnis wie das Gefässlumen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das gezeigte Minimum beweist, dass jedes Gefäss bei exakt demselben Durchmesser optimal arbeitet.",
+          "text": "Ein Minimum der scheinbaren Viskosität legt für jedes Gefäss exakt denselben optimalen Durchmesser fest.",
           "correct": false,
           "id": "C"
         },
@@ -499,7 +499,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Unterhalb eines Minimums erschwert die Zellpassage den Fluss. B: Durchmesser beschreibt Geometrie, Hämatokrit den Zellvolumenanteil. C: Der Verlauf hängt von Modell und Bedingungen ab. D: Die Zellen müssen sich dem Lumen anpassen. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
+      "explanation": "A: Unterhalb eines Minimums erschwert die Zellpassage den Fluss. B: Die Passage beruht wesentlich auf Formänderung und Verformbarkeit. Ein engeres Lumen bedeutet nicht, dass das Zellvolumen automatisch im gleichen Verhältnis schrumpft. C: Der Verlauf hängt von Hämatokrit, Scherbedingungen und Modell ab. Ein beobachtetes Minimum ist keine universelle optimale Durchmesservorgabe für jedes Gefäss. D: Die Zellen müssen sich dem Lumen anpassen. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
       "trap": "",
       "tags": [
         "J2",
@@ -513,23 +513,30 @@
       "concepts": [
         "Grenzen des Fåhraeus-Lindqvist-Effekts"
       ],
-      "questionGoal": "Grenzen des Fåhraeus-Lindqvist-Effekts",
+      "questionGoal": "Verformte Erythrozyten im Originalbild mit begrenzter Passage und Viskositätsminimum verknüpfen.",
       "structuredExplanation": {
         "coreIdea": "Grenzen des Fåhraeus-Lindqvist-Effekts",
         "correctReasoning": "Unterhalb eines Minimums erschwert die Zellpassage den Fluss. Die Zellen müssen sich dem Lumen anpassen.",
         "wrongAnswerExplanations": {
           "A": "Unterhalb eines Minimums erschwert die Zellpassage den Fluss.",
-          "B": "Durchmesser beschreibt Geometrie, Hämatokrit den Zellvolumenanteil.",
-          "C": "Der Verlauf hängt von Modell und Bedingungen ab.",
+          "B": "Die Passage beruht wesentlich auf Formänderung und Verformbarkeit. Ein engeres Lumen bedeutet nicht, dass das Zellvolumen automatisch im gleichen Verhältnis schrumpft.",
+          "C": "Der Verlauf hängt von Hämatokrit, Scherbedingungen und Modell ab. Ein beobachtetes Minimum ist keine universelle optimale Durchmesservorgabe für jedes Gefäss.",
           "D": "Die Zellen müssen sich dem Lumen anpassen."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv20-kapillare-erythrozyten.png",
+          "alt": "Originale kolorierte elektronenmikroskopische Kapillaraufnahme mit rot dargestellten, dem engen Lumen angepassten Erythrozyten.",
+          "caption": "Originalabbildung: SV20 Hydrostatik/Hydrodynamik, HS 2026, PDF-S. 8; Ausschnitt der Kapillaraufnahme."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv20_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -578,7 +585,7 @@
       "concepts": [
         "Compliance berechnen"
       ],
-      "questionGoal": "Compliance berechnen",
+      "questionGoal": "Lokale mittlere Compliance aus vorgegebenen Volumen- und Druckänderungen berechnen.",
       "structuredExplanation": {
         "coreIdea": "Compliance berechnen",
         "correctReasoning": "C=ΔV/ΔP=30/10.",
@@ -614,7 +621,7 @@
           "id": "B"
         },
         {
-          "text": "Ein zwingender Verschluss aller peripheren Gefässe",
+          "text": "Die Druckänderung wird in diesem Modell durch das Produkt ΔV · C bestimmt.",
           "correct": false,
           "id": "C"
         },
@@ -624,12 +631,12 @@
           "id": "D"
         },
         {
-          "text": "Ein dauerhaft fehlender systolischer Druckanstieg",
+          "text": "Die Druckänderung lässt sich allein aus der Compliance ohne Kenntnis der aufgenommenen Volumenänderung bestimmen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre bei höherer Compliance zu erwarten. B: ΔP=ΔV/C nimmt bei kleinerem C zu. C: Die Änderung erfordert keinen derartigen Verschluss. D: Compliance verbindet gerade ΔV und ΔP. E: Geringere Compliance dämpft den Druckanstieg schlechter. Quelle: Vorlesungsfolien, PDF-S. 9–11.",
+      "explanation": "A: Dies wäre bei höherer Compliance zu erwarten. B: ΔP=ΔV/C nimmt bei kleinerem C zu. C: Aus C = ΔV/ΔP folgt ΔP = ΔV/C. Das Produkt aus Volumenänderung und Compliance beschreibt keine Druckänderung. D: Compliance verbindet gerade ΔV und ΔP. E: Für die Druckänderung werden im Modell sowohl die effektive Compliance als auch die aufgenommene Volumenänderung benötigt. Die Compliance allein bestimmt keine konkrete Druckänderung. Quelle: Vorlesungsfolien, PDF-S. 9–11.",
       "trap": "",
       "tags": [
         "J2",
@@ -643,15 +650,15 @@
       "concepts": [
         "Steife Aorta"
       ],
-      "questionGoal": "Steife Aorta",
+      "questionGoal": "Geringere Compliance bei gleichem aufgenommenem Volumen auf die Druckänderung beziehen.",
       "structuredExplanation": {
         "coreIdea": "Steife Aorta",
         "correctReasoning": "ΔP=ΔV/C nimmt bei kleinerem C zu.",
         "wrongAnswerExplanations": {
           "A": "Dies wäre bei höherer Compliance zu erwarten.",
-          "C": "Die Änderung erfordert keinen derartigen Verschluss.",
+          "C": "Aus C = ΔV/ΔP folgt ΔP = ΔV/C. Das Produkt aus Volumenänderung und Compliance beschreibt keine Druckänderung.",
           "D": "Compliance verbindet gerade ΔV und ΔP.",
-          "E": "Geringere Compliance dämpft den Druckanstieg schlechter."
+          "E": "Für die Druckänderung werden im Modell sowohl die effektive Compliance als auch die aufgenommene Volumenänderung benötigt. Die Compliance allein bestimmt keine konkrete Druckänderung."
         }
       }
     },
@@ -666,7 +673,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "SV20",
-      "stem": "Beurteilen Sie Druck-Volumen-Beziehungen in einem angegebenen Arbeitsbereich.",
+      "stem": "Im Originaldiagramm ist Volumen gegen Druck aufgetragen. Beurteile die Druck-Volumen-Beziehungen im jeweiligen Arbeitsbereich.",
       "options": [
         {
           "text": "Ein steilerer Anstieg von Volumen gegen Druck bedeutet höhere Compliance.",
@@ -703,7 +710,7 @@
       "concepts": [
         "Compliance vergleichen"
       ],
-      "questionGoal": "Compliance vergleichen",
+      "questionGoal": "Lokale Volumen-Druck-Steigungen im Original für Vene und Arterie interpretieren.",
       "structuredExplanation": {
         "coreIdea": "Compliance vergleichen",
         "correctReasoning": "Die Steigung ist ΔV/ΔP. Sie besitzen im physiologischen Bereich eine hohe Kapazität beziehungsweise Compliance. Reale Druck-Volumen-Beziehungen sind häufig nichtlinear.",
@@ -713,7 +720,14 @@
           "C": "Reale Druck-Volumen-Beziehungen sind häufig nichtlinear.",
           "D": "Compliance ist Volumen pro Druck, Widerstand Druck pro Fluss."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv20-compliance-kurven.png",
+          "alt": "Originaldiagramm mit Volumen auf der vertikalen und Druck auf der horizontalen Achse, Kurven für Vene und Arterie sowie grünen lokalen Steigungen.",
+          "caption": "Originalabbildung: SV20 Hydrostatik/Hydrodynamik, HS 2026, PDF-S. 11; Ausschnitt des Compliance-Diagramms."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv20_q12",
@@ -739,7 +753,7 @@
           "id": "B"
         },
         {
-          "text": "Die Aortenwand muss hierfür aus Skelettmuskelfasern bestehen",
+          "text": "Arterieller und venöser Druck werden zu Beginn jeder Diastole vollständig gleich.",
           "correct": false,
           "id": "C"
         },
@@ -754,7 +768,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die Klappe verhindert Rückfluss und ist keine aktive Pumpe. B: Der elastische Rückstoss stützt den diastolischen Fluss. C: Elastischer Rückstoss benötigt keine Skelettmuskelfasern. D: Der diastolische Vorwärtsfluss wird durch den Windkessel gestützt. E: Der Widerstand bleibt Teil der Flussbilanz. Quelle: Vorlesungsfolien, PDF-S. 9–10.",
+      "explanation": "A: Die Klappe verhindert Rückfluss und ist keine aktive Pumpe. B: Der elastische Rückstoss stützt den diastolischen Fluss. C: Ein vollständiger Druckausgleich würde die treibende Druckdifferenz beseitigen. Der elastische Rückstoss erhält dagegen einen arteriellen Druck und ermöglicht weiteren Fluss gegen den peripheren Widerstand. D: Der diastolische Vorwärtsfluss wird durch den Windkessel gestützt. E: Der Widerstand bleibt Teil der Flussbilanz. Quelle: Vorlesungsfolien, PDF-S. 9–10.",
       "trap": "",
       "tags": [
         "J2",
@@ -768,13 +782,13 @@
       "concepts": [
         "Windkessel in der Diastole"
       ],
-      "questionGoal": "Windkessel in der Diastole",
+      "questionGoal": "Diastolischen Vorwärtsfluss aus systolisch gespeicherter elastischer Energie erklären.",
       "structuredExplanation": {
         "coreIdea": "Windkessel in der Diastole",
         "correctReasoning": "Der elastische Rückstoss stützt den diastolischen Fluss.",
         "wrongAnswerExplanations": {
           "A": "Die Klappe verhindert Rückfluss und ist keine aktive Pumpe.",
-          "C": "Elastischer Rückstoss benötigt keine Skelettmuskelfasern.",
+          "C": "Ein vollständiger Druckausgleich würde die treibende Druckdifferenz beseitigen. Der elastische Rückstoss erhält dagegen einen arteriellen Druck und ermöglicht weiteren Fluss gegen den peripheren Widerstand.",
           "D": "Der diastolische Vorwärtsfluss wird durch den Windkessel gestützt.",
           "E": "Der Widerstand bleibt Teil der Flussbilanz."
         }
@@ -804,7 +818,7 @@
           "id": "B"
         },
         {
-          "text": "Die Windkesselwirkung erzeugt zusätzliche Energie ohne vorherige Arbeit des Herzens.",
+          "text": "Der diastolische Windkesselfluss benötigt keinen zuvor während der Systole gespeicherten Energievorrat.",
           "correct": false,
           "id": "C"
         },
@@ -814,7 +828,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Sie beschreiben Flusshemmung beziehungsweise Volumendehnbarkeit. B: Ohne Dehnung fehlt diese Reserve. C: Sie speichert und verteilt kardial zugeführte Energie. D: Ein Teil des Volumens wird zeitversetzt weitergegeben. Quelle: Vorlesungsfolien, PDF-S. 9–12.",
+      "explanation": "A: Sie beschreiben Flusshemmung beziehungsweise Volumendehnbarkeit. B: Ohne Dehnung fehlt diese Reserve. C: Die gedehnte Gefässwand speichert in der Systole einen Teil der vom Herzen geleisteten Arbeit. Diese gespeicherte elastische Energie unterstützt den späteren diastolischen Fluss. D: Ein Teil des Volumens wird zeitversetzt weitergegeben. Quelle: Vorlesungsfolien, PDF-S. 9–12.",
       "trap": "",
       "tags": [
         "J2",
@@ -828,14 +842,14 @@
       "concepts": [
         "Pulsdämpfung"
       ],
-      "questionGoal": "Pulsdämpfung",
+      "questionGoal": "Zeitliche Flussglättung von Widerstand und vermeintlich selbst erzeugter Energie abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Pulsdämpfung",
         "correctReasoning": "Ein Teil des Volumens wird zeitversetzt weitergegeben.",
         "wrongAnswerExplanations": {
           "A": "Sie beschreiben Flusshemmung beziehungsweise Volumendehnbarkeit.",
           "B": "Ohne Dehnung fehlt diese Reserve.",
-          "C": "Sie speichert und verteilt kardial zugeführte Energie.",
+          "C": "Die gedehnte Gefässwand speichert in der Systole einen Teil der vom Herzen geleisteten Arbeit. Diese gespeicherte elastische Energie unterstützt den späteren diastolischen Fluss.",
           "D": "Ein Teil des Volumens wird zeitversetzt weitergegeben."
         }
       },
@@ -857,7 +871,7 @@
       "stem": "Bei einer passiv dehnbaren Arterie steigt mit ΔP zugleich der Radius. Warum kann Q stärker steigen als bei einem starren Rohr?",
       "options": [
         {
-          "text": "Das Blut wird allein wegen der Dehnung zwangsläufig inkompressibel",
+          "text": "Passive Dehnung ist gleichbedeutend mit einer myogenen Kontraktion und steigert deshalb den Widerstand.",
           "correct": false,
           "id": "A"
         },
@@ -867,7 +881,7 @@
           "id": "B"
         },
         {
-          "text": "Die Gefässlänge muss bei jeder Druckänderung um die vierte Potenz zunehmen",
+          "text": "Trotz Radiuszunahme bleibt der Widerstand unverändert, weil er nur von Länge und Viskosität abhängt.",
           "correct": false,
           "id": "C"
         },
@@ -877,12 +891,12 @@
           "id": "D"
         },
         {
-          "text": "Der Druckgradient wird durch jede Dehnung auf null reduziert",
+          "text": "Nach Kontinuität muss der Gesamtfluss trotz grösserem Radius und höherem Druckgradienten gleich bleiben.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Dehnbarkeit betrifft primär die Wand. B: Beide Effekte fördern den Fluss. C: Eine solche Voraussetzung besteht nicht. D: Ein grösserer Radius senkt den Widerstand. E: Der vorgegebene Anstieg von ΔP bleibt Teil des Modells. Quelle: Vorlesungsfolien, PDF-S. 12.",
+      "explanation": "A: Passive Erweiterung bei höherem Druck und aktive myogene Kontraktion sind verschiedene Vorgänge. Bei passiver Radiuszunahme sinkt der Strömungswiderstand. B: Beide Effekte fördern den Fluss. C: Im Poiseuille-Modell hängt der Widerstand zusätzlich invers von der vierten Potenz des Radius ab. Der Radius kann deshalb nicht aus der Betrachtung ausgeschlossen werden. D: Ein grösserer Radius senkt den Widerstand. E: Kontinuität verlangt innerhalb eines stationären Stromwegs denselben Volumenstrom an aufeinanderfolgenden Querschnitten. Sie legt den Flusswert nach geänderten Randbedingungen nicht auf den alten Wert fest. Quelle: Vorlesungsfolien, PDF-S. 12.",
       "trap": "",
       "tags": [
         "J2",
@@ -896,15 +910,15 @@
       "concepts": [
         "Druckabhängige Gefässweite"
       ],
-      "questionGoal": "Druckabhängige Gefässweite",
+      "questionGoal": "Passiven druckabhängigen Radiusanstieg von aktiver Regulation und starrer Geometrie unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Druckabhängige Gefässweite",
         "correctReasoning": "Beide Effekte fördern den Fluss.",
         "wrongAnswerExplanations": {
-          "A": "Die Dehnbarkeit betrifft primär die Wand.",
-          "C": "Eine solche Voraussetzung besteht nicht.",
+          "A": "Passive Erweiterung bei höherem Druck und aktive myogene Kontraktion sind verschiedene Vorgänge. Bei passiver Radiuszunahme sinkt der Strömungswiderstand.",
+          "C": "Im Poiseuille-Modell hängt der Widerstand zusätzlich invers von der vierten Potenz des Radius ab. Der Radius kann deshalb nicht aus der Betrachtung ausgeschlossen werden.",
           "D": "Ein grösserer Radius senkt den Widerstand.",
-          "E": "Der vorgegebene Anstieg von ΔP bleibt Teil des Modells."
+          "E": "Kontinuität verlangt innerhalb eines stationären Stromwegs denselben Volumenstrom an aufeinanderfolgenden Querschnitten. Sie legt den Flusswert nach geänderten Randbedingungen nicht auf den alten Wert fest."
         }
       }
     },
@@ -919,7 +933,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "SV20",
-      "stem": "Eine Organarteriole hält ihren Fluss bei moderat steigendem Perfusionsdruck ungefähr konstant. Welche aktive Anpassung passt dazu?",
+      "stem": "Das Originaldiagramm vergleicht passive Elastizität, ein starres Gefäss und Autoregulation. Eine Organarteriole hält ihren Fluss bei moderat steigendem Perfusionsdruck ungefähr konstant. Welche aktive Anpassung passt dazu?",
       "options": [
         {
           "text": "Eine reine Änderung der Manschettenhöhe",
@@ -942,12 +956,12 @@
           "id": "D"
         },
         {
-          "text": "Eine spontane Umwandlung von Blut in Plasma",
+          "text": "Widerstandsabnahme durch isoliert sinkende Blutviskosität bei unverändertem Radius",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das wäre eine Messänderung, keine Gefässautoregulation. B: Dann würde Q mit ΔP steigen. C: Das würde den druckbedingten Flussanstieg verstärken. D: Aus Q=ΔP/R folgt für konstantes Q ein entsprechender R-Anstieg. E: Das ist kein autoregulatorischer Mechanismus. Quelle: Vorlesungsfolien, PDF-S. 12.",
+      "explanation": "A: Das wäre eine Messänderung, keine Gefässautoregulation. B: Dann würde Q mit ΔP steigen. C: Das würde den druckbedingten Flussanstieg verstärken. D: Aus Q=ΔP/R folgt für konstantes Q ein entsprechender R-Anstieg. E: Eine Widerstandsabnahme würde den druckbedingten Flussanstieg verstärken. Für annähernd konstanten Fluss bei steigendem Perfusionsdruck ist eine passende Widerstandszunahme erforderlich. Quelle: Vorlesungsfolien, PDF-S. 12.",
       "trap": "",
       "tags": [
         "J2",
@@ -961,7 +975,7 @@
       "concepts": [
         "Autoregulation"
       ],
-      "questionGoal": "Autoregulation",
+      "questionGoal": "Abflachende Druck-Fluss-Beziehung im Original durch aktive Widerstandszunahme erklären.",
       "structuredExplanation": {
         "coreIdea": "Autoregulation",
         "correctReasoning": "Aus Q=ΔP/R folgt für konstantes Q ein entsprechender R-Anstieg.",
@@ -969,9 +983,16 @@
           "A": "Das wäre eine Messänderung, keine Gefässautoregulation.",
           "B": "Dann würde Q mit ΔP steigen.",
           "C": "Das würde den druckbedingten Flussanstieg verstärken.",
-          "E": "Das ist kein autoregulatorischer Mechanismus."
+          "E": "Eine Widerstandsabnahme würde den druckbedingten Flussanstieg verstärken. Für annähernd konstanten Fluss bei steigendem Perfusionsdruck ist eine passende Widerstandszunahme erforderlich."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv20-druck-fluss-kurven.png",
+          "alt": "Originaldiagramm des Volumenstroms gegen Druckgradient mit steil steigender elastischer Kurve, linearer starrer Beziehung und abflachender autoregulierter Kurve.",
+          "caption": "Originalabbildung: SV20 Hydrostatik/Hydrodynamik, HS 2026, PDF-S. 12; Ausschnitt der Druck-Fluss-Beziehungen."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv20_q16",
@@ -1026,7 +1047,7 @@
       "concepts": [
         "Bernoulli-Druckdifferenz"
       ],
-      "questionGoal": "Bernoulli-Druckdifferenz",
+      "questionGoal": "Statische Druckdifferenz aus vorgegebenen Geschwindigkeiten im horizontalen Idealmodell berechnen.",
       "structuredExplanation": {
         "coreIdea": "Bernoulli-Druckdifferenz",
         "correctReasoning": "ρ(v₂²−v₁²)/2=1000×8/2.",
@@ -1041,8 +1062,8 @@
     {
       "id": "j2_b1_sv20_q17",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1091,7 +1112,7 @@
       "concepts": [
         "Dynamischer Druck"
       ],
-      "questionGoal": "Dynamischer Druck",
+      "questionGoal": "Quadratischen Geschwindigkeitseinfluss auf den dynamischen Druckanteil bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Dynamischer Druck",
         "correctReasoning": "Er hängt quadratisch von v ab.",
@@ -1151,7 +1172,7 @@
       "concepts": [
         "Statischer Druck und Gesamtenergie"
       ],
-      "questionGoal": "Statischer Druck und Gesamtenergie",
+      "questionGoal": "Statischen Druck von Gesamtenergie und realen Reibungsverlusten unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Statischer Druck und Gesamtenergie",
         "correctReasoning": "Auch Geschwindigkeit und Höhe können beitragen. Die ideale Bernoulli-Summe allein erfasst Dissipation nicht. Dann dominiert häufig der Druckanteil.",
@@ -1166,8 +1187,8 @@
     {
       "id": "j2_b1_sv20_q19",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1216,7 +1237,7 @@
       "concepts": [
         "Lokale Geschwindigkeit und Gesamtfluss"
       ],
-      "questionGoal": "Lokale Geschwindigkeit und Gesamtfluss",
+      "questionGoal": "Erhöhte lokale Geschwindigkeit trotz vermindertem Gesamtfluss anhand von Q/A erklären.",
       "structuredExplanation": {
         "coreIdea": "Lokale Geschwindigkeit und Gesamtfluss",
         "correctReasoning": "v=Q/A hängt von beiden Grössen ab.",
@@ -1231,8 +1252,8 @@
     {
       "id": "j2_b1_sv20_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -1276,7 +1297,7 @@
       "concepts": [
         "Mehrere Effekte integrieren"
       ],
-      "questionGoal": "Mehrere Effekte integrieren",
+      "questionGoal": "Hydrostatische Messverschiebung und steifigkeitsbedingte Druckschwankung getrennt beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Mehrere Effekte integrieren",
         "correctReasoning": "Der Höhenanteil überlagert beide Werte. Die gleiche Volumenänderung erzeugt eine grössere Druckänderung.",
