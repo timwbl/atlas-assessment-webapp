@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "KV33_34_Gasaustausch III_IV_2026st.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 29.10.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Modellgleichungen ausdrücklich bei definiertem Stoffwechsel und stationären Bedingungen. Keine Annahme, arterielle und alveoläre O₂-Spannungen seien in jeder realen Lunge exakt identisch. Henry-Koeffizienten der Folie nicht als Zahlenabfrage übernommen; deren Einheiten werden dort missverständlich dargestellt. Kein pauschaler Austausch alveolärer durch arterielle CO₂-Werte in der Bohr-Gleichung.",
+  "sourceSummary": "KV33_34_Gasaustausch III_IV_2026st.pdf; Universität Bern, HS 2026. Alle 35 Folien, vollständige vorhandene Untertitel KV33 und KV34 sowie alle 20 Fragen mit vollständigen Optionen und einfachen/strukturierten Erklärungen gelesen. Der einleitende Bohr-Überhang wurde auch beim vorherigen Atemmechaniksatz berücksichtigt. Drei Originaldiagramme zu zeitlicher Äquilibrierung, zentraler CO2-Chemorezeption und peripheren O2-Antwortkurven ergänzt. Sachfremde Schleim-, Hautdrüsen-, Rippen- und Erythrozytenzähl-Ablenker durch reale benachbarte Messgrössen, Transportmechanismen und Sensorfunktionen ersetzt. Bisher nicht direkt geprüfte hypoxische K+-Hemmung mit Depolarisation und Ca2+-abhängiger Transmitterfreisetzung in der vorhandenen O2-K-Prim aufgegriffen; die in der Transkription vertauschten K+-/Ca2+-Wörter nicht übernommen. Hypoxische Antwort und Gegenwirkung durch abgeatmetes CO2 mechanistisch verknüpft. Bereits richtige Grenzen von Partialdruck gegenüber Gesamtgehalt, mittlerem Kapillardruck, akuter Säure-Basen-Richtung und bedarfsbezogener Hyperventilation erhalten. Kein ausnahmsloser vollständiger O2-Ausgleich bei jeder Extrembelastung, keine absolute universelle Hypoxieschwelle und keine Gleichsetzung aller Hypoxämien mit Hypoventilation. Modellrechnungen geben keine individuellen Behandlungsgrenzen vor. Eigenständige Übungsfragen; Schwierigkeit redaktionell eingeschätzt. Kennungen, Typen, Reihenfolge und richtige Schlüssel erhalten.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -32,8 +32,8 @@
     {
       "id": "j2_b1_kv33_34_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -43,7 +43,7 @@
       "stem": "Warum enthält gemischt ausgeatmete Luft weniger CO₂ als reine Alveolarluft?",
       "options": [
         {
-          "text": "Die Ausatmung entsteht ausschliesslich aus dem Pleuraspalt.",
+          "text": "Die gesamte gemischte Exspirationsluft entspricht ausschliesslich der letzten endtidalen Gasportion.",
           "correct": false,
           "id": "A"
         },
@@ -58,17 +58,17 @@
           "id": "C"
         },
         {
-          "text": "Die gesamte alveoläre CO₂-Menge wird im Hauptbronchus wieder in O₂ umgewandelt.",
+          "text": "Der CO2-Anteil wird allein durch die inspiratorische Befeuchtung bestimmt, unabhängig vom Stoffwechsel.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Hämoglobin verlässt regelhaft das Blut und bindet CO₂ im Bronchiallumen.",
+          "text": "Ein grösserer CO2-armer Totraumanteil muss den mittleren exspiratorischen CO2-Partialdruck erhöhen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Luft strömt aus den Atemwegen. B: Sie ist bei Frischlufteinatmung CO₂-arm. C: Die Mischung verdünnt den mittleren exspiratorischen CO₂-Anteil. D: Ein solcher Stoffwechsel findet dort nicht statt. E: Dies ist kein normaler Mechanismus. Quelle: Vorlesungsfolien, PDF-S. 3–9.",
+      "explanation": "A: Die gemischte Probe umfasst den ganzen Atemzug einschliesslich CO2-armer Totraumluft. Die letzte endtidale Portion und eine Mischung des gesamten ausgeatmeten Volumens sind nicht dieselbe Probe. B: Sie ist bei Frischlufteinatmung CO₂-arm. C: Die Mischung verdünnt den mittleren exspiratorischen CO₂-Anteil. D: Befeuchtung verändert die verfügbaren Gaspartialdrücke, erklärt aber nicht allein den Unterschied zwischen CO2-reicher Alveolarluft und der gemischten Ausatmung. Deren CO2-armer Totraumanteil verdünnt das alveoläre Gas. E: Bei gleichbleibender alveolärer CO2-Spannung führt mehr CO2-arme Beimischung zur stärkeren Verdünnung und damit zu einem niedrigeren, nicht höheren gemischt-exspiratorischen Wert. Quelle: Vorlesungsfolien, PDF-S. 3–9.",
       "trap": "",
       "tags": [
         "J2",
@@ -82,23 +82,23 @@
       "concepts": [
         "Gemischte Exspirationsluft"
       ],
-      "questionGoal": "Gemischte Exspirationsluft",
+      "questionGoal": "Gemischt-exspiratorische Proben durch Beimischung CO2-armer Totraumluft von Alveolargas unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Gemischte Exspirationsluft",
         "correctReasoning": "Die Mischung verdünnt den mittleren exspiratorischen CO₂-Anteil.",
         "wrongAnswerExplanations": {
-          "A": "Die Luft strömt aus den Atemwegen.",
+          "A": "Die gemischte Probe umfasst den ganzen Atemzug einschliesslich CO2-armer Totraumluft. Die letzte endtidale Portion und eine Mischung des gesamten ausgeatmeten Volumens sind nicht dieselbe Probe.",
           "B": "Sie ist bei Frischlufteinatmung CO₂-arm.",
-          "D": "Ein solcher Stoffwechsel findet dort nicht statt.",
-          "E": "Dies ist kein normaler Mechanismus."
+          "D": "Befeuchtung verändert die verfügbaren Gaspartialdrücke, erklärt aber nicht allein den Unterschied zwischen CO2-reicher Alveolarluft und der gemischten Ausatmung. Deren CO2-armer Totraumanteil verdünnt das alveoläre Gas.",
+          "E": "Bei gleichbleibender alveolärer CO2-Spannung führt mehr CO2-arme Beimischung zur stärkeren Verdünnung und damit zu einem niedrigeren, nicht höheren gemischt-exspiratorischen Wert."
         }
       }
     },
     {
       "id": "j2_b1_kv33_34_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -147,7 +147,7 @@
       "concepts": [
         "Alveoläre Gasgleichung"
       ],
-      "questionGoal": "Alveoläre Gasgleichung",
+      "questionGoal": "Den alveolären O2-Partialdruck mit vorgegebenem inspiratorischem Wert, CO2 und RQ näherungsweise berechnen.",
       "structuredExplanation": {
         "coreIdea": "Alveoläre Gasgleichung",
         "correctReasoning": "150−40/0,8=100.",
@@ -162,8 +162,8 @@
     {
       "id": "j2_b1_kv33_34_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -212,7 +212,7 @@
       "concepts": [
         "Ventilation und CO₂"
       ],
-      "questionGoal": "Ventilation und CO₂",
+      "questionGoal": "Die inverse Beziehung zwischen Alveolarventilation und CO2 bei konstanter Produktion anwenden.",
       "structuredExplanation": {
         "coreIdea": "Ventilation und CO₂",
         "correctReasoning": "PACO₂ ist bei fester Produktion invers zu VA.",
@@ -272,7 +272,7 @@
       "concepts": [
         "Partialdruck und Lösung"
       ],
-      "questionGoal": "Partialdruck und Lösung",
+      "questionGoal": "Partialdruck, physikalische Lösung und unterschiedliche Löslichkeit von gebundenem Gesamtgehalt abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Partialdruck und Lösung",
         "correctReasoning": "Die Löslichkeit unterscheidet sich. Dies ist die Henry-Beziehung. Die Folien zeigen entsprechend unterschiedliche Koeffizienten.",
@@ -316,17 +316,17 @@
           "id": "C"
         },
         {
-          "text": "PO₂ und Hb-Konzentration sind dieselbe Messgrösse.",
+          "text": "Der PO2 erfasst den gelösten und den hämoglobingebundenen Sauerstoff als gemeinsame Gesamtmenge.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein niedriger Hb-Wert verdoppelt automatisch den alveolären PO₂.",
+          "text": "Weniger Hämoglobin muss bei sonst gleichen Bedingungen einen höheren Sauerstoffgesamtgehalt bedeuten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Physikalische Lösung ist auch ohne Hb möglich. B: Hämoglobingebundener Sauerstoff ist ein zusätzlicher Anteil. C: Der Hb-Gehalt beeinflusst die Gesamtmenge. D: Druck und Stoffkonzentration sind verschieden. E: Eine solche direkte Kopplung besteht nicht. Quelle: Vorlesungsfolien, PDF-S. 10–12.",
+      "explanation": "A: Physikalische Lösung ist auch ohne Hb möglich. B: Hämoglobingebundener Sauerstoff ist ein zusätzlicher Anteil. C: Der Hb-Gehalt beeinflusst die Gesamtmenge. D: Der Partialdruck spiegelt den physikalisch gelösten Sauerstoff wider. Der Hb-gebundene Anteil trägt wesentlich zum Gesamtgehalt bei, wird aber durch die PO2-Angabe allein nicht als Menge erfasst. E: Bei gleichem PO2 und sonst gleichen Bindungsbedingungen sinkt mit weniger Hb die Kapazität des gebundenen Anteils. Eine höhere Gesamtmenge folgt daraus nicht. Quelle: Vorlesungsfolien, PDF-S. 10–12.",
       "trap": "",
       "tags": [
         "J2",
@@ -340,15 +340,15 @@
       "concepts": [
         "Blutgas richtig deuten"
       ],
-      "questionGoal": "Blutgas richtig deuten",
+      "questionGoal": "Gleichen O2-Partialdruck von gleicher O2-Transportmenge bei unterschiedlichem Hb unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Blutgas richtig deuten",
         "correctReasoning": "Hämoglobingebundener Sauerstoff ist ein zusätzlicher Anteil.",
         "wrongAnswerExplanations": {
           "A": "Physikalische Lösung ist auch ohne Hb möglich.",
           "C": "Der Hb-Gehalt beeinflusst die Gesamtmenge.",
-          "D": "Druck und Stoffkonzentration sind verschieden.",
-          "E": "Eine solche direkte Kopplung besteht nicht."
+          "D": "Der Partialdruck spiegelt den physikalisch gelösten Sauerstoff wider. Der Hb-gebundene Anteil trägt wesentlich zum Gesamtgehalt bei, wird aber durch die PO2-Angabe allein nicht als Menge erfasst.",
+          "E": "Bei gleichem PO2 und sonst gleichen Bindungsbedingungen sinkt mit weniger Hb die Kapazität des gebundenen Anteils. Eine höhere Gesamtmenge folgt daraus nicht."
         }
       }
     },
@@ -366,12 +366,12 @@
       "stem": "Welche Grösse treibt den Netto-O₂-Transfer über die alveolokapilläre Barriere unmittelbar an?",
       "options": [
         {
-          "text": "Der bronchiale Schleimgehalt allein",
+          "text": "Die Differenz der gesamten gelösten plus hämoglobingebundenen O2-Mengen allein",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Herzfrequenz unabhängig von Gasdrücken und Barriere",
+          "text": "Die hydrostatische Blutdruckdifferenz zwischen Pulmonalarterie und linkem Vorhof",
           "correct": false,
           "id": "B"
         },
@@ -381,17 +381,17 @@
           "id": "C"
         },
         {
-          "text": "Der Unterschied der gesamten Blutmengen in beiden Vorhöfen",
+          "text": "Die Diffusionskapazität allein, auch bei bereits gleichen O2-Partialdrücken",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ausschliesslich die Zahl der Rippen",
+          "text": "Die Strömungsgeschwindigkeit des Blutes allein, unabhängig von der O2-Spannung",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Er ist nicht der unmittelbare molekulare Antrieb. B: Sie kann Transportbedingungen ändern, ersetzt den Gradienten aber nicht. C: Der Gradient bestimmt die Diffusionsrichtung. D: Dies ist keine transbarrieräre Diffusionskraft. E: Sie bestimmt keinen O₂-Gradienten. Quelle: Vorlesungsfolien, PDF-S. 11,13–18.",
+      "explanation": "A: Chemisch gebundene Menge und Partialdruck sind zu unterscheiden. Der unmittelbare Diffusionsantrieb über die Barriere ist die Differenz der O2-Partialdrücke; Hb-Bindung beeinflusst, wie viel O2 das Blut dabei aufnehmen kann. B: Diese Druckdifferenz treibt den Blutfluss im Lungenkreislauf. Für die molekulare O2-Diffusion zwischen Luft und Blut ist dagegen die O2-Partialdruckdifferenz massgebend. C: Der Gradient bestimmt die Diffusionsrichtung. D: Die Diffusionskapazität beschreibt die Übertragungsfähigkeit. Im Modell gilt Gasfluss = DL × Partialdruckdifferenz; bei verschwundenem Gradient entsteht auch bei grosser DL kein weiterer Nettotransfer. E: Blutfluss verändert Zufuhr und Kontaktzeit, ersetzt aber keinen molekularen Partialdruckgradienten. Nach vollständiger Äquilibrierung braucht zusätzlicher Nettotransfer wieder einen passenden Gradienten. Quelle: Vorlesungsfolien, PDF-S. 11,13–18.",
       "trap": "",
       "tags": [
         "J2",
@@ -405,15 +405,15 @@
       "concepts": [
         "Diffusionsantrieb"
       ],
-      "questionGoal": "Diffusionsantrieb",
+      "questionGoal": "Den Partialdruckgradienten als unmittelbaren Diffusionsantrieb von Blutdruck, Blutfluss und Kapazität trennen.",
       "structuredExplanation": {
         "coreIdea": "Diffusionsantrieb",
         "correctReasoning": "Der Gradient bestimmt die Diffusionsrichtung.",
         "wrongAnswerExplanations": {
-          "A": "Er ist nicht der unmittelbare molekulare Antrieb.",
-          "B": "Sie kann Transportbedingungen ändern, ersetzt den Gradienten aber nicht.",
-          "D": "Dies ist keine transbarrieräre Diffusionskraft.",
-          "E": "Sie bestimmt keinen O₂-Gradienten."
+          "A": "Chemisch gebundene Menge und Partialdruck sind zu unterscheiden. Der unmittelbare Diffusionsantrieb über die Barriere ist die Differenz der O2-Partialdrücke; Hb-Bindung beeinflusst, wie viel O2 das Blut dabei aufnehmen kann.",
+          "B": "Diese Druckdifferenz treibt den Blutfluss im Lungenkreislauf. Für die molekulare O2-Diffusion zwischen Luft und Blut ist dagegen die O2-Partialdruckdifferenz massgebend.",
+          "D": "Die Diffusionskapazität beschreibt die Übertragungsfähigkeit. Im Modell gilt Gasfluss = DL × Partialdruckdifferenz; bei verschwundenem Gradient entsteht auch bei grosser DL kein weiterer Nettotransfer.",
+          "E": "Blutfluss verändert Zufuhr und Kontaktzeit, ersetzt aber keinen molekularen Partialdruckgradienten. Nach vollständiger Äquilibrierung braucht zusätzlicher Nettotransfer wieder einen passenden Gradienten."
         }
       },
       "reviewedQualityFlags": [
@@ -468,7 +468,7 @@
       "concepts": [
         "Fläche und Dicke"
       ],
-      "questionGoal": "Fläche und Dicke",
+      "questionGoal": "Die unabhängigen Einflüsse von Fläche, Dicke und gasspezifischem Koeffizienten im DL-Modell anwenden.",
       "structuredExplanation": {
         "coreIdea": "Fläche und Dicke",
         "correctReasoning": "x steht im Nenner. Die Abhängigkeit von A ist linear.",
@@ -483,8 +483,8 @@
     {
       "id": "j2_b1_kv33_34_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -533,7 +533,7 @@
       "concepts": [
         "Diffusionskapazität berechnen"
       ],
-      "questionGoal": "Diffusionskapazität berechnen",
+      "questionGoal": "Diffusionskapazität aus vorgegebenem Gasfluss und mittlerer Partialdruckdifferenz mit Einheit berechnen.",
       "structuredExplanation": {
         "coreIdea": "Diffusionskapazität berechnen",
         "correctReasoning": "DL=Gasfluss/ΔP=200/10.",
@@ -548,8 +548,8 @@
     {
       "id": "j2_b1_kv33_34_q09",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -559,7 +559,7 @@
       "stem": "Ein Gas erreicht schon früh während der Kapillarpassage denselben Partialdruck wie die Alveolarluft. Was begrenzt eine zusätzliche Aufnahme bei unverändertem Alveolardruck dann besonders?",
       "options": [
         {
-          "text": "Die Zahl der Hautdrüsen",
+          "text": "Ausschliesslich eine beliebige weitere Verdünnung der Barriere bei schon ausgeglichenen Partialdrücken",
           "correct": false,
           "id": "A"
         },
@@ -579,12 +579,12 @@
           "id": "D"
         },
         {
-          "text": "Eine obligatorische Umkehr der Diffusion allein nach Ablauf einer Sekunde",
+          "text": "Eine obligatorische Diffusionsumkehr, sobald die Kontaktzeit länger als die Äquilibrierungszeit wird",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie bestimmt den lokalen pulmonalen Transfer nicht. B: Die Äquilibrierung beseitigt gerade diesen Gradienten. C: Im Gleichgewicht bestehen weiterhin bidirektionale Bewegungen. D: Ohne neuen Gradienten entsteht kaum zusätzlicher Nettotransfer. E: Zeit allein legt keine solche Umkehr fest. Quelle: Vorlesungsfolien, PDF-S. 13–19.",
+      "explanation": "A: Ist die Partialdruckdifferenz bereits aufgehoben, erzeugt eine dünnere Barriere allein keinen zusätzlichen lokalen Nettotransfer. Neu zugeführtes noch nicht äquilibriertes Blut schafft dagegen erneut Aufnahmemöglichkeit. B: Die Äquilibrierung beseitigt gerade diesen Gradienten. C: Im Gleichgewicht bestehen weiterhin bidirektionale Bewegungen. D: Ohne neuen Gradienten entsteht kaum zusätzlicher Nettotransfer. E: Eine längere Zeit allein kehrt die Richtung nicht um. Dafür müsste sich die Partialdruckdifferenz umkehren; nach deren Ausgleich bleibt zunächst kein Nettotransfer. Quelle: Vorlesungsfolien, PDF-S. 13–19.",
       "trap": "",
       "tags": [
         "J2",
@@ -598,15 +598,15 @@
       "concepts": [
         "Äquilibrierung"
       ],
-      "questionGoal": "Äquilibrierung",
+      "questionGoal": "Nach früher Äquilibrierung die Bedeutung neu zugeführten noch nicht angeglichenen Blutes erklären.",
       "structuredExplanation": {
         "coreIdea": "Äquilibrierung",
         "correctReasoning": "Ohne neuen Gradienten entsteht kaum zusätzlicher Nettotransfer.",
         "wrongAnswerExplanations": {
-          "A": "Sie bestimmt den lokalen pulmonalen Transfer nicht.",
+          "A": "Ist die Partialdruckdifferenz bereits aufgehoben, erzeugt eine dünnere Barriere allein keinen zusätzlichen lokalen Nettotransfer. Neu zugeführtes noch nicht äquilibriertes Blut schafft dagegen erneut Aufnahmemöglichkeit.",
           "B": "Die Äquilibrierung beseitigt gerade diesen Gradienten.",
           "C": "Im Gleichgewicht bestehen weiterhin bidirektionale Bewegungen.",
-          "E": "Zeit allein legt keine solche Umkehr fest."
+          "E": "Eine längere Zeit allein kehrt die Richtung nicht um. Dafür müsste sich die Partialdruckdifferenz umkehren; nach deren Ausgleich bleibt zunächst kein Nettotransfer."
         }
       }
     },
@@ -658,7 +658,7 @@
       "concepts": [
         "Diffusionsleistung interpretieren"
       ],
-      "questionGoal": "Diffusionsleistung interpretieren",
+      "questionGoal": "Fluss und mittleren Gradienten bei der Interpretation einer Diffusionsmessung getrennt betrachten.",
       "structuredExplanation": {
         "coreIdea": "Diffusionsleistung interpretieren",
         "correctReasoning": "DL ist der Quotient aus Fluss und Gradient.",
@@ -673,33 +673,33 @@
     {
       "id": "j2_b1_kv33_34_q11",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "j2-block1",
       "lectureId": "KV33/34",
-      "stem": "Warum kann eine verminderte Diffusionskapazität unter Belastung stärker auffallen als in Ruhe?",
+      "stem": "Die Originalgrafik stellt die Äquilibrierung gegen die Passagezeit dar. Warum kann eine verminderte Diffusionskapazität unter Belastung stärker auffallen als in Ruhe?",
       "options": [
         {
-          "text": "Jede gesunde Lunge muss bei kleinster Belastung hypoxämisch werden.",
+          "text": "Höherer Blutfluss verlängert bei unveränderter Austauschstrecke die Transitzeit.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Ursache muss unabhängig von allen Befunden ausschliesslich Angst sein.",
+          "text": "Der Blutflussanstieg ersetzt die Diffusion, sodass die alveolokapilläre Barriere keine Rolle mehr spielt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Alveolarmembran verschwindet während Bewegung vollständig.",
+          "text": "Allein schnellerer Blutfluss muss die Diffusionsstrecke durch die Membran verlängern.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Belastung verlängert jede Kapillarpassage unbegrenzt.",
+          "text": "Weniger Zeit pro Erythrozyt bedeutet unabhängig vom Stoffwechsel weniger erforderliche O2-Aufnahme pro Minute.",
           "correct": false,
           "id": "D"
         },
@@ -709,7 +709,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Normale Reserven erlauben ausreichenden Austausch. B: Die beschriebenen mechanistischen Voraussetzungen sprechen für einen Austauschfaktor. C: Sie bleibt Teil der Barriere. D: Mehr Fluss kann die Passage verkürzen. E: Eine eingeschränkte Reserve kann dann unzureichend werden. Quelle: Vorlesungsfolien, PDF-S. 13–19.",
+      "explanation": "A: Bei schnellerer Passage steht einem Blutanteil weniger Zeit zum Ausgleich zur Verfügung. Gerade deshalb kann eine verminderte Diffusionsreserve unter Belastung deutlicher werden. B: Konvektive Zufuhr und Diffusion über die Barriere sind aufeinanderfolgende Schritte. Mehr Blutfluss kann den notwendigen Übertritt von O2 durch die Barriere nicht ersetzen. C: Die Transitzeit kann sich ohne eine Zunahme der Membrandicke verkürzen. Im beschriebenen Vergleich ist die kürzere verfügbare Zeit die entscheidende zusätzliche Belastung einer bereits verminderten DL. D: Die pro Blutanteil verfügbare Kontaktzeit und der gesamte O2-Bedarf pro Minute sind verschiedene Grössen. Bei Arbeit kann der Bedarf steigen, während jeder Blutanteil schneller passiert. E: Eine eingeschränkte Reserve kann dann unzureichend werden. Quelle: Vorlesungsfolien, PDF-S. 13–19.",
       "trap": "",
       "tags": [
         "J2",
@@ -723,17 +723,24 @@
       "concepts": [
         "Belastung und Diffusionsreserve"
       ],
-      "questionGoal": "Belastung und Diffusionsreserve",
+      "questionGoal": "Kürzere Passagezeit unter Belastung mit begrenzter Diffusionsreserve anhand der Originalzeitachse verknüpfen.",
       "structuredExplanation": {
         "coreIdea": "Belastung und Diffusionsreserve",
         "correctReasoning": "Eine eingeschränkte Reserve kann dann unzureichend werden.",
         "wrongAnswerExplanations": {
-          "A": "Normale Reserven erlauben ausreichenden Austausch.",
-          "B": "Die beschriebenen mechanistischen Voraussetzungen sprechen für einen Austauschfaktor.",
-          "C": "Sie bleibt Teil der Barriere.",
-          "D": "Mehr Fluss kann die Passage verkürzen."
+          "A": "Bei schnellerer Passage steht einem Blutanteil weniger Zeit zum Ausgleich zur Verfügung. Gerade deshalb kann eine verminderte Diffusionsreserve unter Belastung deutlicher werden.",
+          "B": "Konvektive Zufuhr und Diffusion über die Barriere sind aufeinanderfolgende Schritte. Mehr Blutfluss kann den notwendigen Übertritt von O2 durch die Barriere nicht ersetzen.",
+          "C": "Die Transitzeit kann sich ohne eine Zunahme der Membrandicke verkürzen. Im beschriebenen Vergleich ist die kürzere verfügbare Zeit die entscheidende zusätzliche Belastung einer bereits verminderten DL.",
+          "D": "Die pro Blutanteil verfügbare Kontaktzeit und der gesamte O2-Bedarf pro Minute sind verschiedene Grössen. Bei Arbeit kann der Bedarf steigen, während jeder Blutanteil schneller passiert."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv33-34-passagezeit.png",
+          "alt": "Originalkurven des Blutpartialdrucks für O2 und CO2 gegen die Passagezeit mit längerer Ruhe- und kürzerer Arbeitspassage; O2-Kurve mit frühem Plateau und zusätzlicher gestrichelter Kurve.",
+          "caption": "Originalabbildung: Gasaustausch III/IV, KV33/34, HS 2026, PDF-S. 15; Zeitachse, nicht räumliche Kontaktstrecke."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv33_34_q12",
@@ -788,7 +795,7 @@
       "concepts": [
         "Alveoläre Hypoventilation"
       ],
-      "questionGoal": "Alveoläre Hypoventilation",
+      "questionGoal": "Bei akuter alveolärer Hypoventilation die zusammengehörige O2-, CO2- und pH-Richtung ableiten.",
       "structuredExplanation": {
         "coreIdea": "Alveoläre Hypoventilation",
         "correctReasoning": "CO₂-Retention führt zur respiratorischen Ansäuerung.",
@@ -848,7 +855,7 @@
       "concepts": [
         "Hyperventilation definieren"
       ],
-      "questionGoal": "Hyperventilation definieren",
+      "questionGoal": "Hyperventilation relativ zur CO2-Produktion statt allein über Atemfrequenz definieren.",
       "structuredExplanation": {
         "coreIdea": "Hyperventilation definieren",
         "correctReasoning": "Der CO₂-Abfall wirkt alkalisierend. Mehr wirksame Abfuhr vermindert die CO₂-Spannung. Atemtiefe, Totraum und Produktion müssen mitbeurteilt werden.",
@@ -863,8 +870,8 @@
     {
       "id": "j2_b1_kv33_34_q14",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -913,7 +920,7 @@
       "concepts": [
         "CO₂-Produktion steigt"
       ],
-      "questionGoal": "CO₂-Produktion steigt",
+      "questionGoal": "Gleichzeitigen proportionalen Anstieg von CO2-Produktion und Alveolarventilation bilanzieren.",
       "structuredExplanation": {
         "coreIdea": "CO₂-Produktion steigt",
         "correctReasoning": "Das Verhältnis Produktion/VA bleibt gleich.",
@@ -936,25 +943,25 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "KV33/34",
-      "stem": "Wie wird ein Anstieg des arteriellen CO₂ zentral wesentlich in ein Atemsignal übersetzt?",
+      "stem": "Das Original zeigt Blut, Blut-Hirn-Schranke und chemosensitive Strukturen im Hirnstamm. Wie wird ein Anstieg des arteriellen CO2 zentral wesentlich in ein Atemsignal übersetzt?",
       "options": [
         {
-          "text": "Der zentrale Atemantrieb benötigt keinerlei Verbindung zu Blutgasen.",
+          "text": "Die zentrale CO2-Antwort entsteht ausschliesslich durch direkte Messung des gesamten O2-Gehalts.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Zentralrezeptoren zählen unmittelbar rote Blutkörperchen.",
+          "text": "Die zentralen Sensoren messen den arteriellen pH ausschliesslich durch sofortigen freien Protonenaustausch mit dem Blut.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Hämoglobin wird direkt ins Atemzentrum transportiert.",
+          "text": "CO2 muss im Blut vollständig in HCO3- umgewandelt werden, weil nur dieses die Schranke schnell passieren kann.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Arterielle Protonen passieren jede Barriere sofort und unbegrenzt identisch wie CO₂.",
+          "text": "Die lokale Reaktion eines CO2-Anstiegs verbraucht H+ und steigert die Atmung durch Alkalisierung.",
           "correct": false,
           "id": "D"
         },
@@ -964,7 +971,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die Rückkopplung erfolgt gerade über solche Signale. B: Sie erfassen chemische Veränderungen. C: Ein solcher Transport ist nicht nötig. D: Protonen und CO₂ haben unterschiedliche Barrieregängigkeit. E: Zentrale chemosensitive Strukturen reagieren auf das Milieu. Quelle: Vorlesungsfolien, PDF-S. 26–28.",
+      "explanation": "A: Die beschriebene Rückkopplung erfasst den CO2-Anstieg wesentlich über lokale Säuerung im zentralen Milieu. O2-Gesamtgehalt und diese CO2-pH-Kopplung sind getrennte Grössen. B: CO2 passiert die Blut-Hirn-Schranke leichter als H+. Deshalb darf die lokale zentrale pH-Wirkung eines CO2-Anstiegs nicht mit einem sofort identischen arteriellen pH-Signal gleichgesetzt werden. C: Für die rasche lokale CO2-pH-Kopplung passiert gerade CO2 die Schranke gut. Ein zwingender vorheriger vollständiger Umbau zu HCO3- kehrt den dargestellten Mechanismus um. D: Der CO2-Anstieg verschiebt das lokale System in Richtung HCO3- und H+. Die resultierende Säuerung, nicht eine Alkalisierung durch Protonenverbrauch, ist der wesentliche gezeigte stimulierende Schritt. E: Zentrale chemosensitive Strukturen reagieren auf das Milieu. Quelle: Vorlesungsfolien, PDF-S. 26–28.",
       "trap": "",
       "tags": [
         "J2",
@@ -978,23 +985,30 @@
       "concepts": [
         "Zentrale Chemosensitivität"
       ],
-      "questionGoal": "Zentrale Chemosensitivität",
+      "questionGoal": "Zentrale CO2-Chemorezeption über lokale pH-Wirkung und unterschiedliche Barrieregängigkeit erklären.",
       "structuredExplanation": {
         "coreIdea": "Zentrale Chemosensitivität",
         "correctReasoning": "Zentrale chemosensitive Strukturen reagieren auf das Milieu.",
         "wrongAnswerExplanations": {
-          "A": "Die Rückkopplung erfolgt gerade über solche Signale.",
-          "B": "Sie erfassen chemische Veränderungen.",
-          "C": "Ein solcher Transport ist nicht nötig.",
-          "D": "Protonen und CO₂ haben unterschiedliche Barrieregängigkeit."
+          "A": "Die beschriebene Rückkopplung erfasst den CO2-Anstieg wesentlich über lokale Säuerung im zentralen Milieu. O2-Gesamtgehalt und diese CO2-pH-Kopplung sind getrennte Grössen.",
+          "B": "CO2 passiert die Blut-Hirn-Schranke leichter als H+. Deshalb darf die lokale zentrale pH-Wirkung eines CO2-Anstiegs nicht mit einem sofort identischen arteriellen pH-Signal gleichgesetzt werden.",
+          "C": "Für die rasche lokale CO2-pH-Kopplung passiert gerade CO2 die Schranke gut. Ein zwingender vorheriger vollständiger Umbau zu HCO3- kehrt den dargestellten Mechanismus um.",
+          "D": "Der CO2-Anstieg verschiebt das lokale System in Richtung HCO3- und H+. Die resultierende Säuerung, nicht eine Alkalisierung durch Protonenverbrauch, ist der wesentliche gezeigte stimulierende Schritt."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv33-34-zentrale-chemorezeption.png",
+          "alt": "Originalschema mit Blut links und Nervenzellen und Gliazellen rechts einer Blut-Hirn-Schranke; CO2-Diffusion und lokale Reaktion mit Wasser sowie neuronale Aktivität sind eingezeichnet.",
+          "caption": "Originalabbildung: Gasaustausch III/IV, KV33/34, HS 2026, PDF-S. 26; Schema der zentralen Chemorezeption."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv33_34_q16",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -1004,7 +1018,7 @@
       "stem": "Wo wird ein arterieller O₂-Abfall für den hypoxischen Atemantrieb wesentlich erkannt?",
       "options": [
         {
-          "text": "In der Aortenklappe durch direkte O₂-Bindung an Sehnenfäden",
+          "text": "In den zentralen CO2-pH-empfindlichen Hirnstammstrukturen als primären arteriellen O2-Sensoren",
           "correct": false,
           "id": "A"
         },
@@ -1014,22 +1028,22 @@
           "id": "B"
         },
         {
-          "text": "Allein im Magenlumen",
+          "text": "Ausschliesslich in den mechanischen Barorezeptoren des Karotissinus",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ausschliesslich in den basalen Keratinozyten",
+          "text": "Ausschliesslich in pulmonalen Dehnungsrezeptoren durch Messung des Lungenvolumens",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Im Bronchialschleim durch Zählung der Zilien",
+          "text": "In den Zilien des Bronchialepithels durch Messung der Schleimtransportgeschwindigkeit",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Klappe besitzt keinen solchen Sensorapparat. B: Diese Chemorezeptoren erfassen unter anderem den arteriellen PO₂. C: Dies ist nicht der wesentliche arterielle O₂-Atemsensorort. D: Dies sind keine zentralen arteriellen O₂-Atemsensoren. E: Mukoziliäre Reinigung ist keine PO₂-Chemorezeption. Quelle: Vorlesungsfolien, PDF-S. 28–33.",
+      "explanation": "A: Der wesentliche akute hypoxische Atemreiz wird peripher, besonders im Karotiskörperchen, erfasst. Die zentrale CO2-pH-Antwort darf damit nicht als primärer arterieller O2-Messweg gleichgesetzt werden. B: Diese Chemorezeptoren erfassen unter anderem den arteriellen PO₂. C: Karotissinus und benachbartes Karotiskörperchen besitzen verschiedene Sensoraufgaben. Der hier erfragte O2-Chemoreiz wird wesentlich durch Glomuszellen vermittelt, nicht allein durch Druck-/Dehnungsmessung im Sinus. D: Mechanische Volumen- beziehungsweise Dehnungssignale sind nicht die erfragte arterielle O2-Chemorezeption. Für den hypoxischen Atemantrieb sind besonders periphere Glomera wichtig. E: Mukoziliärer Transport dient der Reinigung der Luftwege. Er ist kein wesentlicher Messweg des arteriellen PO2 für diesen Atemantrieb. Quelle: Vorlesungsfolien, PDF-S. 28–33.",
       "trap": "",
       "tags": [
         "J2",
@@ -1043,15 +1057,15 @@
       "concepts": [
         "Periphere O₂-Sensoren"
       ],
-      "questionGoal": "Periphere O₂-Sensoren",
+      "questionGoal": "Arterielle O2-Chemorezeption im Karotiskörperchen von zentraler CO2- und mechanischer Sensorik abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Periphere O₂-Sensoren",
         "correctReasoning": "Diese Chemorezeptoren erfassen unter anderem den arteriellen PO₂.",
         "wrongAnswerExplanations": {
-          "A": "Die Klappe besitzt keinen solchen Sensorapparat.",
-          "C": "Dies ist nicht der wesentliche arterielle O₂-Atemsensorort.",
-          "D": "Dies sind keine zentralen arteriellen O₂-Atemsensoren.",
-          "E": "Mukoziliäre Reinigung ist keine PO₂-Chemorezeption."
+          "A": "Der wesentliche akute hypoxische Atemreiz wird peripher, besonders im Karotiskörperchen, erfasst. Die zentrale CO2-pH-Antwort darf damit nicht als primärer arterieller O2-Messweg gleichgesetzt werden.",
+          "C": "Karotissinus und benachbartes Karotiskörperchen besitzen verschiedene Sensoraufgaben. Der hier erfragte O2-Chemoreiz wird wesentlich durch Glomuszellen vermittelt, nicht allein durch Druck-/Dehnungsmessung im Sinus.",
+          "D": "Mechanische Volumen- beziehungsweise Dehnungssignale sind nicht die erfragte arterielle O2-Chemorezeption. Für den hypoxischen Atemantrieb sind besonders periphere Glomera wichtig.",
+          "E": "Mukoziliärer Transport dient der Reinigung der Luftwege. Er ist kein wesentlicher Messweg des arteriellen PO2 für diesen Atemantrieb."
         }
       }
     },
@@ -1103,7 +1117,7 @@
       "concepts": [
         "Sensororte und Signale"
       ],
-      "questionGoal": "Sensororte und Signale",
+      "questionGoal": "Periphere chemische Signale, karotische Afferenz und integrierte Atemantwort verbinden.",
       "structuredExplanation": {
         "coreIdea": "Sensororte und Signale",
         "correctReasoning": "Dies unterscheidet sie von vagalen aortalen Afferenzen. Die Atemantwort integriert mehrere Reize. Die Signale werden zum Hirnstamm geleitet.",
@@ -1121,8 +1135,8 @@
     {
       "id": "j2_b1_kv33_34_q18",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -1166,7 +1180,7 @@
       "concepts": [
         "Metabolische Ansäuerung"
       ],
-      "questionGoal": "Metabolische Ansäuerung",
+      "questionGoal": "Respiratorische Kompensation einer primären metabolischen Ansäuerung mechanistisch ableiten.",
       "structuredExplanation": {
         "coreIdea": "Metabolische Ansäuerung",
         "correctReasoning": "Dies ist eine respiratorische Kompensationsrichtung. Sie sind für arterielle H⁺-Signale wichtig.",
@@ -1189,20 +1203,20 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "KV33/34",
-      "stem": "Beurteilen Sie den Einfluss verminderten arteriellen PO₂ auf die Atmung.",
+      "stem": "Die Originalkurven zeigen periphere O2-Antworten; beachte die gegenläufigen PO2-Achsen der beiden Diagramme. Beurteile die Sensorreaktion und ihre Einbindung in die Atemregulation.",
       "options": [
         {
-          "text": "Die peripheren Chemorezeptoren liegen im Alveolarlumen.",
+          "text": "Akute Hypoxie erhöht im Glomuszellmodell die Öffnung O2-empfindlicher K+-Kanäle und hyperpolarisiert dadurch die Typ-I-Zelle.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der hypoxische Atemantrieb beruht primär auf einem Anstieg der CO₂-Konzentration im Bronchialschleim.",
+          "text": "Die erregende Glomuszellantwort beruht auf sinkendem intrazellulärem Ca2+ und dadurch unterdrückter Transmitterfreisetzung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein normaler arterieller CO₂-Wert beweist, dass O₂-Signale keinerlei Atemwirkung haben können.",
+          "text": "Wenn der PCO2 experimentell konstant gehalten wird, muss die ventilatorische O2-Antwort schwächer ausfallen als ohne diese Konstanthaltung.",
           "correct": false,
           "id": "C"
         },
@@ -1212,37 +1226,48 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Sie liegen unter anderem in den arteriellen Glomera. B: Es geht um arterielle Chemorezeption. C: Mehrere chemische Signale wirken zusammen. D: Der O₂-Reiz wird dann besonders relevant. Quelle: Vorlesungsfolien, PDF-S. 32–34.",
+      "explanation": "A: Im Modell hemmt Hypoxie O2-empfindliche K+-Ströme. Die verminderte auswärtsgerichtete K+-Leitfähigkeit begünstigt Depolarisation statt Hyperpolarisation. B: Depolarisation aktiviert spannungsabhängige Ca2+-Kanäle. Steigendes intrazelluläres Ca2+ fördert Transmitterfreisetzung und damit die Aktivierung der afferenten Nervenfaser. C: Die gestrichelte isokapnische Kurve zeigt die stärkere Antwort. Ohne Konstanthaltung senkt zusätzliche Atmung CO2 und erzeugt so eine bremsende Rückwirkung über die CO2-Regulation. D: Der O₂-Reiz wird dann besonders relevant. Quelle: Vorlesungsfolien, PDF-S. 30–34.",
       "trap": "",
       "tags": [
         "J2",
         "Block 1",
         "KV33/34",
-        "Hypoxischer Atemantrieb"
+        "Glomuszelltransduktion",
+        "O2-CO2-Interaktion"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Hypoxischer Atemantrieb"
+        "Glomuszelle",
+        "K+-Leitfähigkeit",
+        "Ca2+-abhängige Transmitterfreisetzung",
+        "Isokapnische O2-Antwort"
       ],
-      "questionGoal": "Hypoxischer Atemantrieb",
+      "questionGoal": "Hypoxische Glomuszelltransduktion und CO2-bedingte Gegenwirkung auf die O2-Antwort beurteilen.",
       "structuredExplanation": {
-        "coreIdea": "Hypoxischer Atemantrieb",
+        "coreIdea": "Hypoxische Glomuszelltransduktion und ventilatorische O2-Antwort",
         "correctReasoning": "Der O₂-Reiz wird dann besonders relevant.",
         "wrongAnswerExplanations": {
-          "A": "Sie liegen unter anderem in den arteriellen Glomera.",
-          "B": "Es geht um arterielle Chemorezeption.",
-          "C": "Mehrere chemische Signale wirken zusammen.",
+          "A": "Im Modell hemmt Hypoxie O2-empfindliche K+-Ströme. Die verminderte auswärtsgerichtete K+-Leitfähigkeit begünstigt Depolarisation statt Hyperpolarisation.",
+          "B": "Depolarisation aktiviert spannungsabhängige Ca2+-Kanäle. Steigendes intrazelluläres Ca2+ fördert Transmitterfreisetzung und damit die Aktivierung der afferenten Nervenfaser.",
+          "C": "Die gestrichelte isokapnische Kurve zeigt die stärkere Antwort. Ohne Konstanthaltung senkt zusätzliche Atmung CO2 und erzeugt so eine bremsende Rückwirkung über die CO2-Regulation.",
           "D": "Der O₂-Reiz wird dann besonders relevant."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv33-34-hypoxieantwort.png",
+          "alt": "Zwei Originaldiagramme: links Ventilation mit nach rechts abnehmendem arteriellem PO2 und einer gestrichelten Kurve bei konstantem PCO2; rechts Nervenimpulsrate mit nach rechts zunehmendem arteriellem PO2.",
+          "caption": "Originalabbildung: Gasaustausch III/IV, KV33/34, HS 2026, PDF-S. 33; Ventilationsantwort und sensorische Impulsrate."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv33_34_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -1286,7 +1311,7 @@
       "concepts": [
         "Geschlossener Atemregelkreis"
       ],
-      "questionGoal": "Geschlossener Atemregelkreis",
+      "questionGoal": "Sensorik, chemischen Antrieb und mechanisch wirksame Atempumpe als Regelkreis verbinden.",
       "structuredExplanation": {
         "coreIdea": "Geschlossener Atemregelkreis",
         "correctReasoning": "Effektiver Austausch hängt vom ventilatorischen Muster ab. Ein Regelkreis benötigt Sensorik und Stellwirkung. Dies unterstützt die CO₂-Abfuhr.",
