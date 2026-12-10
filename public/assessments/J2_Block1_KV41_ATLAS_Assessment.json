@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "KV41_Ventilation_Perfusion_VII_2026st.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 29.10.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Folie 10–11 nennt die PO₂-Differenz in umgekehrter Reihenfolge; Fragen verwenden die übliche alveoloarterielle Richtung. Shunt und Totraum über ihre Flussdefinitionen abgegrenzt. PaO₂-Grenzen nicht ohne FiO₂, Höhe und klinischen Kontext als Diagnosen verwendet. Atemgas-Austauschquotient am Mund von zellulärem RQ unterschieden. Diagramme der Atemsteuerung und des Hustenstosses visuell geprüft.",
+  "sourceSummary": "KV41 Ventilation/Perfusion und Atemregulation, Universität Bern HS2026. Alle 30 Folientexte, der vollständige vorhandene Untertiteltext mit 47.915 Zeichen/579 Abschnitten und alle 20 Fragen mit sämtlichen Optionen und Erklärungen erneut gelesen. Original-PDF anhand SHA256 verifiziert; sieben offizielle Lernziele mit den bestehenden Teilzielen abgeglichen. Gute Rechen-, Shunt-/Totraum-, Blutgas- und RQ/RER-Fragen erhalten. Schwache Ablenker durch konkrete Verwechslungen von Gefässrekrutierung, O₂-Gehalt, zentraler Chemorezeption und Hustenphasen ersetzt. Drei Originaldiagramme zu pulmonalem Widerstand, O₂-Gehaltskurve und Husten-Druck/Fluss ergänzt. Alveoloarterielle Differenz in üblicher Richtung, Flussgewichtung von O₂-Gehalten statt arithmetischer PO₂-Mischung, Blutgase im Kontext von FiO₂/Höhe und Hering-Breuer-Reflex als Dehnungsrückmeldung berücksichtigt. Keine ausschliessliche Hustenrezeptor-Zuordnung aus vereinfachter Foliennomenklatur und keine Gleichsetzung Glottis/Kehlkopfdeckel übernommen. Atemgas-Kalorimetrie bleibt durch Folie und offizielles Lernziel gedeckt, auch wenn sie am Aufnahmeende nicht mehr besprochen wurde. Alle Kennungen, Typen, Reihenfolgen und richtigen Kodierungen erhalten. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -40,8 +40,8 @@
     {
       "id": "j2_b1_kv41_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -61,22 +61,22 @@
           "id": "B"
         },
         {
-          "text": "Die Druckdifferenz bleibt selbst bei beliebig grossem Blutfluss exakt null.",
+          "text": "Eine Verdoppelung des Blutflusses muss wegen eines starren Gefässbetts die Druckdifferenz exakt verdoppeln.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der pulmonale Mitteldruck muss den systemischen übersteigen.",
+          "text": "Die zusätzliche Rekrutierung bedeutet, dass zuvor offene parallele Gefässe verschlossen werden.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Der Widerstand muss proportional zum Blutfluss zunehmen.",
+          "text": "Aus zunehmendem Blutfluss folgt unabhängig von der Druckdifferenz ein proportional zunehmender Widerstand.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Zusätzliche parallele Strömungswege vermindern ihn. B: Der Lungenkreislauf ist ein rekrutierbares Niederdrucksystem. C: Auch ein niedriger Widerstand erfordert eine Druckdifferenz. D: Dies entspricht nicht dem normalen Niederdrucksystem. E: Dies berücksichtigt Rekrutierung und Dehnung nicht. Quelle: Vorlesungsfolien, PDF-S. 3–4.",
+      "explanation": "A: Zusätzliche parallele Strömungswege vermindern ihn. B: Der Lungenkreislauf ist ein rekrutierbares Niederdrucksystem. C: Diese Folgerung gilt bei konstantem Widerstand. Rekrutierung und Dehnung verändern hier gerade den Widerstand. D: Rekrutierung erschliesst zusätzliche Strömungswege; sie verschliesst nicht die bisher perfundierten Wege. E: Der Widerstand ist Druckdifferenz geteilt durch Blutfluss. Aus einer Flusszunahme allein folgt diese Richtung nicht. Quelle: Vorlesungsfolien, PDF-S. 3–4.",
       "trap": "",
       "tags": [
         "J2",
@@ -96,24 +96,24 @@
         "correctReasoning": "Der Lungenkreislauf ist ein rekrutierbares Niederdrucksystem.",
         "wrongAnswerExplanations": {
           "A": "Zusätzliche parallele Strömungswege vermindern ihn.",
-          "C": "Auch ein niedriger Widerstand erfordert eine Druckdifferenz.",
-          "D": "Dies entspricht nicht dem normalen Niederdrucksystem.",
-          "E": "Dies berücksichtigt Rekrutierung und Dehnung nicht."
+          "C": "Diese Folgerung gilt bei konstantem Widerstand. Rekrutierung und Dehnung verändern hier gerade den Widerstand.",
+          "D": "Rekrutierung erschliesst zusätzliche Strömungswege; sie verschliesst nicht die bisher perfundierten Wege.",
+          "E": "Der Widerstand ist Druckdifferenz geteilt durch Blutfluss. Aus einer Flusszunahme allein folgt diese Richtung nicht."
         }
       }
     },
     {
       "id": "j2_b1_kv41_q02",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "j2-block1",
       "lectureId": "KV41",
-      "stem": "Beurteilen Sie die gegensinnigen Einflüsse des Lungenvolumens auf pulmonale Gefässe.",
+      "stem": "Das Originaldiagramm zeigt den pulmonalen Gesamtwiderstand in Abhängigkeit vom Lungenvolumen. Beurteile die zugrunde liegenden gegensinnigen Gefässeffekte.",
       "options": [
         {
           "text": "Alle pulmonalen Gefässabschnitte reagieren auf Lungendehnung in derselben Richtung.",
@@ -160,13 +160,20 @@
           "C": "Radialer Zug vermindert ihren Widerstand.",
           "D": "Dies erhöht den Widerstand dieses Gefässanteils."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv41-widerstand-lungenvolumen.png",
+          "alt": "Originale U-förmige Beziehung zwischen Lungenvolumen und pulmonalem Gesamtwiderstand; FRC und beide Achsen sind erhalten.",
+          "caption": "Originalabbildung: KV41, PDF-Seite 4; unveränderter Diagrammausschnitt."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv41_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -176,12 +183,12 @@
       "stem": "Eine Lungenregion wird schlecht belüftet, ihr alveolärer PO₂ sinkt. Welche lokale Reaktion verbessert die Zuordnung von Ventilation und Perfusion?",
       "options": [
         {
-          "text": "Unmittelbare Umwandlung der Region in alveolären Totraum durch zusätzliche Perfusion.",
+          "text": "Zusätzliche Perfusion der schlecht belüfteten Region verbessert dort das Verhältnis von Ventilation zu Perfusion.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine ausschliesslich zentrale Reflexantwort ohne lokale Gefässreaktion.",
+          "text": "Die Reaktion setzt ausschliesslich eine zentrale Chemorezeptorantwort voraus.",
           "correct": false,
           "id": "B"
         },
@@ -196,12 +203,12 @@
           "id": "D"
         },
         {
-          "text": "Gleich starke Vasokonstriktion sämtlicher gut belüfteter Regionen als notwendiger erster Schritt.",
+          "text": "Eine bevorzugte Verengung der Gefässe gut belüfteter Regionen lenkt das Blut in die schlecht ventilierte Region.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Totraum setzt fehlende oder unzureichende Perfusion voraus. B: Die Folien beschreiben eine lokale Reaktion glatter Gefässmuskelzellen. C: Der Euler-Liljestrand-Mechanismus reduziert die Perfusion schlecht ventilierter Regionen. D: Dies würde das Missverhältnis verstärken. E: Die lokale Reaktion orientiert sich am regionalen O₂-Angebot. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
+      "explanation": "A: Bei unverändert geringer Ventilation senkt zusätzlicher Blutfluss den Quotienten weiter. Die Umverteilung soll umgekehrt besser belüftete Regionen begünstigen. B: Die beschriebene Vasokonstriktion ist eine lokale Reaktion der pulmonalen Gefässmuskulatur und benötigt keinen solchen zentralen Reflexbogen. C: Der Euler-Liljestrand-Mechanismus reduziert die Perfusion schlecht ventilierter Regionen. D: Dies würde das Missverhältnis verstärken. E: Dies wäre die falsche Umverteilungsrichtung. Der lokale Mechanismus vermindert bevorzugt den Blutfluss im hypoxischen Gebiet. Quelle: Vorlesungsfolien, PDF-S. 7–8.",
       "trap": "",
       "tags": [
         "J2",
@@ -220,18 +227,18 @@
         "coreIdea": "Lokale hypoxische Vasokonstriktion",
         "correctReasoning": "Der Euler-Liljestrand-Mechanismus reduziert die Perfusion schlecht ventilierter Regionen.",
         "wrongAnswerExplanations": {
-          "A": "Totraum setzt fehlende oder unzureichende Perfusion voraus.",
-          "B": "Die Folien beschreiben eine lokale Reaktion glatter Gefässmuskelzellen.",
+          "A": "Bei unverändert geringer Ventilation senkt zusätzlicher Blutfluss den Quotienten weiter. Die Umverteilung soll umgekehrt besser belüftete Regionen begünstigen.",
+          "B": "Die beschriebene Vasokonstriktion ist eine lokale Reaktion der pulmonalen Gefässmuskulatur und benötigt keinen solchen zentralen Reflexbogen.",
           "D": "Dies würde das Missverhältnis verstärken.",
-          "E": "Die lokale Reaktion orientiert sich am regionalen O₂-Angebot."
+          "E": "Dies wäre die falsche Umverteilungsrichtung. Der lokale Mechanismus vermindert bevorzugt den Blutfluss im hypoxischen Gebiet."
         }
       }
     },
     {
       "id": "j2_b1_kv41_q04",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -290,8 +297,8 @@
     {
       "id": "j2_b1_kv41_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -415,8 +422,8 @@
     {
       "id": "j2_b1_kv41_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -543,15 +550,15 @@
     {
       "id": "j2_b1_kv41_q09",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "j2-block1",
       "lectureId": "KV41",
-      "stem": "Warum kann eine stark ventilierte Region das O₂-Defizit aus einer stark perfundierten Region mit niedrigem V̇A/Q̇ nur begrenzt ausgleichen?",
+      "stem": "Das Originaldiagramm zeigt O₂-Sättigung und O₂-Gehalt in Abhängigkeit vom PO₂. Warum kann eine stark ventilierte Region das O₂-Defizit aus einer stark perfundierten Region mit niedrigem V̇A/Q̇ nur begrenzt ausgleichen?",
       "options": [
         {
           "text": "Die regionalen PO₂-Werte werden unabhängig vom Blutfluss arithmetisch gemittelt.",
@@ -559,12 +566,12 @@
           "id": "A"
         },
         {
-          "text": "Zusätzlicher alveolärer PO₂ kann die Hb-Sättigung beliebig über 100 % erhöhen.",
+          "text": "Ein Anstieg des PO₂ im Plateaubereich muss den Hb-gebundenen O₂-Gehalt ebenso stark erhöhen wie derselbe Anstieg im steilen Kurvenabschnitt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Gut ventilierte Regionen nehmen grundsätzlich keinen Sauerstoff auf.",
+          "text": "Bei der Blutmischung wird der gesamte O₂-Gehalt ausschliesslich vom physikalisch gelösten O₂ bestimmt.",
           "correct": false,
           "id": "C"
         },
@@ -574,12 +581,12 @@
           "id": "D"
         },
         {
-          "text": "Niedriges V̇A/Q̇ bedeutet definitionsgemäss fehlende Perfusion.",
+          "text": "Die Region mit niedrigem V̇A/Q̇ trägt wegen ihres kleinen Quotienten unabhängig vom Blutfluss nur vernachlässigbar zum Mischblut bei.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Gemischt werden Blutmengen und O₂-Gehalte. B: Die Zahl der Bindungsstellen ist begrenzt. C: Sie oxygenieren ihr Blut, besitzen aber eine begrenzte zusätzliche Kapazität. D: Bei der Mischung zählen die perfusionsgewichteten O₂-Gehalte. E: Es bedeutet wenig Ventilation relativ zur Perfusion. Quelle: Vorlesungsfolien, PDF-S. 17–18.",
+      "explanation": "A: Gemischt werden Blutmengen und O₂-Gehalte. B: Die Form der Bindungskurve widerspricht dem. Im Plateau bewirkt derselbe PO₂-Anstieg nur einen kleinen zusätzlichen Sättigungs- und Gehaltsanstieg. C: Der Hb-gebundene Anteil ist wesentlich. Gerade die begrenzte zusätzliche Hb-Beladung erklärt die unvollständige Kompensation. D: Bei der Mischung zählen die perfusionsgewichteten O₂-Gehalte. E: Die Mischung wird nach Blutfluss und O₂-Gehalt gewichtet. Eine stark perfundierte Region kann trotz kleinem V/Q einen grossen Anteil des Mischbluts liefern. Quelle: Vorlesungsfolien, PDF-S. 17–18.",
       "trap": "",
       "tags": [
         "J2",
@@ -599,17 +606,24 @@
         "correctReasoning": "Bei der Mischung zählen die perfusionsgewichteten O₂-Gehalte.",
         "wrongAnswerExplanations": {
           "A": "Gemischt werden Blutmengen und O₂-Gehalte.",
-          "B": "Die Zahl der Bindungsstellen ist begrenzt.",
-          "C": "Sie oxygenieren ihr Blut, besitzen aber eine begrenzte zusätzliche Kapazität.",
-          "E": "Es bedeutet wenig Ventilation relativ zur Perfusion."
+          "B": "Die Form der Bindungskurve widerspricht dem. Im Plateau bewirkt derselbe PO₂-Anstieg nur einen kleinen zusätzlichen Sättigungs- und Gehaltsanstieg.",
+          "C": "Der Hb-gebundene Anteil ist wesentlich. Gerade die begrenzte zusätzliche Hb-Beladung erklärt die unvollständige Kompensation.",
+          "E": "Die Mischung wird nach Blutfluss und O₂-Gehalt gewichtet. Eine stark perfundierte Region kann trotz kleinem V/Q einen grossen Anteil des Mischbluts liefern."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv41-sauerstoff-gehaltskurve.png",
+          "alt": "Originale O₂-Sättigungs- und O₂-Gehaltskurve mit steilem Abschnitt und Plateau sowie unveränderten Achsen.",
+          "caption": "Originalabbildung: KV41, PDF-Seite 18; unveränderter Diagrammausschnitt."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv41_q10",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -624,7 +638,7 @@
           "id": "A"
         },
         {
-          "text": "O₂- und CO₂-Gehaltskurven müssen identisch sein.",
+          "text": "Die CO₂-Gehaltskurve besitzt im physiologischen Bereich dasselbe ausgeprägte Sättigungsplateau wie die O₂-Bindungskurve.",
           "correct": false,
           "id": "B"
         },
@@ -634,17 +648,17 @@
           "id": "C"
         },
         {
-          "text": "CO₂ kann die alveoläre Barriere grundsätzlich nicht passieren.",
+          "text": "Die zusätzliche CO₂-Abgabe setzt zwingend voraus, dass die schlecht ventilierte Region selbst zuerst besser perfundiert wird.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die CO₂-Abgabe wird durch eine obere Hb-Sättigungsgrenze bei 100 % vollständig blockiert.",
+          "text": "CO₂ wird ausschliesslich an den vier O₂-Bindungsstellen des Hb transportiert und deshalb durch die volle O₂-Sättigung blockiert.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Kompensation kann den PaCO₂ trotz Störung normal halten. B: Ihre Eigenschaften und Transportformen unterscheiden sich. C: Die unterschiedlichen Gehalts-Partialdruck-Beziehungen sind entscheidend. D: Es wird über diese Barriere abgegeben. E: Die O₂-Sättigungsgrenze ist nicht so auf die CO₂-Abgabe übertragbar. Quelle: Vorlesungsfolien, PDF-S. 18–19.",
+      "explanation": "A: Kompensation kann den PaCO₂ trotz Störung normal halten. B: Die Vorlesung betont gerade die im betrachteten Bereich eher lineare CO₂-Gehalts-Partialdruck-Beziehung. C: Die unterschiedlichen Gehalts-Partialdruck-Beziehungen sind entscheidend. D: Die Frage betrifft die Mehrabgabe in den verbleibenden gut ventilierten Regionen. Eine zusätzliche Perfusion des schlecht ventilierten Gebiets ist dafür keine notwendige Bedingung. E: CO₂ wird wesentlich als Bicarbonat und daneben gelöst oder als Carbaminoverbindung transportiert. Die O₂-Sättigungsgrenze ist keine entsprechende absolute Grenze der CO₂-Abgabe. Quelle: Vorlesungsfolien, PDF-S. 18–19.",
       "trap": "",
       "tags": [
         "J2",
@@ -664,17 +678,17 @@
         "correctReasoning": "Die unterschiedlichen Gehalts-Partialdruck-Beziehungen sind entscheidend.",
         "wrongAnswerExplanations": {
           "A": "Kompensation kann den PaCO₂ trotz Störung normal halten.",
-          "B": "Ihre Eigenschaften und Transportformen unterscheiden sich.",
-          "D": "Es wird über diese Barriere abgegeben.",
-          "E": "Die O₂-Sättigungsgrenze ist nicht so auf die CO₂-Abgabe übertragbar."
+          "B": "Die Vorlesung betont gerade die im betrachteten Bereich eher lineare CO₂-Gehalts-Partialdruck-Beziehung.",
+          "D": "Die Frage betrifft die Mehrabgabe in den verbleibenden gut ventilierten Regionen. Eine zusätzliche Perfusion des schlecht ventilierten Gebiets ist dafür keine notwendige Bedingung.",
+          "E": "CO₂ wird wesentlich als Bicarbonat und daneben gelöst oder als Carbaminoverbindung transportiert. Die O₂-Sättigungsgrenze ist keine entsprechende absolute Grenze der CO₂-Abgabe."
         }
       }
     },
     {
       "id": "j2_b1_kv41_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -801,15 +815,15 @@
     {
       "id": "j2_b1_kv41_q13",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
       ],
       "blockId": "j2-block1",
       "lectureId": "KV41",
-      "stem": "Welche Zuordnung beschreibt die in der Abbildung gezeigte zentrale Chemorezeption am besten?",
+      "stem": "Welche Zuordnung beschreibt die zentrale Chemorezeption bei der Atemsteuerung am besten?",
       "options": [
         {
           "text": "CO₂-abhängige Änderung des Liquor-pH beeinflusst die zentrale Atemsteuerung.",
@@ -822,22 +836,22 @@
           "id": "B"
         },
         {
-          "text": "Das Atemzentrum liegt ausschliesslich im motorischen Kortex.",
+          "text": "Die automatische zentrale Rhythmuserzeugung findet im motorischen Kortex statt; der Hirnstamm dient nur als Leitungsbahn.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Zentrale Chemorezeptoren messen vorrangig direkt die Hb-Masse pro dl Blut.",
+          "text": "Ein erhöhter arterieller H⁺-Spiegel wirkt ausschliesslich durch freien unmittelbaren Übertritt sämtlicher H⁺-Ionen ins Liquorkompartiment.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine ausgeprägte Hypoxie muss die Ventilation bei jedem CO₂-Niveau unverändert lassen.",
+          "text": "Der zentrale chemosensitive Atemantrieb steigt bei einer CO₂-bedingten Alkalisierung des Liquors in derselben Richtung wie bei dessen Ansäuerung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die zentrale Antwort ist eng an CO₂ und H⁺ im Liquor gekoppelt. B: Periphere Chemorezeptoren sind für die hypoxische Antwort entscheidend. C: Die zentrale Rhythmussteuerung liegt wesentlich im Hirnstamm. D: Dies ist nicht ihre dargestellte Messgrösse. E: Die Folien zeigen eine deutliche hypoxische Ventilationsantwort. Quelle: Vorlesungsfolien, PDF-S. 21–22.",
+      "explanation": "A: Die zentrale Antwort ist eng an CO₂ und H⁺ im Liquor gekoppelt. B: Periphere Chemorezeptoren sind für die hypoxische Antwort entscheidend. C: Die Rhythmuserzeugung beruht wesentlich auf Hirnstammnetzwerken. Höhere Zentren können diese Steuerung beeinflussen. D: CO₂ passiert die Blut-Hirn-Schranke deutlich leichter und beeinflusst dort über H⁺ den pH. Arterielle H⁺-Änderungen wirken zudem über periphere Chemorezeption. E: Die Wirkungsrichtung ist vertauscht: CO₂-bedingte Ansäuerung stimuliert den Antrieb; ein CO₂-Abfall vermindert diesen Reiz. Quelle: Vorlesungsfolien, PDF-S. 21–22.",
       "trap": "",
       "tags": [
         "J2",
@@ -857,9 +871,9 @@
         "correctReasoning": "Die zentrale Antwort ist eng an CO₂ und H⁺ im Liquor gekoppelt.",
         "wrongAnswerExplanations": {
           "B": "Periphere Chemorezeptoren sind für die hypoxische Antwort entscheidend.",
-          "C": "Die zentrale Rhythmussteuerung liegt wesentlich im Hirnstamm.",
-          "D": "Dies ist nicht ihre dargestellte Messgrösse.",
-          "E": "Die Folien zeigen eine deutliche hypoxische Ventilationsantwort."
+          "C": "Die Rhythmuserzeugung beruht wesentlich auf Hirnstammnetzwerken. Höhere Zentren können diese Steuerung beeinflussen.",
+          "D": "CO₂ passiert die Blut-Hirn-Schranke deutlich leichter und beeinflusst dort über H⁺ den pH. Arterielle H⁺-Änderungen wirken zudem über periphere Chemorezeption.",
+          "E": "Die Wirkungsrichtung ist vertauscht: CO₂-bedingte Ansäuerung stimuliert den Antrieb; ein CO₂-Abfall vermindert diesen Reiz."
         }
       },
       "reviewedQualityFlags": [
@@ -932,8 +946,8 @@
     {
       "id": "j2_b1_kv41_q15",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
@@ -943,17 +957,17 @@
       "stem": "Anhaltende Lungendehnung aktiviert langsam adaptierende Rezeptoren. Welche Wirkung entspricht dem Hering-Breuer-Reflex?",
       "options": [
         {
-          "text": "Unmittelbare Hemmung jeder Exspiration.",
+          "text": "Eine verlängerte Inspiration durch anhaltende Steigerung der inspiratorischen Aktivität",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Isolierte Aktivierung der Blutgerinnung ohne respiratorischen Effekt.",
+          "text": "Eine pulmonale Vasokonstriktion als unmittelbare Antwort auf einen erniedrigten alveolären PO₂",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Direkte Sauerstoffbildung in den Alveolen.",
+          "text": "Eine zentrale Atemstimulation durch CO₂-bedingte Ansäuerung des Liquors",
           "correct": false,
           "id": "C"
         },
@@ -963,12 +977,12 @@
           "id": "D"
         },
         {
-          "text": "Verstärkung der Inspiration unabhängig vom Füllungszustand.",
+          "text": "Ein Hustenstoss als notwendige Antwort auf jede anhaltende physiologische Lungendehnung",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die gezeigte Wirkung richtet sich gegen weitere Inspiration. B: Dies beschreibt einen anderen Funktionsbereich. C: Rezeptoren regulieren die Motorik, nicht die Erzeugung von O₂. D: Die Dehnungsrückmeldung kann die inspiratorische Aktivität begrenzen. E: Dies ist nicht die beschriebene Reflexrichtung. Quelle: Vorlesungsfolien, PDF-S. 24,26–27.",
+      "explanation": "A: Die Rückmeldung hemmt weitere Inspiration; diese Antwort kehrt die Reflexrichtung um. B: Dies beschreibt den hypoxischen Gefässmechanismus und nicht den über Lungendehnung ausgelösten Hering-Breuer-Reflex. C: Dies ist ein chemischer Regelmechanismus. Im Stamm wird dagegen eine mechanische Dehnungsrückmeldung beschrieben. D: Die Dehnungsrückmeldung kann die inspiratorische Aktivität begrenzen. E: Husten und Inflationsreflex werden unterschieden. Langsam adaptierende Dehnungsafferenzen begrenzen hier die Inspiration; jede Lungendehnung muss keinen Husten auslösen. Quelle: Vorlesungsfolien, PDF-S. 24,26–27.",
       "trap": "",
       "tags": [
         "J2",
@@ -987,10 +1001,10 @@
         "coreIdea": "Hering-Breuer-Reflex",
         "correctReasoning": "Die Dehnungsrückmeldung kann die inspiratorische Aktivität begrenzen.",
         "wrongAnswerExplanations": {
-          "A": "Die gezeigte Wirkung richtet sich gegen weitere Inspiration.",
-          "B": "Dies beschreibt einen anderen Funktionsbereich.",
-          "C": "Rezeptoren regulieren die Motorik, nicht die Erzeugung von O₂.",
-          "E": "Dies ist nicht die beschriebene Reflexrichtung."
+          "A": "Die Rückmeldung hemmt weitere Inspiration; diese Antwort kehrt die Reflexrichtung um.",
+          "B": "Dies beschreibt den hypoxischen Gefässmechanismus und nicht den über Lungendehnung ausgelösten Hering-Breuer-Reflex.",
+          "C": "Dies ist ein chemischer Regelmechanismus. Im Stamm wird dagegen eine mechanische Dehnungsrückmeldung beschrieben.",
+          "E": "Husten und Inflationsreflex werden unterschieden. Langsam adaptierende Dehnungsafferenzen begrenzen hier die Inspiration; jede Lungendehnung muss keinen Husten auslösen."
         }
       }
     },
@@ -1057,15 +1071,15 @@
     {
       "id": "j2_b1_kv41_q17",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
       ],
       "blockId": "j2-block1",
       "lectureId": "KV41",
-      "stem": "Während eines Hustenstosses ist der intrathorakale Druck bereits hoch, der Luftstrom aber noch nahezu null. Welcher dargestellte Zustand erklärt dies am besten?",
+      "stem": "Die Originalkurven vergleichen normale Atmung und Hustenstösse. Während eines Hustenstosses ist der Druck bereits hoch, der Luftstrom aber noch nahezu null. Welcher Zustand erklärt diese Phase am besten?",
       "options": [
         {
           "text": "Die Glottis ist während der Kompressionsphase noch geschlossen.",
@@ -1073,27 +1087,27 @@
           "id": "A"
         },
         {
-          "text": "Die Atemwege müssen frei offen sein, denn hoher Druck garantiert immer einen Strom.",
+          "text": "Die Glottis ist bereits weit geöffnet und der vorhandene Druckgradient erzeugt gerade den maximalen Ausstrom.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein hoher Druck schliesst eine nachfolgende Ausstromspitze aus.",
+          "text": "Es liegt eine ruhige Exspiration ohne aktiven Druckaufbau und mit offenem Luftweg vor.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Atemmuskulatur ist sicher vollständig inaktiv.",
+          "text": "Die Kompressionsphase ist beendet; der Druck ist bereits auf das Niveau ruhiger Atmung abgefallen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Druckkurve beweist zwingend eine ruhige Inspiration.",
+          "text": "Die Glottis ist offen, und die Kurven zeigen ausschliesslich den zusätzlichen inspiratorischen Luftstrom.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Nach ihrer Öffnung kann der kräftige Ausstrom einsetzen. B: Ein Verschluss kann den Strom trotz Druckdifferenz verhindern. C: Gerade die Druckfreigabe kann eine starke Spitze erzeugen. D: Der Druckaufbau beruht auf koordiniertem Muskeleinsatz. E: Die Hustenkompression unterscheidet sich von der normalen Inspirationsphase. Quelle: Vorlesungsfolien, PDF-S. 28.",
+      "explanation": "A: Nach ihrer Öffnung kann der kräftige Ausstrom einsetzen. B: Dies beschreibt die nachfolgende Ausstossphase. In der gesuchten Phase wird trotz Druck noch nahezu kein Volumen nach aussen bewegt. C: Der hohe Druck bei fast fehlendem Strom passt zur Kompression gegen eine geschlossene Glottis und nicht zur dargestellten ruhigen Exspiration. D: Im Stamm ist der Druck noch hoch. Erst die Freigabe führt zum raschen Ausstrom und anschliessenden Druckabfall. E: Druckanstieg ohne entsprechenden Luftstrom ist hier gerade die Kompressionsphase. Sie ist von der vorausgehenden Inspiration zu trennen. Quelle: Vorlesungsfolien, PDF-S. 28.",
       "trap": "",
       "tags": [
         "J2",
@@ -1112,18 +1126,25 @@
         "coreIdea": "Druck und Hustenstrom",
         "correctReasoning": "Nach ihrer Öffnung kann der kräftige Ausstrom einsetzen.",
         "wrongAnswerExplanations": {
-          "B": "Ein Verschluss kann den Strom trotz Druckdifferenz verhindern.",
-          "C": "Gerade die Druckfreigabe kann eine starke Spitze erzeugen.",
-          "D": "Der Druckaufbau beruht auf koordiniertem Muskeleinsatz.",
-          "E": "Die Hustenkompression unterscheidet sich von der normalen Inspirationsphase."
+          "B": "Dies beschreibt die nachfolgende Ausstossphase. In der gesuchten Phase wird trotz Druck noch nahezu kein Volumen nach aussen bewegt.",
+          "C": "Der hohe Druck bei fast fehlendem Strom passt zur Kompression gegen eine geschlossene Glottis und nicht zur dargestellten ruhigen Exspiration.",
+          "D": "Im Stamm ist der Druck noch hoch. Erst die Freigabe führt zum raschen Ausstrom und anschliessenden Druckabfall.",
+          "E": "Druckanstieg ohne entsprechenden Luftstrom ist hier gerade die Kompressionsphase. Sie ist von der vorausgehenden Inspiration zu trennen."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv41-husten-druck-und-fluss.png",
+          "alt": "Originalkurven von Druck und Luftstrom bei normaler Atmung und Hustenstössen; Phasen der geschlossenen und offenen Glottis sind bezeichnet.",
+          "caption": "Originalabbildung: KV41, PDF-Seite 28; unveränderter Diagrammausschnitt."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv41_q18",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo7",
       "learningObjectiveIds": [
         "lo7"
@@ -1203,7 +1224,7 @@
           "id": "A"
         },
         {
-          "text": "Das kalorische Äquivalent ist eine gemessene Atemfrequenz.",
+          "text": "Der Energieumsatz ergibt sich aus dem kalorischen Äquivalent allein, unabhängig von der O₂-Aufnahme pro Zeit.",
           "correct": false,
           "id": "B"
         },
@@ -1218,7 +1239,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Fraktion und Volumenstrom müssen verknüpft werden. B: Es verknüpft O₂-Verbrauch mit freigesetzter Energie. C: Mundstück oder Maske erlauben die Messung der Gasflüsse. D: Nichtstationäre CO₂-Speicherung beziehungsweise Abatmung kann zu Abweichungen führen. Quelle: Vorlesungsfolien, PDF-S. 29.",
+      "explanation": "A: Fraktion und Volumenstrom müssen verknüpft werden. B: Das Äquivalent in kJ/l O₂ muss mit dem O₂-Fluss in l/min verknüpft werden. Erst dann ergibt sich ein Energieumsatz pro Zeit. C: Mundstück oder Maske erlauben die Messung der Gasflüsse. D: Nichtstationäre CO₂-Speicherung beziehungsweise Abatmung kann zu Abweichungen führen. Quelle: Vorlesungsfolien, PDF-S. 29.",
       "trap": "",
       "tags": [
         "J2",
@@ -1238,7 +1259,7 @@
         "correctReasoning": "Mundstück oder Maske erlauben die Messung der Gasflüsse.",
         "wrongAnswerExplanations": {
           "A": "Fraktion und Volumenstrom müssen verknüpft werden.",
-          "B": "Es verknüpft O₂-Verbrauch mit freigesetzter Energie.",
+          "B": "Das Äquivalent in kJ/l O₂ muss mit dem O₂-Fluss in l/min verknüpft werden. Erst dann ergibt sich ein Energieumsatz pro Zeit.",
           "C": "Mundstück oder Maske erlauben die Messung der Gasflüsse.",
           "D": "Nichtstationäre CO₂-Speicherung beziehungsweise Abatmung kann zu Abweichungen führen."
         }
@@ -1247,8 +1268,8 @@
     {
       "id": "j2_b1_kv41_q20",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo7",
       "learningObjectiveIds": [
         "lo7"
