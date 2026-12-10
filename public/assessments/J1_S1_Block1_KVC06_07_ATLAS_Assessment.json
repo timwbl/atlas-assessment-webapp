@@ -24,8 +24,8 @@
     {
       "id": "j1_s1_b1_kvc06_07_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -90,8 +90,8 @@
     {
       "id": "j1_s1_b1_kvc06_07_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -164,35 +164,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Priorität 4 zeigt nach hinten, und 1→2→3 verläuft gegen den Uhrzeigersinn. Welche Zuordnung folgt?",
+      "stem": "Welche Kombination aus CIP-Priorität (höchste zuerst) und absoluter Konfiguration passt zum zentralen C-Atom?",
       "options": [
         {
           "id": "A",
-          "text": "R.",
+          "text": "F > OH > CH3 > H; S.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Z.",
+          "text": "OH > F > CH3 > H; R.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "L.",
+          "text": "F > CH3 > OH > H; S.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "D.",
+          "text": "CH3 > F > OH > H; R.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "S.",
+          "text": "F > OH > CH3 > H; R.",
           "correct": true
         }
       ],
-      "explanation": "A: R wäre bei Priorität 4 hinten der Uhrzeigersinn, nicht Gegenuhrzeigersinn. B: Z beschreibt Doppelbindungssubstituenten, nicht das tetraedrische Zentrum. C: L gehört zur D/L-Nomenklatur und ist nicht der gesuchte absolute CIP-Deskriptor. D: D ist ein Referenzdeskriptor und folgt nicht aus diesem CIP-Drehsinn. E: Bei nach hinten gerichteter niedrigster Priorität ergibt Gegenuhrzeigersinn S; D/L und E/Z sind andere Systeme. Quelle: Originalunterlagen, PDF-S. 8–9.",
+      "explanation": "A: Die Prioritäten sind richtig, die Konfiguration ist jedoch R. H liegt in der Zeichenebene; der Drehsinn darf deshalb nicht unmittelbar aus der flachen Zeichnung abgelesen werden. B: Die Konfiguration R stimmt, aber F hat mit Ordnungszahl 9 Vorrang vor O mit Ordnungszahl 8. C: O steht im direkten Vergleich vor C. Ausserdem ist die gezeigte Konfiguration R. D: Die Konfiguration R stimmt, aber das direkt gebundene C hat eine kleinere Ordnungszahl als F und O und erhält deshalb nur Priorität 3. E: Die direkt gebundenen Atome ergeben F > O > C > H. H liegt in der Zeichenebene. Nach räumlichem Ausrichten der niedrigsten Priorität nach hinten verläuft 1→2→3 im Uhrzeigersinn: R. Zur Kontrolle kann H gedanklich einmal mit dem nach hinten gerichteten CH3 vertauscht werden: Die vertauschte Zeichnung ist S, also war die Ausgangsform R. Quelle: Originalunterlagen, PDF-S. 8–9.",
       "trap": "",
       "tags": [
         "J1",
@@ -205,25 +205,33 @@
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
+        "CIP-Priorität",
         "R/S-Blickrichtung"
       ],
-      "questionGoal": "R/S-Blickrichtung",
+      "questionGoal": "CIP räumlich anwenden",
       "structuredExplanation": {
-        "coreIdea": "R/S-Blickrichtung",
-        "correctReasoning": "Bei nach hinten gerichteter niedrigster Priorität ergibt Gegenuhrzeigersinn S; D/L und E/Z sind andere Systeme.",
+        "coreIdea": "Zuerst die Prioritäten bestimmen, dann die räumliche Blickrichtung berücksichtigen.",
+        "correctReasoning": "Die direkt gebundenen Atome ergeben F > O > C > H. H liegt in der Zeichenebene. Nach räumlichem Ausrichten der niedrigsten Priorität nach hinten verläuft 1→2→3 im Uhrzeigersinn: R. Zur Kontrolle kann H gedanklich einmal mit dem nach hinten gerichteten CH3 vertauscht werden: Die vertauschte Zeichnung ist S, also war die Ausgangsform R.",
         "wrongAnswerExplanations": {
-          "A": "R wäre bei Priorität 4 hinten der Uhrzeigersinn, nicht Gegenuhrzeigersinn.",
-          "B": "Z beschreibt Doppelbindungssubstituenten, nicht das tetraedrische Zentrum.",
-          "C": "L gehört zur D/L-Nomenklatur und ist nicht der gesuchte absolute CIP-Deskriptor.",
-          "D": "D ist ein Referenzdeskriptor und folgt nicht aus diesem CIP-Drehsinn."
+          "A": "Die Prioritäten sind richtig, die Konfiguration ist jedoch R. H liegt in der Zeichenebene; der Drehsinn darf deshalb nicht unmittelbar aus der flachen Zeichnung abgelesen werden.",
+          "B": "Die Konfiguration R stimmt, aber F hat mit Ordnungszahl 9 Vorrang vor O mit Ordnungszahl 8.",
+          "C": "O steht im direkten Vergleich vor C. Ausserdem ist die gezeigte Konfiguration R.",
+          "D": "Die Konfiguration R stimmt, aber das direkt gebundene C hat eine kleinere Ordnungszahl als F und O und erhält deshalb nur Priorität 3."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2025-b1-kvc06-07-cip.png",
+          "alt": "Zentrales C mit OH oben und H links unten in der Zeichenebene; CH3 rechts an einer nach hinten gerichteten gestrichelten Keilbindung, F rechts unten an einer nach vorne gerichteten ausgefüllten Keilbindung.",
+          "caption": "Originalabbildung: Schwarz, KVC06/07 HS2025, PDF-S. 9. Ausgefüllter Keil: nach vorne; gestrichelter Keil: nach hinten."
+        }
+      ]
     },
     {
       "id": "j1_s1_b1_kvc06_07_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -354,15 +362,15 @@
     {
       "id": "j1_s1_b1_kvc06_07_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Eine Probe enthält 75 % eines Enantiomers und 25 % seines Spiegelbilds. Wie gross ist ee?",
+      "stem": "Eine Probe enthält ausschliesslich 75 % eines Enantiomers und 25 % seines Spiegelbilds. Wie gross ist der Betrag des Enantiomerenüberschusses ee?",
       "options": [
         {
           "id": "A",
@@ -390,7 +398,7 @@
           "correct": true
         }
       ],
-      "explanation": "A: 75 % ist der Hauptanteil; der Gegenanteil muss für ee abgezogen werden. B: 100 % ee läge nur ohne Minderheitsenantiomer vor. C: Das Verhältnis 3:1 wird nicht als 3 % Enantiomerenüberschuss angegeben. D: 25 % ist der Anteil des Minderheitsenantiomers, nicht die Differenz der Anteile. E: Der Enantiomerenüberschuss ist die Differenz 75−25=50 Prozentpunkte. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "A: 75 % ist der Hauptanteil; der Gegenanteil muss für ee abgezogen werden. B: 100 % ee läge nur ohne Minderheitsenantiomer vor. C: Das Verhältnis 3:1 wird nicht als 3 % Enantiomerenüberschuss angegeben. D: 25 % ist der Anteil des Minderheitsenantiomers, nicht die Differenz der Anteile. E: Der Enantiomerenüberschuss ist die Differenz 75−25=50 Prozentpunkte. Quelle: Originalunterlagen, PDF-S. 13–15.",
       "trap": "",
       "tags": [
         "J1",
@@ -420,8 +428,8 @@
     {
       "id": "j1_s1_b1_kvc06_07_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -486,8 +494,8 @@
     {
       "id": "j1_s1_b1_kvc06_07_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -498,7 +506,7 @@
       "options": [
         {
           "id": "A",
-          "text": "Verschiedene Isotope.",
+          "text": "Konstitutionsisomere.",
           "correct": false
         },
         {
@@ -522,7 +530,7 @@
           "correct": false
         }
       ],
-      "explanation": "A: Isotope betreffen Neutronenzahlen und erklären diese Stereoisomerie nicht. B: Diastereomere sind nicht spiegelbildlich verwandte Stereoisomere. C: Enantiomere wären gerade nichtdeckbare Spiegelbilder. D: Nichtdeckbare Stereoisomere sind nicht identisch. E: Mesomere Grenzstrukturen unterscheiden nur Elektronenformeln eines Zustands. Quelle: Originalunterlagen, PDF-S. 19–23.",
+      "explanation": "A: Konstitutionsisomere unterscheiden sich in der Atomverknüpfung. Die Aufgabe setzt dagegen dieselbe Konnektivität voraus. B: Diastereomere sind nicht spiegelbildlich verwandte Stereoisomere. C: Enantiomere wären gerade nichtdeckbare Spiegelbilder. D: Nichtdeckbare Stereoisomere sind nicht identisch. E: Mesomere Grenzstrukturen unterscheiden nur Elektronenformeln eines Zustands. Quelle: Originalunterlagen, PDF-S. 19–23.",
       "trap": "",
       "tags": [
         "J1",
@@ -542,7 +550,7 @@
         "coreIdea": "Diastereomerie",
         "correctReasoning": "Diastereomere sind nicht spiegelbildlich verwandte Stereoisomere.",
         "wrongAnswerExplanations": {
-          "A": "Isotope betreffen Neutronenzahlen und erklären diese Stereoisomerie nicht.",
+          "A": "Konstitutionsisomere unterscheiden sich in der Atomverknüpfung. Die Aufgabe setzt dagegen dieselbe Konnektivität voraus.",
           "C": "Enantiomere wären gerade nichtdeckbare Spiegelbilder.",
           "D": "Nichtdeckbare Stereoisomere sind nicht identisch.",
           "E": "Mesomere Grenzstrukturen unterscheiden nur Elektronenformeln eines Zustands."
@@ -560,7 +568,7 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Weshalb kann ein Molekül mit zwei Stereozentren insgesamt achiral sein?",
+      "stem": "Die Abbildung zeigt eine Konfiguration von CH3–CH(OH)–CH(OH)–CH3 mit zwei stereogenen Zentren. Weshalb kann diese Verbindung insgesamt achiral sein?",
       "options": [
         {
           "id": "A",
@@ -588,7 +596,7 @@
           "correct": true
         }
       ],
-      "explanation": "A: Die Drehung des Gemischs kann kompensiert sein, während die einzelnen Enantiomermoleküle chiral bleiben. B: Entscheidend ist die tatsächliche Symmetrie der Gesamtstruktur; Deskriptorbuchstaben allein garantieren keine meso-Form. C: Weder die Konfiguration der einzelnen Zentren noch die Gesamtdeckbarkeit folgt aus ihrer Anzahl allein. D: Eine meso-Form benötigt eine passende Konstitution und Symmetrie, nicht nur eine gerade Anzahl. E: Eine meso-Verbindung hat Stereozentren, aber aufgrund ihrer Gesamtstruktur keine Chiralität. Quelle: Originalunterlagen, PDF-S. 20–23.",
+      "explanation": "A: Die Drehung des Gemischs kann kompensiert sein, während die einzelnen Enantiomermoleküle chiral bleiben. B: Entscheidend ist die tatsächliche Symmetrie der Gesamtstruktur; Deskriptorbuchstaben allein garantieren keine meso-Form. C: Weder die Konfiguration der einzelnen Zentren noch die Gesamtdeckbarkeit folgt aus ihrer Anzahl allein. D: Eine meso-Form benötigt eine passende Konstitution und Symmetrie, nicht nur eine gerade Anzahl. E: Die dargestellte meso-Konfiguration von 2,3-Butandiol besitzt entgegengesetzte Konfigurationen an den beiden Zentren und ist insgesamt achiral. Entscheidend ist die Symmetrie der Gesamtstruktur; die Buchstaben R/S allein genügen bei beliebigen Molekülen nicht als Beweis. Quelle: Originalunterlagen, PDF-S. 25.",
       "trap": "",
       "tags": [
         "J1",
@@ -606,14 +614,21 @@
       "questionGoal": "meso-Form",
       "structuredExplanation": {
         "coreIdea": "meso-Form",
-        "correctReasoning": "Eine meso-Verbindung hat Stereozentren, aber aufgrund ihrer Gesamtstruktur keine Chiralität.",
+        "correctReasoning": "Die dargestellte meso-Konfiguration von 2,3-Butandiol besitzt entgegengesetzte Konfigurationen an den beiden Zentren und ist insgesamt achiral. Entscheidend ist die Symmetrie der Gesamtstruktur; die Buchstaben R/S allein genügen bei beliebigen Molekülen nicht als Beweis.",
         "wrongAnswerExplanations": {
           "A": "Die Drehung des Gemischs kann kompensiert sein, während die einzelnen Enantiomermoleküle chiral bleiben.",
           "B": "Entscheidend ist die tatsächliche Symmetrie der Gesamtstruktur; Deskriptorbuchstaben allein garantieren keine meso-Form.",
           "C": "Weder die Konfiguration der einzelnen Zentren noch die Gesamtdeckbarkeit folgt aus ihrer Anzahl allein.",
           "D": "Eine meso-Form benötigt eine passende Konstitution und Symmetrie, nicht nur eine gerade Anzahl."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2025-b1-kvc06-07-meso.png",
+          "alt": "Zickzackgerüst CH3-CH(OH)-CH(OH)-CH3. Am linken mittleren C zeigt OH nach unten über einen ausgefüllten Keil nach vorne; am rechten mittleren C zeigt OH nach oben über einen gestrichelten Keil nach hinten.",
+          "caption": "Originalabbildung: Schwarz, KVC06/07 HS2025, PDF-S. 25; einzelne Konfiguration aus der Übersicht."
+        }
+      ]
     },
     {
       "id": "j1_s1_b1_kvc06_07_q10",
@@ -626,7 +641,7 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Wie viele verschiedene Konfigurationsisomere besitzt 2,3-Butandiol, wenn das Enantiomerenpaar und die meso-Form berücksichtigt werden?",
+      "stem": "Wie viele verschiedene Konfigurationsisomere besitzt CH3–CH(OH)–CH(OH)–CH3 (2,3-Butandiol), wenn die Symmetrie des Moleküls berücksichtigt wird?",
       "options": [
         {
           "id": "A",
@@ -654,7 +669,7 @@
           "correct": false
         }
       ],
-      "explanation": "A: Sechs überschreitet bereits die obere 2²-Grenze für diese zwei Zentren. B: Zwei erfasst das Enantiomerenpaar, lässt aber die meso-Form aus. C: Die symmetriebedingte meso-Form ist identisch für die entsprechenden spiegelbezogenen Zeichnungen; die naive 2²-Zählung überschätzt die Zahl. D: Acht entspräche drei unabhängigen Zentren ohne Reduktion, nicht diesem Molekül. E: Vier ist die naive obere 2²-Grenze ohne Berücksichtigung der Symmetrie. Quelle: Originalunterlagen, PDF-S. 20–23.",
+      "explanation": "A: Sechs überschreitet bereits die obere 2²-Grenze für diese zwei Zentren. B: Zwei erfasst das Enantiomerenpaar, lässt aber die meso-Form aus. C: Die symmetriebedingte meso-Form ist identisch für die entsprechenden spiegelbezogenen Zeichnungen; die naive 2²-Zählung überschätzt die Zahl. D: Acht entspräche drei unabhängigen Zentren ohne Reduktion, nicht diesem Molekül. E: Vier ist die naive obere 2²-Grenze ohne Berücksichtigung der Symmetrie. Quelle: Originalunterlagen, PDF-S. 25 und 29.",
       "trap": "",
       "tags": [
         "J1",
@@ -711,16 +726,16 @@
         },
         {
           "id": "D",
-          "text": "Filtration allein nach verschiedenem C-Gehalt der Enantiomere.",
+          "text": "Elektrophorese allein aufgrund grundsätzlich entgegengesetzter Nettoladungen der Enantiomere.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Ein achiraler Massenfilter, der R und S zwingend verschiedene Massen zuordnet.",
+          "text": "Chromatographie an einer achiralen Phase allein aufgrund grundsätzlich verschiedener Polarität der reinen Enantiomere.",
           "correct": false
         }
       ],
-      "explanation": "A: In achiraler Umgebung besitzen reine Enantiomere keine grundsätzlich verschiedenen Siedepunkte. B: Enantiomere haben dieselbe Summenformel und molare Masse. C: Eine chirale Umgebung erzeugt diastereomere Wechselwirkungen; Enantiomere besitzen gleiche Summenformel und Masse. D: Der C-Gehalt ist bei beiden Enantiomeren gleich und kein Filterkriterium. E: Ein achiraler m/z-Filter ordnet R und S wegen gleicher Masse nicht verschiedene Massen zu. Quelle: Originalunterlagen, PDF-S. 24–25.",
+      "explanation": "A: In achiraler Umgebung besitzen reine Enantiomere keine grundsätzlich verschiedenen Siedepunkte. B: Enantiomere haben dieselbe Summenformel und molare Masse. C: Eine chirale Umgebung erzeugt diastereomere Wechselwirkungen; Enantiomere besitzen gleiche Summenformel und Masse. D: Spiegelbildliche Konfiguration allein verleiht den Enantiomeren keine entgegengesetzten Nettoladungen. Eine rein achirale Trennung nach Ladung unterscheidet sie deshalb nicht auf diese Weise. E: In achiraler Umgebung besitzen reine Enantiomere dieselben entsprechenden Stoffeigenschaften. Eine geeignete chirale Wechselwirkung kann sie dagegen unterscheiden. Quelle: Originalunterlagen, PDF-S. 14.",
       "trap": "",
       "tags": [
         "J1",
@@ -742,16 +757,16 @@
         "wrongAnswerExplanations": {
           "A": "In achiraler Umgebung besitzen reine Enantiomere keine grundsätzlich verschiedenen Siedepunkte.",
           "B": "Enantiomere haben dieselbe Summenformel und molare Masse.",
-          "D": "Der C-Gehalt ist bei beiden Enantiomeren gleich und kein Filterkriterium.",
-          "E": "Ein achiraler m/z-Filter ordnet R und S wegen gleicher Masse nicht verschiedene Massen zu."
+          "D": "Spiegelbildliche Konfiguration allein verleiht den Enantiomeren keine entgegengesetzten Nettoladungen. Eine rein achirale Trennung nach Ladung unterscheidet sie deshalb nicht auf diese Weise.",
+          "E": "In achiraler Umgebung besitzen reine Enantiomere dieselben entsprechenden Stoffeigenschaften. Eine geeignete chirale Wechselwirkung kann sie dagegen unterscheiden."
         }
       }
     },
     {
       "id": "j1_s1_b1_kvc06_07_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -786,7 +801,7 @@
           "correct": false
         }
       ],
-      "explanation": "A: E entspricht gegenüberliegenden höher priorisierten Resten. B: meso bezeichnet die Achiralität eines Gesamtmoleküls mit Stereozentren, nicht die hier angegebene E/Z-Lage. C: S beschreibt ebenfalls tetraedrische Konfiguration, nicht diese Doppelbindung. D: Z bedeutet zusammen; E bezeichnet gegenüberliegende höher priorisierte Substituenten. R/S kennzeichnet tetraedrische Zentren. E: R ist ein CIP-Deskriptor für ein geeignetes tetraedrisches Zentrum. Quelle: Originalunterlagen, PDF-S. 25–28.",
+      "explanation": "A: E entspricht gegenüberliegenden höher priorisierten Resten. B: meso bezeichnet die Achiralität eines Gesamtmoleküls mit Stereozentren, nicht die hier angegebene E/Z-Lage. C: S beschreibt ebenfalls tetraedrische Konfiguration, nicht diese Doppelbindung. D: Z bedeutet zusammen; E bezeichnet gegenüberliegende höher priorisierte Substituenten. R/S kennzeichnet tetraedrische Zentren. E: R ist ein CIP-Deskriptor für ein geeignetes tetraedrisches Zentrum. Quelle: Originalunterlagen, PDF-S. 20.",
       "trap": "",
       "tags": [
         "J1",
@@ -820,59 +835,57 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo1",
-        "lo3",
-        "lo2"
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Optische Aktivität, Trennung, CIP-Priorität, Diastereomere.",
+      "stem": "Beurteile Chiralität anhand der gesamten Molekülstruktur.",
       "options": [
         {
-          "text": "Diastereomere sind die nichtdeckbaren Spiegelbilder gleicher Konstitution.",
-          "correct": false,
+          "text": "Ein chirales Molekül ist mit seinem Spiegelbild nicht zur Deckung zu bringen.",
+          "correct": true,
           "id": "A"
         },
         {
-          "text": "Diastereomere können unterschiedliche Löslichkeiten oder Schmelzpunkte besitzen.",
-          "correct": true,
+          "text": "Ein Molekül mit einer inneren Spiegelebene ist trotz dieser Symmetrie chiral.",
+          "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Vorzeichen einer spezifischen Drehung wird experimentell bestimmt.",
-          "correct": true,
+          "text": "Die Anzahl tetraedrischer Stereozentren allein legt die Chiralität jedes Moleküls eindeutig fest.",
+          "correct": false,
           "id": "C"
         },
         {
-          "text": "Bei direkt gebundenem C und O besitzt im CIP-Vergleich C die höhere Priorität.",
-          "correct": false,
+          "text": "Eine meso-Verbindung kann stereogene Zentren besitzen und dennoch insgesamt achiral sein.",
+          "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Das beschreibt Enantiomere; Diastereomere sind nicht spiegelbildlich verwandte Stereoisomere. B: Diese Unterschiede können zur Trennung dienen. C: R/S beschreibt Konfiguration, nicht Drehvorzeichen. D: O hat mit Z=8 vor C mit Z=6 Vorrang. Quelle: Originalunterlagen, PDF-S. 8–9, 13, 19–24.",
+      "explanation": "A: Die Nichtdeckbarkeit definiert die Chiralität. B: Eine innere Spiegelebene macht die Gesamtstruktur achiral. Nicht nur einzelne tetraedrische Zentren, sondern die gesamte Symmetrie muss betrachtet werden. C: Die Anzahl allein berücksichtigt weder innere Symmetrie noch andere mögliche stereogene Elemente. D: Die passende innere Symmetrie ermöglicht bei einer meso-Verbindung die Deckbarkeit mit dem Spiegelbild. Quelle: Originalunterlagen, PDF-S. 3–5 und 25.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Optische Aktivität"
+        "Chiralität und Symmetrie"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Optische Aktivität"
+        "Chiralität und Symmetrie"
       ],
-      "questionGoal": "Optische Aktivität",
+      "questionGoal": "Chiralität und Symmetrie",
       "structuredExplanation": {
-        "coreIdea": "Optische Aktivität",
-        "correctReasoning": "Diese Unterschiede können zur Trennung dienen. R/S beschreibt Konfiguration, nicht Drehvorzeichen.",
+        "coreIdea": "Chiralität und Symmetrie",
+        "correctReasoning": "Die Nichtdeckbarkeit definiert die Chiralität. Die passende innere Symmetrie ermöglicht bei einer meso-Verbindung die Deckbarkeit mit dem Spiegelbild.",
         "wrongAnswerExplanations": {
-          "A": "Das beschreibt Enantiomere; Diastereomere sind nicht spiegelbildlich verwandte Stereoisomere.",
-          "B": "Diese Unterschiede können zur Trennung dienen.",
-          "C": "R/S beschreibt Konfiguration, nicht Drehvorzeichen.",
-          "D": "O hat mit Z=8 vor C mit Z=6 Vorrang."
+          "A": "Die Nichtdeckbarkeit definiert die Chiralität.",
+          "B": "Eine innere Spiegelebene macht die Gesamtstruktur achiral. Nicht nur einzelne tetraedrische Zentren, sondern die gesamte Symmetrie muss betrachtet werden.",
+          "C": "Die Anzahl allein berücksichtigt weder innere Symmetrie noch andere mögliche stereogene Elemente.",
+          "D": "Die passende innere Symmetrie ermöglicht bei einer meso-Verbindung die Deckbarkeit mit dem Spiegelbild."
         }
       }
     },
@@ -881,61 +894,59 @@
       "type": "KPRIM",
       "difficulty": 3,
       "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
+      "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo3",
-        "lo1",
-        "lo2"
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Trennung, Enantiomerentrennung, R-Konfiguration, meso-Verbindung.",
+      "stem": "Wende die CIP-Regeln zur Prioritätenvergabe an.",
       "options": [
         {
-          "text": "Eine meso-Verbindung ist trotz stereogener Zentren insgesamt achiral.",
+          "text": "Bei direkt gebundenen unterschiedlichen Elementen entscheidet zuerst die Ordnungszahl.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine chirale Trennphase darf mit Enantiomeren grundsätzlich nur gleich stark wechselwirken.",
-          "correct": false,
+          "text": "Sind O und C unmittelbar an dasselbe Zentrum gebunden, hat O Vorrang.",
+          "correct": true,
           "id": "B"
         },
         {
-          "text": "Zeigt Priorität 4 nach hinten, ergibt 1→2→3 im Uhrzeigersinn R.",
+          "text": "Mehrfachbindungen werden im CIP-Vergleich mithilfe formaler Duplikate der beteiligten Atome berücksichtigt.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Diastereomere können unterschiedliche Löslichkeiten oder Schmelzpunkte besitzen.",
-          "correct": true,
+          "text": "Das gemessene Vorzeichen der optischen Drehung entscheidet darüber, welcher Substituent Priorität 1 erhält.",
+          "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Innere Symmetrie kann Achiralität bewirken. B: Eine chirale stationäre Phase kann Enantiomere unterschiedlich stark wechselwirken lassen. Diastereomere Wechselwirkungen ermöglichen Trennung. C: Die räumliche Blickrichtung ist mitzubeachten. D: Diese Unterschiede können zur Trennung dienen. Quelle: Originalunterlagen, PDF-S. 8–9, 14, 20–24.",
+      "explanation": "A: Eine grössere Ordnungszahl des unmittelbar gebundenen Atoms ergibt die höhere Priorität. B: Die Ordnungszahlen sind 8 für O und 6 für C. C: Die Duplikate dienen der Prioritätenzuordnung und bedeuten keine zusätzlichen realen Atome im Molekül. D: Die Prioritäten folgen den Strukturregeln. Das experimentelle Drehvorzeichen wird daraus nicht als Prioritätskriterium übernommen. Quelle: Originalunterlagen, PDF-S. 8–9.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Trennung"
+        "CIP-Regeln"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Trennung"
+        "CIP-Regeln"
       ],
-      "questionGoal": "Trennung",
+      "questionGoal": "CIP-Regeln",
       "structuredExplanation": {
-        "coreIdea": "Trennung",
-        "correctReasoning": "Innere Symmetrie kann Achiralität bewirken. Die räumliche Blickrichtung ist mitzubeachten. Diese Unterschiede können zur Trennung dienen.",
+        "coreIdea": "CIP-Regeln",
+        "correctReasoning": "Eine grössere Ordnungszahl des unmittelbar gebundenen Atoms ergibt die höhere Priorität. Die Ordnungszahlen sind 8 für O und 6 für C. Die Duplikate dienen der Prioritätenzuordnung und bedeuten keine zusätzlichen realen Atome im Molekül.",
         "wrongAnswerExplanations": {
-          "A": "Innere Symmetrie kann Achiralität bewirken.",
-          "B": "Eine chirale stationäre Phase kann Enantiomere unterschiedlich stark wechselwirken lassen. Diastereomere Wechselwirkungen ermöglichen Trennung.",
-          "C": "Die räumliche Blickrichtung ist mitzubeachten.",
-          "D": "Diese Unterschiede können zur Trennung dienen."
+          "A": "Eine grössere Ordnungszahl des unmittelbar gebundenen Atoms ergibt die höhere Priorität.",
+          "B": "Die Ordnungszahlen sind 8 für O und 6 für C.",
+          "C": "Die Duplikate dienen der Prioritätenzuordnung und bedeuten keine zusätzlichen realen Atome im Molekül.",
+          "D": "Die Prioritäten folgen den Strukturregeln. Das experimentelle Drehvorzeichen wird daraus nicht als Prioritätskriterium übernommen."
         }
       }
     },
@@ -944,61 +955,59 @@
       "type": "KPRIM",
       "difficulty": 3,
       "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
+      "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo3",
-        "lo2",
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Enantiomerentrennung, Stereozentrenzahl, Fischerprojektion, Racemat.",
+      "stem": "Vergleiche Fischerprojektion, D/L und CIP. Die Formel HOOC–CH(NH2)–CH2–SH zeigt nur die Verknüpfung, keine räumliche Konfiguration.",
       "options": [
         {
-          "text": "Eine chirale Trennphase darf mit Enantiomeren grundsätzlich nur gleich stark wechselwirken.",
-          "correct": false,
+          "text": "Horizontale Bindungen einer Fischerprojektion weisen zum Betrachter.",
+          "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei n unabhängigen stereogenen Zentren ist 2^n eine obere Grenze der Konfigurationszahl.",
+          "text": "Vertikale Bindungen einer Fischerprojektion weisen vom Betrachter weg.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Horizontale Fischerbindungen zeigen grundsätzlich vom Betrachter weg.",
+          "text": "Jede als L bezeichnete Verbindung besitzt an jedem Zentrum S-Konfiguration und dreht polarisiertes Licht nach links.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Racemat enthält nur ein einziges Enantiomer.",
+          "text": "Am mittleren CH der angegebenen Formel hat COOH im CIP-Vergleich Vorrang vor CH2–SH, weil COOH mehr O-Atome enthält.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Eine chirale stationäre Phase kann Enantiomere unterschiedlich stark wechselwirken lassen. Diastereomere Wechselwirkungen ermöglichen Trennung. B: Symmetrie kann die Zahl vermindern. C: Horizontale Bindungen zeigen in einer Fischerprojektion zum Betrachter. Vertikale Bindungen weisen nach hinten. D: Ein äquimolares Enantiomerengemisch kann sich in der optischen Drehung kompensieren. Die beiden Drehbeiträge gleichen sich aus. Quelle: Originalunterlagen, PDF-S. 10–11, 13–15, 19–24.",
+      "explanation": "A: Die Fischer-Konvention legt die horizontalen Bindungen nach vorne. B: Die vertikalen Bindungen liegen nach hinten; dies ist bei einer R/S-Zuordnung mitzuberücksichtigen. C: D/L, R/S und das Drehvorzeichen bezeichnen verschiedene Eigenschaften. L-Cystein ist beispielsweise aufgrund der CIP-Prioritäten R; das Drehvorzeichen muss separat bestimmt werden. D: Beide Reste beginnen mit C. In der nächsten Vergleichssphäre steht beim CH2–SH die sortierte Folge S,H,H und bei COOH O,O,O. S hat Vorrang vor O, deshalb steht CH2–SH vor COOH. Quelle: Originalunterlagen, PDF-S. 10–12.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Enantiomerentrennung"
+        "Projektion und Priorität"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Enantiomerentrennung"
+        "Projektion und Priorität"
       ],
-      "questionGoal": "Enantiomerentrennung",
+      "questionGoal": "Projektion und Priorität",
       "structuredExplanation": {
-        "coreIdea": "Enantiomerentrennung",
-        "correctReasoning": "Symmetrie kann die Zahl vermindern.",
+        "coreIdea": "Projektion und Priorität",
+        "correctReasoning": "Die Fischer-Konvention legt die horizontalen Bindungen nach vorne. Die vertikalen Bindungen liegen nach hinten; dies ist bei einer R/S-Zuordnung mitzuberücksichtigen.",
         "wrongAnswerExplanations": {
-          "A": "Eine chirale stationäre Phase kann Enantiomere unterschiedlich stark wechselwirken lassen. Diastereomere Wechselwirkungen ermöglichen Trennung.",
-          "B": "Symmetrie kann die Zahl vermindern.",
-          "C": "Horizontale Bindungen zeigen in einer Fischerprojektion zum Betrachter. Vertikale Bindungen weisen nach hinten.",
-          "D": "Ein äquimolares Enantiomerengemisch kann sich in der optischen Drehung kompensieren. Die beiden Drehbeiträge gleichen sich aus."
+          "A": "Die Fischer-Konvention legt die horizontalen Bindungen nach vorne.",
+          "B": "Die vertikalen Bindungen liegen nach hinten; dies ist bei einer R/S-Zuordnung mitzuberücksichtigen.",
+          "C": "D/L, R/S und das Drehvorzeichen bezeichnen verschiedene Eigenschaften. L-Cystein ist beispielsweise aufgrund der CIP-Prioritäten R; das Drehvorzeichen muss separat bestimmt werden.",
+          "D": "Beide Reste beginnen mit C. In der nächsten Vergleichssphäre steht beim CH2–SH die sortierte Folge S,H,H und bei COOH O,O,O. S hat Vorrang vor O, deshalb steht CH2–SH vor COOH."
         }
       }
     },
@@ -1007,60 +1016,59 @@
       "type": "KPRIM",
       "difficulty": 3,
       "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
+      "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo2",
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Stereozentrenzahl, 2,3-Butandiol, D/L und Drehung, Enantiomerenüberschuss.",
+      "stem": "Eine Lösung enthält nur zwei Enantiomere desselben Stoffes. Die Drehbeiträge werden unter denselben Messbedingungen verglichen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein 75:25-Enantiomerengemisch besitzt einen Überschuss von 50 Prozentpunkten.",
-          "correct": true,
+          "text": "Bei 60 % R und 40 % S beträgt der Enantiomerenüberschuss 60 %.",
+          "correct": false,
           "id": "A"
         },
         {
-          "text": "2,3-Butandiol besitzt vier voneinander verschiedene chirale Stereoisomere ohne meso-Form.",
-          "correct": false,
+          "text": "In einem 1:1-Gemisch kompensieren sich die entgegengesetzten Drehbeiträge der Enantiomere.",
+          "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei n unabhängigen stereogenen Zentren ist 2^n eine obere Grenze der Konfigurationszahl.",
-          "correct": true,
+          "text": "Aus dem Deskriptor R lässt sich ohne Messung ein positives Drehvorzeichen ableiten.",
+          "correct": false,
           "id": "C"
         },
         {
-          "text": "Jede D-Verbindung muss rechtsdrehend sein.",
+          "text": "Eine gemessene Nettodrehung von null beweist, dass jedes einzelne Molekül der Probe achiral ist.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: ee ist die Differenz der relativen Anteile. B: 2,3-Butandiol besitzt ein Enantiomerenpaar und eine meso-Form. Die innere Symmetrie reduziert die Zahl. C: Symmetrie kann die Zahl vermindern. D: D/L legt das Vorzeichen der optischen Drehung nicht allgemein fest. Relative Konfiguration und Messvorzeichen sind verschieden. Quelle: Originalunterlagen, PDF-S. 10–13, 19–23.",
+      "explanation": "A: 60 % ist der Hauptanteil. Der Betrag des Überschusses ist 60−40=20 %. B: Unter denselben Bedingungen sind die Drehbeiträge der beiden Enantiomere gleich gross und entgegengesetzt. C: R bezeichnet die räumliche Konfiguration nach CIP, nicht das experimentelle Drehvorzeichen. D: Auch eine racemische Mischung chiraler Moleküle kann eine Nettodrehung von null besitzen. Quelle: Originalunterlagen, PDF-S. 13–15.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Stereozentrenzahl"
+        "Polarimetrie und ee"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Stereozentrenzahl"
+        "Polarimetrie und ee"
       ],
-      "questionGoal": "Stereozentrenzahl",
+      "questionGoal": "Polarimetrie und ee",
       "structuredExplanation": {
-        "coreIdea": "Stereozentrenzahl",
-        "correctReasoning": "ee ist die Differenz der relativen Anteile. Symmetrie kann die Zahl vermindern.",
+        "coreIdea": "Polarimetrie und ee",
+        "correctReasoning": "Unter denselben Bedingungen sind die Drehbeiträge der beiden Enantiomere gleich gross und entgegengesetzt.",
         "wrongAnswerExplanations": {
-          "A": "ee ist die Differenz der relativen Anteile.",
-          "B": "2,3-Butandiol besitzt ein Enantiomerenpaar und eine meso-Form. Die innere Symmetrie reduziert die Zahl.",
-          "C": "Symmetrie kann die Zahl vermindern.",
-          "D": "D/L legt das Vorzeichen der optischen Drehung nicht allgemein fest. Relative Konfiguration und Messvorzeichen sind verschieden."
+          "A": "60 % ist der Hauptanteil. Der Betrag des Überschusses ist 60−40=20 %.",
+          "B": "Unter denselben Bedingungen sind die Drehbeiträge der beiden Enantiomere gleich gross und entgegengesetzt.",
+          "C": "R bezeichnet die räumliche Konfiguration nach CIP, nicht das experimentelle Drehvorzeichen.",
+          "D": "Auch eine racemische Mischung chiraler Moleküle kann eine Nettodrehung von null besitzen."
         }
       }
     },
@@ -1071,59 +1079,57 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2",
-        "lo1",
-        "lo3"
+        "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu 2,3-Butandiol, Biologische Wirkung, Enantiomere, E/Z.",
+      "stem": "Unterscheide Isomerenbeziehungen und die Zahl möglicher Konfigurationen.",
       "options": [
         {
-          "text": "Z bedeutet, dass die höher priorisierten Substituenten gegenüberliegen.",
-          "correct": false,
+          "text": "Enantiomere haben dieselbe Konstitution und sind nichtdeckbare Spiegelbilder.",
+          "correct": true,
           "id": "A"
         },
         {
-          "text": "2,3-Butandiol besitzt ein Enantiomerenpaar und eine meso-Form.",
-          "correct": true,
+          "text": "Diastereomere müssen sich in der Verknüpfung ihrer Atome unterscheiden.",
+          "correct": false,
           "id": "B"
         },
         {
-          "text": "Enantiomere besitzen definitionsgemäss unterschiedliche Atomverknüpfungen.",
-          "correct": false,
+          "text": "Für n tetraedrische Stereozentren ist 2^n eine obere Grenze; innere Symmetrie kann die Zahl unterschiedlicher Konfigurationen vermindern.",
+          "correct": true,
           "id": "C"
         },
         {
-          "text": "Enantiomere können an einem chiralen biologischen Ziel unterschiedlich wirken.",
-          "correct": true,
+          "text": "CH3–CH(OH)–CH(OH)–CH3 besitzt zwingend vier voneinander verschiedene chirale Konfigurationsisomere.",
+          "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Bei Z stehen die höher priorisierten Substituenten auf derselben Seite der Doppelbindung. Z steht für zusammen. B: Die innere Symmetrie reduziert die Zahl. C: Enantiomere sind nichtdeckbare Spiegelbildisomere. Ihre Konstitution ist gleich. D: Rezeptoren und Enzyme sind häufig chiral. Quelle: Originalunterlagen, PDF-S. 7, 15, 19–23, 25–28.",
+      "explanation": "A: Sie unterscheiden sich räumlich, ohne die Atomverknüpfung zu ändern. B: Diastereomere sind Stereoisomere gleicher Konstitution, die keine Spiegelbilder voneinander sind. C: Jedes Zentrum besitzt zwei mögliche Konfigurationen. Eine naive Kombination zählt jedoch gegebenenfalls symmetriebedingt identische Formen mehrfach. D: 2,3-Butandiol besitzt ein Enantiomerenpaar und eine achirale meso-Form, insgesamt also drei Konfigurationsisomere. Quelle: Originalunterlagen, PDF-S. 19–25.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "2,3-Butandiol"
+        "Isomerenzahl"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "2,3-Butandiol"
+        "Isomerenzahl"
       ],
-      "questionGoal": "2,3-Butandiol",
+      "questionGoal": "Isomerenzahl",
       "structuredExplanation": {
-        "coreIdea": "2,3-Butandiol",
-        "correctReasoning": "Die innere Symmetrie reduziert die Zahl. Rezeptoren und Enzyme sind häufig chiral.",
+        "coreIdea": "Isomerenzahl",
+        "correctReasoning": "Sie unterscheiden sich räumlich, ohne die Atomverknüpfung zu ändern. Jedes Zentrum besitzt zwei mögliche Konfigurationen. Eine naive Kombination zählt jedoch gegebenenfalls symmetriebedingt identische Formen mehrfach.",
         "wrongAnswerExplanations": {
-          "A": "Bei Z stehen die höher priorisierten Substituenten auf derselben Seite der Doppelbindung. Z steht für zusammen.",
-          "B": "Die innere Symmetrie reduziert die Zahl.",
-          "C": "Enantiomere sind nichtdeckbare Spiegelbildisomere. Ihre Konstitution ist gleich.",
-          "D": "Rezeptoren und Enzyme sind häufig chiral."
+          "A": "Sie unterscheiden sich räumlich, ohne die Atomverknüpfung zu ändern.",
+          "B": "Diastereomere sind Stereoisomere gleicher Konstitution, die keine Spiegelbilder voneinander sind.",
+          "C": "Jedes Zentrum besitzt zwei mögliche Konfigurationen. Eine naive Kombination zählt jedoch gegebenenfalls symmetriebedingt identische Formen mehrfach.",
+          "D": "2,3-Butandiol besitzt ein Enantiomerenpaar und eine achirale meso-Form, insgesamt also drei Konfigurationsisomere."
         }
       }
     },
@@ -1132,61 +1138,59 @@
       "type": "KPRIM",
       "difficulty": 3,
       "difficultyLevel": "medium",
-      "learningObjectiveId": "lo1",
+      "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo1",
-        "lo3",
-        "lo2"
+        "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Biologische Wirkung, Doppelbindungsisomerie, Diastereomere, Chiralität.",
+      "stem": "Beurteile Strategien zur Trennung von Stereoisomeren.",
       "options": [
         {
-          "text": "Enantiomere können an einem chiralen biologischen Ziel unterschiedlich wirken.",
+          "text": "Eine geeignete chirale stationäre Phase kann mit zwei Enantiomeren unterschiedlich stark wechselwirken.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein chirales Molekül ist mit seinem Spiegelbild nicht zur Deckung zu bringen.",
+          "text": "Eine geeignete Reaktion mit einem enantiomerenreinen Hilfsstoff kann aus einem Enantiomerengemisch ein Gemisch diastereomerer Derivate bilden.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Diastereomere sind Stereoisomere, die keine Spiegelbilder voneinander sind.",
+          "text": "Diastereomere können aufgrund unterschiedlicher Stoffeigenschaften an einer achiralen Phase getrennt werden.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede C=C-Bindung einschliesslich Ethen besitzt zwingend E- und Z-Isomere.",
+          "text": "Die beiden reinen Enantiomere eines Stoffes besitzen in achiraler Umgebung unterschiedliche molare Massen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Rezeptoren und Enzyme sind häufig chiral. B: Nichtdeckbarkeit ist die Definition. C: Die Spiegelbildbeziehung unterscheidet Enantiomere. D: E/Z-Isomerie setzt geeignete unterschiedliche Substituenten an beiden Doppelbindungs-C voraus. Identische Liganden verhindern die Unterscheidung. Quelle: Originalunterlagen, PDF-S. 3–4, 15, 19–28.",
+      "explanation": "A: Die chirale Umgebung ermöglicht unterschiedliche diastereomere Wechselwirkungen und damit verschiedene Retention. B: Durch den zusätzlichen festen chiralen Bezug werden die Produkte zu Diastereomeren; sie können sich in gewöhnlichen Stoffeigenschaften unterscheiden. C: Anders als Enantiomere besitzen Diastereomere auch in achiraler Umgebung häufig unterschiedliche Eigenschaften. D: Beide haben dieselbe Summenformel und molare Masse. Die räumliche Konfiguration ändert die Masse nicht. Quelle: Originalunterlagen, PDF-S. 14 und 24.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Biologische Wirkung"
+        "Stereoisomerentrennung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Biologische Wirkung"
+        "Stereoisomerentrennung"
       ],
-      "questionGoal": "Biologische Wirkung",
+      "questionGoal": "Stereoisomerentrennung",
       "structuredExplanation": {
-        "coreIdea": "Biologische Wirkung",
-        "correctReasoning": "Rezeptoren und Enzyme sind häufig chiral. Nichtdeckbarkeit ist die Definition. Die Spiegelbildbeziehung unterscheidet Enantiomere.",
+        "coreIdea": "Stereoisomerentrennung",
+        "correctReasoning": "Die chirale Umgebung ermöglicht unterschiedliche diastereomere Wechselwirkungen und damit verschiedene Retention. Durch den zusätzlichen festen chiralen Bezug werden die Produkte zu Diastereomeren; sie können sich in gewöhnlichen Stoffeigenschaften unterscheiden. Anders als Enantiomere besitzen Diastereomere auch in achiraler Umgebung häufig unterschiedliche Eigenschaften.",
         "wrongAnswerExplanations": {
-          "A": "Rezeptoren und Enzyme sind häufig chiral.",
-          "B": "Nichtdeckbarkeit ist die Definition.",
-          "C": "Die Spiegelbildbeziehung unterscheidet Enantiomere.",
-          "D": "E/Z-Isomerie setzt geeignete unterschiedliche Substituenten an beiden Doppelbindungs-C voraus. Identische Liganden verhindern die Unterscheidung."
+          "A": "Die chirale Umgebung ermöglicht unterschiedliche diastereomere Wechselwirkungen und damit verschiedene Retention.",
+          "B": "Durch den zusätzlichen festen chiralen Bezug werden die Produkte zu Diastereomeren; sie können sich in gewöhnlichen Stoffeigenschaften unterscheiden.",
+          "C": "Anders als Enantiomere besitzen Diastereomere auch in achiraler Umgebung häufig unterschiedliche Eigenschaften.",
+          "D": "Beide haben dieselbe Summenformel und molare Masse. Die räumliche Konfiguration ändert die Masse nicht."
         }
       }
     },
@@ -1197,59 +1201,57 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3",
-        "lo2",
-        "lo1"
+        "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Doppelbindungsisomerie, Sehprozess, meso-Verbindung, Tetraedrisches Zentrum.",
+      "stem": "Beurteile die Voraussetzungen und Bedeutung der E/Z-Isomerie an C=C-Bindungen.",
       "options": [
         {
-          "text": "Jede C=C-Bindung einschliesslich Ethen besitzt zwingend E- und Z-Isomere.",
-          "correct": false,
+          "text": "Für E/Z-Isomerie müssen an jedem der beiden Doppelbindungs-C zwei unterschiedliche Substituenten hängen.",
+          "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein tetraedrisches C mit vier identischen Substituenten ist zwingend stereogen.",
+          "text": "CH2=CH2 besitzt ein E- und ein Z-Konfigurationsisomer.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Im normalen Sehprozess wird 11-cis-Retinal nach Lichtabsorption in all-trans-Retinal überführt.",
-          "correct": true,
+          "text": "Bei Z liegen die nach CIP höher priorisierten Reste auf entgegengesetzten Seiten der Doppelbindung.",
+          "correct": false,
           "id": "C"
         },
         {
-          "text": "Jedes Molekül mit zwei stereogenen Zentren muss insgesamt chiral sein.",
+          "text": "E und Z gehen durch freie Rotation um eine unverändert intakte C=C-Doppelbindung ineinander über.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: E/Z-Isomerie setzt geeignete unterschiedliche Substituenten an beiden Doppelbindungs-C voraus. Identische Liganden verhindern die Unterscheidung. B: Ein tetraedrisches C mit vier verschiedenen Substituenten kann ein stereogenes Zentrum sein. Verschiedene Liganden ermöglichen zwei Konfigurationen. C: Die Rückbildung gehört zur Regeneration des Chromophors. D: Eine meso-Verbindung ist trotz stereogener Zentren insgesamt achiral. Innere Symmetrie kann Achiralität bewirken. Quelle: Originalunterlagen, PDF-S. 3–4, 20–23, 25–28.",
+      "explanation": "A: Nur dann können die jeweils höher priorisierten Reste auf derselben oder auf entgegengesetzten Seiten stehen. B: An jedem C des Ethens sind zwei identische H gebunden. Deshalb fehlt die Voraussetzung für E/Z-Isomerie. C: Z bedeutet zusammen: Die höher priorisierten Reste liegen auf derselben Seite. Gegenüberliegende Reste kennzeichnen E. D: Die π-Bindung verhindert eine freie Rotation. Eine Isomerisierung benötigt eine geeignete Aktivierung und eine vorübergehende Änderung der π-Bindungsverhältnisse. Quelle: Originalunterlagen, PDF-S. 20.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Doppelbindungsisomerie"
+        "E/Z-Isomerie"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Doppelbindungsisomerie"
+        "E/Z-Isomerie"
       ],
-      "questionGoal": "Doppelbindungsisomerie",
+      "questionGoal": "E/Z-Isomerie",
       "structuredExplanation": {
-        "coreIdea": "Doppelbindungsisomerie",
-        "correctReasoning": "Die Rückbildung gehört zur Regeneration des Chromophors.",
+        "coreIdea": "E/Z-Isomerie",
+        "correctReasoning": "Nur dann können die jeweils höher priorisierten Reste auf derselben oder auf entgegengesetzten Seiten stehen.",
         "wrongAnswerExplanations": {
-          "A": "E/Z-Isomerie setzt geeignete unterschiedliche Substituenten an beiden Doppelbindungs-C voraus. Identische Liganden verhindern die Unterscheidung.",
-          "B": "Ein tetraedrisches C mit vier verschiedenen Substituenten kann ein stereogenes Zentrum sein. Verschiedene Liganden ermöglichen zwei Konfigurationen.",
-          "C": "Die Rückbildung gehört zur Regeneration des Chromophors.",
-          "D": "Eine meso-Verbindung ist trotz stereogener Zentren insgesamt achiral. Innere Symmetrie kann Achiralität bewirken."
+          "A": "Nur dann können die jeweils höher priorisierten Reste auf derselben oder auf entgegengesetzten Seiten stehen.",
+          "B": "An jedem C des Ethens sind zwei identische H gebunden. Deshalb fehlt die Voraussetzung für E/Z-Isomerie.",
+          "C": "Z bedeutet zusammen: Die höher priorisierten Reste liegen auf derselben Seite. Gegenüberliegende Reste kennzeichnen E.",
+          "D": "Die π-Bindung verhindert eine freie Rotation. Eine Isomerisierung benötigt eine geeignete Aktivierung und eine vorübergehende Änderung der π-Bindungsverhältnisse."
         }
       }
     },
@@ -1260,58 +1262,57 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3",
-        "lo1"
+        "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC06/07",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Sehprozess, Chiralität, Racemat, CIP-Priorität.",
+      "stem": "Beurteile den primären lichtinduzierten Isomerisierungsschritt im Rhodopsin und seine Folgen.",
       "options": [
         {
-          "text": "Im normalen Sehprozess wird 11-cis-Retinal nach Lichtabsorption in all-trans-Retinal überführt.",
+          "text": "Nach Lichtabsorption wird der gebundene 11-cis-Retinal-Chromophor in die all-trans-Anordnung überführt.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei unmittelbar gebundenen Atomen besitzt im üblichen CIP-Vergleich die höhere Ordnungszahl Vorrang.",
-          "correct": true,
+          "text": "Diese cis/trans-Isomerisierung ändert die Verknüpfung des Kohlenstoffgerüsts.",
+          "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Racemat enthält nur ein einziges Enantiomer.",
-          "correct": false,
+          "text": "Die veränderte räumliche Form des Chromophors kann dessen Wechselwirkungen mit dem Protein verändern.",
+          "correct": true,
           "id": "C"
         },
         {
-          "text": "Jedes chirale Molekül ist mit seinem Spiegelbild deckungsgleich.",
-          "correct": false,
+          "text": "Zur Regeneration des Sehfarbstoffs muss wieder ein geeigneter 11-cis-Chromophor bereitgestellt werden.",
+          "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Rückbildung gehört zur Regeneration des Chromophors. B: Z ist das erste Vergleichskriterium. C: Ein äquimolares Enantiomerengemisch kann sich in der optischen Drehung kompensieren. Die beiden Drehbeiträge gleichen sich aus. D: Ein chirales Molekül ist mit seinem Spiegelbild nicht zur Deckung zu bringen. Nichtdeckbarkeit ist die Definition. Quelle: Originalunterlagen, PDF-S. 3–4, 8–9, 13, 15, 26.",
+      "explanation": "A: Dies ist die primäre Photoisomerisierung des Sehprozesses. Die umgekehrte Richtung in der Folienzusammenfassung beschreibt diesen Lichtschritt nicht korrekt. B: Die Konstitution bleibt erhalten; geändert wird die räumliche Anordnung an einer Doppelbindung. C: Die Photoisomerisierung löst Konformationsänderungen des Rhodopsins aus und koppelt die Lichtabsorption an die Signalentstehung. D: Die Rückgewinnung der 11-cis-Form gehört zum Regenerationszyklus und ist vom primären lichtinduzierten Schritt zu unterscheiden. Quelle: Originalunterlagen, PDF-S. 20 und 27–29. Fachabgleich der Richtung: https://pubmed.ncbi.nlm.nih.gov/11852972/; visueller Zyklus: https://pmc.ncbi.nlm.nih.gov/articles/PMC6109927/.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC06/07",
-        "Sehprozess"
+        "Retinal-Isomerisierung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sehprozess"
+        "Retinal-Isomerisierung"
       ],
-      "questionGoal": "Sehprozess",
+      "questionGoal": "Retinal-Isomerisierung",
       "structuredExplanation": {
-        "coreIdea": "Sehprozess",
-        "correctReasoning": "Die Rückbildung gehört zur Regeneration des Chromophors. Z ist das erste Vergleichskriterium.",
+        "coreIdea": "Retinal-Isomerisierung",
+        "correctReasoning": "Dies ist die primäre Photoisomerisierung des Sehprozesses. Die umgekehrte Richtung in der Folienzusammenfassung beschreibt diesen Lichtschritt nicht korrekt. Die Photoisomerisierung löst Konformationsänderungen des Rhodopsins aus und koppelt die Lichtabsorption an die Signalentstehung. Die Rückgewinnung der 11-cis-Form gehört zum Regenerationszyklus und ist vom primären lichtinduzierten Schritt zu unterscheiden.",
         "wrongAnswerExplanations": {
-          "A": "Die Rückbildung gehört zur Regeneration des Chromophors.",
-          "B": "Z ist das erste Vergleichskriterium.",
-          "C": "Ein äquimolares Enantiomerengemisch kann sich in der optischen Drehung kompensieren. Die beiden Drehbeiträge gleichen sich aus.",
-          "D": "Ein chirales Molekül ist mit seinem Spiegelbild nicht zur Deckung zu bringen. Nichtdeckbarkeit ist die Definition."
+          "A": "Dies ist die primäre Photoisomerisierung des Sehprozesses. Die umgekehrte Richtung in der Folienzusammenfassung beschreibt diesen Lichtschritt nicht korrekt.",
+          "B": "Die Konstitution bleibt erhalten; geändert wird die räumliche Anordnung an einer Doppelbindung.",
+          "C": "Die Photoisomerisierung löst Konformationsänderungen des Rhodopsins aus und koppelt die Lichtabsorption an die Signalentstehung.",
+          "D": "Die Rückgewinnung der 11-cis-Form gehört zum Regenerationszyklus und ist vom primären lichtinduzierten Schritt zu unterscheiden."
         }
       }
     }
