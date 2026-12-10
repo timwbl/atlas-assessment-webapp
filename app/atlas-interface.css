@@ -318,6 +318,12 @@ html:has(.atlas-dialog[open]) {
   display: none;
 }
 
+/* The focused session has its own navigation. Global account chrome must not
+   float over its exit control, progress or question content. */
+body.is-assessment-active .atlas-account-chrome {
+  display: none;
+}
+
 .dashboard-learning-actions {
   display: grid;
   grid-template-columns: minmax(0, 1.13fr) minmax(0, 1fr);
@@ -622,12 +628,12 @@ a.dashboard-study-row:active {
     padding-bottom: 1rem !important;
   }
 
-  body.is-assessment-active .atlas-account-chrome {
-    justify-content: flex-start;
-  }
-
   body .shell:is(.atlas-quiz-shell, .fast-quiz-shell.quiz-shell, .assessment-review-shell) {
     padding-top: calc(4.75rem + env(safe-area-inset-top)) !important;
+  }
+
+  body.is-assessment-active .shell:is(.atlas-quiz-shell, .fast-quiz-shell.quiz-shell) {
+    padding-top: calc(1rem + env(safe-area-inset-top)) !important;
   }
 
   .mobile-action-header {
