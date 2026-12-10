@@ -5,7 +5,7 @@
   "block": "J2 Block 2",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "KV13-Membrantransport I_Fotiadis_2026.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 02.11.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. GLUT2 entspricht SLC2A2. HCP1/SLC46A1 wird nicht als gesicherter hauptsächlicher Hämeisentransporter abgefragt; seine Funktion als protonengekoppelter Folattransporter ist etabliert. Weder generelle Irreversibilität von SGLT1 noch obligatorische lysosomale Zerstörung des B12-Rezeptors werden behauptet.",
+  "sourceSummary": "Universität Bern, HS2026. KV13-Membrantransport I_Fotiadis_2026.pdf. Revision vom 10.12.2026: alle 26 Folientexte, sämtliche 958 verfügbaren Untertitelabschnitte 00:00–42:44 und alle 20 Fragen mit sämtlichen Optionen und Vollerklärungen gelesen. Neun offizielle Lernzielgruppen von PDF-Seite 26 abgeglichen. Räumliche Polarität, gekoppelte Triebkräfte und reale alternative Aufnahmewege werden gegenübergestellt. Drei Originalabbildungen zu Transportkinetik, LacY-Konformationen und polarisiertem Zuckertransport. Kein Auswendiglernen der ausdrücklich nachrangigen LacY-Restpositionen; allgemeiner Kopplungsmechanismus bleibt prüfbar. Die bisher wiederholende Barrierefrage 20 prüft jetzt die zuvor nur unvollständig abgedeckte B12-Verarbeitung mit Haptocorrin, IF und Transcobalamin. Das Vitamin ist vom proteolytisch abgebauten Bindungsprotein unterschieden. Bereits richtige Ausgangskorrekturen zu GLUT2/SLC2A2, HCP1/PCFT und fehlender allgemeiner SGLT1-Irreversibilität erhalten. Keine zwangsläufige lysosomale Rezeptorzerstörung, kein frei lipophiler B12-Durchtritt und keine allgemeine Kopplung hohe Affinität=niedrige Kapazität gelehrt. Alle Kennungen, Typen und richtigen Kodierungen erhalten. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -48,8 +48,8 @@
     {
       "id": "j2_b2_kv13_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -59,7 +59,7 @@
       "stem": "Ein kleines ungeladenes lipophiles Molekül und ein Na+-Ion liegen vor einer intakten proteinfreien Lipiddoppelschicht vor. Welche Passage ist typischerweise stärker eingeschränkt?",
       "options": [
         {
-          "text": "Die des Na+-Ions nur dann, wenn im Membrankern zusätzlich ein ATP-Mangel entsteht.",
+          "text": "Die des ungeladenen Moleküls, weil das kleinere Na⁺-Ion unabhängig von seiner Hydrathülle leichter durch den Kern passt.",
           "correct": false,
           "id": "A"
         },
@@ -79,12 +79,12 @@
           "id": "D"
         },
         {
-          "text": "Die des lipophilen Moleküls, weil erst ein Na+-Symporter es chemisch neutralisieren muss.",
+          "text": "Beide sind gleich stark eingeschränkt, sobald sich ihre Konzentrationsunterschiede zahlenmässig gleichen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die proteinfreie Barriere wirkt unabhängig von einem ATP-hydrolysierenden Transporter. B: Ionen benötigen gewöhnlich Kanäle oder andere Transportproteine. C: Ladung, Polarität und Grösse beeinflussen die Permeabilität erheblich. D: Lipophile Substanzen können sich im Membrankern lösen. E: Ein ungeladenes lipophiles Molekül benötigt diese Neutralisierung nicht. Quelle: Vorlesungsfolien, PDF-S. 4–5.",
+      "explanation": "A: Die chemische Umgebung ist nicht allein eine Grössenprüfung. Ladung und Hydratation erschweren dem Ion den Eintritt in den hydrophoben Kern. B: Ionen benötigen gewöhnlich Kanäle oder andere Transportproteine. C: Ladung, Polarität und Grösse beeinflussen die Permeabilität erheblich. D: Lipophile Substanzen können sich im Membrankern lösen. E: Eine gleiche Konzentrationsdifferenz bedeutet keine gleiche Membranpermeabilität. Die physikochemischen Eigenschaften der Teilchen bleiben entscheidend. Quelle: Vorlesungsfolien, PDF-S. 4–5.",
       "trap": "",
       "tags": [
         "J2",
@@ -103,10 +103,10 @@
         "coreIdea": "Selektive Lipidbarriere",
         "correctReasoning": "Ionen benötigen gewöhnlich Kanäle oder andere Transportproteine.",
         "wrongAnswerExplanations": {
-          "A": "Die proteinfreie Barriere wirkt unabhängig von einem ATP-hydrolysierenden Transporter.",
+          "A": "Die chemische Umgebung ist nicht allein eine Grössenprüfung. Ladung und Hydratation erschweren dem Ion den Eintritt in den hydrophoben Kern.",
           "C": "Ladung, Polarität und Grösse beeinflussen die Permeabilität erheblich.",
           "D": "Lipophile Substanzen können sich im Membrankern lösen.",
-          "E": "Ein ungeladenes lipophiles Molekül benötigt diese Neutralisierung nicht."
+          "E": "Eine gleiche Konzentrationsdifferenz bedeutet keine gleiche Membranpermeabilität. Die physikochemischen Eigenschaften der Teilchen bleiben entscheidend."
         }
       }
     },
@@ -189,17 +189,17 @@
           "id": "A"
         },
         {
-          "text": "Jede Potentialänderung wandelt den passiven Kanal in eine ATPase um.",
+          "text": "Die chemische Triebkraft verschwindet allein durch die Änderung des Membranpotentials.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Ion wird durch das negative Innere chemisch zu einem ungeladenen Molekül.",
+          "text": "Die elektrische Änderung kehrt die vorgegebene Konzentrationsdifferenz zwischen aussen und innen um.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die elektrische Änderung kann bei geladenen Teilchen grundsätzlich keine Rolle spielen.",
+          "text": "Die Triebkraft bleibt unverändert, weil sich die Konzentrationen nicht ändern.",
           "correct": false,
           "id": "D"
         },
@@ -209,7 +209,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Für ein Kation zieht ein negativeres Inneres in dieselbe Richtung wie der beschriebene Konzentrationsgradient. B: Die Triebkraft ändert sich ohne Änderung der Proteinklasse. C: Die elektrische Anziehung entfernt seine Ladung nicht. D: Gerade bei Ionen ist der elektrochemische und nicht allein der chemische Gradient entscheidend. E: Ein negativeres Inneres begünstigt zusätzlich die Aufnahme positiver Ladung. Quelle: Vorlesungsfolien, PDF-S. 6.",
+      "explanation": "A: Für ein Kation zieht ein negativeres Inneres in dieselbe Richtung wie der beschriebene Konzentrationsgradient. B: Die Konzentrationen bleiben nach Vorgabe unverändert. Der chemische Anteil bleibt damit bestehen; der elektrische Anteil ändert sich zusätzlich. C: Ein Potentialunterschied ist von einer Konzentrationsdifferenz zu unterscheiden. Nach Vorgabe ändern sich die Konzentrationen nicht. D: Bei geladenen Teilchen gehört auch der elektrische Anteil zur Triebkraft. Ein negativeres Zellinneres begünstigt hier den Kationeneinstrom zusätzlich. E: Ein negativeres Inneres begünstigt zusätzlich die Aufnahme positiver Ladung. Quelle: Vorlesungsfolien, PDF-S. 6.",
       "trap": "",
       "tags": [
         "J2",
@@ -229,9 +229,9 @@
         "correctReasoning": "Ein negativeres Inneres begünstigt zusätzlich die Aufnahme positiver Ladung.",
         "wrongAnswerExplanations": {
           "A": "Für ein Kation zieht ein negativeres Inneres in dieselbe Richtung wie der beschriebene Konzentrationsgradient.",
-          "B": "Die Triebkraft ändert sich ohne Änderung der Proteinklasse.",
-          "C": "Die elektrische Anziehung entfernt seine Ladung nicht.",
-          "D": "Gerade bei Ionen ist der elektrochemische und nicht allein der chemische Gradient entscheidend."
+          "B": "Die Konzentrationen bleiben nach Vorgabe unverändert. Der chemische Anteil bleibt damit bestehen; der elektrische Anteil ändert sich zusätzlich.",
+          "C": "Ein Potentialunterschied ist von einer Konzentrationsdifferenz zu unterscheiden. Nach Vorgabe ändern sich die Konzentrationen nicht.",
+          "D": "Bei geladenen Teilchen gehört auch der elektrische Anteil zur Triebkraft. Ein negativeres Zellinneres begünstigt hier den Kationeneinstrom zusätzlich."
         }
       }
     },
@@ -249,7 +249,7 @@
       "stem": "Ein Carrier besitzt eine Substratbindestelle, die abwechselnd nach aussen und nach innen zugänglich ist. Welches Merkmal unterscheidet dieses Modell von einer dauerhaft offenen Pore?",
       "options": [
         {
-          "text": "Die Bindestelle muss bei jedem Zyklus als freies Protein ins Zytosol diffundieren.",
+          "text": "Der Carrier bleibt starr; zwei dauerhaft getrennte Bindestellen vermitteln ohne gekoppelten Zugangswechsel den Übertritt.",
           "correct": false,
           "id": "A"
         },
@@ -264,7 +264,7 @@
           "id": "C"
         },
         {
-          "text": "Ein Konformationswechsel bedeutet, dass bei jedem Zyklus eine neue Peptidkette synthetisiert wird.",
+          "text": "Aussenoffene und innenoffene Zustände unterscheiden sich notwendigerweise in der Aminosäuresequenz.",
           "correct": false,
           "id": "D"
         },
@@ -274,7 +274,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die Zugangsänderung erfolgt innerhalb des Membranproteins. B: Dies beschreibt eher eine kontinuierlich offene Pore. C: Die Bindestelle ist im Alternating-Access-Modell nicht fortlaufend zu beiden Seiten offen. D: Die vorhandene Kette wechselt ihre räumliche Anordnung. E: Ohne Zugangswechsel erklärt dieses Modell keinen vollständigen Transportzyklus. Quelle: Vorlesungsfolien, PDF-S. 7.",
+      "explanation": "A: Im beschriebenen Modell wird dieselbe Bindestelle nacheinander von verschiedenen Seiten zugänglich. Die vorhandene Proteinstruktur wechselt dabei ihre Konformation. B: Dies beschreibt eher eine kontinuierlich offene Pore. C: Die Bindestelle ist im Alternating-Access-Modell nicht fortlaufend zu beiden Seiten offen. D: Die Primärstruktur bleibt erhalten. Die Zustände unterscheiden sich in der räumlichen Konformation, nicht notwendigerweise in der Sequenz. E: Ohne Zugangswechsel erklärt dieses Modell keinen vollständigen Transportzyklus. Quelle: Vorlesungsfolien, PDF-S. 7.",
       "trap": "",
       "tags": [
         "J2",
@@ -293,9 +293,9 @@
         "coreIdea": "Alternierender Zugang",
         "correctReasoning": "Die Bindestelle ist im Alternating-Access-Modell nicht fortlaufend zu beiden Seiten offen.",
         "wrongAnswerExplanations": {
-          "A": "Die Zugangsänderung erfolgt innerhalb des Membranproteins.",
+          "A": "Im beschriebenen Modell wird dieselbe Bindestelle nacheinander von verschiedenen Seiten zugänglich. Die vorhandene Proteinstruktur wechselt dabei ihre Konformation.",
           "B": "Dies beschreibt eher eine kontinuierlich offene Pore.",
-          "D": "Die vorhandene Kette wechselt ihre räumliche Anordnung.",
+          "D": "Die Primärstruktur bleibt erhalten. Die Zustände unterscheiden sich in der räumlichen Konformation, nicht notwendigerweise in der Sequenz.",
           "E": "Ohne Zugangswechsel erklärt dieses Modell keinen vollständigen Transportzyklus."
         }
       }
@@ -363,8 +363,8 @@
     {
       "id": "j2_b2_kv13_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -428,8 +428,8 @@
     {
       "id": "j2_b2_kv13_q07",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -496,10 +496,10 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV13",
-      "stem": "Bei einem Carrier steigt der Transport zunächst mit der Substratkonzentration, nähert sich dann aber einem Plateau. Was erklärt dies am besten?",
+      "stem": "Im Originaldiagramm nähert sich die pinke Kurve des vermittelten Transports bei steigender Substratkonzentration einem Plateau. Was erklärt dies im dargestellten einfachen Modell am besten?",
       "options": [
         {
-          "text": "Die Zahl der Carrier nimmt bei jeder Substratbindung automatisch unbegrenzt zu.",
+          "text": "Nach Besetzung aller vorhandenen Bindestellen kann zusätzliches Substrat die Transportrate weiterhin unbegrenzt steigern.",
           "correct": false,
           "id": "A"
         },
@@ -524,7 +524,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Dies würde gerade keine feste Sättigungsrate erklären. B: Es bezeichnet eine annähernd maximale, nicht eine auf null gesunkene Rate. C: Einfache Diffusion ist im dargestellten Bereich proportional zur Konzentrationsdifferenz und hat keine Carrier-Bindungssättigung. D: Bei hoher Belegung kann weiteres Substrat die Rate kaum noch steigern. E: Auch passive Carrier besitzen eine endliche Transportkapazität. Quelle: Vorlesungsfolien, PDF-S. 9.",
+      "explanation": "A: Eine feste Carrierzahl und eine endliche Zyklusgeschwindigkeit begrenzen die maximale Rate. Mehr Substrat hebt diese Kapazitätsgrenze nicht auf. B: Es bezeichnet eine annähernd maximale, nicht eine auf null gesunkene Rate. C: Einfache Diffusion ist im dargestellten Bereich proportional zur Konzentrationsdifferenz und hat keine Carrier-Bindungssättigung. D: Bei hoher Belegung kann weiteres Substrat die Rate kaum noch steigern. E: Auch passive Carrier besitzen eine endliche Transportkapazität. Quelle: Vorlesungsfolien, PDF-S. 9.",
       "trap": "",
       "tags": [
         "J2",
@@ -543,18 +543,25 @@
         "coreIdea": "Sättigung des vermittelten Transports",
         "correctReasoning": "Bei hoher Belegung kann weiteres Substrat die Rate kaum noch steigern.",
         "wrongAnswerExplanations": {
-          "A": "Dies würde gerade keine feste Sättigungsrate erklären.",
+          "A": "Eine feste Carrierzahl und eine endliche Zyklusgeschwindigkeit begrenzen die maximale Rate. Mehr Substrat hebt diese Kapazitätsgrenze nicht auf.",
           "B": "Es bezeichnet eine annähernd maximale, nicht eine auf null gesunkene Rate.",
           "C": "Einfache Diffusion ist im dargestellten Bereich proportional zur Konzentrationsdifferenz und hat keine Carrier-Bindungssättigung.",
           "E": "Auch passive Carrier besitzen eine endliche Transportkapazität."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv13-transportkinetik.png",
+          "alt": "Originaldiagramm: linearer Verlauf einfacher Diffusion und sättigbare pinke Transportkurve mit Vmax, halbmaximaler Rate und Km-Markierung.",
+          "caption": "Originalabbildung: KV13, PDF-Seite 9; unveränderter Ausschnitt der Vorlesungsfolie."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv13_q09",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo7",
       "learningObjectiveIds": [
         "lo7"
@@ -629,27 +636,27 @@
           "id": "A"
         },
         {
-          "text": "Lactose kann gerade wegen des fehlenden H+-Gradienten unbegrenzt angereichert werden.",
+          "text": "Lactose kann nun besonders stark gegen ihren Gradienten angereichert werden, weil die konkurrierenden Protonen fehlen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die passive Verteilung wird von jeder Konzentrationsdifferenz unabhängig.",
+          "text": "Auch ein verbleibender Lactosegradient kann jetzt grundsätzlich keinen passiven Nettofluss mehr begünstigen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der H+-Verlust beweist eine irreversible Spaltung der Lactosebindestelle.",
+          "text": "Der Verlust der Triebkraft beweist, dass LacY keine Lactose mehr binden kann.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "LacY muss dadurch zu einer direkten ATP-hydrolysierenden Lactosepumpe werden.",
+          "text": "Die Konformationswechsel allein liefern nun die fehlende Energie zur Lactoseanreicherung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Symporter benötigt den energetisch günstigen Protonentransport als Antrieb. B: Ohne passende Kopplungsenergie ist Aufwärtstransport nicht beliebig möglich. C: Auch ohne Protonentriebkraft bleibt der Lactosegradient für passiven Nettofluss relevant. D: Eine Änderung des Gradienten ist kein Nachweis einer Proteinspaltung. E: Ein Verlust der Triebkraft ändert nicht automatisch die Energiequelle des Proteins. Quelle: Vorlesungsfolien, PDF-S. 11–12.",
+      "explanation": "A: Der Symporter benötigt den energetisch günstigen Protonentransport als Antrieb. B: Die Protonen sind in diesem Mechanismus Kopplungspartner und keine entbehrliche Konkurrenz. Ihre elektrochemische Triebkraft ermöglicht die Anreicherung. C: Der Verlust der Protonentriebkraft ist kein Beweis für den Ausfall aller Bindungs- oder Transportvorgänge. Er nimmt dem gekoppelten Aufwärtstransport seine Energiequelle. D: Energiequelle und Substratbindung sind verschiedene Eigenschaften. Eine Änderung der Gradienten weist nicht automatisch einen Defekt der Bindestelle nach. E: Ein zyklischer Konformationswechsel erzeugt keine zusätzliche freie Energie. Für die Anreicherung gegen den Gradienten wird eine passende Kopplungsenergie benötigt. Quelle: Vorlesungsfolien, PDF-S. 11–12.",
       "trap": "",
       "tags": [
         "J2",
@@ -668,10 +675,10 @@
         "coreIdea": "LacY und Protonentriebkraft",
         "correctReasoning": "Der Symporter benötigt den energetisch günstigen Protonentransport als Antrieb.",
         "wrongAnswerExplanations": {
-          "B": "Ohne passende Kopplungsenergie ist Aufwärtstransport nicht beliebig möglich.",
-          "C": "Auch ohne Protonentriebkraft bleibt der Lactosegradient für passiven Nettofluss relevant.",
-          "D": "Eine Änderung des Gradienten ist kein Nachweis einer Proteinspaltung.",
-          "E": "Ein Verlust der Triebkraft ändert nicht automatisch die Energiequelle des Proteins."
+          "B": "Die Protonen sind in diesem Mechanismus Kopplungspartner und keine entbehrliche Konkurrenz. Ihre elektrochemische Triebkraft ermöglicht die Anreicherung.",
+          "C": "Der Verlust der Protonentriebkraft ist kein Beweis für den Ausfall aller Bindungs- oder Transportvorgänge. Er nimmt dem gekoppelten Aufwärtstransport seine Energiequelle.",
+          "D": "Energiequelle und Substratbindung sind verschiedene Eigenschaften. Eine Änderung der Gradienten weist nicht automatisch einen Defekt der Bindestelle nach.",
+          "E": "Ein zyklischer Konformationswechsel erzeugt keine zusätzliche freie Energie. Für die Anreicherung gegen den Gradienten wird eine passende Kopplungsenergie benötigt."
         }
       }
     },
@@ -686,7 +693,7 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV13",
-      "stem": "Beurteilen Sie den gezeigten Mechanismus der Lactosepermease.",
+      "stem": "Die Originalabbildung zeigt zwei Konformationen der bakteriellen Lactosepermease. Beurteile Architektur, Protonenkopplung und Substrattransport.",
       "options": [
         {
           "text": "Die Protonenkopplung bedeutet, dass der Transport eine dauerhaft offene unspezifische Pore benötigt.",
@@ -733,7 +740,14 @@
           "C": "Die Vorlesung verbindet diese Architektur mit dem Zugangswechsel.",
           "D": "LacY transportiert das Disaccharid; Spaltung und Transport sind verschiedene Vorgänge."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv13-lacy-konformationen.png",
+          "alt": "Zwei Originaldarstellungen der bakteriellen Lactosepermease in der Lipiddoppelschicht mit unterschiedlich zugänglicher Bindestelle, Lactose und H⁺.",
+          "caption": "Originalabbildung: KV13, PDF-Seite 11; unveränderter Ausschnitt der Vorlesungsfolie."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv13_q12",
@@ -764,17 +778,17 @@
           "id": "C"
         },
         {
-          "text": "Intakte Lactoseaufnahme durch GLUT5",
+          "text": "Aufnahme der bei Lactosehydrolyse freigesetzten Glucose über SGLT1",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Intakte Saccharoseaufnahme durch denselben SGLT1",
+          "text": "Aufnahme der bei Saccharosehydrolyse freigesetzten Glucose über SGLT1",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Diese ist der unmittelbar gehemmte Weg. B: Auch Galactose ist ein Substrat des Na+-gekoppelten SGLT1. C: GLUT5 vermittelt apikal erleichterte Fructoseaufnahme ohne direkte Na+-Kopplung. D: GLUT5 ist ein Monosaccharidtransporter für Fructose. E: Saccharose muss zunächst gespalten werden und ist nicht sein transportiertes Substrat. Quelle: Vorlesungsfolien, PDF-S. 13–15.",
+      "explanation": "A: Diese ist der unmittelbar gehemmte Weg. B: Auch Galactose ist ein Substrat des Na+-gekoppelten SGLT1. C: GLUT5 vermittelt apikal erleichterte Fructoseaufnahme ohne direkte Na+-Kopplung. D: Der vorherige Ursprung als Lactose ändert den Carrier des freigesetzten Monosaccharids nicht. Dieser Glucoseanteil nutzt den unmittelbar gehemmten Weg. E: Auch diese Glucose nutzt den gehemmten Carrier. Die Fructoseaufnahme über GLUT5 ist davon zu unterscheiden. Quelle: Vorlesungsfolien, PDF-S. 13–15.",
       "trap": "",
       "tags": [
         "J2",
@@ -795,16 +809,16 @@
         "wrongAnswerExplanations": {
           "A": "Diese ist der unmittelbar gehemmte Weg.",
           "B": "Auch Galactose ist ein Substrat des Na+-gekoppelten SGLT1.",
-          "D": "GLUT5 ist ein Monosaccharidtransporter für Fructose.",
-          "E": "Saccharose muss zunächst gespalten werden und ist nicht sein transportiertes Substrat."
+          "D": "Der vorherige Ursprung als Lactose ändert den Carrier des freigesetzten Monosaccharids nicht. Dieser Glucoseanteil nutzt den unmittelbar gehemmten Weg.",
+          "E": "Auch diese Glucose nutzt den gehemmten Carrier. Die Fructoseaufnahme über GLUT5 ist davon zu unterscheiden."
         }
       }
     },
     {
       "id": "j2_b2_kv13_q13",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo9",
       "learningObjectiveIds": [
         "lo9"
@@ -884,27 +898,27 @@
           "id": "A"
         },
         {
-          "text": "GLUT5-vermittelte Aufnahme von Fructose als H+-Symport",
+          "text": "GLUT5-vermittelte Fructoseaufnahme bei unverändertem Fructosegradienten",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die luminale Spaltung von Stärke durch PepT1",
+          "text": "Na⁺-gekoppelte Aufnahme freier Aminosäuren bei zunächst erhaltenem Na⁺-Gradienten",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Direkte ATP-Hydrolyse durch den SGLT1 bei der Glucoseaufnahme",
+          "text": "SGLT1-vermittelte Glucoseaufnahme bei zunächst erhaltener Na⁺-Triebkraft",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Lysosomale Freisetzung von Vitamin B12 durch PepT1",
+          "text": "Erleichterte basolaterale Glucoseabgabe über GLUT2 bei unverändertem Zuckergradienten",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: PepT1 ist ein H+-gekoppelter Symporter. B: GLUT5 ist kein H+-gekoppelter Peptidtransporter. C: PepT1 transportiert kleine Peptide und ist keine Amylase. D: SGLT1 hydrolysiert selbst kein ATP und nutzt den Na+-Gradienten. E: PepT1 ist nicht der Rezeptor- und Vesikelweg der B12-Aufnahme. Quelle: Vorlesungsfolien, PDF-S. 17–18.",
+      "explanation": "A: PepT1 ist ein H+-gekoppelter Symporter. B: GLUT5 ist ein erleichternder Uniporter. Dieser Weg verwendet nicht unmittelbar die angegebene H⁺-Triebkraft. C: Die dargestellten Na⁺-gekoppelten Aminosäuretransporter nutzen eine andere unmittelbare Ionentriebkraft als PepT1. D: SGLT1 ist Na⁺- und nicht H⁺-gekoppelt. Unter den vorgegebenen Bedingungen ist der PepT1-Weg besonders unmittelbar betroffen. E: GLUT2 vermittelt erleichterten Zuckertransport. Ein unmittelbarer H⁺-Symport liegt hier nicht vor. Quelle: Vorlesungsfolien, PDF-S. 17–18.",
       "trap": "",
       "tags": [
         "J2",
@@ -923,10 +937,10 @@
         "coreIdea": "Peptidaufnahme und Gradienten",
         "correctReasoning": "PepT1 ist ein H+-gekoppelter Symporter.",
         "wrongAnswerExplanations": {
-          "B": "GLUT5 ist kein H+-gekoppelter Peptidtransporter.",
-          "C": "PepT1 transportiert kleine Peptide und ist keine Amylase.",
-          "D": "SGLT1 hydrolysiert selbst kein ATP und nutzt den Na+-Gradienten.",
-          "E": "PepT1 ist nicht der Rezeptor- und Vesikelweg der B12-Aufnahme."
+          "B": "GLUT5 ist ein erleichternder Uniporter. Dieser Weg verwendet nicht unmittelbar die angegebene H⁺-Triebkraft.",
+          "C": "Die dargestellten Na⁺-gekoppelten Aminosäuretransporter nutzen eine andere unmittelbare Ionentriebkraft als PepT1.",
+          "D": "SGLT1 ist Na⁺- und nicht H⁺-gekoppelt. Unter den vorgegebenen Bedingungen ist der PepT1-Weg besonders unmittelbar betroffen.",
+          "E": "GLUT2 vermittelt erleichterten Zuckertransport. Ein unmittelbarer H⁺-Symport liegt hier nicht vor."
         }
       }
     },
@@ -949,7 +963,7 @@
           "id": "A"
         },
         {
-          "text": "DMT1 ist ein apikaler Na+-unabhängiger Fructose-Uniporter.",
+          "text": "DMT1 nimmt vorwiegend Fe³⁺ auf; eine vorherige Reduktion zu Fe²⁺ ist für diesen Weg daher entbehrlich.",
           "correct": false,
           "id": "B"
         },
@@ -964,7 +978,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Nach Export und Oxidation kann Eisen an Transferrin gebunden werden. B: DMT1 vermittelt H+-gekoppelten Transport zweiwertiger Metalle. C: Transferrin bindet Fe3+; das exportierte Eisen wird vor der Bindung oxidiert. D: Fe2+ ist das relevante Substrat von DMT1. Quelle: Vorlesungsfolien, PDF-S. 19–20.",
+      "explanation": "A: Nach Export und Oxidation kann Eisen an Transferrin gebunden werden. B: DMT1 transportiert zweiwertige Metallionen. Für diesen Nicht-Häm-Eisenweg ist Fe²⁺ das relevante Substrat; eine Ferrireduktase kann es aus Fe³⁺ bereitstellen. C: Transferrin bindet Fe3+; das exportierte Eisen wird vor der Bindung oxidiert. D: Fe2+ ist das relevante Substrat von DMT1. Quelle: Vorlesungsfolien, PDF-S. 19–20.",
       "trap": "",
       "tags": [
         "J2",
@@ -984,7 +998,7 @@
         "correctReasoning": "Nach Export und Oxidation kann Eisen an Transferrin gebunden werden. Fe2+ ist das relevante Substrat von DMT1.",
         "wrongAnswerExplanations": {
           "A": "Nach Export und Oxidation kann Eisen an Transferrin gebunden werden.",
-          "B": "DMT1 vermittelt H+-gekoppelten Transport zweiwertiger Metalle.",
+          "B": "DMT1 transportiert zweiwertige Metallionen. Für diesen Nicht-Häm-Eisenweg ist Fe²⁺ das relevante Substrat; eine Ferrireduktase kann es aus Fe³⁺ bereitstellen.",
           "C": "Transferrin bindet Fe3+; das exportierte Eisen wird vor der Bindung oxidiert.",
           "D": "Fe2+ ist das relevante Substrat von DMT1."
         }
@@ -1009,12 +1023,12 @@
           "id": "A"
         },
         {
-          "text": "Die Reduktion beweist, dass DHA selbst ein obligater H+-gekoppelter PepT1-Ligand ist.",
+          "text": "Bei dieser Umwandlung wird DHA zu Ascorbat oxidiert; die Oxidation erzeugt die Transportenergie.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "GLUT wird durch die Reduktion automatisch zu einer Na+/K+-ATPase.",
+          "text": "Die Umwandlung erhöht gezielt die freie intrazelluläre DHA-Konzentration und verstärkt dadurch den Einstrom.",
           "correct": false,
           "id": "C"
         },
@@ -1024,12 +1038,12 @@
           "id": "D"
         },
         {
-          "text": "DHA kann nur transportiert werden, wenn die Konzentration innen höher als aussen ist.",
+          "text": "Für einen GLUT-vermittelten Nettofluss von DHA spielt seine Konzentration auf beiden Membranseiten grundsätzlich keine Rolle.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Metabolische Umwandlung kann erleichterten Einstrom unterstützen, ohne dass GLUT ATP hydrolysiert. B: Der genannte DHA-Weg verwendet GLUTs, nicht den Peptidtransporter. C: Die Proteinklasse und direkte Energiequelle ändern sich dadurch nicht. D: Die intrazelluläre Umwandlung erhält eine Konzentrationsdifferenz; sie macht den GLUT-Transport nicht zur ATPase. E: Erleichterter Nettofluss wird durch den jeweils wirksamen Konzentrationsgradienten bestimmt. Quelle: Vorlesungsfolien, PDF-S. 21–22.",
+      "explanation": "A: Metabolische Umwandlung kann erleichterten Einstrom unterstützen, ohne dass GLUT ATP hydrolysiert. B: DHA ist die oxidierte Form und wird zu Ascorbat reduziert. Die Umwandlung hält die intrazelluläre DHA-Konzentration niedrig und erhält so eine günstige Konzentrationsdifferenz. C: Sie verbraucht intrazelluläres DHA und senkt dessen Konzentration. Eine Anhäufung des transportierten Stoffes im Inneren würde den weiteren erleichterten Einstrom gerade weniger begünstigen. D: Die intrazelluläre Umwandlung erhält eine Konzentrationsdifferenz; sie macht den GLUT-Transport nicht zur ATPase. E: Der erleichterte Transport hängt von der wirksamen Konzentrationsdifferenz ab. Die metabolische Umwandlung kann diese Differenz unterstützen. Quelle: Vorlesungsfolien, PDF-S. 21–22.",
       "trap": "",
       "tags": [
         "J2",
@@ -1048,10 +1062,10 @@
         "coreIdea": "DHA-Aufnahme und Reduktion",
         "correctReasoning": "Metabolische Umwandlung kann erleichterten Einstrom unterstützen, ohne dass GLUT ATP hydrolysiert.",
         "wrongAnswerExplanations": {
-          "B": "Der genannte DHA-Weg verwendet GLUTs, nicht den Peptidtransporter.",
-          "C": "Die Proteinklasse und direkte Energiequelle ändern sich dadurch nicht.",
+          "B": "DHA ist die oxidierte Form und wird zu Ascorbat reduziert. Die Umwandlung hält die intrazelluläre DHA-Konzentration niedrig und erhält so eine günstige Konzentrationsdifferenz.",
+          "C": "Sie verbraucht intrazelluläres DHA und senkt dessen Konzentration. Eine Anhäufung des transportierten Stoffes im Inneren würde den weiteren erleichterten Einstrom gerade weniger begünstigen.",
           "D": "Die intrazelluläre Umwandlung erhält eine Konzentrationsdifferenz; sie macht den GLUT-Transport nicht zur ATPase.",
-          "E": "Erleichterter Nettofluss wird durch den jeweils wirksamen Konzentrationsgradienten bestimmt."
+          "E": "Der erleichterte Transport hängt von der wirksamen Konzentrationsdifferenz ab. Die metabolische Umwandlung kann diese Differenz unterstützen."
         }
       }
     },
@@ -1126,15 +1140,15 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV13",
-      "stem": "Nach einem Verlust gastrischer Belegzellen fehlt der Intrinsic Factor. Welcher Schritt der physiologischen B12-Aufnahme wird dadurch besonders beeinträchtigt?",
+      "stem": "Es besteht ein isolierter Mangel an Intrinsic Factor; die pankreatischen Proteasen und die Bluttransportproteine für Vitamin B12 sind funktionsfähig. Welcher Schritt der effizienten physiologischen B12-Aufnahme ist unmittelbar beeinträchtigt?",
       "options": [
         {
-          "text": "Die Na+-gekoppelte Aufnahme freien Vitamins B12 über den Multivitamintransporter SMVT",
+          "text": "Die duodenale Proteolyse von Haptocorrin zur Freisetzung des gebundenen Vitamins",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die direkte Spaltung von Vitamin B12 durch Lactase im Jejunum",
+          "text": "Die Freisetzung von Vitamin B12 aus Nahrungsproteinen im Magen",
           "correct": false,
           "id": "B"
         },
@@ -1144,17 +1158,17 @@
           "id": "C"
         },
         {
-          "text": "Die Aufnahme von Vitamin B12 durch den apikalen SGLT1",
+          "text": "Die Bindung von bereits aufgenommenem Vitamin B12 an funktionsfähiges Transcobalamin im Blut",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Aufnahme von Vitamin B12 als Fe2+-Ion durch DMT1",
+          "text": "Die Speicherung eines bereits ausreichend aufgenommenen Vitamins in der Leber",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die reguläre IF-abhängige ileale Aufnahme unterscheidet sich vom SMVT-Weg für Biotin und Pantothenat. B: B12 wird nicht als Disaccharid durch Lactase gespalten. C: Der fehlende Bindungspartner vermindert die effiziente Aufnahme des IF-B12-Komplexes. D: SGLT1 ist ein Na+-gekoppelter Zuckertransporter. E: B12 ist kein freies zweiwertiges Eisenion. Quelle: Vorlesungsfolien, PDF-S. 24–25.",
+      "explanation": "A: Die hierfür nötigen pankreatischen Proteasen sind nach Vorgabe funktionsfähig. Der fehlende IF beeinträchtigt den anschliessenden IF-abhängigen Aufnahmeweg. B: Dies ist ein vorgelagerter Verdauungsschritt. Ein isolierter IF-Mangel ist von einer gestörten Freisetzung aus Nahrungsproteinen zu unterscheiden. C: Der fehlende Bindungspartner vermindert die effiziente Aufnahme des IF-B12-Komplexes. D: Der unmittelbar gestörte Schritt liegt vor dem Bluttransport bei der IF-abhängigen ilealen Aufnahme. Bluttransportproteine sind nach Vorgabe intakt. E: Eine geringere Aufnahme kann den Körperbestand langfristig vermindern. Die unmittelbar vom fehlenden IF abhängige Stufe ist jedoch die effiziente rezeptorvermittelte Aufnahme im Ileum. Quelle: Vorlesungsfolien, PDF-S. 24–25.",
       "trap": "",
       "tags": [
         "J2",
@@ -1170,13 +1184,13 @@
       ],
       "questionGoal": "B12 nach Verlust der Belegzellen",
       "structuredExplanation": {
-        "coreIdea": "B12 nach Verlust der Belegzellen",
+        "coreIdea": "Ein fehlender luminaler Bindungspartner stört die effiziente ileale Aufnahme, obwohl spätere Bluttransportproteine funktionsfähig sind.",
         "correctReasoning": "Der fehlende Bindungspartner vermindert die effiziente Aufnahme des IF-B12-Komplexes.",
         "wrongAnswerExplanations": {
-          "A": "Die reguläre IF-abhängige ileale Aufnahme unterscheidet sich vom SMVT-Weg für Biotin und Pantothenat.",
-          "B": "B12 wird nicht als Disaccharid durch Lactase gespalten.",
-          "D": "SGLT1 ist ein Na+-gekoppelter Zuckertransporter.",
-          "E": "B12 ist kein freies zweiwertiges Eisenion."
+          "A": "Die hierfür nötigen pankreatischen Proteasen sind nach Vorgabe funktionsfähig. Der fehlende IF beeinträchtigt den anschliessenden IF-abhängigen Aufnahmeweg.",
+          "B": "Dies ist ein vorgelagerter Verdauungsschritt. Ein isolierter IF-Mangel ist von einer gestörten Freisetzung aus Nahrungsproteinen zu unterscheiden.",
+          "D": "Der unmittelbar gestörte Schritt liegt vor dem Bluttransport bei der IF-abhängigen ilealen Aufnahme. Bluttransportproteine sind nach Vorgabe intakt.",
+          "E": "Eine geringere Aufnahme kann den Körperbestand langfristig vermindern. Die unmittelbar vom fehlenden IF abhängige Stufe ist jedoch die effiziente rezeptorvermittelte Aufnahme im Ileum."
         }
       }
     },
@@ -1191,15 +1205,15 @@
       ],
       "blockId": "j2-block2",
       "lectureId": "KV13",
-      "stem": "Ein Enterozyt nimmt Glucose apikal auf und gibt sie zur Blutseite ab. Welche Kombination beschreibt die übliche Arbeitsteilung der Transportproteine?",
+      "stem": "Das Originalschema trennt die apikale und die basolaterale Membran des resorbierenden Enterozyten. Welche Kombination beschreibt die übliche Arbeitsteilung bei der Glucosepassage vom Lumen zur Blutseite?",
       "options": [
         {
-          "text": "Derselbe dauerhaft offene Zellspalt muss beide Membranen als unspezifische Zuckerpore ersetzen",
+          "text": "Apikaler GLUT2 für die Aufnahme und basolateraler GLUT5 für die Glucoseabgabe",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Apikale Na+/K+-ATPase als ausschliesslicher Zuckertransporter und basolaterale Lactase",
+          "text": "Apikaler SGLT1 für die Aufnahme und basolaterale Na⁺/K⁺-ATPase als unmittelbarer Glucoseexporter",
           "correct": false,
           "id": "B"
         },
@@ -1209,7 +1223,7 @@
           "id": "C"
         },
         {
-          "text": "Apikaler GLUT5 für Glucose und basolateraler PepT1 für die Blutabgabe",
+          "text": "Apikaler GLUT5 für die Aufnahme und basolateraler GLUT2 für die Glucoseabgabe",
           "correct": false,
           "id": "D"
         },
@@ -1219,7 +1233,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Die Vorlesung beschreibt polarisierte spezifische Transportproteine. B: Pumpe und Lactase transportieren nicht diesen Zucker über die beiden Membranen. C: Die getrennten Membrandomänen ermöglichen den gerichteten transepithelialen Transport. D: Die Substratspezifitäten passen nicht zu diesem Glucoseweg. E: Dies vertauscht die Seiten der gezeigten Transportarchitektur. Quelle: Vorlesungsfolien, PDF-S. 13–14.",
+      "explanation": "A: GLUT5 ist im gezeigten Modell der apikale Fructoseweg und kein basolateraler Glucoseexporter. Die dargestellte Glucoseaufnahme nutzt SGLT1. B: Die Pumpe erhält die Na⁺-Triebkraft, transportiert aber nicht selbst Glucose. Für die basolaterale Zuckerabgabe ist im Modell GLUT2 zuständig. C: Die getrennten Membrandomänen ermöglichen den gerichteten transepithelialen Transport. D: Die basolaterale Zuordnung passt; GLUT5 transportiert apikal jedoch Fructose. Für den vorgegebenen Glucoseweg ist SGLT1 der relevante Aufnahmeweg. E: Dies vertauscht die Seiten der gezeigten Transportarchitektur. Quelle: Vorlesungsfolien, PDF-S. 13–14.",
       "trap": "",
       "tags": [
         "J2",
@@ -1238,70 +1252,80 @@
         "coreIdea": "Epithelpolarität",
         "correctReasoning": "Die getrennten Membrandomänen ermöglichen den gerichteten transepithelialen Transport.",
         "wrongAnswerExplanations": {
-          "A": "Die Vorlesung beschreibt polarisierte spezifische Transportproteine.",
-          "B": "Pumpe und Lactase transportieren nicht diesen Zucker über die beiden Membranen.",
-          "D": "Die Substratspezifitäten passen nicht zu diesem Glucoseweg.",
+          "A": "GLUT5 ist im gezeigten Modell der apikale Fructoseweg und kein basolateraler Glucoseexporter. Die dargestellte Glucoseaufnahme nutzt SGLT1.",
+          "B": "Die Pumpe erhält die Na⁺-Triebkraft, transportiert aber nicht selbst Glucose. Für die basolaterale Zuckerabgabe ist im Modell GLUT2 zuständig.",
+          "D": "Die basolaterale Zuordnung passt; GLUT5 transportiert apikal jedoch Fructose. Für den vorgegebenen Glucoseweg ist SGLT1 der relevante Aufnahmeweg.",
           "E": "Dies vertauscht die Seiten der gezeigten Transportarchitektur."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/images/assessments/j2-revision-b2-kv13-polarisierter-zuckertransport.png",
+          "alt": "Originalschema des Enterozyten mit apikalem SGLT1 und GLUT5 sowie basolateralem GLUT2 und Na⁺/K⁺-ATPase; Lumen und Interstitium sind getrennt beschriftet.",
+          "caption": "Originalabbildung: KV13, PDF-Seite 14; unveränderter Ausschnitt der Vorlesungsfolie."
+        }
+      ]
     },
     {
       "id": "j2_b2_kv13_q20",
       "type": "KPRIM",
       "difficulty": 3,
       "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
+      "learningObjectiveId": "lo9",
       "learningObjectiveIds": [
-        "lo2"
+        "lo9"
       ],
       "blockId": "j2-block2",
       "lectureId": "KV13",
-      "stem": "Beurteilen Sie die Rolle von Membran und Transportprotein.",
+      "stem": "Vitamin B12 wechselt bei seiner Resorption zwischen verschiedenen Proteinpartnern. Beurteile die Verarbeitung und den Unterschied zwischen Vitamin und Bindungsprotein.",
       "options": [
         {
-          "text": "Sättigbarkeit ist ein Beweis, dass die Lipiddoppelschicht vollständig zerstört wurde.",
+          "text": "Vitamin B12 ist so lipophil, dass es den Enterozyten regulär ohne Aufnahmeproteine frei durch die Lipiddoppelschicht durchquert.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jede proteinvermittelte Passage ist bereits aktiver Aufwärtstransport.",
+          "text": "Die proteolytische Freisetzung von B12 aus Haptocorrin bedeutet, dass das Vitamin selbst zu Aminosäuren abgebaut wird.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Transportprotein kann die Passage eines sonst schlecht permeablen Stoffes ermöglichen.",
+          "text": "Im Duodenum können pankreatische Proteasen Haptocorrin abbauen und damit B12 für die Bindung an IF freisetzen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Bei einem geladenen Substrat gehören elektrische und chemische Anteile zur Triebkraft.",
+          "text": "Transcobalamin kann nach der intestinalen Aufnahme B12 im Blut für die Versorgung von Zielgeweben bereitstellen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie kann aus der endlichen Zahl und Zyklusrate intakter Carrier entstehen. B: Erleichterte Diffusion ist ebenfalls proteinvermittelt, aber passiv. C: Es stellt eine geeignete Umgebung und einen spezifischen Weg bereit. D: Eine reine Konzentrationsbetrachtung kann deshalb unzureichend sein. Quelle: Vorlesungsfolien, PDF-S. 4–6,9.",
+      "explanation": "A: B12 ist ein grosses wasserlösliches Vitamin. Die effiziente physiologische Aufnahme erfolgt IF-abhängig und rezeptorvermittelt; eine geringe unspezifische Aufnahme ist davon zu unterscheiden. B: Proteasen spalten das Bindungsprotein. Das freigesetzte Cobalamin bleibt als Vitamin erhalten und kann an IF binden. C: Der Wechsel des Proteinpartners gehört zur luminalen Verarbeitung vor der IF-abhängigen Aufnahme im terminalen Ileum. D: Der Transport im Blut ist vom vorherigen luminalen IF-abhängigen Schritt zu unterscheiden. Der Fachabgleich präzisiert den zellulären Export; die Folienverkürzung eines frei lipophilen Austritts wird nicht übernommen. Quelle: Vorlesungsfolien, PDF-S.24–25; Untertitel 39:32–42:22; Fachabgleich zur B12-Aufnahme.",
       "trap": "",
       "tags": [
         "J2",
         "Block 2",
         "KV13",
-        "Barriere und erleichterte Passage"
+        "B12-Resorption"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Barriere und erleichterte Passage"
+        "Vitamin B12",
+        "Haptocorrin",
+        "Intrinsic Factor",
+        "Transcobalamin"
       ],
-      "questionGoal": "Barriere und erleichterte Passage",
+      "questionGoal": "Vitamin B12 und wechselnde Proteinpartner",
       "structuredExplanation": {
-        "coreIdea": "Barriere und erleichterte Passage",
-        "correctReasoning": "Es stellt eine geeignete Umgebung und einen spezifischen Weg bereit. Eine reine Konzentrationsbetrachtung kann deshalb unzureichend sein.",
+        "coreIdea": "Verdauung eines Bindungsproteins setzt das Vitamin frei; sie ist kein Abbau des Vitamins selbst. Luminale Partner, Aufnahme und Bluttransport sind getrennte Schritte.",
+        "correctReasoning": "Der Wechsel des Proteinpartners gehört zur luminalen Verarbeitung vor der IF-abhängigen Aufnahme im terminalen Ileum. Der Transport im Blut ist vom vorherigen luminalen IF-abhängigen Schritt zu unterscheiden. Der Fachabgleich präzisiert den zellulären Export; die Folienverkürzung eines frei lipophilen Austritts wird nicht übernommen.",
         "wrongAnswerExplanations": {
-          "A": "Sie kann aus der endlichen Zahl und Zyklusrate intakter Carrier entstehen.",
-          "B": "Erleichterte Diffusion ist ebenfalls proteinvermittelt, aber passiv.",
-          "C": "Es stellt eine geeignete Umgebung und einen spezifischen Weg bereit.",
-          "D": "Eine reine Konzentrationsbetrachtung kann deshalb unzureichend sein."
+          "A": "B12 ist ein grosses wasserlösliches Vitamin. Die effiziente physiologische Aufnahme erfolgt IF-abhängig und rezeptorvermittelt; eine geringe unspezifische Aufnahme ist davon zu unterscheiden.",
+          "B": "Proteasen spalten das Bindungsprotein. Das freigesetzte Cobalamin bleibt als Vitamin erhalten und kann an IF binden.",
+          "C": "Der Wechsel des Proteinpartners gehört zur luminalen Verarbeitung vor der IF-abhängigen Aufnahme im terminalen Ileum.",
+          "D": "Der Transport im Blut ist vom vorherigen luminalen IF-abhängigen Schritt zu unterscheiden. Der Fachabgleich präzisiert den zellulären Export; die Folienverkürzung eines frei lipophilen Austritts wird nicht übernommen."
         }
       }
     }
