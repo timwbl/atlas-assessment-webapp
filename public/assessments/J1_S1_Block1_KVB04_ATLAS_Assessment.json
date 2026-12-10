@@ -28,8 +28,8 @@
     {
       "id": "j1_s1_b1_kvb04_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 1,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -94,8 +94,8 @@
     {
       "id": "j1_s1_b1_kvb04_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -226,8 +226,8 @@
     {
       "id": "j1_s1_b1_kvb04_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -358,8 +358,8 @@
     {
       "id": "j1_s1_b1_kvb04_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -424,8 +424,8 @@
     {
       "id": "j1_s1_b1_kvb04_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 1,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -490,8 +490,8 @@
     {
       "id": "j1_s1_b1_kvb04_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -622,8 +622,8 @@
     {
       "id": "j1_s1_b1_kvb04_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -696,7 +696,7 @@
       ],
       "blockId": "block1",
       "lectureId": "KVB04",
-      "stem": "Eine tRNA erkennt das richtige Codon, trägt aber eine falsche Aminosäure. Welcher vorgelagerte Schritt ist besonders relevant?",
+      "stem": "Die abgebildete tRNA erkennt das richtige mRNA-Codon, trägt aber eine falsche Aminosäure. Welcher vorgelagerte Schritt ist besonders relevant?",
       "options": [
         {
           "text": "Die Zuordnung und Beladung durch eine Aminoacyl-tRNA-Synthetase.",
@@ -749,13 +749,20 @@
           "D": "Die tRNA benötigt ihr Anticodon zur Codonerkennung.",
           "E": "Stopcodons spalten mRNA nicht in dieser Weise."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2025-b1-kvb04-trna.png",
+          "alt": "Original-Kleeblattdarstellung einer tRNA mit Anticodon und Aminosäurebindungsstelle am CCA-Ende",
+          "caption": "Originalabbildung nach Müller-Esterl, Biochemie; Fotiadis, KVB04 HS2025, PDF-S. 22, Ausschnitt."
+        }
+      ]
     },
     {
       "id": "j1_s1_b1_kvb04_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -908,12 +915,12 @@
           "id": "C"
         },
         {
-          "text": "Komplementäre Einzelstränge können unter geeigneten Bedingungen hybridisieren.",
-          "correct": true,
+          "text": "Zur Renaturierung muss eine DNA-Polymerase zunächst neue komplementäre Stränge synthetisieren.",
+          "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Basen bleiben beim üblichen Schmelzen erhalten. B: Beide beeinflussen die Stabilität. C: Die Sequenz ist dort chemisch zugänglich. D: Basenpaarung ermöglicht die Renaturierung. Quelle: Originalunterlagen, PDF-S. 9–10.",
+      "explanation": "A: Die Basen bleiben beim üblichen Schmelzen erhalten. B: Beide beeinflussen die Stabilität. C: Die Sequenz ist dort chemisch zugänglich. D: Bereits vorhandene komplementäre Einzelstränge können unter geeigneten Bedingungen wieder paaren; eine Neusynthese ist dafür nicht notwendig. Quelle: Originalunterlagen, PDF-S. 9–10.",
       "trap": "",
       "tags": [
         "J1",
@@ -931,20 +938,20 @@
       "questionGoal": "DNA-Erkennung und Schmelzen",
       "structuredExplanation": {
         "coreIdea": "DNA-Erkennung und Schmelzen",
-        "correctReasoning": "Die Sequenz ist dort chemisch zugänglich. Basenpaarung ermöglicht die Renaturierung.",
+        "correctReasoning": "Die Sequenz ist dort chemisch zugänglich.",
         "wrongAnswerExplanations": {
           "A": "Die Basen bleiben beim üblichen Schmelzen erhalten.",
           "B": "Beide beeinflussen die Stabilität.",
           "C": "Die Sequenz ist dort chemisch zugänglich.",
-          "D": "Basenpaarung ermöglicht die Renaturierung."
+          "D": "Bereits vorhandene komplementäre Einzelstränge können unter geeigneten Bedingungen wieder paaren; eine Neusynthese ist dafür nicht notwendig."
         }
       }
     },
     {
       "id": "j1_s1_b1_kvb04_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -959,8 +966,8 @@
           "id": "A"
         },
         {
-          "text": "Ein Metaphasenchromosom besteht nach vollständiger Entfernung der DNA nur noch aus Histonen.",
-          "correct": false,
+          "text": "In der Metaphase liegt die DNA stark kondensiert in Chromosomen vor.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -974,7 +981,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: H1 besitzt eine ergänzende Rolle an Linker-DNA. B: Auch das kondensierte Chromosom enthält DNA und Proteine. C: Chromosomen bestehen aus diesem Material. D: Je zwei H2A, H2B, H3 und H4 bilden den Kern. Quelle: Originalunterlagen, PDF-S. 11–13.",
+      "explanation": "A: H1 besitzt eine ergänzende Rolle an Linker-DNA. B: Die mitotische Verdichtung macht Metaphasenchromosomen besonders gut sichtbar; sie bestehen weiterhin aus DNA und Proteinen. C: Chromosomen bestehen aus diesem Material. D: Je zwei H2A, H2B, H3 und H4 bilden den Kern. Quelle: Originalunterlagen, PDF-S. 11–13.",
       "trap": "",
       "tags": [
         "J1",
@@ -992,10 +999,10 @@
       "questionGoal": "Chromatin",
       "structuredExplanation": {
         "coreIdea": "Chromatin",
-        "correctReasoning": "Chromosomen bestehen aus diesem Material. Je zwei H2A, H2B, H3 und H4 bilden den Kern.",
+        "correctReasoning": "Die mitotische Verdichtung macht Metaphasenchromosomen besonders gut sichtbar; sie bestehen weiterhin aus DNA und Proteinen. Chromosomen bestehen aus diesem Material. Je zwei H2A, H2B, H3 und H4 bilden den Kern.",
         "wrongAnswerExplanations": {
           "A": "H1 besitzt eine ergänzende Rolle an Linker-DNA.",
-          "B": "Auch das kondensierte Chromosom enthält DNA und Proteine.",
+          "B": "Die mitotische Verdichtung macht Metaphasenchromosomen besonders gut sichtbar; sie bestehen weiterhin aus DNA und Proteinen.",
           "C": "Chromosomen bestehen aus diesem Material.",
           "D": "Je zwei H2A, H2B, H3 und H4 bilden den Kern."
         }
@@ -1020,8 +1027,8 @@
           "id": "A"
         },
         {
-          "text": "Alle transkribierten Gene müssen einen Proteinbauplan liefern.",
-          "correct": false,
+          "text": "Ein transkribiertes Gen kann eine funktionelle RNA als Endprodukt liefern.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -1035,7 +1042,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Retroviren illustrieren diesen Weg. B: Auch funktionelle RNAs werden transkribiert. C: Ein solcher sequenzgerichteter Rückfluss ist nicht Teil des zentralen Dogmas. D: Für jedes Gen wird eine definierte Matrize verwendet. Quelle: Originalunterlagen, PDF-S. 3,14–17.",
+      "explanation": "A: Retroviren illustrieren diesen Weg. B: rRNA- und tRNA-Gene werden exprimiert, ohne dass ihre Produkte in Proteine übersetzt werden müssen. C: Ein solcher sequenzgerichteter Rückfluss ist nicht Teil des zentralen Dogmas. D: Für jedes Gen wird eine definierte Matrize verwendet. Quelle: Originalunterlagen, PDF-S. 3,14–17.",
       "trap": "",
       "tags": [
         "J1",
@@ -1053,10 +1060,10 @@
       "questionGoal": "Informationsfluss",
       "structuredExplanation": {
         "coreIdea": "Informationsfluss",
-        "correctReasoning": "Retroviren illustrieren diesen Weg. Für jedes Gen wird eine definierte Matrize verwendet.",
+        "correctReasoning": "Retroviren illustrieren diesen Weg. rRNA- und tRNA-Gene werden exprimiert, ohne dass ihre Produkte in Proteine übersetzt werden müssen. Für jedes Gen wird eine definierte Matrize verwendet.",
         "wrongAnswerExplanations": {
           "A": "Retroviren illustrieren diesen Weg.",
-          "B": "Auch funktionelle RNAs werden transkribiert.",
+          "B": "rRNA- und tRNA-Gene werden exprimiert, ohne dass ihre Produkte in Proteine übersetzt werden müssen.",
           "C": "Ein solcher sequenzgerichteter Rückfluss ist nicht Teil des zentralen Dogmas.",
           "D": "Für jedes Gen wird eine definierte Matrize verwendet."
         }
@@ -1126,8 +1133,8 @@
     {
       "id": "j1_s1_b1_kvb04_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1147,8 +1154,8 @@
           "id": "B"
         },
         {
-          "text": "Drei Basen bilden ein Codon.",
-          "correct": true,
+          "text": "Ein Codon besteht aus vier aufeinanderfolgenden Basen.",
+          "correct": false,
           "id": "C"
         },
         {
@@ -1157,7 +1164,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Es bestehen wenige bekannte Abweichungen, etwa in Mitochondrien. B: Dies wird als Degeneration des Codes bezeichnet. C: Vier Basenarten ermöglichen 64 Tripletts. D: Drei sind im Standardcode Stopcodons. Quelle: Originalunterlagen, PDF-S. 21.",
+      "explanation": "A: Es bestehen wenige bekannte Abweichungen, etwa in Mitochondrien. B: Dies wird als Degeneration des Codes bezeichnet. C: Ein Codon besteht aus drei Basen. Vier Basenarten ergeben 4³ = 64 Tripletts im genetischen Code. D: Drei sind im Standardcode Stopcodons. Quelle: Originalunterlagen, PDF-S. 21.",
       "trap": "",
       "tags": [
         "J1",
@@ -1175,11 +1182,11 @@
       "questionGoal": "Genetischer Code",
       "structuredExplanation": {
         "coreIdea": "Genetischer Code",
-        "correctReasoning": "Dies wird als Degeneration des Codes bezeichnet. Vier Basenarten ermöglichen 64 Tripletts.",
+        "correctReasoning": "Dies wird als Degeneration des Codes bezeichnet.",
         "wrongAnswerExplanations": {
           "A": "Es bestehen wenige bekannte Abweichungen, etwa in Mitochondrien.",
           "B": "Dies wird als Degeneration des Codes bezeichnet.",
-          "C": "Vier Basenarten ermöglichen 64 Tripletts.",
+          "C": "Ein Codon besteht aus drei Basen. Vier Basenarten ergeben 4³ = 64 Tripletts im genetischen Code.",
           "D": "Drei sind im Standardcode Stopcodons."
         }
       }

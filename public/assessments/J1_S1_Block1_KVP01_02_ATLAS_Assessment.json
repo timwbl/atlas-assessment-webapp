@@ -28,8 +28,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 1,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -94,8 +94,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -160,8 +160,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -226,8 +226,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -292,8 +292,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -424,8 +424,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -490,8 +490,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -688,8 +688,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -754,8 +754,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -820,8 +820,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -841,8 +841,8 @@
           "id": "B"
         },
         {
-          "text": "1 nm entspricht 10^−9 m.",
-          "correct": true,
+          "text": "1 nm entspricht 10^−6 m.",
+          "correct": false,
           "id": "C"
         },
         {
@@ -851,7 +851,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Es ist die thermodynamische Temperatureinheit. B: Einheit und gegebenenfalls weitere Bedingungen sind nötig. C: Nano bezeichnet ein Milliardstel. D: Ampere ist die Einheit der Stromstärke. Quelle: Originalunterlagen, PDF-S. 7–9.",
+      "explanation": "A: Es ist die thermodynamische Temperatureinheit. B: Einheit und gegebenenfalls weitere Bedingungen sind nötig. C: Nano bezeichnet 10^−9; 10^−6 m ist ein Mikrometer und damit tausendmal länger als ein Nanometer. D: Ampere ist die Einheit der Stromstärke. Quelle: Originalunterlagen, PDF-S. 7–9.",
       "trap": "",
       "tags": [
         "J1",
@@ -869,11 +869,11 @@
       "questionGoal": "Einheiten prüfen",
       "structuredExplanation": {
         "coreIdea": "Einheiten prüfen",
-        "correctReasoning": "Es ist die thermodynamische Temperatureinheit. Nano bezeichnet ein Milliardstel.",
+        "correctReasoning": "Es ist die thermodynamische Temperatureinheit.",
         "wrongAnswerExplanations": {
           "A": "Es ist die thermodynamische Temperatureinheit.",
           "B": "Einheit und gegebenenfalls weitere Bedingungen sind nötig.",
-          "C": "Nano bezeichnet ein Milliardstel.",
+          "C": "Nano bezeichnet 10^−9; 10^−6 m ist ein Mikrometer und damit tausendmal länger als ein Nanometer.",
           "D": "Ampere ist die Einheit der Stromstärke."
         }
       }
@@ -889,7 +889,7 @@
       ],
       "blockId": "block1",
       "lectureId": "KVP01/02",
-      "stem": "Ein Doppelspaltversuch wird mit Elektronen durchgeführt. Welche Aussagen sind angemessen?",
+      "stem": "Die Originalskizze vergleicht beim Elektronen-Doppelspalt links eine klassische Erwartung mit der rechts beobachteten Verteilung. Beurteile die Aussagen.",
       "options": [
         {
           "text": "Nur Photonen, niemals Elektronen, können Interferenz zeigen.",
@@ -897,8 +897,8 @@
           "id": "A"
         },
         {
-          "text": "Einzelne registrierte Treffer schliessen Welleneigenschaften aus.",
-          "correct": false,
+          "text": "Viele einzeln registrierte Elektronentreffer können gemeinsam ein Interferenzmuster ergeben.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -912,7 +912,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Elektroneninterferenz ist gerade das betrachtete Beispiel. B: Einzelereignisse können gemeinsam ein Interferenzmuster ergeben. C: Es handelt sich nicht um ausschliessende klassische Kategorien. D: Reine klassische Punktbahnen ohne Wellenbeschreibung erklären es nicht. Quelle: Originalunterlagen, PDF-S. 10–12.",
+      "explanation": "A: Elektroneninterferenz ist gerade das betrachtete Beispiel. B: Die einzelnen Nachweise sind lokalisiert; ihre räumliche Häufigkeitsverteilung kann dennoch das Interferenzmuster der Materiewelle zeigen. C: Es handelt sich nicht um ausschliessende klassische Kategorien. D: Reine klassische Punktbahnen ohne Wellenbeschreibung erklären es nicht. Quelle: Originalunterlagen, PDF-S. 10–12.",
       "trap": "",
       "tags": [
         "J1",
@@ -930,14 +930,21 @@
       "questionGoal": "Wellen und Messung",
       "structuredExplanation": {
         "coreIdea": "Wellen und Messung",
-        "correctReasoning": "Es handelt sich nicht um ausschliessende klassische Kategorien. Reine klassische Punktbahnen ohne Wellenbeschreibung erklären es nicht.",
+        "correctReasoning": "Die einzelnen Nachweise sind lokalisiert; ihre räumliche Häufigkeitsverteilung kann dennoch das Interferenzmuster der Materiewelle zeigen. Es handelt sich nicht um ausschliessende klassische Kategorien. Reine klassische Punktbahnen ohne Wellenbeschreibung erklären es nicht.",
         "wrongAnswerExplanations": {
           "A": "Elektroneninterferenz ist gerade das betrachtete Beispiel.",
-          "B": "Einzelereignisse können gemeinsam ein Interferenzmuster ergeben.",
+          "B": "Die einzelnen Nachweise sind lokalisiert; ihre räumliche Häufigkeitsverteilung kann dennoch das Interferenzmuster der Materiewelle zeigen.",
           "C": "Es handelt sich nicht um ausschliessende klassische Kategorien.",
           "D": "Reine klassische Punktbahnen ohne Wellenbeschreibung erklären es nicht."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2025-b1-kvp01-02-doppelspalt.png",
+          "alt": "Zwei Doppelspaltskizzen mit zwei erwarteten Häufigkeitsmaxima links und mehreren beobachteten Maxima rechts",
+          "caption": "Originalabbildung: Beck, KVP01/02 HS2025, Folie 23 (PDF-S. 12); Ausschnitt ohne Erläuterungskästen."
+        }
+      ]
     },
     {
       "id": "j1_s1_b1_kvp01_02_q15",
@@ -1003,15 +1010,15 @@
     {
       "id": "j1_s1_b1_kvp01_02_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVP01/02",
-      "stem": "Eine Skizze zeigt Kern und Elektronenhülle. Welche Aussagen sind richtig?",
+      "stem": "Ein vereinfachtes Atommodell unterscheidet Atomkern und Elektronenhülle. Welche Aussagen sind richtig?",
       "options": [
         {
           "text": "Ein neutrales Atom besitzt keinerlei geladene Bestandteile.",
@@ -1064,8 +1071,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -1080,8 +1087,8 @@
           "id": "A"
         },
         {
-          "text": "Es erklärt diskrete Energieniveaus in einem vereinfachten Ein-Elektron-Modell.",
-          "correct": true,
+          "text": "Die erlaubten Energien im Bohr-Modell eines Ein-Elektron-Systems sind proportional zur Hauptquantenzahl n.",
+          "correct": false,
           "id": "B"
         },
         {
@@ -1095,7 +1102,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Grenzen müssen bei der Anwendung beachtet werden. B: Dies ist eine seiner zentralen Leistungen. C: Die Quantenmechanik geht wesentlich darüber hinaus. D: Modelle werden weiterentwickelt und eingeordnet. Quelle: Originalunterlagen, PDF-S. 14–16.",
+      "explanation": "A: Grenzen müssen bei der Anwendung beachtet werden. B: Die Energien sind proportional zu −1/n² und nicht linear zu n. C: Die Quantenmechanik geht wesentlich darüber hinaus. D: Modelle werden weiterentwickelt und eingeordnet. Quelle: Originalunterlagen, PDF-S. 14–16.",
       "trap": "",
       "tags": [
         "J1",
@@ -1113,10 +1120,10 @@
       "questionGoal": "Modellgrenzen",
       "structuredExplanation": {
         "coreIdea": "Modellgrenzen",
-        "correctReasoning": "Grenzen müssen bei der Anwendung beachtet werden. Dies ist eine seiner zentralen Leistungen.",
+        "correctReasoning": "Grenzen müssen bei der Anwendung beachtet werden.",
         "wrongAnswerExplanations": {
           "A": "Grenzen müssen bei der Anwendung beachtet werden.",
-          "B": "Dies ist eine seiner zentralen Leistungen.",
+          "B": "Die Energien sind proportional zu −1/n² und nicht linear zu n.",
           "C": "Die Quantenmechanik geht wesentlich darüber hinaus.",
           "D": "Modelle werden weiterentwickelt und eingeordnet."
         }
@@ -1141,8 +1148,8 @@
           "id": "A"
         },
         {
-          "text": "Der Energieabstand zwischen allen benachbarten n-Werten ist gleich.",
-          "correct": false,
+          "text": "Bei festem Z werden die Energieabstände zwischen benachbarten Niveaus mit wachsendem n kleiner.",
+          "correct": true,
           "id": "B"
         },
         {
@@ -1156,7 +1163,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Das folgt aus n². B: Die 1/n²-Abhängigkeit erzeugt ungleiche Abstände. C: Der Betrag wächst mit Z², der Zustand wird stärker gebunden. D: −13,6 geteilt durch vier ergibt −3,4. Quelle: Originalunterlagen, PDF-S. 15–16.",
+      "explanation": "A: Das folgt aus n². B: Die Energien nähern sich gemäss −13,6 eV·Z²/n² der Null an; die aufeinanderfolgenden Differenzen nehmen dabei ab. C: Der Betrag wächst mit Z², der Zustand wird stärker gebunden. D: −13,6 geteilt durch vier ergibt −3,4. Quelle: Originalunterlagen, PDF-S. 15–16.",
       "trap": "",
       "tags": [
         "J1",
@@ -1174,10 +1181,10 @@
       "questionGoal": "Radius und Energie skalieren",
       "structuredExplanation": {
         "coreIdea": "Radius und Energie skalieren",
-        "correctReasoning": "Das folgt aus n². −13,6 geteilt durch vier ergibt −3,4.",
+        "correctReasoning": "Das folgt aus n². Die Energien nähern sich gemäss −13,6 eV·Z²/n² der Null an; die aufeinanderfolgenden Differenzen nehmen dabei ab. −13,6 geteilt durch vier ergibt −3,4.",
         "wrongAnswerExplanations": {
           "A": "Das folgt aus n².",
-          "B": "Die 1/n²-Abhängigkeit erzeugt ungleiche Abstände.",
+          "B": "Die Energien nähern sich gemäss −13,6 eV·Z²/n² der Null an; die aufeinanderfolgenden Differenzen nehmen dabei ab.",
           "C": "Der Betrag wächst mit Z², der Zustand wird stärker gebunden.",
           "D": "−13,6 geteilt durch vier ergibt −3,4."
         }
@@ -1186,8 +1193,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -1247,8 +1254,8 @@
     {
       "id": "j1_s1_b1_kvp01_02_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
