@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Radiologie",
   "active": true,
-  "sourceSummary": "Vorlesung_CT des Thorax_Demo_script.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 29.10.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Mangels separater expliziter Lernzielseite aus Fahrplan und Take-home-Messages sechs Teilziele abgeleitet. Bildbefunde in den Fragen vollständig textlich beschrieben; keine nicht vorhandenen PACS-Platzhalter als Bildbeleg verwendet. Anatomische Zuordnungsfolie 52 visuell geprüft. Folie 31 enthält vereinfachte Kontrastmittel-Handlungsoptionen: keine pauschale Dialyse oder generelle Kontrastmittelnephrotoxizität als Prüfungsantwort übernommen. Photon-Counting-Prinzip anhand Hersteller-Primärdokumentation gegengeprüft; keine universelle Dosisgarantie.",
+  "sourceSummary": "Vorlesung_CT des Thorax_Demo_script.pdf; Universität Bern, im aktuellen HS-2026-Kurs bereitgestellt. Alle 66 Folientexte, vollständiger vorhandener SV42-Untertitel und alle 20 Fragen mit vollständigen Optionen und einfachen/strukturierten Erklärungen gelesen. Original-PDF mit dokumentiertem SHA256 geprüft; Bildseiten selbst angesehen. Vier echte CT-Originale zu Gefässanatomie, pleuralem Luftsaum, intraluminalem Füllungsdefekt und fibrotischem Parenchymumbau ergänzt. Drei davon als eingebettete Originalbilder direkt aus dem PDF extrahiert, Anatomie mit unveränderten originalen R/L- und Nummernmarkierungen. Gute vorhandene Fenster-, Dosis-, Risiko- und Nachverarbeitungsfragen erhalten; wenige Ablenker präzisiert. Die bereits richtige Unterscheidung zwischen UIP-Muster und universell bewiesener Ätiologie sowie die Kontextabhängigkeit des Air-crescent-Zeichens bleiben erhalten. Exakte typische Fensterbreiten und Center sind laut Aufnahme nicht auswendig zu lernen; die vorhandene Rechnung gibt Formel und Beispielwerte vor. Keine routinehafte Dialyse nach iodhaltigem Kontrastmittel als neue Empfehlung aus der verkürzten Folienliste übernommen. Keine pauschale Strahlenfreiheit, beliebige Diagnose aus einem Einzelbild oder Exklusivität spektraler Bildgebung für PCCT behauptet. Kein neuer Satz zu gesonderten Fallvorstellungen. Eigenständige Übungsfragen; Schwierigkeit redaktionell eingeschätzt. Kennungen, Typen, Reihenfolge und richtige Schlüssel erhalten.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -36,8 +36,8 @@
     {
       "id": "j2_b1_sv42_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -86,7 +86,7 @@
       "concepts": [
         "Vom Projektionssignal zum Schnittbild"
       ],
-      "questionGoal": "Vom Projektionssignal zum Schnittbild",
+      "questionGoal": "Projektionsmessungen der Röntgenschwächung von der nachfolgenden Schnittbildrekonstruktion unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Vom Projektionssignal zum Schnittbild",
         "correctReasoning": "Aus den Projektionen werden räumliche Schwächungswerte rekonstruiert.",
@@ -149,7 +149,7 @@
       "concepts": [
         "Datensatz und Rekonstruktion"
       ],
-      "questionGoal": "Datensatz und Rekonstruktion",
+      "questionGoal": "Volumetrische Daten für überlagerungsarme multiplanare und dreidimensionale Rekonstruktionen nutzen.",
       "structuredExplanation": {
         "coreIdea": "Datensatz und Rekonstruktion",
         "correctReasoning": "Schnittbilder trennen Strukturen entlang der Strahlrichtung. Die räumlichen Daten ermöglichen multiplanare Rekonstruktionen. Dies ist ein genannter Vorteil der CT.",
@@ -164,8 +164,8 @@
     {
       "id": "j2_b1_sv42_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -214,7 +214,7 @@
       "concepts": [
         "HU und Material"
       ],
-      "questionGoal": "HU und Material",
+      "questionGoal": "Ungefähr negative Fett-HU gegenüber Wasser, Luft, Knochen und kontrastiertem Blut einordnen.",
       "structuredExplanation": {
         "coreIdea": "HU und Material",
         "correctReasoning": "Fett liegt in der dargestellten Skala ungefähr bei −100 HU.",
@@ -274,7 +274,7 @@
       "concepts": [
         "HU und Graudarstellung unterscheiden"
       ],
-      "questionGoal": "HU und Graudarstellung unterscheiden",
+      "questionGoal": "Gemessene Schwächungswerte von ihrer variablen fensterabhängigen Graudarstellung trennen.",
       "structuredExplanation": {
         "coreIdea": "HU und Graudarstellung unterscheiden",
         "correctReasoning": "Dies sind die dargestellten Referenzwerte. Die Zuordnung von HU zu sichtbaren Grauwerten wird verändert.",
@@ -289,8 +289,8 @@
     {
       "id": "j2_b1_sv42_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -339,7 +339,7 @@
       "concepts": [
         "Fenstergrenzen berechnen"
       ],
-      "questionGoal": "Fenstergrenzen berechnen",
+      "questionGoal": "Mit vorgegebener Center-Width-Formel die Grenzen eines Beispielsfensters berechnen.",
       "structuredExplanation": {
         "coreIdea": "Fenstergrenzen berechnen",
         "correctReasoning": "40−200=−160 und 40+200=240.",
@@ -354,8 +354,8 @@
     {
       "id": "j2_b1_sv42_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -365,7 +365,7 @@
       "stem": "Sie wollen feine Veränderungen des belüfteten Lungenparenchyms beurteilen. Welche Darstellung wählen Sie vorrangig?",
       "options": [
         {
-          "text": "Nur ein enges Knochenfenster um hohe positive Werte.",
+          "text": "Ein um hohe positive HU zentriertes Knochenfenster.",
           "correct": false,
           "id": "A"
         },
@@ -390,7 +390,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Dies priorisiert knöcherne Strukturen. B: So werden Schwächungsunterschiede im belüfteten Lungengewebe dargestellt. C: Die vorhandenen Werte können in verschiedenen Fenstern dargestellt werden. D: Die Fragestellung bestimmt die sinnvolle Fensterung. E: Dann würden viele pulmonale Unterschiede verloren gehen. Quelle: Vorlesungsfolien, PDF-S. 27–28.",
+      "explanation": "A: Dieses Fenster priorisiert knöcherne Strukturen. Für Schwächungsunterschiede im belüfteten Parenchym ist das Lungenfenster mit deutlich negativem Center geeigneter; Knochenfenster sind dabei nicht grundsätzlich eng. B: So werden Schwächungsunterschiede im belüfteten Lungengewebe dargestellt. C: Die vorhandenen Werte können in verschiedenen Fenstern dargestellt werden. D: Die Fragestellung bestimmt die sinnvolle Fensterung. E: Dann würden viele pulmonale Unterschiede verloren gehen. Quelle: Vorlesungsfolien, PDF-S. 27–28.",
       "trap": "",
       "tags": [
         "J2",
@@ -404,12 +404,12 @@
       "concepts": [
         "Fenster nach Fragestellung"
       ],
-      "questionGoal": "Fenster nach Fragestellung",
+      "questionGoal": "Ein Fenster nach der Frage nach belüftetem Lungenparenchym auswählen.",
       "structuredExplanation": {
         "coreIdea": "Fenster nach Fragestellung",
         "correctReasoning": "So werden Schwächungsunterschiede im belüfteten Lungengewebe dargestellt.",
         "wrongAnswerExplanations": {
-          "A": "Dies priorisiert knöcherne Strukturen.",
+          "A": "Dieses Fenster priorisiert knöcherne Strukturen. Für Schwächungsunterschiede im belüfteten Parenchym ist das Lungenfenster mit deutlich negativem Center geeigneter; Knochenfenster sind dabei nicht grundsätzlich eng.",
           "C": "Die vorhandenen Werte können in verschiedenen Fenstern dargestellt werden.",
           "D": "Die Fragestellung bestimmt die sinnvolle Fensterung.",
           "E": "Dann würden viele pulmonale Unterschiede verloren gehen."
@@ -440,7 +440,7 @@
           "id": "B"
         },
         {
-          "text": "Iodhaltiges Kontrastmittel macht Röntgenstrahlung nichtionisierend.",
+          "text": "Kontrastmittel verschiebt ausschliesslich nachträglich die Fenstergrenzen, ohne die gemessenen Schwächungswerte zu beeinflussen.",
           "correct": false,
           "id": "C"
         },
@@ -455,7 +455,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Rekonstruktionsebenen benötigen keine solche Gabe. B: Auch native CT misst Schwächungswerte. C: Die Strahlungsart wird dadurch nicht verändert. D: Fensterung kann fehlende gemessene Kontrastunterschiede nicht erzeugen. E: Sie verändert deren sichtbare Differenzierung, nicht zwingend ihren Messwertunterschied. Quelle: Vorlesungsfolien, PDF-S. 21,24–31.",
+      "explanation": "A: Rekonstruktionsebenen benötigen keine solche Gabe. B: Auch native CT misst Schwächungswerte. C: Iod verändert die Röntgenschwächung im angereicherten Gewebe beziehungsweise Gefässlumen. Fensterung ordnet dagegen bereits gemessene HU den sichtbaren Grauwerten zu; dies sind verschiedene Schritte. D: Fensterung kann fehlende gemessene Kontrastunterschiede nicht erzeugen. E: Sie verändert deren sichtbare Differenzierung, nicht zwingend ihren Messwertunterschied. Quelle: Vorlesungsfolien, PDF-S. 21,24–31.",
       "trap": "",
       "tags": [
         "J2",
@@ -469,14 +469,14 @@
       "concepts": [
         "Natürlicher Weichteilkontrast"
       ],
-      "questionGoal": "Natürlicher Weichteilkontrast",
+      "questionGoal": "Physische Kontrastmittelanreicherung von der Anzeige bereits vorhandener Schwächungswerte unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Natürlicher Weichteilkontrast",
         "correctReasoning": "Fensterung kann fehlende gemessene Kontrastunterschiede nicht erzeugen.",
         "wrongAnswerExplanations": {
           "A": "Rekonstruktionsebenen benötigen keine solche Gabe.",
           "B": "Auch native CT misst Schwächungswerte.",
-          "C": "Die Strahlungsart wird dadurch nicht verändert.",
+          "C": "Iod verändert die Röntgenschwächung im angereicherten Gewebe beziehungsweise Gefässlumen. Fensterung ordnet dagegen bereits gemessene HU den sichtbaren Grauwerten zu; dies sind verschiedene Schritte.",
           "E": "Sie verändert deren sichtbare Differenzierung, nicht zwingend ihren Messwertunterschied."
         }
       }
@@ -529,7 +529,7 @@
       "concepts": [
         "Untersuchung abwägen"
       ],
-      "questionGoal": "Untersuchung abwägen",
+      "questionGoal": "Kontrastmittelrisikobereiche und ionisierende Exposition im Rahmen einer Untersuchung einordnen.",
       "structuredExplanation": {
         "coreIdea": "Untersuchung abwägen",
         "correctReasoning": "Diese Anamnese- und Risikobereiche werden genannt. Die CT verwendet ionisierende Röntgenstrahlung; die Exposition gehört zur Untersuchungsabwägung.",
@@ -594,7 +594,7 @@
       "concepts": [
         "Dosisangaben kontextualisieren"
       ],
-      "questionGoal": "Dosisangaben kontextualisieren",
+      "questionGoal": "Dosisbeispiele auf Protokoll und Volumen beziehen und verschiedene Dosiskenngrössen auseinanderhalten.",
       "structuredExplanation": {
         "coreIdea": "Dosisangaben kontextualisieren",
         "correctReasoning": "Ein Einzelbeispiel ist keine universelle Dosis jeder CT.",
@@ -620,7 +620,7 @@
       "stem": "Welche Eigenschaft unterscheidet Photon-Counting-Detektoren vom dargestellten konventionellen energieintegrierenden Detektor?",
       "options": [
         {
-          "text": "Messung nur der Hauttemperatur ohne Röntgenphotonen.",
+          "text": "Umwandlung der Röntgenphotonen in sichtbares Licht vor der Photodiode",
           "correct": false,
           "id": "A"
         },
@@ -635,17 +635,17 @@
           "id": "C"
         },
         {
-          "text": "Verzicht auf jede elektronische Signalbildung.",
+          "text": "Energieunabhängig identische Pulse für alle Photonen als Grundlage der Bestimmung ihrer unterschiedlichen Energien",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein notwendiger zusätzlicher Szintillationsschritt vor jedem Photonenzähler.",
+          "text": "Ausschliessliche Erfassung der summierten eingehenden Energie ohne Zählung einzelner Ereignisse",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Auch PCCT ist ein Röntgenverfahren. B: Spektrale Information ist eine wichtige Möglichkeit. C: Der konventionelle Szintillationsdetektor besitzt einen Licht-Zwischenschritt. D: Die Photonen werden gerade in elektrische Signale umgewandelt. E: Die direkte Konversion ist der Unterschied. Quelle: Vorlesungsfolien, PDF-S. 35–36,63.",
+      "explanation": "A: Dies beschreibt den gezeigten konventionellen Szintillationsdetektor. Beim Photon-Counting-Prinzip erfolgt die Konversion im Halbleiter direkt in elektrische Signale. B: Spektrale Information ist eine wichtige Möglichkeit. C: Der konventionelle Szintillationsdetektor besitzt einen Licht-Zwischenschritt. D: Für die energetische Zuordnung wird energieabhängige Information des elektrischen Signals genutzt. Identische energieunabhängige Pulse allein würden die verschiedenen Photonenergien nicht unterscheiden lassen. E: Das entspricht dem energieintegrierenden Vergleichsprinzip. Der Photon-Counting-Detektor erfasst einzelne Ereignisse und nutzt deren Energieinformation für spektrale Auswertungen. Quelle: Vorlesungsfolien, PDF-S. 35–36,63.",
       "trap": "",
       "tags": [
         "J2",
@@ -659,15 +659,15 @@
       "concepts": [
         "Detektorprinzip"
       ],
-      "questionGoal": "Detektorprinzip",
+      "questionGoal": "Direkte Halbleiterkonversion und Ereigniszählung von Szintillation und Energieintegration unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Detektorprinzip",
         "correctReasoning": "Der konventionelle Szintillationsdetektor besitzt einen Licht-Zwischenschritt.",
         "wrongAnswerExplanations": {
-          "A": "Auch PCCT ist ein Röntgenverfahren.",
+          "A": "Dies beschreibt den gezeigten konventionellen Szintillationsdetektor. Beim Photon-Counting-Prinzip erfolgt die Konversion im Halbleiter direkt in elektrische Signale.",
           "B": "Spektrale Information ist eine wichtige Möglichkeit.",
-          "D": "Die Photonen werden gerade in elektrische Signale umgewandelt.",
-          "E": "Die direkte Konversion ist der Unterschied."
+          "D": "Für die energetische Zuordnung wird energieabhängige Information des elektrischen Signals genutzt. Identische energieunabhängige Pulse allein würden die verschiedenen Photonenergien nicht unterscheiden lassen.",
+          "E": "Das entspricht dem energieintegrierenden Vergleichsprinzip. Der Photon-Counting-Detektor erfasst einzelne Ereignisse und nutzt deren Energieinformation für spektrale Auswertungen."
         }
       },
       "reviewedQualityFlags": [
@@ -722,7 +722,7 @@
       "concepts": [
         "PCCT-Möglichkeiten einordnen"
       ],
-      "questionGoal": "PCCT-Möglichkeiten einordnen",
+      "questionGoal": "Räumliche, spektrale und Dosispotenziale von einer automatischen ärztlichen Befundersetzung abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "PCCT-Möglichkeiten einordnen",
         "correctReasoning": "Das ist ein Potenzial, keine feste Dosisgarantie. Die Folien zeigen unter anderem monoenergetische Ansichten. Dies wird an mehreren Beispielen demonstriert.",
@@ -737,8 +737,8 @@
     {
       "id": "j2_b1_sv42_q12",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
@@ -787,7 +787,7 @@
       "concepts": [
         "Spektrale Nachverarbeitung"
       ],
-      "questionGoal": "Spektrale Nachverarbeitung",
+      "questionGoal": "Aus vorhandenen spektralen Daten abgeleitete Ansichten von erneuter Aufnahme unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Spektrale Nachverarbeitung",
         "correctReasoning": "Die spektrale Auswertung nutzt Informationen des Datensatzes.",
@@ -802,8 +802,8 @@
     {
       "id": "j2_b1_sv42_q13",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -852,7 +852,7 @@
       "concepts": [
         "Axiale Seitenorientierung"
       ],
-      "questionGoal": "Axiale Seitenorientierung",
+      "questionGoal": "Bildrechts und Patientenlinks unter der axialen Standardkonvention sicher zuordnen.",
       "structuredExplanation": {
         "coreIdea": "Axiale Seitenorientierung",
         "correctReasoning": "Die Standardkonvention vertauscht Bildrechts und Patientenrechts.",
@@ -878,7 +878,7 @@
       "stem": "Beurteilen Sie typische Lagebeziehungen in einer axialen Thorax-CT auf Höhe der grossen Gefässe und Hauptbronchien.",
       "options": [
         {
-          "text": "Der Ösophagus ist der ventral vor dem Sternum liegende luftführende Gang.",
+          "text": "Der Ösophagus liegt im gezeigten Schnitt ventral der Aorta ascendens und des Truncus pulmonalis.",
           "correct": false,
           "id": "A"
         },
@@ -898,7 +898,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Er liegt im Mediastinum vor der Wirbelsäule, nicht vor dem Sternum. B: In Standarddarstellung erscheint sie daher rechts im Bild. C: Diese Strukturen dienen als robuste Orientierungspunkte. D: Luft und kontrastiertes Blut unterscheiden sich stark. Quelle: Vorlesungsfolien, PDF-S. 49,51–52.",
+      "explanation": "A: Der Ösophagus liegt dorsal dieser grossen vorderen Gefässe, vor dem Wirbelkörper im Mediastinum. In der Originalabbildung ist er als Struktur 5 hinter dem linken Hauptbronchus markiert. B: In Standarddarstellung erscheint sie daher rechts im Bild. C: Diese Strukturen dienen als robuste Orientierungspunkte. D: Luft und kontrastiertes Blut unterscheiden sich stark. Quelle: Vorlesungsfolien, PDF-S. 49,51–52.",
       "trap": "",
       "tags": [
         "J2",
@@ -912,12 +912,12 @@
       "concepts": [
         "Lagebeziehungen im demonstrierten Schnitt"
       ],
-      "questionGoal": "Lagebeziehungen im demonstrierten Schnitt",
+      "questionGoal": "Mediastinale Lagebeziehungen und Luft- gegenüber Kontrastmittelschwächung beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Lagebeziehungen im demonstrierten Schnitt",
         "correctReasoning": "In Standarddarstellung erscheint sie daher rechts im Bild. Diese Strukturen dienen als robuste Orientierungspunkte.",
         "wrongAnswerExplanations": {
-          "A": "Er liegt im Mediastinum vor der Wirbelsäule, nicht vor dem Sternum.",
+          "A": "Der Ösophagus liegt dorsal dieser grossen vorderen Gefässe, vor dem Wirbelkörper im Mediastinum. In der Originalabbildung ist er als Struktur 5 hinter dem linken Hauptbronchus markiert.",
           "B": "In Standarddarstellung erscheint sie daher rechts im Bild.",
           "C": "Diese Strukturen dienen als robuste Orientierungspunkte.",
           "D": "Luft und kontrastiertes Blut unterscheiden sich stark."
@@ -927,15 +927,15 @@
     {
       "id": "j2_b1_sv42_q15",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
       ],
       "blockId": "j2-block1",
       "lectureId": "SV42",
-      "stem": "In einer axialen Thorax-CT liegt eine kontrastierte runde Struktur links neben dem Wirbelkörper, dorsal im Thorax. Welches Gefäss ist damit am ehesten gemeint?",
+      "stem": "Im originalen axialen Kontrastmittel-CT ist eine runde Struktur mit 4 markiert. Sie liegt patientenlinks neben dem Wirbelkörper im dorsalen Thorax. Welches Gefäss passt?",
       "options": [
         {
           "text": "Vena azygos",
@@ -977,7 +977,7 @@
       "concepts": [
         "Gefäss topografisch erkennen"
       ],
-      "questionGoal": "Gefäss topografisch erkennen",
+      "questionGoal": "Das original nummerierte links paravertebrale Gefäss unter Beachtung der Seitenmarker erkennen.",
       "structuredExplanation": {
         "coreIdea": "Gefäss topografisch erkennen",
         "correctReasoning": "Die Lage links paravertebral passt zum dargestellten absteigenden Aortenabschnitt.",
@@ -987,20 +987,27 @@
           "C": "Sie liegt im gezeigten Schnitt weiter ventral.",
           "E": "Sie liegt rechts und deutlich weiter ventral als die beschriebene Struktur."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv42-anatomie-markierungen.png",
+          "alt": "Originales axiales Kontrastmittel-CT mit R/L-Seitenmarkierungen und nummerierten Strukturen 1 bis 8; Nummer 4 liegt bildrechts neben dem Wirbelkörper.",
+          "caption": "Originalabbildung: Demo CT des Thorax, SV42, HS 2026, PDF-S. 51; unveränderte Originalnummerierung und Seitenmarkierungen."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv42_q16",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
       ],
       "blockId": "j2-block1",
       "lectureId": "SV42",
-      "stem": "Bei akutem einseitigem Thoraxschmerz zeigt die CT rechts Luft im Pleuraraum ohne Gefässzeichnung ausserhalb der zurückgewichenen Lunge. Welcher Befund passt dazu?",
+      "stem": "Das originale axiale CT zeigt bei akutem einseitigem Thoraxschmerz rechts einen pleuralen Luftsaum ohne Gefässzeichnung ausserhalb der zurückgewichenen Lunge. Welcher Befund passt dazu?",
       "options": [
         {
           "text": "Reiner Pleuraerguss",
@@ -1042,7 +1049,7 @@
       "concepts": [
         "Pneumothorax-Befund"
       ],
-      "questionGoal": "Pneumothorax-Befund",
+      "questionGoal": "Gefässfreien extrapulmonalen Luftsaum im Original als pleuralen Befund einordnen.",
       "structuredExplanation": {
         "coreIdea": "Pneumothorax-Befund",
         "correctReasoning": "Entscheidend ist die extrapulmonale Luft im Pleuraraum.",
@@ -1052,7 +1059,14 @@
           "C": "Dies ist ein anderer Befundtyp.",
           "E": "Dies erklärt keine pleurale Luftansammlung."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv42-pleuraler-luftsaum.png",
+          "alt": "Originales axiales Thorax-CT im Lungenfenster mit dünnem vorderem wandnahem Luftsaum ohne Gefässzeichnung auf der rechten Patientenseite.",
+          "caption": "Originalabbildung: Demo CT des Thorax, SV42, HS 2026, PDF-S. 55; Original-CT direkt aus dem PDF extrahiert, ohne darübergelegtes Detailbild."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv42_q17",
@@ -1065,7 +1079,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "SV42",
-      "stem": "Beurteilen Sie den Fall mit Atemnot nach Langstreckenflug und geschwollener Wade.",
+      "stem": "Das Original stammt aus dem demonstrierten Fall mit Atemnot nach Langstreckenflug und geschwollener Wade. Beurteile den Bildbefund und seine Einordnung.",
       "options": [
         {
           "text": "Ein dunkler intraluminaler Defekt im sonst kontrastierten Pulmonalarterienlumen passt zu einem Embolus.",
@@ -1102,7 +1116,7 @@
       "concepts": [
         "Pulmonalarterielle Embolie"
       ],
-      "questionGoal": "Pulmonalarterielle Embolie",
+      "questionGoal": "Intraluminale Aussparung im Original von pleuraler Luft und blossem Reisehinweis unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Pulmonalarterielle Embolie",
         "correctReasoning": "So wird der Fall aufgelöst.",
@@ -1112,7 +1126,14 @@
           "C": "Der umspülte Thrombus kann als Aussparung sichtbar bleiben.",
           "D": "Sie liefert Kontext, ersetzt aber keine diagnostische Beurteilung."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv42-intraluminaler-defekt.png",
+          "alt": "Originales axiales Kontrastmittel-CT auf Höhe der zentralen Pulmonalarterien mit einer dunkleren intraluminalen Aussparung im hellen Gefässlumen.",
+          "caption": "Originalabbildung: Demo CT des Thorax, SV42, HS 2026, PDF-S. 59; eine der vier demonstrierten axialen Originalschichten."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv42_q18",
@@ -1125,10 +1146,10 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "SV42",
-      "stem": "Bei chronischer Dyspnoe beschreibt der Befund basal-subpleurale Retikulationen, Honigwaben und Traktionsbronchiektasen. Welchem demonstrierten Muster entspricht dies am ehesten?",
+      "stem": "Das originale Lungenfenster zeigt bei chronischer Dyspnoe basal-subpleurale Retikulationen, Honigwaben und Traktionsbronchiektasen. Welchem demonstrierten Muster entspricht dies am ehesten?",
       "options": [
         {
-          "text": "Isoliertem Pneumothorax ohne Parenchymveränderung",
+          "text": "Emphysembedingter Überblähung ohne fibrotischen Parenchymumbau",
           "correct": false,
           "id": "A"
         },
@@ -1153,7 +1174,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Pleurale Luft erklärt dieses fibrotische Muster nicht. B: Die beschriebenen morphologischen Zeichen sind nicht allein eine Grauwertumstellung. C: Diese Kombination ist die Auflösung des gezeigten Fibrosefalls. D: Die genannten Zeichen beschreiben Parenchymumbau. E: Honigwaben und Traktionsbronchiektasen sind kein Normalmuster. Quelle: Vorlesungsfolien, PDF-S. 61–62.",
+      "explanation": "A: Emphysematöse Luftraumerweiterung ohne Fibrose erklärt die beschriebene Kombination von Retikulation, subpleuralen Honigwaben und traktionsbedingt erweiterten Atemwegen nicht. Erfragt ist das demonstrierte fibrotische UIP-Muster. B: Die beschriebenen morphologischen Zeichen sind nicht allein eine Grauwertumstellung. C: Diese Kombination ist die Auflösung des gezeigten Fibrosefalls. D: Die genannten Zeichen beschreiben Parenchymumbau. E: Honigwaben und Traktionsbronchiektasen sind kein Normalmuster. Quelle: Vorlesungsfolien, PDF-S. 61–62.",
       "trap": "",
       "tags": [
         "J2",
@@ -1167,23 +1188,30 @@
       "concepts": [
         "Fibrosemuster erkennen"
       ],
-      "questionGoal": "Fibrosemuster erkennen",
+      "questionGoal": "Subpleuralen fibrotischen Umbau mit Honigwaben und Traktion im Original einem UIP-Muster zuordnen.",
       "structuredExplanation": {
         "coreIdea": "Fibrosemuster erkennen",
         "correctReasoning": "Diese Kombination ist die Auflösung des gezeigten Fibrosefalls.",
         "wrongAnswerExplanations": {
-          "A": "Pleurale Luft erklärt dieses fibrotische Muster nicht.",
+          "A": "Emphysematöse Luftraumerweiterung ohne Fibrose erklärt die beschriebene Kombination von Retikulation, subpleuralen Honigwaben und traktionsbedingt erweiterten Atemwegen nicht. Erfragt ist das demonstrierte fibrotische UIP-Muster.",
           "B": "Die beschriebenen morphologischen Zeichen sind nicht allein eine Grauwertumstellung.",
           "D": "Die genannten Zeichen beschreiben Parenchymumbau.",
           "E": "Honigwaben und Traktionsbronchiektasen sind kein Normalmuster."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-sv42-subpleuraler-umbau.png",
+          "alt": "Originales axiales Lungenfenster mit beidseitigen wandnahen mehrschichtigen zystischen Räumen, retikulären Verdichtungen und erweiterten verzogenen Atemwegen, links stärker ausgeprägt.",
+          "caption": "Originalabbildung: Demo CT des Thorax, SV42, HS 2026, PDF-S. 61; Originalbild direkt aus dem PDF extrahiert."
+        }
+      ]
     },
     {
       "id": "j2_b1_sv42_q19",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
@@ -1227,7 +1255,7 @@
       "concepts": [
         "Aspergillose-Fall interpretieren"
       ],
-      "questionGoal": "Aspergillose-Fall interpretieren",
+      "questionGoal": "Air-crescent-Zeichen nur gemeinsam mit Lokalisation, Immunsituation und Verlauf interpretieren.",
       "structuredExplanation": {
         "coreIdea": "Aspergillose-Fall interpretieren",
         "correctReasoning": "Es sollte nicht losgelöst als universeller Erregernachweis verstanden werden. Der Fall kombiniert diese Informationen.",
@@ -1242,8 +1270,8 @@
     {
       "id": "j2_b1_sv42_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
@@ -1287,7 +1315,7 @@
       "concepts": [
         "Fensterung als diagnostische Entscheidung"
       ],
-      "questionGoal": "Fensterung als diagnostische Entscheidung",
+      "questionGoal": "Schwarzsättigung eines Beispielwerts durch Fensterung von einem exakt bewiesenen Luft-HU trennen.",
       "structuredExplanation": {
         "coreIdea": "Fensterung als diagnostische Entscheidung",
         "correctReasoning": "Daher wird er auf Schwarz abgebildet. Fensterung ändert die Anzeige. Sie stellt einen anderen HU-Bereich differenzierter dar.",
