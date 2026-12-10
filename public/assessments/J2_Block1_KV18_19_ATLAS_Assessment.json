@@ -5,7 +5,7 @@
   "block": "J2 Block 1",
   "subject": "Physik",
   "active": true,
-  "sourceSummary": "KV Hydrodynamik.pdf; Universität Bern, HS2026. Lernziele und gesamter prüfungsrelevanter Foliensatz ausgewertet. 20 eigenständig formulierte Übungsfragen; keine Originalprüfungsfragen. Redaktionell fachlich und formal geprüft am 29.10.2026; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Kursbezeichnung KV18/19, Foliensatz abweichend KVP16/17. Rechenfehler auf PDF-S.27 korrigiert: 30% statt behaupteten 33% beim dort gezeichneten Bypassmodell. Fehlerhaften Dichtewert Eisen/Stahl nicht übernommen. Hydrostatische Vorzeichen nur mit eindeutig definierter Tiefe; Atmosphärenmodell als idealisiert gekennzeichnet. Blut ist real nicht überall als Newtonsches Fluid im starren Rohr modellierbar.",
+  "sourceSummary": "KV Hydrodynamik.pdf; Universität Bern, HS 2026. Vollständiger Text aller 30 PDF-Seiten und alle 20 Fragen mit sämtlichen Optionen sowie einfachen und strukturierten Erklärungen einzeln gelesen. Kurscode KV18/19 erhalten; der Foliensatz nennt abweichend KVP16/17. Die vorhandenen Aufnahmemetadaten führen keine Untertitelspur (captions: []); deshalb wird keine Untertitellektüre behauptet. Der Satz ist bereits weitgehend präzise und wurde gezielt statt pauschal überarbeitet. Zwei originale Rohrmodelle für Kontinuität und kombinierte Bypasswiderstände ergänzt. Die bereits richtige Bypassrechnung mit 30 % statt der fehlerhaften 33 % in der Folienbeschriftung wurde unabhängig nachgerechnet und beibehalten. Fehlerhaften Eisen-/Stahl-Dichtewert weiterhin nicht übernommen. Osmotische Aussage auf ungeladene passive Verteilung präzisiert, v²-Abhängigkeit des dynamischen Drucks als sinnvoller Ablenker ergänzt. Rechenannahmen ausdrücklich gesetzt; Modellgrenzen für reales Blut bleiben erhalten. Eigenständige Übungsfragen, keine Originalprüfungsfragen. Schwierigkeit redaktionell eingeschätzt; Kennungen, Typen, Reihenfolge und richtige Schlüssel erhalten.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -40,8 +40,8 @@
     {
       "id": "j2_b1_kv18_19_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -90,7 +90,7 @@
       "concepts": [
         "Dichte umrechnen"
       ],
-      "questionGoal": "Dichte umrechnen",
+      "questionGoal": "Dichte zwischen g/cm³ und kg/m³ mit korrekter Grössenordnung umrechnen.",
       "structuredExplanation": {
         "coreIdea": "Dichte umrechnen",
         "correctReasoning": "Ein g/cm³ entspricht 1000 kg/m³.",
@@ -105,8 +105,8 @@
     {
       "id": "j2_b1_kv18_19_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -155,7 +155,7 @@
       "concepts": [
         "Kraft pro Fläche"
       ],
-      "questionGoal": "Kraft pro Fläche",
+      "questionGoal": "Mittleren Druck bei veränderter Fläche und unveränderter Normalkraft bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Kraft pro Fläche",
         "correctReasoning": "p=F/A ist invers zur Fläche.",
@@ -215,7 +215,7 @@
       "concepts": [
         "Hydrostatische Isotropie"
       ],
-      "questionGoal": "Hydrostatische Isotropie",
+      "questionGoal": "Gefässform, Dichte, Tiefe und Richtungsunabhängigkeit des hydrostatischen Drucks unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Hydrostatische Isotropie",
         "correctReasoning": "Der hydrostatische Zusatz ist ρgh. Der Zusatzdruck ist proportional zur Dichte. Das bezeichnet die Isotropie.",
@@ -230,8 +230,8 @@
     {
       "id": "j2_b1_kv18_19_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
@@ -266,7 +266,7 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Dieser Wert folgt nicht aus der vorgegebenen Höhe. B: Das ist um den Faktor zehn zu klein. C: Atmosphärendruck wäre zum Zusatzdruck zu addieren, nicht darin enthalten. D: Das ist um den Faktor hundert zu klein. E: 1000×10×0,50=5000 Pa. Quelle: Vorlesungsfolien, PDF-S. 7,13.",
+      "explanation": "A: Dieser Wert würde hier aus ρg/h statt ρgh folgen. Die Höhe multipliziert den hydrostatischen Druckbeitrag und steht nicht im Nenner. B: Das ist um den Faktor zehn zu klein. C: Atmosphärendruck wäre zum Zusatzdruck zu addieren, nicht darin enthalten. D: Das ist um den Faktor hundert zu klein. E: 1000×10×0,50=5000 Pa. Quelle: Vorlesungsfolien, PDF-S. 7,13.",
       "trap": "",
       "tags": [
         "J2",
@@ -280,12 +280,12 @@
       "concepts": [
         "Hydrostatischer Zusatz"
       ],
-      "questionGoal": "Hydrostatischer Zusatz",
+      "questionGoal": "Zusätzlichen hydrostatischen Druck mit definierter Tiefe vom Gesamtdruck abgrenzen.",
       "structuredExplanation": {
         "coreIdea": "Hydrostatischer Zusatz",
         "correctReasoning": "1000×10×0,50=5000 Pa.",
         "wrongAnswerExplanations": {
-          "A": "Dieser Wert folgt nicht aus der vorgegebenen Höhe.",
+          "A": "Dieser Wert würde hier aus ρg/h statt ρgh folgen. Die Höhe multipliziert den hydrostatischen Druckbeitrag und steht nicht im Nenner.",
           "B": "Das ist um den Faktor zehn zu klein.",
           "C": "Atmosphärendruck wäre zum Zusatzdruck zu addieren, nicht darin enthalten.",
           "D": "Das ist um den Faktor hundert zu klein."
@@ -340,7 +340,7 @@
       "concepts": [
         "Atmosphäre"
       ],
-      "questionGoal": "Atmosphäre",
+      "questionGoal": "Exponentiellen Druckverlauf im ausdrücklich isothermen kompressiblen Atmosphärenmodell interpretieren.",
       "structuredExplanation": {
         "coreIdea": "Atmosphäre",
         "correctReasoning": "Dies folgt direkt aus exp(−1).",
@@ -355,8 +355,8 @@
     {
       "id": "j2_b1_kv18_19_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -405,7 +405,7 @@
       "concepts": [
         "Teilchenzahl bei Osmose"
       ],
-      "questionGoal": "Teilchenzahl bei Osmose",
+      "questionGoal": "Ideale Osmolarität aus Stoffmengenkonzentration und vollständiger Dissoziation bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Teilchenzahl bei Osmose",
         "correctReasoning": "Ein NaCl liefert zwei Teilchen.",
@@ -446,12 +446,12 @@
           "id": "C"
         },
         {
-          "text": "Ein frei permeabler Stoff erzeugt im Gleichgewicht keinen dauerhaft wirksamen Konzentrationsunterschied über diese Membran.",
+          "text": "Ein ungeladener frei permeabler Stoff erzeugt bei passiver Verteilung im Gleichgewicht keinen eigenen anhaltenden osmotischen Konzentrationsunterschied.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: NaCl liefert im Modell zwei, Glucose ein Teilchen pro Molekül. B: Entscheidend sind wirksame Teilchenzahl und Temperatur. C: Im Idealmodell gilt Δπ=RT·Δc. D: Seine Verteilung gleicht sich an. Quelle: Vorlesungsfolien, PDF-S. 14–16.",
+      "explanation": "A: NaCl liefert im Modell zwei, Glucose ein Teilchen pro Molekül. B: Entscheidend sind wirksame Teilchenzahl und Temperatur. C: Im Idealmodell gilt Δπ=RT·Δc. D: In diesem idealen Modell ohne aktive Transportkräfte gleicht sich seine Konzentration durch die Membranpassage an. Ein anhaltender eigener osmotischer Beitrag setzt einen wirksamen Konzentrationsunterschied voraus. Quelle: Vorlesungsfolien, PDF-S. 14–16.",
       "trap": "",
       "tags": [
         "J2",
@@ -465,23 +465,23 @@
       "concepts": [
         "Wirksame Osmolarität"
       ],
-      "questionGoal": "Wirksame Osmolarität",
+      "questionGoal": "Wirksame Teilchenzahl, Temperatur und passive Permeabilität beim osmotischen Druck beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Wirksame Osmolarität",
-        "correctReasoning": "Im Idealmodell gilt Δπ=RT·Δc. Seine Verteilung gleicht sich an.",
+        "correctReasoning": "Im Idealmodell gilt Δπ=RT·Δc. In diesem idealen Modell ohne aktive Transportkräfte gleicht sich seine Konzentration durch die Membranpassage an. Ein anhaltender eigener osmotischer Beitrag setzt einen wirksamen Konzentrationsunterschied voraus.",
         "wrongAnswerExplanations": {
           "A": "NaCl liefert im Modell zwei, Glucose ein Teilchen pro Molekül.",
           "B": "Entscheidend sind wirksame Teilchenzahl und Temperatur.",
           "C": "Im Idealmodell gilt Δπ=RT·Δc.",
-          "D": "Seine Verteilung gleicht sich an."
+          "D": "In diesem idealen Modell ohne aktive Transportkräfte gleicht sich seine Konzentration durch die Membranpassage an. Ein anhaltender eigener osmotischer Beitrag setzt einen wirksamen Konzentrationsunterschied voraus."
         }
       }
     },
     {
       "id": "j2_b1_kv18_19_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
@@ -530,7 +530,7 @@
       "concepts": [
         "Pfeffer-Zelle"
       ],
-      "questionGoal": "Pfeffer-Zelle",
+      "questionGoal": "Osmotischen Gleichgewichtsdruck einer Pfeffer-Zelle aus der Steighöhe berechnen.",
       "structuredExplanation": {
         "coreIdea": "Pfeffer-Zelle",
         "correctReasoning": "Im Gleichgewicht entspricht Δπ dem hydrostatischen Druck ρgh.",
@@ -595,7 +595,7 @@
       "concepts": [
         "Kontinuität"
       ],
-      "questionGoal": "Kontinuität",
+      "questionGoal": "Mittlere Geschwindigkeit bei vorgegebenem Volumenstrom aus der Querschnittsänderung bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Kontinuität",
         "correctReasoning": "Aus Q=A·v folgt v₂/v₁=A₁/A₂=4.",
@@ -618,7 +618,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "KV18/19",
-      "stem": "Beurteilen Sie stationäre inkompressible Strömung ohne seitliche Abflüsse.",
+      "stem": "Das Originalschema veranschaulicht unterschiedliche Rohrquerschnitte. Beurteile stationäre inkompressible Strömung ohne seitliche Abflüsse unter den jeweils genannten Bedingungen.",
       "options": [
         {
           "text": "Massenerhaltung und Volumenerhaltung sind bei gleicher Dichte miteinander vereinbar.",
@@ -655,7 +655,7 @@
       "concepts": [
         "Radius und Geschwindigkeit"
       ],
-      "questionGoal": "Radius und Geschwindigkeit",
+      "questionGoal": "Kontinuität im Original-Rohrmodell von einer zusätzlichen Widerstandsbeziehung unterscheiden.",
       "structuredExplanation": {
         "coreIdea": "Radius und Geschwindigkeit",
         "correctReasoning": "Qm=ρQv. Die Fläche sinkt auf ein Viertel; Q=A·v erfordert daher die vierfache Geschwindigkeit. A=πr².",
@@ -665,7 +665,14 @@
           "C": "A=πr².",
           "D": "Dafür braucht es zusätzlich eine Widerstandsbeziehung."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv18-19-kontinuitaet.png",
+          "alt": "Originales Rohrschema mit zwei unterschiedlichen Querschnitten A1 und A2, Geschwindigkeiten v1 und v2 sowie in gleicher Zeit zurückgelegten Strecken.",
+          "caption": "Originalabbildung: KV18/19 Hydrostatik/Hydrodynamik, HS 2026, PDF-S. 17; Ausschnitt des Rohrmodells. Die Radiusverhältnisse der Aussagen sind ausdrücklich gesetzte Rechenbedingungen."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv18_19_q11",
@@ -720,7 +727,7 @@
       "concepts": [
         "Bernoulli an Engstelle"
       ],
-      "questionGoal": "Bernoulli an Engstelle",
+      "questionGoal": "Statischen und dynamischen Druck bei idealer horizontaler Engstellenströmung verknüpfen.",
       "structuredExplanation": {
         "coreIdea": "Bernoulli an Engstelle",
         "correctReasoning": "p+ρv²/2 bleibt bei gleicher Höhe konstant.",
@@ -751,7 +758,7 @@
           "id": "A"
         },
         {
-          "text": "Ein Anstieg der Geschwindigkeit erzeugt zusätzliche Gesamtenergie aus dem Nichts.",
+          "text": "Eine Verdopplung der Geschwindigkeit verdoppelt den dynamischen Druckanteil.",
           "correct": false,
           "id": "B"
         },
@@ -766,7 +773,7 @@
           "id": "D"
         }
       ],
-      "explanation": "A: Im verbundenen ruhenden Fluid gleicht sich der Druck auf gleicher Höhe aus. B: Die Beiträge werden ineinander umgewandelt. C: Alle Terme sind Energiedichten. D: Dissipation erfordert eine erweiterte Bilanz. Quelle: Vorlesungsfolien, PDF-S. 18–21.",
+      "explanation": "A: Im verbundenen ruhenden Fluid gleicht sich der Druck auf gleicher Höhe aus. B: Der dynamische Druckanteil ist ρv²/2. Bei konstanter Dichte vervierfacht er sich mit der Verdopplung der Geschwindigkeit; die lineare Proportionalität ist falsch. C: Alle Terme sind Energiedichten. D: Dissipation erfordert eine erweiterte Bilanz. Quelle: Vorlesungsfolien, PDF-S. 18–21.",
       "trap": "",
       "tags": [
         "J2",
@@ -780,13 +787,13 @@
       "concepts": [
         "Energiebeiträge der Strömung"
       ],
-      "questionGoal": "Energiebeiträge der Strömung",
+      "questionGoal": "Einheiten, quadratischen Geschwindigkeitsterm und Gültigkeitsgrenzen der Bernoulli-Bilanz beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Energiebeiträge der Strömung",
         "correctReasoning": "Alle Terme sind Energiedichten.",
         "wrongAnswerExplanations": {
           "A": "Im verbundenen ruhenden Fluid gleicht sich der Druck auf gleicher Höhe aus.",
-          "B": "Die Beiträge werden ineinander umgewandelt.",
+          "B": "Der dynamische Druckanteil ist ρv²/2. Bei konstanter Dichte vervierfacht er sich mit der Verdopplung der Geschwindigkeit; die lineare Proportionalität ist falsch.",
           "C": "Alle Terme sind Energiedichten.",
           "D": "Dissipation erfordert eine erweiterte Bilanz."
         }
@@ -795,8 +802,8 @@
     {
       "id": "j2_b1_kv18_19_q13",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -845,7 +852,7 @@
       "concepts": [
         "Viskose Scherung"
       ],
-      "questionGoal": "Viskose Scherung",
+      "questionGoal": "Viskose Scherkraft aus dem Geschwindigkeitsgradienten bei geändertem Plattenabstand bestimmen.",
       "structuredExplanation": {
         "coreIdea": "Viskose Scherung",
         "correctReasoning": "Der Geschwindigkeitsgradient v/ℓ verdoppelt sich.",
@@ -860,8 +867,8 @@
     {
       "id": "j2_b1_kv18_19_q14",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
@@ -910,7 +917,7 @@
       "concepts": [
         "Sedimentationsradius"
       ],
-      "questionGoal": "Sedimentationsradius",
+      "questionGoal": "Quadratische Radiusabhängigkeit der Stokes-Endgeschwindigkeit anwenden.",
       "structuredExplanation": {
         "coreIdea": "Sedimentationsradius",
         "correctReasoning": "Die Stokes-Endgeschwindigkeit ist proportional zu r².",
@@ -970,7 +977,7 @@
       "concepts": [
         "Kräfte beim Sedimentieren"
       ],
-      "questionGoal": "Kräfte beim Sedimentieren",
+      "questionGoal": "Endgeschwindigkeit aus dem Gleichgewicht von Gewicht, Auftrieb und viskoser Reibung erklären.",
       "structuredExplanation": {
         "coreIdea": "Kräfte beim Sedimentieren",
         "correctReasoning": "Die resultierende Kraft ist null. v ist invers proportional zu η.",
@@ -985,8 +992,8 @@
     {
       "id": "j2_b1_kv18_19_q16",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
@@ -1035,7 +1042,7 @@
       "concepts": [
         "Radius-vierte-Potenz"
       ],
-      "questionGoal": "Radius-vierte-Potenz",
+      "questionGoal": "Vierte Radiuspotenz im Poiseuille-Fluss bei festem Druckgefälle anwenden.",
       "structuredExplanation": {
         "coreIdea": "Radius-vierte-Potenz",
         "correctReasoning": "Q ist proportional zu r⁴.",
@@ -1050,8 +1057,8 @@
     {
       "id": "j2_b1_kv18_19_q17",
       "type": "A",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo6",
       "learningObjectiveIds": [
         "lo6"
@@ -1100,7 +1107,7 @@
       "concepts": [
         "Lokale Stenose"
       ],
-      "questionGoal": "Lokale Stenose",
+      "questionGoal": "Partielle Stenose über längengewichtete Serienwiderstände berechnen.",
       "structuredExplanation": {
         "coreIdea": "Lokale Stenose",
         "correctReasoning": "Rneu/Ralt=2/3+(1/3)×16=6.",
@@ -1123,7 +1130,7 @@
       ],
       "blockId": "j2-block1",
       "lectureId": "KV18/19",
-      "stem": "Ein Drittel eines ursprünglich einheitlichen Rohres wird auf halben Radius verengt und durch einen zweiten identischen Halb-Radius-Kanal parallel ergänzt. Die unveränderten zwei Drittel bleiben in Serie. Welcher Anteil des ursprünglichen ungestörten Flusses folgt im Poiseuille-Modell bei gleichem Δp?",
+      "stem": "Im Originalmodell wird ein Drittel eines ursprünglich einheitlichen Rohres auf halben Radius verengt und durch einen zweiten identischen Halb-Radius-Kanal parallel ergänzt. Die unveränderten zwei Drittel bleiben in Serie. Welcher Anteil des ursprünglichen ungestörten Flusses folgt im Poiseuille-Modell bei gleichem Δp?",
       "options": [
         {
           "text": "16,7 %",
@@ -1165,7 +1172,7 @@
       "concepts": [
         "Bypass nachrechnen"
       ],
-      "questionGoal": "Bypass nachrechnen",
+      "questionGoal": "Originales Bypassmodell durch Kombination paralleler und serieller Widerstände berechnen.",
       "structuredExplanation": {
         "coreIdea": "Bypass nachrechnen",
         "correctReasoning": "Rneu/Ralt=2/3+16/6=10/3; Qneu/Qalt=3/10.",
@@ -1175,7 +1182,14 @@
           "D": "Dies vernachlässigt den Serienanteil beziehungsweise rundet die Widerstandsrechnung falsch.",
           "E": "Nur der verengte Teilwiderstand halbiert sich, nicht der gesamte Widerstand."
         }
-      }
+      },
+      "images": [
+        {
+          "src": "/question-images/j2-revision-b1-kv18-19-bypass-modell.png",
+          "alt": "Originales Bypass-Rohrmodell mit zwei äusseren Abschnitten in Serie und zwei identischen mittleren Kanälen parallel; Gesamtlänge L und Länge des mittleren Abschnitts ℓ.",
+          "caption": "Originalabbildung: KV18/19 Hydrostatik/Hydrodynamik, HS 2026, PDF-S. 27; Ausschnitt der Geometrie. Es gelten ℓ = L/3 und r₂ = r₁/2."
+        }
+      ]
     },
     {
       "id": "j2_b1_kv18_19_q19",
@@ -1225,7 +1239,7 @@
       "concepts": [
         "Reynolds-Zahl"
       ],
-      "questionGoal": "Reynolds-Zahl",
+      "questionGoal": "Dimensionslose Reynolds-Zahl nach isolierten Änderungen von Geschwindigkeit und Viskosität beurteilen.",
       "structuredExplanation": {
         "coreIdea": "Reynolds-Zahl",
         "correctReasoning": "Die Einheiten von ρdv/η kürzen sich heraus. Die Viskosität steht im Nenner. Die Geschwindigkeit geht linear ein.",
@@ -1285,7 +1299,7 @@
       "concepts": [
         "Annahmen auseinanderhalten"
       ],
-      "questionGoal": "Annahmen auseinanderhalten",
+      "questionGoal": "Unterschiedliche Randbedingungen von Kontinuität und Poiseuille auf Gefässverengungen beziehen.",
       "structuredExplanation": {
         "coreIdea": "Annahmen auseinanderhalten",
         "correctReasoning": "Das ist die Poiseuille-Betrachtung unter anderen Randbedingungen. Die kleinere Fläche muss denselben Fluss führen.",
