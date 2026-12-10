@@ -1,0 +1,1350 @@
+{
+  "id": "assessment_j2_block2_kv26_20261210",
+  "lectureCode": "KV26",
+  "title": "Stoffwechsel der Lipide",
+  "block": "J2 Block 2",
+  "subject": "Biochemie",
+  "active": true,
+  "sourceSummary": "Stoffwechsel Lipide, Kukulski, HS2026; Universität Bern, HS2026. 20 neu formulierte Übungsfragen anhand der Lernziele und Vorlesungsinhalte. Alle 24 Folien einschliesslich der wiederholten Stoffwechselübersicht und die vollständige Aufnahme KV26 ausgewertet. Lernziele von Seite 1. Keine nachgelagerten Phospholipid-Reaktionsfolgen oder Cholesterin-Strukturzeichnung verlangt. Regulation durch AMP-aktivierte Kinase mechanistisch formuliert; ASR-Versprecher zur Phosphorylierung nicht übernommen. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert. Ergänzt mit einer visuell geprüften Abbildung aus dem Originalfoliensatz.",
+  "learningObjectives": [
+    {
+      "id": "lo1",
+      "text": "Kompartiment, Carrier, Reaktionsfolge und Bilanz der Fettsäuresynthese erklären."
+    },
+    {
+      "id": "lo2",
+      "text": "Acetyl-CoA-Bereitstellung und Regulation durch ACC, Energiestatus und Malonyl-CoA verknüpfen."
+    },
+    {
+      "id": "lo3",
+      "text": "Essentielle Fettsäuren, PUFA-Familien und die Bedeutung der Arachidonsäure unterscheiden."
+    },
+    {
+      "id": "lo4",
+      "text": "Triacylglycerinsynthese und die gemeinsamen Vorstufen der Glycerophospholipide einordnen."
+    },
+    {
+      "id": "lo5",
+      "text": "Das Grundgerüst der Sphingolipide und das Prinzip lysosomaler Speicherkrankheiten erklären."
+    },
+    {
+      "id": "lo6",
+      "text": "Cholesterinsynthese, Isoprenoidverzweigungen und Regulation der HMG-CoA-Reduktase erklären."
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2_b2_kv26_q01",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welche räumliche Zuordnung von Fettsäuresynthese und mitochondrialer β-Oxidation trifft zu?",
+      "options": [
+        {
+          "text": "Beide Wege ausschliesslich in der mitochondrialen Aussenmembran.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Fettsäuresynthese im Zytosol, mitochondriale β-Oxidation in der Matrix.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Fettsäuresynthese in Lysosomen, β-Oxidation im Golgi-Apparat.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Beide Wege ausschliesslich im Lumen des endoplasmatischen Retikulums.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Fettsäuresynthese in der Matrix, mitochondriale β-Oxidation im Zytosol.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies sind nicht ihre beschriebenen Reaktionsräume. B: Diese Trennung unterstützt die unterschiedliche Regulation von Aufbau und Abbau. C: Lysosomen und Golgi sind diesen Hauptwegen nicht entsprechend zugeordnet. D: Die besprochene Synthase ist zytosolisch, die mitochondriale β-Oxidation liegt in der Matrix. E: Die Kompartimente sind vertauscht. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 3–4.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Kompartimente des Fettsäurestoffwechsels"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Kompartimente des Fettsäurestoffwechsels"
+      ],
+      "questionGoal": "Kompartimente des Fettsäurestoffwechsels",
+      "structuredExplanation": {
+        "coreIdea": "Kompartimente des Fettsäurestoffwechsels",
+        "correctReasoning": "Diese Trennung unterstützt die unterschiedliche Regulation von Aufbau und Abbau.",
+        "wrongAnswerExplanations": {
+          "A": "Dies sind nicht ihre beschriebenen Reaktionsräume.",
+          "C": "Lysosomen und Golgi sind diesen Hauptwegen nicht entsprechend zugeordnet.",
+          "D": "Die besprochene Synthase ist zytosolisch, die mitochondriale β-Oxidation liegt in der Matrix.",
+          "E": "Die Kompartimente sind vertauscht."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q02",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welche Rolle hat die Phosphopantethein-Gruppe der ACP-Domäne?",
+      "options": [
+        {
+          "text": "Sie stellt das biotingebundene CO₂ der Acetyl-CoA-Carboxylase bereit.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ihre bewegliche SH-Gruppe trägt die kovalent gebundenen Synthesezwischenprodukte.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Sie spaltet vor jedem Zyklus das vollständige Produkt als freie Fettsäure ab.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Sie liefert die Hydridionen für die beiden Reduktionsschritte.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Sie lässt die wachsende Kette als freie Fettsäure zwischen den Domänen diffundieren.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Biotin und Phosphopantethein sind verschiedene Cofaktoren mit verschiedenen Aufgaben. B: So können Zwischenprodukte zwischen den Reaktionszentren weitergereicht werden. C: Die wachsende Kette bleibt während der Zyklen enzymgebunden. D: Diese Reduktionsäquivalente stammen aus NADPH. E: Die Zwischenprodukte bleiben kovalent an SH-Gruppen gebunden. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 4,6–9.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Carrier der Fettsäuresynthase"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Carrier der Fettsäuresynthase"
+      ],
+      "questionGoal": "Carrier der Fettsäuresynthase",
+      "structuredExplanation": {
+        "coreIdea": "Carrier der Fettsäuresynthase",
+        "correctReasoning": "So können Zwischenprodukte zwischen den Reaktionszentren weitergereicht werden.",
+        "wrongAnswerExplanations": {
+          "A": "Biotin und Phosphopantethein sind verschiedene Cofaktoren mit verschiedenen Aufgaben.",
+          "C": "Die wachsende Kette bleibt während der Zyklen enzymgebunden.",
+          "D": "Diese Reduktionsäquivalente stammen aus NADPH.",
+          "E": "Die Zwischenprodukte bleiben kovalent an SH-Gruppen gebunden."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q03",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welche Kombination passt zur Bildung von Malonyl-CoA für die Fettsäuresynthese?",
+      "options": [
+        {
+          "text": "HMG-CoA-Reduktase, Biotin und ATP.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Pyruvatcarboxylase, Pyridoxalphosphat und FADH₂.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Fettsäuresynthase, Carnitin und GTP.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Acetyl-CoA-Carboxylase, Thiaminpyrophosphat und NADH.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Acetyl-CoA-Carboxylase, Biotin und ATP.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: HMG-CoA-Reduktase ist ein Schlüsselenzym der Cholesterinsynthese. B: Pyruvatcarboxylase bildet Oxalacetat und ist ebenfalls biotinabhängig. C: Die vorgeschaltete Malonyl-CoA-Bildung erfolgt durch ACC. D: Die beschriebene Carboxylierung benötigt Biotin und ATP. E: Die Carboxylierung erzeugt die aktivierte C3-Vorstufe für die Kettenverlängerung. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 7.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Malonyl-CoA bilden"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Malonyl-CoA bilden"
+      ],
+      "questionGoal": "Malonyl-CoA bilden",
+      "structuredExplanation": {
+        "coreIdea": "Malonyl-CoA bilden",
+        "correctReasoning": "Die Carboxylierung erzeugt die aktivierte C3-Vorstufe für die Kettenverlängerung.",
+        "wrongAnswerExplanations": {
+          "A": "HMG-CoA-Reduktase ist ein Schlüsselenzym der Cholesterinsynthese.",
+          "B": "Pyruvatcarboxylase bildet Oxalacetat und ist ebenfalls biotinabhängig.",
+          "C": "Die vorgeschaltete Malonyl-CoA-Bildung erfolgt durch ACC.",
+          "D": "Die beschriebene Carboxylierung benötigt Biotin und ATP."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b2-kv26-03.jpg",
+          "alt": "Abbildung aus der Originalvorlesung",
+          "caption": "Reaktionsschema der Malonyl-CoA-Bildung; Enzymbezeichnung abgedeckt."
+        }
+      ],
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q04",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Malonyl-CoA liefert drei Kohlenstoffatome an die Synthase. Warum verlängert ein Zyklus die Fettsäurekette netto nur um zwei C-Atome?",
+      "options": [
+        {
+          "text": "Der Malonylrest wird vor der Bindung vollständig zu CO₂ abgebaut.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Zwei Kohlenstoffatome des Malonylrests werden als Acetyl-CoA abgespalten.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die dritte Position wird bei jeder Reduktion als Formaldehyd entfernt.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Das dritte Kohlenstoffatom verbleibt dauerhaft als Carboxylseitenkette an jedem zweiten Kettenabschnitt.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Bei der Kondensation wird das zuvor eingeführte zusätzliche C-Atom als CO₂ abgespalten.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dann bliebe kein Kohlenstoff für die Verlängerung übrig. B: Damit würde nicht die beschriebene C2-Verlängerung entstehen. C: Der Kohlenstoffverlust erfolgt als CO₂ bei der Kondensation. D: Die normale gesättigte Fettsäurekette entsteht nicht mit solchen Seitenketten. E: Die Decarboxylierung unterstützt die Kondensation mit der vorhandenen Kette. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 7–9.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "C2-Verlängerung aus C3"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "C2-Verlängerung aus C3"
+      ],
+      "questionGoal": "C2-Verlängerung aus C3",
+      "structuredExplanation": {
+        "coreIdea": "C2-Verlängerung aus C3",
+        "correctReasoning": "Die Decarboxylierung unterstützt die Kondensation mit der vorhandenen Kette.",
+        "wrongAnswerExplanations": {
+          "A": "Dann bliebe kein Kohlenstoff für die Verlängerung übrig.",
+          "B": "Damit würde nicht die beschriebene C2-Verlängerung entstehen.",
+          "C": "Der Kohlenstoffverlust erfolgt als CO₂ bei der Kondensation.",
+          "D": "Die normale gesättigte Fettsäurekette entsteht nicht mit solchen Seitenketten."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q05",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welches Coenzym liefert die Reduktionsäquivalente für die beiden Reduktionsschritte eines Fettsäuresynthesezyklus?",
+      "options": [
+        {
+          "text": "Oxidiertes NADP⁺.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "NADH.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Biotin.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "NADPH.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "FADH₂.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: NADP⁺ ist das oxidierte Produkt, nicht der Elektronendonator. B: Die besprochene Synthase verwendet NADPH. C: Biotin überträgt CO₂ in der vorgeschalteten Carboxylierung. D: Pro Verlängerungszyklus werden zwei NADPH benötigt. E: Dieses ist nicht der Reduktionsdonor dieser beiden Synthasereaktionen. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 8.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Reduktionsäquivalente"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Reduktionsäquivalente"
+      ],
+      "questionGoal": "Reduktionsäquivalente",
+      "structuredExplanation": {
+        "coreIdea": "Reduktionsäquivalente",
+        "correctReasoning": "Pro Verlängerungszyklus werden zwei NADPH benötigt.",
+        "wrongAnswerExplanations": {
+          "A": "NADP⁺ ist das oxidierte Produkt, nicht der Elektronendonator.",
+          "B": "Die besprochene Synthase verwendet NADPH.",
+          "C": "Biotin überträgt CO₂ in der vorgeschalteten Carboxylierung.",
+          "E": "Dieses ist nicht der Reduktionsdonor dieser beiden Synthasereaktionen."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q06",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welche Bilanzangabe passt zur dargestellten Bildung eines Palmitats aus acht Acetyl-CoA, ohne zusätzliche Bereitstellungskosten zu berücksichtigen?",
+      "options": [
+        {
+          "text": "Verbrauch von 7 ATP und Bildung von 14 NADH.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Gewinn von 7 ATP und 14 NADPH.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Verbrauch von 14 ATP und 7 NADPH.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Kein ATP-Verbrauch, weil die Kondensation CO₂ freisetzt.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Verbrauch von 7 ATP und 14 NADPH.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die Reduktionsreaktionen verbrauchen NADPH und bilden kein NADH. B: Die Synthese verbraucht Energie und Reduktionsäquivalente. C: ATP- und NADPH-Anteile sind gegenüber der dargestellten Bilanz vertauscht. D: Die vorgeschaltete Bildung von Malonyl-CoA benötigt ATP. E: Sieben Malonyl-CoA-Bildungen und sieben Verlängerungszyklen erklären diese Bilanz. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Palmitatbilanz"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Palmitatbilanz"
+      ],
+      "questionGoal": "Palmitatbilanz",
+      "structuredExplanation": {
+        "coreIdea": "Palmitatbilanz",
+        "correctReasoning": "Sieben Malonyl-CoA-Bildungen und sieben Verlängerungszyklen erklären diese Bilanz.",
+        "wrongAnswerExplanations": {
+          "A": "Die Reduktionsreaktionen verbrauchen NADPH und bilden kein NADH.",
+          "B": "Die Synthese verbraucht Energie und Reduktionsäquivalente.",
+          "C": "ATP- und NADPH-Anteile sind gegenüber der dargestellten Bilanz vertauscht.",
+          "D": "Die vorgeschaltete Bildung von Malonyl-CoA benötigt ATP."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q07",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Wie gelangen mitochondriale Acetyl-Einheiten für die Fettsäuresynthese in das Zytosol?",
+      "options": [
+        {
+          "text": "Als unverändertes Acetyl-CoA durch freie Diffusion.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Als Citrat, aus dem im Zytosol wieder Acetyl-CoA freigesetzt wird.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Durch Bildung von Malonyl-CoA in der Matrix und dessen direkte Nutzung durch die dortige Synthase.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ausschliesslich als Oxalacetat ohne weitere Reaktion.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Über denselben Carnitinweg wie langkettige Acylreste ausschliesslich nach aussen.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die innere Mitochondrienmembran ist dafür nicht frei permeabel. B: Acetyl-CoA selbst passiert die innere Mitochondrienmembran nicht frei. C: ACC und die besprochene Fettsäuresynthese liegen im zytosolischen Weg. D: Oxalacetat allein trägt nicht die exportierte Acetylgruppe. E: Der besprochene Export der Acetyl-Einheiten nutzt Citrat. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 11.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Citrat-Shuttle"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Citrat-Shuttle"
+      ],
+      "questionGoal": "Citrat-Shuttle",
+      "structuredExplanation": {
+        "coreIdea": "Citrat-Shuttle",
+        "correctReasoning": "Acetyl-CoA selbst passiert die innere Mitochondrienmembran nicht frei.",
+        "wrongAnswerExplanations": {
+          "A": "Die innere Mitochondrienmembran ist dafür nicht frei permeabel.",
+          "C": "ACC und die besprochene Fettsäuresynthese liegen im zytosolischen Weg.",
+          "D": "Oxalacetat allein trägt nicht die exportierte Acetylgruppe.",
+          "E": "Der besprochene Export der Acetyl-Einheiten nutzt Citrat."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q08",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "In einer Zelle ist der Energiestatus niedrig und die AMP-aktivierte Kinase aktiv. Welche Wirkung passt zur Regulation der Fettsäuresynthese?",
+      "options": [
+        {
+          "text": "ACC wird durch Phosphorylierung gehemmt und die energieaufwendige Synthese gedrosselt.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "NADPH wird durch die Hemmung der ACC direkt zu NADH umgewandelt.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Malonyl-CoA muss unabhängig von der ACC-Aktivität stark zunehmen.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "ACC wird durch diese Phosphorylierung maximal aktiviert.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Die Fettsäuresynthase ersetzt die gehemmte ACC durch eine eigene Biotincarboxylierung.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die Zelle begrenzt unter Energiemangel den anabolen Weg. B: Die ACC-Reaktion ist keine solche Redoxumwandlung. C: ACC stellt Malonyl-CoA bereit; ihre Hemmung begrenzt dessen Bildung. D: Die phosphorylierte Form ist im besprochenen Modell weniger aktiv. E: Die Malonyl-CoA-Bildung benötigt das zusätzliche Enzym ACC. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Energiemangel und ACC"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Energiemangel und ACC"
+      ],
+      "questionGoal": "Energiemangel und ACC",
+      "structuredExplanation": {
+        "coreIdea": "Energiemangel und ACC",
+        "correctReasoning": "Die Zelle begrenzt unter Energiemangel den anabolen Weg.",
+        "wrongAnswerExplanations": {
+          "B": "Die ACC-Reaktion ist keine solche Redoxumwandlung.",
+          "C": "ACC stellt Malonyl-CoA bereit; ihre Hemmung begrenzt dessen Bildung.",
+          "D": "Die phosphorylierte Form ist im besprochenen Modell weniger aktiv.",
+          "E": "Die Malonyl-CoA-Bildung benötigt das zusätzliche Enzym ACC."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q09",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Wie verhindert ein hoher Malonyl-CoA-Spiegel eine gleichzeitige starke Oxidation frisch synthetisierter langkettiger Fettsäuren?",
+      "options": [
+        {
+          "text": "Er bindet irreversibel an die Fettsäuresynthase und verhindert dadurch jeden weiteren Synthesezyklus.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Er aktiviert die Carnitin-Veresterung und beschleunigt damit den mitochondrialen Import.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Er verhindert die Bildung von Citrat, indem er Oxalacetat vollständig abbaut.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Er hemmt die Carnitin-abhängige Einschleusung langkettiger Acylreste in die Mitochondrien.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Er hemmt ausschliesslich die Lipoproteinlipase im Plasma und beendet dadurch jede intrazelluläre β-Oxidation.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Malonyl-CoA ist ein Synthesesubstrat; der beschriebene Gegenschalter betrifft CPT1. B: Dies wäre der gegenteilige Effekt. C: Der besprochene Gegenschalter betrifft den Carnitinweg. D: Die Hemmung von CPT I vermindert die Bereitstellung für die mitochondriale β-Oxidation. E: Der betreffende Regulationspunkt liegt am mitochondrialen Import langkettiger Acylreste. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Malonyl-CoA als Gegensignal"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Malonyl-CoA als Gegensignal"
+      ],
+      "questionGoal": "Malonyl-CoA als Gegensignal",
+      "structuredExplanation": {
+        "coreIdea": "Malonyl-CoA als Gegensignal",
+        "correctReasoning": "Die Hemmung von CPT I vermindert die Bereitstellung für die mitochondriale β-Oxidation.",
+        "wrongAnswerExplanations": {
+          "A": "Malonyl-CoA ist ein Synthesesubstrat; der beschriebene Gegenschalter betrifft CPT1.",
+          "B": "Dies wäre der gegenteilige Effekt.",
+          "C": "Der besprochene Gegenschalter betrifft den Carnitinweg.",
+          "E": "Der betreffende Regulationspunkt liegt am mitochondrialen Import langkettiger Acylreste."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q10",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welches Paar muss der Mensch als Vorstufen der beiden besprochenen PUFA-Familien mit der Nahrung erhalten?",
+      "options": [
+        {
+          "text": "Linolsäure und α-Linolensäure.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Palmitinsäure und Stearinsäure.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Arachidonsäure und Cholesterin.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ölsäure und Palmitinsäure.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Linolsäure und Stearinsäure.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Sie liefern die Ausgangspunkte der ω-6- beziehungsweise ω-3-Reihe. B: Beide gesättigten Fettsäuren können selbst synthetisiert werden. C: Cholesterin ist keine Fettsäure; Arachidonsäure kann aus Linolsäure entstehen. D: Diese sind nicht das essentielle Vorstufenpaar. E: Linolsäure ist essentiell, Stearinsäure ersetzt jedoch nicht α-Linolensäure. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 12–13.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Essentielle Fettsäuren"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Essentielle Fettsäuren"
+      ],
+      "questionGoal": "Essentielle Fettsäuren",
+      "structuredExplanation": {
+        "coreIdea": "Essentielle Fettsäuren",
+        "correctReasoning": "Sie liefern die Ausgangspunkte der ω-6- beziehungsweise ω-3-Reihe.",
+        "wrongAnswerExplanations": {
+          "B": "Beide gesättigten Fettsäuren können selbst synthetisiert werden.",
+          "C": "Cholesterin ist keine Fettsäure; Arachidonsäure kann aus Linolsäure entstehen.",
+          "D": "Diese sind nicht das essentielle Vorstufenpaar.",
+          "E": "Linolsäure ist essentiell, Stearinsäure ersetzt jedoch nicht α-Linolensäure."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q11",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welche Veränderung überführt Phosphatidat unmittelbar in Diacylglycerin?",
+      "options": [
+        {
+          "text": "Anheften einer Glukose an die Phosphatgruppe.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Abspaltung beider Acylreste.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Abspaltung der Phosphatgruppe.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Anheften eines dritten Acylrests bei unverändertem Phosphat.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Ersetzen des Glyceringerüsts durch Serin.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies ist nicht die dargestellte Reaktion. B: Damit würde kein Diacylglycerin verbleiben. C: Die beiden Acylreste bleiben am Glyceringerüst erhalten. D: Der Schritt zu DAG ist eine Dephosphorylierung. E: Das gehört nicht zur direkten Phosphatidat-DAG-Umwandlung. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 15–16.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Phosphatidat zu DAG"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Phosphatidat zu DAG"
+      ],
+      "questionGoal": "Phosphatidat zu DAG",
+      "structuredExplanation": {
+        "coreIdea": "Phosphatidat zu DAG",
+        "correctReasoning": "Die beiden Acylreste bleiben am Glyceringerüst erhalten.",
+        "wrongAnswerExplanations": {
+          "A": "Dies ist nicht die dargestellte Reaktion.",
+          "B": "Damit würde kein Diacylglycerin verbleiben.",
+          "D": "Der Schritt zu DAG ist eine Dephosphorylierung.",
+          "E": "Das gehört nicht zur direkten Phosphatidat-DAG-Umwandlung."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q12",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Welchen frühen Schritt der Cholesterinbiosynthese katalysiert die HMG-CoA-Reduktase?",
+      "options": [
+        {
+          "text": "Bildung von Cholesterinester aus Cholesterin.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Bildung von Gallensäuren durch 7α-Hydroxylierung.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Bildung von Mevalonat aus HMG-CoA.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Bildung von Ketonkörpern durch Spaltung von HMG-CoA.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Bildung von Malonyl-CoA aus Acetyl-CoA.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Hier ist ACAT beteiligt. B: Das katalysiert ein anderes Enzym des Cholesterinabbaus. C: Dieser Schritt ist ein zentraler Regulationspunkt des Synthesewegs. D: Die Ketogenese ist ein anderer, mitochondrialer Weg. E: Dies ist die Aufgabe der ACC. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 23–24.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "HMG-CoA-Reduktase"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "HMG-CoA-Reduktase"
+      ],
+      "questionGoal": "HMG-CoA-Reduktase",
+      "structuredExplanation": {
+        "coreIdea": "HMG-CoA-Reduktase",
+        "correctReasoning": "Dieser Schritt ist ein zentraler Regulationspunkt des Synthesewegs.",
+        "wrongAnswerExplanations": {
+          "A": "Hier ist ACAT beteiligt.",
+          "B": "Das katalysiert ein anderes Enzym des Cholesterinabbaus.",
+          "D": "Die Ketogenese ist ein anderer, mitochondrialer Weg.",
+          "E": "Dies ist die Aufgabe der ACC."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q13",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zur Fettsäuresynthase.",
+      "options": [
+        {
+          "text": "Die Kette wird pro Zyklus netto um drei Kohlenstoffatome verlängert.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Auf die Kondensation folgen im dargestellten Zyklus zwei Oxidationen mit Bildung von NADH.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die wachsenden Acylreste bleiben während der Verlängerungszyklen kovalent gebunden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Mehrere katalytische Aktivitäten sind in einem multifunktionellen Protein organisiert.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Netto werden zwei C-Atome eingebaut. B: Es folgen Reduktion, Dehydratisierung und Reduktion unter NADPH-Verbrauch. C: ACP und weitere SH-Bindungsstellen ermöglichen den Reaktionsablauf. D: Die menschliche Synthase bildet einen dimeren Komplex. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 4,6–9.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Fettsäuresynthase-Zyklus"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Fettsäuresynthase-Zyklus"
+      ],
+      "questionGoal": "Fettsäuresynthase-Zyklus",
+      "structuredExplanation": {
+        "coreIdea": "Fettsäuresynthase-Zyklus",
+        "correctReasoning": "ACP und weitere SH-Bindungsstellen ermöglichen den Reaktionsablauf. Die menschliche Synthase bildet einen dimeren Komplex.",
+        "wrongAnswerExplanations": {
+          "A": "Netto werden zwei C-Atome eingebaut.",
+          "B": "Es folgen Reduktion, Dehydratisierung und Reduktion unter NADPH-Verbrauch.",
+          "C": "ACP und weitere SH-Bindungsstellen ermöglichen den Reaktionsablauf.",
+          "D": "Die menschliche Synthase bildet einen dimeren Komplex."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q14",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zur Versorgung und Regulation der Fettsäuresynthese.",
+      "options": [
+        {
+          "text": "Citrat kann die Aktivität der ACC fördern.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Das zytosolische Malatenzym kann zur NADPH-Bereitstellung beitragen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die Bereitstellung cytosolischer Acetyl-Einheiten über den Citratweg kostet Energie.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Dephosphorylierung der ACC ist im besprochenen Modell ihre inaktivierende Formänderung.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Es verbindet ein verfügbares Kohlenstoffangebot mit der Syntheseregulation. B: Die oxidative Decarboxylierung von Malat ist mit NADP⁺-Reduktion gekoppelt. C: Unter anderem die ATP-Citrat-Lyase benötigt ATP. D: Dephosphorylierung begünstigt die aktivere Form. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 10–11.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Synthese regulieren und versorgen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Synthese regulieren und versorgen"
+      ],
+      "questionGoal": "Synthese regulieren und versorgen",
+      "structuredExplanation": {
+        "coreIdea": "Synthese regulieren und versorgen",
+        "correctReasoning": "Es verbindet ein verfügbares Kohlenstoffangebot mit der Syntheseregulation. Die oxidative Decarboxylierung von Malat ist mit NADP⁺-Reduktion gekoppelt. Unter anderem die ATP-Citrat-Lyase benötigt ATP.",
+        "wrongAnswerExplanations": {
+          "A": "Es verbindet ein verfügbares Kohlenstoffangebot mit der Syntheseregulation.",
+          "B": "Die oxidative Decarboxylierung von Malat ist mit NADP⁺-Reduktion gekoppelt.",
+          "C": "Unter anderem die ATP-Citrat-Lyase benötigt ATP.",
+          "D": "Dephosphorylierung begünstigt die aktivere Form."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q15",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zu mehrfach ungesättigten Fettsäuren.",
+      "options": [
+        {
+          "text": "Essentielle Vorstufen können durch weitere Elongation und Desaturierung umgebaut werden.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die Bezeichnung Δ zählt die Doppelbindungsposition vom Methylende aus.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Linolsäure gehört zur ω-6-Reihe.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "α-Linolensäure ist der typische Ausgangspunkt der ω-6-Reihe.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die fehlende Neusynthese der Vorstufen schliesst solche Umbauten nicht aus. B: Δ zählt vom Carboxylende aus. C: Die Einteilung zählt vom Methylende der Fettsäure. D: Sie ist eine ω-3-Fettsäure. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 12–13.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "PUFA-Familien"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "PUFA-Familien"
+      ],
+      "questionGoal": "PUFA-Familien",
+      "structuredExplanation": {
+        "coreIdea": "PUFA-Familien",
+        "correctReasoning": "Die fehlende Neusynthese der Vorstufen schliesst solche Umbauten nicht aus. Die Einteilung zählt vom Methylende der Fettsäure.",
+        "wrongAnswerExplanations": {
+          "A": "Die fehlende Neusynthese der Vorstufen schliesst solche Umbauten nicht aus.",
+          "B": "Δ zählt vom Carboxylende aus.",
+          "C": "Die Einteilung zählt vom Methylende der Fettsäure.",
+          "D": "Sie ist eine ω-3-Fettsäure."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q16",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zu Arachidonsäure und ihren Derivaten.",
+      "options": [
+        {
+          "text": "Die Thromboxanbildung bleibt von einer COX-Hemmung grundsätzlich unbeeinflusst.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Arachidonsäure ist eine Vorstufe von Prostaglandinen und Thromboxanen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Arachidonsäure gehört als C20:4-Fettsäure zur ω-3-Reihe.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Acetylsalicylsäure hemmt die Cyclooxygenase irreversibel.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Auch der Thromboxanweg ist COX-abhängig. B: Diese gehören zu den lokal wirkenden Lipidmediatoren. C: Sie ist C20:4, gehört aber zur ω-6-Reihe. D: Damit wird die Bildung bestimmter Arachidonsäurederivate vermindert. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 13–14.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Arachidonsäure und COX"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Arachidonsäure und COX"
+      ],
+      "questionGoal": "Arachidonsäure und COX",
+      "structuredExplanation": {
+        "coreIdea": "Arachidonsäure und COX",
+        "correctReasoning": "Diese gehören zu den lokal wirkenden Lipidmediatoren. Damit wird die Bildung bestimmter Arachidonsäurederivate vermindert.",
+        "wrongAnswerExplanations": {
+          "A": "Auch der Thromboxanweg ist COX-abhängig.",
+          "B": "Diese gehören zu den lokal wirkenden Lipidmediatoren.",
+          "C": "Sie ist C20:4, gehört aber zur ω-6-Reihe.",
+          "D": "Damit wird die Bildung bestimmter Arachidonsäurederivate vermindert."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q17",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zum Aufbau von Glycerolipiden.",
+      "options": [
+        {
+          "text": "Glycerin-3-phosphat kann aus dem Kohlenhydratstoffwechsel bereitgestellt werden.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "DAG kann als Vorstufe für Triacylglycerine und bestimmte Phospholipide dienen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Triacylglycerine besitzen wie Phosphatidylcholin eine Phosphatkopfgruppe.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Aus Phosphatidat entstehen Glycerophospholipide, aber keine Triacylglycerine.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Der Weg verknüpft Kohlenhydrat- und Lipidstoffwechsel. B: Die weitere Reaktion entscheidet über den jeweiligen Weg. C: Triacylglycerine enthalten drei veresterte Fettsäuren und keine Phosphatkopfgruppe. D: Phosphatidat ist auch über DAG mit der Triacylglycerinsynthese verbunden. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 15–18.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Glycerolipidsynthese"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Glycerolipidsynthese"
+      ],
+      "questionGoal": "Glycerolipidsynthese",
+      "structuredExplanation": {
+        "coreIdea": "Glycerolipidsynthese",
+        "correctReasoning": "Der Weg verknüpft Kohlenhydrat- und Lipidstoffwechsel. Die weitere Reaktion entscheidet über den jeweiligen Weg.",
+        "wrongAnswerExplanations": {
+          "A": "Der Weg verknüpft Kohlenhydrat- und Lipidstoffwechsel.",
+          "B": "Die weitere Reaktion entscheidet über den jeweiligen Weg.",
+          "C": "Triacylglycerine enthalten drei veresterte Fettsäuren und keine Phosphatkopfgruppe.",
+          "D": "Phosphatidat ist auch über DAG mit der Triacylglycerinsynthese verbunden."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q18",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zu Sphingolipiden.",
+      "options": [
+        {
+          "text": "Defekte lysosomaler Abbauenzyme können zur Speicherung bestimmter Sphingolipide führen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Alle Sphingolipide beruhen wie Triacylglycerine auf einem Glyceringerüst mit drei Esterbindungen.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Serin und Palmitoyl-CoA tragen zum Aufbau des Sphingolipidgrundgerüsts bei.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Zuckerhaltige Ganglioside und Sphingomyelin besitzen grundsätzlich dasselbe unveränderte Kopfgruppenmolekül.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die fehlende Abbauleistung begünstigt ihre Akkumulation. B: Das Sphingolipidgerüst beruht auf einer langkettigen Sphingoidbase. C: Damit ist die Synthese auch mit dem Aminosäurestoffwechsel verbunden. D: Die Kopfgruppen unterscheiden sich; Ganglioside tragen komplexe Zuckergruppen. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 19–20.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Sphingolipide und Abbau"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Sphingolipide und Abbau"
+      ],
+      "questionGoal": "Sphingolipide und Abbau",
+      "structuredExplanation": {
+        "coreIdea": "Sphingolipide und Abbau",
+        "correctReasoning": "Die fehlende Abbauleistung begünstigt ihre Akkumulation. Damit ist die Synthese auch mit dem Aminosäurestoffwechsel verbunden.",
+        "wrongAnswerExplanations": {
+          "A": "Die fehlende Abbauleistung begünstigt ihre Akkumulation.",
+          "B": "Das Sphingolipidgerüst beruht auf einer langkettigen Sphingoidbase.",
+          "C": "Damit ist die Synthese auch mit dem Aminosäurestoffwechsel verbunden.",
+          "D": "Die Kopfgruppen unterscheiden sich; Ganglioside tragen komplexe Zuckergruppen."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_kv26_q19",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Beurteile die Aussagen zu Cholesterinbiosynthese und verwandten Wegen.",
+      "options": [
+        {
+          "text": "Die ersten Schritte der Cholesterinbiosynthese gehören zur mitochondrialen Ketonkörperproduktion und sind damit identisch lokalisiert.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Zwischenprodukte des Wegs liefern auch Bausteine für Ubichinon und Dolichol.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die Kohlenstoffatome des Cholesterins stammen letztlich aus Acetyl-CoA.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Prenylreste haben definitionsgemäss keine Beziehung zur Membranverankerung von Proteinen.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Ähnliche Zwischenprodukte bedeuten keine identischen Kompartimente. B: Der Weg dient mehr als der alleinigen Cholesterinbildung. C: Dies ist ein zentrales Vorlesungsprinzip. D: Prenylierung kann Proteine an Membranen verankern. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 21–23.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Cholesterin und Isoprenoide"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Cholesterin und Isoprenoide"
+      ],
+      "questionGoal": "Cholesterin und Isoprenoide",
+      "structuredExplanation": {
+        "coreIdea": "Cholesterin und Isoprenoide",
+        "correctReasoning": "Der Weg dient mehr als der alleinigen Cholesterinbildung. Dies ist ein zentrales Vorlesungsprinzip.",
+        "wrongAnswerExplanations": {
+          "A": "Ähnliche Zwischenprodukte bedeuten keine identischen Kompartimente.",
+          "B": "Der Weg dient mehr als der alleinigen Cholesterinbildung.",
+          "C": "Dies ist ein zentrales Vorlesungsprinzip.",
+          "D": "Prenylierung kann Proteine an Membranen verankern."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_kv26_q20",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV26",
+      "stem": "Eine Zelle besitzt viel verfügbares Cholesterin. Beurteile die beschriebenen Anpassungen.",
+      "options": [
+        {
+          "text": "Die LDL-Rezeptor-Synthese muss als Rückkopplung stark zunehmen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Cholesterinester sind die für den direkten Membraneinbau verwendete Form.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Der Abbau der HMG-CoA-Reduktase kann gefördert werden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die HMG-CoA-Reduktase wird nur durch kurzfristige Phosphorylierung reguliert.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Eine cholesterinreiche Zelle begrenzt typischerweise die weitere LDL-Aufnahme. B: Membranen enthalten freies Cholesterin; Ester dienen insbesondere der Speicherung und dem Transport. C: Dadurch wird die körpereigene Synthesekapazität begrenzt. D: Zusätzlich werden ihre Synthese und ihr Abbau reguliert. Quelle: Stoffwechsel Lipide, Kukulski, HS2026; PDF-S. 24.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV26",
+        "Cholesterinüberschuss in der Zelle"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Cholesterinüberschuss in der Zelle"
+      ],
+      "questionGoal": "Cholesterinüberschuss in der Zelle",
+      "structuredExplanation": {
+        "coreIdea": "Cholesterinüberschuss in der Zelle",
+        "correctReasoning": "Dadurch wird die körpereigene Synthesekapazität begrenzt.",
+        "wrongAnswerExplanations": {
+          "A": "Eine cholesterinreiche Zelle begrenzt typischerweise die weitere LDL-Aufnahme.",
+          "B": "Membranen enthalten freies Cholesterin; Ester dienen insbesondere der Speicherung und dem Transport.",
+          "C": "Dadurch wird die körpereigene Synthesekapazität begrenzt.",
+          "D": "Zusätzlich werden ihre Synthese und ihr Abbau reguliert."
+        }
+      },
+      "reviewedQualityFlags": []
+    }
+  ]
+}

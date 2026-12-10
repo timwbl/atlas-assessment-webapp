@@ -1,0 +1,1351 @@
+{
+  "id": "assessment_j2_block2_sv31_20261210",
+  "lectureCode": "SV31",
+  "title": "Computertomografie des Abdomens",
+  "block": "J2 Block 2",
+  "subject": "Radiologie",
+  "active": true,
+  "sourceSummary": "SV31 Demo CT Abdomen, Hoppe, HS2026; Universität Bern, HS2026. 20 neu formulierte Übungsfragen anhand der Lernziele und Vorlesungsinhalte. Alle 59 PDF-Seiten textlich beziehungsweise bildlich und die vollständige Aufnahme ausgewertet. Drei visuell geprüfte Originalbilder mit Lernpfeilen. Keine starre eGFR-Grenze, keine allgemeine Hydrierungs- oder Prämedikationsanweisung und keine Gleichsetzung von Verkalkung mit Gutartigkeit übernommen. Fensterwechsel von erneuter zeitlicher Akquisition abgegrenzt; Aussagen beziehen sich auf die demonstrierte konventionelle CT. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
+  "learningObjectives": [
+    {
+      "id": "lo1",
+      "text": "Röntgenprinzip, Volumenakquisition und Grundzüge der Untersuchungsdurchführung erklären."
+    },
+    {
+      "id": "lo2",
+      "text": "Hounsfieldwerte und Fenstertechnik für die Darstellung verschiedener Gewebe nutzen."
+    },
+    {
+      "id": "lo3",
+      "text": "Kontrastmittelgabe, Enhancement und zeitliche Kontrastierungsphasen unterscheiden."
+    },
+    {
+      "id": "lo4",
+      "text": "Organe und Leitungsstrukturen im axialen Abdomen-CT räumlich zuordnen."
+    },
+    {
+      "id": "lo5",
+      "text": "Multiplanare und dreidimensionale Nachverarbeitung vom erneuten Scannen unterscheiden."
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2_b2_sv31_q01",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welche physikalische Information liegt der Rekonstruktion eines CT-Bildes zugrunde?",
+      "options": [
+        {
+          "text": "Die ausschliessliche Messung der Körperoberflächentemperatur.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die Laufzeit reflektierter Schallwellen zwischen Schallkopf und Organ.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die spontanen elektrischen Aktionspotentiale der abgebildeten Organe.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die Abschwächung von Röntgenstrahlung beim Durchtritt durch den Körper aus verschiedenen Richtungen.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Die Rückkehr von Protonenspins nach Hochfrequenzanregung im Magnetfeld.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies erzeugt keinen CT-Volumendatensatz. B: Das ist das Grundprinzip der Sonografie. C: Diese werden bei der CT nicht als Bildsignal gemessen. D: Röhre und Detektorsystem liefern Projektionsdaten für die Schnittbildberechnung. E: Dies gehört zur Magnetresonanztomografie. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 4.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Messprinzip der CT"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Messprinzip der CT"
+      ],
+      "questionGoal": "Messprinzip der CT",
+      "structuredExplanation": {
+        "coreIdea": "Messprinzip der CT",
+        "correctReasoning": "Röhre und Detektorsystem liefern Projektionsdaten für die Schnittbildberechnung.",
+        "wrongAnswerExplanations": {
+          "A": "Dies erzeugt keinen CT-Volumendatensatz.",
+          "B": "Das ist das Grundprinzip der Sonografie.",
+          "C": "Diese werden bei der CT nicht als Bildsignal gemessen.",
+          "E": "Dies gehört zur Magnetresonanztomografie."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q02",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Was kennzeichnet die Spiral-CT gegenüber einer schrittweisen Einzelschichtakquisition?",
+      "options": [
+        {
+          "text": "Erfassung nur einer zweidimensionalen Summationsprojektion ohne Schnittbildrekonstruktion.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Rotation nur bei stillstehendem Tisch mit einer Pause vor jedem neuen Tischschritt.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Kontinuierliche Rotation bei gleichzeitigem Tischvorschub ermöglicht eine Volumenakquisition.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Kontinuierlicher Tischvorschub bei vollständig unbewegter Röntgenröhre und nur einem festen Projektionswinkel.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Ausschliessliche Änderung der CT-Fensterbreite an einem alten Einzelschichtbild.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die CT erfasst Daten zur Volumen- und Schnittbildrekonstruktion. B: Dies beschreibt gerade nicht die kontinuierliche Spiralakquisition. C: Die Daten können für Schnittbilder und weitere Rekonstruktionen genutzt werden. D: Die Rotation liefert die benötigten Projektionen aus verschiedenen Richtungen. E: Spiral-CT bezeichnet eine Akquisitionstechnik und keinen blossen Darstellungswechsel. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 5.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Spiral-CT"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Spiral-CT"
+      ],
+      "questionGoal": "Spiral-CT",
+      "structuredExplanation": {
+        "coreIdea": "Spiral-CT",
+        "correctReasoning": "Die Daten können für Schnittbilder und weitere Rekonstruktionen genutzt werden.",
+        "wrongAnswerExplanations": {
+          "A": "Die CT erfasst Daten zur Volumen- und Schnittbildrekonstruktion.",
+          "B": "Dies beschreibt gerade nicht die kontinuierliche Spiralakquisition.",
+          "D": "Die Rotation liefert die benötigten Projektionen aus verschiedenen Richtungen.",
+          "E": "Spiral-CT bezeichnet eine Akquisitionstechnik und keinen blossen Darstellungswechsel."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q03",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welchem Material ist auf der Hounsfieldskala definitionsgemäss der Wert 0 HU zugeordnet?",
+      "options": [
+        {
+          "text": "Kortikaler Knochen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Subkutanes Fett.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Luft.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Intravenöses unverdünntes Jodkontrastmittel.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Wasser.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dieser besitzt hohe positive CT-Werte. B: Fett liegt typischerweise unter 0 HU. C: Luft bildet ungefähr den Referenzbereich von −1000 HU. D: Dieses hat deutlich höhere Abschwächungswerte als Wasser. E: Luft liegt ungefähr bei −1000 HU; Fett hat typischerweise negative Werte. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 6.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Hounsfield-Referenz"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Hounsfield-Referenz"
+      ],
+      "questionGoal": "Hounsfield-Referenz",
+      "structuredExplanation": {
+        "coreIdea": "Hounsfield-Referenz",
+        "correctReasoning": "Luft liegt ungefähr bei −1000 HU; Fett hat typischerweise negative Werte.",
+        "wrongAnswerExplanations": {
+          "A": "Dieser besitzt hohe positive CT-Werte.",
+          "B": "Fett liegt typischerweise unter 0 HU.",
+          "C": "Luft bildet ungefähr den Referenzbereich von −1000 HU.",
+          "D": "Dieses hat deutlich höhere Abschwächungswerte als Wasser."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q04",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Eine Region in einer CT-Aufnahme weist ungefähr −930 HU auf. Welche Materialzuordnung passt am besten?",
+      "options": [
+        {
+          "text": "Gas beziehungsweise Luft.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Verkalktes Knochengewebe.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Kontrastiertes Leberparenchym.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Einfacher wässriger Inhalt.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Frisches Blut.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Der Wert liegt nahe der Luftreferenz von −1000 HU. B: Dieses besitzt hohe positive Werte. C: Dieses liegt im positiven Bereich. D: Dieser liegt eher nahe 0 HU. E: Blut hat typischerweise positive Werte und liegt nicht nahe der Luftreferenz. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 6,9.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Densitometrie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Densitometrie"
+      ],
+      "questionGoal": "Densitometrie",
+      "structuredExplanation": {
+        "coreIdea": "Densitometrie",
+        "correctReasoning": "Der Wert liegt nahe der Luftreferenz von −1000 HU.",
+        "wrongAnswerExplanations": {
+          "B": "Dieses besitzt hohe positive Werte.",
+          "C": "Dieses liegt im positiven Bereich.",
+          "D": "Dieser liegt eher nahe 0 HU.",
+          "E": "Blut hat typischerweise positive Werte und liegt nicht nahe der Luftreferenz."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q05",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Was bewirkt bei unverändertem Fensterzentrum eine schmalere CT-Fensterbreite?",
+      "options": [
+        {
+          "text": "Die Patientin erhält automatisch eine zusätzliche Röntgendosis.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die gemessenen HU-Werte im gespeicherten Datensatz werden biologisch verändert.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein kleinerer HU-Bereich wird auf die verfügbaren Graustufen verteilt.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Alle Gewebe erscheinen gleichzeitig mit grösserem darstellbarem HU-Umfang.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Die Akquisition wechselt rückwirkend von einer venösen in eine arterielle Phase.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Reine Fensteränderung am vorhandenen Datensatz benötigt keine neue Aufnahme. B: Fensterung verändert die Darstellung, nicht das Gewebe oder seine ursprünglichen Messwerte. C: Kleine Unterschiede innerhalb dieses Bereichs werden kontrastreicher; Werte ausserhalb können sättigen. D: Eine kleinere Breite begrenzt gerade den gleichzeitig differenzierbaren Bereich. E: Die zeitliche Phase wird durch den Aufnahmezeitpunkt bestimmt. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 7–8.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Fensterbreite"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Fensterbreite"
+      ],
+      "questionGoal": "Fensterbreite",
+      "structuredExplanation": {
+        "coreIdea": "Fensterbreite",
+        "correctReasoning": "Kleine Unterschiede innerhalb dieses Bereichs werden kontrastreicher; Werte ausserhalb können sättigen.",
+        "wrongAnswerExplanations": {
+          "A": "Reine Fensteränderung am vorhandenen Datensatz benötigt keine neue Aufnahme.",
+          "B": "Fensterung verändert die Darstellung, nicht das Gewebe oder seine ursprünglichen Messwerte.",
+          "D": "Eine kleinere Breite begrenzt gerade den gleichzeitig differenzierbaren Bereich.",
+          "E": "Die zeitliche Phase wird durch den Aufnahmezeitpunkt bestimmt."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q06",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Warum kann eine native Vergleichsaufnahme bei einer gezielten Frage nach Kontrastmittelaufnahme hilfreich sein?",
+      "options": [
+        {
+          "text": "Sie beweist für jede helle Struktur automatisch deren Gutartigkeit.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Sie ist bei jedem CT-Protokoll ohne zusätzliche Exposition automatisch enthalten.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Sie ersetzt bei jeder Fragestellung sämtliche kontrastverstärkten Aufnahmen.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Sie zeigt, ob eine hohe Abschwächung schon vor der Kontrastmittelgabe bestand.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Sie wird aus jeder venösen Standardaufnahme durch eine blosse Fensteränderung identisch wiederhergestellt.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Vorbestehende Hyperdensität ist allein kein allgemeiner Gutartigkeitsbeweis. B: Eine echte zusätzliche native Akquisition ist eine weitere Aufnahme. C: Das geeignete Protokoll hängt von der Fragestellung ab. D: So lässt sich eine vorbestehende Hyperdensität von neuem Enhancement besser unterscheiden. E: Fensterung entfernt das bereits vorhandene Kontrastmittel nicht. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 3,10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Enhancement prüfen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Enhancement prüfen"
+      ],
+      "questionGoal": "Enhancement prüfen",
+      "structuredExplanation": {
+        "coreIdea": "Enhancement prüfen",
+        "correctReasoning": "So lässt sich eine vorbestehende Hyperdensität von neuem Enhancement besser unterscheiden.",
+        "wrongAnswerExplanations": {
+          "A": "Vorbestehende Hyperdensität ist allein kein allgemeiner Gutartigkeitsbeweis.",
+          "B": "Eine echte zusätzliche native Akquisition ist eine weitere Aufnahme.",
+          "C": "Das geeignete Protokoll hängt von der Fragestellung ab.",
+          "E": "Fensterung entfernt das bereits vorhandene Kontrastmittel nicht."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q07",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welchen Zweck kann orales Kontrastmittel im Abdomen-CT erfüllen, auch wenn primär nach vergrösserten Lymphknoten gesucht wird?",
+      "options": [
+        {
+          "text": "Eine gleichzeitige arterielle Kontrastierung aller Bauchgefässe garantieren.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Sichere Unterscheidung reaktiver und maligner Lymphknoten allein anhand ihrer Histologie im CT.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Darmlumina besser abgrenzen und von benachbarten Weichteilstrukturen unterscheiden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Ausschliessliche Kontrastierung des Nierenparenchyms in der arteriellen Phase.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Vermeidung jeder intravenösen Gabe unabhängig von der klinischen Frage.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dafür wird üblicherweise intravenöses Kontrastmittel zeitgerecht verwendet. B: Die Bildgebung liefert keine solche histologische Garantie. C: Eine kontrastierte Darmschlinge lässt sich leichter als Darm verfolgen. D: Für die zeitgerechte Gefäss-/Organperfusion ist die intravenöse Gabe massgeblich. E: Orale und intravenöse Kontrastierung erfüllen unterschiedliche Aufgaben. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 3.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Orales Kontrastmittel"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Orales Kontrastmittel"
+      ],
+      "questionGoal": "Orales Kontrastmittel",
+      "structuredExplanation": {
+        "coreIdea": "Orales Kontrastmittel",
+        "correctReasoning": "Eine kontrastierte Darmschlinge lässt sich leichter als Darm verfolgen.",
+        "wrongAnswerExplanations": {
+          "A": "Dafür wird üblicherweise intravenöses Kontrastmittel zeitgerecht verwendet.",
+          "B": "Die Bildgebung liefert keine solche histologische Garantie.",
+          "D": "Für die zeitgerechte Gefäss-/Organperfusion ist die intravenöse Gabe massgeblich.",
+          "E": "Orale und intravenöse Kontrastierung erfüllen unterschiedliche Aufgaben."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q08",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Eine glatt begrenzte Nierenläsion hat nahezu wasserähnliche Abschwächung und zeigt nach i.v.-Kontrastmittel keine messbare Aufnahme. Welche Deutung wird durch diese Kombination am ehesten gestützt?",
+      "options": [
+        {
+          "text": "Ein gasgefüllter Hohlraum mit ungefähr −1000 HU.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein stark vaskularisierter solider Tumor.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Eine Arterie mit identischem Enhancement wie die Aorta.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine einfache flüssigkeitsgefüllte Zyste.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Eine reine Kalkablagerung mit sehr hohem nativem HU-Wert.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Gas besitzt deutlich negativere Werte als Wasser. B: Dieser würde typischerweise kontrastaufnehmende solide Anteile erwarten lassen. C: Das widerspricht der fehlenden Kontrastmittelaufnahme. D: Die Kombination aus Inhalt, Begrenzung und fehlendem Enhancement ist entscheidend. E: Das passt nicht zur wasserähnlichen Abschwächung. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Zystischer Inhalt und Kontrastaufnahme"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Zystischer Inhalt und Kontrastaufnahme"
+      ],
+      "questionGoal": "Zystischer Inhalt und Kontrastaufnahme",
+      "structuredExplanation": {
+        "coreIdea": "Zystischer Inhalt und Kontrastaufnahme",
+        "correctReasoning": "Die Kombination aus Inhalt, Begrenzung und fehlendem Enhancement ist entscheidend.",
+        "wrongAnswerExplanations": {
+          "A": "Gas besitzt deutlich negativere Werte als Wasser.",
+          "B": "Dieser würde typischerweise kontrastaufnehmende solide Anteile erwarten lassen.",
+          "C": "Das widerspricht der fehlenden Kontrastmittelaufnahme.",
+          "E": "Das passt nicht zur wasserähnlichen Abschwächung."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q09",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Nach einer CT-Volumenakquisition sollen zusätzlich koronare und sagittale Ansichten erstellt werden. Was ist dafür bei ausreichend geeigneten Ausgangsdaten erforderlich?",
+      "options": [
+        {
+          "text": "Eine anschliessende Sonografie als zwingende Quelle der sagittalen CT-Daten.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Eine rechnerische Rekonstruktion aus dem vorhandenen Volumendatensatz.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine erneute CT-Akquisition für jede einzelne Ebene.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine neue Akquisition in Bauchlage für koronare Bilder.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine zweite intravenöse Kontrastmitteldosis für jeden sagittalen Schnitt.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: CT-Rekonstruktionen beruhen auf den CT-Volumendaten. B: Es ist für den reinen Ebenenwechsel keine erneute Bestrahlung nötig. C: Die zusätzlichen Ebenen können aus dem Volumen berechnet werden. D: Die Ebene kann rechnerisch gewechselt werden. E: Eine reine Rekonstruktion verändert den Aufnahmezeitpunkt nicht. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 41–51.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Multiplanare Rekonstruktion"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Multiplanare Rekonstruktion"
+      ],
+      "questionGoal": "Multiplanare Rekonstruktion",
+      "structuredExplanation": {
+        "coreIdea": "Multiplanare Rekonstruktion",
+        "correctReasoning": "Es ist für den reinen Ebenenwechsel keine erneute Bestrahlung nötig.",
+        "wrongAnswerExplanations": {
+          "A": "CT-Rekonstruktionen beruhen auf den CT-Volumendaten.",
+          "C": "Die zusätzlichen Ebenen können aus dem Volumen berechnet werden.",
+          "D": "Die Ebene kann rechnerisch gewechselt werden.",
+          "E": "Eine reine Rekonstruktion verändert den Aufnahmezeitpunkt nicht."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q10",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welche Niere zeigt der Pfeil im axialen Bild bei üblicher radiologischer Betrachtung?",
+      "options": [
+        {
+          "text": "Die rechte Niere.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die linke Niere.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die linke Nebenniere.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die Milz.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Die rechte Nebenniere.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die rechte Patientenseite liegt bei dieser Betrachtung links im Bild. B: Die linke Patientenseite erscheint rechts im Bild; die Leber auf der Gegenseite hilft zur Kontrolle. C: Die Nebenniere liegt kraniomedial der Niere und hat eine andere Form. D: Das markierte Organ zeigt das Nierenparenchym mit zentralem Sinus. E: Der Pfeil liegt in einem Nierenquerschnitt und nicht in der Nebenniere. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 20.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Seitenzuordnung im Original-CT"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Seitenzuordnung im Original-CT"
+      ],
+      "questionGoal": "Seitenzuordnung im Original-CT",
+      "structuredExplanation": {
+        "coreIdea": "Seitenzuordnung im Original-CT",
+        "correctReasoning": "Die linke Patientenseite erscheint rechts im Bild; die Leber auf der Gegenseite hilft zur Kontrolle.",
+        "wrongAnswerExplanations": {
+          "A": "Die rechte Patientenseite liegt bei dieser Betrachtung links im Bild.",
+          "C": "Die Nebenniere liegt kraniomedial der Niere und hat eine andere Form.",
+          "D": "Das markierte Organ zeigt das Nierenparenchym mit zentralem Sinus.",
+          "E": "Der Pfeil liegt in einem Nierenquerschnitt und nicht in der Nebenniere."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b2-sv31-10.jpg",
+          "alt": "Axiales Abdomen-CT mit Pfeilmarkierung",
+          "caption": "Universität Bern, Demo CT Abdomen, Originalbild mit vorhandener Lernmarkierung."
+        }
+      ],
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q11",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welcher Muskel ist unmittelbar seitlich des Lendenwirbelkörpers markiert?",
+      "options": [
+        {
+          "text": "M. rectus abdominis.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "M. gluteus maximus.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "M. quadratus lumborum.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "M. obturator internus.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "M. psoas major.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dieser liegt an der vorderen Bauchwand. B: Dieser liegt dorsal im Gesässbereich. C: Dieser liegt weiter dorsal beziehungsweise lateral; markiert ist der Psoas unmittelbar neben dem Wirbelkörper. D: Dieser kleidet weiter kaudal die seitliche Beckenwand aus. E: Er liegt ventrolateral des Wirbelkörpers und zieht zum Becken. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 30.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Muskel im Original-CT"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Muskel im Original-CT"
+      ],
+      "questionGoal": "Muskel im Original-CT",
+      "structuredExplanation": {
+        "coreIdea": "Muskel im Original-CT",
+        "correctReasoning": "Er liegt ventrolateral des Wirbelkörpers und zieht zum Becken.",
+        "wrongAnswerExplanations": {
+          "A": "Dieser liegt an der vorderen Bauchwand.",
+          "B": "Dieser liegt dorsal im Gesässbereich.",
+          "C": "Dieser liegt weiter dorsal beziehungsweise lateral; markiert ist der Psoas unmittelbar neben dem Wirbelkörper.",
+          "D": "Dieser kleidet weiter kaudal die seitliche Beckenwand aus."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b2-sv31-11.jpg",
+          "alt": "Axiales Abdomen-CT mit Pfeilmarkierung",
+          "caption": "Universität Bern, Demo CT Abdomen, Originalbild mit vorhandener Lernmarkierung."
+        }
+      ],
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q12",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Welches gasgefüllte Hohlorgan ist unmittelbar dorsal der Harnblase mit einem Pfeil markiert?",
+      "options": [
+        {
+          "text": "Rektum.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Nierenbecken.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Harnblase.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Duodenum.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Gallenblase.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Seine Lage vor dem Sakrum und hinter der Harnblase stützt die Zuordnung. B: Dieses gehört zur retroperitonealen Niere und liegt nicht an der gezeigten Position. C: Die grössere flüssigkeitsgefüllte Harnblase liegt ventral der Markierung. D: Dieses liegt im Oberbauch. E: Diese liegt an der Unterseite der Leber. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 36.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Hohlorgan im Becken-CT"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Hohlorgan im Becken-CT"
+      ],
+      "questionGoal": "Hohlorgan im Becken-CT",
+      "structuredExplanation": {
+        "coreIdea": "Hohlorgan im Becken-CT",
+        "correctReasoning": "Seine Lage vor dem Sakrum und hinter der Harnblase stützt die Zuordnung.",
+        "wrongAnswerExplanations": {
+          "B": "Dieses gehört zur retroperitonealen Niere und liegt nicht an der gezeigten Position.",
+          "C": "Die grössere flüssigkeitsgefüllte Harnblase liegt ventral der Markierung.",
+          "D": "Dieses liegt im Oberbauch.",
+          "E": "Diese liegt an der Unterseite der Leber."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b2-sv31-12.jpg",
+          "alt": "Axiales Abdomen-CT mit Pfeilmarkierung",
+          "caption": "Universität Bern, Demo CT Abdomen, Originalbild mit vorhandener Lernmarkierung."
+        }
+      ],
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q13",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur Abdomen-CT.",
+      "options": [
+        {
+          "text": "Die CT arbeitet mit ionisierender Röntgenstrahlung.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Sie kann in kurzer Zeit grössere Körperregionen darstellen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Vor einer geplanten intravenösen Kontrastmittelgabe sind relevante Vorerkrankungen und frühere Reaktionen zu erheben.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Eine eingeschränkte Nierenfunktion ist für die Wahl des Untersuchungsprotokolls grundsätzlich bedeutungslos.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Dies unterscheidet sie physikalisch von der Sonografie. B: Dies ist unter anderem bei Notfallfragestellungen nützlich. C: Die Vorbereitung gehört zur verantwortlichen Durchführung. D: Sie kann für die individuelle Abwägung und Vorbereitung relevant sein. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 3–4.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Durchführung und Voraussetzungen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Durchführung und Voraussetzungen"
+      ],
+      "questionGoal": "Durchführung und Voraussetzungen",
+      "structuredExplanation": {
+        "coreIdea": "Durchführung und Voraussetzungen",
+        "correctReasoning": "Dies unterscheidet sie physikalisch von der Sonografie. Dies ist unter anderem bei Notfallfragestellungen nützlich. Die Vorbereitung gehört zur verantwortlichen Durchführung.",
+        "wrongAnswerExplanations": {
+          "A": "Dies unterscheidet sie physikalisch von der Sonografie.",
+          "B": "Dies ist unter anderem bei Notfallfragestellungen nützlich.",
+          "C": "Die Vorbereitung gehört zur verantwortlichen Durchführung.",
+          "D": "Sie kann für die individuelle Abwägung und Vorbereitung relevant sein."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q14",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zu CT-Werten und Fensterung.",
+      "options": [
+        {
+          "text": "Ein Lungenfenster ist im Abdomen grundsätzlich nutzlos, weil es dort kein Gas geben kann.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Eine Änderung des Fensters verändert den gespeicherten Aufnahmezeitpunkt.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein Weichteilfenster ist grundsätzlich die beste Wahl zur feinen Beurteilung der Knochentrabekel.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Fett liegt typischerweise im negativen HU-Bereich.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Auch extra- oder intraluminales Gas kann damit besser dargestellt werden. B: Sie verändert nur die Grauwertzuordnung bei der Darstellung. C: Ein angepasstes Knochenfenster verbessert deren Differenzierung. D: Seine Röntgenabschwächung ist geringer als die von Wasser. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 6–8.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "CT-Werte und Darstellung"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "CT-Werte und Darstellung"
+      ],
+      "questionGoal": "CT-Werte und Darstellung",
+      "structuredExplanation": {
+        "coreIdea": "CT-Werte und Darstellung",
+        "correctReasoning": "Seine Röntgenabschwächung ist geringer als die von Wasser.",
+        "wrongAnswerExplanations": {
+          "A": "Auch extra- oder intraluminales Gas kann damit besser dargestellt werden.",
+          "B": "Sie verändert nur die Grauwertzuordnung bei der Darstellung.",
+          "C": "Ein angepasstes Knochenfenster verbessert deren Differenzierung.",
+          "D": "Seine Röntgenabschwächung ist geringer als die von Wasser."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q15",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur konventionellen kontrastverstärkten CT.",
+      "options": [
+        {
+          "text": "Jede Untersuchung benötigt zwingend dieselbe Anzahl nativer und kontrastverstärkter Phasen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Mehrere tatsächliche Akquisitionen können die gesamte Strahlenexposition erhöhen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Arterielle und portalvenöse Akquisitionen erfassen unterschiedliche Zeitpunkte nach Kontrastmittelgabe.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Ein portalvenöser Standarddatensatz wird durch Wahl des Knochenfensters zur arteriellen Aufnahme.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Das Protokoll wird an die Indikation angepasst. B: Daher werden sie nach der Fragestellung ausgewählt. C: Die Phase wird vor beziehungsweise während der Akquisition festgelegt. D: Fensterung erzeugt keine andere Kontrastmittelverteilung im Körper. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 3,10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Kontrastierungsphasen und Fenster"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Kontrastierungsphasen und Fenster"
+      ],
+      "questionGoal": "Kontrastierungsphasen und Fenster",
+      "structuredExplanation": {
+        "coreIdea": "Kontrastierungsphasen und Fenster",
+        "correctReasoning": "Daher werden sie nach der Fragestellung ausgewählt. Die Phase wird vor beziehungsweise während der Akquisition festgelegt.",
+        "wrongAnswerExplanations": {
+          "A": "Das Protokoll wird an die Indikation angepasst.",
+          "B": "Daher werden sie nach der Fragestellung ausgewählt.",
+          "C": "Die Phase wird vor beziehungsweise während der Akquisition festgelegt.",
+          "D": "Fensterung erzeugt keine andere Kontrastmittelverteilung im Körper."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q16",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur Anamnese vor einer Kontrastmittelgabe.",
+      "options": [
+        {
+          "text": "Bei einer früheren Reaktion ist eine genauere Beschreibung hilfreicher als das Wort Allergie allein.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Eine Prämedikation garantiert unter allen Umständen, dass keine erneute Reaktion möglich ist.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein isoliertes kurzfristiges Wärmegefühl ist nicht bereits ein Beweis für eine allergische Reaktion.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Angabe einer früheren schweren Atemnot nach Kontrastmittel darf mit einem normalen Wärmegefühl gleichgesetzt werden.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Symptome, zeitlicher Verlauf und das verwendete Mittel beeinflussen die Einordnung. B: Eine solche Garantie besteht nicht. C: Es kann eine erwartbare Begleiterscheinung der Injektion sein. D: Art und Schwere der früheren Reaktion müssen differenziert erhoben werden. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 3.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Reaktion auf Kontrastmittel einordnen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Reaktion auf Kontrastmittel einordnen"
+      ],
+      "questionGoal": "Reaktion auf Kontrastmittel einordnen",
+      "structuredExplanation": {
+        "coreIdea": "Reaktion auf Kontrastmittel einordnen",
+        "correctReasoning": "Symptome, zeitlicher Verlauf und das verwendete Mittel beeinflussen die Einordnung. Es kann eine erwartbare Begleiterscheinung der Injektion sein.",
+        "wrongAnswerExplanations": {
+          "A": "Symptome, zeitlicher Verlauf und das verwendete Mittel beeinflussen die Einordnung.",
+          "B": "Eine solche Garantie besteht nicht.",
+          "C": "Es kann eine erwartbare Begleiterscheinung der Injektion sein.",
+          "D": "Art und Schwere der früheren Reaktion müssen differenziert erhoben werden."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q17",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen bei üblicher Darstellung eines axialen CT-Bildes.",
+      "options": [
+        {
+          "text": "Die Aorta liegt vor dem Wirbelkörper und gewöhnlich links der V. cava inferior.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die rechte Patientenseite erscheint links im Bild.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die Nebennieren liegen normalerweise ventral der vorderen Bauchwandmuskulatur.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die Milz liegt typischerweise auf derselben Patientenseite wie der grosse rechte Leberlappen.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Dies hilft bei der Gefässorientierung. B: Die Ansicht entspricht dem Blick von kaudal zur liegenden Person. C: Sie liegen retroperitoneal nahe den oberen Nierenpolen. D: Die Milz liegt links im Oberbauch. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 12–20.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Axiale Oberbauchanatomie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Axiale Oberbauchanatomie"
+      ],
+      "questionGoal": "Axiale Oberbauchanatomie",
+      "structuredExplanation": {
+        "coreIdea": "Axiale Oberbauchanatomie",
+        "correctReasoning": "Dies hilft bei der Gefässorientierung. Die Ansicht entspricht dem Blick von kaudal zur liegenden Person.",
+        "wrongAnswerExplanations": {
+          "A": "Dies hilft bei der Gefässorientierung.",
+          "B": "Die Ansicht entspricht dem Blick von kaudal zur liegenden Person.",
+          "C": "Sie liegen retroperitoneal nahe den oberen Nierenpolen.",
+          "D": "Die Milz liegt links im Oberbauch."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q18",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur Orientierung im kleinen Becken.",
+      "options": [
+        {
+          "text": "Die Prostata liegt beim Mann kaudal der Harnblase.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Das Sakrum bildet die vordere Begrenzung der Harnblase.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die Symphysis pubica liegt regelhaft dorsal des Rektums.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die Harnblase liegt ventral des Rektums.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Sie erscheint deshalb in tieferen Schnitten als der Blasenkörper. B: Es liegt dorsal im Becken. C: Sie liegt ventral im Becken. D: Diese Beziehung ist in den gezeigten axialen Schnitten erkennbar. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 30–40.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Axiale Beckenanatomie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Axiale Beckenanatomie"
+      ],
+      "questionGoal": "Axiale Beckenanatomie",
+      "structuredExplanation": {
+        "coreIdea": "Axiale Beckenanatomie",
+        "correctReasoning": "Sie erscheint deshalb in tieferen Schnitten als der Blasenkörper. Diese Beziehung ist in den gezeigten axialen Schnitten erkennbar.",
+        "wrongAnswerExplanations": {
+          "A": "Sie erscheint deshalb in tieferen Schnitten als der Blasenkörper.",
+          "B": "Es liegt dorsal im Becken.",
+          "C": "Sie liegt ventral im Becken.",
+          "D": "Diese Beziehung ist in den gezeigten axialen Schnitten erkennbar."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b2_sv31_q19",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur CT-Nachverarbeitung.",
+      "options": [
+        {
+          "text": "Eine virtuelle Kolonoskopie erzeugt automatisch eine echte Schleimhautbiopsie.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Eine 3D-Darstellung macht die Kontrolle der zugrunde liegenden Schnittbilder grundsätzlich überflüssig.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Auch dreidimensionale Gefässdarstellungen können aus geeigneten CT-Daten berechnet werden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Koronare und sagittale Rekonstruktionen können längere Strukturverläufe übersichtlicher zeigen.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Es handelt sich um eine rechnerische Darstellung und keine Gewebeentnahme. B: Die Rekonstruktion ist eine ergänzende Darstellung derselben Daten. C: Die Qualität hängt unter anderem von Akquisition und Kontrastierung ab. D: Sie ergänzen die axialen Schnittbilder. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 41–58.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Rekonstruktion und virtuelle Endoskopie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Rekonstruktion und virtuelle Endoskopie"
+      ],
+      "questionGoal": "Rekonstruktion und virtuelle Endoskopie",
+      "structuredExplanation": {
+        "coreIdea": "Rekonstruktion und virtuelle Endoskopie",
+        "correctReasoning": "Die Qualität hängt unter anderem von Akquisition und Kontrastierung ab. Sie ergänzen die axialen Schnittbilder.",
+        "wrongAnswerExplanations": {
+          "A": "Es handelt sich um eine rechnerische Darstellung und keine Gewebeentnahme.",
+          "B": "Die Rekonstruktion ist eine ergänzende Darstellung derselben Daten.",
+          "C": "Die Qualität hängt unter anderem von Akquisition und Kontrastierung ab.",
+          "D": "Sie ergänzen die axialen Schnittbilder."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_sv31_q20",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "SV31",
+      "stem": "Beurteile die Aussagen zur Auswertung eines CT-Datensatzes.",
+      "options": [
+        {
+          "text": "Eine sichtbare Verkalkung beweist bei jeder Organläsion sicher deren Gutartigkeit.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Eine helle Struktur nach Kontrastmittelgabe muss unabhängig von der Nativaufnahme neu Kontrast aufgenommen haben.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Eine geeignete Fensterwahl kann eine Frakturlinie deutlicher sichtbar machen.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Nahezu wasserähnliche Abschwächung allein ersetzt keine Beurteilung von Wand, Begrenzung und Enhancement.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die Aussage hängt von Art und Kontext des Befunds ab. B: Sie kann bereits vorher hyperdens gewesen sein. C: Die Knochenstruktur wird mit angepasster Fensterung besser differenziert. D: Die Befundmerkmale müssen zusammen betrachtet werden. Quelle: SV31 Demo CT Abdomen, Hoppe, HS2026; PDF-S. 7–10.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "SV31",
+        "Befunde sorgfältig einordnen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Befunde sorgfältig einordnen"
+      ],
+      "questionGoal": "Befunde sorgfältig einordnen",
+      "structuredExplanation": {
+        "coreIdea": "Befunde sorgfältig einordnen",
+        "correctReasoning": "Die Knochenstruktur wird mit angepasster Fensterung besser differenziert. Die Befundmerkmale müssen zusammen betrachtet werden.",
+        "wrongAnswerExplanations": {
+          "A": "Die Aussage hängt von Art und Kontext des Befunds ab.",
+          "B": "Sie kann bereits vorher hyperdens gewesen sein.",
+          "C": "Die Knochenstruktur wird mit angepasster Fensterung besser differenziert.",
+          "D": "Die Befundmerkmale müssen zusammen betrachtet werden."
+        }
+      },
+      "reviewedQualityFlags": []
+    }
+  ]
+}
