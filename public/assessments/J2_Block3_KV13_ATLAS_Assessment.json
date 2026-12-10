@@ -1,0 +1,1326 @@
+{
+  "id": "assessment_j2_block3_kv13_20261210",
+  "lectureCode": "KV13",
+  "title": "Niere und Medikamente",
+  "block": "J2 Block 3",
+  "subject": "Pharmakologie",
+  "active": true,
+  "sourceSummary": "Uehlinger: Niere und Medikamente, KV13, 08.12.2026; Universität Bern, HS2026. 20 neu formulierte Übungsfragen anhand der Lernziele und Vorlesungsinhalte. Alle 39 Originalfolien und alle 1129 Untertitelabschnitte vollständig gelesen; Abbildungen visuell geprüft. Keine ausgeschlossenen Transporternamen auswendig abgefragt. Rechnungen verwenden hypothetische Wirkstoffe und explizite Modellannahmen; keine konkreten Therapiedosierungen. Versprecher zu Q0 und Vereinfachungen zur Bindung oder nicht-renalen Elimination nicht übernommen. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert.",
+  "learningObjectives": [
+    {
+      "id": "lo1",
+      "text": "Pharmakokinetik, Halbwertszeit und scheinbares Verteilungsvolumen erklären und einfach berechnen."
+    },
+    {
+      "id": "lo2",
+      "text": "Proteinbindung, freie Fraktion, pharmakologische Wirkung und glomeruläre Filtration verknüpfen."
+    },
+    {
+      "id": "lo3",
+      "text": "Filtration, Sekretion und pH-abhängige Rückresorption als Beiträge zur renalen Elimination unterscheiden."
+    },
+    {
+      "id": "lo4",
+      "text": "Totale und partielle Clearance sowie den Steady State erklären und berechnen."
+    },
+    {
+      "id": "lo5",
+      "text": "Q0 und Dettli-Anpassung in einem explizit vereinfachten Modell anwenden und dessen Grenzen erläutern."
+    },
+    {
+      "id": "lo6",
+      "text": "Veränderte Bindung und Verteilung, aktive Metabolite, Interaktionen und Konzentrationsprofile bei Niereninsuffizienz einordnen."
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2_b3_kv13_q01",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Ein Wirkstoff wird nach abgeschlossener Verteilung ohne weitere Zufuhr nach einem linearen Ein-Kompartimentmodell eliminiert. Seine Halbwertszeit beträgt 8 Stunden. Welcher Anteil der Ausgangskonzentration bleibt nach 24 Stunden?",
+      "options": [
+        {
+          "text": "50 %.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "6,25 %.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "25 %.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "12,5 %.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "33,3 %.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies wäre der Rest nach einer Halbwertszeit. B: Dies wäre der Rest nach vier Halbwertszeiten. C: Dies wäre der Rest nach zwei Halbwertszeiten, also 16 Stunden. D: Nach drei Halbwertszeiten bleibt (1/2)^3 = 1/8 übrig. E: Exponentielle Elimination bedeutet wiederholte Halbierung und nicht Division durch die Anzahl Halbwertszeiten. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 4.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Exponentielle Elimination"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Exponentielle Elimination"
+      ],
+      "questionGoal": "Exponentielle Elimination",
+      "structuredExplanation": {
+        "coreIdea": "Exponentielle Elimination",
+        "correctReasoning": "Nach drei Halbwertszeiten bleibt (1/2)^3 = 1/8 übrig.",
+        "wrongAnswerExplanations": {
+          "A": "Dies wäre der Rest nach einer Halbwertszeit.",
+          "B": "Dies wäre der Rest nach vier Halbwertszeiten.",
+          "C": "Dies wäre der Rest nach zwei Halbwertszeiten, also 16 Stunden.",
+          "E": "Exponentielle Elimination bedeutet wiederholte Halbierung und nicht Division durch die Anzahl Halbwertszeiten."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q02",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "In einem vereinfachten intravenösen Modell sind 100 mg eines Wirkstoffs im Körper vorhanden; die zugehörige Plasmakonzentration beträgt 2 mg/l. Welches scheinbare Verteilungsvolumen folgt daraus?",
+      "options": [
+        {
+          "text": "2 l.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "50 l.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "200 l.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "100 l.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "0,02 l.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die Plasmakonzentration allein ist kein Verteilungsvolumen. B: Vd = vorhandene Menge / Plasmakonzentration = 100 mg / 2 mg/l. C: Hier wurden Menge und Konzentration multipliziert statt dividiert. D: Dieser Wert ergäbe sich bei einer Plasmakonzentration von 1 mg/l. E: Dies ist der Kehrwert des benötigten Quotienten mit falscher Einheit. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 5–7.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Scheinbares Verteilungsvolumen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Scheinbares Verteilungsvolumen"
+      ],
+      "questionGoal": "Scheinbares Verteilungsvolumen",
+      "structuredExplanation": {
+        "coreIdea": "Scheinbares Verteilungsvolumen",
+        "correctReasoning": "Vd = vorhandene Menge / Plasmakonzentration = 100 mg / 2 mg/l.",
+        "wrongAnswerExplanations": {
+          "A": "Die Plasmakonzentration allein ist kein Verteilungsvolumen.",
+          "C": "Hier wurden Menge und Konzentration multipliziert statt dividiert.",
+          "D": "Dieser Wert ergäbe sich bei einer Plasmakonzentration von 1 mg/l.",
+          "E": "Dies ist der Kehrwert des benötigten Quotienten mit falscher Einheit."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q03",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Bei Urämie und Hypoalbuminämie liegt der Gesamt-Phenytoinspiegel im üblichen Referenzbereich, zugleich treten passende Überdosierungszeichen auf. Welcher Mechanismus erklärt diese Kombination?",
+      "options": [
+        {
+          "text": "Weniger Albumin bindet einen grösseren Anteil des gesamten Phenytoins und senkt zwingend den freien Spiegel.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Gesamt- und freie Konzentration sind unabhängig von der Proteinbindung immer identisch.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein Referenzbereich des Gesamtspiegels beweist, dass die Symptome nicht arzneimittelbedingt sein können.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der gebundene Anteil ist die allein wirksame Form; deshalb erklärt weniger Bindung die Überdosierung.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine verminderte Proteinbindung kann die pharmakologisch wirksame freie Fraktion erhöhen.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Eine verminderte Bindung kann den freien Anteil erhöhen, nicht zwingend senken. B: Der Gesamtspiegel umfasst den gebundenen und den freien Anteil. C: Gerade die Bindungsänderung begrenzt hier die Aussagekraft des Gesamtspiegels. D: Im beschriebenen Modell ist vor allem die freie Konzentration für die Wirkung relevant. E: Ein unauffälliger Gesamtspiegel schliesst bei veränderter Bindung einen zu hohen freien Spiegel nicht aus. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 11–12,36.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Freier und gesamter Phenytoinspiegel"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Freier und gesamter Phenytoinspiegel"
+      ],
+      "questionGoal": "Freier und gesamter Phenytoinspiegel",
+      "structuredExplanation": {
+        "coreIdea": "Freier und gesamter Phenytoinspiegel",
+        "correctReasoning": "Ein unauffälliger Gesamtspiegel schliesst bei veränderter Bindung einen zu hohen freien Spiegel nicht aus.",
+        "wrongAnswerExplanations": {
+          "A": "Eine verminderte Bindung kann den freien Anteil erhöhen, nicht zwingend senken.",
+          "B": "Der Gesamtspiegel umfasst den gebundenen und den freien Anteil.",
+          "C": "Gerade die Bindungsänderung begrenzt hier die Aussagekraft des Gesamtspiegels.",
+          "D": "Im beschriebenen Modell ist vor allem die freie Konzentration für die Wirkung relevant."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q04",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Ein hypothetischer Wirkstoff wird intravenös mit konstant 12 mg/h zugeführt. Bei linearer Elimination wird ein stabiler Plasmaspiegel von 3 mg/l erreicht. Wie gross ist die Gesamtclearance?",
+      "options": [
+        {
+          "text": "4 l/h.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "12 l/h.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "0,25 l/h.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "3 l/h.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "36 l/h.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Im Steady State gilt Cl = Zufuhr / Css = 12 mg/h / 3 mg/l. B: Die Zufuhr in mg/h ist ohne Bezug auf die Konzentration keine Clearance. C: Dies ist der Kehrwert des benötigten Quotienten. D: Der Zahlenwert der Konzentration ist nicht die Clearance. E: Infusionsrate und Konzentration müssen dividiert und nicht multipliziert werden. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 13–15.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Gesamtclearance aus Infusionsrate"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Gesamtclearance aus Infusionsrate"
+      ],
+      "questionGoal": "Gesamtclearance aus Infusionsrate",
+      "structuredExplanation": {
+        "coreIdea": "Gesamtclearance aus Infusionsrate",
+        "correctReasoning": "Im Steady State gilt Cl = Zufuhr / Css = 12 mg/h / 3 mg/l.",
+        "wrongAnswerExplanations": {
+          "B": "Die Zufuhr in mg/h ist ohne Bezug auf die Konzentration keine Clearance.",
+          "C": "Dies ist der Kehrwert des benötigten Quotienten.",
+          "D": "Der Zahlenwert der Konzentration ist nicht die Clearance.",
+          "E": "Infusionsrate und Konzentration müssen dividiert und nicht multipliziert werden."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q05",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Für einen Wirkstoff betragen renale Clearance 2 l/h und nicht-renale Clearance 3 l/h, jeweils bezogen auf dieselbe Plasmakonzentration. Wie gross ist die Gesamtclearance?",
+      "options": [
+        {
+          "text": "6 l/h.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "1 l/h.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "5 l/h.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "2,5 l/h.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "3 l/h.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Ein Produkt der beiden Clearances hätte zudem nicht die Einheit l/h. B: Die Wege werden nicht voneinander subtrahiert. C: Parallele Eliminationswege addieren sich bei gleichem Konzentrationsbezug. D: Der Mittelwert ersetzt nicht die Summe paralleler Eliminationswege. E: Die nicht-renale Clearance allein lässt die renale Elimination aus. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 14,22.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Additive Eliminationswege"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Additive Eliminationswege"
+      ],
+      "questionGoal": "Additive Eliminationswege",
+      "structuredExplanation": {
+        "coreIdea": "Additive Eliminationswege",
+        "correctReasoning": "Parallele Eliminationswege addieren sich bei gleichem Konzentrationsbezug.",
+        "wrongAnswerExplanations": {
+          "A": "Ein Produkt der beiden Clearances hätte zudem nicht die Einheit l/h.",
+          "B": "Die Wege werden nicht voneinander subtrahiert.",
+          "D": "Der Mittelwert ersetzt nicht die Summe paralleler Eliminationswege.",
+          "E": "Die nicht-renale Clearance allein lässt die renale Elimination aus."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q06",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Ein kleiner Wirkstoff wird frei filtriert, soweit er ungebunden vorliegt. Bei GFR 100 ml/min und freier Fraktion fu = 0,10: Welche Filtrationsclearance bezogen auf die gesamte Plasmakonzentration ergibt sich ohne Sekretion und Rückresorption?",
+      "options": [
+        {
+          "text": "1000 ml/min.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "10 ml/min.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "0 ml/min.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "100 ml/min.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "90 ml/min.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Der freie Anteil wird multipliziert und nicht als Divisor verwendet. B: Für diesen Fall gilt ClFiltration = GFR × fu. C: Die freie Fraktion ist klein, aber nicht null. D: Dies würde vollständige Verfügbarkeit des gesamten Plasmaspiegels zur Filtration voraussetzen. E: 0,90 ist hier der gebundene und nicht der frei filtrierbare Anteil. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 24.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Proteinbindung und Filtrationsclearance"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Proteinbindung und Filtrationsclearance"
+      ],
+      "questionGoal": "Proteinbindung und Filtrationsclearance",
+      "structuredExplanation": {
+        "coreIdea": "Proteinbindung und Filtrationsclearance",
+        "correctReasoning": "Für diesen Fall gilt ClFiltration = GFR × fu.",
+        "wrongAnswerExplanations": {
+          "A": "Der freie Anteil wird multipliziert und nicht als Divisor verwendet.",
+          "C": "Die freie Fraktion ist klein, aber nicht null.",
+          "D": "Dies würde vollständige Verfügbarkeit des gesamten Plasmaspiegels zur Filtration voraussetzen.",
+          "E": "0,90 ist hier der gebundene und nicht der frei filtrierbare Anteil."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q07",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Die renale Clearance eines unverändert ausgeschiedenen Wirkstoffs ist deutlich grösser als seine reine Filtrationsclearance. Welcher Prozess kann dies erklären?",
+      "options": [
+        {
+          "text": "Zusätzliche passive Rückdiffusion aus dem Lumen ins Blut bei unveränderter Sekretion.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Der Medikamentenabbau in der Leber wird vollständig als unveränderte renale Ausscheidung gemessen.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Eine stärkere Plasmaproteinbindung als alleiniger Mechanismus einer höheren Filtration.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Zusätzlicher Transport aus dem peritubulären Blut in das Tubuluslumen.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Ein geringerer Urinfluss beweist unabhängig von den Konzentrationen eine höhere Clearance.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Rückresorption vermindert die Netto-Ausscheidung. B: Nicht-renale Metabolisierung und renale Ausscheidung des intakten Wirkstoffs sind zu unterscheiden. C: Bindung vermindert die frei filtrierbare Fraktion; sie erklärt keine zusätzliche Filtrationsmenge. D: Tubuläre Sekretion fügt der filtrierten Menge weitere Substanz hinzu. E: Für die Clearance ist die ausgeschiedene Menge pro Zeit im Verhältnis zum Plasmaspiegel entscheidend. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 22,25–26.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Sekretion über die Filtration hinaus"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Sekretion über die Filtration hinaus"
+      ],
+      "questionGoal": "Sekretion über die Filtration hinaus",
+      "structuredExplanation": {
+        "coreIdea": "Sekretion über die Filtration hinaus",
+        "correctReasoning": "Tubuläre Sekretion fügt der filtrierten Menge weitere Substanz hinzu.",
+        "wrongAnswerExplanations": {
+          "A": "Rückresorption vermindert die Netto-Ausscheidung.",
+          "B": "Nicht-renale Metabolisierung und renale Ausscheidung des intakten Wirkstoffs sind zu unterscheiden.",
+          "C": "Bindung vermindert die frei filtrierbare Fraktion; sie erklärt keine zusätzliche Filtrationsmenge.",
+          "E": "Für die Clearance ist die ausgeschiedene Menge pro Zeit im Verhältnis zum Plasmaspiegel entscheidend."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q08",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Im Modell wird der Urin bei unveränderten übrigen Bedingungen alkalischer. Was ist für eine schwache lipophile Säure mit geeignetem pKa am ehesten zu erwarten?",
+      "options": [
+        {
+          "text": "Eine unveränderte Ionisierung, weil nur der Plasma-pH die Form im Harn bestimmt.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Mehr deprotonierte Form, die wegen ihrer Ladung besser durch die Lipiddoppelschicht zurückdiffundiert.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Eine erhöhte Proteinbindung im Primärharn als notwendige Erklärung jeder pH-Wirkung.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Mehr neutrale HA-Form und deshalb weniger passive Rückdiffusion.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Mehr deprotonierte geladene Form, weniger passive Rückdiffusion und damit potenziell mehr Ausscheidung.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die lokale pH-pKa-Beziehung im Tubuluslumen beeinflusst das Verhältnis. B: Die Ladung erschwert die einfache passive Membranpassage. C: Der dargestellte Mechanismus ist eine Änderung der Ionisierung und passiven Rückresorption. D: Alkalischer pH fördert A−; die neutrale Form würde eher leichter rückdiffundieren. E: Die geladene Form passiert die Lipidmembran schlechter als die neutrale Form. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 27–29.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Ion trapping einer schwachen Säure"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Ion trapping einer schwachen Säure"
+      ],
+      "questionGoal": "Ion trapping einer schwachen Säure",
+      "structuredExplanation": {
+        "coreIdea": "Ion trapping einer schwachen Säure",
+        "correctReasoning": "Die geladene Form passiert die Lipidmembran schlechter als die neutrale Form.",
+        "wrongAnswerExplanations": {
+          "A": "Die lokale pH-pKa-Beziehung im Tubuluslumen beeinflusst das Verhältnis.",
+          "B": "Die Ladung erschwert die einfache passive Membranpassage.",
+          "C": "Der dargestellte Mechanismus ist eine Änderung der Ionisierung und passiven Rückresorption.",
+          "D": "Alkalischer pH fördert A−; die neutrale Form würde eher leichter rückdiffundieren."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q09",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Nach Beginn von Trimethoprim steigt das Serumkreatinin leicht; eine unabhängige Filtrationsmessung bleibt unverändert. Welche Erklärung passt am besten zu dieser Konstellation?",
+      "options": [
+        {
+          "text": "Jeder Kreatininanstieg beweist trotz unveränderter unabhängiger Messung eine identisch grosse GFR-Abnahme.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Gehemmte tubuläre Kreatininsekretion kann den Kreatininspiegel erhöhen, ohne dass die GFR entsprechend abnimmt.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Trimethoprim erhöht in diesem Modell die glomeruläre Filtration von Kreatinin, wodurch mehr im Plasma bleibt.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine Hemmung der Kreatinin-Rückresorption vermindert seine Ausscheidung und erhöht dadurch den Serumspiegel.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine verstärkte Kreatininsekretion führt trotz konstanter Produktion zu einem höheren Serumspiegel.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Ein Einfluss auf die Sekretion kann Marker und tatsächliche Filtration entkoppeln. B: Kreatinin wird neben der Filtration auch sezerniert; der beschriebene Transporteffekt verändert den Marker. C: Mehr Filtration würde bei sonst gleichen Bedingungen nicht so einen Anstieg erklären. D: Weniger Rückresorption würde die Ausscheidung eher erhöhen; der beschriebene Effekt betrifft die Sekretion. E: Mehr Sekretion würde die renale Ausscheidung fördern; eine Hemmung kann den beobachteten Anstieg erklären. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 18.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Kreatininanstieg durch Sekretionshemmung"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Kreatininanstieg durch Sekretionshemmung"
+      ],
+      "questionGoal": "Kreatininanstieg durch Sekretionshemmung",
+      "structuredExplanation": {
+        "coreIdea": "Kreatininanstieg durch Sekretionshemmung",
+        "correctReasoning": "Kreatinin wird neben der Filtration auch sezerniert; der beschriebene Transporteffekt verändert den Marker.",
+        "wrongAnswerExplanations": {
+          "A": "Ein Einfluss auf die Sekretion kann Marker und tatsächliche Filtration entkoppeln.",
+          "C": "Mehr Filtration würde bei sonst gleichen Bedingungen nicht so einen Anstieg erklären.",
+          "D": "Weniger Rückresorption würde die Ausscheidung eher erhöhen; der beschriebene Effekt betrifft die Sekretion.",
+          "E": "Mehr Sekretion würde die renale Ausscheidung fördern; eine Hemmung kann den beobachteten Anstieg erklären."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q10",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Ein Wirkstoff hat im Vorlesungsmodell einen Q0-Wert von 0,25. Was bedeutet dies?",
+      "options": [
+        {
+          "text": "25 % der Dosis werden nicht als intakter Wirkstoff renal ausgeschieden; 75 % entfallen auf die unveränderte renale Elimination.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die orale Bioverfügbarkeit beträgt zwingend 25 %.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die Halbwertszeit beträgt unabhängig von der Clearance 0,25 Stunden.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "25 % des Wirkstoffs sind an Plasmaproteine gebunden.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "25 % werden unverändert renal ausgeschieden und 75 % entfallen auf die übrige Elimination.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Q0 bezeichnet die extrarenale Dosisfraktion im verwendeten vereinfachten Modell. B: Q0 ist kein direkter Wert für die Aufnahme aus dem Darm. C: Der Q0-Wert ist eine Fraktion und keine Zeit. D: Q0 und Proteinbindungsfraktion beschreiben verschiedene Eigenschaften. E: Die Zuordnung von Q0 und 1 − Q0 ist vertauscht. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 30,32.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Q0-Wert interpretieren"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Q0-Wert interpretieren"
+      ],
+      "questionGoal": "Q0-Wert interpretieren",
+      "structuredExplanation": {
+        "coreIdea": "Q0-Wert interpretieren",
+        "correctReasoning": "Q0 bezeichnet die extrarenale Dosisfraktion im verwendeten vereinfachten Modell.",
+        "wrongAnswerExplanations": {
+          "B": "Q0 ist kein direkter Wert für die Aufnahme aus dem Darm.",
+          "C": "Der Q0-Wert ist eine Fraktion und keine Zeit.",
+          "D": "Q0 und Proteinbindungsfraktion beschreiben verschiedene Eigenschaften.",
+          "E": "Die Zuordnung von Q0 und 1 − Q0 ist vertauscht."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q11",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Für einen hypothetischen Wirkstoff gilt Q0 = 0,20. Die verbleibende renale Funktion beträgt 25 % des Normalwerts, die nicht-renale Clearance bleibe unverändert. Welcher Anteil der normalen Gesamtclearance bleibt nach Q = Q0 + (1 − Q0) × Restfunktion?",
+      "options": [
+        {
+          "text": "20 %.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "45 %.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "25 %.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "40 %.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "5 %.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Dies berücksichtigt nur den nicht-renalen Anteil. B: Die renale Restfunktion wird nicht einfach als 25 Prozentpunkte zur extrarenalen Fraktion addiert. C: Dies berücksichtigt nur die renale Restfunktion und lässt den nicht-renalen Anteil aus. D: 0,20 + 0,80 × 0,25 = 0,40. E: Das Produkt 0,20 × 0,25 entspricht nicht der angegebenen Summe paralleler Eliminationsanteile. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 32.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Dettli-Modell anwenden"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Dettli-Modell anwenden"
+      ],
+      "questionGoal": "Dettli-Modell anwenden",
+      "structuredExplanation": {
+        "coreIdea": "Dettli-Modell anwenden",
+        "correctReasoning": "0,20 + 0,80 × 0,25 = 0,40.",
+        "wrongAnswerExplanations": {
+          "A": "Dies berücksichtigt nur den nicht-renalen Anteil.",
+          "B": "Die renale Restfunktion wird nicht einfach als 25 Prozentpunkte zur extrarenalen Fraktion addiert.",
+          "C": "Dies berücksichtigt nur die renale Restfunktion und lässt den nicht-renalen Anteil aus.",
+          "E": "Das Produkt 0,20 × 0,25 entspricht nicht der angegebenen Summe paralleler Eliminationsanteile."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q12",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Die Originalgrafik unterscheidet Spitzenkonzentration, Exposition und Zeit oberhalb der minimalen Hemmkonzentration. Warum können eine kleinere Einzeldosis bei gleichem Intervall und eine Intervallverlängerung trotz ähnlicher mittlerer Zufuhr unterschiedliche Wirkungen haben?",
+      "options": [
+        {
+          "text": "Die Fläche unter der Kurve ist stets identisch mit dem höchsten Konzentrationswert.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Bei zeitabhängiger Wirkung ist ausschliesslich der höchste einmalige Spitzenwert relevant.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die Strategien verändern Spitzen und Talspiegel sowie die Zeit über einer Wirkschwelle unterschiedlich.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Eine gleiche mittlere Zufuhr garantiert identische Spitzen- und Talspiegel.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine Intervallverlängerung verkürzt unabhängig vom Wirkstoff dessen Eliminationshalbwertszeit.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Gesamtexposition und Spitzenwert sind unterschiedliche Grössen. B: Hier ist gerade die Dauer oberhalb einer wirksamen Konzentration wichtig. C: Die passende Anpassung hängt auch vom pharmakodynamischen Ziel ab. D: Die zeitliche Verteilung der Zufuhr beeinflusst die Schwankungen. E: Das Dosierungsintervall selbst ändert die zugrunde liegende Eliminationskinetik nicht so. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 33.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Konzentrationsprofil und Wirkungsziel"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Konzentrationsprofil und Wirkungsziel"
+      ],
+      "questionGoal": "Konzentrationsprofil und Wirkungsziel",
+      "structuredExplanation": {
+        "coreIdea": "Konzentrationsprofil und Wirkungsziel",
+        "correctReasoning": "Die passende Anpassung hängt auch vom pharmakodynamischen Ziel ab.",
+        "wrongAnswerExplanations": {
+          "A": "Gesamtexposition und Spitzenwert sind unterschiedliche Grössen.",
+          "B": "Hier ist gerade die Dauer oberhalb einer wirksamen Konzentration wichtig.",
+          "D": "Die zeitliche Verteilung der Zufuhr beeinflusst die Schwankungen.",
+          "E": "Das Dosierungsintervall selbst ändert die zugrunde liegende Eliminationskinetik nicht so."
+        }
+      },
+      "images": [
+        {
+          "src": "/question-images/hs2026-b3-kv13-12.png",
+          "alt": "Originalgrafik mit Spitzenkonzentration, Fläche unter der Konzentrationskurve und Zeit über der minimalen Hemmkonzentration",
+          "caption": "Uehlinger, PDF-S. 33, nach Roberts: Konzentrationsprofile und pharmakodynamische Zielgrössen."
+        }
+      ],
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q13",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zu den verwendeten Modellen.",
+      "options": [
+        {
+          "text": "Bei exponentieller Elimination sinkt die Konzentration in jeder Halbwertszeit um denselben Anteil.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Pharmakokinetik beschreibt Aufnahme, Verteilung und Elimination eines Arzneistoffs.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Vd ist definitionsgemäss das mit einem Messbecher bestimmbare Gesamtvolumen aller Körperflüssigkeiten.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ein scheinbares Verteilungsvolumen kann grösser als das anatomische Körpervolumen sein.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die absolut eliminierte Menge wird mit sinkender Konzentration kleiner. B: Diese Vorgänge sind von dessen Wirkung am Zielort zu unterscheiden. C: Es ist eine aus Menge und Plasmakonzentration berechnete scheinbare Grösse. D: Eine niedrige Plasmakonzentration bei starker Gewebsbindung ergibt einen grossen rechnerischen Wert. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 3–7.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Grundbegriffe der Pharmakokinetik"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Grundbegriffe der Pharmakokinetik"
+      ],
+      "questionGoal": "Grundbegriffe der Pharmakokinetik",
+      "structuredExplanation": {
+        "coreIdea": "Grundbegriffe der Pharmakokinetik",
+        "correctReasoning": "Die absolut eliminierte Menge wird mit sinkender Konzentration kleiner. Diese Vorgänge sind von dessen Wirkung am Zielort zu unterscheiden. Eine niedrige Plasmakonzentration bei starker Gewebsbindung ergibt einen grossen rechnerischen Wert.",
+        "wrongAnswerExplanations": {
+          "A": "Die absolut eliminierte Menge wird mit sinkender Konzentration kleiner.",
+          "B": "Diese Vorgänge sind von dessen Wirkung am Zielort zu unterscheiden.",
+          "C": "Es ist eine aus Menge und Plasmakonzentration berechnete scheinbare Grösse.",
+          "D": "Eine niedrige Plasmakonzentration bei starker Gewebsbindung ergibt einen grossen rechnerischen Wert."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b3_kv13_q14",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zur Proteinbindung eines kleinen Wirkstoffs.",
+      "options": [
+        {
+          "text": "Gesamtspiegel und freier Spiegel können sich bei veränderter Proteinbindung unterschiedlich verändern.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Reversible Proteinbindung kann als Reservoir mit Nachlieferung freien Wirkstoffs wirken.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine Erhöhung der freien Fraktion muss unabhängig von Elimination und Verteilung dauerhaft eine proportional höhere freie Steady-State-Konzentration erzeugen.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die unmittelbar frei filtrierbare Menge hängt von der ungebundenen Fraktion ab.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Deshalb ist der gleiche Gesamtwert nicht unter allen Bedingungen gleich zu interpretieren. B: Gebundene und freie Form stehen im Austausch. C: Auch Clearance und Verteilung reagieren; eine Bindungsänderung allein legt den neuen freien Gleichgewichtsspiegel nicht vollständig fest. D: Proteinbindung begrenzt den Zugang zur glomerulären Filtration. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 11–12,24,36.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Bindung und freie Fraktion"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Bindung und freie Fraktion"
+      ],
+      "questionGoal": "Bindung und freie Fraktion",
+      "structuredExplanation": {
+        "coreIdea": "Bindung und freie Fraktion",
+        "correctReasoning": "Deshalb ist der gleiche Gesamtwert nicht unter allen Bedingungen gleich zu interpretieren. Gebundene und freie Form stehen im Austausch. Proteinbindung begrenzt den Zugang zur glomerulären Filtration.",
+        "wrongAnswerExplanations": {
+          "A": "Deshalb ist der gleiche Gesamtwert nicht unter allen Bedingungen gleich zu interpretieren.",
+          "B": "Gebundene und freie Form stehen im Austausch.",
+          "C": "Auch Clearance und Verteilung reagieren; eine Bindungsänderung allein legt den neuen freien Gleichgewichtsspiegel nicht vollständig fest.",
+          "D": "Proteinbindung begrenzt den Zugang zur glomerulären Filtration."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q15",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zur renalen Wirkstoffelimination.",
+      "options": [
+        {
+          "text": "Kreatinin-Clearance kann die GFR wegen zusätzlicher tubulärer Sekretion überschätzen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Renale Netto-Ausscheidung ergibt sich aus Filtration plus Sekretion minus Rückresorption.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Netto-Rückresorption erhöht bei sonst gleichen Bedingungen die ausgeschiedene Wirkstoffmenge.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Jede Arzneistoff-Clearance ist schon deshalb ein exaktes GFR-Mass, weil die Niere an der Elimination beteiligt ist.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Der relative Fehler kann bei stark eingeschränkter Filtration relevant werden. B: Die Prozesse wirken in unterschiedlichen Richtungen auf die Ausscheidungsmenge. C: Sie führt Substanz aus dem Lumen zurück in den Körper. D: Ein Filtrationsmarker muss zusätzliche Anforderungen wie fehlende Sekretion und Rückresorption erfüllen. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 16–18,22–27.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Filtration, Sekretion und Rückresorption"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Filtration, Sekretion und Rückresorption"
+      ],
+      "questionGoal": "Filtration, Sekretion und Rückresorption",
+      "structuredExplanation": {
+        "coreIdea": "Filtration, Sekretion und Rückresorption",
+        "correctReasoning": "Der relative Fehler kann bei stark eingeschränkter Filtration relevant werden. Die Prozesse wirken in unterschiedlichen Richtungen auf die Ausscheidungsmenge.",
+        "wrongAnswerExplanations": {
+          "A": "Der relative Fehler kann bei stark eingeschränkter Filtration relevant werden.",
+          "B": "Die Prozesse wirken in unterschiedlichen Richtungen auf die Ausscheidungsmenge.",
+          "C": "Sie führt Substanz aus dem Lumen zurück in den Körper.",
+          "D": "Ein Filtrationsmarker muss zusätzliche Anforderungen wie fehlende Sekretion und Rückresorption erfüllen."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q16",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen im vereinfachten Modell schwacher lipophiler Säuren und Basen.",
+      "options": [
+        {
+          "text": "Eine schwache Base wird bei saurerem Urin stärker protoniert; ihre passive Rückdiffusion kann dadurch abnehmen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Eine schwache Säure wird bei alkalischerem Urin stärker protoniert und ungeladen.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Bei pH = pKa liegen Säure- und Basenform im Verhältnis 100:1 vor.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Für die passive Membranpassage ist der Ionisationszustand ohne Bedeutung.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die geladene BH+-Form tritt weniger leicht durch die Lipiddoppelschicht. B: Alkalischer pH begünstigt die deprotonierte A−-Form. C: Im einfachen Modell beträgt das Verhältnis etwa 1:1. D: Geladene und ungeladene Formen unterscheiden sich in ihrer passiven Lipidmembranpassage. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 27–29.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "pH-abhängige passive Rückdiffusion"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "pH-abhängige passive Rückdiffusion"
+      ],
+      "questionGoal": "pH-abhängige passive Rückdiffusion",
+      "structuredExplanation": {
+        "coreIdea": "pH-abhängige passive Rückdiffusion",
+        "correctReasoning": "Die geladene BH+-Form tritt weniger leicht durch die Lipiddoppelschicht.",
+        "wrongAnswerExplanations": {
+          "A": "Die geladene BH+-Form tritt weniger leicht durch die Lipiddoppelschicht.",
+          "B": "Alkalischer pH begünstigt die deprotonierte A−-Form.",
+          "C": "Im einfachen Modell beträgt das Verhältnis etwa 1:1.",
+          "D": "Geladene und ungeladene Formen unterscheiden sich in ihrer passiven Lipidmembranpassage."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q17",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen für ein lineares Modell mit konstanter intravenöser Zufuhr.",
+      "options": [
+        {
+          "text": "Im Steady State sind Zufuhr und Elimination pro Zeit im Gleichgewicht.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Eine Verdoppelung der Infusionsrate halbiert bei unveränderter Clearance den Steady-State-Spiegel.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Halbiert sich bei gleicher Zufuhr die Gesamtclearance, verdoppelt sich der neue Steady-State-Spiegel.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Bestimmung der Gesamtclearance aus G/Css erfordert im Modell ein erreichtes Konzentrationsgleichgewicht.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die im Körper vorhandene Menge ändert sich dann im Mittel nicht mehr. B: Im linearen Modell würde sich Css verdoppeln. C: Css = G / Cl beschreibt diese umgekehrte Beziehung. D: Ein noch ansteigender Spiegel darf nicht wie Css eingesetzt werden. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 13–15.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Steady State und Clearance"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Steady State und Clearance"
+      ],
+      "questionGoal": "Steady State und Clearance",
+      "structuredExplanation": {
+        "coreIdea": "Steady State und Clearance",
+        "correctReasoning": "Die im Körper vorhandene Menge ändert sich dann im Mittel nicht mehr. Css = G / Cl beschreibt diese umgekehrte Beziehung. Ein noch ansteigender Spiegel darf nicht wie Css eingesetzt werden.",
+        "wrongAnswerExplanations": {
+          "A": "Die im Körper vorhandene Menge ändert sich dann im Mittel nicht mehr.",
+          "B": "Im linearen Modell würde sich Css verdoppeln.",
+          "C": "Css = G / Cl beschreibt diese umgekehrte Beziehung.",
+          "D": "Ein noch ansteigender Spiegel darf nicht wie Css eingesetzt werden."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q18",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zum vereinfachten Dettli-Modell.",
+      "options": [
+        {
+          "text": "Bei unveränderter Einzeldosis müsste das Intervall im reinen Modell durch Q dividiert werden.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Das Modell beweist, dass die nicht-renale Elimination bei jeder urämischen Person unverändert ist.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Bei Q = 0,40 entspricht eine Erhaltungsdosisrate von 40 % der normalen Rate dem Modellziel gleicher mittlerer Exposition.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Intact-Nephron-Hypothese gilt ohne Ausnahme bei jeder akuten und chronischen Nierenkrankheit.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Bei Q = 0,40 wird es somit auf das 2,5-Fache verlängert. B: Dies ist eine vereinfachende Annahme; Urämie kann auch nicht-renale Prozesse beeinflussen. C: Dabei werden unter anderem lineare Kinetik und unveränderte übrige Bedingungen vorausgesetzt. D: Die Vorlesung betont ausdrücklich ihre Grenzen. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 30–32,35.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Anpassungsmodell und seine Grenzen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Anpassungsmodell und seine Grenzen"
+      ],
+      "questionGoal": "Anpassungsmodell und seine Grenzen",
+      "structuredExplanation": {
+        "coreIdea": "Anpassungsmodell und seine Grenzen",
+        "correctReasoning": "Bei Q = 0,40 wird es somit auf das 2,5-Fache verlängert. Dabei werden unter anderem lineare Kinetik und unveränderte übrige Bedingungen vorausgesetzt.",
+        "wrongAnswerExplanations": {
+          "A": "Bei Q = 0,40 wird es somit auf das 2,5-Fache verlängert.",
+          "B": "Dies ist eine vereinfachende Annahme; Urämie kann auch nicht-renale Prozesse beeinflussen.",
+          "C": "Dabei werden unter anderem lineare Kinetik und unveränderte übrige Bedingungen vorausgesetzt.",
+          "D": "Die Vorlesung betont ausdrücklich ihre Grenzen."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q19",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zu den besprochenen Problemkonstellationen.",
+      "options": [
+        {
+          "text": "Eine gleichzeitige Einnahme bestimmter Phosphatbinder kann die Aufnahme eines anderen Medikaments im Darm vermindern.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Verminderte Nierenfunktion kann nur die unveränderte renale Ausscheidung beeinflussen, niemals Bindung oder Metabolismus.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ödeme können das Verteilungsvolumen eines vorwiegend extrazellulär verteilten Wirkstoffs verändern.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Ein renal ausgeschiedener aktiver Metabolit kann bei Niereninsuffizienz akkumulieren, obwohl die Ausgangssubstanz überwiegend metabolisiert wird.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die Vorlesung nennt eine verminderte Ciprofloxacin-Bioverfügbarkeit als Interaktionsbeispiel. B: Die Vorlesung bespricht gerade zusätzliche Änderungen bei Urämie. C: Die Verteilung ist nicht automatisch allein durch die GFR festgelegt. D: Das Morphinbeispiel verdeutlicht die Bedeutung aktiver Metabolite. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 35–37.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Veränderte Kinetik bei Niereninsuffizienz"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Veränderte Kinetik bei Niereninsuffizienz"
+      ],
+      "questionGoal": "Veränderte Kinetik bei Niereninsuffizienz",
+      "structuredExplanation": {
+        "coreIdea": "Veränderte Kinetik bei Niereninsuffizienz",
+        "correctReasoning": "Die Vorlesung nennt eine verminderte Ciprofloxacin-Bioverfügbarkeit als Interaktionsbeispiel. Die Verteilung ist nicht automatisch allein durch die GFR festgelegt. Das Morphinbeispiel verdeutlicht die Bedeutung aktiver Metabolite.",
+        "wrongAnswerExplanations": {
+          "A": "Die Vorlesung nennt eine verminderte Ciprofloxacin-Bioverfügbarkeit als Interaktionsbeispiel.",
+          "B": "Die Vorlesung bespricht gerade zusätzliche Änderungen bei Urämie.",
+          "C": "Die Verteilung ist nicht automatisch allein durch die GFR festgelegt.",
+          "D": "Das Morphinbeispiel verdeutlicht die Bedeutung aktiver Metabolite."
+        }
+      },
+      "reviewedQualityFlags": []
+    },
+    {
+      "id": "j2_b3_kv13_q20",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block3",
+      "lectureId": "KV13",
+      "stem": "Beurteile die Aussagen zur Interpretation von Wirkstoffspiegeln bei eingeschränkter Nierenfunktion.",
+      "options": [
+        {
+          "text": "Bei instabiler Nierenfunktion kann eine früher passende Erhaltungsdosis später zu anderen Spiegeln führen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Passende neue Beschwerden trotz unauffälligem Gesamtspiegel rechtfertigen die Prüfung einer veränderten freien Konzentration.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine Dosierungstabelle macht Messungen und klinische Beobachtung bei jeder Person überflüssig.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ein hoher nephrotoxischer Wirkstoffspiegel kann die Nierenfunktion nicht weiter beeinflussen, sobald bereits eine Niereninsuffizienz vorliegt.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die Eliminationsbedingungen können sich im Verlauf ändern. B: Dies folgt aus dem Beispiel veränderter Phenytoinbindung. C: Tabellen können individuelle Kinetik, Interaktionen und Dynamik nicht vollständig abbilden. D: Eine zusätzliche Schädigung kann die Elimination weiter verschlechtern und Akkumulation verstärken. Quelle: Uehlinger: Niere und Medikamente, KV13, 08.12.2026; PDF-S. 34–39.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 3",
+        "KV13",
+        "Verlauf und Messungen berücksichtigen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Verlauf und Messungen berücksichtigen"
+      ],
+      "questionGoal": "Verlauf und Messungen berücksichtigen",
+      "structuredExplanation": {
+        "coreIdea": "Verlauf und Messungen berücksichtigen",
+        "correctReasoning": "Die Eliminationsbedingungen können sich im Verlauf ändern. Dies folgt aus dem Beispiel veränderter Phenytoinbindung.",
+        "wrongAnswerExplanations": {
+          "A": "Die Eliminationsbedingungen können sich im Verlauf ändern.",
+          "B": "Dies folgt aus dem Beispiel veränderter Phenytoinbindung.",
+          "C": "Tabellen können individuelle Kinetik, Interaktionen und Dynamik nicht vollständig abbilden.",
+          "D": "Eine zusätzliche Schädigung kann die Elimination weiter verschlechtern und Akkumulation verstärken."
+        }
+      },
+      "reviewedQualityFlags": []
+    }
+  ]
+}
