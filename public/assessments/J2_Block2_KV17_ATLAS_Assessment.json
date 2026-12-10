@@ -1,0 +1,1314 @@
+{
+  "id": "assessment_j2_block2_kv17_20261210",
+  "lectureCode": "KV17",
+  "title": "Biochemie in der Klinik",
+  "block": "J2 Block 2",
+  "subject": "Biochemie",
+  "active": true,
+  "sourceSummary": "Biochemie in der Klinik, Fiedler, 03.11.2026; Universität Bern, HS2026. 20 neu formulierte Übungsfragen anhand der Lernziele und Vorlesungsinhalte. 53 Folien visuell und die vollständige Aufnahme KV17 ausgewertet; keine explizite Lernzielfolie, deshalb inhaltsbasiert abgeleitete Lernziele. Rechenbeispiele eigenständig und anhand natürlicher Häufigkeiten geprüft. Keine Übernahme der widersprüchlichen Zahlen auf Screeningfolien oder pauschaler Altersaussagen zu Referenzintervallen. Schwierigkeit redaktionell eingeschätzt, nicht empirisch kalibriert. Redaktionelle Einzelprüfung von Stämmen, Schlüsseln und Begründungen am 10.12.2026 abgeschlossen.",
+  "learningObjectives": [
+    {
+      "id": "lo1",
+      "text": "Indikation, Präanalytik, Analytik und Befundinterpretation im diagnostischen Zyklus unterscheiden."
+    },
+    {
+      "id": "lo2",
+      "text": "Sensitivität, Spezifität und die Folgen veränderter Entscheidungsgrenzen erklären."
+    },
+    {
+      "id": "lo3",
+      "text": "Prädiktive Werte berechnen und in Abhängigkeit von der Vortestwahrscheinlichkeit interpretieren."
+    },
+    {
+      "id": "lo4",
+      "text": "Biologische Einflussgrössen und präanalytische Störungen erkennen."
+    },
+    {
+      "id": "lo5",
+      "text": "Referenzbereiche, Entscheidungsgrenzen und Messwertverläufe sachgerecht einordnen."
+    },
+    {
+      "id": "lo6",
+      "text": "Prädiktion, Diagnostik und Prognose sowie Grenzen von Risikoscores unterscheiden."
+    }
+  ],
+  "questions": [
+    {
+      "id": "j2_b2_kv17_q01",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Welche Wahrscheinlichkeit beschreibt die diagnostische Sensitivität?",
+      "options": [
+        {
+          "text": "Ein negatives Testergebnis bei fehlender Zielkrankheit.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein positives Testergebnis bei tatsächlich vorliegender Zielkrankheit.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Gesundheit bei negativem Testergebnis.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ein positives Testergebnis unabhängig vom Krankheitsstatus.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Eine Zielkrankheit bei positivem Testergebnis.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Das ist die Spezifität. B: Sensitivität ist der Anteil richtig positiver Ergebnisse unter den Erkrankten. C: Das ist der negative prädiktive Wert. D: Die Positivrate allein ist keine Sensitivität. E: Das ist der positive prädiktive Wert. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 13–17.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Sensitivität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Sensitivität"
+      ],
+      "questionGoal": "Sensitivität",
+      "structuredExplanation": {
+        "coreIdea": "Sensitivität",
+        "correctReasoning": "Sensitivität ist der Anteil richtig positiver Ergebnisse unter den Erkrankten.",
+        "wrongAnswerExplanations": {
+          "A": "Das ist die Spezifität.",
+          "C": "Das ist der negative prädiktive Wert.",
+          "D": "Die Positivrate allein ist keine Sensitivität.",
+          "E": "Das ist der positive prädiktive Wert."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv17_q02",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Von 200 Personen ohne Zielkrankheit haben 180 ein negatives und 20 ein positives Testergebnis. Wie hoch ist die Spezifität?",
+      "options": [
+        {
+          "text": "50 %.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "10 %.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "80 %.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "90 %.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Ohne die Anzahl Erkrankter nicht berechenbar.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Die zwei möglichen Testergebnisse sind nicht gleich häufig. B: Das ist hier die Falsch-Positiv-Rate. C: Der Anteil richtig negativer Befunde beträgt 180/200 und damit 90 %. D: 180 von 200 Gesunden werden richtig negativ erkannt. E: Für die Spezifität genügt die Gruppe ohne Zielkrankheit. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 13–17.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Spezifität berechnen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Spezifität berechnen"
+      ],
+      "questionGoal": "Spezifität berechnen",
+      "structuredExplanation": {
+        "coreIdea": "Spezifität berechnen",
+        "correctReasoning": "180 von 200 Gesunden werden richtig negativ erkannt.",
+        "wrongAnswerExplanations": {
+          "A": "Die zwei möglichen Testergebnisse sind nicht gleich häufig.",
+          "B": "Das ist hier die Falsch-Positiv-Rate.",
+          "C": "Der Anteil richtig negativer Befunde beträgt 180/200 und damit 90 %.",
+          "E": "Für die Spezifität genügt die Gruppe ohne Zielkrankheit."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q03",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Ein Test gilt bei hohen Messwerten als positiv. Was geschieht typischerweise, wenn sein positiver Cut-off gesenkt wird und die Messwertverteilungen unverändert bleiben?",
+      "options": [
+        {
+          "text": "Sensitivität steigt, Spezifität sinkt.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Sensitivität und Spezifität steigen gemeinsam auf 100 %.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die biologische Messwertstreuung verschwindet.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Die Prävalenz der Zielkrankheit steigt.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Sensitivität sinkt, Spezifität steigt.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Mehr Erkrankte, aber auch mehr Gesunde überschreiten die tiefere Grenze. B: Eine Grenzverschiebung beseitigt die Überlappung der Verteilungen nicht. C: Die Verteilungen bleiben nach Voraussetzung unverändert. D: Die Grenze ändert die Testklassifikation, nicht die Erkrankungshäufigkeit. E: Das wäre bei einer Erhöhung der Grenze zu erwarten. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 20–23.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Cut-off verschieben"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Cut-off verschieben"
+      ],
+      "questionGoal": "Cut-off verschieben",
+      "structuredExplanation": {
+        "coreIdea": "Cut-off verschieben",
+        "correctReasoning": "Mehr Erkrankte, aber auch mehr Gesunde überschreiten die tiefere Grenze.",
+        "wrongAnswerExplanations": {
+          "B": "Eine Grenzverschiebung beseitigt die Überlappung der Verteilungen nicht.",
+          "C": "Die Verteilungen bleiben nach Voraussetzung unverändert.",
+          "D": "Die Grenze ändert die Testklassifikation, nicht die Erkrankungshäufigkeit.",
+          "E": "Das wäre bei einer Erhöhung der Grenze zu erwarten."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q04",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "In einer Gruppe sind 40 Testergebnisse richtig positiv und 60 falsch positiv. Wie hoch ist der positive prädiktive Wert?",
+      "options": [
+        {
+          "text": "100 %.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ohne die Zahl negativer Ergebnisse nicht berechenbar.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "40 %.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "60 %.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "67 %.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Ein positives Ergebnis stammt in dieser Gruppe nicht zwingend von Erkrankten. B: Der positive prädiktive Wert verwendet nur die positiven Ergebnisse. C: Von insgesamt 100 positiven Ergebnissen stammen 40 von Erkrankten. D: 60 % der positiven Ergebnisse sind hier falsch positiv. E: 40/60 ist nicht der Anteil Erkrankter an allen positiven Ergebnissen. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 47–50.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Positiver prädiktiver Wert"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Positiver prädiktiver Wert"
+      ],
+      "questionGoal": "Positiver prädiktiver Wert",
+      "structuredExplanation": {
+        "coreIdea": "Positiver prädiktiver Wert",
+        "correctReasoning": "Von insgesamt 100 positiven Ergebnissen stammen 40 von Erkrankten.",
+        "wrongAnswerExplanations": {
+          "A": "Ein positives Ergebnis stammt in dieser Gruppe nicht zwingend von Erkrankten.",
+          "B": "Der positive prädiktive Wert verwendet nur die positiven Ergebnisse.",
+          "D": "60 % der positiven Ergebnisse sind hier falsch positiv.",
+          "E": "40/60 ist nicht der Anteil Erkrankter an allen positiven Ergebnissen."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q05",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Was beschreibt der negative prädiktive Wert eines Tests?",
+      "options": [
+        {
+          "text": "Den Anteil Gesunder an der gesamten untersuchten Population.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Den Anteil negativer Tests unter allen Erkrankten.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Den Anteil positiver Tests unter allen Erkrankten.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Den Anteil tatsächlich nicht Erkrankter unter den Personen mit negativem Test.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Den Anteil negativer Tests unter allen Gesunden.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Das ist das Komplement der Prävalenz, kein prädiktiver Wert. B: Das ist die Falsch-Negativ-Rate. C: Das ist die Sensitivität. D: Die Bezugsgruppe sind alle negativ Getesteten. E: Das ist die Spezifität. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 47.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Negativer prädiktiver Wert"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "recall",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Negativer prädiktiver Wert"
+      ],
+      "questionGoal": "Negativer prädiktiver Wert",
+      "structuredExplanation": {
+        "coreIdea": "Negativer prädiktiver Wert",
+        "correctReasoning": "Die Bezugsgruppe sind alle negativ Getesteten.",
+        "wrongAnswerExplanations": {
+          "A": "Das ist das Komplement der Prävalenz, kein prädiktiver Wert.",
+          "B": "Das ist die Falsch-Negativ-Rate.",
+          "C": "Das ist die Sensitivität.",
+          "E": "Das ist die Spezifität."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy",
+        "too_easy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv17_q06",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Ein zentrales Referenzintervall umfasst definitionsgemäss 95 % einer geeigneten gesunden Referenzpopulation. Was bedeutet ein knapp darüberliegender Einzelwert?",
+      "options": [
+        {
+          "text": "Er beweist, dass die Person nicht zur Altersgruppe des Referenzintervalls gehört.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Er beweist mit 95 % Wahrscheinlichkeit eine Krankheit.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Er kann auch bei einer gesunden Person vorkommen und muss im Kontext beurteilt werden.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Er darf unabhängig von Symptomen grundsätzlich ignoriert werden.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Er zeigt zwingend einen Fehler des Analysegeräts.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Auch passende gesunde Referenzpersonen können ausserhalb liegen. B: Die Abdeckung eines Referenzintervalls ist kein positiver prädiktiver Wert. C: Etwa 5 % der gesunden Referenzpersonen liegen ausserhalb des Intervalls. D: Ein auffälliger Wert benötigt eine angemessene Einordnung. E: Biologische Streuung kann einen solchen Wert erklären. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 43–44.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Referenzintervall"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Referenzintervall"
+      ],
+      "questionGoal": "Referenzintervall",
+      "structuredExplanation": {
+        "coreIdea": "Referenzintervall",
+        "correctReasoning": "Etwa 5 % der gesunden Referenzpersonen liegen ausserhalb des Intervalls.",
+        "wrongAnswerExplanations": {
+          "A": "Auch passende gesunde Referenzpersonen können ausserhalb liegen.",
+          "B": "Die Abdeckung eines Referenzintervalls ist kein positiver prädiktiver Wert.",
+          "D": "Ein auffälliger Wert benötigt eine angemessene Einordnung.",
+          "E": "Biologische Streuung kann einen solchen Wert erklären."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q07",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Ein kardiales Troponin ist erhöht. Welche Schlussfolgerung ist allein daraus gerechtfertigt?",
+      "options": [
+        {
+          "text": "Es liegt ein Hinweis auf eine Myokardschädigung vor; die Ursache benötigt weitere Einordnung.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Eine Myokarditis ist damit ausgeschlossen.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein zweiter Messwert kann die Interpretation grundsätzlich nicht verändern.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der klinische Verlauf hat keine zusätzliche diagnostische Bedeutung.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Ein thrombotischer Koronarverschluss ist damit bewiesen.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Eine Troponinerhöhung beweist für sich keinen ischämischen Myokardinfarkt. B: Auch eine Myokarditis kann Troponin erhöhen. C: Wiederholungsmessungen können eine akute Dynamik erkennen lassen. D: Die Dynamik kann wesentliche Zusatzinformation liefern. E: Dafür reicht der isolierte Laborbefund nicht aus. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 11,21,24–27.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Troponin im Kontext"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Troponin im Kontext"
+      ],
+      "questionGoal": "Troponin im Kontext",
+      "structuredExplanation": {
+        "coreIdea": "Troponin im Kontext",
+        "correctReasoning": "Eine Troponinerhöhung beweist für sich keinen ischämischen Myokardinfarkt.",
+        "wrongAnswerExplanations": {
+          "B": "Auch eine Myokarditis kann Troponin erhöhen.",
+          "C": "Wiederholungsmessungen können eine akute Dynamik erkennen lassen.",
+          "D": "Die Dynamik kann wesentliche Zusatzinformation liefern.",
+          "E": "Dafür reicht der isolierte Laborbefund nicht aus."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q08",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Zwei Personen haben denselben aktuell erhöhten Laborwert. Bei einer ist er seit Monaten stabil, bei der anderen rasch angestiegen. Warum ist die Vorgeschichte relevant?",
+      "options": [
+        {
+          "text": "Nur der höchste Wert kann klinisch interpretiert werden.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein stabil erhöhter Wert ist definitionsgemäss physiologisch.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein Verlauf kann eine akute Veränderung von einer länger bestehenden Erhöhung unterscheiden helfen.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Verlaufswerte beseitigen sämtliche präanalytischen Fehler.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Jeder Anstieg beweist dieselbe Krankheit.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Auch Ausgangswert und Änderungsrate sind informativ. B: Stabilität beweist keine Gesundheit. C: Der Einzelwert enthält diese zeitliche Information nicht. D: Vergleichbare und geeignete Proben bleiben Voraussetzung. E: Viele Ursachen können eine Messwertdynamik erzeugen. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 24–27.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Messwertdynamik"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Messwertdynamik"
+      ],
+      "questionGoal": "Messwertdynamik",
+      "structuredExplanation": {
+        "coreIdea": "Messwertdynamik",
+        "correctReasoning": "Der Einzelwert enthält diese zeitliche Information nicht.",
+        "wrongAnswerExplanations": {
+          "A": "Auch Ausgangswert und Änderungsrate sind informativ.",
+          "B": "Stabilität beweist keine Gesundheit.",
+          "D": "Vergleichbare und geeignete Proben bleiben Voraussetzung.",
+          "E": "Viele Ursachen können eine Messwertdynamik erzeugen."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q09",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Eine Blutprobe wurde bei der Abnahme hämolytisch. Weshalb kann ein erhöhter Kaliumwert dann die Situation im Körper falsch wiedergeben?",
+      "options": [
+        {
+          "text": "Kalium kann ausschliesslich aus dem Extrazellulärraum stammen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die In-vitro-Hämolyse beweist, dass im Körper eine gleich starke Hämolyse bestand.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Kalium wird aus geschädigten Blutzellen in die Probe freigesetzt.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Freisetzung von Kalium aus Blutzellen senkt zwangsläufig die gemessene Konzentration.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Hämolyse verändert nur die Farbe und niemals die Zusammensetzung der Probe.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Kalium ist überwiegend intrazellulär vorhanden. B: Die Schädigung kann erst bei der Abnahme entstanden sein. C: Eine In-vitro-Hämolyse kann eine Pseudohyperkaliämie erzeugen. D: Freigesetztes Kalium kann die Konzentration ausserhalb der Zellen erhöhen. E: Durch Zellzerfall werden intrazelluläre Bestandteile freigesetzt. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 39–40.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Hämolyse und Kalium"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Hämolyse und Kalium"
+      ],
+      "questionGoal": "Hämolyse und Kalium",
+      "structuredExplanation": {
+        "coreIdea": "Hämolyse und Kalium",
+        "correctReasoning": "Eine In-vitro-Hämolyse kann eine Pseudohyperkaliämie erzeugen.",
+        "wrongAnswerExplanations": {
+          "A": "Kalium ist überwiegend intrazellulär vorhanden.",
+          "B": "Die Schädigung kann erst bei der Abnahme entstanden sein.",
+          "D": "Freigesetztes Kalium kann die Konzentration ausserhalb der Zellen erhöhen.",
+          "E": "Durch Zellzerfall werden intrazelluläre Bestandteile freigesetzt."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q10",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Welche Beobachtung ist ein Beispiel für eine biologische In-vivo-Einflussgrösse eines Laborwertes?",
+      "options": [
+        {
+          "text": "Die Patientenidentifikation auf dem Röhrchen ist vertauscht.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein Gerät überträgt die falsche Einheit in den Befund.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein Hormonspiegel unterscheidet sich aufgrund zirkadianer Rhythmik zwischen Morgen und Abend.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Ein falscher Röhrchenzusatz stört die Messreaktion.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Blutzellen zerfallen durch unsachgemässe Probenbehandlung.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Eine Verwechslung ist kein biologischer Einfluss. B: Das ist ein technischer beziehungsweise postanalytischer Fehler. C: Die Konzentrationsänderung besteht bereits im Körper. D: Das ist eine Störung durch Probenmaterial beziehungsweise Analytik. E: Das ist ein präanalytisches Problem. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 33–36.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Biologische Einflussgrösse"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Biologische Einflussgrösse"
+      ],
+      "questionGoal": "Biologische Einflussgrösse",
+      "structuredExplanation": {
+        "coreIdea": "Biologische Einflussgrösse",
+        "correctReasoning": "Die Konzentrationsänderung besteht bereits im Körper.",
+        "wrongAnswerExplanations": {
+          "A": "Eine Verwechslung ist kein biologischer Einfluss.",
+          "B": "Das ist ein technischer beziehungsweise postanalytischer Fehler.",
+          "D": "Das ist eine Störung durch Probenmaterial beziehungsweise Analytik.",
+          "E": "Das ist ein präanalytisches Problem."
+        }
+      },
+      "reviewedQualityFlags": [
+        "too_recall_heavy"
+      ]
+    },
+    {
+      "id": "j2_b2_kv17_q11",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "An welcher Stelle des labordiagnostischen Zyklus ist die Wahl eines Tests anhand einer konkreten Verdachtsdiagnose einzuordnen?",
+      "options": [
+        {
+          "text": "Ausschliesslich bei der Kalibrierung des Analysegeräts.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Beim technischen Versand eines fertigen Ergebnisses.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Erst nach Abschluss der Befundinterpretation.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Bei der rein chemischen Reaktion im Messküvettchen.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Indikationsstellung vor Probenanalyse.",
+          "correct": true,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Kalibrierung ist ein analytischer Arbeitsschritt. B: Befundübermittlung folgt auf die Messung. C: Die Indikation muss vor der Anforderung feststehen. D: Diese gehört zur Analytik, nicht zur Testindikation. E: Die klinische Frage soll die Testauswahl bestimmen. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 7–9,32,41.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Diagnostischer Zyklus"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Diagnostischer Zyklus"
+      ],
+      "questionGoal": "Diagnostischer Zyklus",
+      "structuredExplanation": {
+        "coreIdea": "Diagnostischer Zyklus",
+        "correctReasoning": "Die klinische Frage soll die Testauswahl bestimmen.",
+        "wrongAnswerExplanations": {
+          "A": "Kalibrierung ist ein analytischer Arbeitsschritt.",
+          "B": "Befundübermittlung folgt auf die Messung.",
+          "C": "Die Indikation muss vor der Anforderung feststehen.",
+          "D": "Diese gehört zur Analytik, nicht zur Testindikation."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q12",
+      "type": "A",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Eine pathogene genetische Variante erhöht das spätere Erkrankungsrisiko einer aktuell gesunden Person. Welche Aussage trifft die Aussagekraft dieses Befundes am besten?",
+      "options": [
+        {
+          "text": "Eine spätere Erkrankung tritt unabhängig von der Variante mit Sicherheit nie auf.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Der Befund beschreibt ausschliesslich den bisherigen Therapieverlauf.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Die Zielkrankheit ist zum Zeitpunkt der Blutentnahme sicher manifest.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der Befund erlaubt eine Risikoeinschätzung, beweist aber keine bereits manifeste Erkrankung.",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Prädiktive Befunde können grundsätzlich keine Präventionsentscheidungen beeinflussen.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "A: Eine Risikoerhöhung erlaubt diesen Schluss nicht. B: Es wurde keine Therapieantwort gemessen. C: Eine Risikovariante beweist keine gegenwärtige Manifestation. D: Eine Krankheitsanlage und eine aktuell bestehende Krankheit sind zu unterscheiden. E: Risikobefunde können für Prävention relevant sein. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 4–5.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Prädiktion und Diagnose"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Prädiktion und Diagnose"
+      ],
+      "questionGoal": "Prädiktion und Diagnose",
+      "structuredExplanation": {
+        "coreIdea": "Prädiktion und Diagnose",
+        "correctReasoning": "Eine Krankheitsanlage und eine aktuell bestehende Krankheit sind zu unterscheiden.",
+        "wrongAnswerExplanations": {
+          "A": "Eine Risikoerhöhung erlaubt diesen Schluss nicht.",
+          "B": "Es wurde keine Therapieantwort gemessen.",
+          "C": "Eine Risikovariante beweist keine gegenwärtige Manifestation.",
+          "E": "Risikobefunde können für Prävention relevant sein."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q13",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zu diagnostischer Sensitivität und Spezifität.",
+      "options": [
+        {
+          "text": "Ein falsch negatives Ergebnis entsteht bei einer erkrankten Person.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Ein falsch positives Ergebnis entsteht bei einer Person ohne die Zielkrankheit.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Eine hohe Sensitivität garantiert einen hohen positiven prädiktiven Wert.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Spezifität ist gleichbedeutend mit der Wahrscheinlichkeit einer Krankheit nach positivem Test.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Die Zielkrankheit liegt trotz negativem Test vor. B: Der Test ist positiv, obwohl die definierte Zielkrankheit fehlt. C: Der prädiktive Wert hängt zusätzlich von Spezifität und Vortestwahrscheinlichkeit ab. D: Diese Wahrscheinlichkeit beschreibt der positive prädiktive Wert. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 13–23.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Trennschärfe und Fehlerarten"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Trennschärfe und Fehlerarten"
+      ],
+      "questionGoal": "Trennschärfe und Fehlerarten",
+      "structuredExplanation": {
+        "coreIdea": "Trennschärfe und Fehlerarten",
+        "correctReasoning": "Die Zielkrankheit liegt trotz negativem Test vor. Der Test ist positiv, obwohl die definierte Zielkrankheit fehlt.",
+        "wrongAnswerExplanations": {
+          "A": "Die Zielkrankheit liegt trotz negativem Test vor.",
+          "B": "Der Test ist positiv, obwohl die definierte Zielkrankheit fehlt.",
+          "C": "Der prädiktive Wert hängt zusätzlich von Spezifität und Vortestwahrscheinlichkeit ab.",
+          "D": "Diese Wahrscheinlichkeit beschreibt der positive prädiktive Wert."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q14",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Derselbe Test wird mit unveränderter Sensitivität und Spezifität in zwei Gruppen eingesetzt. Beurteile die Aussagen.",
+      "options": [
+        {
+          "text": "Bei sehr niedriger Prävalenz können falsch positive Ergebnisse die richtig positiven überwiegen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Bei höherer Prävalenz steigt typischerweise der positive prädiktive Wert.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Bei höherer Prävalenz sinkt unter sonst gleichen Bedingungen der positive prädiktive Wert.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine niedrigere Prävalenz vermindert die Zahl Gesunder in einer gleich grossen Gruppe.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Schon eine kleine Falsch-Positiv-Rate kann bei vielen Gesunden ins Gewicht fallen. B: Ein positiver Test stammt dann häufiger von einer erkrankten Person. C: Er steigt typischerweise, weil positive Ergebnisse häufiger von Erkrankten stammen. D: Bei niedrigerer Prävalenz gibt es mehr Gesunde. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 48–51.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Vortestwahrscheinlichkeit"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Vortestwahrscheinlichkeit"
+      ],
+      "questionGoal": "Vortestwahrscheinlichkeit",
+      "structuredExplanation": {
+        "coreIdea": "Vortestwahrscheinlichkeit",
+        "correctReasoning": "Schon eine kleine Falsch-Positiv-Rate kann bei vielen Gesunden ins Gewicht fallen. Ein positiver Test stammt dann häufiger von einer erkrankten Person.",
+        "wrongAnswerExplanations": {
+          "A": "Schon eine kleine Falsch-Positiv-Rate kann bei vielen Gesunden ins Gewicht fallen.",
+          "B": "Ein positiver Test stammt dann häufiger von einer erkrankten Person.",
+          "C": "Er steigt typischerweise, weil positive Ergebnisse häufiger von Erkrankten stammen.",
+          "D": "Bei niedrigerer Prävalenz gibt es mehr Gesunde."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q15",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zur Präanalytik.",
+      "options": [
+        {
+          "text": "Eine automatisierte Analytik korrigiert eine Probenverwechslung zuverlässig.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Langer Venenstau kann Messwerte verändern.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die Transportbedingungen sind nach korrekter Blutentnahme ohne Bedeutung.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Probengefäss und Probenfüllung können die Verwertbarkeit eines Ergebnisses beeinflussen.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Ein korrekt gemessener Wert kann trotzdem der falschen Person zugeordnet sein. B: Deshalb gehört eine standardisierte Entnahme zur Qualitätssicherung. C: Zeit und Bedingungen können die Probe weiter verändern. D: Röhrchenzusatz und Mischungsverhältnis müssen zur Untersuchung passen. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 32–40.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Präanalytische Qualität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Präanalytische Qualität"
+      ],
+      "questionGoal": "Präanalytische Qualität",
+      "structuredExplanation": {
+        "coreIdea": "Präanalytische Qualität",
+        "correctReasoning": "Deshalb gehört eine standardisierte Entnahme zur Qualitätssicherung. Röhrchenzusatz und Mischungsverhältnis müssen zur Untersuchung passen.",
+        "wrongAnswerExplanations": {
+          "A": "Ein korrekt gemessener Wert kann trotzdem der falschen Person zugeordnet sein.",
+          "B": "Deshalb gehört eine standardisierte Entnahme zur Qualitätssicherung.",
+          "C": "Zeit und Bedingungen können die Probe weiter verändern.",
+          "D": "Röhrchenzusatz und Mischungsverhältnis müssen zur Untersuchung passen."
+        }
+      },
+      "reviewedQualityFlags": [
+        "low_concept_depth"
+      ]
+    },
+    {
+      "id": "j2_b2_kv17_q16",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zu Referenzbereichen und diagnostischen Cut-offs.",
+      "options": [
+        {
+          "text": "Alter und Geschlecht dürfen bei der Auswahl eines Referenzintervalls keine Rolle spielen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Jede diagnostische Entscheidungsgrenze entspricht zwangsläufig der oberen Referenzgrenze.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein Wert innerhalb des Referenzbereichs schliesst jede Erkrankung aus.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ein Referenzbereich beschreibt die Verteilung in einer definierten Referenzpopulation.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Biologische Unterschiede können getrennte Referenzintervalle erforderlich machen. B: Entscheidungsgrenzen können anhand von Erkrankungsrisiken festgelegt werden. C: Auch Erkrankte können bei einem bestimmten Parameter einen Referenzwert aufweisen. D: Seine Übertragbarkeit auf andere Populationen muss bedacht werden. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 43–46.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Referenzbereich und Entscheidungsgrenze"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Referenzbereich und Entscheidungsgrenze"
+      ],
+      "questionGoal": "Referenzbereich und Entscheidungsgrenze",
+      "structuredExplanation": {
+        "coreIdea": "Referenzbereich und Entscheidungsgrenze",
+        "correctReasoning": "Seine Übertragbarkeit auf andere Populationen muss bedacht werden.",
+        "wrongAnswerExplanations": {
+          "A": "Biologische Unterschiede können getrennte Referenzintervalle erforderlich machen.",
+          "B": "Entscheidungsgrenzen können anhand von Erkrankungsrisiken festgelegt werden.",
+          "C": "Auch Erkrankte können bei einem bestimmten Parameter einen Referenzwert aufweisen.",
+          "D": "Seine Übertragbarkeit auf andere Populationen muss bedacht werden."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q17",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zur Interpretation von Laborbefunden.",
+      "options": [
+        {
+          "text": "Ein einzelner auffälliger Parameter identifiziert die Ursache ohne weitere Informationen eindeutig.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein auffälliger Messwert sollte auf Plausibilität geprüft werden.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Änderungen der Entnahmebedingungen können bei Verlaufsvergleichen ignoriert werden.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Mehrere zusammenpassende Befunde können eine Verdachtsdiagnose stützen.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Verschiedene Ursachen können denselben Parameter verändern. B: Probenqualität und klinischer Kontext gehören zu dieser Prüfung. C: Unterschiedliche Bedingungen können einen scheinbaren Verlauf erzeugen. D: Eine Konstellation liefert mehr Kontext als ein isolierter Parameter. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 24–27,42,46.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Befundkonstellation und Kinetik"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Befundkonstellation und Kinetik"
+      ],
+      "questionGoal": "Befundkonstellation und Kinetik",
+      "structuredExplanation": {
+        "coreIdea": "Befundkonstellation und Kinetik",
+        "correctReasoning": "Probenqualität und klinischer Kontext gehören zu dieser Prüfung. Eine Konstellation liefert mehr Kontext als ein isolierter Parameter.",
+        "wrongAnswerExplanations": {
+          "A": "Verschiedene Ursachen können denselben Parameter verändern.",
+          "B": "Probenqualität und klinischer Kontext gehören zu dieser Prüfung.",
+          "C": "Unterschiedliche Bedingungen können einen scheinbaren Verlauf erzeugen.",
+          "D": "Eine Konstellation liefert mehr Kontext als ein isolierter Parameter."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q18",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zur ungezielten Testung auf eine seltene Zielkrankheit.",
+      "options": [
+        {
+          "text": "Eine klinische Anamnese kann die Vortestwahrscheinlichkeit grundsätzlich nicht beeinflussen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die Spezifität allein genügt zur Berechnung des positiven prädiktiven Werts.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein positives Resultat macht weitere diagnostische Einordnung überflüssig.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Viele getestete Gesunde können trotz hoher Spezifität zu zahlreichen falsch positiven Ergebnissen führen.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Symptome und Risikofaktoren verändern die Ausgangseinschätzung. B: Sensitivität und Prävalenz werden ebenfalls benötigt. C: Der prädiktive Wert kann bei niedriger Vortestwahrscheinlichkeit gering sein. D: Die grosse Zahl Gesunder bestimmt die absolute Zahl solcher Befunde mit. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 48–51.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Ungezieltes Screening"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Ungezieltes Screening"
+      ],
+      "questionGoal": "Ungezieltes Screening",
+      "structuredExplanation": {
+        "coreIdea": "Ungezieltes Screening",
+        "correctReasoning": "Die grosse Zahl Gesunder bestimmt die absolute Zahl solcher Befunde mit.",
+        "wrongAnswerExplanations": {
+          "A": "Symptome und Risikofaktoren verändern die Ausgangseinschätzung.",
+          "B": "Sensitivität und Prävalenz werden ebenfalls benötigt.",
+          "C": "Der prädiktive Wert kann bei niedriger Vortestwahrscheinlichkeit gering sein.",
+          "D": "Die grosse Zahl Gesunder bestimmt die absolute Zahl solcher Befunde mit."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q19",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo6",
+      "learningObjectiveIds": [
+        "lo6"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zur Verwendung eines medizinischen Risikoscores.",
+      "options": [
+        {
+          "text": "Der Vorhersagezeitraum gehört zur Interpretation.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Die untersuchte Person sollte zur Population passen, für die der Score geeignet ist.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Der vorhergesagte Endpunkt muss bekannt sein.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Gleiche LDL-Werte bedeuten unabhängig von Alter und weiteren Faktoren dasselbe Gesamtrisiko.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Ein Zehnjahresrisiko ist nicht dasselbe wie ein Lebenszeitrisiko. B: Eine unpassende Anwendung kann das Risiko verzerrt darstellen. C: Ein Score kann etwa ein bestimmtes Ereignis statt jede denkbare Erkrankung prognostizieren. D: Das Risiko hängt von mehreren Merkmalen ab. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 29–31.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Risikoscores"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Risikoscores"
+      ],
+      "questionGoal": "Risikoscores",
+      "structuredExplanation": {
+        "coreIdea": "Risikoscores",
+        "correctReasoning": "Ein Zehnjahresrisiko ist nicht dasselbe wie ein Lebenszeitrisiko. Eine unpassende Anwendung kann das Risiko verzerrt darstellen. Ein Score kann etwa ein bestimmtes Ereignis statt jede denkbare Erkrankung prognostizieren.",
+        "wrongAnswerExplanations": {
+          "A": "Ein Zehnjahresrisiko ist nicht dasselbe wie ein Lebenszeitrisiko.",
+          "B": "Eine unpassende Anwendung kann das Risiko verzerrt darstellen.",
+          "C": "Ein Score kann etwa ein bestimmtes Ereignis statt jede denkbare Erkrankung prognostizieren.",
+          "D": "Das Risiko hängt von mehreren Merkmalen ab."
+        }
+      }
+    },
+    {
+      "id": "j2_b2_kv17_q20",
+      "type": "KPRIM",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1"
+      ],
+      "blockId": "j2-block2",
+      "lectureId": "KV17",
+      "stem": "Beurteile die Aussagen zur Rolle der Labordiagnostik.",
+      "options": [
+        {
+          "text": "Die Auswahl sehr vieler Tests ersetzt eine konkrete diagnostische Fragestellung.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein technisch korrektes Messergebnis kann klinisch falsch interpretiert werden.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Befundinterpretation ist ausschliesslich eine Aufgabe des Analysegeräts.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine Prognose schätzt einen zukünftigen Verlauf oder ein zukünftiges Ereignis ein.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "A: Ungezielte Testung kann zusätzliche schwer einzuordnende Zufallsbefunde erzeugen. B: Analytische Richtigkeit allein garantiert keine richtige diagnostische Schlussfolgerung. C: Die medizinische Interpretation benötigt den klinischen Kontext. D: Sie unterscheidet sich von der Feststellung einer aktuellen Diagnose. Quelle: Biochemie in der Klinik, Fiedler, 03.11.2026; PDF-S. 5,7–8,41–42,52.",
+      "trap": "",
+      "tags": [
+        "J2",
+        "Block 2",
+        "KV17",
+        "Laborinformationen einordnen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "understanding",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Laborinformationen einordnen"
+      ],
+      "questionGoal": "Laborinformationen einordnen",
+      "structuredExplanation": {
+        "coreIdea": "Laborinformationen einordnen",
+        "correctReasoning": "Analytische Richtigkeit allein garantiert keine richtige diagnostische Schlussfolgerung. Sie unterscheidet sich von der Feststellung einer aktuellen Diagnose.",
+        "wrongAnswerExplanations": {
+          "A": "Ungezielte Testung kann zusätzliche schwer einzuordnende Zufallsbefunde erzeugen.",
+          "B": "Analytische Richtigkeit allein garantiert keine richtige diagnostische Schlussfolgerung.",
+          "C": "Die medizinische Interpretation benötigt den klinischen Kontext.",
+          "D": "Sie unterscheidet sich von der Feststellung einer aktuellen Diagnose."
+        }
+      },
+      "reviewedQualityFlags": [
+        "weak_distractor"
+      ]
+    }
+  ]
+}
