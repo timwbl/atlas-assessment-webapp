@@ -120,7 +120,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return !!value && typeof value === "object" && !Array.isArray(value);
 }
 
-function supabaseConfig(): { url: string; anonKey: string } {
+export function supabaseConfig(): { url: string; anonKey: string } {
   const rawUrl = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim() || "";
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim() || "";
   const url = normalizeSupabaseUrl(rawUrl);

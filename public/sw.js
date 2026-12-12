@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-mobile-v4-0";
+const CACHE_NAME = "atlas-mobile-v4-1";
 const APP_SHELL = [
   "/manifest.webmanifest",
   "/atlas-logo.svg"
@@ -56,7 +56,11 @@ async function networkFirst(request, fallbackPath) {
   const cache = await caches.open(CACHE_NAME);
   try {
     const response = await fetch(request);
-    if (response.ok) await cache.put(request, response.clone());
+    if (response.ok && !response.headers.get("cache-control")?.includes("no-store")) {
+      await cache.put(request, response.clone());
+    } else {
+      await cache.delete(request);
+    }
     return response;
   } catch {
     return (await cache.match(request))

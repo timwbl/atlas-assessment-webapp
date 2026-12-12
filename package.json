@@ -16,7 +16,8 @@
     "readiness:test": "rm -rf .readiness-test && tsc lib/blockReadiness.ts lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .readiness-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/block-readiness-test.cjs .readiness-test && rm -rf .readiness-test",
     "catalog:test": "rm -rf .catalog-test && tsc lib/assessmentCatalog.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .catalog-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/assessment-catalog-test.cjs ./.catalog-test/assessmentCatalog.js && rm -rf .catalog-test",
     "membership:test": "node scripts/member-access-test.cjs",
-    "client:test": "node scripts/run-assessment-client-tests.cjs"
+    "client:test": "node scripts/run-assessment-client-tests.cjs",
+    "billing:test": "node scripts/semester-billing-test.cjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.9",

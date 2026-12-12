@@ -1,3 +1,4 @@
+import { semesterAccessRequired } from "@/lib/semesterBilling";
 import { NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/serverAuth";
 import { hasPriorityAccess, MEMBER_SESSION_COOKIE } from "@/lib/memberAccess";
@@ -12,9 +13,10 @@ export async function POST(request: Request) {
     status: auth ? 200 : 401,
     headers: { "Cache-Control": "no-store" }
   });
-  response.cookies.set(MEMBER_SESSION_COOKIE, auth && hasPriorityAccess(auth.profile) ? auth.token : "", {
+  const sessionToken = auth && (hasPriorityAccess(auth.profile) || semesterAccessRequired()) ? auth.token : "";
+  response.cookies.set(MEMBER_SESSION_COOKIE, sessionToken, {
     httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "lax", path: "/",
-    maxAge: auth && hasPriorityAccess(auth.profile) ? 3600 : 0
+    maxAge: sessionToken ? 3600 : 0
   });
   return response;
 }

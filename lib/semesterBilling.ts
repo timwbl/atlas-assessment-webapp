@@ -1,0 +1,57 @@
+export const SEMESTER_PRICE_RAPPEN = 500;
+
+export type BillingMode = "off" | "test" | "live";
+
+export function billingMode(): BillingMode {
+  const mode = process.env.ATLAS_BILLING_MODE;
+  return mode === "test" || mode === "live" ? mode : "off";
+}
+
+export function semesterAccessRequired(): boolean {
+  return billingMode() !== "off" && process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
+}
+
+const schoolCalendar = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Zurich", year: "numeric", month: "numeric", day: "numeric"
+});
+
+const zurichOffset = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Zurich", timeZoneName: "longOffset"
+});
+
+function zurichMidnight(year: number, month: number): number {
+  const iso = `${year}-${String(month).padStart(2, "0")}-01`;
+  const offset = zurichOffset.formatToParts(new Date(`${iso}T00:00:00Z`))
+    .find((part) => part.type === "timeZoneName")!.value.slice(3);
+  return Date.parse(`${iso}T00:00:00${offset}`);
+}
+
+export function academicSemester(now = new Date()) {
+  const local = Object.fromEntries(schoolCalendar.formatToParts(now).map((part) => [part.type, part.value]));
+  const month = Number(local.month);
+  const calendarYear = Number(local.year);
+  const autumn = month >= 8 || month === 1;
+  const year = month === 1 ? calendarYear - 1 : calendarYear;
+  return {
+    id: `${autumn ? "HS" : "FS"}${year}`,
+    label: `${autumn ? "Herbstsemester" : "Frühjahrssemester"} ${year}`,
+    endsAt: autumn ? zurichMidnight(year + 1, 2) : zurichMidnight(year, 8),
+    accessEndsAt: autumn ? zurichMidnight(year + 1, 2) : zurichMidnight(year, 9),
+    acceptedIds: month === 8 ? [`HS${year}`, `FS${year}`] : [`${autumn ? "HS" : "FS"}${year}`]
+  };
+}
+
+export function requiresSemesterAccess(pathname: string): boolean {
+  return pathname === "/" || [
+    "/assessments", "/assessment", "/quiz", "/blocks", "/train", "/altfragen", "/downloads",
+    "/progress", "/api/assessments", "/api/altfragen"
+  ].some((path) => pathname === path || pathname.startsWith(`${path}/`));
+}
+
+const semesterEndFormat = new Intl.DateTimeFormat("de-CH", {
+  dateStyle: "long", timeZone: "Europe/Zurich"
+});
+
+export function formatSemesterEnd(endsAt: number): string {
+  return semesterEndFormat.format(endsAt - 1);
+}

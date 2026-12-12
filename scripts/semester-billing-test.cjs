@@ -1,0 +1,169 @@
+const assert = require("node:assert/strict");
+const { createHmac } = require("node:crypto");
+const fs = require("node:fs");
+const ts = require("typescript");
+const vm = require("node:vm");
+const { NextRequest } = require("next/server");
+
+const env = {};
+function load(path, modules = {}, globals = {}) {
+  const module = { exports: {} };
+  const { outputText } = ts.transpileModule(fs.readFileSync(path, "utf8"), {
+    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 }
+  });
+  vm.runInNewContext(outputText, {
+    module, exports: module.exports, require: (id) => modules[id] || require(id),
+    process: { env }, URL, URLSearchParams, Request, Response, AbortSignal, Buffer, ...globals
+  });
+  return module.exports;
+}
+
+async function main() {
+  const calendar = load("lib/semesterBilling.ts");
+  const semesters = [
+    ["2027-01-31T22:59:59Z", "HS2026", ["HS2026"]],
+    ["2027-01-31T23:00:00Z", "FS2027", ["FS2027"]],
+    ["2027-07-31T21:59:59Z", "FS2027", ["FS2027"]],
+    ["2027-07-31T22:00:00Z", "HS2027", ["HS2027", "FS2027"]],
+    ["2027-08-31T21:59:59Z", "HS2027", ["HS2027", "FS2027"]],
+    ["2027-08-31T22:00:00Z", "HS2027", ["HS2027"]]
+  ];
+  for (const [instant, id, acceptedIds] of semesters) {
+    const semester = calendar.academicSemester(new Date(instant));
+    assert.equal(semester.id, id);
+    assert.deepEqual(Array.from(semester.acceptedIds), acceptedIds);
+  }
+  assert.equal(calendar.academicSemester(new Date("2027-02-01")).accessEndsAt, Date.parse("2027-08-31T22:00:00Z"));
+  assert.equal(calendar.SEMESTER_PRICE_RAPPEN, 500);
+  assert.equal(calendar.billingMode(), "off");
+  const member = load("lib/memberAccess.ts");
+  let entitlementReads = 0;
+  let paid = false;
+  const auth = { user: { id: "student" }, profile: { role: "student", close_circle: false }, token: "valid" };
+  const server = {
+    authenticateRequest: async (request) => request.headers.get("authorization") === "Bearer valid" ? auth : null,
+    supabaseConfig: () => ({ url: "https://supabase.example" }),
+    supabaseServerRestRequest: async () => {
+      entitlementReads += 1;
+      return paid ? [{ status: "paid" }] : [];
+    }
+  };
+  const access = load("lib/semesterAccess.ts", {
+    "./memberAccess": member, "./semesterBilling": calendar, "./serverAuth": server
+  });
+  assert.equal(await access.getSemesterAccess(auth), "included");
+  assert.equal(entitlementReads, 0);
+
+  const { middleware } = load("middleware.ts", {
+    "./lib/memberAccess": member, "./lib/semesterBilling": calendar, "./lib/semesterAccess": access,
+    "./lib/serverAuth": server,
+    "./lib/maintenance": { getMaintenanceStatus: async () => ({ enabled: false }) }
+  });
+  const request = (path, signedIn = false) => new NextRequest(`https://atlas.example${path}`, {
+    headers: signedIn ? { cookie: `${member.MEMBER_SESSION_COOKIE}=valid` } : {}
+  });
+  assert.equal((await middleware(request("/downloads"))).status, 200);
+  env.ATLAS_BILLING_MODE = "test";
+  env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL = "true";
+  const guest = await middleware(request("/downloads?topic=1"));
+  assert.equal(guest.status, 307);
+  assert.equal(new URL(guest.headers.get("location")).searchParams.get("returnTo"), "/downloads?topic=1");
+  assert.equal((await middleware(request("/assessments/sample.json"))).status, 401);
+  assert.equal((await middleware(request("/api/assessments/full", true))).status, 402);
+  assert.equal((await middleware(request("/abo"))).status, 200);
+  assert.equal((await middleware(request("/api/billing/webhook"))).status, 200);
+  auth.profile.close_circle = true;
+  const readsBefore = entitlementReads;
+  assert.equal((await middleware(request("/downloads", true))).status, 200);
+  assert.equal(entitlementReads, readsBefore);
+  auth.profile.close_circle = false;
+  paid = true;
+  assert.equal((await middleware(request("/downloads", true))).status, 200);
+
+  env.STRIPE_SECRET_KEY = "sk_test_example";
+  env.STRIPE_WEBHOOK_SECRET = "whsec_example";
+  env.SUPABASE_SECRET_KEY = "sb_secret_example";
+  env.ATLAS_BILLING_ORIGIN = "http://localhost:3000";
+  let order;
+  let stripePosts = 0;
+  const idempotencyKeys = [];
+  const stripe = load("lib/stripeSemesterCheckout.ts", {
+    "./semesterBilling": calendar, "./serverAuth": server
+  }, {
+    fetch: async (url, init) => {
+      if (url.startsWith("https://api.stripe.com/v1/checkout/sessions")) {
+        stripePosts += 1;
+        assert.equal(init.body.get("line_items[0][price_data][unit_amount]"), "500");
+        assert.equal(init.body.get("line_items[0][price_data][currency]"), "chf");
+        assert.equal(init.body.get("mode"), "payment");
+        assert.equal(init.body.get("branding_settings[display_name]"), "ATLAS");
+        assert.equal(init.body.get("branding_settings[icon][url]"), "https://atlas-app.ch/icons/atlas-192.png");
+        assert.match(init.body.get("custom_text[submit][message]"), /Zugang bis und mit/);
+        idempotencyKeys.push(init.headers["Idempotency-Key"]);
+        return Response.json({ id: "cs_test_fixture", url: "https://checkout.stripe.com/test" });
+      }
+      if (url.startsWith("https://api.stripe.com/v1/payment_intents/")) {
+        return Response.json({ metadata: {
+          atlas_user_id: "student", atlas_semester_id: calendar.academicSemester().id, atlas_attempt_id: "attempt"
+        } });
+      }
+      assert.match(url, /^https:\/\/supabase.example\/rest\/v1\/atlas_semester_orders/);
+      assert.equal(init.headers.apikey, "sb_secret_example");
+      if (init.method === "POST") {
+        order ||= { ...JSON.parse(init.body), attempt_id: "attempt", status: "pending" };
+        return new Response(null, { status: 204 });
+      }
+      if (init.method === "PATCH") {
+        const changes = JSON.parse(init.body);
+        const statusFilter = new URL(url).searchParams.get("status");
+        if (statusFilter === "eq.pending" && order.status !== "pending") return Response.json([]);
+        Object.assign(order, changes);
+      }
+      return Response.json(order ? [order] : []);
+    }
+  });
+  assert.deepEqual(await Promise.all([stripe.createSemesterCheckout("student"), stripe.createSemesterCheckout("student")]),
+    ["https://checkout.stripe.com/test", "https://checkout.stripe.com/test"]);
+  assert.equal(stripePosts, 2);
+  assert.deepEqual(idempotencyKeys, ["atlas-semester-attempt", "atlas-semester-attempt"]);
+
+  const checkoutRoute = load("app/api/billing/checkout/route.ts", {
+    "@/lib/serverAuth": server, "@/lib/semesterBilling": calendar,
+    "@/lib/semesterAccess": access, "@/lib/stripeSemesterCheckout": stripe
+  });
+  const authorized = new Request("http://localhost", { method: "POST", headers: { Authorization: "Bearer valid" } });
+  auth.profile.close_circle = true;
+  paid = false;
+  assert.equal((await checkoutRoute.POST(authorized)).status, 409);
+  assert.equal(stripePosts, 2, "Close Circle must not trigger Stripe Checkout");
+  env.ATLAS_BILLING_MODE = "off";
+  assert.equal((await checkoutRoute.POST(authorized)).status, 404);
+  env.ATLAS_BILLING_MODE = "test";
+
+  const payload = JSON.stringify({
+    livemode: false, type: "checkout.session.completed", data: { object: {
+      mode: "payment", status: "complete", payment_status: "paid", amount_total: 500, currency: "chf",
+      payment_intent: "pi_fixture", metadata: {
+        atlas_user_id: "student", atlas_semester_id: calendar.academicSemester().id, atlas_attempt_id: "attempt"
+      }
+    } }
+  });
+  const timestamp = Math.floor(Date.now() / 1000);
+  const digest = createHmac("sha256", env.STRIPE_WEBHOOK_SECRET).update(`${timestamp}.${payload}`).digest("hex");
+  const header = `t=${timestamp},v1=${digest}`;
+  assert.throws(() => stripe.readStripeEvent(payload + " ", header), /Signatur/);
+  assert.throws(() => stripe.readStripeEvent(payload, `t=${timestamp - 600},v1=${digest}`), /Signatur/);
+  const event = stripe.readStripeEvent(payload, header);
+  await assert.rejects(() => stripe.applyStripeEvent({ ...event, livemode: true }), /Stripe-Modus/);
+  await stripe.applyStripeEvent(event);
+  await stripe.applyStripeEvent(event);
+  assert.equal(order.status, "paid");
+  await stripe.applyStripeEvent({ livemode: false, type: "charge.refunded", data: {
+    object: { refunded: true, currency: "chf", amount: 500, amount_refunded: 500, payment_intent: "pi_fixture" }
+  } });
+  await stripe.applyStripeEvent(event);
+  assert.equal(order.status, "refunded", "late duplicate must not restore a refunded entitlement");
+  console.log("Semester boundaries, August access, Close Circle, checkout, webhook signatures and refunds passed.");
+}
+
+main().catch((error) => { console.error(error); process.exitCode = 1; });

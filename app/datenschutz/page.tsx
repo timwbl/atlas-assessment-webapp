@@ -1,3 +1,4 @@
+import { billingMode } from "@/lib/semesterBilling";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
@@ -5,6 +6,8 @@ export const metadata: Metadata = {
   title: "Datenschutzerklärung · ATLAS",
   description: "Datenschutzerklärung für ATLAS Study OS."
 };
+
+const paymentsEnabled = billingMode() === "live";
 
 const sections = [
   {
@@ -52,7 +55,8 @@ const sections = [
       "Supabase kann für Authentifizierung, Datenbank, Accountverwaltung und Synchronisierung eingesetzt werden.",
       "Google wird nur verwendet, wenn du dich aktiv mit Google anmeldest oder dein Konto damit verknüpfst.",
       "Hosting- und Infrastruktur-Anbieter können technische Verbindungs- und Betriebsdaten verarbeiten, um ATLAS auszuliefern und abzusichern.",
-      "Eine Weitergabe zu Werbezwecken findet nicht statt."
+      "Eine Weitergabe zu Werbezwecken findet nicht statt.",
+      ...(paymentsEnabled ? ["Wenn du einen Semesterzugang kaufst, verarbeitet Stripe die Zahlung und die im Checkout eingegebenen Daten. ATLAS übermittelt eine interne Kontokennung und Angaben zum Semesterkauf, damit die Zahlung deinem Zugang zugeordnet werden kann. ATLAS speichert keine Kartendaten."] : [])
     ]
   },
   {

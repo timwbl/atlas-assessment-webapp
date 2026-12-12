@@ -1,3 +1,4 @@
+import { billingMode } from "@/lib/semesterBilling";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
@@ -5,6 +6,8 @@ export const metadata: Metadata = {
   title: "Nutzungsbedingungen · ATLAS",
   description: "Nutzungsbedingungen für ATLAS Study OS."
 };
+
+const paymentsEnabled = billingMode() === "live";
 
 const sections = [
   {
@@ -25,7 +28,8 @@ const sections = [
     items: [
       "Du kannst ATLAS lokal oder mit Account-Funktionen nutzen, sofern diese verfügbar sind.",
       "Bei Registrierung oder Google-Anmeldung bist du dafür verantwortlich, dass deine Angaben korrekt sind und dein Zugang geschützt bleibt.",
-      "Bestimmte Bereiche, insbesondere Altfragen oder administrative Funktionen, können nur mit Freigabe oder Passwort zugänglich sein."
+      "Bestimmte Bereiche, insbesondere Altfragen oder administrative Funktionen, können nur mit Freigabe oder Passwort zugänglich sein.",
+      ...(paymentsEnabled ? ["Ein angebotener Semesterzugang kostet 5 CHF. Der Checkout nennt das Semester und ATLAS zeigt vor der Zahlung das Ende des Zugangs an. Der Kauf gilt für dieses Semester und verlängert sich nicht automatisch."] : [])
     ]
   },
   {

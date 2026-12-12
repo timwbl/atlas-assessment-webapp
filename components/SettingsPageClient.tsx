@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -29,7 +30,7 @@ import styles from "./SettingsPageClient.module.css";
 const NAME_KEY = "atlas-user-display-name";
 const PROFILE_NAME_CHANGED_EVENT = "atlas-profile-name-changed";
 
-export function SettingsPageClient() {
+export function SettingsPageClient({ showSemesterAccess = false }: { showSemesterAccess?: boolean }) {
   const { settings, updateSettings, isAdmin } = useUserStudyContext();
   const [user, setUser] = useState<CloudUser | null>(null);
   const [profile, setProfile] = useState<CloudProfile | null>(null);
@@ -176,6 +177,7 @@ export function SettingsPageClient() {
           <p className="eyebrow">Profileinstellungen</p>
           <h1>Mein Profil</h1>
           <p>Persönliche Angaben, Lernphase und ATLAS-Präferenzen.</p>
+          {showSemesterAccess && <Link href="/abo">Semesterzugang</Link>}
         </div>
       </section>
 

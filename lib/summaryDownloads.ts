@@ -1,7 +1,7 @@
 "use client";
 
 import { getCurrentProfile } from "./cloudProgress";
-import { isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
+import { getSupabaseConfig, isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
 
 export type SemesterId = "HS2025" | "FS2026" | "HS2026" | "FS2027";
 
@@ -429,6 +429,10 @@ export async function triggerSummaryDownload(summary: SummaryDownload, onProgres
   const chunkManifest = decodeChunkManifest(complete.filePath);
   if (chunkManifest) {
     link.href = await createChunkDownloadUrl(chunkManifest, onProgress);
+  } else if (complete.filePath && privateDownloadLinks()) {
+    const url = new URL(await storageDownloadUrl(complete.filePath));
+    url.searchParams.set("download", complete.fileName);
+    link.href = url.href;
   } else if (isAnkiPackage(complete) && complete.filePath) {
     link.href = publicStorageUrl(STORAGE_BUCKET, complete.filePath) + "?download=" + encodeURIComponent(complete.fileName);
   } else {
@@ -456,6 +460,8 @@ export async function openSummaryDownload(summary: SummaryDownload, options: { p
   } else if (complete.fileData?.startsWith("data:")) {
     href = dataUrlToObjectUrl(complete.fileData);
     revokeUrl = href;
+  } else if (complete.filePath && privateDownloadLinks()) {
+    href = await storageDownloadUrl(complete.filePath);
   } else {
     href = complete.fileData || complete.downloadUrl || (complete.filePath ? publicStorageUrl(STORAGE_BUCKET, complete.filePath) : "");
   }
@@ -691,12 +697,29 @@ async function deleteSummaryStorageParts(parts: string[]): Promise<void> {
   });
 }
 
+function privateDownloadLinks(): boolean {
+  return process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
+}
+
+async function storageDownloadUrl(filePath: string): Promise<string> {
+  if (!privateDownloadLinks()) return publicStorageUrl(STORAGE_BUCKET, filePath);
+  const config = getSupabaseConfig();
+  if (!config) throw new Error("Dateispeicher nicht verfügbar.");
+  const encodedPath = filePath.split("/").map(encodeURIComponent).join("/");
+  const { signedURL } = await storageRequest<{ signedURL: string }>(`object/sign/${STORAGE_BUCKET}/${encodedPath}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ expiresIn: 300 })
+  });
+  return new URL(`/storage/v1${signedURL}`, config.url).href;
+}
+
 async function createChunkDownloadUrl(manifest: ChunkManifest, onProgress?: (fraction: number) => void): Promise<string> {
   const blobs: Blob[] = [];
   let received = 0;
   for (let start = 0; start < manifest.parts.length; start += 4) {
     const batch = await Promise.all(manifest.parts.slice(start, start + 4).map(async (partPath) => {
-      const response = await fetch(publicStorageUrl(STORAGE_BUCKET, partPath));
+      const response = await fetch(await storageDownloadUrl(partPath));
       if (!response.ok) throw new Error("Ein Dateiteil konnte nicht geladen werden. Bitte versuche es erneut.");
       return response.blob();
     }));

@@ -1,3 +1,5 @@
+import { getSemesterAccess } from "./lib/semesterAccess";
+import { requiresSemesterAccess, semesterAccessRequired } from "./lib/semesterBilling";
 import { authenticateRequest } from "./lib/serverAuth";
 import { hasPriorityAccess, MEMBER_SESSION_COOKIE } from "./lib/memberAccess";
 import { NextRequest, NextResponse } from "next/server";
@@ -15,17 +17,17 @@ const ADMIN_SESSION_COOKIE = "atlas-admin-session";
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
   if (isMaintenanceBypassPath(pathname)) return NextResponse.next();
-  if (await hasValidAdminSession(request)) return NextResponse.next();
+  if (await hasValidAdminSession(request)) return semesterAccessResponse(request);
 
   const status = await getMaintenanceStatus();
-  if (!status.enabled) return NextResponse.next();
+  if (!status.enabled) return semesterAccessResponse(request);
 
   const memberToken = request.cookies.get(MEMBER_SESSION_COOKIE)?.value;
   if (memberToken) {
     const auth = await authenticateRequest(new Request(request.url, {
       headers: { Authorization: `Bearer ${memberToken}` }
     })).catch(() => null);
-    if (hasPriorityAccess(auth?.profile)) return NextResponse.next();
+    if (hasPriorityAccess(auth?.profile)) return semesterAccessResponse(request);
   }
 
   // The legacy ENV mode keeps its optional beta-cookie bypass. The global
@@ -33,7 +35,7 @@ export async function middleware(request: NextRequest) {
   if (status.source === "environment" && maintenanceEnabled() && maintenanceConfigured()) {
     const expected = await maintenanceAccessToken();
     const received = request.cookies.get(MAINTENANCE_COOKIE)?.value || "";
-    if (received && received === expected) return NextResponse.next();
+    if (received && received === expected) return semesterAccessResponse(request);
   }
 
   return maintenanceRedirect(request);
@@ -43,7 +45,32 @@ function isMaintenanceBypassPath(pathname: string): boolean {
   return PUBLIC_MAINTENANCE_PATHS.has(pathname)
     || pathname.startsWith("/admin")
     || pathname.startsWith("/api/admin")
-    || pathname.startsWith("/api/maintenance");
+    || pathname.startsWith("/api/maintenance")
+    || pathname.startsWith("/api/billing/");
+}
+
+async function semesterAccessResponse(request: NextRequest): Promise<NextResponse> {
+  const { pathname, search } = request.nextUrl;
+  if (!semesterAccessRequired() || !requiresSemesterAccess(pathname)) return NextResponse.next();
+
+  const headers = { "Cache-Control": "private, no-store" };
+  const token = request.cookies.get(MEMBER_SESSION_COOKIE)?.value;
+  const authorization = request.headers.get("authorization") || (token ? `Bearer ${token}` : "");
+  try {
+    const auth = await authenticateRequest(new Request(request.url, { headers: { Authorization: authorization } }));
+    if (auth && await getSemesterAccess(auth) !== "payment_required") return NextResponse.next({ headers });
+  } catch {
+    return new NextResponse("Der ATLAS-Zugang kann gerade nicht geprüft werden.", { status: 503, headers });
+  }
+
+  if (pathname.startsWith("/api/") || pathname.startsWith("/assessments/") && pathname.endsWith(".json")) {
+    return NextResponse.json({ error: "Für diesen Inhalt ist ein Semesterzugang erforderlich." }, { status: authorization ? 402 : 401, headers });
+  }
+  const target = request.nextUrl.clone();
+  target.pathname = "/abo";
+  target.search = "";
+  target.searchParams.set("returnTo", `${pathname}${search}`);
+  return NextResponse.redirect(target, { headers });
 }
 
 async function hasValidAdminSession(request: NextRequest): Promise<boolean> {

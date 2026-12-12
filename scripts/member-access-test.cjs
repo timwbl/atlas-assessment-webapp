@@ -21,6 +21,7 @@ function load(path, mocks = {}) {
   const server = { authenticateRequest: async (request) => request.headers.get('authorization') === 'Bearer valid' ? auth : null };
   const { middleware } = load('middleware.ts', {
     './lib/serverAuth': server, './lib/memberAccess': access,
+    './lib/semesterBilling': { semesterAccessRequired: () => false }, './lib/semesterAccess': {},
     './lib/maintenance': { getMaintenanceStatus: async () => ({ enabled, source: 'database' }), maintenanceEnabled: () => false }
   });
   const request = (cookie = '', path = '/') => new NextRequest(`https://atlas.test${path}`, { headers: cookie ? { cookie: `${access.MEMBER_SESSION_COOKIE}=${cookie}` } : {} });
@@ -40,7 +41,7 @@ function load(path, mocks = {}) {
   assert.equal((await middleware(request('', '/api/maintenance/member'))).status, 200);
   enabled = false;
   assert.equal((await middleware(request())).status, 200);
-  const route = load('app/api/maintenance/member/route.ts', { '@/lib/serverAuth': server, '@/lib/memberAccess': access });
+  const route = load('app/api/maintenance/member/route.ts', { '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': { semesterAccessRequired: () => false } });
   const post = () => route.POST(new Request('https://atlas.test/api/maintenance/member', { method: 'POST', headers: { Authorization: 'Bearer valid' } }));
   assert.equal((await post()).status, 401);
   auth = { token: 'valid', profile: { role: 'student', close_circle: false } };
