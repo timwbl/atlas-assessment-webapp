@@ -111,7 +111,8 @@ async function main() {
       assert.equal(init.headers.apikey, "sb_secret_example");
       if (init.method === "POST") {
         order ||= { ...JSON.parse(init.body), attempt_id: "attempt", status: "pending" };
-        return new Response(null, { status: 204 });
+        assert.equal(init.headers.Prefer, "resolution=ignore-duplicates,return=minimal");
+        return new Response(null, { status: 201 });
       }
       if (init.method === "PATCH") {
         const changes = JSON.parse(init.body);

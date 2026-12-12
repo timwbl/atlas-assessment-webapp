@@ -99,7 +99,8 @@ async function orders(query: URLSearchParams, init: RequestInit = {}): Promise<O
     signal: AbortSignal.timeout(10_000)
   });
   if (!response.ok) throw new Error(`Payment storage request failed (${response.status}).`);
-  return response.status === 204 ? [] : response.json();
+  const body = await response.text();
+  return body ? JSON.parse(body) : [];
 }
 
 function stripeCheckoutUrl(url: string | null): string {
