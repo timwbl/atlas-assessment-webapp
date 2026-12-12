@@ -166,7 +166,7 @@ export async function createSemesterCheckout(userId: string): Promise<string> {
 
   const fields = new URLSearchParams({
     mode: "payment",
-    "payment_method_types[0]": "card",
+    "allowed_payment_method_types[0]": "card",
     locale: "de",
     "branding_settings[display_name]": "ATLAS",
     "branding_settings[background_color]": "#F7F7F9",

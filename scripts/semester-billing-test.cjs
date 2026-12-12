@@ -96,6 +96,8 @@ async function main() {
         assert.equal(init.body.get("line_items[0][price_data][unit_amount]"), "500");
         assert.equal(init.body.get("line_items[0][price_data][currency]"), "chf");
         assert.equal(init.body.get("mode"), "payment");
+        assert.equal(init.body.get("allowed_payment_method_types[0]"), "card");
+        assert.equal(init.body.has("payment_method_types[0]"), false);
         assert.equal(init.body.get("branding_settings[display_name]"), "ATLAS");
         assert.equal(init.body.get("branding_settings[icon][url]"), "https://atlas-app.ch/icons/atlas-192.png");
         assert.match(init.body.get("custom_text[submit][message]"), /Zugang bis und mit/);
