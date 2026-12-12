@@ -1,4 +1,4 @@
-import { billingMode } from "@/lib/semesterBilling";
+import { billingMode, semesterAccessRequired } from "@/lib/semesterBilling";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description: "Datenschutzerklärung für ATLAS Study OS."
 };
 
-const paymentsEnabled = billingMode() === "live";
+const paymentsEnabled = billingMode() === "live" && semesterAccessRequired();
 
 const sections = [
   {
