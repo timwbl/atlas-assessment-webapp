@@ -11,6 +11,16 @@ export function semesterAccessRequired(): boolean {
   return billingMode() !== "off" && process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
 }
 
+export function publicSemesterCheckoutAvailable(): boolean {
+  return billingMode() === "test" || semesterAccessRequired();
+}
+
+export function canUseSemesterCheckout(userId: string): boolean {
+  return publicSemesterCheckoutAvailable() || (
+    billingMode() === "live" && userId === process.env.ATLAS_BILLING_PREVIEW_USER_ID?.trim()
+  );
+}
+
 const schoolCalendar = new Intl.DateTimeFormat("en-GB", {
   timeZone: "Europe/Zurich", year: "numeric", month: "numeric", day: "numeric"
 });

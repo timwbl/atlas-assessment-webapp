@@ -21,6 +21,8 @@ Close Circle und Administrator:innen haben mit ihrem bestehenden ATLAS-Konto kos
 
 ## Bei einer späteren Aktivierung
 
+Für eine interne Live-Prüfung den Produktiv-Checkout mit `ATLAS_BILLING_MODE=live` und `NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL=false` deployen. `ATLAS_BILLING_PREVIEW_USER_ID` enthält die Supabase-ID des regulären Testkontos. Für dieses Konto ist `/abo` nach der Anmeldung direkt erreichbar. Die Ankündigung zum Frühjahrssemester hat einen eigenen Schalter. `NEXT_PUBLIC_ATLAS_SEMESTER_NOTICE_FROM` bleibt bis zur Freigabe leer und erhält beim Start einen ISO-8601-Zeitpunkt.
+
 1. Den ausführbaren SQL-Stand in Supabase einspielen. Die Migration legt private Zahlungsdaten und zusätzliche Leseprüfungen an. Ohne die Einstellung `semester_download_access` greifen die bisherigen Dateiberechtigungen.
 2. In Stripe Live ein Produkt «ATLAS Semesterzugang» mit einem aktiven **Einmalpreis von CHF 5.00** erstellen und `STRIPE_SEMESTER_PRICE_ID` setzen. Live-Schlüssel und Webhook-Geheimnis in Netlify als serverseitige Werte speichern. `ATLAS_BILLING_ORIGIN=https://atlas-app.ch` verwenden. Checkout übernimmt das ATLAS-App-Symbol, Inter, den hellen Hintergrund und die blaue Hauptaktion aus der Session. Bei der Checkout-Vorschau Apple Pay und Kartenzahlung auf einem kompatiblen Gerät prüfen.
 3. Die für den Semesterzugang vorgesehenen Dateien prüfen, insbesondere etwaige öffentlich verlinkte externe Dateien, bestehende öffentliche Deploys und ein allenfalls öffentliches Repository. Ein öffentlich veröffentlichter Inhalt lässt sich durch eine neue App-Bezahlschranke nicht nachträglich privat machen. Nur Inhalte mit geklärter Berechtigung für das kostenpflichtige Angebot einbeziehen.

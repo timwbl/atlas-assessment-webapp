@@ -25,6 +25,11 @@ import {
   updateCurrentUserStudySettings
 } from "@/lib/cloudProgress";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import {
+  acknowledgeSemesterAnnouncement,
+  getSemesterAnnouncement,
+  type SemesterAnnouncement
+} from "@/lib/semesterAnnouncement";
 
 const SETTINGS_KEY = "atlas:user-study-settings:v1";
 const ONBOARDING_DISMISSED_KEY = "atlas:user-study-onboarding-dismissed:v1";
@@ -45,6 +50,8 @@ type StudyContextValue = {
   semesterPromptOpen: boolean;
   suggestedSemester: StudySemester | null;
   authenticated: boolean;
+  semesterAnnouncement: SemesterAnnouncement | null;
+  dismissSemesterAnnouncement: () => void;
   updateSettings: (next: UserStudySettings) => void;
   selectSemester: (semester: StudySemester) => void;
   setProfileEditorOpen: (open: boolean) => void;
@@ -64,6 +71,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [semesterAnnouncement, setSemesterAnnouncement] = useState<SemesterAnnouncement | null>(null);
   const loadGeneration = useRef(0);
 
   const loadSettings = useCallback(async () => {
@@ -77,6 +85,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     let next = guestLocal;
     let userId: string | null = null;
     let admin = false;
+    let announcement: SemesterAnnouncement | null = null;
     try {
       const user = await getCurrentUser();
       userId = user?.id || null;
@@ -99,6 +108,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
         }
         const profile = await getCurrentProfile(user).catch(() => null);
         admin = profile?.role === "admin";
+        if (profile) announcement = getSemesterAnnouncement(user, profile.close_circle);
       }
     } catch {
       // Local settings remain authoritative while offline.
@@ -109,6 +119,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setIsAdmin(admin);
     setAuthenticated(!!userId);
     setCurrentUserId(userId);
+    setSemesterAnnouncement(announcement);
     setHydrated(true);
 
     // Guests and admins are not assigned a semester by automatic prompts.
@@ -174,6 +185,12 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setSemesterPromptOpen(false);
   }, [currentUserId, settings.semester]);
 
+  const dismissSemesterAnnouncement = useCallback(() => {
+    if (!semesterAnnouncement) return;
+    acknowledgeSemesterAnnouncement(semesterAnnouncement.userId);
+    setSemesterAnnouncement(null);
+  }, [semesterAnnouncement]);
+
   const contentSettings = useMemo(() => studySettingsForContent(settings, isAdmin), [settings, isAdmin]);
   const value = useMemo<StudyContextValue>(() => ({
     settings,
@@ -185,12 +202,15 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    semesterAnnouncement,
+    dismissSemesterAnnouncement,
     updateSettings,
     selectSemester,
     setProfileEditorOpen,
     dismissOnboarding,
     keepCurrentSemester
   }), [
+    dismissSemesterAnnouncement,
     dismissOnboarding,
     authenticated,
     contentSettings,
@@ -200,6 +220,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     onboardingOpen,
     profileEditorOpen,
     selectSemester,
+    semesterAnnouncement,
     semesterPromptOpen,
     settings,
     suggestedSemester,

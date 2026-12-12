@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { semesterConfig } from "@/lib/studyProgram";
 import { AtlasDialog } from "../ui/AtlasDialog";
+import { SemesterAnnouncementDialog } from "./SemesterAnnouncementDialog";
 import { StudyProfileSettings } from "./StudyProfileSettings";
 import { useUserStudyContext } from "./UserStudyProvider";
 
@@ -15,6 +16,8 @@ export function StudyPrompts() {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    semesterAnnouncement,
+    dismissSemesterAnnouncement,
     dismissOnboarding,
     keepCurrentSemester,
     selectSemester,
@@ -33,6 +36,14 @@ export function StudyPrompts() {
 
   return (
     <>
+      {authenticated && semesterAnnouncement && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen && (
+        <SemesterAnnouncementDialog
+          key={semesterAnnouncement.userId}
+          closeCircle={semesterAnnouncement.closeCircle}
+          onDismiss={dismissSemesterAnnouncement}
+        />
+      )}
+
       {authenticated && onboardingOpen && (
         <AtlasDialog className="study-modal" label="Lernprofil einrichten" onDismiss={dismissOnboarding}>
           {(dismiss) => (

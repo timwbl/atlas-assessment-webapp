@@ -3,10 +3,10 @@ const fs = require('node:fs');
 const ts = require('typescript');
 const vm = require('node:vm');
 const { NextRequest } = require('next/server');
-function load(path, mocks = {}) {
+function load(path, mocks = {}, globals = {}) {
   const module = { exports: {} };
   const code = ts.transpileModule(fs.readFileSync(path, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2020 } }).outputText;
-  vm.runInNewContext(code, { module, exports: module.exports, require: (name) => mocks[name] || require(name), Request, Response, URL, process, crypto: globalThis.crypto, TextEncoder, Uint8Array, btoa });
+  vm.runInNewContext(code, { module, exports: module.exports, require: (name) => mocks[name] || require(name), Request, Response, URL, process, crypto: globalThis.crypto, TextEncoder, Uint8Array, btoa, ...globals });
   return module.exports;
 }
 (async () => {
@@ -41,11 +41,21 @@ function load(path, mocks = {}) {
   assert.equal((await middleware(request('', '/api/maintenance/member'))).status, 200);
   enabled = false;
   assert.equal((await middleware(request())).status, 200);
-  const route = load('app/api/maintenance/member/route.ts', { '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': { semesterAccessRequired: () => false } });
+  const billingEnv = {};
+  const billing = load('lib/semesterBilling.ts', {}, { process: { env: billingEnv } });
+  const route = load('app/api/maintenance/member/route.ts', { '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': billing });
   const post = () => route.POST(new Request('https://atlas.test/api/maintenance/member', { method: 'POST', headers: { Authorization: 'Bearer valid' } }));
   assert.equal((await post()).status, 401);
-  auth = { token: 'valid', profile: { role: 'student', close_circle: false } };
+  auth = { token: 'valid', user: { id: 'student' }, profile: { role: 'student', close_circle: false } };
   assert.match((await post()).headers.get('set-cookie'), /Max-Age=0/i);
+  billingEnv.ATLAS_BILLING_MODE = 'live';
+  billingEnv.ATLAS_BILLING_PREVIEW_USER_ID = 'preview';
+  assert.equal(billing.publicSemesterCheckoutAvailable(), false);
+  assert.equal(billing.canUseSemesterCheckout('student'), false);
+  assert.match((await post()).headers.get('set-cookie'), /Max-Age=0/i);
+  auth.user.id = 'preview';
+  assert.equal(billing.canUseSemesterCheckout('preview'), true);
+  assert.match((await post()).headers.get('set-cookie'), /Max-Age=3600/i);
   auth.profile.close_circle = true;
   const response = await post();
   assert.equal((await response.json()).priority, true);

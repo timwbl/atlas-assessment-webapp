@@ -1,0 +1,56 @@
+"use client";
+
+import Image from "next/image";
+import { AtlasIcon } from "@/components/AtlasIcon";
+import { AtlasDialog } from "@/components/ui/AtlasDialog";
+import styles from "./SemesterAnnouncementDialog.module.css";
+
+type Props = {
+  closeCircle: boolean;
+  onDismiss: () => void;
+};
+
+export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
+  return (
+    <AtlasDialog className={styles.panel} label="ATLAS ab dem Frühjahrssemester 2027" onDismiss={onDismiss}>
+      {(dismiss) => (
+        <>
+          <header className={styles.header}>
+            <Image src="/icons/atlas-192.png" alt="" width={42} height={42} />
+            <h2>ATLAS ab dem<br />Frühjahrssemester 2027</h2>
+          </header>
+
+          <div className={styles.price}>
+            <strong>CHF 5 pro Semester</strong>
+            <span>Einmalzahlung ohne automatische Verlängerung</span>
+          </div>
+          <p className={styles.intro}>
+            Ab dem Frühjahrssemester wird der reguläre Zugang kostenpflichtig. Mit dem Beitrag finanzieren
+            wir die Server und die technische Infrastruktur und können neue Funktionen für ATLAS entwickeln.
+          </p>
+
+          {closeCircle && (
+            <aside className={styles.closeCircle} aria-label="Close Circle">
+              <AtlasIcon name="heart" size={19} aria-hidden />
+              <div>
+                <strong>Für dich bleibt ATLAS kostenlos</strong>
+                <p>Als Teil des Close Circle kannst du auch im Frühjahrssemester die neuen Funktionen ohne Semesterbeitrag nutzen.</p>
+              </div>
+            </aside>
+          )}
+
+          <ul className={styles.features}>
+            <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Altfragen.</strong> Detailliert aufbereitet und sorgfältig zusammengestellt.</span></li>
+            <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Anki.</strong> Die neue Anki-Funktion ist ab dem Frühjahrssemester verfügbar.</span></li>
+            <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Übungsfragen.</strong> Alle Fragen werden redaktionell auf fachliche Korrektheit und Prüfungsrelevanz geprüft.</span></li>
+          </ul>
+
+          <footer className={styles.footer}>
+            <p>Bei Fragen kannst du dich jederzeit an den <a href="mailto:tim.nick.weibel@icloud.com?subject=ATLAS%20Support">ATLAS-Support</a> wenden.</p>
+            <button className="btn-primary" onClick={dismiss} type="button">Verstanden</button>
+          </footer>
+        </>
+      )}
+    </AtlasDialog>
+  );
+}

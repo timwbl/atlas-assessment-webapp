@@ -1,6 +1,6 @@
 import { SettingsPageClient } from "@/components/SettingsPageClient";
-import { billingMode } from "@/lib/semesterBilling";
+import { publicSemesterCheckoutAvailable } from "@/lib/semesterBilling";
 
 export default function SettingsPage() {
-  return <SettingsPageClient showSemesterAccess={billingMode() !== "off"} />;
+  return <SettingsPageClient showSemesterAccess={publicSemesterCheckoutAvailable()} />;
 }
