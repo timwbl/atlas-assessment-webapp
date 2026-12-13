@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { AssessmentReviewPrompt } from "./AssessmentReviewPrompt";
+import { ChristmasPaperStar } from "./ChristmasDecorations";
+import christmas from "./ChristmasDecorations.module.css";
 import { CompletedAssessmentPdfExport } from "./CompletedAssessmentPdfExport";
 import { QuestionImages } from "./QuestionImages";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
 import motion from "./QuizResultMotion.module.css";
 import { formatBlockLabel } from "@/lib/blockLabels";
+import { isChristmasSeason } from "@/lib/christmasSeason";
 import { optionKey, optionLabel } from "@/lib/score";
 import type {
   AnalysisPriority,
@@ -39,12 +42,17 @@ export function ResultsPage({ assessment, animateArrival, rows, attempt, onRepea
   const points = attempt.points ?? rows.reduce((sum, row) => sum + row.points, 0);
   const maxPoints = attempt.maxPoints ?? rows.reduce((sum, row) => sum + row.maxPoints, 0);
   const analysis = attempt.analysis;
+  const showPaperStar = rows.length === assessment.questions.length
+    && isChristmasSeason(new Date(attempt.completedAt));
 
   return (
     <main id="top" className="shell assessment-review-shell">
       <header className="glass result-hero assessment-review-hero rounded-[28px] p-6 md:p-8">
         <div>
-          <div className="eyebrow">Übung abgeschlossen · {assessment.lectureCode}</div>
+          <div className={showPaperStar ? `eyebrow ${christmas.resultLabel}` : "eyebrow"}>
+            <span>Übung abgeschlossen · {assessment.lectureCode}</span>
+            {showPaperStar && <ChristmasPaperStar animate={animateArrival} />}
+          </div>
           <h1 className="mt-2 text-3xl font-black md:text-4xl" ref={headingRef} tabIndex={-1}>{assessment.title}</h1>
           <p className="mt-2 text-[var(--muted)]">
             {formatBlockLabel(assessment.block)} · {formatCompletedAt(attempt.completedAt)} · {attempt.total} Fragen

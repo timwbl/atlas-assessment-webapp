@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
+import { ChristmasGarland } from "@/components/ChristmasDecorations";
 import { useMobileLearningData } from "@/components/mobile/useMobileLearningData";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 import { formatBlockLabel } from "@/lib/blockLabels";
@@ -183,6 +184,7 @@ export function DashboardClient() {
           <p className="eyebrow">{todayLabel}</p>
           <h1>{firstName ? `Hallo ${firstName}` : "Deine Lernübersicht"}</h1>
         </div>
+        <ChristmasGarland />
       </header>
 
       {data.error ? <div className="dashboard-alert" role="alert">{data.error}</div> : null}

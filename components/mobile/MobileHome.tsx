@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
+import { ChristmasGarland } from "@/components/ChristmasDecorations";
+import christmas from "@/components/ChristmasDecorations.module.css";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { examForBlock } from "@/lib/studyProgram";
 import { useMobileLearningData } from "./useMobileLearningData";
@@ -34,7 +36,10 @@ export function MobileHome() {
   return (
     <main className="mobile-action-page mobile-only mobile-study-home" id="top">
       <header className="mobile-action-header">
-        <p className="eyebrow">{new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
+        <div className={christmas.mobileGreeting}>
+          <p className="eyebrow">{new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
+          <ChristmasGarland />
+        </div>
         <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>
       </header>
 
