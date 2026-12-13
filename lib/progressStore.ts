@@ -155,7 +155,7 @@ export function mergeProgressMap(remote: Record<string, AssessmentProgress>): Re
       : localProgress;
   });
 
-  saveAllProgress(merged);
+  if (JSON.stringify(merged) !== JSON.stringify(local)) saveAllProgress(merged);
   return merged;
 }
 

@@ -12,6 +12,7 @@ import {
   setSessionPersistence,
   toCloudSession,
   type AuthSessionResponse,
+  type CloudSession,
   type CloudUser
 } from "./supabaseClient";
 import {
@@ -73,6 +74,9 @@ type ProgressRecord = {
   progress: AssessmentProgress;
   updated_at: string;
 };
+
+let activeProgressResets = 0;
+let progressResetVersion = 0;
 
 export function cloudSyncAvailable(): boolean {
   return isSupabaseConfigured();
@@ -246,17 +250,32 @@ export async function getCurrentProfile(currentUser?: CloudUser): Promise<CloudP
 }
 
 export async function pullCloudProgress(): Promise<Record<string, AssessmentProgress>> {
-  const user = await getCurrentUser();
-  if (!user) return {};
+  const session = await ensureSession();
+  return session ? readCloudProgress(session) : {};
+}
 
+async function readCloudProgress(session: CloudSession): Promise<Record<string, AssessmentProgress>> {
   const rows = await restRequest<Array<Pick<ProgressRecord, "assessment_id" | "progress">>>(
-    `user_progress?select=assessment_id,progress,updated_at&user_id=eq.${encodeURIComponent(user.id)}`
+    `user_progress?select=assessment_id,progress&user_id=eq.${encodeURIComponent(session.user.id)}&order=assessment_id.asc`,
+    { cache: "no-store" },
+    session.access_token
   );
 
   return rows.reduce<Record<string, AssessmentProgress>>((acc, record) => {
     acc[record.assessment_id] = record.progress;
     return acc;
   }, {});
+}
+
+export async function refreshCloudProgress(): Promise<void> {
+  if (activeProgressResets) return;
+  const resetVersion = progressResetVersion;
+  const session = await ensureSession();
+  if (!session) return;
+
+  const remote = await readCloudProgress(session);
+  if (getStoredSession()?.user.id !== session.user.id || resetVersion !== progressResetVersion) return;
+  mergeProgressMap(remote);
 }
 
 async function pullCloudAssessmentProgress(
@@ -302,20 +321,26 @@ export async function syncAssessmentProgress(assessmentId: string): Promise<void
   const user = await getCurrentUser();
   if (!user) return;
 
-  const local = getProgress(assessmentId);
   const remote = await pullCloudAssessmentProgress(user.id, assessmentId);
+  const local = getProgress(assessmentId);
   const merged = remote ? mergeProgress(local, remote) : local;
   saveProgress(merged);
   await pushAllProgress({ [assessmentId]: merged });
 }
 
 export async function resetCloudProgress(assessmentId: string): Promise<void> {
-  const user = await getCurrentUser();
-  if (!user) return;
-  await restRequest(
-    `user_progress?user_id=eq.${encodeURIComponent(user.id)}&assessment_id=eq.${encodeURIComponent(assessmentId)}`,
-    { method: "DELETE" }
-  );
+  progressResetVersion += 1;
+  activeProgressResets += 1;
+  try {
+    const user = await getCurrentUser();
+    if (!user) return;
+    await restRequest(
+      `user_progress?user_id=eq.${encodeURIComponent(user.id)}&assessment_id=eq.${encodeURIComponent(assessmentId)}`,
+      { method: "DELETE" }
+    );
+  } finally {
+    activeProgressResets -= 1;
+  }
 }
 
 export async function fetchAdminProgressRows(): Promise<AdminProgressRow[]> {

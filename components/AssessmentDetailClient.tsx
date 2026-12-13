@@ -17,7 +17,7 @@ import { altfragenCatalogBlockLabel, altfragenCatalogExam } from "@/lib/altfrage
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
 import { rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
-import { getProgress, resetProgress, reviewQuestionIds } from "@/lib/progressStore";
+import { getProgress, PROGRESS_CHANGED_EVENT, resetProgress, reviewQuestionIds } from "@/lib/progressStore";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import type { Assessment, AssessmentProgress } from "@/lib/types";
 
@@ -49,6 +49,15 @@ export function AssessmentDetailClient({ id }: { id: string }) {
       active = false;
     };
   }, [id, loadVersion]);
+
+  useEffect(() => {
+    if (!assessment) return;
+    const assessmentId = assessment.id;
+    const updateProgress = () => setProgress(getProgress(assessmentId));
+    updateProgress();
+    window.addEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
+    return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
+  }, [assessment]);
 
   useEffect(() => {
     if (!assessment) return;

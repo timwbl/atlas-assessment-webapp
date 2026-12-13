@@ -10,6 +10,7 @@ import { MobileNav } from "./MobileNav";
 import { ServiceWorkerRegistration } from "./ServiceWorkerRegistration";
 import { APP_VERSION } from "@/lib/appVersion";
 import { StudyPrompts } from "./study/StudyPrompts";
+import { CloudProgressSync } from "./CloudProgressSync";
 import { AtlasIcon } from "./AtlasIcon";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT, type AssessmentRouteContext } from "@/lib/assessmentRouteContext";
 
@@ -78,6 +79,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   return (
     <>
       <ServiceWorkerRegistration />
+      <CloudProgressSync />
       <a className="atlas-skip-link" href="#top" onClick={skipToContent}>Zum Inhalt springen</a>
       {!isQuiz && (
         <>
