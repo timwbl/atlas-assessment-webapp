@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import { syncMemberSession, type MemberStatus } from "@/lib/memberSession";
 import Image from "next/image";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import Link from "next/link";
 
 export function AtlasBrand({ inline = false }: { inline?: boolean }) {
@@ -40,7 +41,8 @@ export function AtlasBrand({ inline = false }: { inline?: boolean }) {
         aria-hidden="true"
         className="atlas-brand-logo"
         height={31}
-        src="/atlas-logo.svg"
+        src={ATLAS_LOGO_SRC}
+        unoptimized
         width={31}
       />
       <span className="atlas-brand-copy"><span className="atlas-brand-word">ATLAS</span>

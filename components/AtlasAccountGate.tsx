@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
@@ -149,7 +150,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
     <main className="account-gate">
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
-          <span className="account-gate-logo"><Image alt="ATLAS" height={58} src="/atlas-logo.svg" width={58} priority /></span>
+          <span className="account-gate-logo"><Image alt="ATLAS" height={58} src={ATLAS_LOGO_SRC} unoptimized width={58} priority /></span>
           <div><strong>ATLAS</strong><small>Lernen für die Uni</small></div>
         </div>
 

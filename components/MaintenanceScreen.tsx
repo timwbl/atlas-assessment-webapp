@@ -6,6 +6,7 @@ import { syncMemberSession } from "@/lib/memberSession";
 import { signInWithOAuthProvider } from "@/lib/supabaseOAuth";
 import { safeReturnPath } from "@/lib/memberAccess";
 import Image from "next/image";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { AtlasIcon } from "@/components/AtlasIcon";
 
 export function MaintenanceScreen() {
@@ -40,7 +41,8 @@ export function MaintenanceScreen() {
       <section className="maintenance-screen" aria-labelledby="maintenance-title">
         <div className="maintenance-logo">
           <Image
-            src="/atlas-logo.svg"
+            src={ATLAS_LOGO_SRC}
+            unoptimized
             alt="ATLAS"
             width={144}
             height={144}

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEventHandler } from "react";
 import {
@@ -465,7 +466,7 @@ export function AccountMenu() {
               )}
 
               <div className="auth-modal-mark">
-                <Image alt="" height={38} src="/atlas-logo.svg" width={38} />
+                <Image alt="" height={38} src={ATLAS_LOGO_SRC} unoptimized width={38} />
               </div>
 
               <div className="auth-modal-copy">

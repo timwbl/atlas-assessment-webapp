@@ -5,6 +5,7 @@ import { AtlasAccountGate } from "@/components/AtlasAccountGate";
 import { ChunkRecovery } from "@/components/ChunkRecovery";
 import { CompanionProvider } from "@/components/companion/CompanionProvider";
 import { UserStudyProvider } from "@/components/study/UserStudyProvider";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { APP_VERSION } from "@/lib/appVersion";
 import "./globals.css";
 import "./atlas-design-system.css";
@@ -19,10 +20,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/atlas-logo.svg", type: "image/svg+xml" },
+      { url: ATLAS_LOGO_SRC, type: "image/svg+xml" },
       { url: "/icons/atlas-192.png", sizes: "192x192", type: "image/png" }
     ],
-    shortcut: "/atlas-logo.svg",
+    shortcut: ATLAS_LOGO_SRC,
     apple: "/icons/atlas-192.png"
   },
   appleWebApp: {
