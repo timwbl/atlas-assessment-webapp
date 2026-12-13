@@ -174,20 +174,26 @@ export function AssessmentDetailClient({ id }: { id: string }) {
           <div className="assessment-launch-actions">
             <Link className="assessment-launch-action is-primary" href={`/quiz/${assessment.id}?mode=training${quizOrigin}`}>
               <span><AtlasIcon name="play" /></span>
-              <strong>Training</strong>
-              <small>Mit direktem Feedback</small>
+              <div className="assessment-launch-action-copy">
+                <strong>Training</strong>
+                <small>Mit direktem Feedback</small>
+              </div>
               <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
             <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=exam${quizOrigin}`}>
               <span><AtlasIcon name="checklist" /></span>
-              <strong>Prüfung</strong>
-              <small>Ohne Zwischenlösung</small>
+              <div className="assessment-launch-action-copy">
+                <strong>Prüfung</strong>
+                <small>Ohne Zwischenlösung</small>
+              </div>
               <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
             <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=review${quizOrigin}`}>
               <span><AtlasIcon name="bookmark" /></span>
-              <strong>Review</strong>
-              <small>{counts.review ? `${counts.review} markiert` : "Markierte Fragen"}</small>
+              <div className="assessment-launch-action-copy">
+                <strong>Review</strong>
+                <small>{counts.review ? `${counts.review} markiert` : "Markierte Fragen"}</small>
+              </div>
               <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>
           </div>

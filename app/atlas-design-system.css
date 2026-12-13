@@ -441,9 +441,6 @@ body.atlas-sidebar-collapsed .account-avatar {
 .assessment-launch-progress {
   width: 46px !important;
   height: 46px !important;
-  background:
-    radial-gradient(circle at center, var(--atlas-panel-strong) 0 58%, transparent 59%),
-    conic-gradient(var(--atlas-blue) var(--progress, 0%), color-mix(in srgb, var(--atlas-blue) 11%, #eef2f7) 0) !important;
 }
 
 .assessment-launch-progress::before {
@@ -477,16 +474,14 @@ body.atlas-sidebar-collapsed .account-avatar {
 }
 
 .assessment-launch-action {
-  grid-template-columns: 38px minmax(0, 1fr) auto !important;
   min-height: 62px !important;
   border-radius: 16px !important;
   padding: 10px 12px !important;
 }
 
 .assessment-launch-action > .assessment-launch-arrow {
-  grid-column: 3;
-  grid-row: 1 / span 2;
-  align-self: center;
+  width: 18px;
+  height: 18px;
   color: var(--atlas-tertiary-text);
 }
 
@@ -1014,7 +1009,7 @@ body.atlas-sidebar-collapsed .account-menu > .account-popover {
   overflow: hidden !important;
   background:
     radial-gradient(circle at center, var(--atlas-panel-strong) 0 58%, transparent 59%),
-    conic-gradient(var(--atlas-blue) var(--progress, 0%), color-mix(in srgb, var(--atlas-blue) 10%, #eef2f7) 0) !important;
+    conic-gradient(var(--atlas-blue) var(--progress, 0%), var(--atlas-hairline-strong) 0) !important;
 }
 
 .assessment-launch-panel .assessment-launch-progress::before {
@@ -2406,9 +2401,6 @@ samp {
   height: 54px !important;
   place-items: center !important;
   border-radius: 50% !important;
-  background:
-    conic-gradient(var(--atlas-blue) var(--progress, 0%), color-mix(in srgb, var(--atlas-blue) 10%, #eef2f7) 0),
-    #fff !important;
   color: var(--atlas-text) !important;
   font-size: 16px !important;
   font-weight: 860 !important;
@@ -2420,7 +2412,7 @@ samp {
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--atlas-panel-strong);
   content: "";
 }
 
@@ -2450,13 +2442,13 @@ samp {
 
 .assessment-launch-action {
   display: grid !important;
-  grid-template-columns: 40px 1fr !important;
+  grid-template-columns: 38px minmax(0, 1fr) 18px !important;
   column-gap: 12px !important;
   align-items: center !important;
   min-height: 68px !important;
   border: 1px solid var(--atlas-hairline) !important;
   border-radius: 16px !important;
-  background: #fff !important;
+  background: var(--atlas-panel) !important;
   padding: 12px !important;
   color: var(--atlas-text) !important;
   text-decoration: none !important;
@@ -2476,11 +2468,10 @@ samp {
   display: grid !important;
   width: 40px !important;
   height: 40px !important;
-  grid-row: span 2 !important;
   place-items: center !important;
   border-radius: 12px !important;
-  background: color-mix(in srgb, var(--atlas-blue) 12%, #fff) !important;
-  color: var(--atlas-blue) !important;
+  background: color-mix(in srgb, var(--atlas-blue) 12%, var(--atlas-panel-strong)) !important;
+  color: var(--atlas-active-text) !important;
 }
 
 .assessment-launch-action > span .atlas-icon {
@@ -2488,19 +2479,19 @@ samp {
   height: 20px !important;
 }
 
-.assessment-launch-action strong,
-.assessment-launch-action small {
-  min-width: 0 !important;
+.assessment-launch-action-copy {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  line-height: 1.3;
 }
 
 .assessment-launch-action strong {
-  align-self: end !important;
   font-size: 15px !important;
   font-weight: 820 !important;
 }
 
 .assessment-launch-action small {
-  align-self: start !important;
   color: var(--atlas-secondary-text) !important;
   font-size: 12px !important;
   font-weight: 640 !important;
@@ -2508,7 +2499,7 @@ samp {
 
 .assessment-launch-action.is-primary {
   border-color: color-mix(in srgb, var(--atlas-blue) 30%, var(--atlas-hairline)) !important;
-  background: color-mix(in srgb, var(--atlas-blue) 8%, #fff) !important;
+  background: color-mix(in srgb, var(--atlas-blue) 8%, var(--atlas-panel-strong)) !important;
 }
 
 .assessment-detail-grid {
@@ -5406,7 +5397,7 @@ select.input {
 .assessment-detail-reset-button {
   border: 1px solid color-mix(in srgb, var(--atlas-red) 22%, var(--atlas-hairline));
   background: color-mix(in srgb, var(--atlas-red) 6%, var(--atlas-panel-strong));
-  color: color-mix(in srgb, var(--atlas-red) 88%, #7a1d18);
+  color: var(--atlas-answer-wrong);
 }
 
 .download-note-card {
@@ -7429,24 +7420,24 @@ body:has(.summary-library-shell) .account-avatar-mark {
 
 /* ATLAS New Design: Übungen im Block */
 body:has(.exercise-library-shell) {
-  background: #f7f7f9;
+  background: var(--atlas-bg);
 }
 
 body:has(.exercise-library-shell) .main-nav,
 body:has(.exercise-library-shell) .app-topbar {
-  background: #ffffff;
+  background: var(--atlas-sidebar-bg);
   backdrop-filter: none;
 }
 
 body:has(.exercise-library-shell) .online-presence-badge,
 body:has(.exercise-library-shell) .account-avatar {
-  background: #ffffff;
+  background: var(--atlas-panel-strong);
   box-shadow: none;
 }
 
 body:has(.exercise-library-shell) .account-avatar-mark {
   border: 1px solid color-mix(in srgb, var(--atlas-blue) 16%, var(--atlas-hairline));
-  background: #f2f7ff;
+  background: color-mix(in srgb, var(--atlas-blue) 7%, var(--atlas-panel-strong));
   color: var(--atlas-blue);
 }
 
@@ -7476,7 +7467,7 @@ body:has(.exercise-library-shell) .account-avatar-mark {
   position: static;
   gap: 10px;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--atlas-panel-strong) !important;
   padding: 14px;
   box-shadow: none;
   backdrop-filter: none;
@@ -7484,7 +7475,7 @@ body:has(.exercise-library-shell) .account-avatar-mark {
 
 .exercise-library-shell .exercise-filter-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 1.4fr) minmax(130px, 0.62fr) minmax(170px, 0.8fr) auto;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) auto;
   gap: 10px;
   align-items: end;
 }
@@ -7504,7 +7495,7 @@ body:has(.exercise-library-shell) .account-avatar-mark {
 .exercise-library-shell .exercise-filter-grid .input {
   min-height: 38px;
   border-radius: 10px;
-  background: #f8f8fa;
+  background: var(--atlas-panel-tint);
   box-shadow: none;
   font-size: 14px;
 }
@@ -7635,7 +7626,7 @@ body:has(.exercise-library-shell) .account-avatar-mark {
   margin: 14px 0 14px;
   border-color: var(--atlas-hairline);
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--atlas-panel-strong);
   padding: 16px 18px;
   box-shadow: none;
 }
@@ -8801,9 +8792,29 @@ body.atlas-sidebar-collapsed .account-avatar {
   z-index: 45 !important;
 }
 
+@media (max-width: 900px) {
+  .assessment-detail-head,
+  .assessment-detail-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 @media (max-width: 760px) {
   .assessment-detail-shell {
     padding-top: calc(var(--atlas-topbar-height) + 18px) !important;
+  }
+
+  .assessment-detail-head {
+    gap: 16px !important;
+    padding: 16px !important;
+  }
+
+  .assessment-detail-title {
+    hyphens: auto;
+  }
+
+  .assessment-launch-action {
+    column-gap: 10px !important;
   }
 }
 
@@ -9139,7 +9150,6 @@ body.atlas-sidebar-collapsed .account-avatar {
   .settings-page-card,
   .assessment-detail-head,
   .assessment-detail-card,
-  .assessment-launch-panel,
   .quiz-question-card,
   .atlas-quiz-session,
   .atlas-dropdown-trigger,
@@ -9518,7 +9528,6 @@ body.atlas-sidebar-collapsed .account-avatar {
 .dark .settings-page-card,
 .dark .assessment-detail-head,
 .dark .assessment-detail-card,
-.dark .assessment-launch-panel,
 .dark .quiz-question-card,
 .dark .atlas-quiz-session,
 .dark .atlas-dropdown-trigger,
@@ -10016,8 +10025,8 @@ body.dark:has(.settings-page-shell) .settings-edit-actions,
   height: 34px;
   place-items: center;
   border-radius: 11px;
-  background: color-mix(in srgb, var(--atlas-blue) 11%, #fff);
-  color: var(--atlas-blue);
+  background: color-mix(in srgb, var(--atlas-blue) 11%, var(--atlas-panel-strong));
+  color: var(--atlas-active-text);
 }
 
 .summary-link-panel-icon .atlas-icon {
