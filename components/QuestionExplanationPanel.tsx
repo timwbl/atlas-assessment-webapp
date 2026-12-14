@@ -95,6 +95,17 @@ export function QuestionExplanationPanel({
         </div>
       )}
 
+      {!!explanation?.references?.length && (
+        <details>
+          <summary className="atlas-disclosure-summary">Fachliteratur
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
+          <ul>{explanation.references.map(({ title, url }) => (
+            <li key={url}><a className="underline" href={url} target="_blank" rel="noreferrer">{title}</a></li>
+          ))}</ul>
+        </details>
+      )}
+
       {objective && (
         <details>
           <summary className="atlas-disclosure-summary">
@@ -114,6 +125,6 @@ export function QuestionExplanationPanel({
     displayId?: string
   ): string {
     const map = getStructuredExplanation(currentQuestion)?.wrongAnswerExplanations || {};
-    return map[id] || map[originalId || ""] || map[displayId || ""] || "";
+    return map[originalId || ""] || map[id] || map[displayId || ""] || "";
   }
 }

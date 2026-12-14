@@ -5,10 +5,11 @@ import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { QuestionEditor } from "./QuestionEditor";
 import { QuizEngine } from "./QuizEngine";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
-import { loadActiveAssessments, loadAssessmentById, loadMc1AltfragenSummaries } from "@/lib/assessmentClient";
-import { AdminMc1CatalogImport } from "./AdminMc1CatalogImport";
+import { loadActiveAssessments, loadAssessmentById, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
+import { AdminAltfragenCatalogImport } from "./AdminMc1CatalogImport";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
-import { mc1Catalog } from "@/lib/mc1Altfragen";
+import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
+import { EKP_CATALOGS, ekpCatalog } from "@/lib/ekpAltfragen";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { analyzeQuestionQuality } from "@/lib/questionQuality";
 import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
@@ -17,6 +18,8 @@ import {
   consumeAdminQuestionTarget
 } from "@/lib/questionQualityReviewStore";
 import type { Assessment, AssessmentQuestion } from "@/lib/types";
+
+const EKP_QUESTIONS_PER_PAGE = 20;
 
 export function AdminEditor({ contentType = "assessment" }: { contentType?: "assessment" | "altfragen" }) {
   const [assessments, setAssessments] = useState<Assessment[]>([]);
@@ -28,11 +31,17 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [targetQuestionId, setTargetQuestionId] = useState("");
+  const [questionPage, setQuestionPage] = useState(0);
+  const [questionSearch, setQuestionSearch] = useState("");
 
   async function addImportedCatalogs() {
-    const summaries = await loadMc1AltfragenSummaries();
-    const imported = (await Promise.all(summaries.flatMap(({ assessment }) =>
-      assessment ? [loadAssessmentById(assessment.id)] : []))).filter((item): item is Assessment => !!item);
+    const summaries = await loadProtectedAltfragenSummaries();
+    const ids = new Set(summaries.flatMap(({ assessment }) => assessment ? [assessment.id] : []));
+    for (const catalog of EKP_CATALOGS) ids.add(catalog.id);
+    const imported = (await Promise.all([...ids].map(loadAssessmentById)))
+      .filter((item): item is Assessment => !!item);
+    setDraft((current) => current || (imported[0] ? structuredClone(imported[0]) : null));
+    setSelectedId((current) => current || imported[0]?.id || "");
     setAssessments((current) => {
       const items = new Map(current.map((entry) => [entry.id, entry]));
       for (const entry of imported) items.set(entry.id, entry);
@@ -89,6 +98,8 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   function select(id: string) {
     const assessment = assessments.find((item) => item.id === id) || null;
     setSelectedId(id);
+    setQuestionPage(0);
+    setQuestionSearch("");
     setDraft(assessment ? structuredClone(assessment) : null);
     setValidation([]);
     setPreview(false);
@@ -122,7 +133,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     if (!draft) return;
     const typeAOptions = ["A", "B", "C", "D", "E"].map((id, index) => ({ id, text: "", correct: index === 0 }));
     const question: AssessmentQuestion = {
-      id: `q${draft.questions.length + 1}`,
+      id: !!ekpCatalog(draft.id) ? `ekp-${crypto.randomUUID()}` : `q${draft.questions.length + 1}`,
       type: "A",
       difficulty: 3,
       learningObjectiveId: draft.learningObjectives[0]?.id || "",
@@ -130,10 +141,14 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
       options: typeAOptions,
       explanation: "",
       trap: "",
-      tags: [],
+      tags: ekpCatalog(draft.id) ? [ekpCatalog(draft.id)!.tag] : [],
       sourceReliability: "medium"
     };
     updateDraft({ ...draft, questions: [...draft.questions, question] });
+    if (ekpCatalog(draft.id)) {
+      setQuestionSearch("");
+      setQuestionPage(Math.floor(draft.questions.length / EKP_QUESTIONS_PER_PAGE));
+    }
   }
 
   if (loading) {
@@ -146,15 +161,34 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     return <div className="admin-alert admin-alert--error">{error}</div>;
   }
 
+  const catalogImport = contentType === "altfragen" && <AdminAltfragenCatalogImport onImported={() => {
+    void addImportedCatalogs().catch(() => undefined);
+  }} />;
+
   if (!draft) {
     return (
-      <section className="card admin-empty-state">
-        <div className="eyebrow">{contentType === "altfragen" ? "Altfragen" : "Übungen"}</div>
-        <h2>Keine Inhalte gefunden</h2>
-        <p>In diesem Bereich sind aktuell keine passenden JSON-Übungen vorhanden.</p>
-      </section>
+      <>
+        {catalogImport}
+        <section className="card admin-empty-state">
+          <div className="eyebrow">{contentType === "altfragen" ? "Altfragen" : "Übungen"}</div>
+          <h2>Keine Inhalte gefunden</h2>
+          <p>In diesem Bereich sind aktuell keine passenden JSON-Übungen vorhanden.</p>
+        </section>
+      </>
     );
   }
+
+  const isEkp = !!ekpCatalog(draft.id);
+  const questionNeedle = questionSearch.trim().toLowerCase();
+  const matchingQuestions = draft.questions.map((question, index) => ({ question, index })).filter(({ question }) =>
+    !isEkp || !questionNeedle || `${question.id} ${question.stem}`.toLowerCase().includes(questionNeedle)
+  );
+  const questionPageCount = Math.max(1, Math.ceil(matchingQuestions.length / EKP_QUESTIONS_PER_PAGE));
+  const currentQuestionPage = Math.min(questionPage, questionPageCount - 1);
+  const firstQuestion = currentQuestionPage * EKP_QUESTIONS_PER_PAGE;
+  const visibleQuestions = isEkp
+    ? matchingQuestions.slice(firstQuestion, firstQuestion + EKP_QUESTIONS_PER_PAGE)
+    : matchingQuestions;
 
   if (preview) {
     return (
@@ -174,23 +208,30 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
 
   return (
     <div>
-      {contentType === "altfragen" && <AdminMc1CatalogImport onImported={() => {
-        void addImportedCatalogs().catch(() => undefined);
-      }} />}
+      {catalogImport}
       <header className="card admin-editor-header">
         <div className="admin-editor-header-inner">
           <div>
             <div className="eyebrow">{contentType === "altfragen" ? "ALTFRAGEN CONTENT" : "FRAGENSAMMLUNGEN"}</div>
             <h2>{contentType === "altfragen" ? "Altfragen verwalten" : "Übungseditor"}</h2>
             <p>
-              {mc1Catalog(draft.id)
-                ? "Dieser Katalog wird über die Altfragen-Freigabe bereitgestellt. Änderungen im Editor dienen der Vorschau."
-                : "Änderungen bleiben lokal im Browser, bis du das JSON exportierst und in /public/assessments ersetzt."}
+              {!!ekpCatalog(draft.id)
+                ? (draft.active ? "Freigegebener EKP-Katalog." : "EKP-Entwurf · nur für die Redaktion sichtbar.")
+                : isProtectedAltfragenCatalog(draft.id)
+                  ? "Dieser Katalog wird über die Altfragen-Freigabe bereitgestellt. Änderungen im Editor dienen der Vorschau."
+                  : "Änderungen bleiben lokal im Browser, bis du das JSON exportierst und in /public/assessments ersetzt."}
             </p>
           </div>
           <div className="admin-editor-actions">
             <Link className="btn-secondary inline-flex items-center" href={`/assessment/${draft.id}`}>Details</Link>
             <button className="btn-secondary" onClick={() => setPreview(true)}>Quiz Preview</button>
+            {!!ekpCatalog(draft.id) && (
+              <label className="flex items-center gap-2">
+                <input type="checkbox" checked={draft.active !== false}
+                  onChange={(event) => updateDraft({ ...draft, active: event.target.checked })} />
+                Für Freigabe exportieren
+              </label>
+            )}
             <button className="btn-primary" onClick={exportDraft}>Export JSON</button>
           </div>
         </div>
@@ -340,7 +381,19 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
           <h2 className="text-2xl font-black">Fragen</h2>
           <button className="btn-primary" onClick={addQuestion}>Frage hinzufügen</button>
         </div>
-        {draft.questions.map((question, index) => (
+        {isEkp && (
+          <div className="flex flex-wrap items-center gap-2">
+            <input className="input" type="search" aria-label="EKP-Fragen suchen"
+              placeholder="Fragentext oder ID" value={questionSearch}
+              onChange={(event) => { setQuestionSearch(event.target.value); setQuestionPage(0); }} />
+            <button className="btn-secondary" type="button" disabled={currentQuestionPage === 0}
+              onClick={() => setQuestionPage(currentQuestionPage - 1)}>Zurück</button>
+            <span aria-live="polite">{currentQuestionPage + 1} / {questionPageCount} · {matchingQuestions.length} Fragen</span>
+            <button className="btn-secondary" type="button" disabled={currentQuestionPage + 1 >= questionPageCount}
+              onClick={() => setQuestionPage(currentQuestionPage + 1)}>Weiter</button>
+          </div>
+        )}
+        {visibleQuestions.map(({ question, index }) => (
           <div className="scroll-mt-24" id={`admin-question-${question.id}`} key={question.id} tabIndex={-1}>
             <QuestionEditor
               question={question}
@@ -348,7 +401,9 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
               qualityAnalysis={analyzeQuestionQuality(draft, question, index)}
               onChange={(nextQuestion) => {
                 const questions = [...draft.questions];
-                questions[index] = normalizeQuestionOptions(nextQuestion);
+                questions[index] = isEkp && nextQuestion.type === question.type
+                  ? nextQuestion
+                  : normalizeQuestionOptions(nextQuestion);
                 updateDraft({ ...draft, questions });
               }}
               onDelete={() => updateDraft({ ...draft, questions: draft.questions.filter((item) => item.id !== question.id) })}

@@ -7,18 +7,16 @@ import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
 import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { CatalogCardHeader } from "./ui/CatalogCardHeader";
-import { useUserStudyContext } from "./study/UserStudyProvider";
 import {
   ALTFRAGEN_ACCESS_CHANGED_EVENT,
   canAccessAltfragen
 } from "@/lib/altfragenAccess";
-import { loadAssessmentSummaries, loadMc1AltfragenSummaries } from "@/lib/assessmentClient";
+import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
 import {
-  altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam
+  altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
 } from "@/lib/altfragenCatalog";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
 import {
-  blocksForSemester,
   altfragenDocumentBlocks,
   DOWNLOAD_SEMESTERS,
   formatFileSize,
@@ -31,16 +29,14 @@ import {
 } from "@/lib/summaryDownloads";
 import {
   blockIdForContent,
-  examForBlock,
-  examsForSemester,
+  STUDY_YEARS,
   examLabel,
   isAltfragenValue,
-  legacySemesterId,
   isThreeDContent,
-  selectedBlockIds,
-  type ExamId
+  type StudyYear
 } from "@/lib/studyProgram";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { EKP_CATALOG, ekpCatalog, ekpRoundUrl } from "@/lib/ekpAltfragen";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
 import type {
   AssessmentProgress,
@@ -48,17 +44,15 @@ import type {
   LoadedAssessmentSummary
 } from "@/lib/types";
 
-type Scope = "all" | "current" | ExamId;
-
 export function AltfragenLibrary() {
-  const { contentSettings: settings } = useUserStudyContext();
+  const [year, setYear] = useState<StudyYear | null>(null);
   const [loaded, setLoaded] = useState<LoadedAssessmentSummary[]>([]);
-  const [mc1, setMc1] = useState<LoadedAssessmentSummary[]>([]);
+  const [protectedCatalogs, setProtectedCatalogs] = useState<LoadedAssessmentSummary[]>([]);
   const [documents, setDocuments] = useState<AltfragenDocument[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
   const [access, setAccess] = useState(false);
   const [checkingAccess, setCheckingAccess] = useState(true);
-  const [scope, setScope] = useState<Scope>("current");
+  const [scope, setScope] = useState<AltfragenExamId | null>(null);
   const [blockId, setBlockId] = useState("");
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
@@ -67,14 +61,14 @@ export function AltfragenLibrary() {
 
   useEffect(() => {
     if (!access) {
-      setMc1([]);
+      setProtectedCatalogs([]);
       return;
     }
     let active = true;
-    void loadMc1AltfragenSummaries()
-      .then((items) => { if (active) setMc1(items); })
+    void loadProtectedAltfragenSummaries()
+      .then((items) => { if (active) setProtectedCatalogs(items); })
       .catch((cause: unknown) => {
-        if (active) setError(cause instanceof Error ? cause.message : "Die MC1-Kataloge konnten nicht geladen werden.");
+        if (active) setError(cause instanceof Error ? cause.message : "Die geschützten Kataloge konnten nicht geladen werden.");
       });
     return () => { active = false; };
   }, [access]);
@@ -137,91 +131,46 @@ export function AltfragenLibrary() {
   }, []);
 
   const assessments = useMemo(
-    () => [...loaded, ...mc1]
+    () => [...loaded, ...protectedCatalogs]
       .map((item) => item.assessment)
       .filter((assessment): assessment is AssessmentSummary => (
         !!assessment
         && isAltfragenValue(assessment.block)
         && !isThreeDContent(assessment)
       )),
-    [loaded, mc1]
+    [loaded, protectedCatalogs]
   );
 
-  const currentExams = useMemo(
-    () => settings.studyYear ? examsForSemester(settings.semester, settings.studyYear) : [],
-    [settings.semester, settings.studyYear]
-  );
-  const blockOptions = useMemo(
-    () => [...new Set([
-      ...assessments.flatMap(altfragenCatalogBlocks),
-      ...documents.flatMap(documentBlockIds),
-      ...DOWNLOAD_SEMESTERS
-        .filter((semester) => {
-          if (!settings.studyYear || !settings.semester) return true;
-          const preferredSemester = legacySemesterId(settings.semester, settings.studyYear);
-          return semester.id === preferredSemester;
-        })
-        .flatMap((semester) => blocksForSemester(semester.id))
-        .filter((block) => !block.assessmentOnly)
-        .map((block) => block.canonicalBlockId || blockIdForContent(block.title))
-    ].filter((value): value is string => !!value))]
-      .filter((value) => {
-        if (!settings.studyYear || !settings.semester) return true;
-        const selected = selectedBlockIds(settings);
-        return selected.length === 0 || selected.includes(value);
-      })
-      .sort(compareBlockIds),
-    [assessments, documents, settings]
-  );
+  const exams = year ? altfragenExams(year) : [];
+  const blockOptions = useMemo(() => {
+    if (!year || !scope || scope === "EKP") return [];
+    return [...new Set([...assessments.flatMap(altfragenCatalogBlocks), ...documents.flatMap(documentBlockIds)])]
+      .filter((id) => blockMatchesExam(id, year, scope)).sort(compareBlockIds);
+  }, [assessments, documents, scope, year]);
+
   const filtered = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const profileBlockIds = selectedBlockIds(settings);
-    return assessments.filter((assessment) => {
-      const exam = altfragenCatalogExam(assessment);
-      const assessmentBlocks = altfragenCatalogBlocks(assessment);
-      const scopeMatches = scope === "all"
-        || (scope === "current" && (currentExams.length === 0 || (!!exam && currentExams.includes(exam))))
-        || scope === exam;
-      const profileMatches = scope === "all"
-        || profileBlockIds.length === 0
-        || assessmentBlocks.some((id) => profileBlockIds.includes(id));
-      const queryMatches = !needle || [
-        assessment.title,
-        assessment.lectureCode,
-        assessment.sourceSummary,
-        ...assessment.tags
-      ].join(" ").toLowerCase().includes(needle);
-      return scopeMatches
-        && profileMatches
-        && queryMatches
-        && (!blockId || assessmentBlocks.includes(blockId));
-    });
-  }, [assessments, blockId, currentExams, query, scope, settings]);
+    const needle = query.trim().toLocaleLowerCase("de-CH");
+    if (!year || !scope) return [];
+    return assessments.filter((assessment) => catalogMatchesExam(assessment, year, scope)
+      && (!blockId || altfragenCatalogBlocks(assessment).includes(blockId))
+      && [assessment.title, assessment.lectureCode, assessment.sourceSummary, ...assessment.tags]
+        .join(" ").toLocaleLowerCase("de-CH").includes(needle));
+  }, [assessments, blockId, query, scope, year]);
+
   const filteredDocuments = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    const profileBlockIds = selectedBlockIds(settings);
-    return documents.filter((document) => {
-      const blocks = documentBlockIds(document);
-      const exams = blocks.map(examForBlock);
-      const scopeMatches = scope === "all"
-        || (scope === "current" && (currentExams.length === 0 || exams.some((exam) => !!exam && currentExams.includes(exam))))
-        || (scope !== "current" && exams.includes(scope));
-      const profileMatches = scope === "all"
-        || profileBlockIds.length === 0
-        || blocks.some((id) => profileBlockIds.includes(id));
-      const queryMatches = !needle || [
-        document.title,
-        document.description,
-        document.fileName,
-        document.blockTitle,
-        semesterTitle(document.semester)
-      ].join(" ").toLowerCase().includes(needle);
-      return scopeMatches
-        && profileMatches
-        && queryMatches
-        && (!blockId || blocks.includes(blockId));
-    });
-  }, [blockId, currentExams, documents, query, scope, settings]);
+    const needle = query.trim().toLocaleLowerCase("de-CH");
+    if (!year || !scope || scope === "EKP") return [];
+    return documents.filter((document) => documentBlockIds(document).some((id) =>
+      blockMatchesExam(id, year, scope) && (!blockId || id === blockId))
+      && [document.title, document.description, document.fileName, document.blockTitle, semesterTitle(document.semester)]
+        .join(" ").toLocaleLowerCase("de-CH").includes(needle));
+  }, [blockId, documents, query, scope, year]);
+
+  function selectExam(exam: AltfragenExamId | null) {
+    setScope(exam);
+    setBlockId("");
+    setQuery("");
+  }
 
   async function downloadDocument(document: AltfragenDocument) {
     setDownloadingId(document.id);
@@ -259,20 +208,29 @@ export function AltfragenLibrary() {
       ) : (
         <>
           <section className="card mt-5 p-4">
-            <div className="study-filter-chips altfragen-scope-tabs" aria-label="Altfragen filtern">
-              <button className={scope === "all" ? "is-active" : ""} onClick={() => setScope("all")} type="button">
-                Alle Altfragen
-              </button>
-              <button className={scope === "current" ? "is-active" : ""} onClick={() => setScope("current")} type="button">
-                Aktuelles Fachsemester
-              </button>
-              {(["eMC1", "eMC2", "eMC3", "eMC4"] as ExamId[]).map((exam) => (
-                <button className={scope === exam ? "is-active" : ""} key={exam} onClick={() => setScope(exam)} type="button">
-                  {examLabel(exam)}
+            <div className="eyebrow mb-2">Studienjahr</div>
+            <div className="study-filter-chips altfragen-scope-tabs" role="group" aria-label="Studienjahr">
+              {STUDY_YEARS.map(({ id, label }) => (
+                <button key={id} type="button" className={year === id ? "is-active" : ""}
+                  aria-pressed={year === id} onClick={() => { if (year !== id) { setYear(id); selectExam(null); } }}>
+                  {label}
                 </button>
               ))}
             </div>
-            <div className="assessment-filters mt-4 grid gap-3 md:grid-cols-[1.4fr_1fr]">
+            {year && (exams.length ? (
+              <>
+                <div className="eyebrow mb-2 mt-5">Prüfung</div>
+                <div className="study-filter-chips altfragen-scope-tabs" role="group" aria-label="Prüfung">
+                  {exams.map((exam) => (
+                    <button className={scope === exam ? "is-active" : ""} aria-pressed={scope === exam}
+                      key={exam} onClick={() => selectExam(exam)} type="button">
+                      {examLabel(exam)}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : <p className="mt-4 text-[var(--muted)]">Inhalte folgen.</p>)}
+            {scope && <div className={`assessment-filters mt-4 grid gap-3 ${blockOptions.length ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
               <input
                 autoCapitalize="none"
                 autoComplete="off"
@@ -286,7 +244,7 @@ export function AltfragenLibrary() {
                 type="search"
                 value={query}
               />
-              <AtlasDropdown
+              {blockOptions.length > 0 && <AtlasDropdown
                 ariaLabel="Block filtern"
                 value={blockId}
                 onChange={setBlockId}
@@ -297,17 +255,17 @@ export function AltfragenLibrary() {
                     label: formatBlockOptionLabel(value, blockOptions)
                   }))
                 ]}
-              />
-            </div>
+              />}
+            </div>}
           </section>
 
           {error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
 
-          <section className="mt-6">
+          {year && scope && <section className="mt-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
-                <p className="eyebrow">Auswahl</p>
-                <h2 className="text-3xl font-black">{scopeLabel(scope)}</h2>
+                <p className="eyebrow">{STUDY_YEARS.find(({ id }) => id === year)?.label}</p>
+                <h2 className="text-3xl font-black">{examLabel(scope)}</h2>
               </div>
               <span className="pill">{filtered.length} Übungen</span>
             </div>
@@ -329,9 +287,9 @@ export function AltfragenLibrary() {
                 </p>
               </div>
             )}
-          </section>
+          </section>}
 
-          <section className="altfragen-documents-section">
+          {year && scope && scope !== "EKP" && <section className="altfragen-documents-section">
             <div className="altfragen-documents-head">
               <div>
                 <p className="eyebrow">Dokumentbibliothek</p>
@@ -410,7 +368,7 @@ export function AltfragenLibrary() {
                 })}
               </div>
             )}
-          </section>
+          </section>}
         </>
       )}
     </main>
@@ -443,7 +401,7 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
     ? `${blockNumberFromId(blocks[0]) <= 4 ? 1 : 2}. Fachsemester`
     : null;
 
-  return (
+  const card = (
     <Link
       className="catalog-card"
       href={`/assessment/${assessment.id}?origin=altfragen`}
@@ -452,7 +410,7 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
     >
       <CatalogCardHeader
         badge={`${percent}%`}
-        description={mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
+        description={ekpCatalog(assessment.id) ? EKP_CATALOG.yearLabel : mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
           : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
         icon={icon}
         label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}
@@ -471,6 +429,21 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
         </strong>
       </div>
     </Link>
+  );
+  const ekp = ekpCatalog(assessment.id);
+  if (!ekp || assessment.questionCount < 20) return card;
+  return (
+    <div className="grid gap-2">
+      {card}
+      <Link className="assessment-launch-action" href={ekpRoundUrl(assessment.id)} prefetch={false}>
+        <span><AtlasIcon name="target" /></span>
+        <div className="assessment-launch-action-copy">
+          <strong>20 zufällige {ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"}</strong>
+          <small>Training mit persönlichem Antwortverlauf</small>
+        </div>
+        <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
+      </Link>
+    </div>
   );
 }
 
@@ -513,12 +486,6 @@ function normalizeText(value: string): string {
     .toLowerCase()
     .normalize("NFD")
     .replace(/[\u0300-\u036f]/g, "");
-}
-
-function scopeLabel(scope: Scope): string {
-  if (scope === "all") return "Alle Altfragen";
-  if (scope === "current") return "Aktuelles Fachsemester";
-  return examLabel(scope);
 }
 
 function compareBlockIds(a: string, b: string): number {
