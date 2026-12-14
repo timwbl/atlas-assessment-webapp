@@ -1,11 +1,13 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { AtlasBrand } from "../AtlasBrand";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
+import { AtlasBrand } from "@/components/AtlasBrand";
 import { AdminDashboard } from "./AdminDashboard";
 import { AdminContentBoundary } from "./AdminContentBoundary";
+import styles from "./AdminConsole.module.css";
 
 export type AdminView =
   | "overview"
@@ -52,18 +54,24 @@ const AdminSystemSettings = dynamic(
   { loading: AdminLoading }
 );
 
-const NAV_ITEMS: Array<{ id: AdminView; label: string; description: string }> = [
-  { id: "overview", label: "Übersicht", description: "Offene Arbeit und Systemstatus" },
-  { id: "requests", label: "Altfragen-Anfragen", description: "Zugriffe prüfen und freigeben" },
-  { id: "assessments", label: "Übungen", description: "Normale Übungen verwalten" },
-  { id: "altfragen", label: "Altfragen", description: "Prüfungsnahe Inhalte verwalten" },
-  { id: "quality", label: "Fragenqualität", description: "Flags, Tiefe und K-Prim prüfen" },
-  { id: "recommendations", label: "Empfehlungen", description: "Blockbewertungen pflegen" },
-  { id: "reviews", label: "Kommentare", description: "Nutzer:innenkommentare moderieren" },
-  { id: "downloads", label: "Downloads", description: "Zusammenfassungen und Altfragen-Dokumente" },
-  { id: "users", label: "Nutzer:innen", description: "Accounts und Fortschritt ansehen" },
-  { id: "settings", label: "System", description: "Verfügbarkeit und globale Einstellungen" }
+const NAV_GROUPS: Array<{ label: string; items: Array<{ id: AdminView; label: string; icon: AtlasIconName }> }> = [
+  { label: "Verwaltung", items: [
+    { id: "overview", label: "Übersicht", icon: "dashboard" },
+    { id: "users", label: "Nutzer:innen", icon: "people" },
+    { id: "requests", label: "Altfragen-Anfragen", icon: "shield" },
+    { id: "reviews", label: "Kommentare", icon: "psychosocial" }
+  ] },
+  { label: "Lerninhalte", items: [
+    { id: "assessments", label: "Übungen", icon: "book" },
+    { id: "altfragen", label: "Altfragen", icon: "archive" },
+    { id: "quality", label: "Fragenqualität", icon: "checklist" },
+    { id: "recommendations", label: "Empfehlungen", icon: "star" },
+    { id: "downloads", label: "Downloads", icon: "folder" }
+  ] },
+  { label: "Betrieb", items: [{ id: "settings", label: "System", icon: "settings" }] }
 ];
+
+const NAV_ITEMS = NAV_GROUPS.flatMap(({ items }) => items);
 
 export function AdminWorkspace() {
   const [view, setView] = useState<AdminView>("overview");
@@ -71,7 +79,7 @@ export function AdminWorkspace() {
 
   useEffect(() => {
     const applyHash = () => {
-      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const hash = window.location.hash.slice(1);
       if (hash.startsWith("altfragen-request")) setView("requests");
       else if (NAV_ITEMS.some((item) => item.id === hash)) setView(hash as AdminView);
     };
@@ -80,7 +88,7 @@ export function AdminWorkspace() {
     return () => window.removeEventListener("hashchange", applyHash);
   }, []);
 
-  const active = useMemo(() => NAV_ITEMS.find((item) => item.id === view) || NAV_ITEMS[0], [view]);
+  const active = NAV_ITEMS.find((item) => item.id === view) || NAV_ITEMS[0];
   const navigate = useCallback((next: AdminView) => {
     setView(next);
     window.history.replaceState(null, "", `#${next}`);
@@ -90,16 +98,15 @@ export function AdminWorkspace() {
   async function lockAdmin() {
     setLocking(true);
     await fetch("/api/admin/access", { method: "DELETE" }).catch(() => undefined);
-    window.location.reload();
+    window.location.assign("/");
   }
 
   return (
-    <main className="admin-shell">
-      <header className="admin-topbar">
+    <main className={`admin-shell ${styles.workspace}`}>
+      <header className={`admin-topbar ${styles.topbar}`}>
         <div>
           <AtlasBrand inline />
           <h1>{active.label}</h1>
-          <p>{active.description}</p>
         </div>
         <div className="admin-topbar-actions">
           <Link className="btn-secondary" href="/">Zur App</Link>
@@ -109,23 +116,28 @@ export function AdminWorkspace() {
         </div>
       </header>
 
-      <div className="admin-layout">
-        <nav className="admin-navigation" aria-label="Admin-Navigation">
-          {NAV_ITEMS.map((item) => (
-            <button
-              aria-current={view === item.id ? "page" : undefined}
-              className={view === item.id ? "is-active" : ""}
-              key={item.id}
-              onClick={() => navigate(item.id)}
-              type="button"
-            >
-              <span>{item.label}</span>
-              <small>{item.description}</small>
-            </button>
+      <div className={`admin-layout ${styles.layout}`}>
+        <nav className={`admin-navigation ${styles.navigation}`} aria-label="Admin-Navigation">
+          {NAV_GROUPS.map((group) => (
+            <div key={group.label} className={styles.navGroup}>
+              <h2>{group.label}</h2>
+              {group.items.map((item) => (
+                <button
+                  aria-current={view === item.id ? "page" : undefined}
+                  className={view === item.id ? "is-active" : ""}
+                  key={item.id}
+                  onClick={() => navigate(item.id)}
+                  type="button"
+                >
+                  <AtlasIcon name={item.icon} size={17} />
+                  <span>{item.label}</span>
+                </button>
+              ))}
+            </div>
           ))}
         </nav>
 
-        <section className="admin-content" aria-live="polite">
+        <section className="admin-content">
           <AdminContentBoundary resetKey={view}>
             {view === "overview" && <AdminDashboard onNavigate={navigate} />}
             {view === "requests" && <AdminAltfragenRequests />}

@@ -191,9 +191,12 @@ Neuinstallationen verwenden `supabase/schema.sql`. Die Migration übernimmt Stud
 aus den bestehenden Auth-Profilen und hält sie bei Profiländerungen synchron.
 
 Unter **Admin → Nutzer:innen** lassen sich Personen nach Name/E-Mail/User-ID, Studienjahr,
-Rolle und Close Circle filtern. Die Avatarfarbe zeigt das Studienjahr; Grau bedeutet keine
-Angabe. Nur ein angemeldeter Supabase-Admin kann Close-Circle-Mitgliedschaften vergeben
-oder entziehen. Die Datenbank verhindert eine Selbstvergabe durch normale Accounts.
+Rolle, E-Mail-Bestätigung und Close Circle filtern. Die Liste liefert 25 Konten pro Seite.
+Die Detailansicht zeigt Anmeldearten, Freigaben, Semesterbestellungen und den synchronisierten Lernfortschritt.
+
+Für die Übersicht und Kontodetails `supabase/admin-insights.sql` nach den Migrationen
+für Profile und Semesterbestellungen ausführen. Die Datenbankfunktionen erfordern ein
+angemeldetes Supabase-Admin-Konto. Diese Rolle verwaltet weiterhin auch den Close Circle.
 
 Close Circle (golden) und Admin (rot) werden neben dem ATLAS-Logo angezeigt. Beide erhalten
 Zugang während des Wartungsmodus. Die Wartungsseite bietet dafür Passwort- und Google-Login.

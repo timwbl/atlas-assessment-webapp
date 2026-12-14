@@ -1,165 +1,124 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { AtlasIcon } from "../AtlasIcon";
-import { loadActiveAssessments } from "@/lib/assessmentClient";
-import { loadAdminAltfragenRequests } from "@/lib/altfragenAccess";
-import { loadAdminAssessmentReviews } from "@/lib/assessmentReviews";
-import { fetchAdminProgressRows } from "@/lib/cloudProgress";
-import { isAltfragenAssessment } from "@/lib/altfragenAccess";
+import { useEffect, useState } from "react";
+import { AtlasIcon, type AtlasIconName } from "../AtlasIcon";
+import { readAdminOverview, type AdminOverview } from "@/lib/adminInsights";
 import type { AdminView } from "./AdminWorkspace";
+import styles from "./AdminConsole.module.css";
 
-type DashboardData = {
-  assessments: number;
-  questions: number;
-  altfragen: number;
-  pendingRequests: number;
-  pendingReviews: number;
-  users: number;
-};
+type Catalog = { exercises: number; pastExams: number; questions: number };
 
-const EMPTY: DashboardData = {
-  assessments: 0,
-  questions: 0,
-  altfragen: 0,
-  pendingRequests: 0,
-  pendingReviews: 0,
-  users: 0
-};
+const shortcuts: Array<{ view: AdminView; label: string; icon: AtlasIconName }> = [
+  { view: "assessments", label: "Übungen bearbeiten", icon: "book" },
+  { view: "altfragen", label: "Altfragen bearbeiten", icon: "archive" },
+  { view: "downloads", label: "Unterlagen verwalten", icon: "folder" },
+  { view: "settings", label: "Systemeinstellungen", icon: "settings" }
+];
+
+const number = new Intl.NumberFormat("de-CH");
 
 export function AdminDashboard({ onNavigate }: { onNavigate: (view: AdminView) => void }) {
-  const [data, setData] = useState<DashboardData>(EMPTY);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
-
-  async function load() {
-    setLoading(true);
-    setError("");
-    const [assessmentResult, requestResult, reviewResult, progressResult] = await Promise.allSettled([
-      loadActiveAssessments(),
-      loadAdminAltfragenRequests(),
-      loadAdminAssessmentReviews(),
-      fetchAdminProgressRows()
-    ]);
-
-    const assessments = assessmentResult.status === "fulfilled" ? assessmentResult.value : [];
-    const requests = requestResult.status === "fulfilled" ? requestResult.value : [];
-    const reviews = reviewResult.status === "fulfilled" ? reviewResult.value : [];
-    const progress = progressResult.status === "fulfilled" ? progressResult.value : [];
-
-    setData({
-      assessments: assessments.filter((item) => !isAltfragenAssessment(item)).length,
-      questions: assessments.reduce((sum, item) => sum + item.questions.length, 0),
-      altfragen: assessments.filter(isAltfragenAssessment).length,
-      pendingRequests: requests.filter((item) => item.status === "pending").length,
-      pendingReviews: reviews.filter((item) => !item.approved).length,
-      users: new Set(progress.map((item) => item.userId)).size
-    });
-
-    const failures = [assessmentResult, requestResult, reviewResult, progressResult]
-      .filter((result) => result.status === "rejected").length;
-    if (failures) setError(`${failures} Datenquelle${failures === 1 ? "" : "n"} konnten nicht geladen werden.`);
-    setLoading(false);
-  }
+  const [stats, setStats] = useState<AdminOverview | null>(null);
+  const [catalog, setCatalog] = useState<Catalog | null>(null);
+  const [statsError, setStatsError] = useState("");
+  const [catalogError, setCatalogError] = useState(false);
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
-    void load();
-  }, []);
+    const controller = new AbortController();
+    readAdminOverview(controller.signal).then((result) => {
+      if (!controller.signal.aborted) setStats(result);
+    }).catch((error: unknown) => {
+      if (!controller.signal.aborted) setStatsError(error instanceof Error ? error.message : "Kennzahlen konnten nicht geladen werden.");
+    });
+    fetch("/api/assessments/counts", { signal: controller.signal }).then(async (response) => {
+      if (!response.ok) throw new Error("Katalogzahlen sind nicht verfügbar.");
+      const counts = await response.json() as Catalog;
+      if (!controller.signal.aborted) setCatalog(counts);
+    }).catch(() => {
+      if (!controller.signal.aborted) setCatalogError(true);
+    });
+    return () => controller.abort();
+  }, [revision]);
 
-  const priority = useMemo(() => [
-    {
-      title: "Altfragen-Anfragen",
-      value: data.pendingRequests,
-      note: data.pendingRequests === 1 ? "offene Freigabe" : "offene Freigaben",
-      view: "requests" as const
-    },
-    {
-      title: "Kommentare prüfen",
-      value: data.pendingReviews,
-      note: data.pendingReviews === 1 ? "wartet auf Moderation" : "warten auf Moderation",
-      view: "reviews" as const
-    }
-  ], [data.pendingRequests, data.pendingReviews]);
+  function refresh() {
+    setStatsError("");
+    setCatalogError(false);
+    setRevision((value) => value + 1);
+  }
 
   return (
-    <div className="admin-dashboard">
-      {error && (
-        <div className="admin-alert admin-alert--warning">
-          <span>{error}</span>
-          <button type="button" onClick={() => void load()}>Erneut versuchen</button>
+    <div className={styles.dashboard}>
+      <section className={styles.surface} aria-labelledby="overview-people">
+        <div className={styles.sectionHeading}>
+          <div>
+            <h2 id="overview-people">Nutzer:innen</h2>
+            <p>Registrierungen und Aktivität im laufenden Betrieb</p>
+          </div>
+          <button className="btn-secondary" onClick={() => onNavigate("users")} type="button">Konten öffnen <AtlasIcon name="chevronRight" size={15} /></button>
         </div>
-      )}
-
-      <section className="admin-stat-grid" aria-label="Admin-Kennzahlen">
-        <Stat label="Übungen" value={data.assessments} loading={loading} />
-        <Stat label="Fragen gesamt" value={data.questions} loading={loading} />
-        <Stat label="Altfragen-Sets" value={data.altfragen} loading={loading} />
-        <Stat label="Aktive Accounts" value={data.users} loading={loading} />
+        <dl className={styles.metrics}>
+          <Metric label="Registrierte Konten" value={stats?.accounts} />
+          <Metric label="Aktiv in 7 Tagen" value={stats?.activeWeek} note="Anmeldung oder Lernfortschritt synchronisiert" />
+          <Metric label="Neu in 7 Tagen" value={stats?.newWeek} />
+          <Metric label="E-Mail offen" value={stats?.unconfirmed} />
+        </dl>
+        {statsError && (
+          <div className={styles.inlineNotice} role="alert">
+            <span>{statsError}</span>
+            <button type="button" className="btn-secondary" onClick={refresh}>Erneut laden</button>
+          </div>
+        )}
       </section>
 
-      <div className="admin-dashboard-grid">
-        <section className="card admin-panel">
-          <div className="admin-section-heading">
-            <div>
-              <div className="eyebrow">Heute relevant</div>
-              <h2>Offene Arbeit</h2>
-            </div>
-          </div>
-          <div className="admin-priority-list">
-            {priority.map((item) => (
-              <button key={item.title} onClick={() => onNavigate(item.view)} type="button">
-                <span className="admin-priority-count">{loading ? "–" : item.value}</span>
-                <span>
-                  <strong>{item.title}</strong>
-                  <small>{item.note}</small>
-                </span>
-                <AtlasIcon name="chevronRight" size={16} />
-              </button>
-            ))}
+      <div className={styles.dashboardColumns}>
+        <section className={styles.surface} aria-labelledby="overview-work">
+          <div className={styles.sectionHeading}><h2 id="overview-work">Offene Aufgaben</h2></div>
+          <div className={styles.actionList}>
+            <button onClick={() => onNavigate("requests")} type="button">
+              <AtlasIcon name="archive" size={18} />
+              <span>Altfragen-Freigaben</span>
+              <strong>{formatCount(stats?.pendingRequests)}</strong>
+              <AtlasIcon name="chevronRight" size={16} />
+            </button>
+            <button onClick={() => onNavigate("reviews")} type="button">
+              <AtlasIcon name="checklist" size={18} />
+              <span>Kommentare moderieren</span>
+              <strong>{formatCount(stats?.pendingReviews)}</strong>
+              <AtlasIcon name="chevronRight" size={16} />
+            </button>
           </div>
         </section>
 
-        <section className="card admin-panel">
-          <div className="admin-section-heading">
-            <div>
-              <div className="eyebrow">Direktzugriff</div>
-              <h2>Quick Actions</h2>
-            </div>
-          </div>
-          <div className="admin-quick-grid">
-            <button type="button" onClick={() => onNavigate("assessments")}>Übung verwalten</button>
-            <button type="button" onClick={() => onNavigate("altfragen")}>Altfragen verwalten</button>
-            <button type="button" onClick={() => onNavigate("quality")}>Fragenqualität prüfen</button>
-            <button type="button" onClick={() => onNavigate("downloads")}>Dokument hochladen</button>
-            <button type="button" onClick={() => onNavigate("users")}>Fortschritt der Nutzer:innen öffnen</button>
-            <button type="button" onClick={() => onNavigate("settings")}>Umbau-Modus verwalten</button>
-          </div>
+        <section className={styles.surface} aria-labelledby="overview-catalog">
+          <div className={styles.sectionHeading}><h2 id="overview-catalog">Inhalte</h2></div>
+          <dl className={styles.catalogMetrics}>
+            <Metric label="Übungen" value={catalog?.exercises} />
+            <Metric label="Altfragen-Sets" value={catalog?.pastExams} />
+            <Metric label="Fragen" value={catalog?.questions} />
+          </dl>
+          {catalogError && <div className={styles.inlineNotice} role="alert"><span>Der Katalog konnte gerade nicht geladen werden.</span><button className="btn-secondary" onClick={refresh} type="button">Erneut laden</button></div>}
         </section>
       </div>
 
-      <section className="card admin-panel">
-        <div className="admin-section-heading">
-          <div>
-            <div className="eyebrow">System</div>
-            <h2>Arbeitsbereich</h2>
-          </div>
-          <span className="admin-status-badge admin-status-badge--success">Bereit</span>
-        </div>
-        <div className="admin-system-grid">
-          <div><strong>Modulare Bereiche</strong><span>Nur der aktive Bereich lädt seine Daten.</span></div>
-          <div><strong>Supabase RLS</strong><span>Admin-Daten bleiben rollenbasiert geschützt.</span></div>
-          <div><strong>Lokaler Editor</strong><span>Änderungen an Übungen werden weiterhin als JSON exportiert.</span></div>
+      <section className={styles.surface} aria-labelledby="overview-shortcuts">
+        <div className={styles.sectionHeading}><h2 id="overview-shortcuts">Direktzugriff</h2></div>
+        <div className={styles.shortcuts}>
+          {shortcuts.map(({ view, label, icon }) => (
+            <button key={view} onClick={() => onNavigate(view)} type="button">
+              <AtlasIcon name={icon} size={18} /><span>{label}</span><AtlasIcon name="chevronRight" size={15} />
+            </button>
+          ))}
         </div>
       </section>
     </div>
   );
 }
 
-function Stat({ label, value, loading }: { label: string; value: number; loading: boolean }) {
-  return (
-    <div className="card admin-stat">
-      <span>{label}</span>
-      <strong>{loading ? "–" : value.toLocaleString("de-CH")}</strong>
-    </div>
-  );
+function Metric({ label, value, note }: { label: string; value?: number; note?: string }) {
+  return <div className={styles.metric}><dt>{label}</dt><dd>{formatCount(value)}</dd>{note && <small>{note}</small>}</div>;
+}
+
+function formatCount(value: number | undefined) {
+  return value === undefined ? "–" : number.format(value);
 }

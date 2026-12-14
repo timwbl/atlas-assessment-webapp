@@ -1,8 +1,11 @@
 "use client";
 
 import { getCurrentProfile, type CloudProfile } from "./cloudProgress";
+import { isAltfragenBlock } from "./altfragenBlock";
 import { ensureSession, isSupabaseConfigured, restRequest } from "./supabaseClient";
 import type { Assessment } from "./types";
+
+export { isAltfragenBlock } from "./altfragenBlock";
 
 export const ALTFRAGEN_TITLE = "Altfragen";
 export const ALTFRAGEN_ACCESS_CHANGED_EVENT = "atlas-altfragen-access-changed";
@@ -32,12 +35,6 @@ type AltfragenAccessRequestRow = {
   created_at: string;
   updated_at: string;
 };
-
-export function isAltfragenBlock(block: string): boolean {
-  return normalizeAltfragenText(block).includes("altfragen")
-    || normalizeAltfragenText(block).includes("altfrage")
-    || normalizeAltfragenText(block).includes("alte fragen");
-}
 
 export function isAltfragenAssessment(assessment: Assessment | null | undefined): boolean {
   return !!assessment && isAltfragenBlock(assessment.block);
@@ -156,12 +153,4 @@ function fromRow(row: AltfragenAccessRequestRow): AltfragenAccessRequest {
     createdAt: row.created_at,
     updatedAt: row.updated_at
   };
-}
-
-function normalizeAltfragenText(value: string): string {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .trim();
 }

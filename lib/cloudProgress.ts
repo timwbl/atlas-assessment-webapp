@@ -37,32 +37,6 @@ export type CloudProfile = {
   close_circle: boolean;
 };
 
-export type AdminProgressRow = {
-  userId: string;
-  email: string;
-  displayName: string;
-  role: string;
-  assessmentId: string;
-  bestScore: number;
-  lastScore: number | null;
-  attempts: number;
-  seenQuestions: number;
-  reviewQuestions: number;
-  lastAttemptAt: string | null;
-  updatedAt: string;
-};
-
-export type AdminProfileRow = {
-  id: string;
-  email: string;
-  displayName: string;
-  role: "student" | "admin";
-  createdAt: string;
-  lastSeenAt: string | null;
-  studyYear: number | null;
-  closeCircle: boolean;
-};
-
 export type SignUpResult = {
   user: CloudUser | null;
   requiresEmailConfirmation: boolean;
@@ -341,48 +315,6 @@ export async function resetCloudProgress(assessmentId: string): Promise<void> {
   } finally {
     activeProgressResets -= 1;
   }
-}
-
-export async function fetchAdminProgressRows(): Promise<AdminProgressRow[]> {
-  const rows = await restRequest<Array<ProgressRecord & {
-    profiles?: { email?: string; display_name?: string | null; role?: string } | null;
-  }>>("user_progress?select=user_id,assessment_id,progress,updated_at,profiles(email,display_name,role)&order=updated_at.desc");
-
-  return rows.map((record) => {
-    const stats = Object.values(record.progress.questionStats || {});
-    return {
-      userId: record.user_id,
-      email: record.profiles?.email || record.user_id,
-      displayName: record.profiles?.display_name || "",
-      role: record.profiles?.role || "student",
-      assessmentId: record.assessment_id,
-      bestScore: record.progress.bestScore || 0,
-      lastScore: record.progress.lastScore,
-      attempts: record.progress.attempts.length,
-      seenQuestions: stats.filter((stat) => stat.seen > 0).length,
-      reviewQuestions: stats.filter((stat) => stat.markedForReview || stat.lastCorrect === false || stat.wrong >= 2).length,
-      lastAttemptAt: record.progress.lastAttemptAt || null,
-      updatedAt: record.updated_at
-    };
-  });
-}
-
-export async function fetchAdminProfiles(): Promise<AdminProfileRow[]> {
-  const profile = await getCurrentProfile();
-  if (profile?.role !== "admin") throw new Error("Nur Administrator:innen können die Nutzer:innenübersicht laden.");
-  const rows = await restRequest<CloudProfile[]>(
-    "profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle&order=last_seen_at.desc.nullslast"
-  );
-  return rows.map((row) => ({
-    id: row.id,
-    email: row.email,
-    displayName: row.display_name || "",
-    role: row.role,
-    createdAt: row.created_at,
-    lastSeenAt: row.last_seen_at,
-    studyYear: row.study_year,
-    closeCircle: row.close_circle
-  }));
 }
 
 export async function replaceLocalProgressFromCloud(): Promise<Record<string, AssessmentProgress>> {

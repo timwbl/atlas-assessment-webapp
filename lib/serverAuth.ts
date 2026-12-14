@@ -1,4 +1,5 @@
 import type { Assessment } from "./types";
+import { isAltfragenBlock } from "./altfragenBlock";
 
 type CloudUser = {
   id: string;
@@ -143,12 +144,4 @@ function normalizeSupabaseUrl(rawUrl: string): string {
       .replace(/\/rest\/v1\/?$/i, "")
       .replace(/\/$/, "");
   }
-}
-
-function isAltfragenBlock(block: string): boolean {
-  const value = String(block || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
-  return value.includes("altfragen") || value.includes("altfrage") || value.includes("alte fragen");
 }

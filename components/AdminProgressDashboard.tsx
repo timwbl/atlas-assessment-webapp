@@ -1,236 +1,303 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { AtlasIcon } from "./AtlasIcon";
-import { AtlasDropdown } from "./ui/AtlasDropdown";
+import { AtlasDialog } from "./ui/AtlasDialog";
 import {
-  cloudSyncAvailable,
-  setCloseCircle,
-  fetchAdminProfiles,
-  fetchAdminProgressRows,
-  getCurrentProfile,
-  type AdminProfileRow,
-  type AdminProgressRow
-} from "@/lib/cloudProgress";
+  PEOPLE_PAGE_SIZE,
+  readAdminPeople,
+  readAdminPerson,
+  type AdminPeopleFilters,
+  type AdminPerson,
+  type AdminPersonDetail
+} from "@/lib/adminInsights";
+import { loadAssessmentSummaries } from "@/lib/assessmentClient";
+import { setCloseCircle } from "@/lib/cloudProgress";
+import styles from "./admin/AdminConsole.module.css";
+
+const defaultFilters: AdminPeopleFilters = {
+  query: "", role: "all", year: "all", circle: "all", confirmation: "all", sort: "activity", page: 0
+};
+
+const date = new Intl.DateTimeFormat("de-CH", {
+  dateStyle: "medium", timeStyle: "short", timeZone: "Europe/Zurich"
+});
+const number = new Intl.NumberFormat("de-CH");
+const years = [1, 2, 3, 4, 5, 6].map((year) => [String(year), `${year}. Studienjahr`] as const);
+const accessLabels = { pending: "Offen", approved: "Freigegeben", denied: "Abgelehnt" };
+const orderLabels = { pending: "Zahlung offen", paid: "Bezahlt", refunded: "Erstattet" };
+const providerLabels: Record<string, string> = { email: "E-Mail", google: "Google", apple: "Apple" };
+
+type Selection = { id: string; label: string; input: "keyboard" | "pointer" };
 
 export function AdminProgressDashboard() {
-  const [profiles, setProfiles] = useState<AdminProfileRow[]>([]);
-  const [rows, setRows] = useState<AdminProgressRow[]>([]);
-  const [error, setError] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [year, setYear] = useState("all");
-  const [circle, setCircle] = useState("all");
-  const [saving, setSaving] = useState<string | null>(null);
-  const [notice, setNotice] = useState("");
   const [query, setQuery] = useState("");
-  const [role, setRole] = useState<"all" | "student" | "admin">("all");
+  const [filters, setFilters] = useState(defaultFilters);
+  const [people, setPeople] = useState<AdminPerson[]>([]);
+  const [total, setTotal] = useState<number | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [revision, setRevision] = useState(0);
+  const [selected, setSelected] = useState<Selection | null>(null);
 
   useEffect(() => {
-    void load();
-  }, []);
+    const timer = window.setTimeout(() => {
+      setFilters((current) => current.query === query.trim() ? current : { ...current, query: query.trim(), page: 0 });
+    }, 230);
+    return () => window.clearTimeout(timer);
+  }, [query]);
 
-  const progressByUser = useMemo(() => rows.reduce<Record<string, AdminProgressRow[]>>((acc, row) => {
-    (acc[row.userId] ||= []).push(row);
-    return acc;
-  }, {}), [rows]);
-
-  const filteredProfiles = useMemo(() => {
-    const needle = query.trim().toLowerCase();
-    return profiles.filter((profile) => {
-      if (year !== "all" && profile.role !== "admin" && String(profile.studyYear || "unknown") !== year) return false;
-      if (circle !== "all" && profile.closeCircle !== (circle === "yes")) return false;
-      if (role !== "all" && profile.role !== role) return false;
-      return !needle || [
-        profile.email,
-        profile.displayName,
-        profile.id
-      ].join(" ").toLowerCase().includes(needle);
-    });
-  }, [profiles, query, role, year, circle]);
-
-  const totals = useMemo(() => {
-    const attempts = rows.reduce((sum, row) => sum + row.attempts, 0);
-    const activeCutoff = Date.now() - 7 * 86_400_000;
-    return {
-      accounts: profiles.length,
-      admins: profiles.filter((item) => item.role === "admin").length,
-      active: profiles.filter((item) => item.lastSeenAt && new Date(item.lastSeenAt).getTime() >= activeCutoff).length,
-      attempts
-    };
-  }, [profiles, rows]);
-
-  async function load() {
+  useEffect(() => {
+    const pending = new AbortController();
     setLoading(true);
     setError("");
-    try {
-      if (!cloudSyncAvailable()) throw new Error("Supabase ist noch nicht eingerichtet.");
-      const current = await getCurrentProfile();
-      if (current?.role !== "admin") throw new Error("Für diese Ansicht ist ein Admin-Account erforderlich.");
-      const [nextProfiles, nextRows] = await Promise.all([fetchAdminProfiles(), fetchAdminProgressRows()]);
-      setProfiles(nextProfiles);
-      setRows(nextRows);
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Nutzer:innen konnten nicht geladen werden.");
-    } finally {
+    readAdminPeople(filters, pending.signal).then((result) => {
+      if (pending.signal.aborted) return;
+      const lastPage = Math.max(0, Math.ceil(result.total / PEOPLE_PAGE_SIZE) - 1);
+      if (filters.page > lastPage) {
+        setFilters((current) => ({ ...current, page: lastPage }));
+        return;
+      }
+      setPeople(result.people);
+      setTotal(result.total);
       setLoading(false);
-    }
+    }).catch((error: unknown) => {
+      if (pending.signal.aborted) return;
+      setError(error instanceof Error ? error.message : "Konten konnten nicht geladen werden.");
+      setLoading(false);
+    });
+    return () => pending.abort();
+  }, [filters, revision]);
+
+  function filter(key: keyof Omit<AdminPeopleFilters, "page" | "query">, value: string) {
+    setFilters((current) => ({ ...current, [key]: value, query: query.trim(), page: 0 }));
   }
 
-  async function toggleCircle(profile: AdminProfileRow) {
-    setSaving(profile.id);
-    setError("");
-    setNotice("");
-    try {
-      await setCloseCircle(profile.id, !profile.closeCircle);
-      setProfiles((current) => current.map((item) => item.id === profile.id ? { ...item, closeCircle: !profile.closeCircle } : item));
-      setNotice(`${profile.displayName || profile.email}: ${profile.closeCircle ? "aus dem Close Circle entfernt" : "zum Close Circle hinzugefügt"}.`);
-    } catch (error) {
-      setError(error instanceof Error ? error.message : "Änderung fehlgeschlagen.");
-    } finally {
-      setSaving(null);
-    }
-  }
-
-  if (loading) {
-    return <div className="admin-loading card" aria-label="Nutzer:innen werden geladen"><span /><span /><span /></div>;
+  function changeMembership(id: string, closeCircle: boolean) {
+    setPeople((current) => current.map((row) => row.id === id ? { ...row, closeCircle } : row));
+    if (filters.circle !== "all") setRevision((value) => value + 1);
   }
 
   return (
-    <div>
-      <section className="card admin-panel">
-        <div className="admin-section-heading">
-          <div>
-            <div className="eyebrow">Accounts & Fortschritt</div>
-            <h2>Nutzer:innenübersicht</h2>
-            <p>Nur die für den operativen Support nötigen Account- und Lernfortschrittsdaten werden angezeigt.</p>
-          </div>
-          <button className="btn-secondary" onClick={() => void load()} type="button">Aktualisieren</button>
-        </div>
-
-        <div className="admin-stat-grid admin-stat-grid--compact">
-          <MiniStat label="Accounts" value={totals.accounts} />
-          <MiniStat label="Administrator:innen" value={totals.admins} />
-          <MiniStat label="Aktiv in 7 Tagen" value={totals.active} />
-          <MiniStat label="Versuche" value={totals.attempts} />
-        </div>
-
-        <div className="admin-filter-grid admin-filter-grid--users">
-          <label className="admin-filter-search">
-            <span>Person suchen</span>
-            <input
-              className="input"
-              type="search"
-              autoComplete="off"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Name, E-Mail oder User-ID"
-            />
+    <div className={styles.people}>
+      <section className={styles.surface} aria-label="Nutzer:innen suchen und filtern">
+        <div className={styles.sectionHeading}>
+          <label className={styles.search}>
+            <span>Name, E-Mail oder Konto-ID</span>
+            <input type="search" className="input" value={query} onChange={(event) => setQuery(event.target.value)} autoComplete="off" maxLength={160} placeholder="Konto suchen" />
           </label>
-          <label>
-            <span>Rolle</span>
-            <AtlasDropdown
-              ariaLabel="Rolle filtern"
-              value={role}
-              onChange={(value) => setRole(value as typeof role)}
-              options={[
-                { value: "all", label: "Alle Rollen" },
-                { value: "student", label: "User" },
-                { value: "admin", label: "Admin" }
-              ]}
-            />
-          </label>
-          <label><span>Studienjahr</span><AtlasDropdown ariaLabel="Studienjahr filtern" value={year} onChange={setYear} options={[
-            { value: "all", label: "Alle Studienjahre" },
-            ...[1, 2, 3, 4, 5, 6].map((year) => ({ value: String(year), label: `${year}. Studienjahr` })),
-            { value: "unknown", label: "Ohne Angabe" }
-          ]} /></label>
-          <label><span>Close Circle</span><AtlasDropdown ariaLabel="Close Circle filtern" value={circle} onChange={setCircle} options={[
-            { value: "all", label: "Alle Personen" }, { value: "yes", label: "Im Close Circle" }, { value: "no", label: "Nicht im Close Circle" }
-          ]} /></label>
+          <button className="btn-secondary" type="button" disabled={loading} onClick={() => setRevision((value) => value + 1)}>Aktualisieren</button>
         </div>
-        <div className="admin-year-legend" aria-label="Farben der Studienjahre">
-          {[1, 2, 3, 4, 5, 6].map((year) => <span key={year}><i className={`study-year-color study-year-color--${year}`} />{year}. Jahr</span>)}
-          <span><i className="study-year-color study-year-color--unknown" />Ohne Angabe</span>
+        <div className={styles.filters}>
+          <Filter label="Rolle" value={filters.role} onChange={(value) => filter("role", value)} options={[["all", "Alle Rollen"], ["student", "Nutzer:innen"], ["admin", "Admins"]]} />
+          <Filter label="Studienjahr" value={filters.year} onChange={(value) => filter("year", value)} options={[["all", "Alle Studienjahre"], ...years, ["unknown", "Ohne Angabe"]]} />
+          <Filter label="E-Mail" value={filters.confirmation} onChange={(value) => filter("confirmation", value)} options={[["all", "Alle Konten"], ["yes", "Bestätigt"], ["no", "Offen"]]} />
+          <Filter label="Close Circle" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Konten"], ["yes", "Im Close Circle"], ["no", "Ausserhalb"]]} />
+          <Filter label="Sortieren nach" value={filters.sort} onChange={(value) => filter("sort", value)} options={[["activity", "Letzte Anmeldung"], ["new", "Neuste Konten"], ["name", "Name"]]} />
         </div>
-        <p>{filteredProfiles.length} von {profiles.length} Personen · Close Circle erhält Zugang während des Wartungsmodus.</p>
-        {notice && <p role="status">{notice}</p>}
       </section>
 
       {error && (
-        <div className="admin-alert admin-alert--error">
+        <div className={styles.inlineNotice} role="alert">
           <span>{error}</span>
-          <button type="button" onClick={() => void load()}>Erneut versuchen</button>
+          <button type="button" className="btn-secondary" onClick={() => setRevision((value) => value + 1)}>Erneut laden</button>
         </div>
       )}
 
-      <section className="card admin-user-list">
-        {filteredProfiles.map((profile) => {
-          const isAdmin = profile.role === "admin";
-          const progress = progressByUser[profile.id] || [];
-          const attempts = progress.reduce((sum, row) => sum + row.attempts, 0);
-          const best = progress.length
-            ? Math.max(...progress.map((row) => row.bestScore))
-            : null;
-          return (
-            <article key={profile.id} className={isAdmin ? "admin-user--admin" : undefined}>
-              <div className="admin-user-identity">
-                <div title={isAdmin ? "Alle Studienjahre" : profile.studyYear ? `${profile.studyYear}. Studienjahr` : "Studienjahr nicht angegeben"} className={`admin-user-avatar study-year-color study-year-color--${isAdmin ? "unknown" : profile.studyYear || "unknown"}`}>{initials(profile.displayName || profile.email)}</div>
-                <div>
-                  <div className="admin-user-name">
-                    <strong>{profile.displayName || "Name nicht hinterlegt"}</strong>
-                    {isAdmin && <span className="admin-user-badge">ADMIN</span>}
-                  </div>
-                  <span>{profile.email}</span>
-                  <small>{isAdmin ? "Alle Studienjahre" : profile.studyYear ? `${profile.studyYear}. Studienjahr` : "Studienjahr nicht angegeben"}</small>
-                </div>
-              </div>
-              <div className="admin-circle-control">
-                <button type="button" className={profile.closeCircle ? "btn-secondary is-close-circle" : "btn-secondary"}
-                  aria-label={`${profile.displayName || profile.email}: Close Circle ${profile.closeCircle ? "entfernen" : "hinzufügen"}`}
-                  aria-pressed={profile.closeCircle} disabled={saving !== null} onClick={() => void toggleCircle(profile)}>
-                  {saving === profile.id ? "Speichert …" : profile.closeCircle ? "Close Circle entfernen" : (
-                    <><AtlasIcon name="plus" size={13} /> Close Circle</>
-                  )}
-                </button>
-              </div>
-              <div><span>Rolle</span><strong>{profile.role === "admin" ? "Admin" : "User"}</strong></div>
-              <div><span>Übungen</span><strong>{progress.length}</strong></div>
-              <div><span>Versuche</span><strong>{attempts}</strong></div>
-              <div><span>Bester Score</span><strong>{best === null ? "–" : `${best}%`}</strong></div>
-              <div><span>Letzte Aktivität</span><strong>{formatLastSeen(profile.lastSeenAt)}</strong></div>
-            </article>
-          );
-        })}
-        {!filteredProfiles.length && (
-          <div className="admin-empty-state">
-            <h3>Keine Nutzer:innen gefunden</h3>
-            <p>Passe Suche oder Filter an.</p>
+      {!error && (
+        <section className={styles.directory} aria-label="Kontenliste" aria-busy={loading}>
+          <div className={styles.directoryHead}>
+            <h2>Konten</h2>
+            <span role="status">{loading ? "Konten werden geladen …" : `${number.format(total ?? 0)} Treffer`}</span>
           </div>
-        )}
-      </section>
+          {people.length > 0 ? (
+            <ul className={styles.peopleRows}>
+              {people.map((person) => (
+                <li key={person.id}>
+                  <button type="button" className={styles.personRow} disabled={loading} onClick={(event) => setSelected({ id: person.id, label: person.displayName || person.email || "Konto", input: event.detail > 0 ? "pointer" : "keyboard" })}>
+                    <span className={styles.identity}>
+                      <span aria-hidden="true" className={`${styles.avatar} study-year-color--${person.studyYear ?? "unknown"}`}>{initials(person)}</span>
+                      <span><strong>{person.displayName || person.email || "Konto ohne Namen"}</strong>{person.displayName && <small>{person.email}</small>}</span>
+                    </span>
+                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span></span>
+                    <span className={styles.rowMeta}><small>E-Mail</small><span className={person.emailConfirmedAt ? styles.confirmed : styles.pending}>{person.emailConfirmedAt ? "Bestätigt" : person.email ? "Offen" : "Ohne E-Mail"}</span></span>
+                    <span className={styles.rowMeta}><small>Letzte Anmeldung</small><span>{formatDate(person.lastSignInAt)}</span></span>
+                    <AtlasIcon className={styles.personArrow} name="chevronRight" size={17} />
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : !loading && <p className={styles.emptyState}>Für diese Suche wurden keine Konten gefunden.</p>}
+          {total !== null && total > PEOPLE_PAGE_SIZE && (
+            <div className={styles.pagination}>
+              <button className="btn-secondary" disabled={loading || filters.page === 0} type="button" onClick={() => setFilters((current) => ({ ...current, page: current.page - 1 }))}>Zurück</button>
+              <span>Seite {filters.page + 1} von {Math.ceil(total / PEOPLE_PAGE_SIZE)}</span>
+              <button className="btn-secondary" disabled={loading || (filters.page + 1) * PEOPLE_PAGE_SIZE >= total} type="button" onClick={() => setFilters((current) => ({ ...current, page: current.page + 1 }))}>Weiter</button>
+            </div>
+          )}
+        </section>
+      )}
+
+      {selected && (
+        <AtlasDialog className={styles.detailDialog} label={`Konto von ${selected.label}`} openingInput={selected.input} onDismiss={() => setSelected(null)}>
+          {(dismiss) => <PersonDetails selection={selected} onClose={dismiss} onMembershipChange={changeMembership} />}
+        </AtlasDialog>
+      )}
     </div>
   );
 }
 
-function MiniStat({ label, value }: { label: string; value: number }) {
+function PersonDetails({ selection, onClose, onMembershipChange }: {
+  selection: Selection;
+  onClose: (event?: { detail: number }) => void;
+  onMembershipChange: (id: string, closeCircle: boolean) => void;
+}) {
+  const [person, setPerson] = useState<AdminPersonDetail | null>(null);
+  const [titles, setTitles] = useState<ReadonlyMap<string, string>>(() => new Map());
+  const [error, setError] = useState("");
+  const [revision, setRevision] = useState(0);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    const pending = new AbortController();
+    setError("");
+    readAdminPerson(selection.id, pending.signal).then((result) => {
+      if (pending.signal.aborted) return;
+      if (result) setPerson(result);
+      else setError("Dieses Konto ist nicht mehr verfügbar.");
+    }).catch((error: unknown) => {
+      if (!pending.signal.aborted) setError(error instanceof Error ? error.message : "Kontodetails konnten nicht geladen werden.");
+    });
+    return () => pending.abort();
+  }, [revision, selection.id]);
+
+  useEffect(() => {
+    if (!person?.learning.recent.length) return;
+    let active = true;
+    loadAssessmentSummaries().then((loaded) => {
+      if (active) setTitles(new Map(loaded.flatMap(({ assessment }) => assessment ? [[assessment.id, assessment.title]] : [])));
+    }).catch(() => undefined);
+    return () => { active = false; };
+  }, [person?.learning.recent.length]);
+
+  async function toggleMembership() {
+    if (!person || saving) return;
+    const enabled = !person.closeCircle;
+    setSaving(true);
+    setMessage("");
+    try {
+      await setCloseCircle(person.id, enabled);
+      setPerson({ ...person, closeCircle: enabled });
+      onMembershipChange(person.id, enabled);
+      setMessage(enabled ? "Close Circle aktiviert." : "Close Circle entfernt.");
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : "Die Freigabe konnte nicht gespeichert werden.");
+    } finally {
+      setSaving(false);
+    }
+  }
+
   return (
-    <div className="admin-mini-stat">
-      <span>{label}</span>
-      <strong>{value.toLocaleString("de-CH")}</strong>
-    </div>
+    <>
+      <header className={styles.detailHeader}>
+        <div><h2>{selection.label}</h2><p>{person?.email}</p></div>
+        <button className={styles.closeDetail} type="button" onClick={onClose} aria-label="Kontodetails schliessen"><AtlasIcon name="x" size={20} /></button>
+      </header>
+      {error ? (
+        <div className={styles.inlineNotice} role="alert">
+          <span>{error}</span><button type="button" className="btn-secondary" onClick={() => setRevision((value) => value + 1)}>Erneut laden</button>
+        </div>
+      ) : !person ? (
+        <p role="status" className={styles.emptyState}>Kontodetails werden geladen …</p>
+      ) : (
+        <div className={styles.detailSections}>
+          <section className={styles.detailSection} aria-labelledby="person-account">
+            <h3 id="person-account">Konto und Anmeldung</h3>
+            <dl className={styles.detailsGrid}>
+              <Fact label="Registriert" value={formatDate(person.createdAt)} />
+              <Fact label="Letzte Anmeldung" value={formatDate(person.lastSignInAt)} />
+              <Fact label="E-Mail bestätigt" value={person.emailConfirmedAt ? formatDate(person.emailConfirmedAt) : "Offen"} />
+              <Fact label="Anmeldearten" value={person.providers.map((item) => providerLabels[item] ?? item).join(", ") || "–"} />
+              <Fact label="Passwort hinterlegt" value={person.hasPassword ? "Ja" : "Nein"} />
+              <Fact label="Studienjahr" value={person.studyYear ? `${person.studyYear}. Jahr` : "Ohne Angabe"} />
+              <Fact label="Konto-ID" value={person.id} />
+            </dl>
+          </section>
+
+          <section className={styles.detailSection} aria-labelledby="person-access">
+            <div className={styles.sectionHeading}>
+              <h3 id="person-access">Zugang und Freigaben</h3>
+              <button type="button" className="btn-secondary" onClick={() => void toggleMembership()} disabled={saving} aria-pressed={person.closeCircle}>
+                {saving ? "Speichert …" : person.closeCircle ? "Close Circle entfernen" : "Zu Close Circle hinzufügen"}
+              </button>
+            </div>
+            <dl className={styles.detailsGrid}>
+              <Fact label="Rolle" value={person.role === "admin" ? "Admin" : "Nutzer:in"} />
+              <Fact label="Close Circle" value={person.closeCircle ? "Aktiv" : "Inaktiv"} />
+              <Fact label="Altfragen" value={person.altfragenStatus ? accessLabels[person.altfragenStatus] : "Keine Anfrage"} />
+              {person.altfragenUpdatedAt && <Fact label="Altfragen zuletzt bearbeitet" value={formatDate(person.altfragenUpdatedAt)} />}
+              <Fact label="Hinweis FS 2027" value={person.noticeConfirmed ? "Bestätigung gespeichert" : "Keine Bestätigung erfasst"} />
+            </dl>
+            {message && <p className={styles.detailStatus} role="status">{message}</p>}
+            {person.semesterOrders.length ? (
+              <ul className={styles.orders} aria-label="Semesterzugänge">
+                {person.semesterOrders.map((order) => <li key={order.semester}><strong>{order.semester}</strong><span>{orderLabels[order.status]}</span></li>)}
+              </ul>
+            ) : <p className={styles.detailStatus}>Keine Semesterbestellungen erfasst.</p>}
+          </section>
+
+          <section className={styles.detailSection} aria-labelledby="person-learning">
+            <div className={styles.sectionHeading}>
+              <div><h3 id="person-learning">Synchronisierter Lernfortschritt</h3><p>Letzte Synchronisierung {formatDate(person.learning.lastSyncAt)}</p></div>
+            </div>
+            <dl className={styles.detailsGrid}>
+              <Fact label="Kataloge" value={number.format(person.learning.catalogs)} />
+              <Fact label="Versuche gespeichert" value={number.format(person.learning.attempts)} />
+              <Fact label="Fragen gesehen" value={number.format(person.learning.seen)} />
+              <Fact label="Offene Übungen" value={number.format(person.learning.activeSessions)} />
+            </dl>
+            {person.learning.recent.length > 0 && (
+              <ul className={styles.recent} aria-label="Zuletzt synchronisierte Kataloge">
+                {person.learning.recent.map((item) => (
+                  <li key={item.assessmentId}>
+                    <div><strong>{titles.get(item.assessmentId) || item.assessmentId}</strong><small>{item.lastAttemptAt ? `Letzter Versuch ${formatDate(item.lastAttemptAt)}` : `Synchronisiert ${formatDate(item.updatedAt)}`}</small></div>
+                    <div><span>{number.format(item.attempts)} Versuche · {number.format(item.seen)} gesehen</span><small>Zuletzt {formatScore(item.lastScore)} · Bestwert {formatScore(item.bestScore)}</small></div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </div>
+      )}
+    </>
   );
 }
 
-function initials(value: string): string {
-  const parts = value.trim().split(/\s+/).filter(Boolean);
-  if (parts.length > 1) return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
-  return value.slice(0, 2).toUpperCase();
+function Filter({ label, value, options, onChange }: {
+  label: string; value: string; options: ReadonlyArray<readonly [string, string]>; onChange: (value: string) => void;
+}) {
+  return (
+    <label><span>{label}</span><select className="input" onChange={(event) => onChange(event.target.value)} value={value}>
+      {options.map(([id, text]) => <option key={id} value={id}>{text}</option>)}
+    </select></label>
+  );
 }
 
-function formatLastSeen(value: string | null): string {
-  if (!value) return "Noch nie";
-  return new Intl.DateTimeFormat("de-CH", {
-    dateStyle: "medium",
-    timeStyle: "short"
-  }).format(new Date(value));
+function Fact({ label, value }: { label: string; value: string }) {
+  return <div><dt>{label}</dt><dd>{value}</dd></div>;
+}
+
+function formatDate(value: string | null) {
+  const timestamp = value ? Date.parse(value) : NaN;
+  return Number.isFinite(timestamp) ? date.format(timestamp) : "–";
+}
+
+function formatScore(value: number | null) {
+  return value === null ? "–" : `${value}%`;
+}
+
+function initials(person: AdminPerson) {
+  const words = person.displayName.trim().split(/\s+/);
+  return (words.length > 1 ? words[0][0] + words[words.length - 1][0] : (person.displayName || person.email || "?").slice(0, 2)).toUpperCase();
 }

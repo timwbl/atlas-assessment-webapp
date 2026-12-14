@@ -3,8 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdminWorkspace } from "./admin/AdminWorkspace";
-import { getCurrentProfile } from "@/lib/cloudProgress";
-import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, ensureSession } from "@/lib/supabaseClient";
 
 export function AdminGate() {
   const [password, setPassword] = useState("");
@@ -13,37 +12,46 @@ export function AdminGate() {
   const [checkingAccount, setCheckingAccount] = useState(true);
 
   useEffect(() => {
+    let generation = 0;
     async function checkAdminAccount() {
+      const current = ++generation;
       setCheckingAccount(true);
       try {
-        const existing = await fetch("/api/admin/access", { cache: "no-store" });
+        const [existing, session] = await Promise.all([
+          fetch("/api/admin/access", { cache: "no-store" }),
+          ensureSession().catch(() => null)
+        ]);
+        if (current !== generation) return;
         if (existing.ok) {
           setUnlocked(true);
           setError("");
           return;
         }
 
-        const profile = await getCurrentProfile().catch(() => null);
-        const token = getStoredSession()?.access_token;
-        if (profile?.role === "admin" && token) {
+        if (session) {
           const response = await fetch("/api/admin/access", {
             method: "POST",
-            headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+            headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
             body: "{}"
           });
-          if (response.ok) {
+          if (response.ok && current === generation) {
             setUnlocked(true);
             setError("");
           }
         }
+      } catch {
+        if (current === generation) setError("Der Adminstatus konnte gerade nicht geprüft werden.");
       } finally {
-        setCheckingAccount(false);
+        if (current === generation) setCheckingAccount(false);
       }
     }
 
     void checkAdminAccount();
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, checkAdminAccount);
-    return () => window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, checkAdminAccount);
+    return () => {
+      generation += 1;
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, checkAdminAccount);
+    };
   }, []);
 
   async function login() {
