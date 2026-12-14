@@ -5,7 +5,21 @@ import { EKP_CATALOG, EKP_CATALOGS, ekpCatalog } from "./ekpAltfragen";
 import type { Assessment } from "./types";
 
 function store() {
-  return getStore({ name: "atlas-altfragen", consistency: "strong", region: "eu-central-1" });
+  return getStore({
+    name: "atlas-altfragen",
+    consistency: "strong",
+    region: "eu-central-1",
+    async fetch(input, init) {
+      // A cloned Next.js response can stall when the SDK awaits body.cancel()
+      // on a missing key. Drain the small control responses independently.
+      const response = await fetch(input, { ...init, cache: "no-store", signal: AbortSignal.timeout(8000) });
+      if (response.body && (response.status !== 200 || init?.method?.toUpperCase() === "PUT")) {
+        const body = await response.arrayBuffer();
+        return new Response(body, { status: response.status, headers: response.headers });
+      }
+      return response;
+    }
+  });
 }
 
 export function validateEkpCatalog(raw: unknown): Assessment {
@@ -51,25 +65,39 @@ export function validateEkpCatalog(raw: unknown): Assessment {
 
 export async function loadEkpAssessment(id: string, includeDraft = false): Promise<Assessment | null> {
   if (!ekpCatalog(id)) return null;
-  const data = await store().get(id, { type: "json" });
-  if (data === null) return null;
-  const assessment = validateEkpCatalog(data);
-  if (assessment.id !== id) throw new Error("Falscher EKP-Speicherschlüssel.");
-  return assessment.active || includeDraft ? assessment : null;
+  // One unavailable EKP catalogue must not take the other exams offline.
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    const data = await Promise.race([
+      store().get(id, { type: "json" }),
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("EKP read timeout")), 6000);
+      })
+    ]);
+    if (data === null) return null;
+    const assessment = validateEkpCatalog(data);
+    if (assessment.id !== id) throw new Error("Falscher EKP-Speicherschlüssel.");
+    return assessment.active || includeDraft ? assessment : null;
+  } catch {
+    console.warn("EKP catalogue unavailable", id);
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export async function saveEkpAssessment(assessment: Assessment): Promise<boolean> {
   const storage = store();
+  // Create atomically without reading an absent blob. On a conflict, only
+  // replace a complete catalogue if its version is still the one we read.
+  const created = await storage.setJSON(assessment.id, assessment, { onlyIfNew: true });
+  if (created.modified) return true;
   const current = await storage.getWithMetadata(assessment.id, { type: "json" });
-  if (current && JSON.stringify(current.data) === JSON.stringify(assessment)) return true;
-  if (current && !current.etag) return false;
-  if (current) {
-    const previous = validateEkpCatalog(current.data);
-    const ids = new Set(assessment.questions.map(({ id }) => id));
-    // A stale partial export must not silently discard already published questions.
-    if (previous.active && previous.questions.some(({ id }) => !ids.has(id))) return false;
-  }
-  const condition = current?.etag ? { onlyIfMatch: current.etag } : { onlyIfNew: true };
-  const result = await storage.setJSON(assessment.id, assessment, condition);
+  if (!current?.etag || !current.data) return false;
+  if (JSON.stringify(current.data) === JSON.stringify(assessment)) return true;
+  const previous = validateEkpCatalog(current.data);
+  const ids = new Set(assessment.questions.map(({ id }) => id));
+  if (previous.active && previous.questions.some(({ id }) => !ids.has(id))) return false;
+  const result = await storage.setJSON(assessment.id, assessment, { onlyIfMatch: current.etag });
   return result.modified;
 }
