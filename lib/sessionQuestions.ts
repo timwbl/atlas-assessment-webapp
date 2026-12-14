@@ -60,7 +60,7 @@ function stableOptionId(option: QuestionOption): string {
   return option.originalId || option.id;
 }
 
-function fisherYatesShuffle<T>(items: T[]): T[] {
+export function fisherYatesShuffle<T>(items: T[]): T[] {
   const shuffled = [...items];
 
   for (let index = shuffled.length - 1; index > 0; index -= 1) {

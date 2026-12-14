@@ -1,7 +1,10 @@
+import { EKP_CATALOG, ekpCatalog } from "./ekpAltfragen";
 import { blockColor } from "./blockColors";
 import { mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
-import { examForBlock, type ExamId } from "./studyProgram";
+import { examForBlock, examsForSemester, type StudyYear, type ExamId } from "./studyProgram";
 import type { AssessmentSummary } from "./types";
+
+export type AltfragenExamId = ExamId | typeof EKP_CATALOG.title;
 
 type Catalog = Pick<AssessmentSummary, "id" | "block" | "title" | "lectureCode">;
 
@@ -16,7 +19,12 @@ function legacyBlock(value: string): string | null {
   return `${match[1] ? "j2-" : ""}block${match[2]}`;
 }
 
+export function isProtectedAltfragenCatalog(id: string): boolean {
+  return !!ekpCatalog(id) || !!mc1Catalog(id);
+}
+
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
+  if (!!ekpCatalog(assessment.id)) return [];
   const known = mc1Catalog(assessment.id);
   if (known) return known.blocks;
 
@@ -37,7 +45,8 @@ export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
   return [];
 }
 
-export function altfragenCatalogExam(assessment: Catalog): ExamId | null {
+export function altfragenCatalogExam(assessment: Catalog): AltfragenExamId | null {
+  if (!!ekpCatalog(assessment.id)) return EKP_CATALOG.title;
   const exams = [...new Set(altfragenCatalogBlocks(assessment).map(examForBlock))];
   return exams.length === 1 ? exams[0] : null;
 }
@@ -52,4 +61,20 @@ export function altfragenCatalogBlockLabel(assessment: Catalog): string | null {
 export function altfragenBlockAccent(blocks: readonly string[]): string {
   const ids = [...new Set(blocks)];
   return blockColor(ids.length === 1 ? ids[0] : "Altfragen");
+}
+
+export function altfragenExams(year: StudyYear): AltfragenExamId[] {
+  if (year === "year4") return ["EKP"];
+  return [...new Set([...examsForSemester("hs", year), ...examsForSemester("fs", year)])];
+}
+
+export function blockMatchesExam(id: string, year: StudyYear, exam: AltfragenExamId): boolean {
+  return (year === "year1" ? /^block[1-9]$/.test(id) : year === "year2" && /^j2-block[1-6]$/.test(id))
+    && examForBlock(id) === exam;
+}
+
+export function catalogMatchesExam(item: Catalog, year: StudyYear, exam: AltfragenExamId): boolean {
+  if (ekpCatalog(item.id)) return year === "year4" && exam === "EKP";
+  const blocks = altfragenCatalogBlocks(item);
+  return blocks.length > 0 && blocks.every((id) => blockMatchesExam(id, year, exam));
 }

@@ -3,6 +3,8 @@ import { renderAssessmentPdf, renderAssessmentReviewPdf } from "./assessmentPdf"
 import { canExportAssessment, authenticateRequest } from "./serverAuth";
 import { loadServerAssessmentById } from "./serverAssessments";
 import { loadMc1Assessment } from "./serverMc1Altfragen";
+import { ekpCatalog } from "./ekpAltfragen";
+import { loadEkpAssessment } from "./serverEkpAltfragen";
 import { mc1Catalog } from "./mc1Altfragen";
 import type { QuizAttempt, StoredQuestionResult, UserAnswer } from "./types";
 
@@ -14,7 +16,7 @@ export async function handleAssessmentPdfExport(request: Request, id: string, ki
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const assessment = await loadExportAssessment(id);
+  const assessment = await loadExportAssessment(id, auth.profile.role === "admin");
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }
@@ -48,7 +50,7 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const assessment = await loadExportAssessment(id);
+  const assessment = await loadExportAssessment(id, auth.profile.role === "admin");
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }
@@ -94,7 +96,8 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
   }
 }
 
-function loadExportAssessment(id: string) {
+function loadExportAssessment(id: string, includeDraft: boolean) {
+  if (ekpCatalog(id)) return loadEkpAssessment(id, includeDraft);
   return mc1Catalog(id) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
 }
 

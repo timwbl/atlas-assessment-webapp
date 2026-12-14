@@ -46,6 +46,14 @@ function normalizeStructuredExplanation(value: unknown): StructuredQuestionExpla
       .map(([key, explanation]) => [key, stringValue(explanation)])
       .filter(([, explanation]) => explanation))
     : {};
+  const references = Array.isArray(value.references) ? value.references.flatMap((item) => {
+    if (!isRecord(item)) return [];
+    const title = stringValue(item.title);
+    const url = stringValue(item.url);
+    if (!title || !url.startsWith("https://")) return [];
+    try { new URL(url); } catch { return []; }
+    return [{ title, url }];
+  }) : [];
   const coreIdea = stringValue(value.coreIdea);
   const correctReasoning = stringValue(value.correctReasoning);
   const commonTrap = stringValue(value.commonTrap);
@@ -57,6 +65,7 @@ function normalizeStructuredExplanation(value: unknown): StructuredQuestionExpla
     coreIdea,
     correctReasoning,
     wrongAnswerExplanations,
+    ...(references.length ? { references } : {}),
     ...(commonTrap ? { commonTrap } : {}),
     ...(highYield ? { highYield } : {})
   };
