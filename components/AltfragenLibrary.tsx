@@ -207,20 +207,22 @@ export function AltfragenLibrary() {
         </div>
       ) : (
         <>
-          <section className="card mt-5 p-4">
-            <div className="eyebrow mb-2">Studienjahr</div>
-            <div className="study-filter-chips altfragen-scope-tabs" role="group" aria-label="Studienjahr">
-              {STUDY_YEARS.map(({ id, label }) => (
-                <button key={id} type="button" className={year === id ? "is-active" : ""}
-                  aria-pressed={year === id} onClick={() => { if (year !== id) { setYear(id); selectExam(null); } }}>
-                  {label}
-                </button>
-              ))}
+          <section className="card mt-5 grid grid-cols-1 gap-5 p-4 md:gap-6 md:p-5">
+            <div className="flex min-w-0 flex-col items-start gap-2 md:gap-2.5">
+              <div className="eyebrow" id="altfragen-year">Studienjahr</div>
+              <div className="study-filter-chips altfragen-scope-tabs max-sm:!flex-wrap max-sm:[&>button]:!flex-[1_0_45%]" role="group" aria-labelledby="altfragen-year">
+                {STUDY_YEARS.map(({ id, label }) => (
+                  <button key={id} type="button" className={year === id ? "is-active" : ""}
+                    aria-pressed={year === id} onClick={() => { if (year !== id) { setYear(id); selectExam(null); } }}>
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
             {year && (exams.length ? (
-              <>
-                <div className="eyebrow mb-2 mt-5">Prüfung</div>
-                <div className="study-filter-chips altfragen-scope-tabs" role="group" aria-label="Prüfung">
+              <div className="flex min-w-0 flex-col items-start gap-2 md:gap-2.5">
+                <div className="eyebrow" id="altfragen-exam">Prüfung</div>
+                <div className="study-filter-chips altfragen-scope-tabs" role="group" aria-labelledby="altfragen-exam">
                   {exams.map((exam) => (
                     <button className={scope === exam ? "is-active" : ""} aria-pressed={scope === exam}
                       key={exam} onClick={() => selectExam(exam)} type="button">
@@ -228,9 +230,9 @@ export function AltfragenLibrary() {
                     </button>
                   ))}
                 </div>
-              </>
-            ) : <p className="mt-4 text-[var(--muted)]">Inhalte folgen.</p>)}
-            {scope && <div className={`assessment-filters mt-4 grid gap-3 ${blockOptions.length ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
+              </div>
+            ) : <p className="text-[var(--muted)]">Inhalte folgen.</p>)}
+            {scope && <div className={`assessment-filters grid gap-3 ${blockOptions.length ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
               <input
                 autoCapitalize="none"
                 autoComplete="off"
