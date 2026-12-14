@@ -1,6 +1,6 @@
 import type { AssessmentSummary } from "./types";
 
-export type StudyYear = "year1" | "year2" | "year3";
+export type StudyYear = "year1" | "year2" | "year3" | "year4";
 export type StudySemester = "hs" | "fs";
 export type ExamId = "eMC1" | "eMC2" | "eMC3" | "eMC4";
 export type ExamPreparationMode = "semester" | "singleExam";
@@ -84,13 +84,19 @@ export const STUDY_PROGRAM_CONFIG = {
     label: "3. Studienjahr",
     available: false,
     semesters: {}
+  },
+  year4: {
+    label: "4. Studienjahr",
+    available: false,
+    semesters: {}
   }
 } as const;
 
 export const STUDY_YEARS: Array<{ id: StudyYear; label: string; available: boolean }> = [
   { id: "year1", label: "1. Studienjahr", available: true },
   { id: "year2", label: "2. Studienjahr", available: true },
-  { id: "year3", label: "3. Studienjahr", available: false }
+  { id: "year3", label: "3. Studienjahr", available: false },
+  { id: "year4", label: "4. Studienjahr", available: false }
 ];
 
 export function defaultStudySettings(ariEnabled = false): UserStudySettings {
@@ -331,7 +337,7 @@ export function examLabel(exam: ExamId | string | null | undefined): string {
 }
 
 function isStudyYear(value: unknown): value is StudyYear {
-  return value === "year1" || value === "year2" || value === "year3";
+  return value === "year1" || value === "year2" || value === "year3" || value === "year4";
 }
 
 function isExamId(value: unknown): value is ExamId {

@@ -10,6 +10,8 @@ import { AtlasIcon } from "./AtlasIcon";
 import { SummaryLinkButton } from "./SummaryLinkPanel";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { useCompanion } from "./companion/CompanionProvider";
+import { getStoredSession } from "@/lib/supabaseClient";
+import { ekpCatalog } from "@/lib/ekpAltfragen";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { analyzeAssessmentResults } from "@/lib/assessmentAnalysis";
 import {
@@ -22,7 +24,7 @@ import {
   stableAnswer,
   toStoredQuestionResult
 } from "@/lib/score";
-import { createSessionQuestions, restoreSessionQuestions } from "@/lib/sessionQuestions";
+import { createSessionQuestions, fisherYatesShuffle, restoreSessionQuestions } from "@/lib/sessionQuestions";
 import { syncAssessmentProgress } from "@/lib/cloudProgress";
 import {
   recordAttempt,
@@ -76,9 +78,14 @@ export function QuizEngine({
   assessment,
   initialMode,
   resume = false,
-  quick = "",
-  limit = 0
+  quick: requestedQuick = "",
+  limit: requestedLimit = 0
 }: Props) {
+  const owner = useRef(getStoredSession()?.user.id);
+  const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
+    [assessment.id, resume]);
+  const quick = resumed?.quickType ?? requestedQuick;
+  const limit = resumed?.quickType === "random" ? resumed.questionOrder.length : requestedLimit;
   const initial = useRef<InitialQuizState | null>(null);
   if (!initial.current) {
     initial.current = createInitialQuizState(assessment, initialMode, resume, quick, limit);
@@ -200,7 +207,9 @@ export function QuizEngine({
 
     if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
     localSaveTimer.current = window.setTimeout(() => {
-      saveActiveQuizSession(assessment.id, session);
+      if (!ekpCatalog(assessment.id) || owner.current === getStoredSession()?.user.id) {
+        saveActiveQuizSession(assessment.id, session);
+      }
       localSaveTimer.current = null;
     }, 180);
 
@@ -214,7 +223,9 @@ export function QuizEngine({
   useEffect(() => {
     function flushSession() {
       const pending = pendingSession.current;
-      if (pending) saveActiveQuizSession(pending.assessmentId, pending.session);
+      if (pending && (!ekpCatalog(pending.assessmentId) || owner.current === getStoredSession()?.user.id)) {
+        saveActiveQuizSession(pending.assessmentId, pending.session);
+      }
     }
 
     window.addEventListener("pagehide", flushSession);
@@ -249,6 +260,8 @@ export function QuizEngine({
   if (result) {
     return (
       <ResultsPage
+        saveWarning={finishError}
+        history={progress.questionHistory}
         assessment={assessment}
         animateArrival={result.animateArrival}
         rows={result.rows}
@@ -326,6 +339,10 @@ export function QuizEngine({
   }
 
   function finishQuiz(animateArrival: boolean) {
+    if (ekpCatalog(assessment.id) && owner.current !== getStoredSession()?.user.id) {
+      setFinishError("Das Konto wurde gewechselt. Öffne die Übung im ursprünglichen Konto erneut.");
+      return;
+    }
     const rows = buildResultRows(questions, answers);
     const correct = rows.filter((row) => row.correct).length;
     const partial = rows.filter((row) => row.status === "partial").length;
@@ -362,7 +379,8 @@ export function QuizEngine({
       if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
       clearActiveQuizSession(assessment.id);
       const savedProgress = recordAttempt(assessment, attempt, rows);
-      void syncAssessmentProgress(assessment.id).catch(() => undefined);
+      void syncAssessmentProgress(assessment.id).catch(() =>
+        setFinishError("Lokal gespeichert. Der Kontoabgleich ist noch ausstehend."));
       setProgress(savedProgress);
       setFinishError("");
     } catch (error) {
@@ -375,7 +393,7 @@ export function QuizEngine({
 
   function restart(nextMode: QuizMode) {
     focusNextQuestion.current = true;
-    const selected = selectQuestions(assessment, nextMode);
+    const selected = selectQuestions(assessment, nextMode, quick, limit);
     setMode(nextMode);
     setQuestions(createSessionQuestions(selected));
     setIndex(0);
@@ -545,7 +563,7 @@ export function QuizEngine({
         </div>
         {finishError && (
           <p className="quiz-save-warning" role="alert">
-            Resultat wurde angezeigt, aber der lokale Fortschritt konnte nicht gespeichert werden: {finishError}
+            {finishError}
           </p>
         )}
       </article>
@@ -612,12 +630,12 @@ function selectQuestions(
   } else if (quick === "marked") {
     selected = assessment.questions.filter((question) => progress.questionStats[question.id]?.markedForReview);
   } else if (quick === "random") {
-    selected = [...assessment.questions].sort(() => Math.random() - 0.5);
+    selected = fisherYatesShuffle(assessment.questions);
   } else if (mode === "review") {
     const ids = new Set(reviewQuestionIds(assessment));
     selected = assessment.questions.filter((question) => ids.has(question.id));
   } else if (mode === "exam") {
-    selected = [...assessment.questions].sort(() => Math.random() - 0.5);
+    selected = fisherYatesShuffle(assessment.questions);
   } else {
     selected = assessment.questions;
   }

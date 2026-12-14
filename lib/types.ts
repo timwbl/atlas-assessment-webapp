@@ -31,6 +31,7 @@ export type AssessmentSubject =
   | "Sonstiges";
 
 export type StructuredQuestionExplanation = {
+  references?: { title: string; url: string }[];
   coreIdea: string;
   correctReasoning: string;
   wrongAnswerExplanations: Record<string, string>;
@@ -232,7 +233,14 @@ export type BlockReadinessResult = {
   createdAt: string;
 };
 
+export type QuestionVisit = Pick<StoredQuestionResult, "answer" | "status" | "points" | "correctStatements"> & {
+  attemptId: string;
+  completedAt: string;
+};
+export type QuestionHistory = Record<string, QuestionVisit[]>;
+
 export type AssessmentProgress = {
+  questionHistory?: QuestionHistory;
   assessmentId: string;
   attempts: QuizAttempt[];
   questionStats: Record<string, QuestionStat>;

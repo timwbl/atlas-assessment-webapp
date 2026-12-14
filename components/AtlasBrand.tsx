@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import { syncMemberSession, type MemberStatus } from "@/lib/memberSession";
+import { Heart } from "lucide-react";
 import Image from "next/image";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import Link from "next/link";
@@ -47,7 +48,12 @@ export function AtlasBrand({ inline = false }: { inline?: boolean }) {
       />
       <span className="atlas-brand-copy"><span className="atlas-brand-word">ATLAS</span>
         {member?.role === "admin" ? <span className="atlas-member-badge atlas-member-badge--admin">ADMIN</span>
-          : member?.closeCircle ? <span className="atlas-member-badge atlas-member-badge--circle">Close-Circle</span> : null}
+          : member?.closeCircle && member.heartBadge ? (
+            <span className="atlas-member-badge" role="img" aria-label="Close Circle"
+              style={{ display: "inline-flex", gap: "0.22em", color: "#f34694" }}>
+              {[1, 2, 3].map((id) => <Heart key={id} size="1.22em" aria-hidden="true" fill="currentColor" />)}
+            </span>
+          ) : member?.closeCircle ? <span className="atlas-member-badge atlas-member-badge--circle">Close-Circle</span> : null}
       </span>
     </Link>
   );

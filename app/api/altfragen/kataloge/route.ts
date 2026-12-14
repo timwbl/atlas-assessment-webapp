@@ -1,11 +1,14 @@
+import { EKP_CATALOGS } from "@/lib/ekpAltfragen";
 import { NextResponse } from "next/server";
+import { loadEkpAssessment, saveEkpAssessment, validateEkpCatalog } from "@/lib/serverEkpAltfragen";
 import { summarizeAssessment } from "@/lib/assessmentSummary";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
 import { loadMc1Catalogs, saveMc1Catalogs, validateMc1Catalogs } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
 const HEADERS = { "Cache-Control": "private, no-store", Vary: "Authorization" };
-const MAX_IMPORT_BYTES = 512 * 1024;
+const MAX_MC1_IMPORT_BYTES = 512 * 1024;
+const MAX_IMPORT_BYTES = 4 * 1024 * 1024;
 
 function error(message: string, status: number) {
   return NextResponse.json({ error: message }, { status, headers: HEADERS });
@@ -16,8 +19,11 @@ export async function GET(request: Request) {
   if (!auth) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
   if (!await canAccessAltfragen(auth)) return error("Die Altfragen-Freigabe fehlt.", 403);
   try {
-    const catalogs = await loadMc1Catalogs();
-    const assessments = catalogs.map((assessment) => ({
+    const [catalogs, ...ekp] = await Promise.all([
+      loadMc1Catalogs(),
+      ...EKP_CATALOGS.map(({ id }) => loadEkpAssessment(id))
+    ]);
+    const assessments = [...catalogs, ...ekp.filter((entry) => entry !== null)].map((assessment) => ({
       file: `${assessment.id}.json`,
       assessment: summarizeAssessment(assessment),
       errors: [],
@@ -25,7 +31,7 @@ export async function GET(request: Request) {
     }));
     return NextResponse.json({ assessments }, { headers: HEADERS });
   } catch {
-    return error("Die geschützten MC1-Kataloge sind zurzeit nicht verfügbar.", 503);
+    return error("Die geschützten Kataloge sind zurzeit nicht verfügbar.", 503);
   }
 }
 
@@ -39,14 +45,29 @@ export async function POST(request: Request) {
   const body = await request.text();
   if (Buffer.byteLength(body) > MAX_IMPORT_BYTES) return error("Die Importdatei ist zu gross.", 413);
   let catalogs;
+  let ekp;
   try {
-    catalogs = validateMc1Catalogs(JSON.parse(body));
+    const raw: unknown = JSON.parse(body);
+    if (Array.isArray(raw)) {
+      if (Buffer.byteLength(body) > MAX_MC1_IMPORT_BYTES) return error("Die MC1-Importdatei ist zu gross.", 413);
+      catalogs = validateMc1Catalogs(raw);
+    } else {
+      ekp = validateEkpCatalog(raw);
+    }
   } catch (cause) {
     return error(cause instanceof SyntaxError ? "Die Importdatei enthält kein gültiges JSON."
       : cause instanceof Error ? cause.message : "Die Importdatei ist ungültig.", 400);
   }
   try {
-    if (!await saveMc1Catalogs(catalogs)) {
+    if (ekp) {
+      if (!await saveEkpAssessment(ekp)) return error("Der Katalog wurde geändert oder enthält bereits weitere Fragen. Bitte zuerst die aktuelle Version einbeziehen.", 409);
+      return NextResponse.json({
+        catalogCount: 1,
+        questionCount: ekp.questions.length,
+        draft: ekp.active === false
+      }, { headers: HEADERS });
+    }
+    if (!catalogs || !await saveMc1Catalogs(catalogs)) {
       return error("Es liegt bereits eine andere MC1-Sammlung vor.", 409);
     }
     return NextResponse.json({

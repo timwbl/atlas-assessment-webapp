@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { billingMode, canUseSemesterCheckout, semesterAccessRequired } from "@/lib/semesterBilling";
 import { NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/serverAuth";
@@ -8,7 +9,11 @@ export async function POST(request: Request) {
   const response = NextResponse.json(auth ? {
     role: auth.profile.role,
     closeCircle: auth.profile.close_circle,
-    priority: hasPriorityAccess(auth.profile)
+    priority: hasPriorityAccess(auth.profile),
+    // Presentation only. Never infer privileges from a badge, name or email.
+    heartBadge: auth.profile.close_circle && auth.profile.role === "student"
+      && createHash("sha256").update(auth.user.id).digest("hex") ===
+        "bf50a609ef6b07263ac992be659007bf3709b978408067375fa131c6bb0bad1b"
   } : { error: "Bitte melde dich an." }, {
     status: auth ? 200 : 401,
     headers: { "Cache-Control": "no-store" }

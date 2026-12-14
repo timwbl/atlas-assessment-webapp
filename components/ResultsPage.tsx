@@ -1,5 +1,7 @@
 "use client";
 
+import { EkpHistory } from "./EkpHistory";
+import type { QuestionHistory, QuestionVisit } from "@/lib/types";
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { AssessmentReviewPrompt } from "./AssessmentReviewPrompt";
@@ -22,6 +24,8 @@ import type {
 } from "@/lib/types";
 
 type Props = {
+  saveWarning?: string;
+  history?: QuestionHistory;
   assessment: Assessment;
   animateArrival: boolean;
   rows: QuizResultRow[];
@@ -30,7 +34,7 @@ type Props = {
   onRestart: () => void;
 };
 
-export function ResultsPage({ assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ saveWarning, history, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
@@ -47,6 +51,7 @@ export function ResultsPage({ assessment, animateArrival, rows, attempt, onRepea
 
   return (
     <main id="top" className="shell assessment-review-shell">
+      {saveWarning && <p role="alert" className="quiz-save-warning">{saveWarning}</p>}
       <header className="glass result-hero assessment-review-hero rounded-[28px] p-6 md:p-8">
         <div>
           <div className={showPaperStar ? `eyebrow ${christmas.resultLabel}` : "eyebrow"}>
@@ -138,6 +143,7 @@ export function ResultsPage({ assessment, animateArrival, rows, attempt, onRepea
         <div className="grid gap-5">
           {rows.map((row, index) => (
             <ReviewQuestion
+              visits={history?.[row.question.id]}
               assessment={assessment}
               index={index}
               key={row.question.id}
@@ -151,12 +157,14 @@ export function ResultsPage({ assessment, animateArrival, rows, attempt, onRepea
 }
 
 function ReviewQuestion({
+  visits,
   assessment,
   index,
   row
 }: {
   assessment: Assessment;
   index: number;
+  visits?: QuestionVisit[];
   row: QuizResultRow;
 }) {
   const objective = assessment.learningObjectives.find(
@@ -194,6 +202,7 @@ function ReviewQuestion({
             ))}
       </div>
 
+      <EkpHistory question={row.question} visits={visits} />
       <QuestionExplanationPanel answer={row.answer} objective={objective} question={row.question} />
     </article>
   );

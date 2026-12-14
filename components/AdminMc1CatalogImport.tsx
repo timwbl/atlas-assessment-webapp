@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ensureSession } from "@/lib/supabaseClient";
 
-export function AdminMc1CatalogImport({ onImported }: { onImported: () => void }) {
+export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => void }) {
   const [file, setFile] = useState<File | null>(null);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -23,12 +23,14 @@ export function AdminMc1CatalogImport({ onImported }: { onImported: () => void }
         body: file,
       });
       const payload = await response.json().catch(() => null) as {
-        error?: string; catalogCount?: number; questionCount?: number;
+        error?: string; catalogCount?: number; questionCount?: number; draft?: boolean;
       } | null;
       if (!response.ok || !payload?.catalogCount) {
         throw new Error(payload?.error || "Der Import ist fehlgeschlagen.");
       }
-      setMessage(`${payload.catalogCount} Kataloge mit ${payload.questionCount} Fragen gespeichert.`);
+      setMessage(payload.draft
+        ? `EKP-Entwurf mit ${payload.questionCount} Fragen gespeichert.`
+        : `${payload.catalogCount} ${payload.catalogCount === 1 ? "Katalog" : "Kataloge"} mit ${payload.questionCount} Fragen gespeichert.`);
       onImported();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Der Import ist fehlgeschlagen.");
@@ -38,8 +40,9 @@ export function AdminMc1CatalogImport({ onImported }: { onImported: () => void }
   }
 
   return (
-    <section className="card admin-panel mb-4" aria-label="MC1-Altfragen importieren">
-      <h2>MC1-Altfragen importieren</h2>
+    <section className="card admin-panel mb-4" aria-label="Altfragen importieren">
+      <h2>Altfragen importieren</h2>
+      <p>MC1-Sammlung oder einen der beiden EKP-Kataloge als JSON importieren. Eine neue EKP-Datei ersetzt den bisherigen Stand dieses Katalogs.</p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label>
           <span className="eyebrow">Katalogdatei</span>

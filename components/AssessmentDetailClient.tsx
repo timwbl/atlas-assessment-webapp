@@ -12,6 +12,8 @@ import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessme
 import { loadAssessmentById } from "@/lib/assessmentClient";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT } from "@/lib/assessmentRouteContext";
 import { collectAssessmentTags } from "@/lib/assessmentValidator";
+import { EkpHistoryList } from "./EkpHistory";
+import { EKP_CATALOG, ekpCatalog, ekpRoundUrl } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { altfragenCatalogBlockLabel, altfragenCatalogExam } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
@@ -145,7 +147,9 @@ export function AssessmentDetailClient({ id }: { id: string }) {
       <header className="assessment-detail-head">
         <div className="assessment-detail-intro">
           <div className="assessment-detail-kicker">
-            {[assessment.lectureCode, blockLabel, altfragenExam && examLabel(altfragenExam)].filter(Boolean).join(" · ")}
+            {!!ekpCatalog(assessment.id)
+              ? EKP_CATALOG.yearLabel
+              : [assessment.lectureCode, blockLabel, altfragenExam && examLabel(altfragenExam)].filter(Boolean).join(" · ")}
           </div>
           <h1 className="detail-title assessment-detail-title">{assessment.title}</h1>
           <div className="assessment-detail-description-panel" aria-label="Beschreibung">
@@ -172,6 +176,16 @@ export function AssessmentDetailClient({ id }: { id: string }) {
             </div>
           </div>
           <div className="assessment-launch-actions">
+            {ekpCatalog(assessment.id) && assessment.questions.length >= 20 && (
+              <Link className="assessment-launch-action" href={ekpRoundUrl(assessment.id)}>
+                <span><AtlasIcon name="target" /></span>
+                <div className="assessment-launch-action-copy">
+                  <strong>20 zufällige Fragen</strong>
+                  <small>Mit Feedback und Antwortverlauf</small>
+                </div>
+                <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
+              </Link>
+            )}
             <Link className="assessment-launch-action is-primary" href={`/quiz/${assessment.id}?mode=training${quizOrigin}`}>
               <span><AtlasIcon name="play" /></span>
               <div className="assessment-launch-action-copy">
@@ -296,6 +310,8 @@ export function AssessmentDetailClient({ id }: { id: string }) {
           </button>
         </aside>
       </section>
+      {ekpCatalog(assessment.id) && progress?.questionHistory &&
+        <EkpHistoryList assessment={assessment} history={progress.questionHistory} />}
     </main>
   );
 }

@@ -1,6 +1,9 @@
 "use client";
 
+import { ekpCatalog } from "./ekpAltfragen";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "./supabaseClient";
 import type {
+  QuestionHistory,
   ActiveQuizSession,
   Assessment,
   AssessmentProgress,
@@ -12,6 +15,11 @@ import type {
 const STORAGE_KEY = "atlas-assessment-progress-v1";
 export const PROGRESS_CHANGED_EVENT = "atlas-progress-changed";
 let memoryProgress: Record<string, AssessmentProgress> | null = null;
+let historyKey = "";
+function accountKey() {
+  const id = getStoredSession()?.user.id;
+  return id ? `${STORAGE_KEY}:ekp:${id}` : "";
+}
 let storageListenerReady = false;
 
 function emptyProgress(assessmentId: string): AssessmentProgress {
@@ -28,22 +36,38 @@ function emptyProgress(assessmentId: string): AssessmentProgress {
 function readAll(): Record<string, AssessmentProgress> {
   if (typeof window === "undefined") return {};
   ensureStorageListener();
-  if (memoryProgress) return memoryProgress;
+  const owner = accountKey();
+  if (memoryProgress && historyKey === owner) return memoryProgress;
+  historyKey = owner;
 
   try {
     const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}") as Record<string, AssessmentProgress>;
-    memoryProgress = parsed && typeof parsed === "object" ? parsed : {};
+    memoryProgress = Object.fromEntries(Object.entries(parsed || {}).filter(([id]) => !ekpCatalog(id)));
   } catch {
     memoryProgress = {};
   }
 
+  if (owner) {
+    try {
+      const personal = JSON.parse(window.localStorage.getItem(owner) || "{}") as Record<string, AssessmentProgress>;
+      Object.assign(memoryProgress, Object.fromEntries(Object.entries(personal).filter(([id]) => ekpCatalog(id))));
+    } catch { /* Other assessments remain available if the personal cache is corrupt. */ }
+  }
   return memoryProgress;
 }
 
 function writeAll(value: Record<string, AssessmentProgress>): void {
   if (typeof window === "undefined") return;
-  memoryProgress = value;
-  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(value));
+  const owner = accountKey();
+  const entries = Object.entries(value);
+  if (owner) {
+    const personal = Object.fromEntries(entries.filter(([id]) => ekpCatalog(id)));
+    window.localStorage.setItem(owner, JSON.stringify(personal));
+  }
+  const general = Object.fromEntries(entries.filter(([id]) => !ekpCatalog(id)));
+  window.localStorage.setItem(STORAGE_KEY, JSON.stringify(general));
+  historyKey = owner;
+  memoryProgress = owner ? value : general;
   window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
 }
 
@@ -63,6 +87,30 @@ export function saveProgress(progress: AssessmentProgress): void {
 
 export function saveAllProgress(progress: Record<string, AssessmentProgress>): void {
   writeAll(progress);
+}
+
+// Keep the ten latest actual responses per question, independent of the 60-round list.
+export function mergeQuestionHistory(...sources: (QuestionHistory | undefined)[]): QuestionHistory {
+  const history: QuestionHistory = {};
+  for (const source of sources) {
+    for (const [id, visits] of Object.entries(source || {})) {
+      const distinct = new Map([...(history[id] || []), ...visits].map((visit) => [visit.attemptId, visit]));
+      history[id] = [...distinct.values()].sort((a, b) =>
+        b.completedAt.localeCompare(a.completedAt) || b.attemptId.localeCompare(a.attemptId)).slice(0, 10);
+    }
+  }
+  return history;
+}
+
+export function historyFromAttempt(attempt: QuizAttempt): QuestionHistory {
+  const history: QuestionHistory = {};
+  for (const row of attempt.questionResults || []) {
+    const { questionId, answer, points, status, correctStatements } = row;
+    if (!answer.selected && !Object.keys(answer.kprim || {}).length) continue;
+    history[questionId] = [{ attemptId: attempt.id, completedAt: attempt.completedAt,
+      answer, status, points, correctStatements }];
+  }
+  return history;
 }
 
 export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgress): AssessmentProgress {
@@ -118,6 +166,8 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
   return {
     assessmentId: local.assessmentId || remote.assessmentId,
     attempts,
+    ...(ekpCatalog(local.assessmentId)
+      ? { questionHistory: mergeQuestionHistory(local.questionHistory, remote.questionHistory) } : {}),
     questionStats,
     bestScore: Math.max(local.bestScore || 0, remote.bestScore || 0),
     lastScore: latestAttempt?.score ?? local.lastScore ?? remote.lastScore ?? null,
@@ -195,7 +245,10 @@ export function recordAttempt(
 ): AssessmentProgress {
   const progress = getProgress(assessment.id);
 
+  const visits = ekpCatalog(assessment.id) ? historyFromAttempt(attempt) : undefined;
+  if (visits) progress.questionHistory = mergeQuestionHistory(progress.questionHistory, visits);
   rows.forEach((row) => {
+    if (visits && !visits[row.question.id]) return;
     const stat = progress.questionStats[row.question.id] || defaultQuestionStat();
     stat.seen += 1;
     stat.lastCorrect = row.correct;
@@ -367,8 +420,13 @@ function cloneProgress<T>(value: T): T {
 function ensureStorageListener(): void {
   if (storageListenerReady || typeof window === "undefined") return;
   storageListenerReady = true;
+  window.addEventListener(AUTH_SESSION_CHANGED_EVENT, () => {
+    if (accountKey() === historyKey) return;
+    memoryProgress = null;
+    window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
+  });
   window.addEventListener("storage", (event) => {
-    if (event.key !== STORAGE_KEY) return;
+    if (event.key !== STORAGE_KEY && event.key !== historyKey && accountKey() === historyKey) return;
     memoryProgress = null;
     window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
   });

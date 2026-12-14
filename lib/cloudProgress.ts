@@ -267,14 +267,15 @@ export async function syncAllProgress(): Promise<Record<string, AssessmentProgre
   if (!user) return getAllProgress();
 
   const remote = await pullCloudProgress();
+  if (getStoredSession()?.user.id !== user.id) return getAllProgress();
   const merged = mergeProgressMap(remote);
-  await pushAllProgress(merged);
+  await pushAllProgress(merged, user.id);
   return merged;
 }
 
-export async function pushAllProgress(progress = getAllProgress()): Promise<void> {
+export async function pushAllProgress(progress = getAllProgress(), owner = getStoredSession()?.user.id): Promise<void> {
   const user = await getCurrentUser();
-  if (!user) return;
+  if (!user || user.id !== owner) return;
 
   const rows = Object.values(progress).map((item) => ({
     user_id: user.id,
@@ -295,11 +296,13 @@ export async function syncAssessmentProgress(assessmentId: string): Promise<void
   const user = await getCurrentUser();
   if (!user) return;
 
+  const resetVersion = progressResetVersion;
   const remote = await pullCloudAssessmentProgress(user.id, assessmentId);
+  if (getStoredSession()?.user.id !== user.id || resetVersion !== progressResetVersion) return;
   const local = getProgress(assessmentId);
   const merged = remote ? mergeProgress(local, remote) : local;
   saveProgress(merged);
-  await pushAllProgress({ [assessmentId]: merged });
+  await pushAllProgress({ [assessmentId]: merged }, user.id);
 }
 
 export async function resetCloudProgress(assessmentId: string): Promise<void> {
