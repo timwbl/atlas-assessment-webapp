@@ -16,6 +16,8 @@ export type CloudSession = {
 
 const SESSION_KEY = "atlas-supabase-session-v1";
 const SESSION_PERSISTENCE_KEY = "atlas-auth-remember-v1";
+const PRODUCTION_SITE = "https://atlas-app.ch";
+const LEGACY_SITE = "https://atlas-mc-fragen.netlify.app";
 
 export const AUTH_SESSION_CHANGED_EVENT = "atlas-auth-session-changed";
 
@@ -32,7 +34,9 @@ export function getSupabaseConfig(): { url: string; anonKey: string } | null {
 export function getPublicSiteUrl(): string {
   const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
   const fallback = typeof window !== "undefined" ? window.location.origin : "";
-  return normalizePublicUrl(configured || fallback);
+  if (fallback === PRODUCTION_SITE || fallback === LEGACY_SITE) return PRODUCTION_SITE;
+  const siteUrl = normalizePublicUrl(configured || fallback);
+  return siteUrl === LEGACY_SITE ? PRODUCTION_SITE : siteUrl;
 }
 
 export function getEmailConfirmationRedirectUrl(): string {

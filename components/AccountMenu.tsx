@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEventHandler } from "react";
@@ -226,7 +227,7 @@ export function AccountMenu() {
       if (!targetEmail) throw new Error("Bitte gib zuerst deine E-Mail-Adresse ein.");
       await resendSignupConfirmation(targetEmail);
       setPendingEmail(targetEmail);
-      setStatus("Eine neue Bestätigungsmail wurde versendet.");
+      setStatus("Falls diese Adresse noch bestätigt werden muss, erhältst du einen neuen Link.");
     });
   }
 
@@ -619,6 +620,7 @@ export function AccountMenu() {
                     <button className="btn-primary auth-submit" disabled={busy || !email || !password} type="button" onClick={() => void login()}>
                       {busy ? "Meldet an..." : "Anmelden"}
                     </button>
+                    <Link className="auth-text-button" href="/auth/reset-password" onClick={closeAuth}>Passwort vergessen?</Link>
                     <button className="auth-text-button" disabled={busy || !email.trim()} type="button" onClick={() => void resendConfirmation()}>
                       Bestätigungsmail erneut senden
                     </button>
@@ -696,7 +698,7 @@ function friendlyAuthError(error: unknown): string {
   const message = error instanceof Error ? error.message : "Aktion fehlgeschlagen.";
   const normalized = message.toLowerCase();
 
-  if (normalized.includes("invalid login credentials")) return "E-Mail oder Passwort ist nicht korrekt.";
+  if (normalized.includes("invalid login credentials")) return "Prüfe die beim Registrieren verwendete E-Mail-Adresse. Wenn du dich mit Google registriert hast, wähle «Mit Google fortfahren». Über «Passwort vergessen?» kannst du ein Passwort setzen.";
   if (normalized.includes("user already registered") || normalized.includes("already registered")) return "Für diese E-Mail existiert bereits ein Account. Bitte melde dich an.";
   if (normalized.includes("password") && normalized.includes("weak")) return "Das Passwort ist zu schwach. Bitte wähle ein längeres Passwort.";
   if (normalized.includes("email not confirmed")) return "Bitte bestätige zuerst deine E-Mail-Adresse. Du kannst die Bestätigungsmail unten erneut senden.";

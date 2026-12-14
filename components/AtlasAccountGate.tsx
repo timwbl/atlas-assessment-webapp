@@ -27,6 +27,7 @@ type Mode = "welcome" | "signin" | "signup" | "check-email";
 const PUBLIC_PATHS = [
   "/auth/callback",
   "/auth/confirm",
+  "/auth/reset-password",
   "/datenschutz",
   "/nutzungsbedingungen",
   "/maintenance",
@@ -124,6 +125,13 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
     }
   }
 
+  async function resendConfirmation() {
+    await run(async () => {
+      await resendSignupConfirmation(email.trim());
+      setStatus("Falls diese Adresse noch bestätigt werden muss, erhältst du einen neuen Link.");
+    });
+  }
+
   function submit(event: FormEvent) {
     event.preventDefault();
     void run(async () => {
@@ -171,7 +179,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
           <div className="account-gate-confirmation">
             <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Bestätige deine E-Mail</h1>
             <p>Wir haben einen Bestätigungslink an <strong>{email.trim()}</strong> gesendet. Danach kannst du ATLAS vollständig nutzen.</p>
-            <button className="btn-primary" disabled={busy} onClick={() => void run(() => resendSignupConfirmation(email.trim()))} type="button">
+            <button className="btn-primary" disabled={busy} onClick={() => void resendConfirmation()} type="button">
               {busy ? "Wird gesendet …" : "Bestätigung erneut senden"}
             </button>
             <button className="auth-text-button" onClick={() => showMode("signin")} type="button">Zur Anmeldung</button>
@@ -219,7 +227,12 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
                 </span>
               </label>
               <button className="btn-primary auth-submit" disabled={busy || !email.trim() || !password || (mode === "signup" && !name.trim())} type="submit">{busy ? "Bitte warten …" : mode === "signup" ? "Account erstellen" : "Anmelden"}</button>
-              {mode === "signin" && <button className="auth-text-button" disabled={busy || !email.trim()} onClick={() => void run(() => resendSignupConfirmation(email.trim()))} type="button">Bestätigungsmail erneut senden</button>}
+              {mode === "signin" && (
+                <>
+                  <Link className="auth-text-button" href="/auth/reset-password">Passwort vergessen?</Link>
+                  <button className="auth-text-button" disabled={busy || !email.trim()} onClick={() => void resendConfirmation()} type="button">Bestätigungsmail erneut senden</button>
+                </>
+              )}
               {status && <p className="account-status" role="status">{status}</p>}
             </form>
           </>
@@ -234,7 +247,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
 function friendlyAuthError(error: unknown): string {
   const message = error instanceof Error ? error.message : "Anmeldung fehlgeschlagen.";
   const normalized = message.toLowerCase();
-  if (normalized.includes("invalid login credentials")) return "E-Mail oder Passwort ist nicht korrekt.";
+  if (normalized.includes("invalid login credentials")) return "Prüfe die beim Registrieren verwendete E-Mail-Adresse. Wenn du dich mit Google registriert hast, wähle «Mit Google fortfahren». Über «Passwort vergessen?» kannst du ein Passwort setzen.";
   if (normalized.includes("already registered")) return "Für diese E-Mail existiert bereits ein Account.";
   if (normalized.includes("email not confirmed")) return "Bitte bestätige zuerst deine E-Mail-Adresse.";
   if (normalized.includes("password") && normalized.includes("weak")) return "Bitte wähle ein längeres Passwort.";

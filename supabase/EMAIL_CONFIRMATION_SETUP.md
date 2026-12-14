@@ -2,7 +2,7 @@
 
 Die WebApp erwartet bestätigungspflichtige Supabase-Accounts und leitet danach auf:
 
-`https://atlas-mc-fragen.netlify.app/auth/confirm`
+`https://atlas-app.ch/auth/confirm`
 
 ## Automatische Konfiguration
 
@@ -35,16 +35,19 @@ Das Script setzt:
 1. `Authentication > Providers > Email`
 2. `Confirm email` aktivieren.
 3. `Authentication > URL Configuration`
-4. Site URL auf `https://atlas-mc-fragen.netlify.app` setzen.
+4. Site URL auf `https://atlas-app.ch` setzen.
 5. Redirect URLs ergänzen:
-   - `https://atlas-mc-fragen.netlify.app/auth/confirm`
+   - `https://atlas-app.ch/auth/confirm`
+   - `https://atlas-app.ch/auth/callback`
+   - `https://atlas-app.ch/auth/reset-password`
+   - `https://atlas-mc-fragen.netlify.app/auth/confirm` für bereits versendete Links
    - `http://localhost:3000/auth/confirm`
 6. Unter `Authentication > Email Templates > Confirm signup` den Inhalt aus `email-confirmation-template.html` einsetzen.
 
 ## Wichtig
 
 - `auth.users.confirmed_at` niemals per SQL aktualisieren. Die Spalte wird von Supabase verwaltet.
-- Die Netlify-Variable `NEXT_PUBLIC_SITE_URL` muss ebenfalls `https://atlas-mc-fragen.netlify.app` enthalten.
+- Die Netlify-Variable `NEXT_PUBLIC_SITE_URL` muss ebenfalls `https://atlas-app.ch` enthalten.
 - Für Produktion empfiehlt Supabase einen eigenen SMTP-Anbieter, da der eingebaute Maildienst limitiert ist.
 
 ## Kontrolle

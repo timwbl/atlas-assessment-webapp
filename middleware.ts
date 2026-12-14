@@ -11,7 +11,7 @@ import {
   maintenanceEnabled
 } from "./lib/maintenance";
 
-const PUBLIC_MAINTENANCE_PATHS = new Set(["/maintenance", "/auth/confirm", "/auth/callback"]);
+const PUBLIC_MAINTENANCE_PATHS = new Set(["/maintenance", "/auth/confirm", "/auth/callback", "/auth/reset-password"]);
 const ADMIN_SESSION_COOKIE = "atlas-admin-session";
 
 export async function middleware(request: NextRequest) {
