@@ -26,7 +26,8 @@ import {
 } from "@/lib/blockReadiness";
 import { loadActiveAssessmentsWithDiagnostics } from "@/lib/assessmentClient";
 import { analyzeAssessmentResults } from "@/lib/assessmentAnalysis";
-import { pushAllProgress } from "@/lib/cloudProgress";
+import { getStoredSession } from "@/lib/supabaseClient";
+import { syncAssessmentProgress } from "@/lib/cloudProgress";
 import {
   clearActiveQuizSession,
   getAllProgress,
@@ -118,6 +119,7 @@ export function FastQuizClient({
   const timings = useRef<Record<string, number>>({});
   const enteredAt = useRef(Date.now());
   const autoStarted = useRef(false);
+  const owner = useRef<string | undefined>(undefined);
   const pendingSession = useRef<ActiveQuizSession | null>(null);
   const {
     setCompanionAssessmentActive,
@@ -187,6 +189,7 @@ export function FastQuizClient({
 
   const startQuiz = useCallback((nextMode: FastQuizMode, restore = false) => {
     if (!candidates.length) return;
+    owner.current = getStoredSession()?.user.id;
     const saved = restore ? getProgress(progressId).activeSession : undefined;
     if (saved?.fastQuizMode) {
       const allQuestions = candidates.map(toFastQuizQuestion);
@@ -244,7 +247,7 @@ export function FastQuizClient({
   }, [activeSession, autoStart, candidates.length, initialMode, loading, resume, startQuiz]);
 
   useEffect(() => {
-    if (phase !== "quiz" || !questions.length) {
+    if (phase !== "quiz" || !questions.length || owner.current !== getStoredSession()?.user.id) {
       pendingSession.current = null;
       return;
     }
@@ -273,7 +276,9 @@ export function FastQuizClient({
 
   useEffect(() => {
     function flush() {
-      if (pendingSession.current) saveActiveQuizSession(progressId, pendingSession.current);
+      if (pendingSession.current && owner.current === getStoredSession()?.user.id) {
+        saveActiveQuizSession(progressId, pendingSession.current);
+      }
     }
     window.addEventListener("pagehide", flush);
     return () => {
@@ -327,6 +332,11 @@ export function FastQuizClient({
   }
 
   function finishQuiz(animateArrival: boolean) {
+    if (owner.current !== getStoredSession()?.user.id) {
+      setError("Dein Konto hat sich geändert. Bitte öffne die Runde erneut.");
+      setPhase("setup");
+      return;
+    }
     if (!selection || !questions.length) return;
     commitCurrentTime();
     const rows = buildResultRows(questions, answers);
@@ -380,10 +390,7 @@ export function FastQuizClient({
 
     recordAttempt(virtualAssessment, attempt, rows);
     const changedSourceIds = recordCrossAssessmentQuestionStats(rows, completedAt, telemetry);
-    const changedProgress = Object.fromEntries(
-      [progressId, ...changedSourceIds].map((id) => [id, getProgress(id)])
-    );
-    void pushAllProgress(changedProgress).catch(() => undefined);
+    void syncAssessmentProgress(progressId, changedSourceIds).catch(() => undefined);
     pendingSession.current = null;
     setResult({
       animateArrival,
@@ -400,7 +407,7 @@ export function FastQuizClient({
   function leaveQuiz() {
     commitCurrentTime();
     const currentSession = pendingSession.current;
-    if (currentSession) {
+    if (currentSession && owner.current === getStoredSession()?.user.id) {
       const session = {
         ...currentSession,
         questionTimings: { ...timings.current },

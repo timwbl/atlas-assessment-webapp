@@ -351,10 +351,10 @@ export function AccountMenu() {
             {localProgressCount} lokale Übungen · Rolle: {profile?.role === "admin" ? "Administrator:in" : "Teilnehmer:in"}
           </p>
           <AccountMenuItem
-            detail={busy ? "Synchronisiert..." : "Cloud-Fortschritt abgleichen"}
+            detail={busy ? "Synchronisiert …" : "Automatisch jede Minute"}
             disabled={busy}
             icon="sync"
-            label="Synchronisieren"
+            label="Jetzt synchronisieren"
             onClick={() => void syncNow()}
           />
           <AccountMenuItem

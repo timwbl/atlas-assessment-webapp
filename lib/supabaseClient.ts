@@ -179,10 +179,16 @@ export async function ensureSession(): Promise<CloudSession | null> {
       method: "POST",
       body: JSON.stringify({ refresh_token: session.refresh_token })
     });
+    const current = getStoredSession();
+    if (current?.user.id !== session.user.id) return null;
+    if (current.refresh_token !== session.refresh_token) return current;
     const next = toCloudSession(refreshed);
     saveSession(next);
     return next;
   } catch (error) {
+    const current = getStoredSession();
+    if (current?.user.id !== session.user.id) return null;
+    if (current.refresh_token !== session.refresh_token) return current;
     if (isInvalidSessionError(error)) {
       saveSession(null);
       return null;

@@ -179,6 +179,7 @@ export type QuestionStat = {
   nextReviewAt?: string;
   lastCreditAt?: string;
   markedForReview: boolean;
+  reviewUpdatedAt?: string;
   priority: "normal" | "high";
   lastAnsweredAt?: string;
   avgTimeSeconds?: number;

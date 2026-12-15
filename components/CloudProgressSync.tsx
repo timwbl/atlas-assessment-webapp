@@ -2,24 +2,50 @@
 
 import { useEffect } from "react";
 import { cloudSyncAvailable, refreshCloudProgress } from "@/lib/cloudProgress";
+import { LOCAL_PROGRESS_SAVED_EVENT } from "@/lib/progressStore";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 
 const REFRESH_INTERVAL_MS = 60_000;
+const SAVE_DELAY_MS = 3_000;
 const MIN_REFRESH_GAP_MS = 2_000;
 
 export function CloudProgressSync() {
   useEffect(() => {
     if (!cloudSyncAvailable()) return;
 
+    let saveTimer: number | undefined;
     let refreshing = false;
     let lastRefreshAt = 0;
     let lastUserId: string | undefined;
 
-    async function refresh() {
-      if (refreshing || document.visibilityState !== "visible" || !navigator.onLine) return;
+    function available() {
+      return document.visibilityState === "visible" && navigator.onLine && !!getStoredSession();
+    }
+
+    // Only local edits trigger this timer. Applying a cloud result cannot loop.
+    function scheduleSave() {
+      window.clearTimeout(saveTimer);
+      if (!available()) return;
+      saveTimer = window.setTimeout(() => {
+        if (available()) void refreshCloudProgress(true).catch(() => undefined);
+      }, SAVE_DELAY_MS);
+    }
+
+    function visibilityChanged() {
+      if (document.visibilityState === "visible") {
+        void refresh();
+      } else if (navigator.onLine && getStoredSession()) {
+        // Best effort before mobile browsers suspend the page. Pending rows remain on disk.
+        void refreshCloudProgress(true).catch(() => undefined);
+      }
+    }
+
+    async function refresh(event?: Event) {
+      if (!available()) return;
       const userId = getStoredSession()?.user.id;
       const now = Date.now();
-      if (!userId || (userId === lastUserId && now - lastRefreshAt < MIN_REFRESH_GAP_MS)) return;
+      if (!userId || (userId === lastUserId && event?.type !== "online"
+        && (refreshing || now - lastRefreshAt < MIN_REFRESH_GAP_MS))) return;
 
       refreshing = true;
       lastRefreshAt = now;
@@ -35,14 +61,17 @@ export function CloudProgressSync() {
 
     void refresh();
     const timer = window.setInterval(refresh, REFRESH_INTERVAL_MS);
-    document.addEventListener("visibilitychange", refresh);
+    window.addEventListener(LOCAL_PROGRESS_SAVED_EVENT, scheduleSave);
+    document.addEventListener("visibilitychange", visibilityChanged);
     window.addEventListener("focus", refresh);
     window.addEventListener("pageshow", refresh);
     window.addEventListener("online", refresh);
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
     return () => {
       window.clearInterval(timer);
-      document.removeEventListener("visibilitychange", refresh);
+      window.clearTimeout(saveTimer);
+      window.removeEventListener(LOCAL_PROGRESS_SAVED_EVENT, scheduleSave);
+      document.removeEventListener("visibilitychange", visibilityChanged);
       window.removeEventListener("focus", refresh);
       window.removeEventListener("pageshow", refresh);
       window.removeEventListener("online", refresh);

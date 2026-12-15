@@ -16,6 +16,8 @@ import type {
 } from "./types";
 
 const STORAGE_KEY = "atlas-assessment-progress-v1";
+export const PROGRESS_CONFIRMED_EVENT = "atlas-progress-confirmed";
+export const LOCAL_PROGRESS_SAVED_EVENT = "atlas-local-progress-saved";
 export const PROGRESS_CHANGED_EVENT = "atlas-progress-changed";
 let memoryProgress: Record<string, AssessmentProgress> | null = null;
 let historyKey = "";
@@ -69,19 +71,66 @@ function readAll(): Record<string, AssessmentProgress> {
   return memoryProgress;
 }
 
+// A revision belongs to one signed-in account and one confirmed snapshot.
+// Missing revisions are retried after a reload, including pre-existing offline rounds.
+export function progressVersions(): Map<string, string> {
+  const key = accountKey();
+  if (!key) return new Map();
+  try {
+    const versions = new Map<string, string>(JSON.parse(window.localStorage.getItem(key + ":synced") || "[]"));
+    const local = readAll();
+    for (const id of versions.keys()) if (!local[id]) versions.delete(id);
+    return versions;
+  } catch {
+    return new Map();
+  }
+}
+
+function storeVersions(key: string, versions: Map<string, string>) {
+  window.localStorage.setItem(key + ":synced", JSON.stringify([...versions]));
+}
+
+export function pendingProgressIds(versions = progressVersions()): string[] {
+  return accountKey() ? Object.keys(readAll()).filter(id => !versions.has(id)) : [];
+}
+
+export function confirmProgress(owner: string, saved: Map<string, { progress: AssessmentProgress; updated_at: string }>) {
+  const key = accountKey();
+  if (!key || getStoredSession()?.user.id !== owner || !saved.size) return;
+  const versions = progressVersions();
+  const current = readAll();
+  for (const [id, item] of saved) {
+    // An answer can change while a request is in flight.
+    if (item.updated_at && JSON.stringify(current[id]) === JSON.stringify(item.progress)) {
+      versions.set(id, item.updated_at);
+    }
+  }
+  storeVersions(key, versions);
+  window.dispatchEvent(new CustomEvent(PROGRESS_CONFIRMED_EVENT));
+}
+
 function writeAll(value: Record<string, AssessmentProgress>, changed?: string[]): void {
   if (typeof window === "undefined") return;
   const owner = accountKey();
   const entries = Object.entries(value);
   // Keep every signed-in history in the same account-scoped cache. Unscoped
   // legacy attempts stay intact on this device. Restore account data from sync.
-  if (owner) window.localStorage.setItem(owner, JSON.stringify(value));
+  if (owner) {
+    if (changed?.length) {
+      const versions = progressVersions();
+      let dirty = false;
+      for (const id of changed) if (versions.delete(id)) dirty = true;
+      if (dirty) storeVersions(owner, versions);
+    }
+    window.localStorage.setItem(owner, JSON.stringify(value));
+  }
   const general = Object.fromEntries(entries.filter(([id]) => !personal(id)));
   if (!owner && (!changed || changed.some((id) => !personal(id)))) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...legacyAltfragen, ...general }));
   }
   historyKey = owner;
   memoryProgress = owner ? value : general;
+  if (owner && changed?.length) window.dispatchEvent(new CustomEvent(LOCAL_PROGRESS_SAVED_EVENT));
   window.dispatchEvent(new CustomEvent(PROGRESS_CHANGED_EVENT));
 }
 
@@ -97,14 +146,10 @@ export function saveProgress(progress: AssessmentProgress): void {
   saveProgressBatch([progress]);
 }
 
-export function saveProgressBatch(items: AssessmentProgress[]) {
+export function saveProgressBatch(items: AssessmentProgress[], source: "local" | "cloud" = "local") {
   const next = { ...readAll() };
   for (const item of items) next[item.assessmentId] = item;
-  writeAll(next, items.map(({ assessmentId }) => assessmentId));
-}
-
-export function saveAllProgress(progress: Record<string, AssessmentProgress>): void {
-  writeAll(progress);
+  writeAll(next, source === "local" ? items.map(({ assessmentId }) => assessmentId) : undefined);
 }
 
 // Keep the ten latest actual responses per question, independent of the 60-round list.
@@ -153,6 +198,7 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
 
     const localTime = localStat.lastAnsweredAt ? new Date(localStat.lastAnsweredAt).getTime() : 0;
     const remoteTime = remoteStat.lastAnsweredAt ? new Date(remoteStat.lastAnsweredAt).getTime() : 0;
+    const review = (localStat.reviewUpdatedAt || "") >= (remoteStat.reviewUpdatedAt || "") ? localStat : remoteStat;
     questionStats[questionId] = {
       ...(localTime >= remoteTime ? localStat : remoteStat),
       firstCorrect: remoteStat.firstCorrect ?? localStat.firstCorrect,
@@ -160,8 +206,10 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
       correct: Math.max(localStat.correct, remoteStat.correct),
       wrong: Math.max(localStat.wrong, remoteStat.wrong),
       lastCorrect: localTime >= remoteTime ? localStat.lastCorrect : remoteStat.lastCorrect,
-      markedForReview: localStat.markedForReview || remoteStat.markedForReview,
-      priority: localStat.priority === "high" || remoteStat.priority === "high" ? "high" : "normal",
+      reviewUpdatedAt: review.reviewUpdatedAt,
+      markedForReview: review.reviewUpdatedAt ? review.markedForReview : localStat.markedForReview || remoteStat.markedForReview,
+      priority: review.reviewUpdatedAt ? review.priority :
+        localStat.priority === "high" || remoteStat.priority === "high" ? "high" : "normal",
       lastAnsweredAt: localTime >= remoteTime ? localStat.lastAnsweredAt : remoteStat.lastAnsweredAt,
       avgTimeSeconds: localTime >= remoteTime ? localStat.avgTimeSeconds : remoteStat.avgTimeSeconds,
       confidence: localTime >= remoteTime ? localStat.confidence : remoteStat.confidence,
@@ -216,24 +264,10 @@ function newestTimestamp(left?: string, right?: string): string | undefined {
   return new Date(left).getTime() >= new Date(right).getTime() ? left : right;
 }
 
-export function mergeProgressMap(remote: Record<string, AssessmentProgress>): Record<string, AssessmentProgress> {
-  const local = getAllProgress();
-  const merged = { ...remote };
-
-  Object.entries(local).forEach(([assessmentId, localProgress]) => {
-    merged[assessmentId] = merged[assessmentId]
-      ? mergeProgress(localProgress, merged[assessmentId])
-      : localProgress;
-  });
-
-  if (JSON.stringify(merged) !== JSON.stringify(local)) saveAllProgress(merged);
-  return merged;
-}
-
 export function resetProgress(assessmentId: string): void {
   const all = readAll();
   delete all[assessmentId];
-  writeAll(all);
+  writeAll(all, [assessmentId]);
 }
 
 export function exportProgressJson(): string {
@@ -245,7 +279,7 @@ export function importProgressJson(text: string): void {
   if (!parsed || typeof parsed !== "object") {
     throw new Error("Ungültige Fortschrittsdatei.");
   }
-  writeAll(parsed);
+  writeAll(parsed, Object.keys(parsed));
 }
 
 function defaultQuestionStat(): QuestionStat {
@@ -395,13 +429,19 @@ export function recordCrossAssessmentQuestionStats(
     changed.add(observation.sourceAssessmentId);
   });
 
-  if (changed.size) writeAll(all);
+  if (changed.size) writeAll(all, [...changed]);
   return [...changed];
+}
+
+function reviewTimestamp(stat: QuestionStat) {
+  const previous = Date.parse(stat.reviewUpdatedAt || "") || 0;
+  return new Date(Math.max(Date.now(), previous + 1)).toISOString();
 }
 
 export function toggleQuestionReview(assessmentId: string, questionId: string): AssessmentProgress {
   const progress = getProgress(assessmentId);
   const stat = progress.questionStats[questionId] || defaultQuestionStat();
+  stat.reviewUpdatedAt = reviewTimestamp(stat);
   stat.markedForReview = !stat.markedForReview;
   progress.questionStats[questionId] = stat;
   saveProgress(progress);
@@ -415,6 +455,7 @@ export function setQuestionPriority(
 ): AssessmentProgress {
   const progress = getProgress(assessmentId);
   const stat = progress.questionStats[questionId] || defaultQuestionStat();
+  stat.reviewUpdatedAt = reviewTimestamp(stat);
   stat.priority = priority;
   stat.markedForReview = priority === "high" ? true : stat.markedForReview;
   progress.questionStats[questionId] = stat;
@@ -426,7 +467,10 @@ export function saveActiveQuizSession(
   assessmentId: string,
   session: ActiveQuizSession
 ): AssessmentProgress {
-  const progress = { ...(readAll()[assessmentId] || emptyProgress(assessmentId)), activeSession: session };
+  const previous = readAll()[assessmentId];
+  if (previous?.activeSession === session || (previous?.activeSession && previous.activeSession.lastOpenedAt > session.lastOpenedAt)) return previous;
+  if (previous?.activeSessionClearedAt && previous.activeSessionClearedAt >= session.lastOpenedAt) return previous;
+  const progress = { ...(previous || emptyProgress(assessmentId)), activeSession: session };
   delete progress.activeSessionClearedAt;
   saveProgress(progress);
   return progress;

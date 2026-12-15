@@ -34,6 +34,8 @@ import { chooseRound, confidenceLabels } from "@/lib/training";
 import { syncAssessmentProgress } from "@/lib/cloudProgress";
 import {
   recordAttempt,
+  pendingProgressIds,
+  PROGRESS_CONFIRMED_EVENT,
   reviewQuestionIds,
   saveActiveQuizSession,
   setQuestionPriority,
@@ -125,20 +127,27 @@ export function QuizEngine({
   const [excluded, setExcluded] = useState<Record<string, string[]>>(resumed?.excludedOptions || {});
   const [syncState, setSyncState] = useState<SyncState>("pending");
   const syncVersion = useRef(0);
+  const syncSources = useRef<string[]>([]);
   const retrySave = useRef<() => void>(() => undefined);
   const sync = useCallback(async (revision: number, sources: string[] = []) => {
     if (revision !== syncVersion.current || owner !== getStoredSession()?.user.id) return;
     if (!owner) { setSyncState("local"); return; }
+    syncSources.current = [assessment.id, ...sources];
     setSyncState("syncing");
     const saved = await syncAssessmentProgress(assessment.id, sources).catch(() => false);
     if (revision === syncVersion.current) setSyncState(saved ? "synced" : "offline");
   }, [owner, assessment.id]);
   useEffect(() => {
     if (syncState !== "offline") return;
-    const retry = () => retrySave.current();
-    window.addEventListener("online", retry);
-    return () => window.removeEventListener("online", retry);
-  }, [syncState]);
+    const check = () => {
+      const pending = new Set(pendingProgressIds());
+      if (owner === getStoredSession()?.user.id && syncSources.current.every(id => !pending.has(id))) {
+        setSyncState("synced");
+      }
+    };
+    window.addEventListener(PROGRESS_CONFIRMED_EVENT, check);
+    return () => window.removeEventListener(PROGRESS_CONFIRMED_EVENT, check);
+  }, [syncState, owner]);
   const indicator = quick === "single" && !result ? <span className="learn-sync">Speichern beim Abschluss</span> : <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
   const [finishError, setFinishError] = useState("");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
@@ -280,8 +289,13 @@ export function QuizEngine({
       }
     }
 
+    function saveBeforeBackground() {
+      if (document.visibilityState === "hidden") flushSession();
+    }
+    document.addEventListener("visibilitychange", saveBeforeBackground);
     window.addEventListener("pagehide", flushSession);
     return () => {
+      document.removeEventListener("visibilitychange", saveBeforeBackground);
       window.removeEventListener("pagehide", flushSession);
       if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
       if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);

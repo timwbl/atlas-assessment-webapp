@@ -261,7 +261,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
                   .catch((syncError) => alert(syncError instanceof Error ? syncError.message : "Sync fehlgeschlagen."));
               }}
             >
-              Fortschritt synchronisieren
+              Fortschritt jetzt synchronisieren
             </button>
           )}
           <button
