@@ -1,6 +1,6 @@
 import type { MemberStatus } from "./memberSession";
 
-export const ATLAS_LOGO_SRC = "/atlas-logo.svg?v=2";
+export const ATLAS_LOGO_SRC = "/atlas-logo.svg?v=3";
 
 export type BrandVariant = "standard" | "admin" | "plus" | "circle" | "heart";
 

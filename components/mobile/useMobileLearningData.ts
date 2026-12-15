@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { loadAssessmentSummaries } from "@/lib/assessmentClient";
+import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { loadAssessmentSummaries, previewAssessmentSummaries } from "@/lib/assessmentClient";
 import {
   getAllProgress,
   PROGRESS_CHANGED_EVENT
@@ -44,19 +45,30 @@ export function useMobileLearningData(): MobileLearningData {
       setProgress(getAllProgress());
     }
     refreshProgress();
-    loadAssessmentSummaries()
-      .then((loaded) => {
-        setAssessments(
-          loaded
-            .map((item) => item.assessment)
-            .filter((assessment): assessment is AssessmentSummary => !!assessment)
-        );
-      })
-      .catch((cause) => setError(cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden."))
-      .finally(() => setLoading(false));
+    let active = true, fresh = false;
+    void previewAssessmentSummaries().then(local => {
+      if (!active || fresh) return;
+      const available = local.flatMap(item => item.assessment ? [item.assessment] : []);
+      if (available.length) {
+        setAssessments(available);
+        setLoading(false);
+      }
+    });
+    void loadAssessmentSummaries().then(loaded => {
+      if (!active) return;
+      fresh = true;
+      setAssessments(loaded.flatMap(item => item.assessment ? [item.assessment] : []));
+    }).catch(cause => {
+      if (active) setError(cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden.");
+    }).finally(() => { if (active) setLoading(false); });
 
+    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
     window.addEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
-    return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
+    return () => {
+      active = false;
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
+      window.removeEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
+    };
   }, []);
 
   const visibleAssessments = useMemo(

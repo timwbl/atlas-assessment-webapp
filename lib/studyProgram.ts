@@ -310,8 +310,7 @@ export function semesterPeriod(now = new Date()): { id: string; semester: StudyS
   const year = now.getFullYear();
   if (!Number.isFinite(time) || year < 2024 || year > 2100) return null;
   const month = now.getMonth();
-  const day = now.getDate();
-  const semester: StudySemester = month >= 8 || (month === 0 && day <= 30) ? "hs" : "fs";
+  const semester: StudySemester = month >= 8 || month === 0 ? "hs" : "fs";
   const academicYear = semester === "hs" && month === 0 ? year - 1 : year;
   return { id: `${academicYear}-${semester}`, semester };
 }

@@ -24,7 +24,7 @@ import {
   getCurrentUser,
   updateCurrentUserStudySettings
 } from "@/lib/cloudProgress";
-import { AUTH_SESSION_CHANGED_EVENT, type CloudUser } from "@/lib/supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession, type CloudUser } from "@/lib/supabaseClient";
 import {
   acknowledgeSemesterAnnouncement,
   getSemesterAnnouncement,
@@ -88,7 +88,11 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setSuggestedSemester(null);
 
     const guestLocal = readLocalSettings();
-    let next = guestLocal;
+    const cachedId = getStoredSession()?.user.id;
+    let next = cachedId ? readLocalSettings(cachedId) : guestLocal;
+    // Use the current account's semester for the preview while its profile loads.
+    // Prompts and permissions still wait for the authenticated profile.
+    if (generation === 1 && cachedId) setSettings(next);
     let userId: string | null = null;
     let admin = false;
     let announcement: SemesterAnnouncement | null = null;
@@ -156,7 +160,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
       setOnboardingOpen(false);
     }
     const period = semesterPeriod();
-    if (currentUserId && period && next.semester === period.semester) {
+    if (currentUserId && period && next.semester && (onboardingOpen || next.semester === period.semester)) {
       saveSemesterPrompt(currentUserId, {
         lastSemesterPromptShown: period.id,
         lastConfirmedSemester: next.semester
@@ -164,7 +168,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
       setSemesterPromptOpen(false);
     }
     void updateCurrentUserStudySettings(next).catch(() => undefined);
-  }, [currentUserId]);
+  }, [currentUserId, onboardingOpen]);
 
   const selectSemester = useCallback((semester: StudySemester) => {
     updateSettings(settingsForSemester(settings, semester, settings.studyYear || "year1"));
@@ -301,7 +305,7 @@ function evaluateSemesterPrompt(
   setSuggested: (semester: StudySemester | null) => void,
   setOpen: (open: boolean) => void
 ): void {
-  if (settings.studyYear !== "year1" || !settings.semester) return;
+  if (!settings.studyYear || !settings.semester) return;
   const period = semesterPeriod();
   if (!period || period.semester === settings.semester) return;
   const prompt = readSemesterPrompt(userId);

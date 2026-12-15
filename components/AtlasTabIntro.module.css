@@ -2,6 +2,9 @@
    independent of display density. No video download or autoplay permission. */
 .screen {
   --reveal: var(--atlas-ease-out);
+  /* Hold every complete mark for 420ms, regardless of its stroke count. */
+  --drawn: 1860ms;
+  --exit: calc(var(--drawn) + 420ms);
   position: fixed;
   inset: 0;
   width: 100%;
@@ -16,6 +19,8 @@
   background: var(--atlas-bg);
   overscroll-behavior: contain;
 }
+.screen[data-variant="plus"], .screen[data-variant="heart"], .screen[data-variant="circle"] { --drawn: 2500ms; }
+.screen[data-variant="admin"] { --drawn: 2940ms; }
 .screen[open] { display: grid; place-items: center; }
 .screen::backdrop { background: transparent; }
 :global(html):has(.screen[open]) { overflow: hidden; }
@@ -27,7 +32,7 @@
 }
 
 .screen[open][data-ready="true"] {
-  animation: dissolve 510ms var(--reveal) 6s both;
+  animation: dissolve 360ms var(--reveal) calc(var(--exit) + 440ms) both;
 }
 
 .stage {
@@ -35,7 +40,7 @@
   container-type: inline-size;
   width: min(53.464vw, 130vh);
   aspect-ratio: 2053 / 560;
-  animation: dissolve 720ms var(--reveal) 5160ms both;
+  animation: dissolve 360ms var(--reveal) var(--exit) both;
 }
 .stage[data-decorated="false"] {
   width: min(46.38vw, 112.77vh);
@@ -44,6 +49,10 @@
 @media (max-aspect-ratio: 5/4) {
   .stage { width: 80vw; }
   .stage[data-decorated="false"] { width: 69.4vw; }
+}
+
+@media (max-width: 760px) and (orientation: portrait) {
+  .stage { transform: translateY(clamp(-56px, -6dvh, -28px)); }
 }
 
 .symbol, .letters, .plus, .plus span {
@@ -119,14 +128,15 @@
 }
 .waiting, .shimmer { position: absolute; inset: 0; overflow: hidden; }
 .waiting { animation: appear var(--atlas-motion-medium) 450ms backwards; }
-.shimmer { animation: appear 560ms var(--reveal) 5320ms both; }
+.shimmer { animation: appear 320ms var(--reveal) calc(var(--exit) + 80ms) both; }
 /* Over the plain launch background, the default exercise tint is nearly
    identical to the page. Keep its sweep and raise the base contrast here. */
 .shimmer :global(.atlas-page-loading) span {
   background: color-mix(in srgb, var(--atlas-text) 7%, var(--atlas-bg));
 }
 .shimmer :global(.atlas-page-loading) span::after {
-  animation-delay: 5600ms;
+  animation-delay: calc(var(--exit) + 150ms);
+  animation-duration: 760ms;
   animation-iteration-count: 1;
 }
 
@@ -167,4 +177,10 @@
   .screen[open][data-ready="true"] { animation: dissolve var(--atlas-motion-fast) both; }
   .stage, .symbol, .letters, .plus span, .shimmer { animation: none; }
   .shimmer { display: none; }
+}
+
+.caption.admin {
+  color: #dc353f;
+  letter-spacing: .21em;
+  animation-delay: 2080ms;
 }

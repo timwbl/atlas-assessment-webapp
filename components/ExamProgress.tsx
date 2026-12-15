@@ -6,7 +6,12 @@ import { examInsights } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
-import { useLearningCatalog } from "./useLearningCatalog";
+import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen } from "@/lib/altfragenAccess";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
+import { loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
+import { isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
+import type { AssessmentSummary } from "@/lib/types";
+import type { MobileLearningData } from "./mobile/useMobileLearningData";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./ExamProgress.module.css";
 
@@ -52,23 +57,64 @@ export function ExamCounts({data}:{data:Insights}) {
   </dl>;
 }
 
-function ExamCards({term,now}:{term:ExamTerm;now:number}) {
-  const {settings} = useUserStudyContext();
-  const {catalogs,progress,loading,error} = useLearningCatalog();
+type Supplement = { access: boolean; extra: AssessmentSummary[]; error?: boolean };
+
+function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning: MobileLearningData}) {
+  const { settings } = useUserStudyContext();
+  // Never hold the exercise indicator behind unrelated protected catalogues.
+  const { allAssessments, progress, error, loading } = learning;
+  const [supplement, setSupplement] = useState<Supplement | null>(null);
+  const family = term.year === "year4" ? "ekp" : term.year === "year2" && term.semester === "hs" ? "mc1" : undefined;
+  useEffect(() => {
+    let version = 0;
+    async function refresh() {
+      const current = ++version;
+      const owner = getStoredSession()?.user.id || "";
+      setSupplement(null);
+      try {
+        const access = await canAccessAltfragen();
+        if (version !== current) return;
+        const additions = access && family ? await loadProtectedAltfragenSummaries(family) : [];
+        if (version === current && owner === (getStoredSession()?.user.id || "")) {
+          setSupplement({access, extra: additions.flatMap(row => row.assessment ? [row.assessment] : [])});
+        }
+      } catch {
+        if (version === current) setSupplement({access: false, extra: [], error: true});
+      }
+    }
+    void refresh();
+    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
+    window.addEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
+    return () => {
+      version++;
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
+      window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
+    };
+  }, [family]);
+  const catalogs = useMemo(() => {
+    const unique = new Map<string, AssessmentSummary>();
+    for (const row of [...allAssessments, ...(supplement?.extra || [])]) {
+      if (row.active !== false && !isThreeDContent(row) && (supplement?.access || !isAltfragenValue(row.block))) {
+        unique.set(row.id, row);
+      }
+    }
+    return Array.from(unique.values());
+  }, [allAssessments, supplement]);
   const rows = useMemo(()=>profileExams(term,settings).map(exam=>({
     exam, data:examInsights(catalogs,progress,term.year,exam,now)
   })),[term,settings,catalogs,progress,now]);
 
-  if (loading) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
+  if ((loading && !allAssessments.length && term.year !== "year4") || (!supplement && term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
   return <>
     {error && <p role="alert">{error}</p>}
+    {supplement?.error && <p className={styles.quiet}>Altfragen konnten nicht aktualisiert werden.</p>}
     <div className={styles.comparison}>
       {rows.map(({exam,data})=>
         <Link className={styles.examRow} key={exam} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
           {data.totals.total>0 && <ExamScore data={data} />}
           <div className={styles.rowCopy}>
             <strong>{examLabel(exam)}</strong>
-            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen" :
+            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen" : !supplement || supplement.error ? "Nur Übungsfragen" :
               data.index===null ? "Bis zum ersten Lernindikator" : "Lernindikator"}</span>
           </div>
           {!!data.totals.total && <ExamCounts data={data}/>}
@@ -78,14 +124,14 @@ function ExamCards({term,now}:{term:ExamTerm;now:number}) {
   </>;
 }
 
-type Props = { home?: boolean; wrongCount:number; markedCount:number; active:number };
+type Props = { learning: MobileLearningData; home?: boolean; wrongCount:number; markedCount:number; active:number };
 
-export function ProgressFocus({home=false,wrongCount,markedCount,active}:Props) {
+export function ProgressFocus({learning,home=false,wrongCount,markedCount,active}:Props) {
   const {settings,hydrated} = useUserStudyContext();
   const now = useExamClock();
   const term = profileTerm(settings);
   const inPhase = !!learningPhase(now);
-  const showExams = hydrated && inPhase && term && term.exams.length>0;
+  const showExams = inPhase && term && term.exams.length>0;
   const href = "/progress/exams";
   return <section className={styles.focus} aria-label="Lernstand">
     <header>
@@ -96,7 +142,7 @@ export function ProgressFocus({home=false,wrongCount,markedCount,active}:Props) 
       <Link href={href}>{!term ? "Semester wählen" : showExams ? "Details" : "Prüfungsübersicht"} <AtlasIcon name="chevronRight" size={15}/></Link>
     </header>
     {hydrated && inPhase && !term && <p className={styles.quiet}>Wähle dein Semester, um hier deinen Prüfungsfortschritt zu sehen.</p>}
-    {showExams ? <ExamCards term={term} now={now}/> :
+    {showExams ? <ExamCards key={term.id} learning={learning} term={term} now={now}/> :
       <dl className={styles.practice}>
         <div><dt>Offene Fehler</dt><dd>{wrongCount}</dd></div>
         <div><dt>Markiert</dt><dd>{markedCount}</dd></div>

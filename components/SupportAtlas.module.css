@@ -1,8 +1,9 @@
 .trigger {
   position:fixed;
-  top:calc(var(--atlas-topbar-height, 64px) / 2);
+  top:calc((var(--atlas-topbar-height, 64px) - 36px) / 2);
   right:clamp(26px, 3.2vw, 48px);
-  transform:translateY(-50%);
+  transform:none;
+  transition:background-color var(--atlas-motion-fast) ease, color var(--atlas-motion-fast) ease;
   z-index:39;
   display:inline-flex;
   align-items:center;
@@ -18,7 +19,10 @@
   font-weight:620;
 }
 .trigger svg,.heart svg { fill:color-mix(in srgb,currentColor 10%,transparent); }
-.trigger:hover { background:color-mix(in srgb, var(--atlas-blue) 15%,var(--atlas-panel-strong)); }
+.trigger.trigger:is(:hover, :focus, :active) { transform: none; translate: none; scale: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .trigger:hover { background:color-mix(in srgb, var(--atlas-blue) 15%,var(--atlas-panel-strong)); }
+}
 .modal.modal { border-radius:24px; padding:0; width:min(100%,29rem) !important; }
 .content { padding:26px; color:var(--atlas-text); font-size:.95rem; }
 .content h2 { font-size:1.68rem; font-weight:700; letter-spacing:-.04em; line-height:1.2; margin:16px 0 8px; }

@@ -6,6 +6,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
 import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
+import { Eye, EyeOff } from "lucide-react";
+import auth from "./AccountEntry.module.css";
 import { AtlasIcon } from "@/components/AtlasIcon";
 import {
   cloudSyncAvailable,
@@ -23,7 +25,7 @@ import {
   type CloudUser
 } from "@/lib/supabaseClient";
 
-type Mode = "welcome" | "signin" | "signup" | "check-email";
+type Mode = "signin" | "signup" | "check-email";
 
 const PUBLIC_PATHS = [
   "/auth/callback",
@@ -94,7 +96,9 @@ function AccountGateLoading() {
 function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUser) => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const requestedFocus = useRef(false);
-  const [mode, setMode] = useState<Mode>("welcome");
+  const [mode, setMode] = useState<Mode>("signin");
+  const [showPassword, setShowPassword] = useState(false);
+  const [unconfirmed, setUnconfirmed] = useState(false);
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -113,17 +117,24 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
 
   function showMode(next: Mode) {
     if (next === mode) return;
+    if (busy && next !== "check-email") return;
+    setShowPassword(false);
+    setUnconfirmed(false);
+    setPassword("");
     requestedFocus.current = true;
     setMode(next);
     setStatus("");
   }
 
   async function run(action: () => Promise<void>) {
+    if (busy) return;
     setBusy(true);
     setStatus("");
+    setUnconfirmed(false);
     try {
       await action();
     } catch (error) {
+      setUnconfirmed(error instanceof Error && /email not confirmed/i.test(error.message));
       setStatus(friendlyAuthError(error));
     } finally {
       setBusy(false);
@@ -160,58 +171,34 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
   }
 
   return (
-    <main className="account-gate">
+    <main className={`account-gate ${auth.page}`}>
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
           <span className="account-gate-logo"><Image alt="ATLAS" height={58} src={ATLAS_LOGO_SRC} unoptimized width={58} priority /></span>
-          <div><strong>ATLAS</strong><small>Lernen für die Uni</small></div>
+          <div><strong>ATLAS</strong><small>Humanmedizin · Universität Bern</small></div>
         </div>
 
-        {mode === "welcome" ? (
-          <div className="account-gate-welcome">
-            <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Willkommen bei ATLAS</h1>
-            <p>Hier findest du Übungsfragen, Zusammenfassungen und weitere Unterlagen für das Studium.</p>
-            <div className="account-gate-benefits" aria-label="Inhalte in ATLAS">
-              <div><span><AtlasIcon name="check" size={14} /></span><strong>Übungsfragen und Schnellquiz nach Block</strong></div>
-              <div><span><AtlasIcon name="check" size={14} /></span><strong>Zusammenfassungen und Downloads</strong></div>
-              <div><span><AtlasIcon name="check" size={14} /></span><strong>Altfragen nach persönlicher Freigabe</strong></div>
-            </div>
-            <button className="btn-primary account-gate-main-action" onClick={() => showMode("signup")} type="button">Account erstellen</button>
-            <button className="btn-secondary account-gate-main-action" onClick={() => showMode("signin")} type="button">Anmelden</button>
-            <Link className="auth-text-button mt-3 inline-block" href="/downloads/anki">Anki-Stapel ohne Anmeldung herunterladen</Link>
-          </div>
-        ) : mode === "check-email" ? (
-          <div className="account-gate-confirmation">
-            <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Bestätige deine E-Mail</h1>
-            <p>Wir haben einen Bestätigungslink an <strong>{email.trim()}</strong> gesendet. Danach kannst du ATLAS vollständig nutzen.</p>
-            <button className="btn-primary" disabled={busy} onClick={() => void resendConfirmation()} type="button">
-              {busy ? "Wird gesendet …" : "Bestätigung erneut senden"}
+        {mode === "check-email" ? (
+          <div className={auth.confirm}>
+            <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Prüfe dein Postfach</h1>
+            <p>Öffne den Bestätigungslink, den wir an <strong>{email.trim()}</strong> geschickt haben. Danach kannst du dein Studienjahr auswählen.</p>
+            <button className="btn-primary" onClick={() => showMode("signin")} type="button">Zur Anmeldung</button>
+            <button className="auth-text-button" disabled={busy} onClick={() => void resendConfirmation()} type="button">
+              {busy ? "Wird gesendet …" : "Bestätigungslink erneut senden"}
             </button>
-            <button className="auth-text-button" onClick={() => showMode("signin")} type="button">Zur Anmeldung</button>
+            <button className="auth-text-button" onClick={() => showMode("signup")} type="button">E-Mail-Adresse korrigieren</button>
             {status && <p className="account-status" role="status">{status}</p>}
           </div>
         ) : (
           <>
-            <div className="account-gate-heading">
-              <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>{mode === "signin" ? "Willkommen zurück" : "Dein ATLAS Account"}</h1>
-              <p>{mode === "signin" ? "Melde dich an, um mit deinem Lernfortschritt weiterzumachen." : "Erstelle ein Konto, damit dein Fortschritt sicher deinem Profil zugeordnet wird."}</p>
+            <div className={auth.heading}>
+              <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>{mode === "signup" ? "Konto erstellen" : "Willkommen bei ATLAS"}</h1>
+              <p>{mode === "signup" ? "Wähle nach der Anmeldung dein Studienjahr. Du kannst kostenlos starten." : "Übe Prüfungsfragen und behalte deinen Lernfortschritt im Blick."}</p>
             </div>
-
-            <button className="account-gate-back" onClick={() => showMode("welcome")} type="button">
-              <AtlasIcon name="arrowLeft" size={15} />
-              Zurück
-            </button>
-
-            <div className="auth-tabs" role="group" aria-label="Account-Aktion">
-              <button aria-pressed={mode === "signin"} className={mode === "signin" ? "is-active" : ""} onClick={() => showMode("signin")} type="button">Anmelden</button>
-              <button aria-pressed={mode === "signup"} className={mode === "signup" ? "is-active" : ""} onClick={() => showMode("signup")} type="button">Registrieren</button>
+            <div className="auth-tabs" role="group" aria-label="Zugang">
+              <button disabled={busy} aria-pressed={mode === "signin"} className={mode === "signin" ? "is-active" : ""} onClick={() => showMode("signin")} type="button">Anmelden</button>
+              <button disabled={busy} aria-pressed={mode === "signup"} className={mode === "signup" ? "is-active" : ""} onClick={() => showMode("signup")} type="button">Registrieren</button>
             </div>
-
-            <p className="auth-legal">
-              Mit der Kontoerstellung, auch über Google, akzeptierst du die{" "}
-              <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a>.{" "}
-              <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
-            </p>
             <div className="auth-provider-grid">
               {OAUTH_PROVIDERS.map((provider) => (
                 <button className="auth-provider-button" disabled={busy} key={provider.provider} onClick={() => void run(() => signInWithOAuthProvider(provider.provider, remember))} type="button">
@@ -225,30 +212,43 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
             <form className="auth-form account-gate-form" onSubmit={submit}>
               {mode === "signup" && <label><span>Name</span><input className="input" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Vorname Nachname" required /></label>}
               <label><span>E-Mail</span><input className="input" type="email" autoComplete="username" value={email} onChange={(event) => setEmail(event.target.value)} placeholder="name@example.com" required /></label>
-              <label><span>Passwort</span><input className="input" type="password" autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Passwort" required /></label>
+              <div className={auth.password}>
+                <div>
+                  <label htmlFor="atlas-password">Passwort</label>
+                  {mode === "signin" && <Link href="/auth/reset-password">Passwort vergessen?</Link>}
+                </div>
+                <div>
+                  <input id="atlas-password" className="input" type={showPassword ? "text" : "password"} autoComplete={mode === "signup" ? "new-password" : "current-password"} value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Passwort" required />
+                  <button type="button" onClick={() => setShowPassword(value => !value)}
+                    aria-label={showPassword ? "Passwort verbergen" : "Passwort anzeigen"}>
+                    {showPassword ? <EyeOff size={18}/> : <Eye size={18}/>}
+                  </button>
+                </div>
+              </div>
               <label className="auth-remember-row">
                 <input checked={remember} onChange={(event) => setRemember(event.target.checked)} type="checkbox" />
                 <span aria-hidden="true" className="auth-checkbox">
                   {remember && <AtlasIcon name="check" size={14} />}
                 </span>
                 <span className="auth-remember-copy">
-                  <strong>Eingeloggt bleiben</strong>
-                  <small>Auf diesem Gerät angemeldet bleiben.</small>
+                  <strong>Auf diesem Gerät angemeldet bleiben</strong>
                 </span>
               </label>
-              <button className="btn-primary auth-submit" disabled={busy || !email.trim() || !password || (mode === "signup" && !name.trim())} type="submit">{busy ? "Bitte warten …" : mode === "signup" ? "Account erstellen" : "Anmelden"}</button>
-              {mode === "signin" && (
-                <>
-                  <Link className="auth-text-button" href="/auth/reset-password">Passwort vergessen?</Link>
-                  <button className="auth-text-button" disabled={busy || !email.trim()} onClick={() => void resendConfirmation()} type="button">Bestätigungsmail erneut senden</button>
-                </>
-              )}
+              <p className="auth-legal">
+                Mit der Kontoerstellung, auch über Google, akzeptierst du die{" "}
+                <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a>.{" "}
+                <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+              </p>
               {status && <p className="account-status" role="status">{status}</p>}
+              {unconfirmed && <button className="auth-text-button" disabled={busy || !email.trim()} onClick={() => void resendConfirmation()} type="button">Bestätigungslink erneut senden</button>}
+              <button className="btn-primary auth-submit" disabled={busy} type="submit">{busy ? "Bitte warten …" : mode === "signup" ? "Konto erstellen" : "Anmelden"}</button>
             </form>
           </>
         )}
-
-        <footer><a href="/datenschutz">Datenschutz</a><span>·</span><a href="/nutzungsbedingungen">Nutzungsbedingungen</a></footer>
+        <footer>
+          {mode === "check-email" ? <><a href="/datenschutz">Datenschutz</a><span>·</span><a href="/nutzungsbedingungen">Nutzungsbedingungen</a></>
+            : <Link href="/downloads/anki">Anki-Stapel ohne Anmeldung ansehen</Link>}
+        </footer>
       </section>
     </main>
   );

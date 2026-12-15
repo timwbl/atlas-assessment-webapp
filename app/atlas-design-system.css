@@ -1531,7 +1531,8 @@ body {
   width: 38px !important;
   height: 38px !important;
   border-radius: 14px !important;
-  filter: drop-shadow(0 8px 18px rgba(10, 132, 255, 0.12));
+  filter: none;
+  box-shadow: none;
 }
 
 .atlas-brand-word {
@@ -9469,7 +9470,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 }
 
 .account-gate-brand { display: flex; align-items: center; gap: 14px; margin-bottom: 34px; }
-.account-gate-logo { display: grid; width: 64px; height: 64px; place-items: center; overflow: hidden; border: 1px solid var(--atlas-hairline); border-radius: 19px; background: var(--atlas-panel); }
+.account-gate-logo { display: grid; width: 58px; height: 58px; place-items: center; }
 .account-gate-logo img { width: 58px; height: 58px; }
 .account-gate-brand div { display: grid; gap: 2px; }
 .account-gate-brand strong { font-size: 21px; letter-spacing: .04em; }

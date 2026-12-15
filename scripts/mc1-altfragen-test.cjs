@@ -209,6 +209,14 @@ async function main() {
   const { assessments } = await catalog.json();
   assert.equal(assessments.length, 6);
   assert.ok(assessments.every(({ assessment }) => !("questions" in assessment)));
+  for (const [family, expected] of [["mc1",6], ["ekp",0]]) {
+    const filtered = token => new Request(`https://atlas.fixture.invalid?family=${family}`, { headers:request(token).headers });
+    assert.equal((await list.GET(filtered("pending"))).status,403);
+    const response = await list.GET(filtered("approved"));
+    assert.equal(response.status,200);
+    assert.match(response.headers.get("cache-control"),/private, no-store/);
+    assert.equal((await response.json()).assessments.length,expected);
+  }
   const authorized = await detail.GET(request("approved"), params);
   assert.equal(authorized.status, 200);
   assert.match(authorized.headers.get("cache-control"), /private, no-store/);
@@ -243,6 +251,27 @@ async function main() {
   };
   const login = (id) => local.set("atlas-supabase-session-v1", JSON.stringify({ access_token: "fixture", user: { id } }));
   login("one");
+  {
+    const { practiceHistory, practiceView } = load("lib/practiceHistory.ts");
+    const { semesterPeriod } = load("lib/studyProgram.ts");
+    assert.equal(semesterPeriod(new Date(2027,0,31)).semester,"hs");
+    assert.equal(semesterPeriod(new Date(2027,1,1)).semester,"fs");
+    const examples = ["short","full","unused"].map(id=>({ id, title:id, block:"Block 1", questionCount:20 }));
+    const stats = (n, wrong, date) => Array.from({length:n},(_,i)=>({
+      seen:1, lastCorrect:i>=wrong, lastAnsweredAt:date, markedForReview:n===2 && i===0
+    }));
+    const rows = practiceHistory(examples,{
+      short:{ questionStats:stats(2,2,"2026-12-15"),activeSession:{lastOpenedAt:"2026-12-10"} },
+      full:{ questionStats:stats(20,18,"2026-12-14"),lastScore:0 }
+    });
+    assert.equal(rows.length,2);
+    assert.equal(rows[0].assessment.id,"short");
+    assert.equal(rows[0].score,null);
+    assert.equal(rows[1].score,0);
+    assert.equal(practiceView(rows,"wrong")[0].wrong,18);
+    assert.equal(practiceView(rows,"marked").length,1);
+    assert.equal(practiceView(rows,"running")[0].assessment.id,"short");
+  }
   const progress = load("lib/progressStore.ts");
   {
     const { learningPhase, profileTerm, activeExam, examTerms, termSettings, profileExams } = load("lib/examSemester.ts");

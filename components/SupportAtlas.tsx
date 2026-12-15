@@ -137,7 +137,7 @@ export function SupportAtlas() {
             </small>
             {message && <p role="alert" className={styles.error}>{message}</p>}
             <button type="submit" className={`btn-primary ${styles.cta}`} disabled={!amount || busy}>
-              {busy ? "Stripe wird geöffnet …" : amount ? `${supportAmountLabel(amount)} · Weiter zu Stripe` : "Weiter zu Stripe"}
+              {busy ? "Zahlung wird geöffnet …" : amount ? `${supportAmountLabel(amount)} · Weiter zur Zahlung` : "Weiter zur Zahlung"}
               <AtlasIcon name="arrowRight" size={17}/>
             </button>
           </form>

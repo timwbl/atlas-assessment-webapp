@@ -106,7 +106,8 @@ export function DashboardClient() {
   const resumeAssessment = data.resume
     ? scopedAssessments.find((assessment) => assessment.id === data.resume?.assessmentId) || null
     : null;
-  const primaryAssessment = resumeAssessment || scopedData.recentAssessment;
+  const first = !data.loading && !data.error && !data.resume && !recentRows.length;
+  const primaryAssessment = first ? null : resumeAssessment || scopedData.recentAssessment;
   const activeSessionCount = scopedAssessments.filter((assessment) => data.progress[assessment.id]?.activeSession).length;
   const todayLabel = new Intl.DateTimeFormat("de-CH", {
     weekday: "long",
@@ -170,28 +171,32 @@ export function DashboardClient() {
 
       <section className="dashboard-learning-actions" aria-label="Lernen">
         <article className="dashboard-next-study">
-          <p className="eyebrow">{data.resume && resumeAssessment ? "Laufende Übung" : "Training"}</p>
+          <p className="eyebrow">{first ? "Dein Einstieg" : data.resume && resumeAssessment ? "Laufende Übung" : "Training"}</p>
           <h2>{primaryAssessment ? compactAssessmentTitle(primaryAssessment) : "Wähle eine Übung"}</h2>
+          {first && <p>Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung.</p>}
           {primaryAssessment && <p>{assessmentMeta(primaryAssessment)} · {primaryAssessment.questionCount} Fragen</p>}
           <Link className="btn-primary" href={resumeHref}>
             <AtlasIcon name="play" />
-            {data.resume && resumeAssessment ? "Fortsetzen" : primaryAssessment ? "Training starten" : "Übungen öffnen"}
+            {first ? "Erste Übung wählen" : data.resume && resumeAssessment ? "Fortsetzen" : primaryAssessment ? "Training starten" : "Übungen öffnen"}
           </Link>
         </article>
         <section className="dashboard-study-directory" aria-labelledby="study-directory-heading">
-          <h2 id="study-directory-heading">Übungen und Wiederholung</h2>
+          <h2 id="study-directory-heading">{first ? "Weitere Möglichkeiten" : "Übungen und Wiederholung"}</h2>
           <ul className="dashboard-study-list">
-            {actions.map((action) => (
+            {(first ? [
+              { title: "Kurz trainieren", description: "Fragen aus einem Block", icon: "play" as const, href: "/train", meta: "" },
+              { title: "Zusammenfassungen", description: "Unterlagen nach Studienjahr", icon: "book" as const, href: "/downloads", meta: "" }
+            ] : actions).map((action) => (
               <li key={action.title}><DashboardLearningLink action={action} /></li>
             ))}
           </ul>
         </section>
       </section>
 
-      <ProgressFocus home wrongCount={scopedData.wrongCount} markedCount={scopedData.markedCount}
+      <ProgressFocus learning={data} home wrongCount={scopedData.wrongCount} markedCount={scopedData.markedCount}
         active={activeSessionCount} />
 
-      <section className="dashboard-activity-panel">
+      {!first && <section className="dashboard-activity-panel">
         <div className="dashboard-panel-head">
           <div>
             <h2>Letzte Aktivitäten</h2>
@@ -210,7 +215,7 @@ export function DashboardClient() {
         ) : (
           <div className="dashboard-empty-state">Noch keine Aktivität.</div>
         )}
-      </section>
+      </section>}
     </main>
   );
 }

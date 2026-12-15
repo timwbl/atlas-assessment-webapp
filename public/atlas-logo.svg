@@ -23,17 +23,20 @@
       <stop offset=".46" stop-color="#5ac8fa"/>
       <stop offset="1" stop-color="#0a84ff"/>
     </linearGradient>
-    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="28" stdDeviation="36" flood-color="#0a3a76" flood-opacity=".2"/>
+    <clipPath id="tileFace">
+      <rect x="72" y="72" width="880" height="880" rx="218"/>
+    </clipPath>
+    <filter id="softShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#0a3a76" flood-opacity=".2"/>
     </filter>
-    <filter id="glassBlur" x="-10%" y="-10%" width="120%" height="120%">
+    <filter id="glassBlur" x="-25%" y="-25%" width="150%" height="150%">
       <feGaussianBlur stdDeviation="18"/>
     </filter>
   </defs>
 
   <g class="light-mark">
-    <g filter="url(#softShadow)">
-      <rect x="72" y="72" width="880" height="880" rx="218" fill="url(#tile)"/>
+    <rect x="72" y="72" width="880" height="880" rx="218" fill="url(#tile)" filter="url(#softShadow)"/>
+    <g clip-path="url(#tileFace)">
       <rect x="72" y="72" width="880" height="880" rx="218" fill="#ffffff" opacity=".18"/>
       <circle cx="304" cy="226" r="242" fill="#ffffff" opacity=".56" filter="url(#glassBlur)"/>
       <circle cx="768" cy="274" r="226" fill="#00c7be" opacity=".16" filter="url(#glassBlur)"/>

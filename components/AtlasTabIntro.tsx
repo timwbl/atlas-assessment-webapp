@@ -40,7 +40,7 @@ type Props = { variant?: BrandVariant; loading?: boolean; dismiss: () => void };
 
 export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }: Props) {
   const plus = variant === "plus";
-  const decorated = plus || variant === "circle" || variant === "heart";
+  const decorated = variant !== "standard";
   const dialog = useRef<HTMLDialogElement>(null);
   const finish = useRef(dismiss);
   useLayoutEffect(() => { finish.current = dismiss; });
@@ -71,7 +71,7 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
     <dialog ref={dialog} className={styles.screen} aria-label={plus ? "ATLAS+" : variant === "circle" ? "ATLAS Close-Circle" : "ATLAS"}
       onCancel={dismiss} onAnimationEnd={event => {
         if (event.target === event.currentTarget && !loading) dismiss();
-      }} data-ready={!loading}>
+      }} data-ready={!loading} data-variant={variant}>
       {loading ? <div className={styles.waiting}><AtlasPageLoading /></div> : (
         <>
           <div className={styles.stage} data-decorated={decorated} aria-hidden="true">
@@ -82,6 +82,7 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
             {plus && <div className={styles.plus}><span /><span /></div>}
             <MembershipSign variant={variant} intro />
             {variant === "circle" && <span className={styles.caption}>Close-Circle</span>}
+            {variant === "admin" && <span className={`${styles.caption} ${styles.admin}`}>ADMIN</span>}
           </div>
           <div className={styles.shimmer} aria-hidden="true"><AtlasPageLoading /></div>
         </>

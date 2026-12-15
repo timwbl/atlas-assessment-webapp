@@ -26,7 +26,9 @@ export function MobileHome() {
   const resumeAssessment = data.resume
     ? data.assessments.find(({ id }) => id === data.resume?.assessmentId)
     : null;
-  const primary = resumeAssessment ?? data.recentAssessment;
+  const first = !resumeAssessment && !data.seenCount &&
+    !data.assessments.some(a => data.progress[a.id]?.lastAttemptAt);
+  const primary = first ? null : resumeAssessment ?? data.recentAssessment;
   const primaryUrl = primary
     ? `/quiz/${primary.id}?${resumeAssessment ? "resume=1" : "mode=training"}`
     : "/assessments";
@@ -45,8 +47,9 @@ export function MobileHome() {
       ) : (
         <>
           <section className="dashboard-next-study">
-            <p className="eyebrow">{resumeAssessment ? "Laufende Übung" : "Training"}</p>
+            <p className="eyebrow">{first ? "Dein Einstieg" : resumeAssessment ? "Laufende Übung" : "Training"}</p>
             <h2>{primary?.title ?? "Wähle eine Übung"}</h2>
+            {first && <p>Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung.</p>}
             {primary && (
               <p>
                 {formatBlockLabel(primary.block)} · {primary.lectureCode}
@@ -56,13 +59,15 @@ export function MobileHome() {
             )}
             <Link className="btn-primary" href={primaryUrl}>
               <AtlasIcon name="play" />
-              {resumeAssessment ? "Fortsetzen" : primary ? "Training starten" : "Übungen öffnen"}
+              {first ? "Erste Übung wählen" : resumeAssessment ? "Fortsetzen" : primary ? "Training starten" : "Übungen öffnen"}
             </Link>
           </section>
 
           <section className="mobile-study-quick" aria-labelledby="mobile-quick-title">
-            <h2 id="mobile-quick-title">Kurz trainieren</h2>
+            <h2 id="mobile-quick-title">{first ? "Weitere Möglichkeiten" : "Kurz trainieren"}</h2>
             <ul className="dashboard-study-list">
+              {first && <QuickLink href="/train" icon="play" label="Kurz trainieren" detail="Fragen aus einem Block" />}
+              {first && <QuickLink href="/downloads" icon="book" label="Zusammenfassungen" />}
               {primary && (
                 <QuickLink
                   href={`/quiz/${primary.id}?mode=training&quick=random&limit=5`}
@@ -95,14 +100,15 @@ export function MobileHome() {
                   detail={`${data.otherResumeAssessment.lectureCode} · Frage ${data.otherResume.currentQuestionIndex + 1}`}
                 />
               )}
-              <QuickLink href="/train" icon="checklist" label="Alle Trainingsmöglichkeiten" />
+              {!first && <QuickLink href="/train" icon="checklist" label="Alle Trainingsmöglichkeiten" />}
             </ul>
           </section>
 
-          <ProgressFocus home wrongCount={data.wrongCount} markedCount={data.markedCount}
-            active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length} />
         </>
       )}
+      {(!data.loading || data.allAssessments.length > 0) && !data.error &&
+        <ProgressFocus learning={data} home wrongCount={data.wrongCount} markedCount={data.markedCount}
+          active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length} />}
     </main>
   );
 }

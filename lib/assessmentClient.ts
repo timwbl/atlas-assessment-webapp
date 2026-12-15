@@ -20,6 +20,7 @@ import {
 } from "./assessmentCache";
 
 let fullListRequest: Promise<LoadedAssessment[]> | null = null;
+let warmSummaries: LoadedAssessmentSummary[] = [];
 let summaryListRequest: Promise<LoadedAssessmentSummary[]> | null = null;
 const assessmentRequests = new Map<string, Promise<Assessment | null>>();
 
@@ -72,13 +73,21 @@ async function requestAssessmentList(): Promise<LoadedAssessment[]> {
   }
 }
 
+// Only public catalogue metadata may be reused across screens. The caller
+// can paint the local copy while a single fresh request runs in parallel.
+let localSummaries: Promise<LoadedAssessmentSummary[]> | null = null;
+export function previewAssessmentSummaries() {
+  if (warmSummaries.length) return Promise.resolve(warmSummaries);
+  localSummaries ||= readCachedAssessmentSummaries().then(normalizeLoadedAssessmentSummaries).catch(() => []);
+  return localSummaries;
+}
 export async function loadAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
   summaryListRequest ||= requestAssessmentSummaries();
   return summaryListRequest;
 }
 
 async function requestAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
-  const cached = normalizeLoadedAssessmentSummaries(await readCachedAssessmentSummaries());
+  const local = previewAssessmentSummaries();
 
   try {
     const response = await fetch("/api/assessments/summaries");
@@ -91,9 +100,11 @@ async function requestAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> 
     if (assessments.length && !assessments.some((item) => item.assessment)) {
       throw new Error("Der Assessment-Katalog enthielt keine gültigen Übersichten.");
     }
+    warmSummaries = assessments;
     void writeCachedAssessmentSummaries(assessments);
     return assessments;
   } catch (error) {
+    const cached = await local;
     if (cached.some((item) => item.assessment)) return cached;
     summaryListRequest = null;
     throw error;
@@ -145,10 +156,10 @@ export async function loadRoundSources(id: string, signal: AbortSignal): Promise
   return sources;
 }
 
-export async function loadProtectedAltfragenSummaries(): Promise<LoadedAssessmentSummary[]> {
+export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1"): Promise<LoadedAssessmentSummary[]> {
   const session = await ensureSession();
   if (!session) return [];
-  const response = await fetch("/api/altfragen/kataloge", {
+  const response = await fetch("/api/altfragen/kataloge" + (family ? "?family=" + family : ""), {
     cache: "no-store",
     headers: { Authorization: `Bearer ${session.access_token}` },
   });

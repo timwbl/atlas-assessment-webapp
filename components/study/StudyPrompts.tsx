@@ -6,7 +6,7 @@ import { semesterConfig } from "@/lib/studyProgram";
 import { AtlasDialog } from "../ui/AtlasDialog";
 import { ReleaseNotice } from "./ReleaseNotice";
 import { SemesterAnnouncementDialog } from "./SemesterAnnouncementDialog";
-import { StudyProfileSettings } from "./StudyProfileSettings";
+import { FirstStudySetup } from "./FirstStudySetup";
 import { useUserStudyContext } from "./UserStudyProvider";
 
 export function StudyPrompts() {
@@ -21,7 +21,7 @@ export function StudyPrompts() {
     dismissReleaseNotice,
     semesterAnnouncement,
     dismissSemesterAnnouncement,
-    dismissOnboarding,
+    settings,
     keepCurrentSemester,
     selectSemester,
     setProfileEditorOpen
@@ -51,22 +51,7 @@ export function StudyPrompts() {
         />
       )}
 
-      {authenticated && onboardingOpen && (
-        <AtlasDialog className="study-modal" label="Lernprofil einrichten" onDismiss={dismissOnboarding}>
-          {(dismiss) => (
-            <>
-              <StudyProfileSettings
-                description="Wähle deine aktuelle Lernphase. Du kannst dies später jederzeit auf der Einstellungsseite ändern."
-                onDone={dismissOnboarding}
-                title="ATLAS einrichten"
-              />
-              <button className="auth-text-button" onClick={dismiss} type="button">
-                Später einrichten · vorerst alle Inhalte anzeigen
-              </button>
-            </>
-          )}
-        </AtlasDialog>
-      )}
+      {authenticated && onboardingOpen && <FirstStudySetup />}
 
       {authenticated && semesterPromptOpen && suggestedSemester && !onboardingOpen && !profileEditorOpen && (
         <AtlasDialog className="study-modal semester-change-modal" label="Semester wechseln" onDismiss={keepCurrentSemester}>
@@ -79,7 +64,7 @@ export function StudyPrompts() {
               </p>
               <div className="semester-change-options">
                 {(["hs", "fs"] as const).map((semester) => {
-                  const config = semesterConfig(semester);
+                  const config = semesterConfig(semester, settings.studyYear);
                   return (
                     <button
                       className={suggestedSemester === semester ? "is-suggested" : ""}

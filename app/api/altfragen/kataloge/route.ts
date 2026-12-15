@@ -19,9 +19,10 @@ export async function GET(request: Request) {
   if (!auth) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
   if (!await canAccessAltfragen(auth)) return error("Die Altfragen-Freigabe fehlt.", 403);
   try {
+    const family = new URL(request.url).searchParams.get("family");
     const [catalogs, ...ekp] = await Promise.all([
-      loadMc1Catalogs(),
-      ...EKP_CATALOGS.map(({ id }) => loadEkpAssessment(id))
+      family === "ekp" ? Promise.resolve([]) : loadMc1Catalogs(),
+      ...(family === "mc1" ? [] : EKP_CATALOGS.map(({ id }) => loadEkpAssessment(id)))
     ]);
     const assessments = [...catalogs, ...ekp.filter((entry) => entry !== null)].map((assessment) => ({
       file: `${assessment.id}.json`,
