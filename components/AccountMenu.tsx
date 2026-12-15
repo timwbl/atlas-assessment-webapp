@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/legal";
-import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEventHandler } from "react";
 import {
@@ -468,7 +468,7 @@ export function AccountMenu() {
               )}
 
               <div className="auth-modal-mark">
-                <Image alt="" height={38} src={ATLAS_LOGO_SRC} unoptimized width={38} />
+                <AtlasLogo size={38} />
               </div>
 
               <div className="auth-modal-copy">

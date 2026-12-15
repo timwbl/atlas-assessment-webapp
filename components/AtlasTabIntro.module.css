@@ -60,7 +60,7 @@
   inset-block: 0;
   margin-block: auto;
 }
-.symbol, .letters, .plus span {
+.symbol img, .letters, .plus span {
   mask-size: 300% 100%;
   mask-repeat: no-repeat;
   animation: reveal var(--duration) var(--reveal) var(--delay) both;
@@ -69,12 +69,23 @@
   --duration: 960ms;
   --delay: 40ms;
   --start: 82.83%;
-  mask-image: linear-gradient(76deg, black 49.01%, transparent 50.99%);
   left: 0;
   height: 100%;
   aspect-ratio: 1;
 }
-.symbol img { width: 100%; height: 100%; display: block; }
+/* Wipe only the tile so the hat can sit above the top left corner. */
+.symbol > span, .symbol img { width: 100%; height: 100%; display: block; }
+.symbol img { mask-image: linear-gradient(76deg, black 49.01%, transparent 50.99%); }
+@media (prefers-reduced-motion: no-preference) {
+  .symbol [data-christmas]::after {
+    transform-origin: 54% 65%;
+    animation: settle-cap 420ms var(--atlas-ease-out) 495ms backwards;
+  }
+}
+@keyframes settle-cap {
+  from { opacity: 0; transform: translateY(-12%) rotate(-7deg); }
+  to { opacity: 1; transform: none; }
+}
 .letters {
   --duration: 1240ms;
   --delay: 620ms;
@@ -175,7 +186,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .screen[open][data-ready="true"] { animation: dissolve var(--atlas-motion-fast) both; }
-  .stage, .symbol, .letters, .plus span, .shimmer { animation: none; }
+  .stage, .symbol img, .letters, .plus span, .shimmer { animation: none; }
   .shimmer { display: none; }
 }
 

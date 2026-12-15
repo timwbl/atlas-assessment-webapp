@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AtlasIcon } from "@/components/AtlasIcon";
@@ -46,7 +45,7 @@ export function OAuthCallbackClient() {
     <main className="confirmation-page">
       <section className={`confirmation-card glass is-${state}`} aria-live="polite">
         <div className="confirmation-logo">
-          <Image src={ATLAS_LOGO_SRC} unoptimized alt="" width={43} height={43} />
+          <AtlasLogo size={43} />
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">

@@ -1,7 +1,6 @@
 "use client";
 
-import Image from "next/image";
-import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 
@@ -43,7 +42,7 @@ export function MaintenanceAccess() {
     <main className="maintenance-page">
       <section className="maintenance-card">
         <div className="maintenance-brand">
-          <Image src={ATLAS_LOGO_SRC} unoptimized alt="" width={38} height={38} />
+          <AtlasLogo size={38} />
           <span>ATLAS</span>
         </div>
         <div className="eyebrow">Beta-Zugang</div>

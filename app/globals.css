@@ -154,9 +154,14 @@ body {
   backdrop-filter: blur(26px) saturate(160%);
 }
 
-.maintenance-logo img {
+.maintenance-logo > span {
   width: 72%;
   height: 72%;
+}
+
+.maintenance-logo img {
+  width: 100%;
+  height: 100%;
   object-fit: contain;
 }
 

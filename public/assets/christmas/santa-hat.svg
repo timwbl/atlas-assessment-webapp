@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-32 -36 100 84" fill="none">
+  <defs>
+    <linearGradient id="velvet" x1="4" y1="-24" x2="24" y2="21" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff7267"/>
+      <stop offset=".28" stop-color="#ff403f"/>
+      <stop offset=".65" stop-color="#e81933"/>
+      <stop offset="1" stop-color="#ae0c2d"/>
+    </linearGradient>
+    <linearGradient id="fold" x1="-20" y1="-20" x2="4" y2="-3" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#ff4946"/>
+      <stop offset=".6" stop-color="#dc1634"/>
+      <stop offset="1" stop-color="#920f2e"/>
+    </linearGradient>
+    <linearGradient id="cuff" x1="21" y1="10" x2="29" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset=".48" stop-color="#fffcf7"/>
+      <stop offset=".85" stop-color="#ebeff7"/>
+      <stop offset="1" stop-color="#d3ddec"/>
+    </linearGradient>
+    <radialGradient id="pom" cx=".32" cy=".25" r=".76">
+      <stop stop-color="white"/>
+      <stop offset=".55" stop-color="#fffdf9"/>
+      <stop offset="1" stop-color="#d9e2f0"/>
+    </radialGradient>
+    <filter id="shade" x="-32" y="-36" width="100" height="84" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.8" flood-color="#233b61" flood-opacity=".23"/>
+    </filter>
+  </defs>
+  <g filter="url(#shade)">
+    <path d="M-18 17C-23-4-15-22 2-25C16-27 24-18 24-9C14-10 6-5-1 3L-12 19Z" fill="url(#fold)"/>
+    <path d="M-1 29C-4 20-1 12 2 4C5-4 5-10 1-13C-4-17-12-11-16-4C-13-17-4-26 10-26C26-26 41-14 54 4L44 15L5 35Z" fill="url(#velvet)"/>
+    <path d="M-7-17C2-29 22-26 35-11C16-23 9-21 4-18C0-16-3-17-7-17Z" fill="#ff9781" opacity=".42"/>
+    <path d="M2-11C11-3 11 6 6 16C6 11 5 10 4 10L0 18C4 3 7 0 2-11Z" fill="#960e29" opacity=".38"/>
+    <path d="M13 9Q24-2 39-1Q26 1 13 9Z" fill="#ff8071" opacity=".64"/>
+    <path d="M-3 25C8 11 30 0 49-3Q56-4 59 3C62 10 60 13 54 14C37 17 22 25 9 38Q4 43-2 37Q-8 30-3 25Z" fill="url(#cuff)" stroke="#d0d9e6" stroke-width=".7"/>
+    <path d="M-1 28C12 12 34 3 50 0" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="-16" cy="20" r="10.2" fill="url(#pom)" stroke="#d7dfed" stroke-width=".7"/>
+  </g>
+</svg>

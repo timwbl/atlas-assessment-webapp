@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { ATLAS_LOGO_SRC, type BrandVariant } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
+import type { BrandVariant } from "@/lib/brandAssets";
 import { MembershipSign } from "./MembershipSign";
 import { AtlasPageLoading } from "./AtlasPageLoading";
 import styles from "./AtlasTabIntro.module.css";
@@ -79,7 +79,7 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
         <>
           <div className={styles.stage} data-decorated={decorated} aria-hidden="true">
             <div className={styles.symbol}>
-              <Image src={ATLAS_LOGO_SRC} alt="" width={560} height={560} unoptimized priority />
+              <AtlasLogo size={560} priority />
             </div>
             <div className={styles.letters}><span /></div>
             {plus && <div className={styles.plus}><span /><span /></div>}

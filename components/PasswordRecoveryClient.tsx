@@ -1,9 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
 import {
   authRequest,
   getPublicSiteUrl,
@@ -121,7 +120,7 @@ export function PasswordRecoveryClient() {
     <main className="account-gate">
       <section className="account-gate-card" aria-labelledby="recovery-title">
         <div className="account-gate-brand">
-          <span className="account-gate-logo"><Image alt="" height={58} src={ATLAS_LOGO_SRC} unoptimized width={58} /></span>
+          <span className="account-gate-logo"><AtlasLogo size={58} /></span>
           <div><strong>ATLAS</strong><small>Kontozugang</small></div>
         </div>
         <div className="account-gate-heading">

@@ -9,14 +9,11 @@ import type { QuestionHistory, QuestionVisit } from "@/lib/types";
 import Link from "next/link";
 import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssessmentReviewPrompt } from "./AssessmentReviewPrompt";
-import { ChristmasPaperStar } from "./ChristmasDecorations";
-import christmas from "./ChristmasDecorations.module.css";
 import { CompletedAssessmentPdfExport } from "./CompletedAssessmentPdfExport";
 import { QuestionImages } from "./QuestionImages";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
 import motion from "./QuizResultMotion.module.css";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { isChristmasSeason } from "@/lib/christmasSeason";
 import { optionKey, optionLabel, reviewState } from "@/lib/score";
 import type {
   Assessment,
@@ -73,7 +70,6 @@ export function ResultsPage({ daily, saveWarning, syncIndicator, history, random
   const analysis = attempt.analysis;
   const altfragen = isAltfragenBlock(assessment.block);
   const pool = examPool(assessment.id);
-  const showPaperStar = rows.length === assessment.questions.length && isChristmasSeason(new Date(attempt.completedAt));
   const mode = attempt.mode === "exam" ? "Prüfung" : attempt.mode === "review" ? "Wiederholung" : "Training";
   function selectFilter(value: ReviewFilter) {
     setFilter(value);
@@ -91,9 +87,8 @@ export function ResultsPage({ daily, saveWarning, syncIndicator, history, random
       <header className="glass assessment-review-hero rounded-[28px] p-5 md:p-7">
         <div className="result-heading">
           <div>
-            <div className={showPaperStar ? `eyebrow ${christmas.resultLabel}` : "eyebrow"}>
+            <div className="eyebrow">
               <span>{mode} abgeschlossen · {altfragen ? "Altfragen" : formatBlockLabel(assessment.block)}</span>
-              {showPaperStar && <ChristmasPaperStar animate={animateArrival} />}
             </div>
             <h1 className="mt-2 font-black" ref={headingRef} tabIndex={-1}>{assessment.title}</h1>
             <p className="mt-2 text-sm text-[var(--muted)]">

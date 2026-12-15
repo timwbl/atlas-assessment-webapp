@@ -5,8 +5,7 @@ import { signInWithPassword } from "@/lib/cloudProgress";
 import { syncMemberSession } from "@/lib/memberSession";
 import { signInWithOAuthProvider } from "@/lib/supabaseOAuth";
 import { safeReturnPath } from "@/lib/memberAccess";
-import Image from "next/image";
-import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
+import { AtlasLogo } from "./ChristmasDecorations";
 import { AtlasIcon } from "@/components/AtlasIcon";
 
 export function MaintenanceScreen() {
@@ -40,14 +39,7 @@ export function MaintenanceScreen() {
     <main className="maintenance-page">
       <section className="maintenance-screen" aria-labelledby="maintenance-title">
         <div className="maintenance-logo">
-          <Image
-            src={ATLAS_LOGO_SRC}
-            unoptimized
-            alt="ATLAS"
-            width={144}
-            height={144}
-            priority
-          />
+          <AtlasLogo size={144} alt="ATLAS" priority />
         </div>
         <p className="eyebrow">ATLAS Study OS</p>
         <h1 id="maintenance-title">ATLAS befindet sich aktuell im Umbau.</h1>

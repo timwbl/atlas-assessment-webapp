@@ -1,23 +1,44 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useState, useSyncExternalStore } from "react";
+import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { isChristmasSeason } from "@/lib/christmasSeason";
 import styles from "./ChristmasDecorations.module.css";
 
+function subscribeToSeason(refresh: () => void) {
+  const timer = window.setInterval(refresh, 60_000);
+  document.addEventListener("visibilitychange", refresh);
+  return () => {
+    window.clearInterval(timer);
+    document.removeEventListener("visibilitychange", refresh);
+  };
+}
+
+function useChristmasSeason() {
+  return useSyncExternalStore(subscribeToSeason, isChristmasSeason, () => false);
+}
+
+type LogoProps = {
+  size: number;
+  alt?: string;
+  priority?: boolean;
+  className?: string;
+};
+
+export function AtlasLogo({ size, alt = "", priority = false, className }: LogoProps) {
+  const christmas = useChristmasSeason();
+  return (
+    <span className={styles.mark} data-christmas={christmas || undefined}>
+      <Image src={ATLAS_LOGO_SRC} alt={alt} width={size} height={size}
+        unoptimized priority={priority} className={className} />
+    </span>
+  );
+}
+
 export function ChristmasGarland() {
-  const [visible, setVisible] = useState(false);
+  const visible = useChristmasSeason();
   const [lightUp, setLightUp] = useState(false);
-
-  useEffect(() => {
-    function updateSeason() {
-      setVisible(isChristmasSeason());
-    }
-
-    updateSeason();
-    document.addEventListener("visibilitychange", updateSeason);
-    return () => document.removeEventListener("visibilitychange", updateSeason);
-  }, []);
 
   if (!visible) return null;
 
@@ -41,27 +62,5 @@ export function ChristmasGarland() {
       unoptimized
       width={840}
     />
-  );
-}
-
-export function ChristmasPaperStar({ animate }: { animate: boolean }) {
-  const [loaded, setLoaded] = useState(false);
-
-  return (
-    <span aria-hidden="true" className={styles.paperStar}>
-      {[styles.leftFold, styles.rightFold].map((fold) => (
-        <Image
-          alt=""
-          className={animate && loaded ? `${fold} ${styles.unfold}` : fold}
-          height={112}
-          key={fold}
-          loading="eager"
-          onLoad={() => setLoaded(true)}
-          src="/assets/christmas/paper-star.webp"
-          unoptimized
-          width={112}
-        />
-      ))}
-    </span>
   );
 }
