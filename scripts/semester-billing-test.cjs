@@ -13,7 +13,7 @@ function load(path, modules = {}, globals = {}) {
   });
   vm.runInNewContext(outputText, {
     module, exports: module.exports, require: (id) => modules[id] || require(id),
-    process: { env }, URL, URLSearchParams, Request, Response, AbortSignal, Buffer, ...globals
+    process: { env }, URL, URLSearchParams, Headers, Request, Response, AbortSignal, Buffer, ...globals
   });
   return module.exports;
 }
@@ -41,7 +41,9 @@ async function main() {
   let entitlementReads = 0;
   let paid = false;
   const auth = { user: { id: "student", email:"test@example.com", email_confirmed_at:"2026-01-01" }, profile: { role: "student", close_circle: false }, token: "valid" };
+  let approved = false;
   const server = {
+    canAccessAltfragen: async () => approved,
     authenticateRequest: async (request) => request.headers.get("authorization") === "Bearer valid" ? auth : null,
     supabaseConfig: () => ({ url: "https://supabase.example" }),
     supabaseServerRestRequest: async () => {
@@ -80,6 +82,30 @@ async function main() {
   auth.profile.close_circle = false;
   paid = true;
   assert.equal((await middleware(request("/downloads", true))).status, 200);
+  const requestApproval = () => new NextRequest("https://atlas.example/api/altfragen/requests", {
+    method: "POST", headers: { authorization: "Bearer valid" }
+  });
+  env.ATLAS_PLUS_PREVIEW = "true";
+  paid = false;
+  for (const path of ["/", "/altfragen", "/train", "/api/assessments/summaries"])
+    assert.equal((await middleware(request(path, true))).status, 200);
+  for (const path of ["/api/assessments/full", "/api/altfragen/kataloge", "/assessments/sample.json"])
+    assert.equal((await middleware(request(path, true))).status, 402);
+  assert.equal((await middleware(requestApproval())).status, 402);
+  paid = true;
+  assert.equal((await middleware(requestApproval())).status, 200);
+  assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 403);
+  assert.equal((await middleware(request("/api/assessments/full", true))).headers.get("x-middleware-request-x-atlas-practice-only"), "1");
+  approved = true;
+  assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 200);
+  paid = false;
+  approved = false;
+  auth.profile.close_circle = true;
+  assert.equal((await middleware(request("/assessments/sample.json", true))).status, 200);
+  assert.equal((await middleware(request("/api/assessments/full", true))).status, 200);
+  delete env.ATLAS_PLUS_PREVIEW;
+  auth.profile.close_circle = false;
+  paid = true;
 
   env.STRIPE_SECRET_KEY = "sk_test_example";
   env.STRIPE_WEBHOOK_SECRET = "whsec_example";

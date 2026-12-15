@@ -56,6 +56,7 @@ import type {
 type Props = {
   assessment: Assessment;
   initialMode: QuizMode;
+  onDailyFinish?: () => void;
   resume?: boolean;
   quick?: QuickTrainingType;
   selectedIds?: string[];
@@ -85,13 +86,14 @@ type InitialQuizState = {
 export function QuizEngine({
   assessment,
   initialMode,
+  onDailyFinish,
   resume = false,
   selectedIds,
   quick: requestedQuick = "",
   limit: requestedLimit = 0
 }: Props) {
   const [owner] = useState(() => getStoredSession()?.user.id);
-  const mixed = !!examPool(assessment.id);
+  const mixed = !!examPool(assessment.id) || !!onDailyFinish;
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
     [assessment.id, resume]);
   const quick = resumed?.quickType ?? requestedQuick;
@@ -311,13 +313,14 @@ export function QuizEngine({
 
   const steps = useMemo(() => questions.map((item) =>
     questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
-  const detailHref = quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
+  const detailHref = onDailyFinish ? "/train" : quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
     ? `/assessment/${assessment.id}?origin=altfragen`
     : `/assessment/${assessment.id}`;
 
   if (result) {
     return (
       <ResultsPage
+        daily={!!onDailyFinish}
         syncIndicator={indicator}
         saveWarning={finishError}
         history={progress.questionHistory}
@@ -444,6 +447,7 @@ export function QuizEngine({
         if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
         if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
         const savedProgress = recordAttempt(assessment, attempt, rows, quick === "single");
+        onDailyFinish?.();
         const sources = mixed ? rows.flatMap(({ question }) =>
           question.sourceAssessmentId && answers[question.id] ? [question.sourceAssessmentId] : []) : [];
         retrySave.current = () => { void sync(revision, sources); };
@@ -552,7 +556,7 @@ export function QuizEngine({
           </summary>
           <p className="text-sm text-[var(--muted)]">A–E wählt die Antwort. Bei K-prim wechselt der Buchstabe zwischen richtig, falsch und offen. Enter zeigt die Lösung oder führt weiter.</p>
           <div className="quiz-session-option-content">
-            <div className="quiz-mode-tabs atlas-quiz-mode-tabs" role="group" aria-label="Quizmodus">
+            {!onDailyFinish && <div className="quiz-mode-tabs atlas-quiz-mode-tabs" role="group" aria-label="Quizmodus">
               {(["training", "exam", "review"] as QuizMode[]).map((value) => (
                 <button
                   aria-pressed={mode === value}
@@ -564,7 +568,7 @@ export function QuizEngine({
                   {QUIZ_MODE_LABELS[value]}
                 </button>
               ))}
-            </div>
+            </div>}
             <div className="quiz-session-option-actions">
               <button
                 aria-pressed={stat?.priority === "high"}

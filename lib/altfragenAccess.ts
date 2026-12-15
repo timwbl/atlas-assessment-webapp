@@ -1,5 +1,6 @@
 "use client";
 
+import { currentPlan } from "./plusClient";
 import { getCurrentProfile, type CloudProfile } from "./cloudProgress";
 import { isAltfragenBlock } from "./altfragenBlock";
 import { ensureSession, isSupabaseConfigured, restRequest } from "./supabaseClient";
@@ -60,6 +61,9 @@ export function verifyAltfragenPassword(password: string): boolean {
 }
 
 export async function canAccessAltfragen(): Promise<boolean> {
+  const plan = currentPlan();
+  if (plan.mode==="free") return false;
+  if (plan.mode==="plus") return plan.approved;
   if (hasAltfragenPasswordAccess()) return true;
   if (!isSupabaseConfigured()) return false;
 

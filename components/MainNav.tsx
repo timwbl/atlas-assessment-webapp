@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { LockKeyhole } from "lucide-react";
 import { AtlasIcon } from "./AtlasIcon";
 
 const items = [
@@ -11,6 +12,8 @@ const items = [
 ] as const;
 
 type NavProps = {
+  free?: boolean;
+  locked?: boolean;
   isAltfragenContext: boolean;
   pathname: string;
 };
@@ -39,9 +42,13 @@ export function MainNav(props: NavProps) {
           >
             <AtlasIcon name={item.icon} />
             <span className="main-nav-label">{item.label}</span>
+            {props.locked && item.href==="/altfragen" && <LockKeyhole size={14} aria-label="Gesperrt" />}
           </Link>
         );
       })}
+      {props.free && <Link href="/abo" className="main-nav-item" title="ATLAS+">
+        <AtlasIcon name="spark"/><span className="main-nav-label">ATLAS+</span>
+      </Link>}
     </nav>
   );
 }

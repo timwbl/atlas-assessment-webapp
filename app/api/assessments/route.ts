@@ -1,3 +1,4 @@
+import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { NextResponse } from "next/server";
 import { loadAssessmentFiles, loadAssessmentSummaries } from "@/lib/serverAssessments";
 
@@ -10,7 +11,8 @@ export async function GET(request: Request) {
     : await loadAssessmentFiles();
 
   return NextResponse.json(
-    { assessments },
+    { assessments: request?.headers?.get("x-atlas-practice-only")==="1"
+      ? assessments.filter(row=>!row.assessment || !isAltfragenBlock(row.assessment.block)) : assessments },
     {
       headers: {
         // Legacy clients vary this response by ?summary=1. Do not let a CDN

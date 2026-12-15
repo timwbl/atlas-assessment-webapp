@@ -1,0 +1,11 @@
+.page { max-width:760px; }
+.page h1 { font-size:clamp(1.6rem,4vw,2.2rem);font-weight:700;line-height:1.2;letter-spacing:-.035em; }
+.page p,.card p,.card small { color:var(--atlas-secondary-text); line-height:1.5; }
+.page>p { margin:10px 0 22px; }
+.card { display:grid; gap:14px; border-radius:20px; border:1px solid var(--atlas-hairline); padding:clamp(16px,3vw,24px); margin-block:16px; background:var(--atlas-panel-strong); }
+.card h2 { display:flex; align-items:center; gap:10px; flex-wrap:wrap; font-weight:660; font-size:1.2rem; }
+.card small { font-size:.85rem; font-weight:500; }
+.card h2 small { margin-left:auto; }
+.lock { display:inline-block; vertical-align:middle; color:var(--atlas-secondary-text); flex:none; }
+.card button:disabled { opacity:.5; }
+.card > a { text-align:center; }

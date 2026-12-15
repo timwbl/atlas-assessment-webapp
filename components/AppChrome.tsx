@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
+import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
 import { AtlasBrand } from "./AtlasBrand";
 import { MainNav } from "./MainNav";
@@ -32,6 +33,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean | null>(null);
   const isAltfragenContext = useAltfragenRouteContext(pathname);
+  const plan = useAccessPlan(pathname);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
@@ -84,7 +86,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       <a className="atlas-skip-link" href="#top" onClick={skipToContent}>Zum Inhalt springen</a>
       {!isQuiz && (
         <>
-          <MainNav isAltfragenContext={isAltfragenContext} pathname={pathname} />
+          <MainNav free={plan.mode==="free"} locked={plan.mode==="free" || (plan.mode==="plus" && !plan.approved)} isAltfragenContext={isAltfragenContext} pathname={pathname} />
           <AppTopbar
             collapsed={sidebarCollapsed === true}
             isAltfragenContext={isAltfragenContext}
@@ -95,12 +97,12 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
         </>
       )}
       <div className="atlas-account-chrome">
-        <AtlasBrand />
+        <AtlasBrand plus={plan.mode === "plus"} />
         {!isQuiz && pathname !== "/abo" && <SupportAtlas />}
         <AccountMenu />
       </div>
       <StudyPrompts />
-      {children}
+      <AccessContent plan={plan}>{children}</AccessContent>
       {!isQuiz && (
         <footer className="atlas-footer">
           <span>ATLAS {APP_VERSION}</span>

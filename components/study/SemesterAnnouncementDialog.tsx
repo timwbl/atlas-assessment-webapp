@@ -21,12 +21,12 @@ export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
           </header>
 
           <div className={styles.price}>
-            <strong>CHF 5 pro Semester</strong>
+            <strong>ATLAS+ · CHF 5 pro Semester</strong>
             <span>Einmalzahlung ohne automatische Verlängerung</span>
           </div>
           <p className={styles.intro}>
-            Ab dem Frühjahrssemester wird der reguläre Zugang kostenpflichtig. Mit dem Beitrag finanzieren
-            wir die Server und die technische Infrastruktur und können neue Funktionen für ATLAS entwickeln.
+            Ab 1. Februar 2027 kannst du täglich eine Übung deiner Wahl und fünf Kurzrunden mit je fünf Fragen kostenlos lösen.
+            Mit ATLAS+ trainierst du unbegrenzt und unterstützt den Betrieb und die Weiterentwicklung von ATLAS.
           </p>
 
           {closeCircle && (
@@ -40,7 +40,7 @@ export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
           )}
 
           <ul className={styles.features}>
-            <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Altfragen.</strong> Detailliert aufbereitet und sorgfältig zusammengestellt.</span></li>
+            <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Altfragen.</strong> Für reguläre Konten sind ATLAS+ und eine persönliche Freigabe erforderlich.</span></li>
             <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Anki.</strong> Die neue Anki-Funktion ist ab dem Frühjahrssemester verfügbar.</span></li>
             <li><AtlasIcon name="check" size={16} aria-hidden /><span><strong>Übungsfragen.</strong> Alle Fragen werden redaktionell auf fachliche Korrektheit und Prüfungsrelevanz geprüft.</span></li>
           </ul>

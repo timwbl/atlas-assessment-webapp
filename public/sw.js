@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-mobile-v5-1";
+const CACHE_NAME = "atlas-mobile-v5-1-1";
 const APP_SHELL = [
   "/manifest.webmanifest",
   "/atlas-logo.svg"
@@ -41,7 +41,7 @@ self.addEventListener("fetch", (event) => {
   // when a previously opened page requests a chunk that no longer exists.
   if (url.pathname.startsWith("/_next/")) return;
 
-  if (url.pathname.startsWith("/api/assessments")) {
+  if (url.pathname === "/api/assessments/summaries") {
     event.respondWith(networkFirst(request));
     return;
   }

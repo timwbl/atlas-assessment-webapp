@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import { syncMemberSession, type MemberStatus } from "@/lib/memberSession";
+import { AtlasPlusMark } from "./AtlasPlusMark";
 import { Heart } from "lucide-react";
 import Image from "next/image";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import Link from "next/link";
 
-export function AtlasBrand({ inline = false }: { inline?: boolean }) {
+export function AtlasBrand({ inline = false, plus = false }: { inline?: boolean; plus?: boolean }) {
   const [member, setMember] = useState<MemberStatus | null>(null);
   useEffect(() => {
     let active = true;
@@ -33,7 +34,7 @@ export function AtlasBrand({ inline = false }: { inline?: boolean }) {
   }, []);
   return (
     <Link
-      aria-label="ATLAS Startseite"
+      aria-label={plus ? "ATLAS+ Startseite" : "ATLAS Startseite"}
       className={`atlas-brand${inline ? " atlas-brand--inline" : ""}`}
       href="/"
     >
@@ -46,7 +47,7 @@ export function AtlasBrand({ inline = false }: { inline?: boolean }) {
         unoptimized
         width={31}
       />
-      <span className="atlas-brand-copy"><span className="atlas-brand-word">ATLAS</span>
+      <span className="atlas-brand-copy"><span className="atlas-brand-word">{plus ? <AtlasPlusMark /> : "ATLAS"}</span>
         {member?.role === "admin" ? <span className="atlas-member-badge atlas-member-badge--admin">ADMIN</span>
           : member?.closeCircle && member.heartBadge ? (
             <span className="atlas-member-badge" role="img" aria-label="Close Circle"

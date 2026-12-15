@@ -9,10 +9,23 @@ export function billingMode(): BillingMode {
   return mode === "test" || mode === "live" ? mode : "off";
 }
 
+export const PLUS_START = Date.parse("2027-02-01T00:00:00+01:00");
+
+export function plusActive(now = Date.now()): boolean {
+  if (billingMode() === "test") return process.env.ATLAS_PLUS_PREVIEW === "true";
+  // No public live charge or quota before both the deadline and an explicitly released address.
+  return billingMode() === "live" && now >= PLUS_START && !!publicContactAddress() &&
+    process.env.ATLAS_PLUS_PAUSED !== "true" &&
+    process.env.ATLAS_BILLING_ORIGIN === "https://atlas-app.ch" &&
+    !!process.env.STRIPE_SEMESTER_PRICE_ID?.startsWith("price_") &&
+    !!process.env.STRIPE_SECRET_KEY?.match(/^(sk|rk)_live_/) &&
+    !!process.env.STRIPE_WEBHOOK_SECRET?.startsWith("whsec_") &&
+    !!(process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY);
+}
+
 export function semesterAccessRequired(): boolean {
-  const mode = billingMode();
-  return (mode === "test" || (mode === "live" && !!publicContactAddress())) &&
-    process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
+  return plusActive() ||
+    (billingMode() === "test" && process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true");
 }
 
 export function publicSemesterCheckoutAvailable(): boolean {
@@ -20,9 +33,7 @@ export function publicSemesterCheckoutAvailable(): boolean {
 }
 
 export function canUseSemesterCheckout(userId: string): boolean {
-  return publicSemesterCheckoutAvailable() || (
-    billingMode() === "live" && !!publicContactAddress() && userId === process.env.ATLAS_BILLING_PREVIEW_USER_ID?.trim()
-  );
+  return !!userId && publicSemesterCheckoutAvailable();
 }
 
 const schoolCalendar = new Intl.DateTimeFormat("en-GB", {

@@ -15,9 +15,10 @@ import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 
 type Props = {
   onUnlocked: () => void;
+  approvalOnly?:boolean;
 };
 
-export function AltfragenAccessPanel({ onUnlocked }: Props) {
+export function AltfragenAccessPanel({ onUnlocked, approvalOnly }: Props) {
   const [profile, setProfile] = useState<CloudProfile | null>(null);
   const [request, setRequest] = useState<AltfragenAccessRequest | null>(null);
   const [displayName, setDisplayName] = useState("");
@@ -83,7 +84,8 @@ export function AltfragenAccessPanel({ onUnlocked }: Props) {
       <div className="eyebrow">Geschützter Bereich</div>
       <h2 className="mt-2 text-3xl font-black">Altfragen</h2>
       <p className="mt-2 max-w-2xl text-[var(--muted)]">
-        Dieser Block ist nur mit freigegebenem Account oder Altfragen-Passwort verfügbar.
+        {approvalOnly ? "ATLAS+ ist aktiv. Für Altfragen brauchst du zusätzlich die persönliche Freigabe durch die Administration." :
+          "Dieser Block ist nur mit freigegebenem Account oder Altfragen-Passwort verfügbar."}
       </p>
 
       <div className="mt-5 grid gap-4 lg:grid-cols-2">
@@ -134,7 +136,7 @@ export function AltfragenAccessPanel({ onUnlocked }: Props) {
           )}
         </div>
 
-        <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4">
+        {!approvalOnly && <div className="rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4">
           <h3 className="font-black">Mit Passwort öffnen</h3>
           <p className="mt-2 text-sm text-[var(--muted)]">Für direkten Zugang ohne Account-Freigabe.</p>
           <div className="mt-4 grid gap-3">
@@ -153,7 +155,7 @@ export function AltfragenAccessPanel({ onUnlocked }: Props) {
               Passwort prüfen
             </button>
           </div>
-        </div>
+        </div>}
       </div>
 
       {message && <p className="mt-4 rounded-2xl border border-green-300 bg-green-500/10 p-3 text-sm text-green-700">{message}</p>}

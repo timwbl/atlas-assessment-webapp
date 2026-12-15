@@ -7,6 +7,17 @@ const root = path.resolve(__dirname, "..");
 const modules = new Map();
 let stored = null;
 const reports = new Map();
+const dailyRows = new Map();
+const dailyStore = {
+  getWithMetadata: async key => dailyRows.get(key) || null,
+  setJSON: async (key,data,guard)=>{
+    const old=dailyRows.get(key);
+    if (old ? old.etag!==guard.onlyIfMatch : !guard.onlyIfNew) return {modified:false};
+    dailyRows.set(key,{data,etag:String(Number(old?.etag || 0)+1)});
+    return {modified:true};
+  }
+};
+let isPaid=false;
 const reportStore = {
   list: async () => ({ blobs: [...reports.keys()].map((key) => ({ key })) }),
   get: async (key) => reports.get(key),
@@ -26,7 +37,7 @@ function load(file) {
   const localRequire = (name) => {
     if (name === "server-only") return {};
     if (name === "@netlify/blobs") return {
-      getStore: ({ name }) => name === "atlas-question-reports" ? reportStore : ({
+      getStore: ({ name }) => name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
         get: async (key) => key === "hs2026-mc1" ? stored : null,
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
@@ -51,13 +62,14 @@ async function main() {
     const url = new URL(input);
     const role = options.headers.Authorization.slice(7);
     assert.equal(url.hostname, "auth.fixture.invalid");
-    if (!["admin", "approved", "pending"].includes(role)) {
+    if (!["admin", "approved", "pending", "circle"].includes(role)) {
       return Response.json({}, { status: 401 });
     }
     if (url.pathname === "/auth/v1/user") return Response.json({ id: role });
     if (url.pathname === "/rest/v1/profiles") {
-      return Response.json([{ id: role, role: role === "admin" ? "admin" : "student" }]);
+      return Response.json([{ id: role, role: role === "admin" ? "admin" : "student", close_circle:role==="circle" }]);
     }
+    if (url.pathname === "/rest/v1/atlas_semester_orders")return Response.json(isPaid?[{status:"paid"}]:[]);
     assert.equal(url.pathname, "/rest/v1/altfragen_access_requests");
     return Response.json([{ status: role === "approved" ? "approved" : "pending" }]);
   };
@@ -119,6 +131,66 @@ async function main() {
     ...(body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }),
   });
   const params = { params: Promise.resolve({ id: catalogs[0].id }) };
+  {
+    const api=load("app/api/plus/route.ts");
+    const {localDay,quota}=load("lib/dailyRounds.ts");
+    const {randomUUID}=require("node:crypto");
+    const {loadAssessmentFiles}=load("lib/serverAssessments.ts");
+    const {blockIdForContent}=load("lib/studyProgram.ts");
+    const bank=(await loadAssessmentFiles()).map(row=>row.assessment).filter(Boolean);
+    const target=bank.find(a=>a.block==="Block 1" && a.questions.length>=5) ||
+      bank.find(a=>blockIdForContent(a)==="block1" && !a.block.includes("Altfragen") && a.questions.length>=5);
+    const selected=blockIdForContent(target);
+    process.env.ATLAS_BILLING_MODE="test";
+    process.env.ATLAS_PLUS_PREVIEW="true";
+    assert.equal((await api.GET(request())).status,401);
+    assert.equal((await (await api.GET(request("circle"))).json()).mode,"included");
+    assert.equal((await (await api.GET(request("admin"))).json()).mode,"included");
+    isPaid=true;
+    for (const role of ["pending","approved"]) {
+      assert.deepEqual(await (await api.GET(request(role))).json(),{mode:"plus",approved:role==="approved"});
+    }
+    isPaid=false;
+    const call=(kind,target,attempt=randomUUID(),user="approved")=>api.POST(request(user,{kind,target,attempt}));
+    const state=async()=> (await api.GET(request("approved"))).json();
+    assert.equal((await state()).mode,"free");
+    assert.equal((await call("practice",catalogs[0].id)).status,404);
+    const same=randomUUID();
+    const simultaneous=await Promise.all([call("practice",target.id,same),call("practice",target.id,same)]);
+    const a=await simultaneous[0].json(),b=await simultaneous[1].json();
+    assert.ok(a.id && a.id===b.id);
+    assert.equal((await call("practice",target.id)).status,409);
+    const opened=await (await call("open",a.id)).json();
+    assert.equal(opened.assessment.questions.length,target.questions.length);
+    assert.equal((await call("open",a.id,randomUUID(),"pending")).status,404);
+    const burst=await Promise.all(Array.from({length:7},()=>call("short",selected)));
+    assert.equal(burst.filter(row=>row.status===200).length,5);
+    assert.equal(burst.filter(row=>row.status===409).length,2);
+    const day=await state();
+    assert.equal(day.rounds.length,6);
+    assert.ok(!JSON.stringify(day).includes("refs"));
+    const visited=new Set();
+    for(const round of day.rounds.filter(r=>r.kind==="short")) {
+      const {assessment}=await (await call("open",round.id)).json();
+      assert.equal(assessment.questions.length,5);
+      for(const q of assessment.questions) {
+        assert.ok(!visited.has(q.id));
+        visited.add(q.id);
+        const src=bank.find(x=>x.id===q.sourceAssessmentId);
+        assert.equal(blockIdForContent(src),selected);
+        assert.ok(!src.block.includes("Altfragen"));
+      }
+      assert.equal((await call("finish",round.id)).status,200);
+      assert.equal((await call("open",round.id)).status,409);
+    }
+    assert.equal((await call("short",selected)).status,409);
+    assert.equal(localDay(Date.parse("2027-01-31T23:00:00Z")),"2027-02-01");
+    assert.equal(localDay(Date.parse("2027-05-31T22:00:00Z")),"2027-06-01");
+    assert.equal((await quota("approved",undefined,Date.now()+86400000)).grants.length,0);
+    delete process.env.ATLAS_PLUS_PREVIEW;
+    delete process.env.ATLAS_BILLING_MODE;
+    console.log("ATLAS+ daily quota, retries, concurrency, account isolation, Close Circle and source mapping passed.");
+  }
 
   assert.equal((await list.GET(request())).status, 401);
   assert.equal((await list.GET(request("pending"))).status, 403);

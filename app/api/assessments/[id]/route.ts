@@ -1,3 +1,4 @@
+import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { NextResponse } from "next/server";
 import { loadServerAssessmentById } from "@/lib/serverAssessments";
 import { loadExamPool } from "@/lib/serverExamPool";
@@ -44,6 +45,10 @@ export async function GET(
 
   const assessment = await loadServerAssessmentById(id);
 
+  if (assessment && request.headers.get("x-atlas-practice-only")==="1" && isAltfragenBlock(assessment.block)) {
+    return NextResponse.json({error:"Die persönliche Freigabe fehlt."},{status:403,headers:{"Cache-Control":"private, no-store"}});
+  }
+
   if (!assessment) {
     return NextResponse.json(
       { error: "Assessment nicht gefunden." },
@@ -55,7 +60,7 @@ export async function GET(
     { assessment },
     {
       headers: {
-        "Cache-Control": "public, max-age=0, s-maxage=300, stale-while-revalidate=86400"
+        "Cache-Control": "private, no-store"
       }
     }
   );

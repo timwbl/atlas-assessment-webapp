@@ -1,0 +1,45 @@
+.lockup, .reveal {
+  display: inline-block;
+  vertical-align: baseline;
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.word { display: inline-block; }
+
+.sign {
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  margin-inline-start: .12em;
+  vertical-align: .015em;
+  color: var(--atlas-blue, #0a84ff);
+  overflow: visible;
+}
+.crossbar, .stem { transform-box: fill-box; }
+
+/* A short ink reveal in the header. The full word is revealed only on the offer. */
+.lockup .crossbar, .lockup .stem, .reveal .crossbar, .reveal .stem, .reveal .word {
+  animation: writeAcross var(--atlas-motion-medium) var(--atlas-press-ease) backwards;
+}
+.lockup .stem, .reveal .stem {
+  animation-name: writeDown;
+  animation-delay: 60ms;
+}
+.reveal .crossbar { animation-delay: var(--atlas-motion-fast); }
+.reveal .stem { animation-delay: var(--atlas-motion-medium); }
+@keyframes writeAcross {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes writeDown {
+  from { clip-path: inset(0 0 100%); }
+  to { clip-path: inset(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lockup .crossbar, .lockup .stem, .reveal .crossbar, .reveal .stem, .reveal .word {
+    animation: appear var(--atlas-motion-fast) var(--atlas-press-ease);
+  }
+}
+@keyframes appear { from { opacity: 0; } }

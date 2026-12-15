@@ -36,6 +36,7 @@ type Props = {
   rows: QuizResultRow[];
   attempt: QuizAttempt;
   onRepeatWrong: () => void;
+  daily?: boolean;
   onRestart: () => void;
 };
 
@@ -45,7 +46,7 @@ type ReviewFilter = ReviewStatus | "all" | "practice";
 const states = Object.keys(statusNames) as ReviewStatus[];
 const pageSize = 20;
 
-export function ResultsPage({ saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ daily, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -115,14 +116,14 @@ export function ResultsPage({ saveWarning, syncIndicator, history, random, asses
         </div>
         {syncIndicator}
         <div className="result-buttons">
-          {practiceCount > 0 && (
+          {!daily && practiceCount > 0 && (
             <button className="btn-primary" type="button" onClick={onRepeatWrong}>
               {practiceCount} {practiceCount === 1 ? "Frage" : "Fragen"} wiederholen
             </button>
           )}
-          <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
+          {daily ? <Link className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
             {random ? "Neue Zufallsrunde" : "Erneut starten"}
-          </button>
+          </button>}
           <Link className="btn-secondary" href={altfragen ? examSelection(assessment) : "/assessments"}>
             {altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
           </Link>
@@ -185,8 +186,8 @@ export function ResultsPage({ saveWarning, syncIndicator, history, random, asses
           </nav>
         )}
       </section>
-      <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>
-      {!pool && <AssessmentReviewPrompt assessment={assessment} />}
+      {!daily && <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>}
+      {!daily && !pool && <AssessmentReviewPrompt assessment={assessment} />}
     </main>
   );
 }
@@ -222,8 +223,8 @@ function ReviewQuestion({ visits, assessment, number, row, status }: {
               ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
               : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
-          <div className="px-5"><ReportQuestion assessmentId={examPool(assessment.id) ? question.sourceAssessmentId! : assessment.id}
-            questionId={examPool(assessment.id) ? question.sourceQuestionId! : question.id} /></div>
+          <div className="px-5"><ReportQuestion assessmentId={(assessment.id.startsWith("atlas_day_") || examPool(assessment.id)) ? question.sourceAssessmentId! : assessment.id}
+            questionId={(assessment.id.startsWith("atlas_day_") || examPool(assessment.id)) ? question.sourceQuestionId! : question.id} /></div>
           <EkpHistory question={question} visits={visits} />
           <QuestionExplanationPanel answer={row.answer}
             objective={assessment.learningObjectives.find((item) => item.id === question.learningObjectiveId)?.text}

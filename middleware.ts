@@ -1,6 +1,6 @@
 import { getSemesterAccess } from "./lib/semesterAccess";
-import { requiresSemesterAccess, semesterAccessRequired } from "./lib/semesterBilling";
-import { authenticateRequest } from "./lib/serverAuth";
+import { plusActive, requiresSemesterAccess, semesterAccessRequired } from "./lib/semesterBilling";
+import { authenticateRequest, canAccessAltfragen } from "./lib/serverAuth";
 import { hasPriorityAccess, MEMBER_SESSION_COOKIE } from "./lib/memberAccess";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -54,11 +54,30 @@ async function semesterAccessResponse(request: NextRequest): Promise<NextRespons
   if (!semesterAccessRequired() || !requiresSemesterAccess(pathname)) return NextResponse.next();
 
   const headers = { "Cache-Control": "private, no-store" };
+  const daily = plusActive();
+  if (daily) {
+    // Navigation, login, settings and the catalogue index stay open. Only the dedicated
+    // daily-round route returns questions to free accounts.
+    const raw = pathname.startsWith("/assessments/") && pathname.toLowerCase().endsWith(".json");
+    if ((!pathname.startsWith("/api/") && !raw) || pathname === "/api/assessments/summaries" ||
+        pathname === "/api/assessments/counts") return NextResponse.next();
+  }
   const token = request.cookies.get(MEMBER_SESSION_COOKIE)?.value;
   const authorization = request.headers.get("authorization") || (token ? `Bearer ${token}` : "");
   try {
     const auth = await authenticateRequest(new Request(request.url, { headers: { Authorization: authorization } }));
-    if (auth && await getSemesterAccess(auth) !== "payment_required") return NextResponse.next({ headers });
+    if (auth && await getSemesterAccess(auth) !== "payment_required") {
+      if (!daily || hasPriorityAccess(auth.profile)) return NextResponse.next({headers});
+      // The application form must work before a personal approval exists.
+      if (pathname === "/api/altfragen/requests" && request.method === "POST")
+        return NextResponse.next({headers});
+      const approved = await canAccessAltfragen(auth);
+      if ((pathname.startsWith("/api/altfragen") || pathname.startsWith("/assessments/")) && !approved)
+        return NextResponse.json({error:"Deine persönliche Altfragen-Freigabe fehlt."},{status:403,headers});
+      const forwarded = new Headers(request.headers);
+      forwarded.set("x-atlas-practice-only",approved ? "0" : "1");
+      return NextResponse.next({headers, request:{headers:forwarded}});
+    }
   } catch {
     return new NextResponse("Der ATLAS-Zugang kann gerade nicht geprüft werden.", { status: 503, headers });
   }

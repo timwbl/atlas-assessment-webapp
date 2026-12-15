@@ -31,6 +31,8 @@ export default function TermsPage() {
       {
         id: "semesterzugang", title: "Semesterzugang und Gesamtpreis",
         body: [
+          "ATLAS+ ist frühestens ab dem 1. Februar 2027 verfügbar. Ab der Umstellung steht regulären Konten ohne ATLAS+ täglich eine frei gewählte Übungsrunde sowie fünf Kurzrunden mit je fünf zufälligen Fragen aus einem gewählten Block zur Verfügung. Der Start zählt. Eine offene Runde kann am selben Schweizer Kalendertag fortgesetzt werden. Ungenutzte Runden verfallen um Mitternacht.",
+          "ATLAS+ ermöglicht unbegrenzte Übungsrunden, Prüfungsmodus und gezielte Wiederholungen. Altfragen erfordern zusätzlich eine persönliche Freigabe. Konten mit gesondertem kostenlosem Zugang behalten ihre bisherigen Berechtigungen.",
           "Die folgenden Kaufbedingungen gelten nur, wenn ATLAS dir einen kostenpflichtigen Zugang anbietet und du ihn kaufst. Eine Ankündigung oder ein Wechsel deines Lernsemesters löst keine Bestellung aus.",
           "Der Gesamtpreis beträgt einmalig CHF 5.00 für den angezeigten Zeitraum, einschliesslich allfälliger Steuern und obligatorischer Zuschläge. Du erhältst ab bestätigter Zahlung Zugang zu den für dein Konto verfügbaren Lernfunktionen. Der Kauf erteilt keine zusätzliche Altfragen-Freigabe. Prüfe vor dem Kauf, ob die gewünschten Inhalte verfügbar sind.",
           "Massgebend ist das im Bestellfenster angezeigte Kalendersemester, unabhängig von deinem Lernfilter. Bei einem späteren Kauf bleiben Preis und Enddatum gleich. Der Zugang endet automatisch. Es gibt kein Abo und keine automatische Abbuchung für das nächste Semester."

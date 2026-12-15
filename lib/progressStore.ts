@@ -298,7 +298,7 @@ export function recordAttempt(
   }
   const progress = editable(assessment.id);
   const visits = historyFromAttempt(attempt);
-  const mixed = !!examPool(assessment.id);
+  const mixed = !!examPool(assessment.id) || assessment.id.startsWith("atlas_day_");
   const sourceVisits: Record<string, QuestionHistory> = {};
   for (const row of rows) {
     const { id, sourceAssessmentId, sourceQuestionId } = row.question;

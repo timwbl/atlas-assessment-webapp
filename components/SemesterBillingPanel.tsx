@@ -3,6 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { AtlasPlusMark } from "./AtlasPlusMark";
+import { quotasChanged } from "@/lib/plusClient";
 import { AtlasIcon } from "@/components/AtlasIcon";
 import { CONTACT_EMAIL, PROVIDER, TERMS_VERSION } from "@/lib/legal";
 import { formatSemesterEnd, type checkoutOffer } from "@/lib/semesterBilling";
@@ -64,6 +66,7 @@ export function SemesterBillingPanel() {
         const status = await billingRequest("status") as BillingStatus;
         setBilling(status);
         if (status.access !== "payment_required") {
+          if (status.access === "paid") window.dispatchEvent(new Event(quotasChanged));
           setMessage("");
           return;
         }
@@ -103,9 +106,9 @@ export function SemesterBillingPanel() {
       <section className={`account-gate-card ${styles.card}`} aria-labelledby="semester-title" aria-busy={busy}>
         <div className={styles.brand}>
           <Image src="/icons/atlas-192.png" alt="" width={42} height={42} priority />
-          <span>ATLAS</span>
+          <AtlasPlusMark reveal />
         </div>
-        <h1 id="semester-title">Semesterzugang</h1>
+        <h1 id="semester-title">ATLAS+ · Semesterzugang</h1>
         {billing?.test && <p className={styles.testMode}>Testmodus · Keine Abbuchung</p>}
         {needsPayment && (
           <>
@@ -122,7 +125,7 @@ export function SemesterBillingPanel() {
             <div className={styles.review}>
               <p>{PROVIDER}{billing.contactAddress && ` · ${billing.contactAddress}`}<br/>
                 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
-              <p>Keine automatische Verlängerung. Altfragen und geschützte Selbsttests erfordern eine separate Freigabe.</p>
+              <p>Unbegrenzte Übungen, Prüfungsmodus und gezielte Wiederholungen. Keine automatische Verlängerung. Altfragen und geschützte Selbsttests erfordern eine separate Freigabe.</p>
               <p>{billing.receiptEmail ? <>Zugang und Beleg für <strong>{billing.receiptEmail}</strong>. Bei falschen Angaben bitte abbrechen und das Konto prüfen.</> : "Bestätige zuerst deine Konto-E-Mail-Adresse."}</p>
               <p>Du kannst deine Zahlungsangaben bei Stripe korrigieren. Erst dort bestätigst du die kostenpflichtige Bestellung.{" "}
                 <a href="/datenschutz#zahlungen" target="_blank" rel="noopener noreferrer">Datenschutz bei Zahlungen</a></p>

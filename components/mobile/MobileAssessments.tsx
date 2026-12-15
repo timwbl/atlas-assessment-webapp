@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { currentPlan } from "@/lib/plusClient";
+import { LockKeyhole } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
 import { AssessmentCard } from "@/components/AssessmentCard";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
@@ -81,7 +83,7 @@ export function MobileAssessments() {
       <header className="mobile-action-header"><h1>Übungen</h1></header>
       <nav className="mobile-library-tabs" aria-label="Fragenbereiche">
         <Link aria-current="page" className="is-active" href="/assessments">Übungen</Link>
-        <Link href="/altfragen">Altfragen</Link>
+        <Link href="/altfragen">Altfragen {currentPlan().mode==="free" && <LockKeyhole size={14} aria-label="Gesperrt"/>}</Link>
       </nav>
 
       <div className="mobile-exercise-filters">

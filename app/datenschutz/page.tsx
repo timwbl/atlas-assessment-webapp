@@ -23,6 +23,7 @@ export default function PrivacyPage() {
         id: "lernen", title: "Antworten und Lernempfehlungen",
         body: [
           "ATLAS speichert für Übungen, Altfragen und Selbsttests unter anderem den Katalog, Fragen, Antworten, Markierungen, ausgeschlossene Optionen, Selbsteinschätzungen, Bearbeitungszeiten, Zwischenstände und Ergebnisse. Auch in Zufallsrunden werden Antworten der einzelnen Frage zugeordnet. So kannst du Versuche vergleichen und auf einem anderen Gerät weiterlernen.",
+          "Sobald die täglichen Gratisrunden gelten, speichert ATLAS für die kontoweite Zählung eine aus deiner Kontokennung berechnete Kennung, den Schweizer Kalendertag, die gewählten Kataloge und Blöcke, Fragenkennungen sowie Start- und Abschlussstatus in Netlify Blobs in Deutschland. Das Tageskontingent wird beim nächsten Rundenstart an einem neuen Tag ersetzt. Der separate Lernverlauf bleibt im Konto.",
           "Aus deinen Antworten und den Zeitabständen leitet ATLAS ab, welche Fragen du wiederholen solltest. Der Lernindikator gewichtet den Anteil gefestigter Fragen mit 50 %, die Trefferquote der letzten bis zu 100 Antworten mit 30 % und die der auswertbaren Erstversuche mit 20 %. Er erscheint erst bei genügend Daten.",
           "Die Empfehlungen entscheiden weder über deinen Zugang noch über eine Prüfungszulassung. ATLAS übermittelt deine Ergebnisse nicht zur Benotung an die Universität."
         ]

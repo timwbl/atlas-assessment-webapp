@@ -8,6 +8,7 @@ import type {
 import { validateAssessment } from "./assessmentValidator";
 import { normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
 import { isProtectedAltfragenCatalog } from "./altfragenCatalog";
+import { currentPlan } from "./plusClient";
 import { ensureSession } from "./supabaseClient";
 import {
   readCachedAssessment,
@@ -28,6 +29,9 @@ export type ActiveAssessmentLoadResult = {
 };
 
 export async function loadAssessments(): Promise<LoadedAssessment[]> {
+  const mode=currentPlan().mode;
+  if (mode==="free") return [];
+  if (mode==="plus") return requestAssessmentList();
   fullListRequest ||= requestAssessmentList();
   return fullListRequest;
 }
@@ -53,6 +57,7 @@ async function requestAssessmentList(): Promise<LoadedAssessment[]> {
     void writeCachedAssessments(assessments);
     return assessments;
   } catch (error) {
+    if (currentPlan().mode==="plus" || currentPlan().mode==="free") throw error;
     const cached = normalizeLoadedAssessments(await readCachedAssessments());
     if (cached.some((item) => item.assessment)) return cached;
 
@@ -112,7 +117,8 @@ export async function loadActiveAssessmentsWithDiagnostics(): Promise<ActiveAsse
 }
 
 export async function loadAssessmentById(id: string): Promise<Assessment | null> {
-  if (isProtectedAltfragenCatalog(id)) return requestProtectedAssessment(id);
+  if (currentPlan().mode==="free") return null;
+  if (isProtectedAltfragenCatalog(id) || currentPlan().mode==="plus") return requestProtectedAssessment(id);
   const existing = assessmentRequests.get(id);
   if (existing) return existing;
 

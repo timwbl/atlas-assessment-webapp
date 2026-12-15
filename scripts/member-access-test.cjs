@@ -81,10 +81,21 @@ function load(path, mocks = {}, globals = {}) {
   assert.equal(billing.canUseSemesterCheckout('preview'), false);
   assert.equal(billing.semesterAccessRequired(), false);
   billingEnv.ATLAS_PUBLIC_CONTACT_ADDRESS = 'Testadresse';
-  assert.equal(billing.semesterAccessRequired(), true);
+  assert.equal(billing.plusActive(billing.PLUS_START), false);
+  Object.assign(billingEnv, {
+    STRIPE_SECRET_KEY:'rk_live_fixture', STRIPE_WEBHOOK_SECRET:'whsec_fixture',
+    ATLAS_BILLING_ORIGIN:'https://atlas-app.ch',STRIPE_SEMESTER_PRICE_ID:'price_fixture',SUPABASE_SECRET_KEY:'test'
+  });
+  assert.equal(billing.plusActive(Date.parse('2027-01-31T22:59:59Z')),false);
+  assert.equal(billing.plusActive(Date.parse('2027-01-31T23:00:00Z')),true);
+  billingEnv.ATLAS_PUBLIC_CONTACT_ADDRESS = '';
+  assert.equal(billing.plusActive(billing.PLUS_START+1),false);
+  billingEnv.ATLAS_PUBLIC_CONTACT_ADDRESS = 'Testadresse';
+  billingEnv.ATLAS_PLUS_PAUSED='true';
+  assert.equal(billing.plusActive(billing.PLUS_START+1),false);
   billingEnv.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL = 'false';
-  assert.equal(billing.canUseSemesterCheckout('preview'), true);
-  assert.match((await post()).headers.get('set-cookie'), /Max-Age=3600/i);
+  assert.equal(billing.canUseSemesterCheckout('preview'), false);
+  assert.match((await post()).headers.get('set-cookie'), /Max-Age=0/i);
   auth.profile.close_circle = true;
   const response = await post();
   assert.equal((await response.json()).priority, true);
