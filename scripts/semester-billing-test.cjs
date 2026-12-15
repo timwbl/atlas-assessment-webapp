@@ -20,6 +20,7 @@ function load(path, modules = {}, globals = {}) {
 
 async function main() {
   const legal = load("lib/legal.ts");
+  assert.equal(legal.CONTACT_EMAIL, "support@atlas-app.ch");
   const calendar = load("lib/semesterBilling.ts", { "./legal": legal });
   const semesters = [
     ["2027-01-31T22:59:59Z", "HS2026", ["HS2026"]],
@@ -123,6 +124,7 @@ async function main() {
         stripePosts += 1;
         assert.equal(init.body.get("payment_intent_data[receipt_email]"), auth.user.email);
         assert.equal(init.body.get("customer_email"), auth.user.email);
+        assert.ok(init.body.get("payment_intent_data[description]").endsWith(legal.CONTACT_EMAIL));
         assert.equal(init.body.get("metadata[atlas_terms_version]"), legal.TERMS_VERSION);
         assert.equal(init.body.get("payment_intent_data[metadata][atlas_terms_version]"), legal.TERMS_VERSION);
         assert.equal(init.body.get("line_items[0][price_data][unit_amount]"), "500");
@@ -247,6 +249,7 @@ async function main() {
     assert.match(url,/^https:\/\/api.stripe.com\/v1\/checkout\/sessions/);
     if(init.body){
       assert.equal(init.body.get("payment_intent_data[receipt_email]"),auth.user.email);
+      assert.ok(init.body.get("payment_intent_data[description]").endsWith(legal.CONTACT_EMAIL));
       assert.equal(init.body.get("line_items[0][price_data][unit_amount]"),"375");
       assert.equal(init.body.get("mode"),"payment");
       assert.equal(init.body.get("metadata[atlas_purpose]"),"atlas_support");

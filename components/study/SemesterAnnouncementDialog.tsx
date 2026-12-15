@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { CONTACT_EMAIL } from "@/lib/legal";
 import { AtlasIcon } from "@/components/AtlasIcon";
 import { AtlasDialog } from "@/components/ui/AtlasDialog";
 import styles from "./SemesterAnnouncementDialog.module.css";
@@ -46,7 +47,7 @@ export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
           </ul>
 
           <footer className={styles.footer}>
-            <p>Bei Fragen kannst du dich jederzeit an den <a href="mailto:tim.nick.weibel@icloud.com?subject=ATLAS%20Support">ATLAS-Support</a> wenden.</p>
+            <p>Bei Fragen kannst du dich jederzeit an den <a href={`mailto:${CONTACT_EMAIL}?subject=ATLAS%20Support`}>ATLAS-Support</a> wenden.</p>
             <button className="btn-primary" onClick={dismiss} type="button">Verstanden</button>
           </footer>
         </>

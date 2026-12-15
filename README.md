@@ -85,8 +85,8 @@ Neue Altfragen-Anfragen werden nach erfolgreichem Speichern serverseitig per Res
 
 ```text
 ATLAS_ADMIN_EMAIL=deine-private-admin-adresse@example.com
-ATLAS_APP_URL=https://atlas-mc-fragen.netlify.app
-ATLAS_EMAIL_FROM=ATLAS <noreply@deine-verifizierte-domain.ch>
+ATLAS_APP_URL=https://atlas-app.ch
+ATLAS_EMAIL_FROM="ATLAS <support@atlas-app.ch>"
 RESEND_API_KEY=re_...
 ```
 
@@ -95,17 +95,19 @@ RESEND_API_KEY=re_...
 Alternativ kann ATLAS direkt über iCloud Mail versenden. Sobald `SMTP_HOST`, `SMTP_USER` und `SMTP_PASSWORD` gesetzt sind, hat SMTP Vorrang vor Resend:
 
 ```text
-ATLAS_ADMIN_EMAIL=tim.nick.weibel@icloud.com
-ATLAS_APP_URL=https://atlas-mc-fragen.netlify.app
+ATLAS_ADMIN_EMAIL=deine-private-admin-adresse@example.com
+ATLAS_APP_URL=https://atlas-app.ch
 SMTP_HOST=smtp.mail.me.com
 SMTP_PORT=587
 SMTP_SECURE=false
-SMTP_USER=tim.nick.weibel@icloud.com
+SMTP_USER=dein-icloud-login@example.com
 SMTP_PASSWORD=dein-apple-app-spezifisches-passwort
-SMTP_FROM=ATLAS <tim.nick.weibel@icloud.com>
+SMTP_FROM="ATLAS <support@atlas-app.ch>"
 ```
 
-Für `SMTP_PASSWORD` wird ein Apple-App-spezifisches Passwort verwendet, niemals das normale Apple-Account-Passwort.
+`SMTP_USER` dient der Anmeldung bei iCloud. `SMTP_FROM` ist die verifizierte öffentliche Absenderadresse. `ATLAS_ADMIN_EMAIL` bestimmt, wer interne Benachrichtigungen erhält. Für `SMTP_PASSWORD` wird ein Apple-App-spezifisches Passwort verwendet.
+
+Supabase Auth versendet Kontobestätigungen und Passwort-Resets separat. In `Authentication > Emails > SMTP Settings` den Absender `ATLAS` mit `support@atlas-app.ch` verwenden.
 
 ## User-Bewertungen
 

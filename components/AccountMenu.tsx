@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { CONTACT_EMAIL } from "@/lib/legal";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useLayoutEffect, useRef, useState, type MouseEventHandler } from "react";
@@ -317,7 +318,7 @@ export function AccountMenu() {
           icon="mail"
           label="Kontaktiere uns"
           onClick={() => {
-            window.location.href = "mailto:tim.nick.weibel@icloud.com?subject=ATLAS%20Feedback";
+            window.location.href = `mailto:${CONTACT_EMAIL}?subject=ATLAS%20Feedback`;
           }}
         />
         <AccountMenuItem

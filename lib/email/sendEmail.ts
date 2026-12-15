@@ -1,4 +1,7 @@
 import nodemailer from "nodemailer";
+import { CONTACT_EMAIL } from "../legal";
+
+const defaultSender = `ATLAS <${CONTACT_EMAIL}>`;
 
 export type EmailMessage = {
   to: string;
@@ -103,7 +106,7 @@ function smtpConfig(): SmtpConfig | null {
     : port === 465;
   const from = process.env.SMTP_FROM?.trim()
     || process.env.ATLAS_EMAIL_FROM?.trim()
-    || user;
+    || defaultSender;
   return { host, port, secure, user, password, from };
 }
 
@@ -111,9 +114,8 @@ function resendConfig(): { apiKey: string; from: string } {
   const apiKey = process.env.RESEND_API_KEY?.trim() || "";
   const from = process.env.ATLAS_EMAIL_FROM?.trim()
     || process.env.SMTP_FROM?.trim()
-    || "";
+    || defaultSender;
   if (!apiKey) throw new Error("RESEND_API_KEY ist nicht konfiguriert.");
-  if (!from) throw new Error("ATLAS_EMAIL_FROM ist nicht konfiguriert.");
   return { apiKey, from };
 }
 
