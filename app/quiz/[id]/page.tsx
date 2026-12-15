@@ -6,12 +6,12 @@ export default async function QuizPage({
   searchParams
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ mode?: string; resume?: string; quick?: string; limit?: string }>;
+  searchParams: Promise<{ mode?: string; resume?: string; quick?: string; question?: string; limit?: string }>;
 }) {
   const { id } = await params;
-  const { mode, resume, quick, limit } = await searchParams;
+  const { mode, resume, quick, limit, question } = await searchParams;
   const parsedMode: QuizMode = mode === "exam" || mode === "review" ? mode : "training";
-  const parsedQuick: QuickTrainingType = quick === "wrong" || quick === "marked" || quick === "random"
+  const parsedQuick: QuickTrainingType = quick === "wrong" || quick === "marked" || quick === "random" || quick === "adaptive" || quick === "unseen" || quick === "weak" || quick === "single"
     ? quick
     : "";
   const parsedLimit = Math.max(0, Math.min(80, Number(limit) || 0));
@@ -21,6 +21,7 @@ export default async function QuizPage({
       id={id}
       limit={parsedLimit}
       mode={parsedMode}
+      single={typeof question === "string" ? question : undefined}
       quick={parsedQuick}
       resume={resume === "1"}
     />

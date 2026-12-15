@@ -172,6 +172,20 @@ async function main() {
   const login = (id) => local.set("atlas-supabase-session-v1", JSON.stringify({ access_token: "fixture", user: { id } }));
   login("one");
   const progress = load("lib/progressStore.ts");
+  const {chooseRound} = load("lib/training.ts");
+  const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2,
+    lastAnsweredAt: n>=20 && n<30 ? "2020-01-01" : "2030-01-01", lastCorrect:n<10 || n>=20,
+    confidence: n===10 ? "sure" : n>=40 ? "guess" : undefined }));
+  for(let run=0;run<100;run++) {
+    const draw = chooseRound(sample,q=>q,"adaptive",20,Date.parse("2026-01-01"));
+    assert.equal(new Set(draw).size,20);
+    assert.deepEqual([0,1,2,3].map(i=>draw.filter(q=>Math.floor(q.n/10)===i).length),[8,6,4,2]);
+    assert.ok(draw.includes(sample[10]));
+  }
+  assert.equal(chooseRound(sample,q=>q,"unseen").length,10);
+  assert.equal(chooseRound(sample,q=>q,"weak").length,20);
+  assert.equal(chooseRound(sample.slice(0,7),q=>q,"adaptive").length,7);
+  assert.equal(chooseRound(sample,()=>undefined,"adaptive").length,20);
   for (const [year, exam] of [["year1","eMC1"], ["year1","eMC2"], ["year1","eMC3"], ["year1","eMC4"], ["year2","eMC1"]]) {
     const id = examPoolId(year, exam);
     const args = { params: Promise.resolve({ id }) };
@@ -204,7 +218,15 @@ async function main() {
     const rows = buildResultRows(questions, { [q.id]: wrong });
     const result = rows.map(toStoredQuestionResult);
     const attempt = { id, assessmentId: id, completedAt: new Date().toISOString(), score: 0, questionResults: result };
+    result.find(r=>r.questionId===q.id).confidence="sure";
     const recorded = progress.recordAttempt(assessment, attempt, rows);
+    assert.equal(recorded.questionHistory[q.id][0].confidence,"sure");
+    assert.equal(progress.getProgress(q.sourceAssessmentId).questionStats[q.sourceQuestionId].confidence,"sure");
+    const regular = {id:"practice_"+year+exam,block:"Block 1"};
+    progress.saveActiveQuizSession(regular.id,{assessmentId:regular.id,mode:"training",lastOpenedAt:attempt.completedAt});
+    const single = progress.recordAttempt(regular,attempt,rows,true);
+    assert.equal(single.activeSession.mode,"training");
+    assert.equal(single.questionHistory[q.id][0].confidence,"sure");
     const source = progress.getProgress(q.sourceAssessmentId);
     assert.equal(source.questionStats[q.sourceQuestionId].seen, 1);
     assert.equal(source.attempts.length, 0);
@@ -216,6 +238,7 @@ async function main() {
     assert.equal(progress.mergeProgress(source, source).questionHistory[q.sourceQuestionId].length, 1);
     login("two");
     assert.equal(progress.getProgress(id).attempts.length, 0);
+    assert.equal(progress.getProgress(regular.id).attempts.length,0);
     assert.equal(progress.getProgress(q.sourceAssessmentId).questionHistory, undefined);
     login("one");
   }

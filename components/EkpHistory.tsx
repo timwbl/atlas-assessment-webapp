@@ -1,3 +1,4 @@
+import { confidenceLabels } from "@/lib/training";
 import { useState } from "react";
 import { stableOptionId } from "@/lib/score";
 import type { Assessment, AssessmentQuestion, QuestionHistory, QuestionVisit } from "@/lib/types";
@@ -21,7 +22,7 @@ export function EkpHistory({ question, visits }: { question: AssessmentQuestion;
             <div className="font-semibold">
               <time dateTime={item.completedAt}>{new Date(item.completedAt).toLocaleString("de-CH", {
                 dateStyle: "short", timeStyle: "short"
-              })}</time> · {labels[item.status]}
+              })}</time> · {labels[item.status]}{item.confidence && ` · ${confidenceLabels[item.confidence]}`}
               {item.correctStatements !== undefined && ` · ${item.correctStatements}/${question.options.length} Aussagen`}
             </div>
             {question.type === "A"

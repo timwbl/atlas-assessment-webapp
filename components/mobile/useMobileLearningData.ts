@@ -104,7 +104,7 @@ function deriveLearningData(
 
   assessments.forEach((assessment) => {
     const stats = Object.values(progress[assessment.id]?.questionStats || {});
-    const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false || stat.wrong > stat.correct).length;
+    const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false).length;
     const assessmentMarked = stats.filter((stat) => stat.markedForReview).length;
     wrongCount += assessmentWrong;
     markedCount += assessmentMarked;

@@ -11,7 +11,7 @@ export type BloomLevel =
   | "clinical_reasoning";
 export type QuestionReviewStatus = "draft" | "needs_review" | "reviewed" | "verified";
 export type FastQuizMode = "pulse" | "weakness" | "readiness";
-export type QuestionConfidence = "sure" | "unsure";
+export type QuestionConfidence = "sure" | "unsure" | "guess";
 export type QuestionMistakeType =
   | "knowledge_gap"
   | "conceptual_error"
@@ -130,11 +130,12 @@ export type UserAnswer = {
 };
 
 export type QuizMode = "training" | "exam" | "review";
-export type QuickTrainingType = "wrong" | "marked" | "random" | "";
+export type QuickTrainingType = "wrong" | "marked" | "random" | "adaptive" | "unseen" | "weak" | "single" | "";
 export type AnswerStatus = "correct" | "partial" | "incorrect";
 export type AnalysisPriority = "high" | "medium" | "low";
 
 export type StoredQuestionResult = {
+  confidence?: QuestionConfidence;
   questionId: string;
   answer: UserAnswer;
   optionOrder: string[];
@@ -173,6 +174,7 @@ export type QuestionStat = {
   correct: number;
   wrong: number;
   lastCorrect: boolean | null;
+  firstCorrect?: boolean;
   markedForReview: boolean;
   priority: "normal" | "high";
   lastAnsweredAt?: string;
@@ -234,7 +236,7 @@ export type BlockReadinessResult = {
   createdAt: string;
 };
 
-export type QuestionVisit = Pick<StoredQuestionResult, "answer" | "status" | "points" | "correctStatements"> & {
+export type QuestionVisit = Pick<StoredQuestionResult, "answer" | "status" | "points" | "correctStatements" | "confidence"> & {
   attemptId: string;
   completedAt: string;
 };

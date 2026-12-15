@@ -15,12 +15,14 @@ export function QuizPageClient({
   mode,
   resume,
   quick,
+  single,
   limit
 }: {
   id: string;
   mode: QuizMode;
   resume: boolean;
   quick: QuickTrainingType;
+  single?: string;
   limit: number;
 }) {
   const [assessment, setAssessment] = useState<Assessment | null>(null);
@@ -96,6 +98,7 @@ export function QuizPageClient({
   return (
     <QuizEngine
       assessment={assessment}
+      single={single}
       initialMode={mode}
       limit={limit}
       quick={quick}

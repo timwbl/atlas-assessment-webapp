@@ -15,7 +15,7 @@ export function DesktopProgress() {
       const progress = data.progress[assessment.id];
       const stats = Object.values(progress?.questionStats || {});
       const seen = stats.filter((stat) => stat.seen > 0).length;
-      const wrong = stats.filter((stat) => stat.lastCorrect === false || stat.wrong > stat.correct).length;
+      const wrong = stats.filter((stat) => stat.lastCorrect === false).length;
       const marked = stats.filter((stat) => stat.markedForReview).length;
       const ratio = seen ? wrong / seen : -1;
       const lastAt = Math.max(
@@ -35,6 +35,7 @@ export function DesktopProgress() {
         <h1>Lernfortschritt</h1>
         <p>Bearbeitete Fragen, offene Fehler und markierte Fragen.</p>
       </header>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
 
       <section className="dashboard-progress-panel progress-hero-panel">
         <div className="dashboard-panel-head">

@@ -1850,3 +1850,30 @@ a.dashboard-study-row:active {
   .learn-tools .learn-sync { font-size: .735rem; }
   .learn-choice .question-option { padding: .75rem !important; gap: .55rem; }
 }
+
+/* Lernrunden und Fehlerjournal */
+.learn-choices { border: 1px solid var(--atlas-hairline); border-radius: 16px; padding: .85rem 1rem; font-size: .93rem; margin-block: .5rem; min-width: 0; }
+.learn-choices summary { cursor: pointer; font-weight: 650; line-height: 1.4; }
+.learn-choices a { display: grid; gap: .2rem; padding: .8rem 0; border-top: 1px solid var(--atlas-hairline); margin-top: .6rem; text-decoration: none; }
+.learn-choices a:last-child { padding-bottom: .25rem; }
+.learn-choices a:hover strong { color: var(--atlas-active-text); }
+.learn-choices small, .learn-confidence small, .journal-item small, .journal-heading small { display: block; color: var(--atlas-secondary-text); font-weight: 450; line-height: 1.45; }
+.learn-choices textarea { margin-top: .75rem; padding: .75rem; width: 100%; resize: vertical; color: inherit; background: var(--atlas-panel-strong); border: 1px solid var(--atlas-hairline); border-radius: 12px; font-size: 1rem; }
+.learning-nav, .learn-confidence { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-block: 1rem; }
+.learn-confidence { justify-content: space-between; font-size: .9rem; }
+.learn-confidence > div { display: flex; gap: .3rem; flex-wrap: wrap; }
+.learn-confidence button { border-radius: 1rem; background: var(--atlas-panel-strong); border: 1px solid var(--atlas-hairline); padding: .6rem .8rem; min-height: 42px; font-weight: 600; }
+.learn-confidence button[aria-pressed=true] { color: var(--atlas-active-text); border-color: currentColor; background: var(--atlas-blue-soft); }
+.learning-page { max-width: 920px; display: grid; gap: 1rem; padding-bottom: 9rem; overflow-wrap: anywhere; }
+.learning-page > * { min-width: 0; }
+.learning-page h1 { font-size: clamp(1.75rem,4vw,2.75rem); font-weight: 750; letter-spacing: -.04em; line-height: 1.15; }
+.learning-page h2 { font-size: 1.1rem; font-weight: 650; line-height: 1.45; }
+.journal-heading { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: .7rem; text-align: left; font-weight: 650; }
+.journal-heading strong { white-space: nowrap; }
+.journal-item { border-top: 1px solid var(--atlas-hairline); margin-top: 1.2rem; padding-top: 1.2rem; }
+.journal-item > :is(h2,p) { margin-block: .6rem; }
+.journal-item details { margin-top: .7rem; }
+@media(max-width:600px) {
+  .learn-confidence button { font-size: .83rem; padding: .5rem .65rem; }
+  .learning-page { padding-inline: 1rem; }
+}

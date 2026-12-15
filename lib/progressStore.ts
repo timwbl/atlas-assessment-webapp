@@ -1,7 +1,7 @@
 "use client";
 
 import { examPool } from "./altfragenCatalog";
-import { isAltfragenBlock } from "./altfragenBlock";
+import { stableAnswer } from "./score";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "./supabaseClient";
 import type {
   QuestionHistory,
@@ -52,7 +52,7 @@ function readAll(): Record<string, AssessmentProgress> {
     const parsed = JSON.parse(window.localStorage.getItem(STORAGE_KEY) || "{}") as Record<string, AssessmentProgress>;
     const entries = Object.entries(parsed || {});
     legacyAltfragen = Object.fromEntries(entries.filter(([id]) => personal(id)));
-    memoryProgress = Object.fromEntries(entries.filter(([id]) => !personal(id)));
+    memoryProgress = owner ? {} : Object.fromEntries(entries.filter(([id]) => !personal(id)));
   } catch {
     legacyAltfragen = {};
     memoryProgress = {};
@@ -61,7 +61,7 @@ function readAll(): Record<string, AssessmentProgress> {
   if (owner) {
     try {
       const scoped = JSON.parse(window.localStorage.getItem(owner) || "{}") as Record<string, AssessmentProgress>;
-      Object.assign(memoryProgress, Object.fromEntries(Object.entries(scoped).filter(([id]) => personal(id))));
+      Object.assign(memoryProgress, scoped);
     } catch { /* Other assessments remain available if the personal cache is corrupt. */ }
   }
   return memoryProgress;
@@ -71,12 +71,11 @@ function writeAll(value: Record<string, AssessmentProgress>, changed?: string[])
   if (typeof window === "undefined") return;
   const owner = accountKey();
   const entries = Object.entries(value);
-  if (owner && (!changed || changed.some(personal))) {
-    const scoped = Object.fromEntries(entries.filter(([id]) => personal(id)));
-    window.localStorage.setItem(owner, JSON.stringify(scoped));
-  }
+  // Keep every signed-in history in the same account-scoped cache. Unscoped
+  // legacy attempts stay intact on this device. Restore account data from sync.
+  if (owner) window.localStorage.setItem(owner, JSON.stringify(value));
   const general = Object.fromEntries(entries.filter(([id]) => !personal(id)));
-  if (!changed || changed.some((id) => !personal(id))) {
+  if (!owner && (!changed || changed.some((id) => !personal(id)))) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...legacyAltfragen, ...general }));
   }
   historyKey = owner;
@@ -125,7 +124,7 @@ export function historyFromAttempt(attempt: QuizAttempt): QuestionHistory {
     const { questionId, answer, points, status, correctStatements } = row;
     if (!answer.selected && !Object.keys(answer.kprim || {}).length) continue;
     history[questionId] = [{ attemptId: attempt.id, completedAt: attempt.completedAt,
-      answer, status, points, correctStatements }];
+      answer, status, points, correctStatements, confidence: row.confidence }];
   }
   return history;
 }
@@ -153,6 +152,8 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
     const localTime = localStat.lastAnsweredAt ? new Date(localStat.lastAnsweredAt).getTime() : 0;
     const remoteTime = remoteStat.lastAnsweredAt ? new Date(remoteStat.lastAnsweredAt).getTime() : 0;
     questionStats[questionId] = {
+      ...(localTime >= remoteTime ? localStat : remoteStat),
+      firstCorrect: remoteStat.firstCorrect ?? localStat.firstCorrect,
       seen: Math.max(localStat.seen, remoteStat.seen),
       correct: Math.max(localStat.correct, remoteStat.correct),
       wrong: Math.max(localStat.wrong, remoteStat.wrong),
@@ -255,8 +256,10 @@ function defaultQuestionStat(): QuestionStat {
   };
 }
 
-function recordAnswer(progress: AssessmentProgress, id: string, row: QuizResultRow, completedAt: string) {
+function recordAnswer(progress: AssessmentProgress, id: string, row: QuizResultRow, completedAt: string, confidence?: QuestionStat["confidence"]) {
   const stat = { ...(progress.questionStats[id] || defaultQuestionStat()) };
+  if (!stat.seen) stat.firstCorrect = row.correct;
+  stat.confidence = confidence;
   stat.seen += 1;
   stat.lastCorrect = row.correct;
   stat.lastAnsweredAt = completedAt;
@@ -275,7 +278,8 @@ function recordAnswer(progress: AssessmentProgress, id: string, row: QuizResultR
 export function recordAttempt(
   assessment: Assessment,
   attempt: QuizAttempt,
-  rows: QuizResultRow[]
+  rows: QuizResultRow[],
+  preserveSession = false
 ): AssessmentProgress {
   const all = { ...readAll() };
   const touched = new Set<string>();
@@ -289,17 +293,17 @@ export function recordAttempt(
     return all[id];
   }
   const progress = editable(assessment.id);
-  const visits = isAltfragenBlock(assessment.block) ? historyFromAttempt(attempt) : undefined;
+  const visits = historyFromAttempt(attempt);
   const mixed = !!examPool(assessment.id);
   const sourceVisits: Record<string, QuestionHistory> = {};
   for (const row of rows) {
     const { id, sourceAssessmentId, sourceQuestionId } = row.question;
     if (!row.answer.selected && !Object.keys(row.answer.kprim || {}).length) continue;
     if (visits && !visits[id]) continue;
-    recordAnswer(progress, id, row, attempt.completedAt);
+    recordAnswer(progress, id, row, attempt.completedAt, visits[id]?.[0].confidence);
     if (mixed && visits && sourceAssessmentId && sourceQuestionId) {
       const source = editable(sourceAssessmentId);
-      recordAnswer(source, sourceQuestionId, row, attempt.completedAt);
+      recordAnswer(source, sourceQuestionId, row, attempt.completedAt, visits[id]?.[0].confidence);
       (sourceVisits[sourceAssessmentId] ||= {})[sourceQuestionId] = visits[id];
     }
   }
@@ -308,8 +312,10 @@ export function recordAttempt(
     source.questionHistory = mergeQuestionHistory(source.questionHistory, additions);
   }
   if (visits && !mixed) progress.questionHistory = mergeQuestionHistory(progress.questionHistory, visits);
-  delete progress.activeSession;
-  progress.activeSessionClearedAt = attempt.completedAt;
+  if (!preserveSession) {
+    delete progress.activeSession;
+    progress.activeSessionClearedAt = attempt.completedAt;
+  }
   progress.attempts = [attempt, ...progress.attempts].slice(0, 60);
   progress.lastScore = attempt.score;
   progress.bestScore = Math.max(progress.bestScore || 0, attempt.score);
@@ -349,6 +355,14 @@ export function recordCrossAssessmentQuestionStats(
     const stat = assessmentProgress.questionStats[observation.sourceQuestionId]
       || defaultQuestionStat();
     const previousSeen = stat.seen;
+    if (!row.answer.selected && !Object.keys(row.answer.kprim || {}).length) return;
+    if (!previousSeen) stat.firstCorrect = row.correct;
+    stat.confidence = observation.confidence;
+    assessmentProgress.questionHistory = mergeQuestionHistory(assessmentProgress.questionHistory, {
+      [observation.sourceQuestionId]: [{attemptId: `fast-${completedAt}`, completedAt,
+        answer: stableAnswer(row.question, row.answer), status: row.status, points: row.points,
+        correctStatements: row.correctStatements, confidence: observation.confidence}]
+    });
     stat.seen += 1;
     stat.lastCorrect = row.correct;
     stat.lastAnsweredAt = completedAt;
@@ -359,7 +373,6 @@ export function recordCrossAssessmentQuestionStats(
         ? Math.round((stat.avgTimeSeconds * previousSeen + observation.timeSeconds) / stat.seen)
         : Math.round(observation.timeSeconds);
     }
-    if (observation.confidence) stat.confidence = observation.confidence;
     if (observation.mistakeType) stat.mistakeType = observation.mistakeType;
     assessmentProgress.questionStats[observation.sourceQuestionId] = stat;
     if (!row.correct) {

@@ -14,7 +14,7 @@ export function MobileProgress() {
     .map((assessment) => {
       const stats = Object.values(data.progress[assessment.id]?.questionStats || {});
       const seen = stats.filter((stat) => stat.seen > 0).length;
-      const wrong = stats.filter((stat) => stat.lastCorrect === false || stat.wrong > stat.correct).length;
+      const wrong = stats.filter((stat) => stat.lastCorrect === false).length;
       const ratio = seen ? wrong / seen : -1;
       return { assessment, seen, wrong, ratio, lastAt: data.progress[assessment.id]?.lastAttemptAt };
     })
@@ -28,6 +28,7 @@ export function MobileProgress() {
         <h1>Lernfortschritt</h1>
         <p>Kompakt nach Aktivität und offenen Fehlern.</p>
       </header>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
 
       <section className="mobile-progress-hero">
         <strong>{percent}%</strong>

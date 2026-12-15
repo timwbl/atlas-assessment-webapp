@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TrainingChoices } from "./TrainingChoices";
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
@@ -176,7 +177,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
             </div>
           </div>
           <div className="assessment-launch-actions">
-            {isAltfragen && progress?.activeSession && (
+            {progress?.activeSession && (
               <Link className="btn-secondary" href={`/quiz/${assessment.id}?resume=1${quizOrigin}`}>
                 Fortsetzen · Frage {progress.activeSession.currentQuestionIndex + 1} von {progress.activeSession.questionOrder.length}
               </Link>
@@ -191,6 +192,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
                 <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
               </Link>
             )}
+            <TrainingChoices id={assessment.id} includeRandom={!isAltfragen || assessment.questions.length < ROUND_SIZE} />
             <Link className="assessment-launch-action is-primary" href={`/quiz/${assessment.id}?mode=training${quizOrigin}`}>
               <span><AtlasIcon name="play" /></span>
               <div className="assessment-launch-action-copy">

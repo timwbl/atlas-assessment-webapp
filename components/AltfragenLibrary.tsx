@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { TrainingChoices } from "./TrainingChoices";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
@@ -481,7 +482,8 @@ function RoundLink({ id, progress, label, detail }: {
         </div>
         <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
       </Link>
-      {session?.quickType === "random" && (
+      <TrainingChoices id={id} />
+      {session?.quickType && (
         <Link className="btn-secondary" prefetch={false} href={`/quiz/${id}?resume=1&origin=altfragen`}>
           Runde fortsetzen · Frage {session.currentQuestionIndex + 1} von {session.questionOrder.length}
         </Link>

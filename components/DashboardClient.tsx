@@ -106,7 +106,7 @@ export function DashboardClient() {
         if (!progress) return null;
         const stats = Object.values(progress.questionStats || {});
         const seen = stats.filter((stat) => stat.seen > 0).length;
-        const wrong = stats.filter((stat) => stat.lastCorrect === false || stat.wrong > stat.correct).length;
+        const wrong = stats.filter((stat) => stat.lastCorrect === false).length;
         const marked = stats.filter((stat) => stat.markedForReview).length;
         const lastActivity = Math.max(
           progress.lastAttemptAt ? new Date(progress.lastAttemptAt).getTime() : 0,
@@ -334,7 +334,7 @@ function deriveDashboardScope(
   assessments.forEach((assessment) => {
     const assessmentProgress = progress[assessment.id];
     const stats = Object.values(assessmentProgress?.questionStats || {});
-    const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false || stat.wrong > stat.correct).length;
+    const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false).length;
     const assessmentMarked = stats.filter((stat) => stat.markedForReview).length;
     const assessmentSeen = stats.filter((stat) => stat.seen > 0).length;
     const lastActivity = Math.max(
