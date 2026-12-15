@@ -12,7 +12,7 @@ import {
   type AdminPersonDetail
 } from "@/lib/adminInsights";
 import { loadAssessmentSummaries } from "@/lib/assessmentClient";
-import { setCloseCircle } from "@/lib/cloudProgress";
+import { setProfileAccess } from "@/lib/cloudProgress";
 import styles from "./admin/AdminConsole.module.css";
 
 const defaultFilters: AdminPeopleFilters = {
@@ -28,6 +28,7 @@ const accessLabels = { pending: "Offen", approved: "Freigegeben", denied: "Abgel
 const orderLabels = { pending: "Zahlung offen", paid: "Bezahlt", refunded: "Erstattet" };
 const providerLabels: Record<string, string> = { email: "E-Mail", google: "Google", apple: "Apple" };
 
+type AccessField = "freePlus" | "closeCircle";
 type Selection = { id: string; label: string; input: "keyboard" | "pointer" };
 
 export function AdminProgressDashboard() {
@@ -73,8 +74,8 @@ export function AdminProgressDashboard() {
     setFilters((current) => ({ ...current, [key]: value, query: query.trim(), page: 0 }));
   }
 
-  function changeMembership(id: string, closeCircle: boolean) {
-    setPeople((current) => current.map((row) => row.id === id ? { ...row, closeCircle } : row));
+  function changeMembership(id: string, field: AccessField, enabled: boolean) {
+    setPeople((current) => current.map((row) => row.id === id ? { ...row, [field]: enabled } : row));
     if (filters.circle !== "all") setRevision((value) => value + 1);
   }
 
@@ -92,7 +93,7 @@ export function AdminProgressDashboard() {
           <Filter label="Rolle" value={filters.role} onChange={(value) => filter("role", value)} options={[["all", "Alle Rollen"], ["student", "Nutzer:innen"], ["admin", "Admins"]]} />
           <Filter label="Studienjahr" value={filters.year} onChange={(value) => filter("year", value)} options={[["all", "Alle Studienjahre"], ...years, ["unknown", "Ohne Angabe"]]} />
           <Filter label="E-Mail" value={filters.confirmation} onChange={(value) => filter("confirmation", value)} options={[["all", "Alle Konten"], ["yes", "Bestätigt"], ["no", "Offen"]]} />
-          <Filter label="Close Circle" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Konten"], ["yes", "Im Close Circle"], ["no", "Ausserhalb"]]} />
+          <Filter label="Zugang" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Zugänge"], ["plus_free", "ATLAS+ kostenlos"], ["yes", "Im Close Circle"], ["no", "Ohne Close Circle"]]} />
           <Filter label="Sortieren nach" value={filters.sort} onChange={(value) => filter("sort", value)} options={[["activity", "Letzte Anmeldung"], ["new", "Neuste Konten"], ["name", "Name"]]} />
         </div>
       </section>
@@ -119,7 +120,7 @@ export function AdminProgressDashboard() {
                       <span aria-hidden="true" className={`${styles.avatar} study-year-color--${person.studyYear ?? "unknown"}`}>{initials(person)}</span>
                       <span><strong>{person.displayName || person.email || "Konto ohne Namen"}</strong>{person.displayName && <small>{person.email}</small>}</span>
                     </span>
-                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span></span>
+                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span>{person.freePlus && <span className={styles.plusLabel}>ATLAS+ kostenlos</span>}</span>
                     <span className={styles.rowMeta}><small>E-Mail</small><span className={person.emailConfirmedAt ? styles.confirmed : styles.pending}>{person.emailConfirmedAt ? "Bestätigt" : person.email ? "Offen" : "Ohne E-Mail"}</span></span>
                     <span className={styles.rowMeta}><small>Letzte Anmeldung</small><span>{formatDate(person.lastSignInAt)}</span></span>
                     <AtlasIcon className={styles.personArrow} name="chevronRight" size={17} />
@@ -150,7 +151,7 @@ export function AdminProgressDashboard() {
 function PersonDetails({ selection, onClose, onMembershipChange }: {
   selection: Selection;
   onClose: (event?: { detail: number }) => void;
-  onMembershipChange: (id: string, closeCircle: boolean) => void;
+  onMembershipChange: (id: string, field: AccessField, enabled: boolean) => void;
 }) {
   const [person, setPerson] = useState<AdminPersonDetail | null>(null);
   const [titles, setTitles] = useState<ReadonlyMap<string, string>>(() => new Map());
@@ -181,16 +182,20 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
     return () => { active = false; };
   }, [person?.learning.recent.length]);
 
-  async function toggleMembership() {
-    if (!person || saving) return;
-    const enabled = !person.closeCircle;
+  async function toggleMembership(field: AccessField) {
+    if (!person || saving || typeof person[field] !== "boolean") return;
+    const enabled = !person[field];
     setSaving(true);
     setMessage("");
     try {
-      await setCloseCircle(person.id, enabled);
-      setPerson({ ...person, closeCircle: enabled });
-      onMembershipChange(person.id, enabled);
-      setMessage(enabled ? "Close Circle aktiviert." : "Close Circle entfernt.");
+      await setProfileAccess(person.id, field === "freePlus" ? "atlas_plus_free" : "close_circle", enabled);
+      setPerson({ ...person, [field]: enabled });
+      onMembershipChange(person.id, field, enabled);
+      if (field === "freePlus") {
+        setMessage(enabled ? "ATLAS+ kostenlos freigeschaltet." : "Gratiszugang aufgehoben. Bezahlte Semester bleiben gültig.");
+      } else {
+        setMessage(enabled ? "Close Circle aktiviert." : "Close Circle entfernt.");
+      }
     } catch (error) {
       setMessage(error instanceof Error ? error.message : "Die Freigabe konnte nicht gespeichert werden.");
     } finally {
@@ -226,20 +231,20 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
           </section>
 
           <section className={styles.detailSection} aria-labelledby="person-access">
-            <div className={styles.sectionHeading}>
-              <h3 id="person-access">Zugang und Freigaben</h3>
-              <button type="button" className="btn-secondary" onClick={() => void toggleMembership()} disabled={saving} aria-pressed={person.closeCircle}>
-                {saving ? "Speichert …" : person.closeCircle ? "Close Circle entfernen" : "Zu Close Circle hinzufügen"}
-              </button>
+            <h3 id="person-access">Zugang und Freigaben</h3>
+            <div aria-busy={saving}>
+              <AccessSwitch name="ATLAS+ kostenlos" description="Gilt bis zum Widerruf. Altfragen brauchen eine separate Freigabe."
+                checked={person.freePlus} disabled={saving} onToggle={() => void toggleMembership("freePlus")} />
+              <AccessSwitch name="Close Circle" description="Enthält kostenlosen Zugang und Zugriff während Wartungsarbeiten."
+                checked={person.closeCircle} disabled={saving} onToggle={() => void toggleMembership("closeCircle")} />
             </div>
+            {(saving || message) && <p className={styles.detailStatus} role="status">{saving ? "Speichert …" : message}</p>}
             <dl className={styles.detailsGrid}>
               <Fact label="Rolle" value={person.role === "admin" ? "Admin" : "Nutzer:in"} />
-              <Fact label="Close Circle" value={person.closeCircle ? "Aktiv" : "Inaktiv"} />
               <Fact label="Altfragen" value={person.altfragenStatus ? accessLabels[person.altfragenStatus] : "Keine Anfrage"} />
               {person.altfragenUpdatedAt && <Fact label="Altfragen zuletzt bearbeitet" value={formatDate(person.altfragenUpdatedAt)} />}
               <Fact label="Hinweis FS 2027" value={person.noticeConfirmed ? "Bestätigung gespeichert" : "Keine Bestätigung erfasst"} />
             </dl>
-            {message && <p className={styles.detailStatus} role="status">{message}</p>}
             {person.semesterOrders.length ? (
               <ul className={styles.orders} aria-label="Semesterzugänge">
                 {person.semesterOrders.map((order) => <li key={order.semester}><strong>{order.semester}</strong><span>{orderLabels[order.status]}</span></li>)}
@@ -295,6 +300,24 @@ function formatDate(value: string | null) {
 
 function formatScore(value: number | null) {
   return value === null ? "–" : `${value}%`;
+}
+
+function AccessSwitch({ name, description, checked, disabled, onToggle }: {
+  name: string; description: string; checked: boolean; disabled: boolean; onToggle: () => void;
+}) {
+  return (
+    <div className={styles.accessRow}>
+      <div>
+        <strong>{name}</strong>
+        <p>{typeof checked === "boolean" ? description : "Status nicht verfügbar. Bitte lade das Konto neu."}</p>
+      </div>
+      <label className="admin-switch">
+        <input type="checkbox" role="switch" aria-label={name} checked={checked === true}
+          disabled={disabled || typeof checked !== "boolean"} onChange={onToggle} />
+        <span aria-hidden="true" />
+      </label>
+    </div>
+  );
 }
 
 function initials(person: AdminPerson) {

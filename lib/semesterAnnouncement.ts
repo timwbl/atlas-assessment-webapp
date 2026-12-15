@@ -8,9 +8,10 @@ const announcementStartsAt = Date.parse(process.env.NEXT_PUBLIC_ATLAS_SEMESTER_N
 export type SemesterAnnouncement = {
   userId: string;
   closeCircle: boolean;
+  freePlus: boolean;
 };
 
-export function getSemesterAnnouncement(user: CloudUser, closeCircle: boolean): SemesterAnnouncement | null {
+export function getSemesterAnnouncement(user: CloudUser, closeCircle: boolean, freePlus = false): SemesterAnnouncement | null {
   const signedInAt = Date.parse(user.last_sign_in_at || "");
   if (!(signedInAt >= announcementStartsAt) || user.user_metadata?.[announcementKey] === true) return null;
 
@@ -18,7 +19,7 @@ export function getSemesterAnnouncement(user: CloudUser, closeCircle: boolean): 
     void saveAcknowledgement(user.id).catch(() => undefined);
     return null;
   }
-  return { userId: user.id, closeCircle };
+  return { userId: user.id, closeCircle, freePlus };
 }
 
 export function acknowledgeSemesterAnnouncement(userId: string): void {

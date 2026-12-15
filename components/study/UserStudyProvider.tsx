@@ -120,7 +120,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
         }
         const profile = await getCurrentProfile(user).catch(() => null);
         admin = profile?.role === "admin";
-        if (profile) announcement = getSemesterAnnouncement(user, profile.close_circle);
+        if (profile) announcement = getSemesterAnnouncement(user, profile.close_circle, profile.atlas_plus_free);
       }
     } catch {
       // Local settings remain authoritative while offline.

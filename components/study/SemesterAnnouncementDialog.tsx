@@ -8,10 +8,11 @@ import styles from "./SemesterAnnouncementDialog.module.css";
 
 type Props = {
   closeCircle: boolean;
+  freePlus: boolean;
   onDismiss: () => void;
 };
 
-export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
+export function SemesterAnnouncementDialog({ closeCircle, freePlus, onDismiss }: Props) {
   return (
     <AtlasDialog className={styles.panel} label="ATLAS ab dem Frühjahrssemester 2027" onDismiss={onDismiss}>
       {(dismiss) => (
@@ -30,6 +31,15 @@ export function SemesterAnnouncementDialog({ closeCircle, onDismiss }: Props) {
             Mit ATLAS+ trainierst du unbegrenzt und unterstützt den Betrieb und die Weiterentwicklung von ATLAS.
           </p>
 
+          {freePlus && !closeCircle && (
+            <aside className={styles.closeCircle} aria-label="Kostenloser ATLAS+-Zugang">
+              <AtlasIcon name="check" size={19} aria-hidden />
+              <div>
+                <strong>ATLAS+ ist für dich freigeschaltet</strong>
+                <p>Solange deine Freigabe aktiv ist, kannst du ohne Semesterbeitrag unbegrenzt trainieren.</p>
+              </div>
+            </aside>
+          )}
           {closeCircle && (
             <aside className={styles.closeCircle} aria-label="Close Circle">
               <AtlasIcon name="heart" size={19} aria-hidden />

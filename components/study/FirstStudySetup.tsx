@@ -69,6 +69,7 @@ export function FirstStudySetup() {
       </p>}
       {semesterAnnouncement && <aside>
         {semesterAnnouncement.closeCircle ? "Als Teil des Close Circle behältst du deinen kostenlosen Zugang." :
+          semesterAnnouncement.freePlus ? "ATLAS+ ist für dich kostenlos freigeschaltet. Altfragen erfordern eine separate Freigabe." :
           "Ab 1. Februar 2027 bleiben täglich eine Übung und fünf Kurzrunden kostenlos. ATLAS+ kostet einmalig CHF 5.– pro Semester. Altfragen erfordern zusätzlich eine persönliche Freigabe."}
       </aside>}
       <div className={styles.actions}>

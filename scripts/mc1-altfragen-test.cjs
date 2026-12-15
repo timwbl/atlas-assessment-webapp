@@ -18,6 +18,7 @@ const dailyStore = {
   }
 };
 let isPaid=false;
+let grantFor=null;
 const reportStore = {
   list: async () => ({ blobs: [...reports.keys()].map((key) => ({ key })) }),
   get: async (key) => reports.get(key),
@@ -67,7 +68,8 @@ async function main() {
     }
     if (url.pathname === "/auth/v1/user") return Response.json({ id: role });
     if (url.pathname === "/rest/v1/profiles") {
-      return Response.json([{ id: role, role: role === "admin" ? "admin" : "student", close_circle:role==="circle" }]);
+      assert.ok(url.searchParams.get("select").split(",").includes("atlas_plus_free"));
+      return Response.json([{ id: role, role: role === "admin" ? "admin" : "student", close_circle:role==="circle", atlas_plus_free:grantFor===role }]);
     }
     if (url.pathname === "/rest/v1/atlas_semester_orders")return Response.json(isPaid?[{status:"paid"}]:[]);
     assert.equal(url.pathname, "/rest/v1/altfragen_access_requests");
@@ -146,6 +148,13 @@ async function main() {
     assert.equal((await api.GET(request())).status,401);
     assert.equal((await (await api.GET(request("circle"))).json()).mode,"included");
     assert.equal((await (await api.GET(request("admin"))).json()).mode,"included");
+    for (const role of ["pending","approved"]) {
+      grantFor=role;
+      assert.deepEqual(await (await api.GET(request(role))).json(),{mode:"plus",approved:role==="approved"});
+      const other=role==="approved"?"pending":"approved";
+      assert.equal((await (await api.GET(request(other))).json()).mode,"free");
+    }
+    grantFor=null;
     isPaid=true;
     for (const role of ["pending","approved"]) {
       assert.deepEqual(await (await api.GET(request(role))).json(),{mode:"plus",approved:role==="approved"});

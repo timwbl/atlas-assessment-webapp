@@ -93,7 +93,26 @@ async function main() {
   for (const path of ["/api/assessments/full", "/api/altfragen/kataloge", "/assessments/sample.json"])
     assert.equal((await middleware(request(path, true))).status, 402);
   assert.equal((await middleware(requestApproval())).status, 402);
+  // A grant covers practice without an order. Approval remains a separate decision.
+  const beforeGrant = entitlementReads;
+  auth.profile.atlas_plus_free = true;
+  assert.equal(await access.getSemesterAccess(auth), "granted");
+  assert.equal((await middleware(request("/api/assessments/full", true))).status, 200);
+  assert.equal((await middleware(requestApproval())).status, 200);
+  assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 403);
+  assert.equal((await middleware(request("/assessments/sample.json", true))).status, 403);
+  approved = true;
+  assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 200);
+  assert.equal(entitlementReads, beforeGrant);
+  auth.profile.atlas_plus_free = false;
+  assert.equal((await middleware(request("/api/assessments/full", true))).status, 402);
+  assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 402);
+  approved = false;
   paid = true;
+  auth.profile.atlas_plus_free = true;
+  assert.equal(await access.getSemesterAccess(auth), "granted");
+  auth.profile.atlas_plus_free = false;
+  assert.equal(await access.getSemesterAccess(auth), "paid", "revoking a grant preserves paid access");
   assert.equal((await middleware(requestApproval())).status, 200);
   assert.equal((await middleware(request("/api/altfragen/kataloge", true))).status, 403);
   assert.equal((await middleware(request("/api/assessments/full", true))).headers.get("x-middleware-request-x-atlas-practice-only"), "1");
@@ -177,6 +196,11 @@ async function main() {
   const statusRoute = load("app/api/billing/status/route.ts", {
     "@/lib/serverAuth": server, "@/lib/semesterBilling": calendar, "@/lib/semesterAccess": access, "@/lib/legal": legal
   });
+  auth.profile.atlas_plus_free = true;
+  assert.equal((await (await statusRoute.GET(authorized)).json()).access, "granted");
+  assert.equal((await checkoutRoute.POST(authorized)).status, 409);
+  assert.equal(stripePosts, 2, "free grants must not trigger Stripe Checkout");
+  auth.profile.atlas_plus_free = false;
   const offer = await (await statusRoute.GET(authorized)).json();
   assert.equal(offer.receiptEmail, auth.user.email);
   assert.equal(offer.termsVersion, legal.TERMS_VERSION);

@@ -20,6 +20,7 @@ export type AdminPerson = {
   role: "student" | "admin";
   studyYear: number | null;
   closeCircle: boolean;
+  freePlus: boolean;
   createdAt: string;
   lastSignInAt: string | null;
   emailConfirmedAt: string | null;

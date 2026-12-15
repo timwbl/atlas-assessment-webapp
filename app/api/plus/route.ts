@@ -16,7 +16,7 @@ async function handle(request: Request, mutate=false) {
     if (!auth) return reply({error:"Bitte melde dich erneut an."},401);
     const access=await getSemesterAccess(auth);
     if (access==="included") return reply({mode:"included"});
-    if (access==="paid") return reply({mode:"plus",approved:await canAccessAltfragen(auth)});
+    if (access==="paid" || access==="granted") return reply({mode:"plus",approved:await canAccessAltfragen(auth)});
     const id=auth.user.id;
     if (!mutate) return reply({mode:"free",...publicDay(await quota(id))});
     const body=await request.json().catch(()=>null);

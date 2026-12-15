@@ -14,6 +14,7 @@ type CloudProfile = {
   display_name: string | null;
   role: "student" | "admin";
   close_circle: boolean;
+  atlas_plus_free: boolean;
 };
 
 type AltfragenRequestRow = {
@@ -34,7 +35,7 @@ export async function authenticateRequest(request: Request): Promise<Authenticat
   if (!user?.id) return null;
 
   const profiles = await supabaseServerRestRequest<CloudProfile[]>(
-    `profiles?select=id,email,display_name,role,close_circle&id=eq.${encodeURIComponent(user.id)}&limit=1`,
+    `profiles?select=id,email,display_name,role,close_circle,atlas_plus_free&id=eq.${encodeURIComponent(user.id)}&limit=1`,
     token
   ).catch(() => []);
   const profile = profiles[0];

@@ -9,6 +9,7 @@ import { AtlasIcon } from "@/components/AtlasIcon";
 import { CONTACT_EMAIL, PROVIDER, TERMS_VERSION } from "@/lib/legal";
 import { formatSemesterEnd, type checkoutOffer } from "@/lib/semesterBilling";
 import styles from "./SemesterBillingPanel.module.css";
+import type { SemesterAccess } from "@/lib/semesterAccess";
 import { safeReturnPath } from "@/lib/memberAccess";
 import { syncMemberSession } from "@/lib/memberSession";
 import { ensureSession } from "@/lib/supabaseClient";
@@ -17,7 +18,7 @@ type BillingStatus = ReturnType<typeof checkoutOffer> & {
   enabled: true;
   receiptEmail: string | null;
   contactAddress: string;
-  access: "included" | "paid" | "payment_required";
+  access: SemesterAccess;
 };
 
 async function billingRequest(path: "status" | "checkout", order?: BillingStatus) {
@@ -66,7 +67,7 @@ export function SemesterBillingPanel() {
         const status = await billingRequest("status") as BillingStatus;
         setBilling(status);
         if (status.access !== "payment_required") {
-          if (status.access === "paid") window.dispatchEvent(new Event(quotasChanged));
+          if (status.access === "paid" || status.access === "granted") window.dispatchEvent(new Event(quotasChanged));
           setMessage("");
           return;
         }
@@ -146,7 +147,8 @@ export function SemesterBillingPanel() {
           <>
             <div className={styles.access} role="status">
               <span className={styles.accessIcon}><AtlasIcon name="check" size={19} aria-hidden /></span>
-              <p>{billing.access === "included" ? "Dein Konto hat kostenlosen Zugang zu ATLAS." : "Dein Semesterzugang ist freigeschaltet."}</p>
+              <p>{billing.access === "granted" ? "ATLAS+ ist für dein Konto kostenlos freigeschaltet." :
+                billing.access === "included" ? "Dein Konto hat kostenlosen Zugang zu ATLAS." : "Dein Semesterzugang ist freigeschaltet."}</p>
             </div>
             <Link className={`btn-primary ${styles.primary}`} href={nextPath}
               onClick={() => window.sessionStorage.removeItem("atlas-semester-return")}>

@@ -2,10 +2,11 @@ import { hasPriorityAccess } from "./memberAccess";
 import { academicSemester, billingMode } from "./semesterBilling";
 import { supabaseServerRestRequest, type AuthenticatedRequest } from "./serverAuth";
 
-export type SemesterAccess = "included" | "paid" | "payment_required";
+export type SemesterAccess = "included" | "granted" | "paid" | "payment_required";
 
 export async function getSemesterAccess(auth: AuthenticatedRequest): Promise<SemesterAccess> {
   if (hasPriorityAccess(auth.profile)) return "included";
+  if (auth.profile.atlas_plus_free === true) return "granted";
   const mode = billingMode();
   if (mode === "off") return "included";
   const semester = academicSemester();

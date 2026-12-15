@@ -34,6 +34,8 @@ function load(path, mocks = {}, globals = {}) {
   const student = { role: "student", closeCircle: false, priority: false };
   assert.equal(brandVariant(null, false), "standard");
   assert.equal(brandVariant(student, true), "plus");
+  assert.equal(brandVariant({ ...student, freePlus: true }, false), "plus");
+  assert.equal(brandVariant({ ...student, freePlus: true, closeCircle: true }, false), "circle");
   assert.equal(brandVariant({ ...student, heartBadge: true }, false), "standard");
   for (const plus of [true, false]) {
     const circle = { ...student, closeCircle: true, priority: true };
@@ -58,7 +60,10 @@ function load(path, mocks = {}, globals = {}) {
   const request = (cookie = '', path = '/') => new NextRequest(`https://atlas.test${path}`, { headers: cookie ? { cookie: `${access.MEMBER_SESSION_COOKIE}=${cookie}` } : {} });
   assert.equal((await middleware(request())).status, 307);
   assert.equal((await middleware(request('forged'))).status, 307);
-  auth = { token: 'valid', profile: { role: 'student', close_circle: false } };
+  auth = { token: 'valid', profile: { role: 'student', close_circle: false, atlas_plus_free: true } };
+  assert.equal(access.hasPriorityAccess(auth.profile), false);
+  assert.equal((await middleware(request('valid'))).status, 307, 'a free grant must not bypass maintenance');
+  auth.profile.atlas_plus_free = false;
   assert.equal((await middleware(request('valid'))).status, 307);
   auth.profile.close_circle = true;
   assert.equal((await middleware(request('valid'))).status, 200);
@@ -81,6 +86,12 @@ function load(path, mocks = {}, globals = {}) {
   assert.equal((await post()).status, 401);
   auth = { token: 'valid', user: { id: 'student' }, profile: { role: 'student', close_circle: false } };
   assert.match((await post()).headers.get('set-cookie'), /Max-Age=0/i);
+  auth.profile.atlas_plus_free = true;
+  const grantedMember = await (await post()).json();
+  assert.equal(grantedMember.freePlus, true);
+  assert.equal(grantedMember.priority, false);
+  assert.equal(grantedMember.closeCircle, false);
+  auth.profile.atlas_plus_free = false;
   billingEnv.ATLAS_BILLING_MODE = 'live';
   billingEnv.ATLAS_BILLING_PREVIEW_USER_ID = 'preview';
   assert.equal(billing.publicSemesterCheckoutAvailable(), false);

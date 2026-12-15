@@ -35,6 +35,7 @@ export type CloudProfile = {
   last_seen_at: string | null;
   study_year: number | null;
   close_circle: boolean;
+  atlas_plus_free: boolean;
 };
 
 export type SignUpResult = {
@@ -144,7 +145,7 @@ export async function upsertCurrentProfile(user: CloudUser): Promise<CloudProfil
   const metadataName = typeof user.user_metadata?.name === "string"
     ? user.user_metadata.name.trim()
     : "";
-  const select = "id,email,display_name,role,created_at,last_seen_at,study_year,close_circle";
+  const select = "id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free";
   const existing = await restRequest<CloudProfile[]>(
     `profiles?select=${select}&id=eq.${encodeURIComponent(user.id)}&limit=1`
   );
@@ -189,7 +190,7 @@ export async function updateCurrentProfileName(displayName: string): Promise<Clo
   }, session.access_token);
   saveSession({ ...session, user: updatedUser });
 
-  const data = await restRequest<CloudProfile[]>("profiles?on_conflict=id&select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle", {
+  const data = await restRequest<CloudProfile[]>("profiles?on_conflict=id&select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free", {
     method: "POST",
     headers: { Prefer: "resolution=merge-duplicates,return=representation" },
     body: JSON.stringify([{
@@ -218,7 +219,7 @@ export async function getCurrentProfile(currentUser?: CloudUser): Promise<CloudP
   const user = currentUser || await getCurrentUser();
   if (!user) return null;
   const rows = await restRequest<CloudProfile[]>(
-    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle&id=eq.${encodeURIComponent(user.id)}`
+    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free&id=eq.${encodeURIComponent(user.id)}`
   );
   return rows[0] || upsertCurrentProfile(user);
 }
@@ -334,14 +335,20 @@ export async function replaceLocalProgressFromCloud(): Promise<Record<string, As
   return remote;
 }
 
-export async function setCloseCircle(userId: string, enabled: boolean): Promise<void> {
+export async function setProfileAccess(
+  userId: string, field: "close_circle" | "atlas_plus_free", enabled: boolean
+): Promise<void> {
   const profile = await getCurrentProfile();
   if (profile?.role !== "admin") throw new Error("Admin-Zugang erforderlich.");
-  const rows = await restRequest<CloudProfile[]>(`profiles?id=eq.${encodeURIComponent(userId)}&select=id,close_circle`, {
-    method: "PATCH",
-    headers: { Prefer: "return=representation" },
-    body: JSON.stringify({ close_circle: enabled })
-  });
-  if (!rows[0] || rows[0].close_circle !== enabled) throw new Error("Close Circle konnte nicht gespeichert werden.");
+  const rows = await restRequest<Pick<CloudProfile, "id" | typeof field>[]>(
+    `profiles?id=eq.${encodeURIComponent(userId)}&select=id,${field}`, {
+      method: "PATCH",
+      headers: { Prefer: "return=representation" },
+      body: JSON.stringify({ [field]: enabled })
+    }
+  );
+  if (rows.length !== 1 || rows[0].id !== userId || rows[0][field] !== enabled) {
+    throw new Error("Die Freigabe konnte nicht gespeichert werden. Bitte lade das Konto neu.");
+  }
   window.dispatchEvent(new Event("atlas-membership-changed"));
 }

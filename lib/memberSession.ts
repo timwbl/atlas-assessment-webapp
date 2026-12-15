@@ -1,7 +1,7 @@
 "use client";
 import { ensureSession } from "./supabaseClient";
 
-export type MemberStatus = { role: "admin" | "student"; closeCircle: boolean; heartBadge?: boolean; priority: boolean };
+export type MemberStatus = { role: "admin" | "student"; closeCircle: boolean; freePlus?: boolean; heartBadge?: boolean; priority: boolean };
 export async function syncMemberSession(): Promise<MemberStatus | null> {
   const session = await ensureSession();
   if (!session) {

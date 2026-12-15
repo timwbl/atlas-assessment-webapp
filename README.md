@@ -186,6 +186,19 @@ ATLAS unterstützt Google über Supabase Auth. Google wird als Standard-Provider
 Der Status wird in `public.app_settings` gespeichert und bleibt dadurch über Reloads
 und Deploys erhalten. `MAINTENANCE_MODE=true` bleibt als Notfall-Fallback verfügbar.
 
+### ATLAS+ kostenlos freigeben (5.3)
+
+In **Admin → Nutzer:innen** das Konto öffnen und unter **Zugang und Freigaben** den Schalter
+**ATLAS+ kostenlos** setzen. Der Filter **Zugang → ATLAS+ kostenlos** zeigt diese Konten.
+In Supabase lässt sich derselbe Wert unter **Table Editor → profiles → atlas_plus_free** bearbeiten.
+Vor der Änderung die Konto-ID kontrollieren. Die Freigabe gilt bis zum Widerruf und bleibt
+über Semesterwechsel erhalten. Bestehende Bestellungen, Close Circle, Wartungszugang
+und die persönliche Altfragen-Freigabe bleiben unverändert.
+
+Für bestehende Datenbanken zuerst `supabase/plus-grants.sql` und danach
+`supabase/admin-insights.sql` ausführen. Das Profilfeld ist standardmässig ausgeschaltet.
+Die Datenbank prüft Änderungen an diesem Feld auch bei direkten Profilanfragen.
+
 ### Studienjahr und Close Circle (4.1)
 
 Für bestehende Datenbanken `supabase/profile-membership.sql` einmal im SQL Editor ausführen;

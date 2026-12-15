@@ -9,6 +9,7 @@ export async function POST(request: Request) {
   const response = NextResponse.json(auth ? {
     role: auth.profile.role,
     closeCircle: auth.profile.close_circle,
+    freePlus: auth.profile.atlas_plus_free === true,
     priority: hasPriorityAccess(auth.profile),
     // Presentation only. Never infer privileges from a badge, name or email.
     heartBadge: auth.profile.close_circle && auth.profile.role === "student"

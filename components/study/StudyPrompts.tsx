@@ -47,6 +47,7 @@ export function StudyPrompts() {
         <SemesterAnnouncementDialog
           key={semesterAnnouncement.userId}
           closeCircle={semesterAnnouncement.closeCircle}
+          freePlus={semesterAnnouncement.freePlus}
           onDismiss={dismissSemesterAnnouncement}
         />
       )}

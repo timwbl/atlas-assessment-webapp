@@ -315,7 +315,22 @@
 }
 
 .detailSection h3 { margin: 0 0 .45rem; font-size: 1rem; font-weight: 730; }
-.detailSection .sectionHeading h3 { margin: 0; }
+.accessRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: .7rem 0;
+  border-bottom: 1px solid var(--atlas-hairline);
+}
+.accessRow strong { font-size: .93rem; }
+.accessRow p { margin: .15rem 0 0; font-size: .82rem; line-height: 1.4; color: var(--atlas-secondary-text); }
+.accessRow :global(.admin-switch) { flex: none; align-self: center; }
+.accessRow :global(.admin-switch) input:checked + span {
+  background: var(--atlas-blue);
+  border-color: var(--atlas-blue);
+}
+.plusLabel { color: var(--atlas-blue); font-size: .77rem; font-weight: 650; }
 
 .detailsGrid {
   display: grid;
@@ -365,7 +380,6 @@
   .personArrow { grid-column: -2; grid-row: 1; }
   .rowMeta { grid-row: 2; }
   .detailsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .detailSection .sectionHeading { flex-wrap: wrap; }
 }
 
 @media (max-width: 420px) {
