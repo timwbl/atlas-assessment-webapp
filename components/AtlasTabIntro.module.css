@@ -1,0 +1,170 @@
+/* Match the original 3840 × 2160 master. Coordinates and reveal times are
+   independent of display density. No video download or autoplay permission. */
+.screen {
+  --reveal: var(--atlas-ease-out);
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--atlas-text);
+  background: var(--atlas-bg);
+  overscroll-behavior: contain;
+}
+.screen[open] { display: grid; place-items: center; }
+.screen::backdrop { background: transparent; }
+:global(html):has(.screen[open]) { overflow: hidden; }
+@supports (animation-timing-function: linear(0, 1)) {
+  .screen {
+    /* Smoothstep 6t⁵ − 15t⁴ + 10t³, sampled from the motion master. */
+    --reveal: linear(0,.001158,.00856,.026612,.05792,.103516,.16308,.235169,.31744,.406873,.5,.593127,.68256,.764831,.83692,.896484,.94208,.973388,.99144,.998842,1);
+  }
+}
+
+.screen[open][data-ready="true"] {
+  animation: dissolve 510ms var(--reveal) 6s both;
+}
+
+.stage {
+  position: relative;
+  container-type: inline-size;
+  width: min(53.464vw, 130vh);
+  aspect-ratio: 2053 / 560;
+  animation: dissolve 720ms var(--reveal) 5160ms both;
+}
+.stage[data-decorated="false"] {
+  width: min(46.38vw, 112.77vh);
+  aspect-ratio: 1781 / 560;
+}
+@media (max-aspect-ratio: 5/4) {
+  .stage { width: 80vw; }
+  .stage[data-decorated="false"] { width: 69.4vw; }
+}
+
+.symbol, .letters, .plus, .plus span {
+  position: absolute;
+  inset-block: 0;
+  margin-block: auto;
+}
+.symbol, .letters, .plus span {
+  mask-size: 300% 100%;
+  mask-repeat: no-repeat;
+  animation: reveal var(--duration) var(--reveal) var(--delay) both;
+}
+.symbol {
+  --duration: 960ms;
+  --delay: 40ms;
+  --start: 82.83%;
+  mask-image: linear-gradient(76deg, black 49.01%, transparent 50.99%);
+  left: 0;
+  height: 100%;
+  aspect-ratio: 1;
+}
+.symbol img { width: 100%; height: 100%; display: block; }
+.letters {
+  --duration: 1240ms;
+  --delay: 620ms;
+  --start: 76.66%;
+  mask-image: linear-gradient(76deg, black 49.817%, transparent 50.183%);
+  left: 34.34%;
+  height: 42.68%;
+  aspect-ratio: 1076 / 239;
+}
+.stage[data-decorated="false"] .letters { left: 39.58%; }
+.letters span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: currentColor;
+  mask: url("/atlas-word-mask.png") center / contain no-repeat;
+}
+.plus {
+  right: 0;
+  height: 41.786%;
+  aspect-ratio: 1;
+}
+.plus span {
+  --duration: 600ms;
+  --delay: 1620ms;
+  --start: 75.534%;
+  left: 0;
+  width: 100%;
+  height: 21.795%;
+  background: var(--atlas-blue);
+  border-radius: 999px;
+  mask-image: linear-gradient(90deg, black 49.644%, transparent 50.356%);
+}
+.plus span + span {
+  --duration: 640ms;
+  --delay: 1860ms;
+  transform: rotate(90deg);
+}
+
+.caption {
+  position: absolute;
+  top: 78%;
+  left: 34.34%;
+  color: #a87913;
+  letter-spacing: .06em;
+  font: 800 5.15cqw/1.2 var(--atlas-font-ui);
+  animation: appear 640ms var(--reveal) 1860ms both;
+}
+@media (prefers-color-scheme: dark) {
+  .caption { color: #efc76d; }
+}
+.waiting, .shimmer { position: absolute; inset: 0; overflow: hidden; }
+.waiting { animation: appear var(--atlas-motion-medium) 450ms backwards; }
+.shimmer { animation: appear 560ms var(--reveal) 5320ms both; }
+/* Over the plain launch background, the default exercise tint is nearly
+   identical to the page. Keep its sweep and raise the base contrast here. */
+.shimmer :global(.atlas-page-loading) span {
+  background: color-mix(in srgb, var(--atlas-text) 7%, var(--atlas-bg));
+}
+.shimmer :global(.atlas-page-loading) span::after {
+  animation-delay: 5600ms;
+  animation-iteration-count: 1;
+}
+
+.skip {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: 0;
+  box-shadow: none;
+  touch-action: manipulation;
+}
+.skip span {
+  position: absolute;
+  inset-inline-end: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  padding: 8px 14px;
+  color: var(--atlas-secondary-text);
+  background: var(--atlas-panel);
+  border-radius: 999px;
+  font-size: .875rem;
+  opacity: 0;
+}
+.skip:focus-visible span {
+  opacity: 1;
+  outline: 2px solid var(--atlas-focus);
+}
+
+@keyframes reveal {
+  from { mask-position: var(--start) 50%; }
+  to { mask-position: calc(100% - var(--start)) 50%; }
+}
+@keyframes dissolve { from { opacity: 1; } to { opacity: 0; } }
+@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .screen[open][data-ready="true"] { animation: dissolve var(--atlas-motion-fast) both; }
+  .stage, .symbol, .letters, .plus span, .shimmer { animation: none; }
+  .shimmer { display: none; }
+}

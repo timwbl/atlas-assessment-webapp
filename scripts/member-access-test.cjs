@@ -30,6 +30,17 @@ function load(path, mocks = {}, globals = {}) {
     const rows = await reviews.loadApprovedAssessmentReviews('test');
     assert.equal(JSON.stringify(rows), JSON.stringify([{rating:4,comment:'Gut'}]));
   }
+  const { brandVariant } = load("lib/brandAssets.ts");
+  const student = { role: "student", closeCircle: false, priority: false };
+  assert.equal(brandVariant(null, false), "standard");
+  assert.equal(brandVariant(student, true), "plus");
+  assert.equal(brandVariant({ ...student, heartBadge: true }, false), "standard");
+  for (const plus of [true, false]) {
+    const circle = { ...student, closeCircle: true, priority: true };
+    assert.equal(brandVariant(circle, plus), "circle");
+    assert.equal(brandVariant({ ...circle, heartBadge: true }, plus), "heart");
+    assert.equal(brandVariant({ ...circle, role: "admin" }, plus), "admin");
+  }
   const access = load('lib/memberAccess.ts');
   for (const profile of [null, {}, { role: 'student', close_circle: false }, { role: 'student', close_circle: 'true' }]) assert.equal(access.hasPriorityAccess(profile), false);
   assert.equal(access.hasPriorityAccess({ role: 'admin' }), true);

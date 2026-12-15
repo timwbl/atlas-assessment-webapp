@@ -3,10 +3,12 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
-import { AtlasBrand } from "./AtlasBrand";
+import { brandVariant } from "@/lib/brandAssets";
+import { AtlasBrand, useBrandMember } from "./AtlasBrand";
+import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
 import { ServiceWorkerRegistration } from "./ServiceWorkerRegistration";
@@ -34,20 +36,29 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean | null>(null);
   const isAltfragenContext = useAltfragenRouteContext(pathname);
   const plan = useAccessPlan(pathname);
+  const [versionReady, setVersionReady] = useState(false);
+  const intro = useTabIntro(pathname, versionReady);
+  const member = useBrandMember(!/^\/(admin|auth|datenschutz|nutzungsbedingungen|maintenance)(\/|$)/.test(pathname));
+  const variant = brandVariant(member, plan.mode === "plus");
 
   useEffect(() => {
     const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
     setSidebarCollapsed(stored === "true");
   }, []);
 
-  useEffect(() => {
-    const storedVersion = window.localStorage.getItem(APP_VERSION_KEY);
-    if (storedVersion === APP_VERSION) return;
-
-    window.localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
-    if (!storedVersion || window.sessionStorage.getItem(APP_REFRESH_KEY) === "true") return;
-
-    window.sessionStorage.setItem(APP_REFRESH_KEY, "true");
+  useLayoutEffect(() => {
+    try {
+      const storedVersion = window.localStorage.getItem(APP_VERSION_KEY);
+      if (storedVersion !== APP_VERSION) window.localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
+      if (!storedVersion || storedVersion === APP_VERSION || window.sessionStorage.getItem(APP_REFRESH_KEY) === "true") {
+        setVersionReady(true);
+        return;
+      }
+      window.sessionStorage.setItem(APP_REFRESH_KEY, "true");
+    } catch {
+      setVersionReady(true);
+      return;
+    }
     void Promise.resolve()
       .then(async () => {
         if ("caches" in window) {
@@ -97,11 +108,12 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
         </>
       )}
       <div className="atlas-account-chrome">
-        <AtlasBrand plus={plan.mode === "plus"} />
+        <AtlasBrand variant={variant} />
         {!isQuiz && pathname !== "/abo" && <SupportAtlas />}
         <AccountMenu />
       </div>
-      <StudyPrompts />
+      {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
+      {versionReady && !intro.active && <StudyPrompts />}
       <AccessContent plan={plan}>{children}</AccessContent>
       {!isQuiz && (
         <footer className="atlas-footer">

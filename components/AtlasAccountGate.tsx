@@ -5,6 +5,7 @@ import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
 import { AtlasIcon } from "@/components/AtlasIcon";
 import {
   cloudSyncAvailable,
@@ -68,9 +69,13 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
     };
   }, [isPublicPath]);
 
+  const guestIntro = useTabIntro(pathname, checked && !user && !isPublicPath);
   if (isPublicPath) return children;
   if (!checked) return <AccountGateLoading />;
-  if (!user) return <AccountRequired onAuthenticated={setUser} />;
+  if (!user) return <>
+    <AccountRequired onAuthenticated={setUser} />
+    {guestIntro.active && <AtlasTabIntro dismiss={guestIntro.dismiss} />}
+  </>;
   return children;
 }
 

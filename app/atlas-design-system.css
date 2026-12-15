@@ -9495,6 +9495,9 @@ body.atlas-sidebar-collapsed .account-avatar {
 .account-gate-card footer a { color: inherit; }
 .account-gate-confirmation { display: grid; gap: 16px; }
 .account-gate-confirmation .btn-primary { width: 100%; margin-top: 8px; }
+/* Avoid a flash of the session spinner before the tab intro. */
+@keyframes atlas-session-wait { from { opacity: 0; } to { opacity: 1; } }
+.account-gate--loading > * { animation: atlas-session-wait var(--atlas-motion-fast) 480ms backwards; }
 .account-gate--loading { align-content: center; gap: 17px; color: var(--atlas-secondary-text); font-weight: 680; }
 .account-gate-spinner { position: relative; display: grid; width: 92px; height: 92px; place-items: center; }
 .account-gate-spinner .atlas-icon { position: absolute; inset: 0; color: var(--atlas-blue); }

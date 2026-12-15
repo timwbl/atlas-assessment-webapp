@@ -1,0 +1,34 @@
+.inline, .intro {
+  color: #cc961e;
+  overflow: visible;
+}
+.inline {
+  display: inline-block;
+  width: .72em;
+  height: .72em;
+  margin-inline-start: .12em;
+  vertical-align: .015em;
+}
+.intro {
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  height: 41.786%;
+  width: auto;
+  margin-block: auto;
+}
+.inline[data-sign="heart"], .intro[data-sign="heart"] { color: #f34694; }
+@media (prefers-color-scheme: dark) {
+  .inline[data-sign="circle"], .intro[data-sign="circle"] { color: #efc76d; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro path {
+    stroke-dasharray: 1 1;
+    animation: trace 880ms var(--reveal) 1620ms both;
+  }
+}
+@keyframes trace {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  5% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
