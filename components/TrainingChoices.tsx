@@ -29,16 +29,18 @@ type Props = {
   progress: Record<string, AssessmentProgress | null | undefined>;
   title?: string;
   altfragen?: boolean;
+  compactResume?: boolean;
   reviewCount?: number;
 };
 
-export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount}: Props) {
+export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, compactResume = false}: Props) {
   const [pending, setPending] = useState<{href: string; label: string} | null>(null);
   const [pool, setPool] = useState<RoundSource[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
   const mixed = !!examPool(id);
-  const session = progress[id]?.activeSession;
+  const saved = progress[id]?.activeSession;
+  const session = saved?.questionOrder.length ? saved : null;
   const path = `/quiz/${encodeURIComponent(id)}?`;
   const origin = altfragen ? "&origin=altfragen" : "";
   const counts = roundCounts(mixed ? pool ?? [] : sources, progress, ROUND_SIZE);
@@ -67,7 +69,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
   ] as const;
 
   return <section className={styles.panel} aria-label={title || "Fragerunden"}>
-    {session && session.questionOrder.length > 0 &&
+    {session && !compactResume &&
       <Link prefetch={false} className={styles.resume} href={`${path}resume=1${origin}`}>
         <AtlasIcon name="play" size={25} />
         <span><strong>Runde fortsetzen</strong>
@@ -76,8 +78,16 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
         <AtlasIcon name="arrowRight" size={19} />
       </Link>}
     <div className={styles.group}>
-      <header><strong>{session ? "Neue Runde" : "Kurztraining"}</strong>
-        {title && <small>{title}</small>}
+      <header className={compactResume ? styles.compactHeader : undefined}>
+        <strong>{session && !compactResume ? "Neue Runde" : "Kurztraining"}</strong>
+        {compactResume ? session && (
+          <Link prefetch={false} className={styles.continueLink} href={`${path}resume=1${origin}`}
+            aria-label={`${title}: ${sessionName(session)} fortsetzen, Frage ${session.currentQuestionIndex + 1} von ${session.questionOrder.length}`}
+            title={`${sessionName(session)} · Frage ${session.currentQuestionIndex + 1} von ${session.questionOrder.length}`}>
+            <AtlasIcon name="play" size={17} />
+            Fortsetzen <span>{session.currentQuestionIndex + 1}/{session.questionOrder.length}</span>
+          </Link>
+        ) : title && <small>{title}</small>}
       </header>
       <div className={styles.grid} aria-busy={loading && !failed}>
         {kinds.map(kind => {

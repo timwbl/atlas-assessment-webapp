@@ -1296,6 +1296,31 @@ body {
   gap: 14px;
 }
 
+/* Both EKP catalogues share the card and training tracks, even when only
+   one title wraps or only one catalogue has a round in progress. */
+.ekp-catalog {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  row-gap: 8px;
+}
+
+@supports (grid-template-rows: subgrid) {
+  .ekp-catalog {
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+  }
+}
+
+.ekp-catalog .catalog-card {
+  grid-template-rows: auto 1fr auto auto;
+}
+
+.ekp-catalog .catalog-card-copy {
+  align-content: start;
+  overflow-wrap: anywhere;
+}
+
 .catalog-card {
   position: relative;
   display: grid;
@@ -9434,16 +9459,6 @@ body.atlas-sidebar-collapsed .account-avatar {
   backdrop-filter: none !important;
 }
 
-.dark .card,
-.dark .glass,
-.dark .dashboard-action-card,
-.dark .dashboard-progress-card,
-.dark .dashboard-next-card,
-.dark .dashboard-activity-card,
-.dark .exercise-library-shell .exercise-block-card,
-.dark .exercise-library-shell .assessment-card.card,
-.dark .library-selection-card,
-.dark .library-block-card,
 /* Account-only entry screen */
 .account-gate {
   position: fixed;
@@ -9498,6 +9513,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 .account-gate-confirmation .btn-primary { width: 100%; margin-top: 8px; }
 /* Avoid a flash of the session spinner before the tab intro. */
 @keyframes atlas-session-wait { from { opacity: 0; } to { opacity: 1; } }
+.atlas-launch-surface { position: fixed; inset: 0; background: var(--atlas-bg); }
 .account-gate--loading > * { animation: atlas-session-wait var(--atlas-motion-fast) 480ms backwards; }
 .account-gate--loading { align-content: center; gap: 17px; color: var(--atlas-secondary-text); font-weight: 680; }
 .account-gate-spinner { position: relative; display: grid; width: 92px; height: 92px; place-items: center; }
@@ -9513,6 +9529,16 @@ body.atlas-sidebar-collapsed .account-avatar {
   .account-gate-brand { margin-bottom: 27px; }
 }
 
+.dark .card,
+.dark .glass,
+.dark .dashboard-action-card,
+.dark .dashboard-progress-card,
+.dark .dashboard-next-card,
+.dark .dashboard-activity-card,
+.dark .exercise-library-shell .exercise-block-card,
+.dark .exercise-library-shell .assessment-card.card,
+.dark .library-selection-card,
+.dark .library-block-card,
 .dark .library-assessment-card,
 .dark .altfragen-filter-card,
 .dark .catalog-card,

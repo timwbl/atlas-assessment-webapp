@@ -24,16 +24,19 @@ function claimTab() {
 
 export function useTabIntro(pathname: string, ready = true) {
   const [page, setPage] = useState<string | null>(null);
+  const [resolved, setResolved] = useState(false);
   useLayoutEffect(() => {
     // Browser navigation during the intro must also dismiss it on return.
     setPage(current => current === pathname ? current : null);
-    if (!ready || /^\/(admin|auth|maintenance|datenschutz|nutzungsbedingungen|downloads\/anki)(\/|$)/.test(pathname)) return;
+    if (!ready) return;
+    setResolved(true);
+    if (/^\/(admin|auth|maintenance|datenschutz|nutzungsbedingungen|downloads\/anki)(\/|$)/.test(pathname)) return;
     const firstVisit = claimTab();
     // Never delay a running quiz or a return from a payment provider.
     if (firstVisit && !pathname.startsWith("/quiz/") && pathname !== "/abo" &&
         !location.hash.startsWith("#atlas-support=")) setPage(pathname);
   }, [pathname, ready]);
-  return { active: page === pathname, dismiss: () => setPage(null) };
+  return { resolved, active: page === pathname, dismiss: () => setPage(null) };
 }
 
 type Props = { variant?: BrandVariant; loading?: boolean; dismiss: () => void };

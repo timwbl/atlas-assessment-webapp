@@ -43,6 +43,7 @@ Das Script setzt:
    - `https://atlas-mc-fragen.netlify.app/auth/confirm` für bereits versendete Links
    - `http://localhost:3000/auth/confirm`
 6. Unter `Authentication > Email Templates > Confirm signup` den Inhalt aus `email-confirmation-template.html` einsetzen.
+7. Unter `Authentication > Emails > Reset password` den Betreff „Dein ATLAS-Passwort zurücksetzen“ und den Inhalt aus `password-recovery-template.html` einsetzen. Zuerst die WebApp ab Version 5.2.2 bereitstellen. Sie liest den einmaligen Prüfwert aus dem URL-Fragment und bestätigt ihn erst beim Speichern des neuen Passworts.
 
 ## Wichtig
 

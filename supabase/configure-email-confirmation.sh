@@ -11,6 +11,7 @@ REDIRECT_URL="${SITE_URL}/auth/confirm"
 LOCAL_REDIRECT_URL="http://localhost:3000/auth/confirm"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 TEMPLATE_FILE="${SCRIPT_DIR}/email-confirmation-template.html"
+RECOVERY_FILE="${SCRIPT_DIR}/password-recovery-template.html"
 
 command -v jq >/dev/null 2>&1 || {
   echo "Fehler: jq wird für dieses Script benötigt."
@@ -28,6 +29,7 @@ PAYLOAD="$(
   jq -n \
     --arg site_url "${SITE_URL}" \
     --arg redirects "${EXISTING_REDIRECTS},${REDIRECT_URL},${SITE_URL}/auth/callback,${SITE_URL}/auth/reset-password,${LOCAL_REDIRECT_URL}" \
+    --rawfile recovery_template "${RECOVERY_FILE}" \
     --rawfile confirmation_template "${TEMPLATE_FILE}" \
     '{
       site_url: $site_url,
@@ -35,7 +37,9 @@ PAYLOAD="$(
       external_email_enabled: true,
       mailer_autoconfirm: false,
       mailer_subjects_confirmation: "ATLAS E-Mail-Adresse bestätigen",
-      mailer_templates_confirmation_content: $confirmation_template
+      mailer_templates_confirmation_content: $confirmation_template,
+      mailer_subjects_recovery: "Dein ATLAS-Passwort zurücksetzen",
+      mailer_templates_recovery_content: $recovery_template
     }'
 )"
 

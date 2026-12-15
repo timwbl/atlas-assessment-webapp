@@ -37,6 +37,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const isAltfragenContext = useAltfragenRouteContext(pathname);
   const plan = useAccessPlan(pathname);
   const [versionReady, setVersionReady] = useState(false);
+  const isAuth = pathname.startsWith("/auth/");
   const intro = useTabIntro(pathname, versionReady);
   const member = useBrandMember(!/^\/(admin|auth|datenschutz|nutzungsbedingungen|maintenance)(\/|$)/.test(pathname));
   const variant = brandVariant(member, plan.mode === "plus");
@@ -47,6 +48,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   }, []);
 
   useLayoutEffect(() => {
+    // Never reload a confirmation or recovery link while it is being consumed.
+    if (isAuth) return;
     try {
       const storedVersion = window.localStorage.getItem(APP_VERSION_KEY);
       if (storedVersion !== APP_VERSION) window.localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
@@ -59,23 +62,34 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       setVersionReady(true);
       return;
     }
-    void Promise.resolve()
-      .then(async () => {
-        if ("caches" in window) {
-          const keys = await window.caches.keys();
-          await Promise.all(keys.filter((key) => key.startsWith("atlas-")).map((key) => window.caches.delete(key)));
-        }
-        if ("serviceWorker" in navigator) {
-          const registrations = await navigator.serviceWorker.getRegistrations();
-          await Promise.all(registrations.map((registration) => registration.unregister().catch(() => false)));
-        }
-      })
-      .finally(() => {
-        const url = new URL(window.location.href);
-        url.searchParams.set("atlas-refresh", APP_VERSION);
-        window.location.replace(url.toString());
-      });
-  }, []);
+    const cleanup = async () => {
+      if ("caches" in window) {
+        const keys = await window.caches.keys();
+        await Promise.all(keys.filter((key) => key.startsWith("atlas-")).map((key) => window.caches.delete(key)));
+      }
+      if ("serviceWorker" in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister().catch(() => false)));
+      }
+    };
+    // Keep a stalled cache or worker operation from blocking the launch screen.
+    const reload = () => {
+      const url = new URL(window.location.href);
+      url.searchParams.set("atlas-refresh", APP_VERSION);
+      window.location.replace(url.toString());
+    };
+    const fallback = window.setTimeout(reload, 2500);
+    let cancelled = false;
+    const finish = () => {
+      window.clearTimeout(fallback);
+      if (!cancelled) reload();
+    };
+    void cleanup().then(finish, finish);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallback);
+    };
+  }, [isAuth]);
 
   useEffect(() => {
     if (sidebarCollapsed === null) return;
@@ -85,9 +99,12 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   }, [sidebarCollapsed]);
 
   if (["/maintenance", "/datenschutz", "/nutzungsbedingungen"].includes(pathname)) return children;
-  if (pathname.startsWith("/admin") || pathname.startsWith("/auth/")) {
+  if (pathname.startsWith("/admin") || isAuth) {
     return <><ServiceWorkerRegistration />{children}</>;
   }
+  // A version refresh can span several frames. Mount the dashboard only
+  // once the tab has decided whether to open the full-screen intro.
+  if (!versionReady || !intro.resolved) return <div className="atlas-launch-surface" role="status" aria-label="ATLAS lädt" />;
   const isQuiz = pathname.startsWith("/quiz/");
 
   return (

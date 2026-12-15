@@ -30,8 +30,14 @@ export function PasswordRecoveryClient() {
     initialized.current = true;
     const query = new URLSearchParams(window.location.search);
     const hash = new URLSearchParams(window.location.hash.slice(1));
-    if (query.get("type") === "recovery") tokenHash.current = query.get("token_hash");
-    if (hash.get("type") === "recovery") recoveryToken.current = hash.get("access_token");
+    // In new mails the token stays in the fragment until the user submits
+    // a password. Retain support for links sent before this template change.
+    if (hash.get("type") === "recovery") {
+      tokenHash.current = hash.get("token_hash");
+      recoveryToken.current = hash.get("access_token");
+    } else if (query.get("type") === "recovery") {
+      tokenHash.current = query.get("token_hash");
+    }
     if (window.location.hash || window.location.search) {
       window.history.replaceState(window.history.state, "", RECOVERY_PATH);
     }

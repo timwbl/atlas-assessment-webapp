@@ -73,7 +73,7 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
 
   const guestIntro = useTabIntro(pathname, checked && !user && !isPublicPath);
   if (isPublicPath) return children;
-  if (!checked) return <AccountGateLoading />;
+  if (!checked || (!user && !guestIntro.resolved)) return <AccountGateLoading />;
   if (!user) return <>
     <AccountRequired onAuthenticated={setUser} />
     {guestIntro.active && <AtlasTabIntro dismiss={guestIntro.dismiss} />}

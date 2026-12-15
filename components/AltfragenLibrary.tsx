@@ -459,10 +459,10 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
   const ekp = ekpCatalog(assessment.id);
   if (!ekp || assessment.questionCount < ROUND_SIZE) return card;
   return (
-    <div className="grid gap-2">
+    <div className="ekp-catalog">
       {card}
       <TrainingChoices id={assessment.id} progress={{[assessment.id]:progress}} sources={[assessment]}
-        title={ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"} altfragen />
+        title={ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"} altfragen compactResume />
     </div>
   );
 }

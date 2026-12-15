@@ -32,6 +32,32 @@
   margin:2px 1px 10px;
 }
 .group header strong { font-size:1rem; }
+.group .compactHeader {
+  min-height: 44px;
+  align-items: center;
+  gap: 6px;
+  margin: 0 1px 8px;
+}
+.panel .continueLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: 14px;
+  background: var(--atlas-blue-soft);
+  color: var(--atlas-active-text);
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.continueLink span { font-size: .8rem; font-variant-numeric: tabular-nums; font-weight: 540; }
+.panel .continueLink:hover { background: color-mix(in srgb, var(--atlas-blue) 10%, var(--atlas-blue-soft)); }
+@container (max-width: 315px) {
+  .group .compactHeader strong { font-size: .9rem; }
+  .panel .continueLink { font-size: .82rem; padding-inline: 8px; gap: 4px; }
+  .continueLink svg { display: none; }
+}
 .grid { display:grid; gap:12px; grid-template-columns:repeat(4,minmax(0,1fr)); }
 .kind {
   display:flex;
