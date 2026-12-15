@@ -30,6 +30,31 @@ function load(path, mocks = {}, globals = {}) {
     const rows = await reviews.loadApprovedAssessmentReviews('test');
     assert.equal(JSON.stringify(rows), JSON.stringify([{rating:4,comment:'Gut'}]));
   }
+  // Older installations configured a Supabase REST endpoint instead of the project origin.
+  // Exercise the actual admin login handler with fake credentials and a local fetch stub.
+  for (const suffix of ["", "/rest/v1/", "/auth/v1"]) {
+    const origin = "https://fixture.supabase.invalid";
+    const env = { NEXT_PUBLIC_SUPABASE_URL: origin + suffix, NEXT_PUBLIC_SUPABASE_ANON_KEY: "fixture" };
+    const globals = { process: { env }, fetch: async (input, init) => {
+      const url = new URL(input);
+      assert.equal(url.origin, origin);
+      const id = init.headers.Authorization.slice(7);
+      if (url.pathname === "/auth/v1/user") return Response.json({ id });
+      assert.equal(url.pathname, "/rest/v1/profiles");
+      assert.equal(url.searchParams.get("id"), "eq." + id);
+      return Response.json([{ id, role: id === "admin" ? "admin" : "student",
+        atlas_plus_free: id === "grant", close_circle: id === "circle" }]);
+    }};
+    const api = load("lib/serverAuth.ts", { "./altfragenBlock": {} }, globals);
+    const admin = load("lib/adminSession.ts", { "./serverAuth": api }, globals);
+    const login = load("app/api/admin/access/route.ts", { "@/lib/adminSession": admin }, globals);
+    for (const id of ["admin", "student", "circle", "grant"]) {
+      const response = await login.POST(new NextRequest("https://atlas.test/api/admin/access", {
+        method: "POST", headers: { Authorization: "Bearer " + id }, body: "{}"
+      }));
+      assert.equal(response.ok, id === "admin", "role " + id + ", configured path " + suffix);
+    }
+  }
   const { brandVariant } = load("lib/brandAssets.ts");
   const student = { role: "student", closeCircle: false, priority: false };
   assert.equal(brandVariant(null, false), "standard");

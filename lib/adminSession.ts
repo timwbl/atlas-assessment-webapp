@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
+import { supabaseConfig } from "./serverAuth";
 
 export const ADMIN_SESSION_COOKIE = "atlas-admin-session";
 const SESSION_LIFETIME_SECONDS = 60 * 60 * 12;
@@ -59,9 +60,8 @@ export function adminSessionMaxAge(): number {
 
 export async function bearerBelongsToAdmin(authorization: string | null): Promise<boolean> {
   const token = authorization?.replace(/^Bearer\s+/i, "").trim();
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL?.trim().replace(/\/$/, "");
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY?.trim();
-  if (!token || !url || !anonKey) return false;
+  if (!token) return false;
+  const { url, anonKey } = supabaseConfig();
 
   const userResponse = await fetch(`${url}/auth/v1/user`, {
     headers: { apikey: anonKey, Authorization: `Bearer ${token}` },
