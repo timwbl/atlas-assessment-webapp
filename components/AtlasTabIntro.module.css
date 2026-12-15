@@ -19,8 +19,7 @@
   background: var(--atlas-bg);
   overscroll-behavior: contain;
 }
-.screen[data-variant="plus"], .screen[data-variant="heart"], .screen[data-variant="circle"] { --drawn: 2500ms; }
-.screen[data-variant="admin"] { --drawn: 2940ms; }
+.screen[data-variant="plus"], .screen[data-variant="heart"], .screen[data-variant="circle"], .screen[data-variant="admin"] { --drawn: 2500ms; }
 .screen[open] { display: grid; place-items: center; }
 .screen::backdrop { background: transparent; }
 :global(html):has(.screen[open]) { overflow: hidden; }
@@ -190,8 +189,32 @@
   .shimmer { display: none; }
 }
 
+/* The admin caption spans the wordmark, leaving the icon and word centred together. */
 .caption.admin {
+  left: 39.58%;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: .7em;
   color: #dc353f;
-  letter-spacing: .21em;
-  animation-delay: 2080ms;
+  font-size: 5.94cqw;
+  letter-spacing: .12em;
+  animation: none;
+}
+.admin svg {
+  flex: 1;
+  min-width: 0;
+  opacity: .8;
+}
+@media (prefers-color-scheme: dark) {
+  .caption.admin { color: #ff737a; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caption.admin { animation: appear 360ms var(--reveal) 1620ms both; }
+  /* Constant horizontal speed keeps the single beat even through the steep segments. */
+  .admin svg { animation: draw-pulse 640ms linear 1860ms both; }
+}
+@keyframes draw-pulse {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }

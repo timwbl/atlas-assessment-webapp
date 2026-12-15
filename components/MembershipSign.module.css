@@ -32,10 +32,3 @@
   5% { opacity: 1; }
   to { stroke-dashoffset: 0; opacity: 1; }
 }
-
-.intro[data-sign="admin"] { color: #dc353f; }
-@media (prefers-reduced-motion: no-preference) {
-  .intro path.base { animation-delay: 2310ms; animation-duration: 360ms; }
-  .intro[data-sign="admin"] circle { animation: gem 480ms var(--reveal) 2460ms both; }
-}
-@keyframes gem { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }

@@ -43,7 +43,7 @@ type Props = { variant?: BrandVariant; loading?: boolean; dismiss: () => void };
 
 export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }: Props) {
   const plus = variant === "plus";
-  const decorated = variant !== "standard";
+  const decorated = plus || variant === "heart" || variant === "circle";
   const dialog = useRef<HTMLDialogElement>(null);
   const finish = useRef(dismiss);
   useLayoutEffect(() => { finish.current = dismiss; });
@@ -85,7 +85,17 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
             {plus && <div className={styles.plus}><span /><span /></div>}
             <MembershipSign variant={variant} intro />
             {variant === "circle" && <span className={styles.caption}>Close-Circle</span>}
-            {variant === "admin" && <span className={`${styles.caption} ${styles.admin}`}>ADMIN</span>}
+            {variant === "admin" && (
+              <span className={`${styles.caption} ${styles.admin}`}>
+                ADMIN
+                <svg aria-hidden="true" viewBox="0 0 160 32" fill="none">
+                  <path
+                    d="M1.5 17H25C30 17 30 13 35 13S40 17 45 17H55L59 20L65 2L71 29L76 17H91C99 17 101 9 109 9S119 17 127 17H158.5"
+                    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
+                  />
+                </svg>
+              </span>
+            )}
           </div>
           <div className={styles.shimmer} aria-hidden="true"><AtlasPageLoading /></div>
         </>
