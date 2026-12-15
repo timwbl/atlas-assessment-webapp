@@ -1,5 +1,6 @@
 "use client";
 
+import { ReportQuestion } from "./QuestionReports";
 import { AtlasIcon } from "./AtlasIcon";
 import { examPool, examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
@@ -26,6 +27,7 @@ import type {
 } from "@/lib/types";
 
 type Props = {
+  syncIndicator?: React.ReactNode;
   random: boolean;
   saveWarning?: string;
   history?: QuestionHistory;
@@ -43,7 +45,7 @@ type ReviewFilter = ReviewStatus | "all" | "practice";
 const states = Object.keys(statusNames) as ReviewStatus[];
 const pageSize = 20;
 
-export function ResultsPage({ saveWarning, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -111,6 +113,7 @@ export function ResultsPage({ saveWarning, history, random, assessment, animateA
             <span key={status} data-status={status}><b>{counts[status]}</b> {statusNames[status].toLowerCase()}</span>
           ))}
         </div>
+        {syncIndicator}
         <div className="result-buttons">
           {practiceCount > 0 && (
             <button className="btn-primary" type="button" onClick={onRepeatWrong}>
@@ -219,6 +222,8 @@ function ReviewQuestion({ visits, assessment, number, row, status }: {
               ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
               : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
+          <div className="px-5"><ReportQuestion assessmentId={examPool(assessment.id) ? question.sourceAssessmentId! : assessment.id}
+            questionId={examPool(assessment.id) ? question.sourceQuestionId! : question.id} /></div>
           <EkpHistory question={question} visits={visits} />
           <QuestionExplanationPanel answer={row.answer}
             objective={assessment.learningObjectives.find((item) => item.id === question.learningObjectiveId)?.text}

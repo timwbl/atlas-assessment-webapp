@@ -282,11 +282,11 @@ export async function pushAllProgress(progress = getAllProgress(), owner = getSt
   });
 }
 
-export async function syncAssessmentProgress(assessmentId: string, sourceIds: string[] = []): Promise<void> {
+export async function syncAssessmentProgress(assessmentId: string, sourceIds: string[] = []): Promise<boolean> {
   const owner = getStoredSession()?.user.id;
   const resetVersion = progressResetVersion;
   const session = await ensureSession();
-  if (!session || session.user.id !== owner || activeProgressResets) return;
+  if (!session || session.user.id !== owner || activeProgressResets) return false;
   const ids = [...new Set([assessmentId, ...sourceIds])];
   const filter = ids.length === 1
     ? `eq.${encodeURIComponent(assessmentId)}`
@@ -295,7 +295,7 @@ export async function syncAssessmentProgress(assessmentId: string, sourceIds: st
     `user_progress?select=assessment_id,progress&user_id=eq.${encodeURIComponent(owner)}&assessment_id=${filter}`,
     { cache: "no-store" }, session.access_token
   );
-  if (getStoredSession()?.user.id !== owner || resetVersion !== progressResetVersion) return;
+  if (getStoredSession()?.user.id !== owner || resetVersion !== progressResetVersion) return false;
   const remote = new Map(records.map((record) => [record.assessment_id, record.progress]));
   const merged = ids.map((id) => {
     const local = getProgress(id);
@@ -310,6 +310,7 @@ export async function syncAssessmentProgress(assessmentId: string, sourceIds: st
       user_id: owner, assessment_id: progress.assessmentId, progress, updated_at: new Date().toISOString()
     })))
   }, session.access_token);
+  return getStoredSession()?.user.id === owner;
 }
 
 export async function resetCloudProgress(assessmentId: string): Promise<void> {

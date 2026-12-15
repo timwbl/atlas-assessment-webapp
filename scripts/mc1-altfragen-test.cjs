@@ -6,6 +6,13 @@ const ts = require("typescript");
 const root = path.resolve(__dirname, "..");
 const modules = new Map();
 let stored = null;
+const reports = new Map();
+const reportStore = {
+  list: async () => ({ blobs: [...reports.keys()].map((key) => ({ key })) }),
+  get: async (key) => reports.get(key),
+  getWithMetadata: async (key) => ({ data: reports.get(key), etag: "1" }),
+  setJSON: async (key, value) => { reports.set(key, value); return { modified: true }; }
+};
 
 function load(file) {
   const filename = path.resolve(root, file);
@@ -19,7 +26,7 @@ function load(file) {
   const localRequire = (name) => {
     if (name === "server-only") return {};
     if (name === "@netlify/blobs") return {
-      getStore: () => ({
+      getStore: ({ name }) => name === "atlas-question-reports" ? reportStore : ({
         get: async (key) => key === "hs2026-mc1" ? stored : null,
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
@@ -135,6 +142,21 @@ async function main() {
   assert.match(authorized.headers.get("cache-control"), /private, no-store/);
   assert.equal((await authorized.json()).assessment.questions.length, catalogs[0].questions.length);
   assert.equal((await detail.GET(request("pending"), params)).status, 403);
+  const reportApi = load("app/api/question-reports/route.ts");
+  const issue = { assessmentId: catalogs[0].id, questionId: catalogs[0].questions[0].id,
+    reason: "Unklare Formulierung", note: "Test" };
+  assert.equal((await reportApi.POST(request("pending", issue))).status, 403);
+  assert.equal((await reportApi.POST(request("approved", { ...issue, reason: "" }))).status, 400);
+  assert.equal((await reportApi.POST(request("approved", { ...issue, questionId: "missing" }))).status, 404);
+  for (let i = 0; i < 2; i++) assert.equal((await reportApi.POST(request("approved", issue))).status, 200);
+  assert.equal((await reportApi.GET(request("approved"))).status, 403);
+  const inbox = await (await reportApi.GET(request("admin"))).json();
+  assert.equal(inbox.reports.length, 1);
+  const change = { ...inbox.reports[0], resolved: true };
+  assert.equal((await reportApi.PATCH(request("approved", change))).status, 403);
+  assert.equal((await reportApi.PATCH(request("admin", { ...change, updatedAt: "old" }))).status, 409);
+  assert.equal((await reportApi.PATCH(request("admin", change))).status, 200);
+  assert.equal((await (await reportApi.GET(request("admin"))).json()).reports[0].resolved, true);
   const { examPoolId, examPool, catalogMatchesExam, ROUND_SIZE } = load("lib/altfragenCatalog.ts");
   const { fisherYatesShuffle, createSessionQuestions, restoreSessionQuestions } = load("lib/sessionQuestions.ts");
   const { questionState, optionKey, buildResultRows, toStoredQuestionResult, toggleStatement,

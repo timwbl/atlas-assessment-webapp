@@ -16,6 +16,7 @@ export type AdminView =
   | "altfragen"
   | "quality"
   | "recommendations"
+  | "reports"
   | "reviews"
   | "downloads"
   | "users"
@@ -27,6 +28,10 @@ const AdminEditor = dynamic(
 );
 const AdminAltfragenRequests = dynamic(
   () => import("@/components/AdminAltfragenRequests").then((module) => module.AdminAltfragenRequests),
+  { loading: AdminLoading }
+);
+const AdminReports = dynamic(
+  () => import("@/components/QuestionReports").then((module) => module.AdminReports),
   { loading: AdminLoading }
 );
 const AdminAssessmentReviews = dynamic(
@@ -64,6 +69,7 @@ const NAV_GROUPS: Array<{ label: string; items: Array<{ id: AdminView; label: st
   { label: "Lerninhalte", items: [
     { id: "assessments", label: "Übungen", icon: "book" },
     { id: "altfragen", label: "Altfragen", icon: "archive" },
+    { id: "reports", label: "Fragenmeldungen", icon: "clipboard" },
     { id: "quality", label: "Fragenqualität", icon: "checklist" },
     { id: "recommendations", label: "Empfehlungen", icon: "star" },
     { id: "downloads", label: "Downloads", icon: "folder" }
@@ -143,6 +149,7 @@ export function AdminWorkspace() {
             {view === "requests" && <AdminAltfragenRequests />}
             {view === "assessments" && <AdminEditor contentType="assessment" />}
             {view === "altfragen" && <AdminEditor contentType="altfragen" />}
+            {view === "reports" && <AdminReports />}
             {view === "quality" && <AdminQuestionQualityReport onNavigate={navigate} />}
             {view === "recommendations" && <AdminBlockRecommendations />}
             {view === "reviews" && <AdminAssessmentReviews />}

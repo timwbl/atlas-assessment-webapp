@@ -262,6 +262,7 @@ export type ActiveQuizSession = {
   questionOrder: string[];
   optionOrder: Record<string, string[]>;
   revealedQuestionIds: string[];
+  excludedOptions?: Record<string, string[]>;
   startedAt: string;
   lastOpenedAt: string;
   mode: QuizMode;

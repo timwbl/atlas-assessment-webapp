@@ -1819,3 +1819,34 @@ a.dashboard-study-row:active {
   .result-stem { font-size: 1rem; }
   .assessment-review-shell :is(.review-question-card, .review-option, .review-option-list) { min-width: 0; }
 }
+
+/* Quiz tools */
+.learn-choice { display: flex; align-items: stretch; gap: .375rem; min-width: 0; }
+.learn-choice .question-option { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.learn-choice .question-option[data-excluded=true] .question-option-copy {
+  color: var(--atlas-secondary-text); text-decoration: line-through; text-decoration-thickness: 2px;
+}
+.learn-strike, .learn-link, .learn-sync button {
+  display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+  color: var(--atlas-active-text); min-height: 44px; font-size: .84rem; font-weight: 610;
+}
+.learn-strike { min-width: 44px; border: 1px solid var(--atlas-hairline); border-radius: 1rem; color: var(--atlas-secondary-text); }
+.learn-strike[aria-pressed=true] { background: var(--atlas-blue-soft); color: var(--atlas-active-text); }
+.learn-tools, .learn-sync { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .7rem; justify-content: space-between; }
+.learn-sync { color: var(--atlas-secondary-text); font-size: .79rem; font-weight: 510; }
+.learn-sync[data-state=failed], .learn-sync[data-state=offline] { color: var(--atlas-answer-wrong); }
+.assessment-review-shell .learn-sync { margin-top: .5rem; }
+.learn-dialog { padding: 1.4rem; border-radius: 1.4rem; }
+.learn-dialog h2 { font-weight: 740; font-size: 1.2rem; }
+.learn-dialog :is(select,textarea) { display: block; width: 100%; max-width: 100%; font-size: 1rem; }
+.learn-dialog textarea { min-height: 5rem; padding: .65rem; }
+.learn-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(44px,1fr)); gap: .45rem; margin-top: 1rem; }
+.learn-grid .atlas-quiz-step { width: 100%; height: 44px; position: relative; }
+.learn-mark { position: absolute; width: .42rem; height: .42rem; top: .3rem; left: .3rem; border-radius: 100%; background: var(--atlas-active-text); }
+@media (max-width: 520px) {
+  .learn-dialog { padding: .25rem 1rem 1rem; }
+  .learn-tools { gap: 0 .4rem; }
+  .learn-tools .learn-link { font-size: .8rem; }
+  .learn-tools .learn-sync { font-size: .735rem; }
+  .learn-choice .question-option { padding: .75rem !important; gap: .55rem; }
+}

@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { ReportQuestion } from "./QuestionReports";
+import { QuizKeyboard, SyncIndicator, type SyncState } from "./QuizControls";
 import { QuestionImages } from "./QuestionImages";
 import { QuestionRenderer } from "./QuestionRenderer";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
@@ -18,6 +20,7 @@ import {
   buildResultRows,
   correctAnswerLabel,
   evaluateQuestion,
+  optionKey,
   questionState,
   reviewState,
   updateAnswer,
@@ -111,6 +114,25 @@ export function QuizEngine({
   const [revealed, setRevealed] = useState<Record<string, boolean>>(initial.current.revealed);
   const [startedAt, setStartedAt] = useState(initial.current.startedAt);
   const [result, setResult] = useState<QuizResult | null>(null);
+  const [gridOpen, setGridOpen] = useState(false);
+  const [excluded, setExcluded] = useState<Record<string, string[]>>(resumed?.excludedOptions || {});
+  const [syncState, setSyncState] = useState<SyncState>("pending");
+  const syncVersion = useRef(0);
+  const retrySave = useRef<() => void>(() => undefined);
+  const sync = useCallback(async (revision: number, sources: string[] = []) => {
+    if (revision !== syncVersion.current || owner !== getStoredSession()?.user.id) return;
+    if (!owner) { setSyncState("local"); return; }
+    setSyncState("syncing");
+    const saved = await syncAssessmentProgress(assessment.id, sources).catch(() => false);
+    if (revision === syncVersion.current) setSyncState(saved ? "synced" : "offline");
+  }, [owner, assessment.id]);
+  useEffect(() => {
+    if (syncState !== "offline") return;
+    const retry = () => retrySave.current();
+    window.addEventListener("online", retry);
+    return () => window.removeEventListener("online", retry);
+  }, [syncState]);
+  const indicator = <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
   const [finishError, setFinishError] = useState("");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [progress, setProgress] = useState(() => getProgress(assessment.id));
@@ -125,13 +147,14 @@ export function QuizEngine({
     setMode(next.mode);
     setQuestions(next.questions);
     setIndex(next.index);
+    setExcluded(resumed?.excludedOptions || {});
     setAnswers(next.answers);
     setRevealed(next.revealed);
     setStartedAt(next.startedAt);
     setProgress(getProgress(assessment.id));
     setResult(null);
     setFinishError("");
-  }, [assessment, initialMode, limit, quick, resume]);
+  }, [assessment, initialMode, limit, quick, resume, resumed]);
 
   useEffect(() => {
     setCompanionExamMode(mode === "exam" && !result);
@@ -200,6 +223,7 @@ export function QuizEngine({
       lectureId: assessment.lectureCode,
       currentQuestionIndex: index,
       answers: sessionAnswers,
+      excludedOptions: excluded,
       ...sessionOrder,
       revealedQuestionIds: Object.keys(revealed).filter((id) => revealed[id]),
       startedAt,
@@ -211,26 +235,39 @@ export function QuizEngine({
     };
     pendingSession.current = { assessmentId: assessment.id, session };
 
+    const revision = ++syncVersion.current;
+    setSyncState("pending");
+    let saved = false;
+    const persist = () => {
+      if (revision !== syncVersion.current || owner !== getStoredSession()?.user.id) return;
+      try {
+        saveActiveQuizSession(assessment.id, session);
+        saved = true;
+        setSyncState("local");
+      } catch { setSyncState("failed"); }
+    };
+    retrySave.current = () => {
+      if (!saved) persist();
+      if (saved) void sync(revision);
+    };
     if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
     localSaveTimer.current = window.setTimeout(() => {
-      if (owner === getStoredSession()?.user.id) {
-        saveActiveQuizSession(assessment.id, session);
-      }
+      persist();
       localSaveTimer.current = null;
     }, 180);
 
     if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
     cloudSyncTimer.current = window.setTimeout(() => {
-      if (owner === getStoredSession()?.user.id) void syncAssessmentProgress(assessment.id).catch(() => undefined);
+      if (saved) void sync(revision);
       cloudSyncTimer.current = null;
     }, 2200);
-  }, [sessionAnswers, sessionOrder, assessment, index, limit, mode, owner, questions, quick, result, revealed, startedAt]);
+  }, [sessionAnswers, sessionOrder, excluded, sync, assessment, index, limit, mode, owner, questions, quick, result, revealed, startedAt]);
 
   useEffect(() => {
     function flushSession() {
       const pending = pendingSession.current;
       if (pending && owner === getStoredSession()?.user.id) {
-        saveActiveQuizSession(pending.assessmentId, pending.session);
+        try { saveActiveQuizSession(pending.assessmentId, pending.session); } catch { setSyncState("failed"); }
       }
     }
 
@@ -248,7 +285,13 @@ export function QuizEngine({
   const setAnswer = useCallback((answer: UserAnswer) => {
     if (!questionId) return;
     setAnswers((current) => updateAnswer(current, questionId, answer));
-  }, [questionId]);
+    const selected = question.options.find((option) => optionKey(option) === answer.selected);
+    if (selected) {
+      const id = stableOptionId(selected);
+      setExcluded((prev) => prev[questionId]?.includes(id)
+        ? { ...prev, [questionId]: prev[questionId].filter((key) => key !== id) } : prev);
+    }
+  }, [question, questionId]);
 
   const steps = useMemo(() => questions.map((item) =>
     questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
@@ -259,6 +302,7 @@ export function QuizEngine({
   if (result) {
     return (
       <ResultsPage
+        syncIndicator={indicator}
         saveWarning={finishError}
         history={progress.questionHistory}
         assessment={assessment}
@@ -375,20 +419,27 @@ export function QuizEngine({
       analysis
     };
 
-    try {
-      pendingSession.current = null;
-      if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
-      if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
-      const savedProgress = recordAttempt(assessment, attempt, rows);
-      const sources = mixed ? rows.flatMap(({ question }) =>
-        question.sourceAssessmentId && answers[question.id] ? [question.sourceAssessmentId] : []) : [];
-      void syncAssessmentProgress(assessment.id, sources).catch(() =>
-        setFinishError("Lokal gespeichert. Der Kontoabgleich ist noch ausstehend."));
-      setProgress(savedProgress);
-      setFinishError("");
-    } catch (error) {
-      setFinishError(error instanceof Error ? error.message : "Der Fortschritt konnte lokal nicht gespeichert werden.");
+    const revision = ++syncVersion.current;
+    function saveResult() {
+      if (owner !== getStoredSession()?.user.id || revision !== syncVersion.current) return;
+      try {
+        pendingSession.current = null;
+        if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
+        if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
+        const savedProgress = recordAttempt(assessment, attempt, rows);
+        const sources = mixed ? rows.flatMap(({ question }) =>
+          question.sourceAssessmentId && answers[question.id] ? [question.sourceAssessmentId] : []) : [];
+        retrySave.current = () => { void sync(revision, sources); };
+        retrySave.current();
+        setProgress(savedProgress);
+        setFinishError("");
+      } catch {
+        setSyncState("failed");
+        setFinishError("Die Runde konnte nicht gespeichert werden. Bitte prüfe den verfügbaren Speicher.");
+      }
     }
+    retrySave.current = saveResult;
+    saveResult();
 
     setResult({ rows, attempt, animateArrival });
     triggerAriEvent("assessment_completed");
@@ -400,6 +451,7 @@ export function QuizEngine({
     setMode(nextMode);
     setQuestions(createSessionQuestions(selected));
     setIndex(0);
+    setExcluded({});
     setAnswers({});
     setRevealed({});
     setStartedAt(new Date().toISOString());
@@ -414,6 +466,7 @@ export function QuizEngine({
     setMode(nextMode);
     setQuestions(createSessionQuestions(nextQuestions));
     setIndex(0);
+    setExcluded({});
     setAnswers({});
     setRevealed({});
     setStartedAt(new Date().toISOString());
@@ -467,11 +520,18 @@ export function QuizEngine({
               state={steps[itemIndex]} onSelect={goToQuestion} />
           ))}
         </nav>
+        <div className="learn-tools">
+          <button type="button" className="learn-link" onClick={() => setGridOpen(true)}>
+            <AtlasIcon name="dashboard" size={16} /> Fragenübersicht
+          </button>
+          {indicator}
+        </div>
         <details className="quiz-session-options">
           <summary className="atlas-disclosure-summary">
             Modus und Optionen
             <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
           </summary>
+          <p className="text-sm text-[var(--muted)]">A–E wählt die Antwort. Bei K-prim wechselt der Buchstabe zwischen richtig, falsch und offen. Enter zeigt die Lösung oder führt weiter.</p>
           <div className="quiz-session-option-content">
             <div className="quiz-mode-tabs atlas-quiz-mode-tabs" role="group" aria-label="Quizmodus">
               {(["training", "exam", "review"] as QuizMode[]).map((value) => (
@@ -513,7 +573,17 @@ export function QuizEngine({
         <h1 className="quiz-question-title" ref={questionHeading} tabIndex={-1}>{question.stem}</h1>
         <QuestionImages images={question.images} key={question.id} />
         <div className="atlas-quiz-answer-list">
-          <QuestionRenderer question={question} answer={currentAnswer} revealed={isRevealed} onChange={setAnswer} />
+          <QuizKeyboard question={question} answer={currentAnswer} locked={isRevealed} change={setAnswer}
+            advance={() => revealOrNext(false)} />
+          <QuestionRenderer question={question} answer={currentAnswer} revealed={isRevealed} onChange={setAnswer}
+            excluded={excluded[question.id]} onExclude={(id) => {
+              const chosen = question.options.find((option) => optionKey(option) === currentAnswer.selected);
+              if (chosen && stableOptionId(chosen) === id) setAnswer({});
+              setExcluded((current) => {
+                const prior = current[question.id] || [];
+                return { ...current, [question.id]: prior.includes(id) ? prior.filter((value) => value !== id) : [...prior, id] };
+              });
+            }} />
         </div>
 
         {isRevealed && (
@@ -552,12 +622,32 @@ export function QuizEngine({
             </button>
           </div>
         </div>
+        <div className="learn-tools">
+          <ReportQuestion key={question.id} assessmentId={mixed ? question.sourceAssessmentId! : assessment.id}
+            questionId={mixed ? question.sourceQuestionId! : question.id} />
+        </div>
         {finishError && (
           <p className="quiz-save-warning" role="alert">
             {finishError}
           </p>
         )}
       </article>
+      {gridOpen && <AtlasDialog label="Fragenübersicht" className="learn-dialog" onDismiss={() => setGridOpen(false)}>
+        {(dismiss) => <>
+          <div className="learn-tools"><h2>Fragenübersicht</h2>
+            <button type="button" className="learn-link" onClick={dismiss}>Schliessen</button></div>
+          <p className="my-2 text-sm text-[var(--muted)]">{answeredCount} beantwortet · {openCount} offen</p>
+          {openCount > 0 && <button type="button" className="btn-secondary" onClick={() => {
+            setGridOpen(false);
+            goToQuestion(steps.indexOf("open"));
+          }}>Zur ersten offenen Frage</button>}
+          <nav className="learn-grid" aria-label="Alle Fragen">
+            {questions.map((item, i) => <QuestionStep key={item.id} number={i + 1} current={index === i}
+              state={steps[i]} marked={!!progress.questionStats[item.id]?.markedForReview}
+              onSelect={(next) => { setGridOpen(false); goToQuestion(next); }} />)}
+          </nav>
+        </>}
+      </AtlasDialog>}
       {confirmation && (
         <AtlasDialog
           className="quiz-confirmation"
@@ -572,6 +662,8 @@ export function QuizEngine({
                 ? openCount === 1 ? "Eine Frage ist noch offen." : `${openCount} Fragen sind noch offen.`
                 : `Mit «${QUIZ_MODE_LABELS[confirmation.mode]}» beginnst du eine neue Runde. Die Antworten aus dieser Runde gehen dabei verloren.`}</p>
               <div className="quiz-confirmation-actions">
+                {confirmation.kind === "finish" && openCount > 0 && <button className="btn-secondary" type="button"
+                  onClick={() => { setConfirmation(null); goToQuestion(steps.indexOf("open")); }}>Erste offene Frage</button>}
                 <button className="btn-secondary" onClick={dismiss} type="button">Weiter üben</button>
                 <button
                   className="btn-primary"
@@ -597,18 +689,20 @@ const stepLabels = {
   open: "offen", answered: "beantwortet", correct: "richtig", partial: "teilrichtig", incorrect: "falsch"
 };
 
-const QuestionStep = memo(function QuestionStep({ number, current, state, onSelect }: {
+const QuestionStep = memo(function QuestionStep({ number, current, marked, state, onSelect }: {
+  marked?: boolean;
   number: number; current: boolean; state: keyof typeof stepLabels; onSelect: (index: number) => void;
 }) {
-  const label = `Frage ${number}: ${stepLabels[state]}`;
+  const label = `Frage ${number}: ${stepLabels[state]}${marked ? ", markiert" : ""}`;
   const icon = state === "correct" ? "check" : state === "incorrect" ? "x" : state === "partial" ? "minus" : null;
   return (
     <button
       type="button" aria-current={current ? "step" : undefined} aria-label={label} title={label}
       className={`quiz-progress-dot atlas-quiz-step is-${state}${current ? " is-current" : ""}`}
-      onClick={() => { if (!current) onSelect(number - 1); }}
+      onClick={() => { if (!current || marked !== undefined) onSelect(number - 1); }}
     >
       {number}
+      {marked && <span className="learn-mark" />}
       {icon && <AtlasIcon className="quiz-step-complete" name={icon} size={12} />}
     </button>
   );

@@ -1,0 +1,84 @@
+import { createHash } from "node:crypto";
+import { getStore } from "@netlify/blobs";
+import { NextResponse } from "next/server";
+import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
+import { loadServerAssessmentById } from "@/lib/serverAssessments";
+import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
+import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
+import { isAltfragenBlock } from "@/lib/altfragenBlock";
+import { mc1Catalog } from "@/lib/mc1Altfragen";
+import { ekpCatalog } from "@/lib/ekpAltfragen";
+import { reportReasons, type QuestionReport } from "@/lib/questionReports";
+
+export const dynamic = "force-dynamic";
+function response(value: unknown, status = 200) {
+  return NextResponse.json(value, { status, headers: { "Cache-Control": "private, no-store", Vary: "Authorization" } });
+}
+function store() {
+  return getStore({ name: "atlas-question-reports", region: "eu-central-1", consistency: "strong" });
+}
+async function input(request: Request) {
+  if (Number(request.headers.get("content-length")) > 6000) return null;
+  const body = await request.text();
+  if (body.length > 6000) return null;
+  try { return JSON.parse(body) as Record<string, unknown>; } catch { return null; }
+}
+const unavailable = () => response({ error: "Meldungen sind momentan nicht verfügbar." }, 503);
+
+export async function POST(request: Request) {
+  const auth = await authenticateRequest(request);
+  if (!auth) return response({ error: "Bitte erneut anmelden." }, 401);
+  const { assessmentId, questionId, reason, note } = await input(request) || {};
+  if (typeof assessmentId !== "string" || typeof questionId !== "string" || typeof reason !== "string"
+    || !reportReasons.some((item) => item === reason) || typeof note !== "string" || note.length > 600)
+    return response({ error: "Bitte prüfe deine Angaben." }, 400);
+  try {
+    const ekp = ekpCatalog(assessmentId);
+    const mc1 = mc1Catalog(assessmentId);
+    const protectedContent = !!(ekp || mc1);
+    if (protectedContent && !await canAccessAltfragen(auth)) return response({}, 403);
+    const assessment = ekp ? await loadEkpAssessment(assessmentId)
+      : mc1 ? await loadMc1Assessment(assessmentId) : await loadServerAssessmentById(assessmentId);
+    if (assessment && !protectedContent && isAltfragenBlock(assessment.block) && !await canAccessAltfragen(auth))
+      return response({}, 403);
+    const question = assessment?.questions.find((item) => item.id === questionId);
+    if (!assessment || !question) return response({ error: "Frage nicht gefunden." }, 404);
+    // Repeated submissions update a single private report for this account and question.
+    const id = createHash("sha256").update(JSON.stringify([auth.user.id, assessmentId, questionId])).digest("hex");
+    const report: QuestionReport = { id, assessmentId, questionId, title: assessment.title,
+      stem: question.stem, reason, note: note.trim(), updatedAt: new Date().toISOString(), resolved: false };
+    await store().setJSON(id, report);
+    return response({ ok: true });
+  } catch { return unavailable(); }
+}
+
+export async function GET(request: Request) {
+  const auth = await authenticateRequest(request);
+  if (auth?.profile.role !== "admin") return response({ error: "Adminzugang erforderlich." }, 403);
+  try {
+    const storage = store();
+    const { blobs } = await storage.list();
+    const reports: QuestionReport[] = [];
+    for (let i = 0; i < blobs.length; i += 12) {
+      const batch = await Promise.all(blobs.slice(i, i + 12).map(({ key }) => storage.get(key, { type: "json" })));
+      for (const report of batch) if (report) reports.push(report);
+    }
+    return response({ reports: reports.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)) });
+  } catch { return unavailable(); }
+}
+
+export async function PATCH(request: Request) {
+  const auth = await authenticateRequest(request);
+  if (auth?.profile.role !== "admin") return response({}, 403);
+  const { id, resolved, updatedAt } = await input(request) || {};
+  if (typeof id !== "string" || !/^[a-f0-9]{64}$/.test(id) || typeof resolved !== "boolean") return response({}, 400);
+  try {
+    const storage = store();
+    const entry = await storage.getWithMetadata(id, { type: "json" });
+    if (!entry) return response({}, 404);
+    if (entry.data.updatedAt !== updatedAt) return response({ error: "Meldung wurde geändert. Bitte neu laden." }, 409);
+    const report = { ...entry.data, resolved, updatedAt: new Date().toISOString() };
+    const saved = await storage.setJSON(id, report, { onlyIfMatch: entry.etag });
+    return saved.modified ? response({ report }) : response({ error: "Bitte neu laden." }, 409);
+  } catch { return unavailable(); }
+}

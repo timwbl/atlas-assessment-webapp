@@ -5,6 +5,8 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { useCompanion } from "./companion/CompanionProvider";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
 import { QuestionImages } from "./QuestionImages";
+import { ReportQuestion } from "./QuestionReports";
+import { QuizKeyboard } from "./QuizControls";
 import { QuestionRenderer } from "./QuestionRenderer";
 import motion from "./QuizResultMotion.module.css";
 import {
@@ -484,6 +486,11 @@ export function FastQuizClient({
           </div>
           <h1 ref={questionHeading} tabIndex={-1}>{question.stem}</h1>
           <QuestionImages images={question.images} key={question.id} />
+          <QuizKeyboard question={question} answer={currentAnswer} change={setAnswer} advance={() => {
+            if (!answered) return;
+            if (index === questions.length - 1) finishQuiz(false);
+            else goToQuestion(index + 1);
+          }} />
           <QuestionRenderer
             answer={currentAnswer}
             onChange={setAnswer}
@@ -491,6 +498,9 @@ export function FastQuizClient({
             revealed={false}
           />
 
+          {candidateById.get(question.id) && <ReportQuestion key={question.id}
+            assessmentId={candidateById.get(question.id)!.assessmentId}
+            questionId={candidateById.get(question.id)!.sourceQuestionId} />}
           {answered && (
             <fieldset className="fast-quiz-confidence">
               <legend>Wie sicher bist du?</legend>
