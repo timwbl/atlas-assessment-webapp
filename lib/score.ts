@@ -4,7 +4,8 @@ import type {
   QuestionOption,
   QuizResultRow,
   StoredQuestionResult,
-  UserAnswer
+  UserAnswer,
+  QuizMode
 } from "./types";
 
 export function optionKey(option: QuestionOption): string {
@@ -13,6 +14,36 @@ export function optionKey(option: QuestionOption): string {
 
 export function optionLabel(option: QuestionOption): string {
   return option.displayId || option.id;
+}
+
+export function isAnswered(question: AssessmentQuestion, answer?: UserAnswer): boolean {
+  if (!answer) return false;
+  return question.type === "A" ? !!answer.selected
+    : question.options.every((option) => typeof answer.kprim?.[optionKey(option)] === "boolean");
+}
+
+export function updateAnswer(answers: Record<string, UserAnswer>, id: string, answer: UserAnswer) {
+  const next = { ...answers };
+  if (answer.selected || Object.keys(answer.kprim || {}).length) next[id] = answer;
+  else delete next[id];
+  return next;
+}
+
+export function toggleStatement(answer: UserAnswer | undefined, key: string, value: boolean): UserAnswer {
+  const kprim = { ...answer?.kprim };
+  if (kprim[key] === value) delete kprim[key];
+  else kprim[key] = value;
+  return { kprim };
+}
+
+export function questionState(question: AssessmentQuestion, answer: UserAnswer | undefined, mode: QuizMode, revealed: boolean) {
+  if (!isAnswered(question, answer)) return "open";
+  if (mode === "exam" || !revealed) return "answered";
+  return evaluateQuestion(question, answer).status;
+}
+
+export function reviewState(row: QuizResultRow): AnswerStatus | "open" {
+  return isAnswered(row.question, row.answer) ? row.status : "open";
 }
 
 export function isQuestionCorrect(question: AssessmentQuestion, answer: UserAnswer | undefined): boolean {
@@ -80,13 +111,12 @@ export function evaluateQuestion(
       if (chosen === option.correct) correctStatements += 1;
       else if (chosen === true && option.correct === false) falsePositives += 1;
       else if (chosen === false && option.correct === true) falseNegatives += 1;
-      else if (typeof chosen !== "boolean" && option.correct) falseNegatives += 1;
     });
 
     const totalStatements = question.options.length;
     const status: AnswerStatus = correctStatements === totalStatements
       ? "correct"
-      : correctStatements > 0
+      : correctStatements === totalStatements - 1
         ? "partial"
         : "incorrect";
     const points = correctStatements === totalStatements

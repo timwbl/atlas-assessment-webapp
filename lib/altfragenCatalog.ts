@@ -20,7 +20,7 @@ function legacyBlock(value: string): string | null {
 }
 
 export function isProtectedAltfragenCatalog(id: string): boolean {
-  return !!ekpCatalog(id) || !!mc1Catalog(id);
+  return !!ekpCatalog(id) || !!mc1Catalog(id) || !!examPool(id);
 }
 
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
@@ -77,4 +77,30 @@ export function catalogMatchesExam(item: Catalog, year: StudyYear, exam: Altfrag
   if (ekpCatalog(item.id)) return year === "year4" && exam === "EKP";
   const blocks = altfragenCatalogBlocks(item);
   return blocks.length > 0 && blocks.every((id) => blockMatchesExam(id, year, exam));
+}
+
+export const ROUND_SIZE = 20;
+
+export function examPoolId(year: StudyYear, exam: AltfragenExamId) {
+  return `altfragen_mix_${year}_${exam}`;
+}
+
+export function examPool(id: string) {
+  const match = /^altfragen_mix_(year[12])_(eMC[1-4])$/.exec(id);
+  if (!match) return null;
+  const year = match[1] as StudyYear;
+  const exam = match[2] as ExamId;
+  return altfragenExams(year).includes(exam) ? { year, exam } : null;
+}
+
+export function randomRoundUrl(id: string) {
+  return `/quiz/${encodeURIComponent(id)}?mode=training&quick=random&limit=${ROUND_SIZE}&origin=altfragen`;
+}
+
+export function examSelection(item: Catalog) {
+  const pool = examPool(item.id);
+  const exam = pool?.exam || altfragenCatalogExam(item);
+  const year = pool?.year || (ekpCatalog(item.id) ? "year4"
+    : altfragenCatalogBlocks(item)[0]?.startsWith("j2-") ? "year2" : "year1");
+  return exam ? `/altfragen?year=${year}&exam=${exam}` : "/altfragen";
 }

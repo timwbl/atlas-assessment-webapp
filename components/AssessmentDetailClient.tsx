@@ -13,9 +13,9 @@ import { loadAssessmentById } from "@/lib/assessmentClient";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT } from "@/lib/assessmentRouteContext";
 import { collectAssessmentTags } from "@/lib/assessmentValidator";
 import { EkpHistoryList } from "./EkpHistory";
-import { EKP_CATALOG, ekpCatalog, ekpRoundUrl } from "@/lib/ekpAltfragen";
+import { EKP_CATALOG, ekpCatalog } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { altfragenCatalogBlockLabel, altfragenCatalogExam } from "@/lib/altfragenCatalog";
+import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection, randomRoundUrl, ROUND_SIZE } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
 import { rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
@@ -125,7 +125,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
   const primaryDescription = assessment.sourceSummary || "Keine Beschreibung hinterlegt.";
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
   const isAltfragen = isAltfragenAssessment(assessment);
-  const backHref = isAltfragen ? "/altfragen" : "/assessments";
+  const backHref = isAltfragen ? examSelection(assessment) : "/assessments";
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const quizOrigin = isAltfragen ? "&origin=altfragen" : "";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
@@ -176,8 +176,13 @@ export function AssessmentDetailClient({ id }: { id: string }) {
             </div>
           </div>
           <div className="assessment-launch-actions">
-            {ekpCatalog(assessment.id) && assessment.questions.length >= 20 && (
-              <Link className="assessment-launch-action" href={ekpRoundUrl(assessment.id)}>
+            {isAltfragen && progress?.activeSession && (
+              <Link className="btn-secondary" href={`/quiz/${assessment.id}?resume=1${quizOrigin}`}>
+                Fortsetzen · Frage {progress.activeSession.currentQuestionIndex + 1} von {progress.activeSession.questionOrder.length}
+              </Link>
+            )}
+            {isAltfragen && assessment.questions.length >= ROUND_SIZE && (
+              <Link className="assessment-launch-action" href={randomRoundUrl(assessment.id)}>
                 <span><AtlasIcon name="target" /></span>
                 <div className="assessment-launch-action-copy">
                   <strong>20 zufällige Fragen</strong>
@@ -310,7 +315,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
           </button>
         </aside>
       </section>
-      {ekpCatalog(assessment.id) && progress?.questionHistory &&
+      {isAltfragen && progress?.questionHistory &&
         <EkpHistoryList assessment={assessment} history={progress.questionHistory} />}
     </main>
   );

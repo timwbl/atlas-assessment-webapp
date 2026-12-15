@@ -3,7 +3,7 @@ import path from "path";
 import PDFDocument from "pdfkit/js/pdfkit.standalone";
 import { analyzeAssessmentResults } from "./assessmentAnalysis";
 import { formatBlockLabel } from "./blockLabels";
-import { evaluateQuestion, scorePercent } from "./score";
+import { evaluateQuestion, reviewState, scorePercent } from "./score";
 import type {
   Assessment,
   AssessmentQuestion,
@@ -202,8 +202,9 @@ function drawReviewCover(
 function drawReviewScoreBox(doc: PDFKit.PDFDocument, rows: QuizResultRow[]): void {
   const score = scorePercent(rows);
   const correct = rows.filter((row) => row.status === "correct").length;
-  const partial = rows.filter((row) => row.status === "partial").length;
-  const incorrect = rows.filter((row) => row.status === "incorrect").length;
+  const partial = rows.filter((row) => reviewState(row) === "partial").length;
+  const open = rows.filter((row) => reviewState(row) === "open").length;
+  const incorrect = rows.filter((row) => reviewState(row) === "incorrect").length;
   const points = rows.reduce((sum, row) => sum + row.points, 0);
   const maxPoints = rows.reduce((sum, row) => sum + row.maxPoints, 0);
   const labels = [
@@ -211,7 +212,8 @@ function drawReviewScoreBox(doc: PDFKit.PDFDocument, rows: QuizResultRow[]): voi
     ["Punkte", `${formatPoints(points)} / ${formatPoints(maxPoints)}`],
     ["Richtig", String(correct)],
     ["Teilrichtig", String(partial)],
-    ["Falsch", String(incorrect)]
+    ["Falsch", String(incorrect)],
+    ["Offen", String(open)]
   ];
   const x = page.marginX;
   const y = doc.y;
@@ -876,7 +878,10 @@ function buildReviewRows(assessment: Assessment, attempt: QuizAttempt): QuizResu
     (attempt.questionResults || []).map((result) => [result.questionId, result])
   );
 
-  return assessment.questions.map((question) => {
+  const byId = new Map(assessment.questions.map((question) => [question.id, question]));
+  const ordered = results.size ? [...results.keys()].map((id) => byId.get(id)) : assessment.questions;
+  return ordered.map((question) => {
+    if (!question) throw new Error("Eine Frage dieser Runde ist im Katalog nicht mehr verfügbar.");
     const stored = results.get(question.id);
     const orderedQuestion = reorderQuestion(question, stored);
     const answer = sanitizeStoredAnswer(
@@ -943,6 +948,7 @@ function decisionLabel(value: boolean): string {
 }
 
 function reviewStatus(row: QuizResultRow): { label: string; color: string } {
+  if (reviewState(row) === "open") return { label: "Offen", color: colors.muted };
   if (row.status === "correct") return { label: "Richtig", color: colors.success };
   if (row.status === "partial") return {
     label: `Teilrichtig · ${formatPoints(row.points)} Punkte`,

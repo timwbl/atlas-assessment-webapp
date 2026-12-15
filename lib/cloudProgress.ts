@@ -21,7 +21,7 @@ import {
   mergeProgress,
   mergeProgressMap,
   saveAllProgress,
-  saveProgress
+  saveProgressBatch
 } from "./progressStore";
 import type { AssessmentProgress } from "./types";
 import type { UserStudySettings } from "./studyProgram";
@@ -252,16 +252,6 @@ export async function refreshCloudProgress(): Promise<void> {
   mergeProgressMap(remote);
 }
 
-async function pullCloudAssessmentProgress(
-  userId: string,
-  assessmentId: string
-): Promise<AssessmentProgress | null> {
-  const rows = await restRequest<Array<Pick<ProgressRecord, "progress">>>(
-    `user_progress?select=progress&user_id=eq.${encodeURIComponent(userId)}&assessment_id=eq.${encodeURIComponent(assessmentId)}&limit=1`
-  );
-  return rows[0]?.progress || null;
-}
-
 export async function syncAllProgress(): Promise<Record<string, AssessmentProgress>> {
   const user = await getCurrentUser();
   if (!user) return getAllProgress();
@@ -292,17 +282,34 @@ export async function pushAllProgress(progress = getAllProgress(), owner = getSt
   });
 }
 
-export async function syncAssessmentProgress(assessmentId: string): Promise<void> {
-  const user = await getCurrentUser();
-  if (!user) return;
-
+export async function syncAssessmentProgress(assessmentId: string, sourceIds: string[] = []): Promise<void> {
+  const owner = getStoredSession()?.user.id;
   const resetVersion = progressResetVersion;
-  const remote = await pullCloudAssessmentProgress(user.id, assessmentId);
-  if (getStoredSession()?.user.id !== user.id || resetVersion !== progressResetVersion) return;
-  const local = getProgress(assessmentId);
-  const merged = remote ? mergeProgress(local, remote) : local;
-  saveProgress(merged);
-  await pushAllProgress({ [assessmentId]: merged }, user.id);
+  const session = await ensureSession();
+  if (!session || session.user.id !== owner || activeProgressResets) return;
+  const ids = [...new Set([assessmentId, ...sourceIds])];
+  const filter = ids.length === 1
+    ? `eq.${encodeURIComponent(assessmentId)}`
+    : `in.(${ids.map((id) => encodeURIComponent(JSON.stringify(id))).join(",")})`;
+  const records = await restRequest<Array<Pick<ProgressRecord, "assessment_id" | "progress">>>(
+    `user_progress?select=assessment_id,progress&user_id=eq.${encodeURIComponent(owner)}&assessment_id=${filter}`,
+    { cache: "no-store" }, session.access_token
+  );
+  if (getStoredSession()?.user.id !== owner || resetVersion !== progressResetVersion) return;
+  const remote = new Map(records.map((record) => [record.assessment_id, record.progress]));
+  const merged = ids.map((id) => {
+    const local = getProgress(id);
+    const previous = remote.get(id);
+    return previous ? mergeProgress(local, previous) : local;
+  });
+  saveProgressBatch(merged);
+  await restRequest("user_progress?on_conflict=user_id,assessment_id", {
+    method: "POST",
+    headers: { Prefer: "resolution=merge-duplicates" },
+    body: JSON.stringify(merged.map((progress) => ({
+      user_id: owner, assessment_id: progress.assessmentId, progress, updated_at: new Date().toISOString()
+    })))
+  }, session.access_token);
 }
 
 export async function resetCloudProgress(assessmentId: string): Promise<void> {

@@ -36,8 +36,9 @@ import {
 } from "@/lib/progressStore";
 import {
   buildResultRows,
+  isAnswered,
+  updateAnswer,
   correctAnswerLabel,
-  optionKey,
   scorePercent,
   stableAnswer,
   stableOptionId,
@@ -313,7 +314,14 @@ export function FastQuizClient({
 
   function setAnswer(answer: UserAnswer) {
     if (!question) return;
-    setAnswers((current) => ({ ...current, [question.id]: answer }));
+    setAnswers((current) => updateAnswer(current, question.id, answer));
+    if (confidence[question.id]) {
+      setConfidence((current) => {
+        const next = { ...current };
+        delete next[question.id];
+        return next;
+      });
+    }
   }
 
   function finishQuiz(animateArrival: boolean) {
@@ -370,7 +378,6 @@ export function FastQuizClient({
 
     recordAttempt(virtualAssessment, attempt, rows);
     const changedSourceIds = recordCrossAssessmentQuestionStats(rows, completedAt, telemetry);
-    clearActiveQuizSession(progressId);
     const changedProgress = Object.fromEntries(
       [progressId, ...changedSourceIds].map((id) => [id, getProgress(id)])
     );
@@ -511,7 +518,7 @@ export function FastQuizClient({
           <button className="btn-secondary" disabled={index === 0} onClick={() => goToQuestion(index - 1)} type="button">
             Zurück
           </button>
-          <span>{Object.keys(answers).filter((id) => isAnswered(questions.find((item) => item.id === id), answers[id])).length}/{questions.length} beantwortet</span>
+          <span>{questions.filter((item) => isAnswered(item, answers[item.id])).length}/{questions.length} beantwortet</span>
           {index === questions.length - 1 ? (
             <button className="btn-primary" onClick={(event) => finishQuiz(event.detail > 0)} type="button">Readiness berechnen</button>
           ) : (
@@ -733,12 +740,6 @@ function stableSessionAnswers(
     if (answers[question.id]) acc[question.id] = stableAnswer(question, answers[question.id]);
     return acc;
   }, {});
-}
-
-function isAnswered(question: AssessmentQuestion | undefined, answer: UserAnswer | undefined): boolean {
-  if (!question || !answer) return false;
-  if (question.type === "A") return !!answer.selected;
-  return question.options.every((option) => typeof answer.kprim?.[optionKey(option)] === "boolean");
 }
 
 function normalizeBlockId(value: string): string {

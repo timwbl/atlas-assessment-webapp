@@ -86,10 +86,11 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
   return (
     <div className="review-export-actions">
       <button className="btn-primary" disabled={!!busy} onClick={() => void download("review")}>
-        {busy === "review" ? "Review-PDF wird erstellt…" : "Review als PDF exportieren"}
+        {busy === "review" ? "PDF wird erstellt …" : "Auswertung als PDF"}
       </button>
       <button className="btn-secondary" disabled={!!busy} onClick={() => void download("solutions")}>
-        {busy === "solutions" ? "Lösungs-PDF wird erstellt…" : "Lösungen als PDF exportieren"}
+        {busy === "solutions" ? "PDF wird erstellt …" : attempt.total < assessment.questions.length
+          ? "Alle Kataloglösungen als PDF" : "Lösungen als PDF"}
       </button>
       {error && <p className="review-export-error">{error}</p>}
     </div>

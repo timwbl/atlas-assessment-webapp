@@ -13,7 +13,3 @@ export const EKP_CATALOGS = [
 export function ekpCatalog(id: string) {
   return EKP_CATALOGS.find((item) => item.id === id);
 }
-
-export function ekpRoundUrl(id: string) {
-  return `/quiz/${id}?mode=training&quick=random&limit=20&origin=altfragen`;
-}

@@ -5,6 +5,8 @@ import { loadServerAssessmentById } from "./serverAssessments";
 import { loadMc1Assessment } from "./serverMc1Altfragen";
 import { ekpCatalog } from "./ekpAltfragen";
 import { loadEkpAssessment } from "./serverEkpAltfragen";
+import { examPool } from "./altfragenCatalog";
+import { loadExamPool } from "./serverExamPool";
 import { mc1Catalog } from "./mc1Altfragen";
 import type { QuizAttempt, StoredQuestionResult, UserAnswer } from "./types";
 
@@ -97,6 +99,7 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
 }
 
 function loadExportAssessment(id: string, includeDraft: boolean) {
+  if (examPool(id)) return loadExamPool(id);
   if (ekpCatalog(id)) return loadEkpAssessment(id, includeDraft);
   return mc1Catalog(id) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
 }

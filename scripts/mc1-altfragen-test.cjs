@@ -11,7 +11,7 @@ function load(file) {
   const filename = path.resolve(root, file);
   if (modules.has(filename)) return modules.get(filename).exports;
   const output = ts.transpileModule(fs.readFileSync(filename, "utf8"), {
-    compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
+    compilerOptions: { esModuleInterop: true, module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
     fileName: filename,
   }).outputText;
   const module = { exports: {} };
@@ -20,7 +20,7 @@ function load(file) {
     if (name === "server-only") return {};
     if (name === "@netlify/blobs") return {
       getStore: () => ({
-        get: async () => stored,
+        get: async (key) => key === "hs2026-mc1" ? stored : null,
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
           if (stored) return { modified: false };
@@ -101,7 +101,7 @@ async function main() {
     id: catalog.id, block: "Altfragen", title: "Synthetischer Katalog",
     lectureCode: catalog.id, learningObjectives: [{ id: "lo", text: "Testlernziel" }],
     questions: Array.from({ length: catalog.count }, (_, index) => ({
-      id: `${catalog.id}-${index}`, stem: "Synthetischer Fragetext", type: "A",
+      id: `${catalog.id}-${index}`, stem: `Frage ${index} aus ${catalog.id}`, type: "A",
       learningObjectiveId: "lo", explanation: "Synthetische Begründung",
       options: [{ id: "A", text: "Richtig", correct: true }, { id: "B", text: "Falsch", correct: false }],
     })),
@@ -135,7 +135,81 @@ async function main() {
   assert.match(authorized.headers.get("cache-control"), /private, no-store/);
   assert.equal((await authorized.json()).assessment.questions.length, catalogs[0].questions.length);
   assert.equal((await detail.GET(request("pending"), params)).status, 403);
-  console.log("MC1-Altfragen: Authentifizierung, Freigabe, Admin-Import und Cache-Schutz geprüft.");
+  const { examPoolId, examPool, catalogMatchesExam, ROUND_SIZE } = load("lib/altfragenCatalog.ts");
+  const { fisherYatesShuffle, createSessionQuestions, restoreSessionQuestions } = load("lib/sessionQuestions.ts");
+  const { questionState, optionKey, buildResultRows, toStoredQuestionResult, toggleStatement,
+    isAnswered, updateAnswer, reviewState } = load("lib/score.ts");
+  const { analyzeAssessmentResults } = load("lib/assessmentAnalysis.ts");
+  assert.equal(examPool("altfragen_mix_year4_EKP"), null);
+  assert.equal(examPool("altfragen_mix_year2_eMC4"), null);
+  const local = new Map();
+  global.window = {
+    localStorage: { getItem: (key) => local.get(key), setItem: (key, value) => local.set(key, value) },
+    sessionStorage: { getItem: () => null }, addEventListener() {}, dispatchEvent() {}
+  };
+  const login = (id) => local.set("atlas-supabase-session-v1", JSON.stringify({ access_token: "fixture", user: { id } }));
+  login("one");
+  const progress = load("lib/progressStore.ts");
+  for (const [year, exam] of [["year1","eMC1"], ["year1","eMC2"], ["year1","eMC3"], ["year1","eMC4"], ["year2","eMC1"]]) {
+    const id = examPoolId(year, exam);
+    const args = { params: Promise.resolve({ id }) };
+    assert.equal((await detail.GET(request(), args)).status, 401);
+    assert.equal((await detail.GET(request("pending"), args)).status, 403);
+    const response = await detail.GET(request("approved"), args);
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get("cache-control"), /private, no-store/);
+    const { assessment } = await response.json();
+    if (year === "year2") assert.equal(assessment.questions.length, 185);
+    const fromFiles = (await load("lib/serverAssessments.ts").loadAssessmentFiles()).flatMap((file) =>
+      file.assessment ? [file.assessment] : []);
+    const sources = [...fromFiles, ...catalogs].filter((a) => catalogMatchesExam(a, year, exam));
+    assert.ok(assessment.questions.every((q) => sources.some((a) =>
+      a.id === q.sourceAssessmentId && a.questions.some((item) => item.id === q.sourceQuestionId))));
+    for (let count = 0; count < 50; count++) {
+      const draw = fisherYatesShuffle(assessment.questions).slice(0, ROUND_SIZE);
+      assert.equal(new Set(draw.map((q) => q.id)).size, 20);
+    }
+    const questions = createSessionQuestions(assessment.questions.slice(0, 20));
+    const q = questions.find((item) => item.type === "A");
+    const correct = { selected: optionKey(q.options.find((o) => o.correct)) };
+    const wrong = { selected: optionKey(q.options.find((o) => !o.correct)) };
+    assert.equal(questionState(q, wrong, "training", false), "answered");
+    assert.equal(questionState(q, wrong, "training", true), "incorrect");
+    assert.equal(questionState(q, correct, "review", true), "correct");
+    assert.equal(questionState(q, correct, "exam", true), "answered");
+    assert.equal(questionState(q, wrong, "exam", true), "answered");
+    assert.deepEqual(updateAnswer({ [q.id]: correct }, q.id, {}), {});
+    const rows = buildResultRows(questions, { [q.id]: wrong });
+    const result = rows.map(toStoredQuestionResult);
+    const attempt = { id, assessmentId: id, completedAt: new Date().toISOString(), score: 0, questionResults: result };
+    const recorded = progress.recordAttempt(assessment, attempt, rows);
+    const source = progress.getProgress(q.sourceAssessmentId);
+    assert.equal(source.questionStats[q.sourceQuestionId].seen, 1);
+    assert.equal(source.attempts.length, 0);
+    assert.equal(recorded.questionHistory[q.id].length, 1);
+    assert.equal(Object.keys(recorded.questionStats).length, 1);
+    const saved = result.find((entry) => entry.questionId === q.id);
+    const [restored] = restoreSessionQuestions(assessment.questions, [q.id], { [q.id]: saved.optionOrder });
+    assert.equal(questionState(restored, saved.answer, "training", true), "incorrect");
+    assert.equal(progress.mergeProgress(source, source).questionHistory[q.sourceQuestionId].length, 1);
+    login("two");
+    assert.equal(progress.getProgress(id).attempts.length, 0);
+    assert.equal(progress.getProgress(q.sourceAssessmentId).questionHistory, undefined);
+    login("one");
+  }
+  const k = { id: "k", type: "KPRIM", tags: ["Selbsttest"], options:
+    [true, false, true, false].map((correct, i) => ({ id: String(i), correct })) };
+  const full = { kprim: { 0: true, 1: false, 2: true, 3: false } };
+  const open = toggleStatement(full, "1", false);
+  assert.deepEqual(open.kprim, { 0: true, 2: true, 3: false });
+  assert.equal(isAnswered(k, open), false);
+  assert.equal(isAnswered(k, full), true);
+  assert.equal(questionState(k, toggleStatement(full, "1", true), "training", true), "partial");
+  const [row] = buildResultRows([k], { k: open });
+  assert.equal(reviewState(row), "open");
+  assert.equal(row.points, 0.5);
+  assert.equal(analyzeAssessmentResults({ learningObjectives: [] }, [row]).weaknesses.length, 0);
+  console.log("Quiz, Altfragen, Jahresfilter, Freigaben, 250 Runden, Kontotrennung und Verlauf geprüft.");
 }
 
 main().catch((error) => {

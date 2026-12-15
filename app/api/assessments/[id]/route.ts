@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { loadServerAssessmentById } from "@/lib/serverAssessments";
-import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
+import { loadExamPool } from "@/lib/serverExamPool";
+import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { ekpCatalog } from "@/lib/ekpAltfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
@@ -21,9 +22,9 @@ export async function GET(
       return NextResponse.json({ error: "Die Altfragen-Freigabe fehlt." }, { status: 403, headers });
     }
     try {
-      const assessment = ekpCatalog(id)
-        ? await loadEkpAssessment(id, auth.profile.role === "admin")
-        : await loadMc1Assessment(id);
+      const assessment = examPool(id) ? await loadExamPool(id)
+        : ekpCatalog(id) ? await loadEkpAssessment(id, auth.profile.role === "admin")
+          : await loadMc1Assessment(id);
       return assessment ? NextResponse.json({ assessment }, { headers })
         : NextResponse.json({ error: "Katalog nicht gefunden." }, { status: 404, headers });
     } catch {

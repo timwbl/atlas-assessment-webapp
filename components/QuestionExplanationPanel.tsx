@@ -22,7 +22,7 @@ export function QuestionExplanationPanel({
   const optionExplanations = question.options
     .map((option) => ({
       option,
-      explanation: explanationForOption(question, option.id, option.originalId, option.displayId)
+      explanation: explanationForOption(option.id, option.originalId, option.displayId)
     }))
     .filter(({ option, explanation: text }) => (
       !!text && (question.type === "KPRIM" || !option.correct)
@@ -119,12 +119,11 @@ export function QuestionExplanationPanel({
   );
 
   function explanationForOption(
-    currentQuestion: AssessmentQuestion,
     id: string,
     originalId?: string,
     displayId?: string
   ): string {
-    const map = getStructuredExplanation(currentQuestion)?.wrongAnswerExplanations || {};
+    const map = explanation?.wrongAnswerExplanations || {};
     return map[originalId || ""] || map[id] || map[displayId || ""] || "";
   }
 }

@@ -2,7 +2,7 @@
 
 import { memo } from "react";
 import type { AssessmentQuestion, UserAnswer } from "@/lib/types";
-import { optionKey, optionLabel } from "@/lib/score";
+import { optionKey, optionLabel, toggleStatement } from "@/lib/score";
 
 type Props = {
   question: AssessmentQuestion;
@@ -36,7 +36,7 @@ function TypeAQuestion({ question, answer, revealed, onChange }: Props) {
             className={`question-option grid grid-cols-[34px_1fr] items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4 text-left ${state}`}
             disabled={revealed}
             key={key}
-            onClick={() => onChange({ selected: key })}
+            onClick={() => onChange(selected ? {} : { selected: key })}
           >
             <strong className="grid h-8 w-8 place-items-center rounded-full bg-black/5 dark:bg-white/10">{optionLabel(option)}</strong>
             <span className="question-option-copy">
@@ -80,7 +80,7 @@ function KPrimQuestion({ question, answer, revealed, onChange }: Props) {
                   className={values[key] === value ? "btn-primary" : "btn-secondary"}
                   disabled={revealed}
                   key={String(value)}
-                  onClick={() => onChange({ kprim: { ...values, [key]: value } })}
+                  onClick={() => onChange(toggleStatement(answer, key, value))}
                 >
                   {value ? "richtig" : "falsch"}
                 </button>

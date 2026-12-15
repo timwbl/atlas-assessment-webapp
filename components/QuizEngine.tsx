@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { QuestionImages } from "./QuestionImages";
 import { QuestionRenderer } from "./QuestionRenderer";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
@@ -11,14 +11,16 @@ import { SummaryLinkButton } from "./SummaryLinkPanel";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { useCompanion } from "./companion/CompanionProvider";
 import { getStoredSession } from "@/lib/supabaseClient";
-import { ekpCatalog } from "@/lib/ekpAltfragen";
+import { examPool, examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { analyzeAssessmentResults } from "@/lib/assessmentAnalysis";
 import {
   buildResultRows,
   correctAnswerLabel,
   evaluateQuestion,
-  optionKey,
+  questionState,
+  reviewState,
+  updateAnswer,
   scorePercent,
   stableOptionId,
   stableAnswer,
@@ -30,7 +32,6 @@ import {
   recordAttempt,
   reviewQuestionIds,
   saveActiveQuizSession,
-  clearActiveQuizSession,
   setQuestionPriority,
   toggleQuestionReview,
   getProgress
@@ -81,11 +82,13 @@ export function QuizEngine({
   quick: requestedQuick = "",
   limit: requestedLimit = 0
 }: Props) {
-  const owner = useRef(getStoredSession()?.user.id);
+  const [owner] = useState(() => getStoredSession()?.user.id);
+  const mixed = !!examPool(assessment.id);
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
     [assessment.id, resume]);
   const quick = resumed?.quickType ?? requestedQuick;
-  const limit = resumed?.quickType === "random" ? resumed.questionOrder.length : requestedLimit;
+  const limit = resumed?.quickType === "random"
+    ? resumed.randomLimit || resumed.questionOrder.length : requestedLimit;
   const initial = useRef<InitialQuizState | null>(null);
   if (!initial.current) {
     initial.current = createInitialQuizState(assessment, initialMode, resume, quick, limit);
@@ -160,17 +163,17 @@ export function QuizEngine({
     const rail = questionRail.current;
     const current = rail?.querySelector<HTMLElement>('[aria-current="step"]');
     if (!rail || !current) return;
-    const left = current.offsetLeft;
-    const right = left + current.offsetWidth;
-    if (left < rail.scrollLeft) rail.scrollLeft = left - 4;
-    else if (right > rail.scrollLeft + rail.clientWidth) rail.scrollLeft = right - rail.clientWidth + 4;
+    const bounds = rail.getBoundingClientRect();
+    const step = current.getBoundingClientRect();
+    const margin = Math.min(step.width + 10, Math.max(0, (bounds.width - step.width) / 2));
+    if (step.left < bounds.left + margin) rail.scrollLeft += step.left - bounds.left - margin;
+    else if (step.right > bounds.right - margin) rail.scrollLeft += step.right - bounds.right + margin;
   }, [index, questions, result]);
 
-  function goToQuestion(next: number) {
-    if (next === index) return;
+  const goToQuestion = useCallback((next: number) => {
     focusNextQuestion.current = true;
     setIndex(next);
-  }
+  }, []);
 
   useEffect(() => {
     if (result) return;
@@ -179,6 +182,12 @@ export function QuizEngine({
     url.searchParams.set("resume", "1");
     window.history.replaceState(window.history.state, "", url);
   }, [result]);
+
+  const sessionOrder = useMemo(() => ({
+    questionOrder: questions.map((item) => item.id),
+    optionOrder: Object.fromEntries(questions.map((item) => [item.id, item.options.map(stableOptionId)]))
+  }), [questions]);
+  const sessionAnswers = useMemo(() => stableSessionAnswers(questions, answers), [questions, answers]);
 
   useEffect(() => {
     if (result || !questions.length) {
@@ -190,24 +199,21 @@ export function QuizEngine({
       blockId: assessment.block,
       lectureId: assessment.lectureCode,
       currentQuestionIndex: index,
-      answers: stableSessionAnswers(questions, answers),
-      questionOrder: questions.map((item) => item.id),
-      optionOrder: questions.reduce<Record<string, string[]>>((acc, item) => {
-        acc[item.id] = item.options.map(stableOptionId);
-        return acc;
-      }, {}),
+      answers: sessionAnswers,
+      ...sessionOrder,
       revealedQuestionIds: Object.keys(revealed).filter((id) => revealed[id]),
       startedAt,
       lastOpenedAt: new Date().toISOString(),
       mode,
       quickType: quick,
+      randomLimit: quick === "random" ? limit : undefined,
       device: window.matchMedia("(max-width: 760px)").matches ? "mobile" : "desktop"
     };
     pendingSession.current = { assessmentId: assessment.id, session };
 
     if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
     localSaveTimer.current = window.setTimeout(() => {
-      if (!ekpCatalog(assessment.id) || owner.current === getStoredSession()?.user.id) {
+      if (owner === getStoredSession()?.user.id) {
         saveActiveQuizSession(assessment.id, session);
       }
       localSaveTimer.current = null;
@@ -215,15 +221,15 @@ export function QuizEngine({
 
     if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
     cloudSyncTimer.current = window.setTimeout(() => {
-      void syncAssessmentProgress(assessment.id).catch(() => undefined);
+      if (owner === getStoredSession()?.user.id) void syncAssessmentProgress(assessment.id).catch(() => undefined);
       cloudSyncTimer.current = null;
     }, 2200);
-  }, [answers, assessment, index, mode, questions, quick, result, revealed, startedAt]);
+  }, [sessionAnswers, sessionOrder, assessment, index, limit, mode, owner, questions, quick, result, revealed, startedAt]);
 
   useEffect(() => {
     function flushSession() {
       const pending = pendingSession.current;
-      if (pending && (!ekpCatalog(pending.assessmentId) || owner.current === getStoredSession()?.user.id)) {
+      if (pending && owner === getStoredSession()?.user.id) {
         saveActiveQuizSession(pending.assessmentId, pending.session);
       }
     }
@@ -235,25 +241,18 @@ export function QuizEngine({
       if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
       flushSession();
     };
-  }, []);
+  }, [owner]);
 
   const question = questions[index];
   const questionId = question?.id;
   const setAnswer = useCallback((answer: UserAnswer) => {
     if (!questionId) return;
-    setAnswers((current) => ({ ...current, [questionId]: answer }));
+    setAnswers((current) => updateAnswer(current, questionId, answer));
   }, [questionId]);
 
-  const answeredQuestionIds = useMemo(() => new Set(
-    questions
-      .filter((item) => {
-        const answer = answers[item.id];
-        return !!answer?.selected
-          || item.options.every((option) => typeof answer?.kprim?.[optionKey(option)] === "boolean");
-      })
-      .map((item) => item.id)
-  ), [answers, questions]);
-  const detailHref = isAltfragenAssessment(assessment)
+  const steps = useMemo(() => questions.map((item) =>
+    questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
+  const detailHref = mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
     ? `/assessment/${assessment.id}?origin=altfragen`
     : `/assessment/${assessment.id}`;
 
@@ -266,7 +265,8 @@ export function QuizEngine({
         animateArrival={result.animateArrival}
         rows={result.rows}
         attempt={result.attempt}
-        onRestart={() => restart(mode)}
+        random={quick === "random"}
+        onRestart={() => restart(quick === "random" && mode === "review" ? "training" : mode)}
         onRepeatWrong={() => restartWithQuestions(result.rows.filter((row) => !row.correct).map((row) => row.question), "review")}
       />
     );
@@ -291,12 +291,13 @@ export function QuizEngine({
   const currentCorrect = evaluation.status === "correct";
   const resultLabel = !currentAnswer.selected && !Object.keys(currentAnswer.kprim || {}).length
     ? "Ohne Antwort"
+    : steps[index] === "open" ? "Unvollständig"
     : evaluation.status === "correct" ? "Richtig"
       : evaluation.status === "partial" ? "Teilweise richtig" : "Nicht richtig";
   const stat = progress.questionStats[question.id];
   const modeLabel = QUIZ_MODE_LABELS[mode];
   const progressPercent = Math.round(((index + 1) / questions.length) * 100);
-  const answeredCount = answeredQuestionIds.size;
+  const answeredCount = steps.filter((step) => step !== "open").length;
   const openCount = questions.length - answeredCount;
 
   function requestFinish(animateArrival: boolean) {
@@ -339,14 +340,14 @@ export function QuizEngine({
   }
 
   function finishQuiz(animateArrival: boolean) {
-    if (ekpCatalog(assessment.id) && owner.current !== getStoredSession()?.user.id) {
+    if (owner !== getStoredSession()?.user.id) {
       setFinishError("Das Konto wurde gewechselt. Öffne die Übung im ursprünglichen Konto erneut.");
       return;
     }
     const rows = buildResultRows(questions, answers);
     const correct = rows.filter((row) => row.correct).length;
-    const partial = rows.filter((row) => row.status === "partial").length;
-    const incorrect = rows.filter((row) => row.status === "incorrect").length;
+    const partial = rows.filter((row) => reviewState(row) === "partial").length;
+    const incorrect = rows.filter((row) => reviewState(row) === "incorrect").length;
     const points = rows.reduce((sum, row) => sum + row.points, 0);
     const maxPoints = rows.reduce((sum, row) => sum + row.maxPoints, 0);
     const completedAt = new Date().toISOString();
@@ -359,6 +360,7 @@ export function QuizEngine({
       correct,
       partial,
       incorrect,
+      open: rows.length - correct - partial - incorrect,
       points,
       maxPoints,
       total: rows.length,
@@ -377,9 +379,10 @@ export function QuizEngine({
       pendingSession.current = null;
       if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
       if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
-      clearActiveQuizSession(assessment.id);
       const savedProgress = recordAttempt(assessment, attempt, rows);
-      void syncAssessmentProgress(assessment.id).catch(() =>
+      const sources = mixed ? rows.flatMap(({ question }) =>
+        question.sourceAssessmentId && answers[question.id] ? [question.sourceAssessmentId] : []) : [];
+      void syncAssessmentProgress(assessment.id, sources).catch(() =>
         setFinishError("Lokal gespeichert. Der Kontoabgleich ist noch ausstehend."));
       setProgress(savedProgress);
       setFinishError("");
@@ -459,22 +462,10 @@ export function QuizEngine({
         </div>
 
         <nav aria-label="Fragen der Übung" className="quiz-progress-nav atlas-quiz-question-rail" ref={questionRail}>
-          {questions.map((item, itemIndex) => {
-            const answered = answeredQuestionIds.has(item.id);
-            return (
-              <button
-                type="button"
-                aria-current={itemIndex === index ? "step" : undefined}
-                aria-label={`Frage ${itemIndex + 1}: ${answered ? "beantwortet" : "offen"}`}
-                className={`quiz-progress-dot atlas-quiz-step${itemIndex === index ? " is-current" : ""}${answered ? " is-answered" : ""}`}
-                key={item.id}
-                title={`Frage ${itemIndex + 1}: ${answered ? "beantwortet" : "offen"}`}
-                onClick={() => goToQuestion(itemIndex)}
-              >
-                {itemIndex + 1}{answered && <AtlasIcon className="quiz-step-complete" name="check" size={10} />}
-              </button>
-            );
-          })}
+          {questions.map((item, itemIndex) => (
+            <QuestionStep key={item.id} number={itemIndex + 1} current={index === itemIndex}
+              state={steps[itemIndex]} onSelect={goToQuestion} />
+          ))}
         </nav>
         <details className="quiz-session-options">
           <summary className="atlas-disclosure-summary">
@@ -602,6 +593,27 @@ export function QuizEngine({
   );
 }
 
+const stepLabels = {
+  open: "offen", answered: "beantwortet", correct: "richtig", partial: "teilrichtig", incorrect: "falsch"
+};
+
+const QuestionStep = memo(function QuestionStep({ number, current, state, onSelect }: {
+  number: number; current: boolean; state: keyof typeof stepLabels; onSelect: (index: number) => void;
+}) {
+  const label = `Frage ${number}: ${stepLabels[state]}`;
+  const icon = state === "correct" ? "check" : state === "incorrect" ? "x" : state === "partial" ? "minus" : null;
+  return (
+    <button
+      type="button" aria-current={current ? "step" : undefined} aria-label={label} title={label}
+      className={`quiz-progress-dot atlas-quiz-step is-${state}${current ? " is-current" : ""}`}
+      onClick={() => { if (!current) onSelect(number - 1); }}
+    >
+      {number}
+      {icon && <AtlasIcon className="quiz-step-complete" name={icon} size={12} />}
+    </button>
+  );
+});
+
 function createAttemptId(): string {
   if (
     typeof crypto !== "undefined" &&
@@ -619,15 +631,16 @@ function selectQuestions(
   quick: QuickTrainingType = "",
   limit = 0
 ): AssessmentQuestion[] {
-  const progress = getProgress(assessment.id);
   let selected: AssessmentQuestion[];
 
   if (quick === "wrong") {
+    const progress = getProgress(assessment.id);
     selected = assessment.questions.filter((question) => {
       const stat = progress.questionStats[question.id];
       return stat?.lastCorrect === false || (stat?.wrong || 0) > (stat?.correct || 0);
     });
   } else if (quick === "marked") {
+    const progress = getProgress(assessment.id);
     selected = assessment.questions.filter((question) => progress.questionStats[question.id]?.markedForReview);
   } else if (quick === "random") {
     selected = fisherYatesShuffle(assessment.questions);

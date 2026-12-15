@@ -13,6 +13,7 @@ import {
 } from "@/lib/altfragenAccess";
 import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
 import {
+  examPoolId, randomRoundUrl, ROUND_SIZE,
   altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
 } from "@/lib/altfragenCatalog";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
@@ -36,7 +37,7 @@ import {
   type StudyYear
 } from "@/lib/studyProgram";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
-import { EKP_CATALOG, ekpCatalog, ekpRoundUrl } from "@/lib/ekpAltfragen";
+import { EKP_CATALOG, ekpCatalog } from "@/lib/ekpAltfragen";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
 import type {
   AssessmentProgress,
@@ -58,6 +59,15 @@ export function AltfragenLibrary() {
   const [error, setError] = useState("");
   const [documentsLoading, setDocumentsLoading] = useState(true);
   const [downloadingId, setDownloadingId] = useState("");
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const initialYear = STUDY_YEARS.find(({ id }) => id === params.get("year"))?.id;
+    if (initialYear) {
+      setYear(initialYear);
+      setScope(altfragenExams(initialYear).find((exam) => exam === params.get("exam")) || null);
+    }
+  }, []);
 
   useEffect(() => {
     if (!access) {
@@ -148,14 +158,20 @@ export function AltfragenLibrary() {
       .filter((id) => blockMatchesExam(id, year, scope)).sort(compareBlockIds);
   }, [assessments, documents, scope, year]);
 
+  const examCatalogs = useMemo(() => year && scope
+    ? assessments.filter((item) => catalogMatchesExam(item, year, scope)) : [], [assessments, year, scope]);
+  const roundId = year && scope && scope !== "EKP"
+    && examCatalogs.reduce((count, item) => count + item.questionCount, 0) >= ROUND_SIZE
+    ? examCatalogs.length === 1 ? examCatalogs[0].id : examPoolId(year, scope)
+    : null;
+
   const filtered = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("de-CH");
     if (!year || !scope) return [];
-    return assessments.filter((assessment) => catalogMatchesExam(assessment, year, scope)
-      && (!blockId || altfragenCatalogBlocks(assessment).includes(blockId))
+    return examCatalogs.filter((assessment) => (!blockId || altfragenCatalogBlocks(assessment).includes(blockId))
       && [assessment.title, assessment.lectureCode, assessment.sourceSummary, ...assessment.tags]
         .join(" ").toLocaleLowerCase("de-CH").includes(needle));
-  }, [assessments, blockId, query, scope, year]);
+  }, [examCatalogs, blockId, query, scope, year]);
 
   const filteredDocuments = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("de-CH");
@@ -271,6 +287,13 @@ export function AltfragenLibrary() {
               </div>
               <span className="pill">{filtered.length} Übungen</span>
             </div>
+            {roundId && (
+              <div className="mb-4">
+                <RoundLink id={roundId} progress={progress[roundId]}
+                  label={`20 zufällige Altfragen · ${examLabel(scope)}`}
+                  detail="Gesamte Prüfung mit persönlichem Antwortverlauf" />
+              </div>
+            )}
             {filtered.length ? (
               <div className="catalog-card-grid">
                 {filtered.map((assessment) => (
@@ -433,18 +456,36 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
     </Link>
   );
   const ekp = ekpCatalog(assessment.id);
-  if (!ekp || assessment.questionCount < 20) return card;
+  if (!ekp || assessment.questionCount < ROUND_SIZE) return card;
   return (
     <div className="grid gap-2">
       {card}
-      <Link className="assessment-launch-action" href={ekpRoundUrl(assessment.id)} prefetch={false}>
+      <RoundLink id={assessment.id} progress={progress}
+        label={`20 zufällige ${ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"}`}
+        detail="Training mit persönlichem Antwortverlauf" />
+    </div>
+  );
+}
+
+function RoundLink({ id, progress, label, detail }: {
+  id: string; progress?: AssessmentProgress; label: string; detail: string;
+}) {
+  const session = progress?.activeSession;
+  return (
+    <div className="grid gap-2">
+      <Link className="assessment-launch-action" href={randomRoundUrl(id)} prefetch={false}>
         <span><AtlasIcon name="target" /></span>
         <div className="assessment-launch-action-copy">
-          <strong>20 zufällige {ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"}</strong>
-          <small>Training mit persönlichem Antwortverlauf</small>
+          <strong>{label}</strong>
+          <small>{detail}</small>
         </div>
         <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
       </Link>
+      {session?.quickType === "random" && (
+        <Link className="btn-secondary" prefetch={false} href={`/quiz/${id}?resume=1&origin=altfragen`}>
+          Runde fortsetzen · Frage {session.currentQuestionIndex + 1} von {session.questionOrder.length}
+        </Link>
+      )}
     </div>
   );
 }

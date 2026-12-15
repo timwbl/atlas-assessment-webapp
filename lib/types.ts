@@ -189,6 +189,7 @@ export type QuizAttempt = {
   correct: number;
   partial?: number;
   incorrect?: number;
+  open?: number;
   points?: number;
   maxPoints?: number;
   total: number;
@@ -265,6 +266,7 @@ export type ActiveQuizSession = {
   lastOpenedAt: string;
   mode: QuizMode;
   quickType?: QuickTrainingType;
+  randomLimit?: number;
   fastQuizMode?: FastQuizMode;
   questionTimings?: Record<string, number>;
   confidenceByQuestion?: Record<string, QuestionConfidence>;

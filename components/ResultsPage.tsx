@@ -1,9 +1,12 @@
 "use client";
 
+import { AtlasIcon } from "./AtlasIcon";
+import { examPool, examSelection } from "@/lib/altfragenCatalog";
+import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { EkpHistory } from "./EkpHistory";
 import type { QuestionHistory, QuestionVisit } from "@/lib/types";
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AssessmentReviewPrompt } from "./AssessmentReviewPrompt";
 import { ChristmasPaperStar } from "./ChristmasDecorations";
 import christmas from "./ChristmasDecorations.module.css";
@@ -13,9 +16,8 @@ import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
 import motion from "./QuizResultMotion.module.css";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { isChristmasSeason } from "@/lib/christmasSeason";
-import { optionKey, optionLabel } from "@/lib/score";
+import { optionKey, optionLabel, reviewState } from "@/lib/score";
 import type {
-  AnalysisPriority,
   Assessment,
   AssessmentQuestion,
   QuizAttempt,
@@ -24,6 +26,7 @@ import type {
 } from "@/lib/types";
 
 type Props = {
+  random: boolean;
   saveWarning?: string;
   history?: QuestionHistory;
   assessment: Assessment;
@@ -34,176 +37,194 @@ type Props = {
   onRestart: () => void;
 };
 
-export function ResultsPage({ saveWarning, history, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+const statusNames = { incorrect: "Falsch", partial: "Teilrichtig", open: "Offen", correct: "Richtig" };
+type ReviewStatus = keyof typeof statusNames;
+type ReviewFilter = ReviewStatus | "all" | "practice";
+const states = Object.keys(statusNames) as ReviewStatus[];
+const pageSize = 20;
+
+export function ResultsPage({ saveWarning, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
     headingRef.current?.focus({ preventScroll: true });
-    window.scrollTo({ top: 0 });
+    window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
-  const reviewRows = rows.filter((row) => row.status !== "correct");
-  const partial = attempt.partial ?? rows.filter((row) => row.status === "partial").length;
-  const incorrect = attempt.incorrect ?? rows.filter((row) => row.status === "incorrect").length;
+
+  const entries = useMemo(() => rows.map((row, index) => ({
+    row, number: index + 1, status: reviewState(row)
+  })), [rows]);
+  const counts = useMemo(() => {
+    const totals = { incorrect: 0, partial: 0, open: 0, correct: 0 };
+    for (const entry of entries) totals[entry.status]++;
+    return totals;
+  }, [entries]);
+  const practiceCount = entries.length - counts.correct;
+  const [filter, setFilter] = useState<ReviewFilter>(practiceCount && counts.correct ? "practice" : "all");
+  const [page, setPage] = useState(0);
+  const filtered = entries.filter(({ status }) => filter === "all"
+    || (filter === "practice" ? status !== "correct" : filter === status));
+  const totalPages = Math.ceil(filtered.length / pageSize);
   const points = attempt.points ?? rows.reduce((sum, row) => sum + row.points, 0);
-  const maxPoints = attempt.maxPoints ?? rows.reduce((sum, row) => sum + row.maxPoints, 0);
+  const maxPoints = attempt.maxPoints ?? rows.length;
   const analysis = attempt.analysis;
-  const showPaperStar = rows.length === assessment.questions.length
-    && isChristmasSeason(new Date(attempt.completedAt));
+  const altfragen = isAltfragenBlock(assessment.block);
+  const pool = examPool(assessment.id);
+  const showPaperStar = rows.length === assessment.questions.length && isChristmasSeason(new Date(attempt.completedAt));
+  const mode = attempt.mode === "exam" ? "Prüfung" : attempt.mode === "review" ? "Wiederholung" : "Training";
+  function selectFilter(value: ReviewFilter) {
+    setFilter(value);
+    setPage(0);
+  }
+  function changePage(next: number) {
+    setPage(next);
+    listRef.current?.focus({ preventScroll: true });
+    listRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }
 
   return (
     <main id="top" className="shell assessment-review-shell">
       {saveWarning && <p role="alert" className="quiz-save-warning">{saveWarning}</p>}
-      <header className="glass result-hero assessment-review-hero rounded-[28px] p-6 md:p-8">
-        <div>
-          <div className={showPaperStar ? `eyebrow ${christmas.resultLabel}` : "eyebrow"}>
-            <span>Übung abgeschlossen · {assessment.lectureCode}</span>
-            {showPaperStar && <ChristmasPaperStar animate={animateArrival} />}
+      <header className="glass assessment-review-hero rounded-[28px] p-5 md:p-7">
+        <div className="result-heading">
+          <div>
+            <div className={showPaperStar ? `eyebrow ${christmas.resultLabel}` : "eyebrow"}>
+              <span>{mode} abgeschlossen · {altfragen ? "Altfragen" : formatBlockLabel(assessment.block)}</span>
+              {showPaperStar && <ChristmasPaperStar animate={animateArrival} />}
+            </div>
+            <h1 className="mt-2 font-black" ref={headingRef} tabIndex={-1}>{assessment.title}</h1>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              {attempt.total} {attempt.total === 1 ? "Frage" : "Fragen"} · {formatCompletedAt(attempt.completedAt)}
+            </p>
           </div>
-          <h1 className="mt-2 text-3xl font-black md:text-4xl" ref={headingRef} tabIndex={-1}>{assessment.title}</h1>
-          <p className="mt-2 text-[var(--muted)]">
-            {formatBlockLabel(assessment.block)} · {formatCompletedAt(attempt.completedAt)} · {attempt.total} Fragen
-          </p>
+          <div className={`result-score${animateArrival ? ` ${motion.summary}` : ""}`}>
+            <strong>{attempt.score} %</strong>
+            <span>{formatPoints(points)} / {formatPoints(maxPoints)} Punkte</span>
+          </div>
         </div>
-
-        <div className={`review-score-grid mt-6${animateArrival ? ` ${motion.summary}` : ""}`}>
-          <ReviewMetric label="Ergebnis" value={`${attempt.score}%`} accent />
-          <ReviewMetric label="Punkte" value={`${formatPoints(points)} / ${formatPoints(maxPoints)}`} />
-          <ReviewMetric label="Richtig" value={String(attempt.correct)} tone="success" />
-          <ReviewMetric label="Teilrichtig" value={String(partial)} tone="warning" />
-          <ReviewMetric label="Falsch" value={String(incorrect)} tone="danger" />
+        <div className="result-breakdown" aria-hidden="true">
+          {(["correct", "partial", "incorrect", "open"] as const).map((status) =>
+            counts[status] ? <span key={status} data-status={status} style={{ flex: counts[status] }} /> : null)}
         </div>
-
-        <div className="result-actions mt-6 flex flex-wrap gap-2">
-          <button className="btn-primary" onClick={onRepeatWrong} disabled={!reviewRows.length}>
-            Falsche und teilrichtige Fragen wiederholen
+        <div className="result-counts">
+          {(["correct", "partial", "incorrect", "open"] as const).map((status) => (
+            <span key={status} data-status={status}><b>{counts[status]}</b> {statusNames[status].toLowerCase()}</span>
+          ))}
+        </div>
+        <div className="result-buttons">
+          {practiceCount > 0 && (
+            <button className="btn-primary" type="button" onClick={onRepeatWrong}>
+              {practiceCount} {practiceCount === 1 ? "Frage" : "Fragen"} wiederholen
+            </button>
+          )}
+          <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
+            {random ? "Neue Zufallsrunde" : "Erneut starten"}
           </button>
-          <button className="btn-secondary" onClick={onRestart}>Neues Quiz starten</button>
-          <Link className="btn-secondary inline-flex items-center" href="/">Zur Übersicht</Link>
-        </div>
-
-        <div className="mt-5">
-          <CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} />
+          <Link className="btn-secondary" href={altfragen ? examSelection(assessment) : "/assessments"}>
+            {altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
+          </Link>
         </div>
       </header>
 
-      {analysis && (
-        <section className="review-analysis-section mt-6">
-          <div className="card p-5 md:p-6">
-            <div className="eyebrow">Leistungsanalyse</div>
-            <h2 className="mt-1 text-2xl font-black">Deine nächsten Lernschritte</h2>
-            <p className="mt-3 text-[var(--muted)]">{analysis.summary}</p>
-
-            <div className="review-analysis-grid mt-5">
-              <AnalysisList title="Stärken" items={analysis.strengths} />
-              <AnalysisList title="Als Nächstes" items={analysis.nextStudySteps} />
-            </div>
-          </div>
-
-          {!!analysis.weaknesses.length && (
-            <div className="review-weakness-grid mt-4">
-              {analysis.weaknesses.map((weakness) => (
-                <article className="review-weakness-card card p-5" key={`${weakness.topic}-${weakness.priority}`}>
-                  <PriorityBadge priority={weakness.priority} />
-                  <h3 className="mt-3 text-lg font-black">{weakness.topic}</h3>
-                  <p className="mt-2 text-sm text-[var(--muted)]">{weakness.reason}</p>
-                  <p className="mt-3 text-sm"><strong>Empfehlung:</strong> {weakness.recommendedAction}</p>
-                  {!!weakness.relatedQuestions.length && (
-                    <p className="mt-3 text-xs font-bold text-[var(--muted)]">
-                      Fragen {weakness.relatedQuestions.join(", ")}
-                    </p>
-                  )}
-                </article>
-              ))}
-            </div>
-          )}
-
-          {!!analysis.errorPatterns.length && (
-            <div className="card mt-4 p-5 md:p-6">
-              <h2 className="text-xl font-black">Wiederkehrende Fehlermuster</h2>
-              <div className="mt-4 grid gap-3">
-                {analysis.errorPatterns.map((pattern) => (
-                  <div className="review-pattern" key={pattern.pattern}>
-                    <strong>{pattern.pattern}</strong>
-                    <p>{pattern.correctionStrategy}</p>
-                    <span>Beispiele: Fragen {pattern.exampleQuestionNumbers.join(", ")}</span>
-                  </div>
-                ))}
+      {analysis && (analysis.weaknesses.length > 0 || analysis.errorPatterns.length > 0) && (
+        <details className="card result-more mt-4">
+          <summary className="atlas-disclosure-summary">
+            <span>Lernhinweise{analysis.weaknesses[0] && ` · ${analysis.weaknesses[0].topic}`}</span>
+            <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
+          </summary>
+          <div className="result-insights">
+            {analysis.weaknesses.map((item) => (
+              <div key={item.topic}>
+                <strong>{item.topic}</strong>
+                <p>{item.reason} {item.recommendedAction}</p>
               </div>
-            </div>
-          )}
-        </section>
+            ))}
+            {analysis.errorPatterns.map((pattern) => (
+              <div key={pattern.pattern}>
+                <strong>{pattern.pattern}</strong>
+                <p>{pattern.correctionStrategy}</p>
+                <small>Fragen {pattern.exampleQuestionNumbers.join(", ")}</small>
+              </div>
+            ))}
+          </div>
+        </details>
       )}
 
-      <AssessmentReviewPrompt assessment={assessment} />
-
-      <section className="mt-6">
-        <div className="mb-4">
-          <div className="eyebrow">Vollständiger Review</div>
-          <h2 className="mt-1 text-2xl font-black">Alle Fragen und Antworten</h2>
+      <section className="mt-6" aria-labelledby="review-questions">
+        <div className="result-list-heading">
+          <h2 className="text-2xl font-black" id="review-questions" ref={listRef} tabIndex={-1}>Fragen und Lösungen</h2>
+          <span role="status">{page * pageSize + 1}–{Math.min(filtered.length, (page + 1) * pageSize)} von {filtered.length}</span>
         </div>
-        <div className="grid gap-5">
-          {rows.map((row, index) => (
-            <ReviewQuestion
-              visits={history?.[row.question.id]}
-              assessment={assessment}
-              index={index}
-              key={row.question.id}
-              row={row}
-            />
+        <div className="result-filters" role="group" aria-label="Fragen nach Ergebnis filtern">
+          <button type="button" aria-pressed={filter === "all"} onClick={() => selectFilter("all")}>Alle {entries.length}</button>
+          {practiceCount > 0 && counts.correct > 0 && (
+            <button type="button" aria-pressed={filter === "practice"} onClick={() => selectFilter("practice")}>
+              Zum Üben {practiceCount}
+            </button>
+          )}
+          {states.filter((status) => counts[status] > 0 && counts[status] < entries.length).map((status) => (
+            <button key={status} type="button" aria-pressed={filter === status} onClick={() => selectFilter(status)}>
+              {statusNames[status]} {counts[status]}
+            </button>
           ))}
         </div>
+        <div className="grid gap-3">
+          {filtered.slice(page * pageSize, (page + 1) * pageSize).map(({ row, number, status }) => (
+            <ReviewQuestion key={row.question.id} row={row} number={number} status={status}
+              visits={history?.[row.question.id]} assessment={assessment} />
+          ))}
+        </div>
+        {totalPages > 1 && (
+          <nav className="result-pagination" aria-label="Weitere Fragen">
+            <button className="btn-secondary" type="button" disabled={!page} onClick={() => changePage(page - 1)}>Zurück</button>
+            <span>{page + 1} / {totalPages}</span>
+            <button className="btn-secondary" type="button" disabled={page + 1 >= totalPages} onClick={() => changePage(page + 1)}>Weiter</button>
+          </nav>
+        )}
       </section>
+      <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>
+      {!pool && <AssessmentReviewPrompt assessment={assessment} />}
     </main>
   );
 }
 
-function ReviewQuestion({
-  visits,
-  assessment,
-  index,
-  row
-}: {
+function ReviewQuestion({ visits, assessment, number, row, status }: {
   assessment: Assessment;
-  index: number;
+  number: number;
   visits?: QuestionVisit[];
   row: QuizResultRow;
+  status: ReviewStatus;
 }) {
-  const objective = assessment.learningObjectives.find(
-    (item) => item.id === row.question.learningObjectiveId
-  )?.text;
-
+  const [expanded, setExpanded] = useState(false);
+  const question = row.question;
   return (
-    <article className={`review-question-card card review-status-${row.status}`}>
-      <div className="review-question-head">
-        <div>
-          <div className="eyebrow">
-            Frage {index + 1} · {row.question.type === "KPRIM" ? "K-prim" : "Typ A"} · Level {row.question.difficulty}
+    <article className={`review-question-card card review-status-${status}`}>
+      <h3>
+        <button className="result-question" type="button" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          <span className="result-question-meta">
+            <span>Frage {number} · {question.type === "KPRIM" ? "K-prim" : "Typ A"}</span>
+            <span className={`review-status-badge is-${status}`}>
+              {statusNames[status]}{question.type === "KPRIM" && ` · ${formatPoints(row.points)} P`}
+            </span>
+          </span>
+          <span className="result-stem">{question.stem}</span>
+          <AtlasIcon name="chevronDown" size={18} />
+        </button>
+      </h3>
+      {expanded && (
+        <>
+          <QuestionImages images={question.images} />
+          <div className="review-option-list">
+            {question.options.map((option) => question.type === "KPRIM"
+              ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
+              : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
-          <h3>{row.question.stem}</h3>
-        </div>
-        <StatusBadge row={row} />
-      </div>
-
-      <QuestionImages images={row.question.images} />
-      <div className="review-option-list">
-        {row.question.type === "KPRIM"
-          ? row.question.options.map((option) => (
-              <KPrimReviewOption
-                answer={row.answer}
-                key={optionKey(option)}
-                option={option}
-              />
-            ))
-          : row.question.options.map((option) => (
-              <TypeAReviewOption
-                answer={row.answer}
-                key={optionKey(option)}
-                option={option}
-              />
-            ))}
-      </div>
-
-      <EkpHistory question={row.question} visits={visits} />
-      <QuestionExplanationPanel answer={row.answer} objective={objective} question={row.question} />
+          <EkpHistory question={question} visits={visits} />
+          <QuestionExplanationPanel answer={row.answer}
+            objective={assessment.learningObjectives.find((item) => item.id === question.learningObjectiveId)?.text}
+            question={question} />
+        </>
+      )}
     </article>
   );
 }
@@ -252,7 +273,7 @@ function KPrimReviewOption({
   const matches = selected === option.correct;
 
   return (
-    <div className={`review-option review-kprim-option ${matches ? "is-correct" : "is-wrong"}`}>
+    <div className={`review-option review-kprim-option ${selected === undefined ? "" : matches ? "is-correct" : "is-wrong"}`}>
       <strong>{optionLabel(option)}</strong>
       <span>{option.text}</span>
       <div className="review-kprim-decisions">
@@ -260,53 +281,6 @@ function KPrimReviewOption({
         <small>Korrekt: {decisionLabel(option.correct)}</small>
       </div>
     </div>
-  );
-}
-
-function StatusBadge({ row }: { row: QuizResultRow }) {
-  const label = row.status === "correct"
-    ? "Richtig"
-    : row.status === "partial"
-      ? `Teilrichtig · ${formatPoints(row.points)} P`
-      : "Falsch";
-  return <span className={`review-status-badge is-${row.status}`}>{label}</span>;
-}
-
-function ReviewMetric({
-  label,
-  value,
-  accent,
-  tone
-}: {
-  label: string;
-  value: string;
-  accent?: boolean;
-  tone?: "success" | "warning" | "danger";
-}) {
-  return (
-    <div className={`review-metric ${accent ? "is-accent" : ""} ${tone ? `is-${tone}` : ""}`}>
-      <span>{label}</span>
-      <strong>{value}</strong>
-    </div>
-  );
-}
-
-function AnalysisList({ title, items }: { title: string; items: string[] }) {
-  return (
-    <div className="review-analysis-list">
-      <h3>{title}</h3>
-      <ul>
-        {items.map((item) => <li key={item}>{item}</li>)}
-      </ul>
-    </div>
-  );
-}
-
-function PriorityBadge({ priority }: { priority: AnalysisPriority }) {
-  return (
-    <span className={`review-priority is-${priority}`}>
-      Priorität {priority === "high" ? "hoch" : priority === "medium" ? "mittel" : "niedrig"}
-    </span>
   );
 }
 
