@@ -26,6 +26,7 @@ type StripeSession = {
 };
 
 type StripeCharge = {
+  metadata?: Metadata;
   refunded: boolean;
   currency: string;
   amount: number;
@@ -243,6 +244,7 @@ export function readStripeEvent(payload: string, header: string): StripeEvent {
 }
 
 export async function applyStripeEvent(event: StripeEvent): Promise<void> {
+  if ((event.data.object as StripeSession).metadata?.atlas_purpose === "atlas_support") return;
   const { livemode } = requiredMode();
   if (event.livemode !== livemode) throw new BillingProblem("Falscher Stripe-Modus.", 400);
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {

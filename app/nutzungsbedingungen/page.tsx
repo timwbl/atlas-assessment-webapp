@@ -61,6 +61,15 @@ export default function TermsPage() {
         ]
       },
       {
+        id: "unterstuetzung", title: "Freiwillige Unterstützung von ATLAS",
+        body: [
+          "Du kannst die Nutzung der Lernplattform mit einem einmaligen, selbst gewählten Beitrag ab CHF 0.50 unterstützen. Er hilft bei Betrieb, Lerninhalten und Weiterentwicklung. Der Beitrag begründet kein Abo, keinen Semesterzugang und keine Freigabe von Altfragen. Du kannst ATLAS ohne Beitrag im selben Umfang nutzen.",
+          "Prüfe den Betrag und die angezeigte E-Mail-Adresse vor der Zahlung. Du kannst den Betrag in ATLAS ändern oder den Vorgang abbrechen. Erst mit der abschliessenden Bestätigung bei Stripe veranlasst du die Zahlung. Stripe sendet den Zahlungsbeleg per E-Mail.",
+          "ATLAS stellt keine steuerliche Spendenbescheinigung aus. Bei einer Fehl- oder Doppelzahlung melde dich bitte über den Kontakt oben mit Datum und Zahlungsreferenz. Wir prüfen die Rückerstattung. Gesetzliche Ansprüche bleiben vorbehalten."
+        ],
+        links: [["Datenschutz bei Beiträgen", "/datenschutz#unterstuetzung"], ["Kontakt", "#kontakt"]]
+      },
+      {
         id: "inhalte", title: "Urheberrechte und faire Nutzung",
         body: [
           "Rechte an Fragen, Abbildungen, Texten, Dateien und Software verbleiben bei den jeweiligen Rechteinhabern. Du darfst freigegebene Inhalte im vorgesehenen Umfang für dein persönliches Studium verwenden. Ein Kauf überträgt keine Verwertungsrechte. Gesetzlich erlaubte Nutzungen bleiben vorbehalten.",

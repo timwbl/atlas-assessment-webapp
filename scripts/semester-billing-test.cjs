@@ -187,6 +187,11 @@ async function main() {
   assert.throws(() => stripe.readStripeEvent(payload, `t=${timestamp - 600},v1=${digest}`), /Signatur/);
   const event = stripe.readStripeEvent(payload, header);
   await assert.rejects(() => stripe.applyStripeEvent({ ...event, livemode: true }), /Stripe-Modus/);
+  for (const type of ["checkout.session.completed","checkout.session.async_payment_succeeded","charge.refunded"]) {
+    await stripe.applyStripeEvent({...event,type,data:{object:{...event.data.object,
+      metadata:{...event.data.object.metadata,atlas_purpose:"atlas_support"}}}});
+    assert.equal(order.status, "pending", "Support must not buy or reverse semester access");
+  }
   await stripe.applyStripeEvent(event);
   await stripe.applyStripeEvent(event);
   assert.equal(order.status, "paid");
@@ -195,7 +200,61 @@ async function main() {
   } });
   await stripe.applyStripeEvent(event);
   assert.equal(order.status, "refunded", "late duplicate must not restore a refunded entitlement");
-  console.log("Semester boundaries, August access, Close Circle, checkout, webhook signatures and refunds passed.");
+  // Simulated Stripe responses. Never use an actual key here.
+  const amounts = load("lib/supportAmount.ts");
+  for (const [value,expected] of [["0.50",50],["2",200],[" 3,75 ",375],["1.1",110],["0,49",null],
+    ["1e3",null],["-2",null],["1.555",null],["1000000",null],["",null]]) {
+    assert.equal(amounts.parseSupportAmount(value),expected);
+  }
+  env.ATLAS_BILLING_MODE = "off";
+  env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL = "false";
+  env.STRIPE_SECRET_KEY = "rk_live_fixture";
+  const keys = [];
+  const session = {
+    id:"cs_live_123456789012345", livemode:true, status:"open", payment_status:"unpaid",
+    customer_email:auth.user.email, amount_total:375, currency:"chf",mode:"payment",
+    metadata:{atlas_purpose:"atlas_support"},url:"https://checkout.stripe.com/c/pay/fixture"
+  };
+  const support = load("app/api/support/checkout/route.ts", {
+    "@/lib/serverAuth":server, "@/lib/legal":legal, "@/lib/supportAmount":amounts
+  },{fetch:async(url,init)=>{
+    assert.match(url,/^https:\/\/api.stripe.com\/v1\/checkout\/sessions/);
+    if(init.body){
+      assert.equal(init.body.get("payment_intent_data[receipt_email]"),auth.user.email);
+      assert.equal(init.body.get("line_items[0][price_data][unit_amount]"),"375");
+      assert.equal(init.body.get("mode"),"payment");
+      assert.equal(init.body.get("metadata[atlas_purpose]"),"atlas_support");
+      assert.equal(init.body.get("payment_intent_data[metadata][atlas_purpose]"),"atlas_support");
+      assert.equal(init.body.has("metadata[atlas_semester_id]"),false);
+      assert.equal(init.body.has("metadata[atlas_user_id]"),false);
+      keys.push(init.headers["Idempotency-Key"]);
+    }
+    return Response.json(session);
+  }});
+  const donate = (data,origin="https://atlas-app.ch",authHeader="Bearer valid")=>support.POST(new Request("https://atlas-app.ch/api/support/checkout",{
+    method:"POST",body:JSON.stringify(data),headers:{Origin:origin,Authorization:authHeader,"Content-Type":"application/json"}
+  }));
+  const input={amount:375,attempt:"e3fc1c03-13b6-47e7-8901-b5ca261ffc96"};
+  assert.equal((await donate(input,"https://untrusted.example")).status,503);
+  assert.equal((await donate(input,undefined,"")).status,401);
+  for (const amount of [null,0,49,"375",50.5,-3,1e8]) assert.equal((await donate({...input,amount})).status,400);
+  assert.equal(keys.length,0);
+  assert.equal((await donate(input)).status,200);
+  assert.equal((await donate(input)).status,200);
+  assert.equal(keys[0],keys[1]);
+  assert.equal(calendar.semesterAccessRequired(),false);
+  assert.equal((await checkoutRoute.POST(authorized)).status,404);
+  const check = () => donate({sessionId:session.id});
+  assert.deepEqual(await (await check()).json(),{paid:false});
+  session.status="complete";session.payment_status="paid";
+  assert.deepEqual(await (await check()).json(),{paid:true,amount:375});
+  session.customer_email="another@example.com";
+  assert.equal((await check()).status,404);
+  session.customer_email=auth.user.email;session.metadata.atlas_purpose="semester";
+  assert.equal((await check()).status,404);
+  env.ATLAS_SUPPORT_ENABLED="false";
+  assert.equal((await donate(input)).status,503);
+  console.log("Semester boundaries, Close Circle, signatures, refunds, independent support checkout and amount checks passed.");
 }
 
 main().catch((error) => { console.error(error); process.exitCode = 1; });

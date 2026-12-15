@@ -45,3 +45,15 @@ Für eine interne Live-Prüfung den Produktiv-Checkout mit `ATLAS_BILLING_MODE=l
 5. App und direkte Assessment-/Storage-URLs mit einem Gast, einem regulären Konto ohne Kauf und einem Close-Circle-Konto prüfen. Einen Stripe-Testkauf in der separaten Testumgebung abschliessen, den Webhook bestätigen und eine vollständige Rückerstattung testen. Die App akzeptiert produktiv ausschliesslich Live-Zahlungen.
 
 Bei einer Rücknahme zuerst die Bezahlschranke in Netlify ausschalten und die Supabase-Einstellung auf `{"mode":"off"}` zurücksetzen. Bei Bedarf den vorherigen Bucket-Status wiederherstellen. Stripe-Sitzungen können bis zu ihrem Ablauf offen bleiben. Müssen laufende Käufe gestoppt werden, die offenen Checkout-Sitzungen in Stripe ablaufen lassen.
+
+## Freiwillige Unterstützung ab 5.1
+
+Der Beitrag für die Nutzung von ATLAS ist einmalig und unabhängig vom Zugang. Der angemeldete Nutzer entscheidet über den Betrag ab CHF 0.50. Nur die Produktionsseite verwendet den Live-Schlüssel. `ATLAS_SUPPORT_ENABLED=false` stoppt neue Support-Checkouts unabhängig vom Semesterverkauf. Die E-Mail-Adresse kommt aus der bestätigten Anmeldung. Bei Stripe tragen Checkout und Zahlung den Verwendungszweck `atlas_support`. Weder der Rückkehrlink noch ein Stripe-Ereignis hierzu darf eine Semesterberechtigung ändern.
+
+## ATLAS+ nach der Lernphase · Planung ohne Aktivierung
+
+Erst nach der Lernphase gemeinsam mit der Preisfreigabe einführen. Vorher bleiben die vorhandenen Rechte bestehen. Das Zahlungsmodell und der Rhythmus sind vor der Aktivierung festzulegen.
+
+- Gratis ist täglich eine frei gewählte Übungsrunde möglich. Im Tab «Trainieren» gibt es zusätzlich fünf Kurzrunden mit je fünf zufälligen Fragen aus dem gewählten Block.
+- Das Angebot bleibt sichtbar. Geschützte Inhalte zeigen ein Schloss. Der Altfragen-Tab erfordert für reguläre Konten sowohl einen gültigen ATLAS+-Zugang als auch die individuelle Freigabe durch die Administration. Ein Kauf erteilt niemals automatisch eine Freigabe. Freiwillige Beiträge verleihen keine Rechte.
+- Vor dem Start Server, Direktlinks, Downloads und lokale Caches auf dieselben Berechtigungen prüfen. Tageskontingente kontoweise in Schweizer Ortszeit zählen und eine Fortsetzung derselben Runde nicht nochmals verrechnen.

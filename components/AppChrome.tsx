@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type MouseEvent } from "react";
+import { SupportAtlas } from "./SupportAtlas";
 import { AtlasBrand } from "./AtlasBrand";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
@@ -95,6 +96,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       )}
       <div className="atlas-account-chrome">
         <AtlasBrand />
+        {!isQuiz && pathname !== "/abo" && <SupportAtlas />}
         <AccountMenu />
       </div>
       <StudyPrompts />

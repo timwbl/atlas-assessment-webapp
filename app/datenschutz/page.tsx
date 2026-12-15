@@ -46,6 +46,14 @@ export default function PrivacyPage() {
         ]
       },
       {
+        id: "unterstuetzung", title: "Freiwillige Unterstützung",
+        body: [
+          "Wenn du ATLAS freiwillig unterstützt, prüft der Server deine Anmeldung und übermittelt den gewählten Betrag in CHF, den Verwendungszweck, eine technische Vorgangskennung und deine bestätigte Konto-E-Mail-Adresse an Stripe. Wir verwenden diese Angaben zur Zahlungsabwicklung, zur Vermeidung doppelter Anfragen und zum Versand des Belegs. Deine Lernantworten, Ergebnisse und Notizen werden dafür nicht übermittelt.",
+          "Du gibst deine Zahlungsdaten auf der Seite von Stripe ein. Beim Zurückkehren prüft ATLAS die Zahlungsreferenz, den Betrag, die E-Mail-Adresse und den Status bei Stripe. Der Beitrag wird nicht als Semesterkauf in deinem Lernkonto gespeichert. Der Anbieter sieht die Zahlung in Stripe und verwendet die Belege zur Abrechnung und für Rückfragen. Für Zahlungsdienstleister und Aufbewahrung gelten auch die Angaben weiter unten."
+        ],
+        links: [["Freiwilliger Beitrag", "/nutzungsbedingungen#unterstuetzung"], ["Datenschutz bei Stripe", "https://stripe.com/ch/privacy"]]
+      },
+      {
         id: "zahlungen", title: "Daten bei einem Semesterkauf",
         body: [
           "Dieser Abschnitt betrifft dich nur, wenn du einen angebotenen Bezahlvorgang nutzt. ATLAS prüft deine Zugangsrechte. Beim Wechsel zur Zahlungsseite erhält Stripe deine Kontokennung und E-Mail-Adresse, die Bestellkennung, Semester, Betrag und die bestätigte Fassung der Nutzungsbedingungen. Lernantworten und Notizen gehören nicht dazu.",
