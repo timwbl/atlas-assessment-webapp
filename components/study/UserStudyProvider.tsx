@@ -22,7 +22,8 @@ import {
 import {
   getCurrentProfile,
   getCurrentUser,
-  updateCurrentUserStudySettings
+  updateCurrentUserStudySettings,
+  type CloudProfile
 } from "@/lib/cloudProgress";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession, type CloudUser } from "@/lib/supabaseClient";
 import {
@@ -53,6 +54,8 @@ type StudyContextValue = {
   semesterPromptOpen: boolean;
   suggestedSemester: StudySemester | null;
   authenticated: boolean;
+  profile: CloudProfile | null;
+  saveStudyProfile: (next: UserStudySettings) => Promise<void>;
   releaseUser: string | null;
   dismissReleaseNotice: () => void;
   semesterAnnouncement: SemesterAnnouncement | null;
@@ -74,7 +77,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   const [semesterPromptOpen, setSemesterPromptOpen] = useState(false);
   const [suggestedSemester, setSuggestedSemester] = useState<StudySemester | null>(null);
   const [authenticated, setAuthenticated] = useState(false);
-  const [isAdmin, setIsAdmin] = useState(false);
+  const [profile, setProfile] = useState<CloudProfile | null>(null);
+  const isAdmin = profile?.role === "admin";
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [releaseUser,setReleaseUser] = useState<string|null>(null);
   const [semesterAnnouncement, setSemesterAnnouncement] = useState<SemesterAnnouncement | null>(null);
@@ -94,7 +98,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     // Prompts and permissions still wait for the authenticated profile.
     if (generation === 1 && cachedId) setSettings(next);
     let userId: string | null = null;
-    let admin = false;
+    let loadedProfile: CloudProfile | null = null;
     let announcement: SemesterAnnouncement | null = null;
     let noticeUser: CloudUser | null = null;
     try {
@@ -119,7 +123,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
           next = defaultStudySettings(false);
         }
         const profile = await getCurrentProfile(user).catch(() => null);
-        admin = profile?.role === "admin";
+        loadedProfile = profile;
         if (profile) announcement = getSemesterAnnouncement(user, profile.close_circle, profile.atlas_plus_free);
       }
     } catch {
@@ -128,7 +132,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
 
     if (generation !== loadGeneration.current) return;
     setSettings(next);
-    setIsAdmin(admin);
+    setProfile(loadedProfile);
     setAuthenticated(!!userId);
     setCurrentUserId(userId);
     setReleaseUser(noticeUser ? pendingRelease(noticeUser,APP_VERSION) : null);
@@ -136,7 +140,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setHydrated(true);
 
     // Guests and admins are not assigned a semester by automatic prompts.
-    if (!userId || admin) return;
+    if (!userId || loadedProfile?.role === "admin") return;
 
     if (!next.studyYear && !readBoolean(onboardingDismissedKey(userId))) {
       setOnboardingOpen(true);
@@ -151,7 +155,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, loadSettings);
   }, [loadSettings]);
 
-  const updateSettings = useCallback((nextValue: UserStudySettings) => {
+  const applySettings = useCallback((nextValue: UserStudySettings) => {
     const next = normalizeStudySettings(nextValue, false);
     setSettings(next);
     saveLocalSettings(next, currentUserId);
@@ -167,8 +171,29 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
       });
       setSemesterPromptOpen(false);
     }
-    void updateCurrentUserStudySettings(next).catch(() => undefined);
+    return next;
   }, [currentUserId, onboardingOpen]);
+
+  const updateSettings = useCallback((value: UserStudySettings) => {
+    void updateCurrentUserStudySettings(applySettings(value)).catch(() => undefined);
+  }, [applySettings]);
+
+  // The profile editor needs a confirmed save before clearing the draft.
+  const saveStudyProfile = useCallback(async (value: UserStudySettings) => {
+    const next = normalizeStudySettings(value);
+    const owner = getStoredSession()?.user.id ?? null;
+    if (owner !== currentUserId) throw new Error("Konto gewechselt");
+    if (owner) {
+      const saved = await updateCurrentUserStudySettings(next);
+      if (saved?.id !== owner || getStoredSession()?.user.id !== owner) throw new Error("Konto gewechselt");
+      if (!next.studyYear) safeSet(onboardingDismissedKey(owner), "true");
+      const period = semesterPeriod();
+      if (period && next.semester) {
+        saveSemesterPrompt(owner, { lastSemesterPromptShown: period.id, lastConfirmedSemester: next.semester });
+      }
+    }
+    applySettings(next);
+  }, [applySettings, currentUserId]);
 
   const selectSemester = useCallback((semester: StudySemester) => {
     updateSettings(settingsForSemester(settings, semester, settings.studyYear || "year1"));
@@ -229,6 +254,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    profile,
+    saveStudyProfile,
     releaseUser,
     dismissReleaseNotice,
     semesterAnnouncement,
@@ -242,6 +269,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     dismissSemesterAnnouncement,
     dismissOnboarding,
     authenticated,
+    profile,
+    saveStudyProfile,
     contentSettings,
     hydrated,
     isAdmin,

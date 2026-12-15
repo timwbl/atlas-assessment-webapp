@@ -82,6 +82,7 @@ export function AccountMenu() {
         ? event.detail
         : window.localStorage.getItem(NAME_KEY) || "";
       setName(nextName);
+      setProfile(current => current ? { ...current, display_name: nextName } : current);
     }
 
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, handleSessionChange);
@@ -297,19 +298,13 @@ export function AccountMenu() {
 
       <div className="account-popover-list">
         <AccountMenuItem
-          detail={isAdmin ? "ADMIN · Alle Studienjahre" : semesterHeading(studySettings)}
+          detail="Name, Studium und Konto"
           icon="settings"
-          label="Einstellungen"
+          label="Mein Profil"
           onClick={() => {
             setOpen(false);
             router.push("/settings");
           }}
-        />
-        <AccountMenuItem
-          detail={displayName ? "Anzeigename ändern" : "Namen ergänzen"}
-          icon="user"
-          label="Profilname"
-          onClick={(event) => openAuth("name", event.detail)}
         />
         <AccountInfoRow detail="Deutsch" icon="globe" label="Sprache" />
         <AccountInfoRow detail="System" icon="palette" label="Erscheinungsbild" />

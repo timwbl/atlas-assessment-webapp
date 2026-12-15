@@ -1,13 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { createContext, useEffect, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import { syncMemberSession, type MemberStatus } from "@/lib/memberSession";
+import type { Plan } from "@/lib/plusClient";
 import { AtlasPlusMark } from "./AtlasPlusMark";
 import { MembershipSign } from "./MembershipSign";
 import { AtlasLogo } from "./ChristmasDecorations";
 import { brandVariant, type BrandVariant } from "@/lib/brandAssets";
 import Link from "next/link";
+
+export const BrandContext = createContext<{ variant: BrandVariant; plan: Plan }>({
+  variant: "standard", plan: { mode: "loading" }
+});
 
 export function useBrandMember(enabled: boolean) {
   const [member, setMember] = useState<MemberStatus | null>();

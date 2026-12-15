@@ -170,7 +170,7 @@ export async function updateCurrentProfileName(displayName: string): Promise<Clo
     method: "PUT",
     body: JSON.stringify({ data: { name } })
   }, session.access_token);
-  saveSession({ ...session, user: updatedUser });
+  if (getStoredSession()?.user.id !== session.user.id) throw new Error("Konto gewechselt.");
 
   const data = await restRequest<CloudProfile[]>("profiles?on_conflict=id&select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free", {
     method: "POST",
@@ -181,8 +181,11 @@ export async function updateCurrentProfileName(displayName: string): Promise<Clo
       display_name: name,
       last_seen_at: new Date().toISOString()
     }])
-  });
+  }, session.access_token);
   if (!data[0]) throw new Error("Name konnte nicht gespeichert werden.");
+  const current = getStoredSession();
+  if (current?.user.id !== session.user.id) throw new Error("Konto gewechselt.");
+  saveSession({ ...current, user: updatedUser });
   return data[0];
 }
 
@@ -193,7 +196,9 @@ export async function updateCurrentUserStudySettings(settings: UserStudySettings
     method: "PUT",
     body: JSON.stringify({ data: { atlas_study_settings: settings } })
   }, session.access_token);
-  saveSession({ ...session, user: updatedUser });
+  const current = getStoredSession();
+  if (current?.user.id !== session.user.id) return null;
+  saveSession({ ...current, user: updatedUser });
   return updatedUser;
 }
 

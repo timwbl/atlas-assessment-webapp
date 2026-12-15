@@ -7,7 +7,7 @@ import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
 import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
 import { brandVariant } from "@/lib/brandAssets";
-import { AtlasBrand, useBrandMember } from "./AtlasBrand";
+import { AtlasBrand, BrandContext, useBrandMember } from "./AtlasBrand";
 import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
@@ -131,7 +131,9 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       </div>
       {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
       {versionReady && !intro.active && <StudyPrompts />}
-      <AccessContent plan={plan}>{children}</AccessContent>
+      <BrandContext.Provider value={{ variant, plan }}>
+        <AccessContent plan={plan}>{children}</AccessContent>
+      </BrandContext.Provider>
       {!isQuiz && (
         <footer className="atlas-footer">
           <span>ATLAS {APP_VERSION}</span>

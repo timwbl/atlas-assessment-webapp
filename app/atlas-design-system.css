@@ -8376,6 +8376,7 @@ body:has(.settings-page-shell) .account-avatar-mark {
 @media (max-width: 780px) {
   .settings-page-shell.shell {
     max-width: none;
+    padding-inline: var(--atlas-content-edge);
     padding-top: 76px;
   }
 
@@ -9942,6 +9943,7 @@ body.atlas-sidebar-collapsed .account-avatar {
 }
 
 body.dark:has(.settings-page-shell),
+html.dark body:has(.settings-page-shell),
 .dark:has(.settings-page-shell) {
   --atlas-bg: #0f1013;
   --atlas-sidebar-bg: #18191d;
