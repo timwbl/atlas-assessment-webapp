@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/serverAuth";
-import { academicSemester, billingMode, canUseSemesterCheckout, SEMESTER_PRICE_RAPPEN } from "@/lib/semesterBilling";
+import { billingMode, canUseSemesterCheckout, checkoutOffer } from "@/lib/semesterBilling";
+import { publicContactAddress } from "@/lib/legal";
 import { getSemesterAccess } from "@/lib/semesterAccess";
 
 const headers = { "Cache-Control": "no-store" };
@@ -14,9 +15,10 @@ export async function GET(request: Request) {
     if (!canUseSemesterCheckout(auth.user.id)) {
       return NextResponse.json({ enabled: false }, { headers });
     }
-    const { label, accessEndsAt } = academicSemester();
     return NextResponse.json({
-      enabled: true, test: mode === "test", label, accessEndsAt, priceRappen: SEMESTER_PRICE_RAPPEN,
+      enabled: true, ...checkoutOffer(),
+      contactAddress: publicContactAddress(),
+      receiptEmail: auth.user.email_confirmed_at ? auth.user.email : null,
       access: await getSemesterAccess(auth)
     }, { headers });
   } catch {

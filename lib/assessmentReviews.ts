@@ -80,13 +80,21 @@ export async function submitAssessmentReview(input: {
   return rows[0] ? fromRow(rows[0]) : review;
 }
 
-export async function loadApprovedAssessmentReviews(assessmentId: string): Promise<AssessmentReview[]> {
-  if (!isSupabaseConfigured()) return [];
+export type ApprovedReview = { rating: number; comment: string };
 
-  const rows = await restRequest<AssessmentReviewRow[]>(
-    `assessment_reviews?select=*&assessment_id=eq.${encodeURIComponent(assessmentId)}&approved=eq.true&order=updated_at.desc`
-  ).catch(() => []);
-  return rows.map(fromRow);
+export async function loadApprovedAssessmentReviews(assessmentId: string): Promise<ApprovedReview[]> {
+  if (!isSupabaseConfigured()) return [];
+  type PublicRow = Pick<AssessmentReviewRow, "rating" | "comment">;
+  const rows = await restRequest<PublicRow[]>("rpc/atlas_approved_reviews", {
+    method: "POST", body: JSON.stringify({ p_assessment_id: assessmentId }), cache: "no-store"
+  }).catch(() => {
+    // During rollout older projects still expose the original relation. Request only visible fields.
+    return restRequest<PublicRow[]>(
+      `assessment_reviews?select=rating,comment&assessment_id=eq.${encodeURIComponent(assessmentId)}&approved=eq.true&order=updated_at.desc`,
+      { cache: "no-store" }
+    ).catch(() => []);
+  });
+  return rows.map(({ rating, comment }) => ({ rating, comment: comment || "" }));
 }
 
 export async function loadAdminAssessmentReviews(): Promise<AssessmentReview[]> {
@@ -111,7 +119,7 @@ export async function deleteAssessmentReview(id: string): Promise<void> {
   notifyReviewsChanged();
 }
 
-export function averageReviewRating(reviews: AssessmentReview[]): number | null {
+export function averageReviewRating(reviews: ApprovedReview[]): number | null {
   if (!reviews.length) return null;
   return Math.round((reviews.reduce((sum, review) => sum + review.rating, 0) / reviews.length) * 10) / 10;
 }

@@ -1,104 +1,90 @@
-import { billingMode, semesterAccessRequired } from "@/lib/semesterBilling";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Datenschutzerklärung · ATLAS",
-  description: "Datenschutzerklärung für ATLAS Study OS."
+  description: "Welche Daten ATLAS beim Lernen, beim Support und bei einem Semesterkauf bearbeitet und wie du deine Rechte ausübst."
 };
 
-const paymentsEnabled = billingMode() === "live" && semesterAccessRequired();
-
-const sections = [
-  {
-    title: "1. Verantwortliche Stelle",
-    body: [
-      "Verantwortlich für ATLAS Study OS ist Tim Weibel. Kontakt für Datenschutzanfragen: tim.nick.weibel@icloud.com.",
-      "ATLAS ist eine Lern- und Übungsapp für medizinische Studieninhalte. Die App unterstützt beim Trainieren, Wiederholen und Verwalten des persönlichen Lernfortschritts."
-    ]
-  },
-  {
-    title: "2. Welche Daten ATLAS verarbeitet",
-    items: [
-      "Accountdaten wie Anzeigename, E-Mail-Adresse und Login-Informationen, falls du einen Account erstellst oder dich über Google anmeldest.",
-      "Lern- und Übungsdaten wie gesehene Fragen, Antworten, Scores, markierte Fragen, Sessions, Fortschritt, Lernphase, Fachsemester und lokale Einstellungen.",
-      "Technische Daten wie Browsertyp, Gerätedaten, Spracheinstellungen, Fehlermeldungen und Sicherheitsereignisse, soweit sie für Betrieb, Schutz und Fehleranalyse erforderlich sind.",
-      "Inhalte, die du selbst in ATLAS eingibst, zum Beispiel Profilname, Feedback, Freigabeanfragen oder lokal gespeicherte Einstellungen."
-    ]
-  },
-  {
-    title: "3. Zwecke der Verarbeitung",
-    items: [
-      "Bereitstellung der App, Übungen, Altfragen, Zusammenfassungen und Lernfortschrittsfunktionen.",
-      "Synchronisierung deines Fortschritts zwischen Geräten, wenn du einen Account nutzt.",
-      "Anmeldung, Authentifizierung, Missbrauchsschutz und Verwaltung von Freigaben.",
-      "Verbesserung von Stabilität, Bedienbarkeit, Fehlerbehebung und Sicherheit der App.",
-      "Kommunikation bei Support-, Feedback- oder Freigabeanfragen."
-    ]
-  },
-  {
-    title: "4. Rechtsgrundlagen",
-    body: [
-      "Die Bearbeitung erfolgt, soweit anwendbar, zur Vertragserfüllung beziehungsweise zur Bereitstellung der von dir angefragten Funktionen, auf Grundlage deiner Einwilligung, aufgrund berechtigter Interessen am sicheren Betrieb der App oder zur Erfüllung gesetzlicher Pflichten."
-    ]
-  },
-  {
-    title: "5. Lokale Speicherung und Cookies",
-    body: [
-      "ATLAS nutzt lokale Browser-Speicherung, um Einstellungen, Lernfortschritt und Sessions auf deinem Gerät verfügbar zu halten. Wenn du keinen Account verwendest, bleiben wesentliche Lernfortschritte lokal auf deinem Gerät gespeichert.",
-      "Für Login, Sicherheit und Synchronisierung können technisch notwendige Cookies oder vergleichbare Speichertechnologien eingesetzt werden."
-    ]
-  },
-  {
-    title: "6. Dienste und Empfänger",
-    items: [
-      "Supabase kann für Authentifizierung, Datenbank, Accountverwaltung und Synchronisierung eingesetzt werden.",
-      "Google wird nur verwendet, wenn du dich aktiv mit Google anmeldest oder dein Konto damit verknüpfst.",
-      "Hosting- und Infrastruktur-Anbieter können technische Verbindungs- und Betriebsdaten verarbeiten, um ATLAS auszuliefern und abzusichern.",
-      "Eine Weitergabe zu Werbezwecken findet nicht statt.",
-      ...(paymentsEnabled ? ["Wenn du einen Semesterzugang kaufst, verarbeitet Stripe die Zahlung und die im Checkout eingegebenen Daten. ATLAS übermittelt eine interne Kontokennung und Angaben zum Semesterkauf, damit die Zahlung deinem Zugang zugeordnet werden kann. ATLAS speichert keine Kartendaten."] : [])
-    ]
-  },
-  {
-    title: "7. Übermittlung ins Ausland",
-    body: [
-      "Je nach eingesetzten Diensten können Daten in Länder ausserhalb der Schweiz oder des Europäischen Wirtschaftsraums übermittelt werden. In diesem Fall achtet ATLAS darauf, geeignete Garantien oder anerkannte Schutzmechanismen der jeweiligen Anbieter zu verwenden, soweit dies erforderlich ist."
-    ]
-  },
-  {
-    title: "8. Speicherdauer",
-    body: [
-      "Personendaten werden nur so lange gespeichert, wie dies für die genannten Zwecke erforderlich ist. Lokale Daten bleiben auf deinem Gerät, bis du sie im Browser, in ATLAS oder durch Zurücksetzen deines Fortschritts löschst. Accountdaten und synchronisierte Fortschritte können nach einer Löschanfrage entfernt werden, soweit keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
-    ]
-  },
-  {
-    title: "9. Deine Rechte",
-    body: [
-      "Du kannst im Rahmen des anwendbaren Datenschutzrechts Auskunft, Berichtigung, Löschung, Einschränkung, Datenherausgabe oder Widerspruch verlangen. Falls eine Verarbeitung auf Einwilligung beruht, kannst du diese Einwilligung für die Zukunft widerrufen."
-    ]
-  },
-  {
-    title: "10. Sicherheit",
-    body: [
-      "ATLAS setzt angemessene technische und organisatorische Massnahmen ein, um Daten vor Verlust, Missbrauch und unbefugtem Zugriff zu schützen. Kein System ist absolut sicher; melde verdächtige Vorgänge bitte an die oben genannte Kontaktadresse."
-    ]
-  },
-  {
-    title: "11. Änderungen",
-    body: [
-      "Diese Datenschutzerklärung kann angepasst werden, wenn sich Funktionen, Dienste oder rechtliche Anforderungen ändern. Die jeweils aktuelle Fassung ist in ATLAS abrufbar."
-    ]
-  }
-];
-
-export default function DatenschutzPage() {
-  return (
-    <LegalPage
-      eyebrow="ATLAS Datenschutz"
-      intro="Hier findest du kompakt, welche Daten ATLAS verarbeitet, wofür sie genutzt werden und welche Rechte du hast."
-      sections={sections}
-      title="Datenschutzerklärung"
-      updatedAt="14. August 2026"
-    />
-  );
+export default function PrivacyPage() {
+  return <LegalPage privacy title="Datenschutzerklärung"
+    intro="ATLAS speichert deinen Lernstand im Konto und auf deinem Gerät. Hier erfährst du, wer welche Daten sieht, wie deine Empfehlungen entstehen und wie du Auskunft oder Löschung verlangst."
+    sections={[
+      {
+        id: "konto", title: "Konto und Anmeldung",
+        body: [
+          "Die Lernfunktionen setzen ein persönliches Konto voraus. ATLAS bearbeitet deine Kontokennung, deinen Anzeigenamen, deine E-Mail-Adresse, die Anmeldeart, Sitzungsdaten und Zeitpunkte der Registrierung und Nutzung.",
+          "Supabase verwaltet die Anmeldung per E-Mail und Passwort. Wählst du Google, erhält der Anmeldedienst von Google deine Kennung und freigegebene Profilangaben wie Name und E-Mail-Adresse. Google erfährt dabei, dass du dich bei ATLAS anmeldest.",
+          "Studienjahr, Semester, Prüfungsauswahl, Einstellungen und bestätigte Hinweise steuern, was du siehst. Rollen und Freigaben bestimmen, welche Inhalte und Funktionen du aufrufen darfst."
+        ]
+      },
+      {
+        id: "lernen", title: "Antworten und Lernempfehlungen",
+        body: [
+          "ATLAS speichert für Übungen, Altfragen und Selbsttests unter anderem den Katalog, Fragen, Antworten, Markierungen, ausgeschlossene Optionen, Selbsteinschätzungen, Bearbeitungszeiten, Zwischenstände und Ergebnisse. Auch in Zufallsrunden werden Antworten der einzelnen Frage zugeordnet. So kannst du Versuche vergleichen und auf einem anderen Gerät weiterlernen.",
+          "Aus deinen Antworten und den Zeitabständen leitet ATLAS ab, welche Fragen du wiederholen solltest. Der Lernindikator gewichtet den Anteil gefestigter Fragen mit 50 %, die Trefferquote der letzten bis zu 100 Antworten mit 30 % und die der auswertbaren Erstversuche mit 20 %. Er erscheint erst bei genügend Daten.",
+          "Die Empfehlungen entscheiden weder über deinen Zugang noch über eine Prüfungszulassung. ATLAS übermittelt deine Ergebnisse nicht zur Benotung an die Universität."
+        ]
+      },
+      {
+        id: "geraet", title: "Was auf deinem Gerät bleibt",
+        body: [
+          "ATLAS nutzt Cookies, Browser- und Sitzungsspeicher sowie Zwischenspeicher für Anmeldung, Zugriffskontrolle, Einstellungen, Lernstand und schnelleres Laden. «Eingeloggt bleiben» hält die Anmeldung auch nach dem Schliessen des Browsers aufrecht. ATLAS setzt keine eigenen Werbetracker ein.",
+          "Persönliche Notizen im Fehlerjournal bleiben in diesem Browser und sind dem Konto zugeordnet. Sie werden nicht mit dem Lernfortschritt synchronisiert. Abmelden allein entfernt nicht alle lokalen Daten.",
+          "Auf gemeinsam benutzten Geräten solltest du dich abmelden und die Websitedaten löschen. Sichere vorher Notizen und noch nicht synchronisierte Änderungen. Heruntergeladene Dateien musst du separat löschen. Blockierst du notwendigen Speicher, können Anmeldung und Lernfunktionen ausfallen."
+        ]
+      },
+      {
+        id: "verwaltung", title: "Freigaben, Administration und Support",
+        items: [
+          "Berechtigte Administratoren können für Kontoverwaltung, Support und Qualitätssicherung Namen, E-Mail-Adresse, Anmeldeart, Aktivität, Studienjahr, Zugriffsrechte und Lernstatistiken einsehen. Dazu zählen Versuche und Ergebnisse einzelner Kataloge. Diese Ansicht ist anderen Lernenden nicht zugänglich.",
+          "Bei Anfragen für Altfragen werden Kontodaten, Studienjahr und der Entscheid über die Freigabe bearbeitet. Die Administration kann darüber per E-Mail benachrichtigt werden. Dafür nutzt ATLAS je nach Konfiguration den eingerichteten Mailserver oder Resend (USA).",
+          "Bei Bewertungen erhält die Administration auch deine Kontokennung, E-Mail-Adresse und deinen Anzeigenamen. Nach Freigabe werden Sterne und Kommentar anderen Lernenden angezeigt. Vermeide Angaben im Text, über die man dich oder andere erkennen kann.",
+          "Bei einer Fragenmeldung speichern wir die betroffene Frage, den Meldegrund, deinen Text, Zeit und Bearbeitungsstand. Eine aus Konto und Frage berechnete Kennung ordnet weitere Meldungen zu. Die Meldung ist damit pseudonymisiert und kann deinem Konto zugeordnet werden.",
+          "Beim Support per E-Mail erhalten wir deine Absenderadresse, den Inhalt und allfällige Anhänge. Bitte sende keine Passwörter, Kartendaten, echten Patientendaten oder vertraulichen Prüfungsunterlagen."
+        ]
+      },
+      {
+        id: "zahlungen", title: "Daten bei einem Semesterkauf",
+        body: [
+          "Dieser Abschnitt betrifft dich nur, wenn du einen angebotenen Bezahlvorgang nutzt. ATLAS prüft deine Zugangsrechte. Beim Wechsel zur Zahlungsseite erhält Stripe deine Kontokennung und E-Mail-Adresse, die Bestellkennung, Semester, Betrag und die bestätigte Fassung der Nutzungsbedingungen. Lernantworten und Notizen gehören nicht dazu.",
+          "Auf der Zahlungsseite bearbeitet Stripe Zahlungs-, Geräte- und Verbindungsdaten zur Abwicklung und Betrugsprävention. Je nach Zahlungsart sind Banken, Kartennetzwerke und beispielsweise Apple Pay beteiligt. Vollständige Kartennummer und Kartenprüfcode gibst du nicht bei ATLAS ein.",
+          "ATLAS verarbeitet Bestell- und Zahlungsreferenzen, Zeitangaben, Semester, Test- oder Echtbetrieb sowie Zahlungs- und Erstattungsstatus. Damit ordnen wir den Zugang zu, verhindern Doppelkäufe, bearbeiten Rückfragen und erfüllen allfällige Buchführungspflichten. Stripe kann für eigene gesetzliche Pflichten und Betrugsprävention selbst verantwortlich sein."
+        ],
+        links: [["Bedingungen für den Semesterzugang", "/nutzungsbedingungen#semesterzugang"], ["Datenschutz bei Stripe", "https://stripe.com/ch/privacy"]]
+      },
+      {
+        id: "ausland", title: "Dienstleister und Daten im Ausland",
+        body: [
+          "ATLAS wird von der Schweiz aus betrieben. Auch beim blossen Seitenaufruf erhalten die beteiligten Server etwa IP-Adresse, aufgerufenen Pfad, Zeitpunkt, Browserangaben und technische Fehlerdaten. Diese dienen der Auslieferung, Sicherheit und Störungsbehebung.",
+          "Daten können im Ausland gespeichert oder von dort aus bearbeitet werden. Die verlinkten Anbieterinformationen beschreiben Standorte und weitere Dienstleister. Für Länder ohne angemessenen Datenschutz kommen insbesondere an die Schweiz angepasste Standardvertragsklauseln und erforderlichenfalls ergänzende Schutzmassnahmen infrage. Das Swiss-U.S. Data Privacy Framework gilt nur für erfasste, zertifizierte US-Empfänger. Auskunft zu einer konkreten Übermittlung erhältst du über den Kontakt oben."
+        ],
+        items: [
+          "Netlify liefert die App über ein weltweites Netzwerk aus und betreibt Serverfunktionen. Fragenmeldungen sind für die Region Frankfurt am Main in Deutschland konfiguriert. Ein Zugriff aus den USA ist möglich.",
+          "Supabase betreibt Anmeldung, Datenbank und Dateispeicher. Die primäre Datenbank von ATLAS liegt in Irland. Für Support und weitere Dienstleistungen können auch Zugriffe aus den USA hinzukommen.",
+          "Bei Google-Anmeldung, E-Mail über Apple iCloud und Zahlungen über Stripe kommen insbesondere Irland und die USA als Bearbeitungsorte infrage.",
+          "Weitere Empfänger können Behörden oder Gerichte sein, wenn eine rechtliche Verpflichtung besteht oder die Durchsetzung von Ansprüchen dies rechtfertigt."
+        ],
+        links: [["Netlify", "https://www.netlify.com/pdf/netlify-dpa.pdf"], ["Supabase", "https://supabase.com/legal/subprocessors"], ["Resend", "https://resend.com/legal/privacy-policy"], ["Google", "https://policies.google.com/privacy?hl=de"], ["Apple", "https://www.apple.com/legal/privacy/de-ww/"], ["Stripe", "https://stripe.com/en-ch/legal/dpa"]]
+      },
+      {
+        id: "dauer", title: "Schutz und Aufbewahrung",
+        body: [
+          "ATLAS beschränkt Zugriffe über Anmeldung, Rollen und Freigaben. Melde verdächtige Zugriffe möglichst rasch und ändere bei einem Verdacht dein Passwort.",
+          "Für Konto und Lernverlauf ist die Dauer der Nutzung massgebend. Bei Meldungen, Freigaben, Supportfällen und technischen Protokollen hängen die Fristen vom Abschluss des Falls, der nötigen Fehleranalyse und noch offenen Ansprüchen ab. Entfällt der Zweck, sind die Daten zu löschen oder zu anonymisieren, soweit keine Aufbewahrungspflicht entgegensteht. Sicherungskopien können bis zur nächsten Überschreibung fortbestehen.",
+          "Soweit Buchungsbelege der gesetzlichen Aufbewahrungspflicht unterliegen, beträgt diese zehn Jahre ab Ende des betreffenden Geschäftsjahrs. Das betrifft keine Lernantworten. Für selbst gespeicherte Kopien auf deinem Gerät bestimmst du die Dauer."
+        ]
+      },
+      {
+        id: "rechte", title: "Auskunft, Berichtigung und Löschung",
+        body: [
+          "Schreibe möglichst von deiner Konto-E-Mail-Adresse an den Kontakt oben. Nenne dein Anliegen und bei Bedarf den betroffenen Katalog. Wir prüfen deine Identität verhältnismässig und beantworten Auskunftsgesuche in der Regel kostenlos innerhalb von 30 Tagen. Bei einer Verzögerung informieren wir dich.",
+          "Du kannst unrichtige Daten berichtigen lassen, die Löschung oder Einschränkung verlangen, einer Bearbeitung widersprechen und unter den gesetzlichen Voraussetzungen Daten herausverlangen oder übertragen lassen. Eine erteilte Einwilligung kannst du für die Zukunft widerrufen. Gesetzliche Pflichten und überwiegende Interessen können einzelne Rechte begrenzen.",
+          "Das Zurücksetzen des Lernfortschritts löscht weder dein Konto noch Bestellbelege. Für eine Kontolöschung melde dich ausdrücklich per E-Mail. Lokale Kopien auf weiteren Geräten musst du selbst entfernen.",
+          "Du kannst dich an den Eidgenössischen Datenschutz- und Öffentlichkeitsbeauftragten (EDÖB) wenden oder den Rechtsweg beschreiten. Bei wesentlichen Änderungen der Datenbearbeitung informieren wir dich in ATLAS."
+        ],
+        links: [["Datenschutzanfrage", "#kontakt"], ["Deine Rechte beim EDÖB", "https://www.edoeb.admin.ch/de/meine-rechte-kennen-und-durchsetzen"]]
+      }
+    ]}/>;
 }

@@ -54,7 +54,7 @@ export function AssessmentReviewPrompt({ assessment }: Props) {
       <div className="eyebrow">Feedback</div>
       <h2 className="mt-1 text-2xl font-black">Wie hilfreich waren diese Fragen?</h2>
       <p className="mt-2 text-sm text-[var(--muted)]">
-        Deine Sternebewertung hilft anderen. Kommentare werden erst nach Admin-Freigabe öffentlich angezeigt.
+        Nach Freigabe sehen andere Lernende Sterne und Kommentar. Die Administration sieht dein Konto. Bitte keine Namen oder Patientendaten eingeben.
       </p>
 
       {!loggedIn ? (

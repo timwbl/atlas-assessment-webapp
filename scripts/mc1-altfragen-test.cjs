@@ -173,6 +173,35 @@ async function main() {
   login("one");
   const progress = load("lib/progressStore.ts");
   {
+    const { learningPhase, profileTerm, activeExam, examTerms, termSettings, profileExams } = load("lib/examSemester.ts");
+    const { defaultStudySettings, settingsForSemester } = load("lib/studyProgram.ts");
+    const base = defaultStudySettings(true);
+    assert.equal(profileTerm(base), undefined);
+    const profile = settingsForSemester(base, "hs", "year1");
+    const firstTerm = profileTerm(profile);
+    assert.deepEqual(firstTerm.exams, ["eMC1","eMC2"]);
+    const single = {...profile, examPreparation:{mode:"singleExam",selectedExams:["eMC2"]}};
+    assert.equal(activeExam(firstTerm,single),"eMC2");
+    assert.equal(activeExam(firstTerm,single,"eMC1"),"eMC1");
+    const secondTerm = examTerms.find(t=>t.id==="year2-hs");
+    assert.deepEqual(profileExams(secondTerm,single),["eMC1"]);
+    assert.equal(activeExam(secondTerm,single,"eMC2"),"eMC1");
+    const saved = termSettings(single,secondTerm);
+    assert.equal(saved.studyYear,"year2");
+    assert.equal(saved.ariEnabled,true);
+    assert.equal(profileTerm(saved).id,"year2-hs");
+    assert.deepEqual(profileTerm(settingsForSemester(base,"fs","year2")).exams,["eMC2"]);
+    assert.deepEqual(profileTerm(settingsForSemester(base,"fs","year1")).exams,["eMC3","eMC4"]);
+    assert.deepEqual(examTerms.find(t=>t.year==="year3").exams,[]);
+    assert.deepEqual(examTerms.find(t=>t.year==="year4").exams,["EKP"]);
+    for (const [time,expected] of [
+      ["2026-11-30T22:59:59Z",null], ["2026-11-30T23:00:00Z","hs"],
+      ["2027-01-31T22:59:59Z","hs"], ["2027-01-31T23:00:00Z",null],
+      ["2027-05-14T21:59:59Z",null], ["2027-05-14T22:00:00Z","fs"],
+      ["2027-07-31T21:59:59Z","fs"], ["2027-07-31T22:00:00Z",null]
+    ]) assert.equal(learningPhase(Date.parse(time)),expected,time);
+  }
+  {
     const {chooseRound, afterAnswer, learningStage, needsReview} = load("lib/training.ts");
     const {examInsights,recentAnswers} = load("lib/examInsights.ts");
     const {pendingRelease,dismissRelease} = load("lib/releaseNotice.ts");
@@ -181,6 +210,8 @@ async function main() {
     assert.equal(pendingRelease({id:"first"},"5.0.0"),"first");
     dismissRelease("first");
     assert.equal(pendingRelease({id:"first"},"5.0.1"),null);
+    assert.equal(pendingRelease({id:"first"},"5.1.0"),null);
+    assert.equal(pendingRelease({id:"other"},"5.1.0"),"other");
     assert.equal(pendingRelease({id:"other"},"5.0.0"),"other");
     assert.equal(pendingRelease({id:"remote",user_metadata:{atlas_release_5_0_seen:true}},"5.0.0"),null);
     const day = n=>Date.parse("2026-01-01T12:00Z")+n*86400000;
@@ -255,6 +286,24 @@ async function main() {
     assert.equal(response.status, 200);
     assert.match(response.headers.get("cache-control"), /private, no-store/);
     const { assessment } = await response.json();
+    const sourceRequest = new Request("https://atlas.fixture.invalid?view=round", { headers:request("approved").headers });
+    const manifest = await detail.GET(sourceRequest, args);
+    assert.equal(manifest.status,200);
+    assert.match(manifest.headers.get("cache-control"), /private, no-store/);
+    const data = await manifest.json();
+    assert.deepEqual(Object.keys(data),["sources"]);
+    assert.deepEqual(data.sources.flatMap(s=>s.questionIds.map(q=>s.id+":"+q)),assessment.questions.map(q=>q.id));
+    const {roundCounts,chooseRound} = load("lib/training.ts");
+    const fake = {};
+    for (const [i,q] of assessment.questions.entries()) {
+      const row = fake[q.sourceAssessmentId] ||= {questionStats:{}};
+      if (i>3) row.questionStats[q.sourceQuestionId]={seen:1,lastCorrect:i!==4,confidence:i===5?"unsure":"sure"};
+    }
+    const counts = roundCounts(data.sources, fake);
+    assert.deepEqual(counts,{random:20,adaptive:20,weak:2,unseen:4});
+    for (const kind of Object.keys(counts)) {
+      assert.equal(chooseRound(assessment.questions, q=>fake[q.sourceAssessmentId].questionStats[q.sourceQuestionId],kind).length,counts[kind]);
+    }
     if (year === "year2") assert.equal(assessment.questions.length, 185);
     const fromFiles = (await load("lib/serverAssessments.ts").loadAssessmentFiles()).flatMap((file) =>
       file.assessment ? [file.assessment] : []);

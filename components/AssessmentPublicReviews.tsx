@@ -5,7 +5,7 @@ import {
   ASSESSMENT_REVIEWS_CHANGED_EVENT,
   averageReviewRating,
   loadApprovedAssessmentReviews,
-  type AssessmentReview
+  type ApprovedReview
 } from "@/lib/assessmentReviews";
 
 type Props = {
@@ -13,9 +13,11 @@ type Props = {
 };
 
 export function AssessmentPublicReviews({ assessmentId }: Props) {
-  const [reviews, setReviews] = useState<AssessmentReview[]>([]);
+  const [reviews, setReviews] = useState<ApprovedReview[]>([]);
 
   useEffect(() => {
+    let active = true;
+    setReviews([]);
     void refresh();
 
     function onChange() {
@@ -23,10 +25,11 @@ export function AssessmentPublicReviews({ assessmentId }: Props) {
     }
 
     window.addEventListener(ASSESSMENT_REVIEWS_CHANGED_EVENT, onChange);
-    return () => window.removeEventListener(ASSESSMENT_REVIEWS_CHANGED_EVENT, onChange);
+    return () => { active = false; window.removeEventListener(ASSESSMENT_REVIEWS_CHANGED_EVENT, onChange); };
 
     async function refresh() {
-      setReviews(await loadApprovedAssessmentReviews(assessmentId));
+      const approved = await loadApprovedAssessmentReviews(assessmentId);
+      if (active) setReviews(approved);
     }
   }, [assessmentId]);
 
@@ -49,10 +52,9 @@ export function AssessmentPublicReviews({ assessmentId }: Props) {
 
       {comments.length > 0 && (
         <div className="mt-4 grid gap-3">
-          {comments.map((review) => (
-            <article className="public-review" key={review.id}>
+          {comments.map((review,index) => (
+            <article className="public-review" key={index}>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <strong>{review.displayName || "Anonymer Account"}</strong>
                 <span className="text-sm text-[var(--muted)]">{review.rating}/5 Sterne</span>
               </div>
               <p className="mt-2 text-sm text-[var(--muted)]">{review.comment}</p>

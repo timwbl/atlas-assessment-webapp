@@ -70,7 +70,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     return () => document.body.classList.remove("atlas-sidebar-collapsed");
   }, [sidebarCollapsed]);
 
-  if (pathname === "/maintenance") return children;
+  if (["/maintenance", "/datenschutz", "/nutzungsbedingungen"].includes(pathname)) return children;
   if (pathname.startsWith("/admin") || pathname.startsWith("/auth/")) {
     return <><ServiceWorkerRegistration />{children}</>;
   }

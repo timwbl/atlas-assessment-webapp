@@ -14,7 +14,7 @@ import {
 } from "@/lib/altfragenAccess";
 import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
 import {
-  examPoolId, randomRoundUrl, ROUND_SIZE,
+  examPoolId, ROUND_SIZE,
   altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
 } from "@/lib/altfragenCatalog";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
@@ -146,6 +146,7 @@ export function AltfragenLibrary() {
       .map((item) => item.assessment)
       .filter((assessment): assessment is AssessmentSummary => (
         !!assessment
+        && assessment.active !== false
         && isAltfragenValue(assessment.block)
         && !isThreeDContent(assessment)
       )),
@@ -290,9 +291,8 @@ export function AltfragenLibrary() {
             </div>
             {roundId && (
               <div className="mb-4">
-                <RoundLink id={roundId} progress={progress[roundId]}
-                  label={`20 zufällige Altfragen · ${examLabel(scope)}`}
-                  detail="Gesamte Prüfung mit persönlichem Antwortverlauf" />
+                <TrainingChoices key={roundId} id={roundId} progress={progress} sources={examCatalogs}
+                  title={`Gesamte Prüfung · ${examLabel(scope)}`} altfragen />
               </div>
             )}
             {filtered.length ? (
@@ -461,33 +461,8 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
   return (
     <div className="grid gap-2">
       {card}
-      <RoundLink id={assessment.id} progress={progress}
-        label={`20 zufällige ${ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"}`}
-        detail="Training mit persönlichem Antwortverlauf" />
-    </div>
-  );
-}
-
-function RoundLink({ id, progress, label, detail }: {
-  id: string; progress?: AssessmentProgress; label: string; detail: string;
-}) {
-  const session = progress?.activeSession;
-  return (
-    <div className="grid gap-2">
-      <Link className="assessment-launch-action" href={randomRoundUrl(id)} prefetch={false}>
-        <span><AtlasIcon name="target" /></span>
-        <div className="assessment-launch-action-copy">
-          <strong>{label}</strong>
-          <small>{detail}</small>
-        </div>
-        <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
-      </Link>
-      <TrainingChoices id={id} />
-      {session?.quickType && (
-        <Link className="btn-secondary" prefetch={false} href={`/quiz/${id}?resume=1&origin=altfragen`}>
-          Runde fortsetzen · Frage {session.currentQuestionIndex + 1} von {session.questionOrder.length}
-        </Link>
-      )}
+      <TrainingChoices id={assessment.id} progress={{[assessment.id]:progress}} sources={[assessment]}
+        title={ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"} altfragen />
     </div>
   );
 }

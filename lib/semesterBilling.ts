@@ -1,3 +1,5 @@
+import { publicContactAddress, TERMS_VERSION } from "./legal";
+
 export const SEMESTER_PRICE_RAPPEN = 500;
 
 export type BillingMode = "off" | "test" | "live";
@@ -8,7 +10,9 @@ export function billingMode(): BillingMode {
 }
 
 export function semesterAccessRequired(): boolean {
-  return billingMode() !== "off" && process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
+  const mode = billingMode();
+  return (mode === "test" || (mode === "live" && !!publicContactAddress())) &&
+    process.env.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL === "true";
 }
 
 export function publicSemesterCheckoutAvailable(): boolean {
@@ -17,7 +21,7 @@ export function publicSemesterCheckoutAvailable(): boolean {
 
 export function canUseSemesterCheckout(userId: string): boolean {
   return publicSemesterCheckoutAvailable() || (
-    billingMode() === "live" && userId === process.env.ATLAS_BILLING_PREVIEW_USER_ID?.trim()
+    billingMode() === "live" && !!publicContactAddress() && userId === process.env.ATLAS_BILLING_PREVIEW_USER_ID?.trim()
   );
 }
 
@@ -48,6 +52,14 @@ export function academicSemester(now = new Date()) {
     endsAt: autumn ? zurichMidnight(year + 1, 2) : zurichMidnight(year, 8),
     accessEndsAt: autumn ? zurichMidnight(year + 1, 2) : zurichMidnight(year, 9),
     acceptedIds: month === 8 ? [`HS${year}`, `FS${year}`] : [`${autumn ? "HS" : "FS"}${year}`]
+  };
+}
+
+export function checkoutOffer() {
+  const { id, label, accessEndsAt } = academicSemester();
+  return {
+    semesterId: id, label, accessEndsAt, priceRappen: SEMESTER_PRICE_RAPPEN,
+    termsVersion: TERMS_VERSION, test: billingMode() === "test"
   };
 }
 

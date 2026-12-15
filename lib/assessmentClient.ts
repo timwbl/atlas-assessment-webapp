@@ -125,6 +125,20 @@ export async function loadAssessmentById(id: string): Promise<Assessment | null>
   }
 }
 
+export type RoundSource = {id: string; questionIds: string[]};
+
+export async function loadRoundSources(id: string, signal: AbortSignal): Promise<RoundSource[]> {
+  const session = await ensureSession();
+  if (!session) throw new Error("Bitte erneut anmelden.");
+  const response = await fetch(`/api/assessments/${encodeURIComponent(id)}?view=round`, {
+    signal, cache: "no-store", headers: { Authorization: `Bearer ${session.access_token}` }
+  });
+  if (!response.ok) throw new Error("Fragenzahl nicht verfügbar.");
+  const { sources } = await response.json();
+  if (!Array.isArray(sources)) throw new Error("Ungültige Fragenliste.");
+  return sources;
+}
+
 export async function loadProtectedAltfragenSummaries(): Promise<LoadedAssessmentSummary[]> {
   const session = await ensureSession();
   if (!session) return [];

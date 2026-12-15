@@ -6,7 +6,6 @@ import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
 import { AssessmentPublicReviews } from "./AssessmentPublicReviews";
-import { AtlasIcon } from "./AtlasIcon";
 import { PageState } from "./ui/PageState";
 import { SummaryLinkPanel } from "./SummaryLinkPanel";
 import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessment } from "@/lib/altfragenAccess";
@@ -16,7 +15,7 @@ import { collectAssessmentTags } from "@/lib/assessmentValidator";
 import { EkpHistoryList } from "./EkpHistory";
 import { EKP_CATALOG, ekpCatalog } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection, randomRoundUrl, ROUND_SIZE } from "@/lib/altfragenCatalog";
+import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
 import { rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
@@ -128,7 +127,6 @@ export function AssessmentDetailClient({ id }: { id: string }) {
   const isAltfragen = isAltfragenAssessment(assessment);
   const backHref = isAltfragen ? examSelection(assessment) : "/assessments";
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
-  const quizOrigin = isAltfragen ? "&origin=altfragen" : "";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
   const blockLabel = isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
 
@@ -177,46 +175,9 @@ export function AssessmentDetailClient({ id }: { id: string }) {
             </div>
           </div>
           <div className="assessment-launch-actions">
-            {progress?.activeSession && (
-              <Link className="btn-secondary" href={`/quiz/${assessment.id}?resume=1${quizOrigin}`}>
-                Fortsetzen · Frage {progress.activeSession.currentQuestionIndex + 1} von {progress.activeSession.questionOrder.length}
-              </Link>
-            )}
-            {isAltfragen && assessment.questions.length >= ROUND_SIZE && (
-              <Link className="assessment-launch-action" href={randomRoundUrl(assessment.id)}>
-                <span><AtlasIcon name="target" /></span>
-                <div className="assessment-launch-action-copy">
-                  <strong>20 zufällige Fragen</strong>
-                  <small>Mit Feedback und Antwortverlauf</small>
-                </div>
-                <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
-              </Link>
-            )}
-            <TrainingChoices id={assessment.id} includeRandom={!isAltfragen || assessment.questions.length < ROUND_SIZE} />
-            <Link className="assessment-launch-action is-primary" href={`/quiz/${assessment.id}?mode=training${quizOrigin}`}>
-              <span><AtlasIcon name="play" /></span>
-              <div className="assessment-launch-action-copy">
-                <strong>Training</strong>
-                <small>Mit direktem Feedback</small>
-              </div>
-              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
-            </Link>
-            <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=exam${quizOrigin}`}>
-              <span><AtlasIcon name="checklist" /></span>
-              <div className="assessment-launch-action-copy">
-                <strong>Prüfung</strong>
-                <small>Ohne Zwischenlösung</small>
-              </div>
-              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
-            </Link>
-            <Link className="assessment-launch-action" href={`/quiz/${assessment.id}?mode=review${quizOrigin}`}>
-              <span><AtlasIcon name="bookmark" /></span>
-              <div className="assessment-launch-action-copy">
-                <strong>Review</strong>
-                <small>{counts.review ? `${counts.review} fällig, unsicher oder markiert` : "Noch nichts zur Wiederholung"}</small>
-              </div>
-              <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
-            </Link>
+            <TrainingChoices key={assessment.id} id={assessment.id} altfragen={isAltfragen}
+              sources={[{id:assessment.id, questionIds:assessment.questions.map(q=>q.id)}]}
+              progress={{[assessment.id]:progress}} reviewCount={counts.review} />
           </div>
         </aside>
       </header>

@@ -19,7 +19,8 @@ function load(path, modules = {}, globals = {}) {
 }
 
 async function main() {
-  const calendar = load("lib/semesterBilling.ts");
+  const legal = load("lib/legal.ts");
+  const calendar = load("lib/semesterBilling.ts", { "./legal": legal });
   const semesters = [
     ["2027-01-31T22:59:59Z", "HS2026", ["HS2026"]],
     ["2027-01-31T23:00:00Z", "FS2027", ["FS2027"]],
@@ -39,7 +40,7 @@ async function main() {
   const member = load("lib/memberAccess.ts");
   let entitlementReads = 0;
   let paid = false;
-  const auth = { user: { id: "student" }, profile: { role: "student", close_circle: false }, token: "valid" };
+  const auth = { user: { id: "student", email:"test@example.com", email_confirmed_at:"2026-01-01" }, profile: { role: "student", close_circle: false }, token: "valid" };
   const server = {
     authenticateRequest: async (request) => request.headers.get("authorization") === "Bearer valid" ? auth : null,
     supabaseConfig: () => ({ url: "https://supabase.example" }),
@@ -88,11 +89,16 @@ async function main() {
   let stripePosts = 0;
   const idempotencyKeys = [];
   const stripe = load("lib/stripeSemesterCheckout.ts", {
-    "./semesterBilling": calendar, "./serverAuth": server
+    "./semesterBilling": calendar, "./serverAuth": server, "./legal": legal
   }, {
     fetch: async (url, init) => {
       if (url.startsWith("https://api.stripe.com/v1/checkout/sessions")) {
+        if (!init.body) return Response.json({status:"open",customer_email:auth.user.email,amount_total:500,currency:"chf",url:"https://checkout.stripe.com/test",metadata:{atlas_terms_version:legal.TERMS_VERSION}});
         stripePosts += 1;
+        assert.equal(init.body.get("payment_intent_data[receipt_email]"), auth.user.email);
+        assert.equal(init.body.get("customer_email"), auth.user.email);
+        assert.equal(init.body.get("metadata[atlas_terms_version]"), legal.TERMS_VERSION);
+        assert.equal(init.body.get("payment_intent_data[metadata][atlas_terms_version]"), legal.TERMS_VERSION);
         assert.equal(init.body.get("line_items[0][price_data][unit_amount]"), "500");
         assert.equal(init.body.get("line_items[0][price_data][currency]"), "chf");
         assert.equal(init.body.get("mode"), "payment");
@@ -125,7 +131,7 @@ async function main() {
       return Response.json(order ? [order] : []);
     }
   });
-  assert.deepEqual(await Promise.all([stripe.createSemesterCheckout("student"), stripe.createSemesterCheckout("student")]),
+  assert.deepEqual(await Promise.all([stripe.createSemesterCheckout("student", auth.user.email, calendar.academicSemester().id), stripe.createSemesterCheckout("student", auth.user.email, calendar.academicSemester().id)]),
     ["https://checkout.stripe.com/test", "https://checkout.stripe.com/test"]);
   assert.equal(stripePosts, 2);
   assert.deepEqual(idempotencyKeys, ["atlas-semester-attempt", "atlas-semester-attempt"]);
@@ -139,6 +145,29 @@ async function main() {
   paid = false;
   assert.equal((await checkoutRoute.POST(authorized)).status, 409);
   assert.equal(stripePosts, 2, "Close Circle must not trigger Stripe Checkout");
+  auth.profile.close_circle = false;
+  const statusRoute = load("app/api/billing/status/route.ts", {
+    "@/lib/serverAuth": server, "@/lib/semesterBilling": calendar, "@/lib/semesterAccess": access, "@/lib/legal": legal
+  });
+  const offer = await (await statusRoute.GET(authorized)).json();
+  assert.equal(offer.receiptEmail, auth.user.email);
+  assert.equal(offer.termsVersion, legal.TERMS_VERSION);
+  assert.equal(offer.access, "payment_required");
+  const submit = (extra) => checkoutRoute.POST(new Request("http://localhost", {
+    method: "POST", headers: { Authorization:"Bearer valid", "Content-Type":"application/json" },
+    body: JSON.stringify({...offer, accepted:true, ...extra})
+  }));
+  assert.equal((await checkoutRoute.POST(new Request("http://localhost"))).status, 401);
+  assert.equal((await checkoutRoute.POST(authorized)).status, 400);
+  assert.equal((await submit({accepted:false})).status, 400);
+  for (const invalid of [{termsVersion:"old"},{semesterId:"HS2020"},{accessEndsAt:1},{priceRappen:1},
+      {receiptEmail:"unconfirmed@example.com"},{test:false}]) assert.equal((await submit(invalid)).status,409);
+  const confirmed = auth.user.email_confirmed_at;
+  delete auth.user.email_confirmed_at;
+  assert.equal((await submit({})).status,403);
+  auth.user.email_confirmed_at = confirmed;
+  assert.equal((await submit({})).status,200);
+  assert.equal(stripePosts, 2, "An identical checkout must reuse the existing session");
   env.ATLAS_BILLING_MODE = "off";
   assert.equal((await checkoutRoute.POST(authorized)).status, 404);
   env.ATLAS_BILLING_MODE = "test";

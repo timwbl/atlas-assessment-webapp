@@ -25,6 +25,16 @@ export async function GET(
       const assessment = examPool(id) ? await loadExamPool(id)
         : ekpCatalog(id) ? await loadEkpAssessment(id, auth.profile.role === "admin")
           : await loadMc1Assessment(id);
+      // Count only questions retained by the same deduplication as the quiz, without sending solutions.
+      if (assessment && examPool(id) && new URL(request.url).searchParams.get("view") === "round") {
+        const sources = new Map<string, string[]>();
+        for (const {sourceAssessmentId, sourceQuestionId} of assessment.questions) {
+          if (!sourceAssessmentId || !sourceQuestionId) continue;
+          if (!sources.has(sourceAssessmentId)) sources.set(sourceAssessmentId, []);
+          sources.get(sourceAssessmentId)!.push(sourceQuestionId);
+        }
+        return NextResponse.json({ sources: Array.from(sources, ([id, questionIds]) => ({ id, questionIds })) }, { headers });
+      }
       return assessment ? NextResponse.json({ assessment }, { headers })
         : NextResponse.json({ error: "Katalog nicht gefunden." }, { status: 404, headers });
     } catch {

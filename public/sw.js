@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-mobile-v4-1";
+const CACHE_NAME = "atlas-mobile-v5-1";
 const APP_SHELL = [
   "/manifest.webmanifest",
   "/atlas-logo.svg"
@@ -26,6 +26,9 @@ self.addEventListener("fetch", (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) return;
+
+  // Never store a checkout, payment return or an outdated version of the legal pages.
+  if (["/abo", "/datenschutz", "/nutzungsbedingungen"].includes(url.pathname)) return;
 
   if (request.mode === "navigate") {
     if (url.pathname.startsWith("/admin")) return;

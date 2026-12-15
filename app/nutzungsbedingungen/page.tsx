@@ -1,103 +1,89 @@
-import { billingMode, semesterAccessRequired } from "@/lib/semesterBilling";
 import type { Metadata } from "next";
 import { LegalPage } from "@/components/LegalPage";
 
+export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Nutzungsbedingungen · ATLAS",
-  description: "Nutzungsbedingungen für ATLAS Study OS."
+  description: "Bedingungen für das persönliche Lernen mit ATLAS, Freigaben, Semesterzugang und Rückerstattungen."
 };
 
-const paymentsEnabled = billingMode() === "live" && semesterAccessRequired();
-
-const sections = [
-  {
-    title: "1. Geltungsbereich",
-    body: [
-      "Diese Nutzungsbedingungen gelten für ATLAS Study OS und alle damit verbundenen Funktionen wie Übungen, Altfragen, Zusammenfassungen, Lernfortschritt, Account-Synchronisierung und Downloads."
-    ]
-  },
-  {
-    title: "2. Zweck von ATLAS",
-    body: [
-      "ATLAS ist eine Lern- und Übungssoftware. Die App unterstützt Studierende beim Wiederholen, Trainieren und Strukturieren von Studieninhalten.",
-      "ATLAS ersetzt keine Vorlesungen, offiziellen Prüfungsinformationen, medizinische Beratung, rechtliche Beratung oder verbindliche Leistungsbeurteilungen."
-    ]
-  },
-  {
-    title: "3. Account und Zugang",
-    items: [
-      "Du kannst ATLAS lokal oder mit Account-Funktionen nutzen, sofern diese verfügbar sind.",
-      "Bei Registrierung oder Google-Anmeldung bist du dafür verantwortlich, dass deine Angaben korrekt sind und dein Zugang geschützt bleibt.",
-      "Bestimmte Bereiche, insbesondere Altfragen oder administrative Funktionen, können nur mit Freigabe oder Passwort zugänglich sein.",
-      ...(paymentsEnabled ? ["Ein angebotener Semesterzugang kostet 5 CHF. Der Checkout nennt das Semester und ATLAS zeigt vor der Zahlung das Ende des Zugangs an. Der Kauf gilt für dieses Semester und verlängert sich nicht automatisch."] : [])
-    ]
-  },
-  {
-    title: "4. Lerninhalte und Genauigkeit",
-    body: [
-      "ATLAS bemüht sich um korrekte und nützliche Lerninhalte. Trotzdem können Fragen, Erklärungen, Zusammenfassungen oder importierte Unterlagen Fehler enthalten oder veraltet sein.",
-      "Prüfungsrelevante Entscheidungen solltest du immer mit offiziellen Unterlagen deiner Universität, deiner Dozent:innen oder den zuständigen Stellen abgleichen."
-    ]
-  },
-  {
-    title: "5. Erlaubte Nutzung",
-    items: [
-      "Du nutzt ATLAS nur für persönliche Lern- und Ausbildungszwecke.",
-      "Du versuchst nicht, Schutzmechanismen, Freigaben, Passwörter oder technische Beschränkungen zu umgehen.",
-      "Du lädst keine rechtswidrigen, verletzenden, vertraulichen oder urheberrechtlich unzulässigen Inhalte hoch.",
-      "Du verwendest ATLAS nicht, um Systeme zu stören, zu überlasten oder unbefugt auf Daten anderer Nutzer:innen zuzugreifen."
-    ]
-  },
-  {
-    title: "6. Urheberrecht und Unterlagen",
-    body: [
-      "Die App, das Design, die Struktur und eigens erstellte Inhalte von ATLAS sind geschützt. Lernunterlagen, Altfragen oder Zusammenfassungen können zusätzlichen Rechten Dritter unterliegen.",
-      "Downloads und bereitgestellte Dokumente sind, sofern nicht anders angegeben, nur für den persönlichen Gebrauch bestimmt und dürfen nicht ohne Berechtigung weiterverbreitet werden."
-    ]
-  },
-  {
-    title: "7. Fortschritt, Synchronisierung und Datenverlust",
-    body: [
-      "ATLAS kann Fortschritt lokal im Browser und, bei aktiviertem Account, in der Cloud speichern. Lokale Browserdaten können durch Browser-Einstellungen, Gerätewechsel oder manuelles Löschen verloren gehen.",
-      "ATLAS bemüht sich um zuverlässige Synchronisierung, garantiert aber keine jederzeit fehlerfreie oder unterbrechungsfreie Speicherung."
-    ]
-  },
-  {
-    title: "8. Verfügbarkeit",
-    body: [
-      "ATLAS kann zeitweise nicht verfügbar sein, zum Beispiel wegen Wartung, technischer Probleme, Hosting-Ausfällen oder Änderungen an externen Diensten."
-    ]
-  },
-  {
-    title: "9. Haftung",
-    body: [
-      "ATLAS wird mit angemessener Sorgfalt bereitgestellt. Soweit gesetzlich zulässig, ist die Haftung für indirekte Schäden, Datenverlust, Prüfungsergebnisse, Lernentscheidungen oder Folgeschäden ausgeschlossen.",
-      "Zwingende gesetzliche Haftung bleibt unberührt."
-    ]
-  },
-  {
-    title: "10. Änderungen und Beendigung",
-    body: [
-      "Funktionen, Inhalte und diese Bedingungen können weiterentwickelt oder angepasst werden. Wenn du ATLAS nach einer Änderung weiter nutzt, gilt die jeweils aktuelle Fassung.",
-      "Du kannst die Nutzung jederzeit beenden. Account- oder Löschanfragen kannst du an die Kontaktadresse richten."
-    ]
-  },
-  {
-    title: "11. Kontakt und anwendbares Recht",
-    body: [
-      "Kontakt: tim.nick.weibel@icloud.com. Soweit zulässig, gilt Schweizer Recht."
-    ]
-  }
-];
-
-export default function NutzungsbedingungenPage() {
-  return (
-    <LegalPage
-      eyebrow="ATLAS Bedingungen"
-      intro="Diese Regeln halten fest, wofür ATLAS gedacht ist, wie du die App fair nutzt und wo die Grenzen der Lernsoftware liegen."
-      sections={sections}
-      title="Nutzungsbedingungen"
-      updatedAt="14. August 2026"
-    />
-  );
+export default function TermsPage() {
+  return <LegalPage title="Nutzungsbedingungen"
+    intro="ATLAS ist eine unabhängige Lernplattform für Medizinstudierende. Mit der Registrierung entsteht keine Zahlungspflicht. Ein kostenpflichtiger Semesterzugang erfordert immer einen eigenen Kauf."
+    sections={[
+      {
+        id: "lernen", title: "Wofür du ATLAS nutzen kannst",
+        body: [
+          "Diese Bedingungen gelten zwischen dir und dem oben genannten Anbieter für die Nutzung von ATLAS. Das Angebot richtet sich an Studierende in der Schweiz. ATLAS ist kein offizielles Angebot der Universität Bern.",
+          "Mit ATLAS kannst du üben, Antworten auswerten und deinen Lernstand einschätzen. Fragen, Lösungen und Erklärungen können Fehler enthalten oder veraltet sein. Rekonstruierte Fragen können von Originalen abweichen. Massgeblich für deine Prüfung sind die aktuellen Vorgaben deiner Hochschule.",
+          "Der Lernindikator ist keine Bestehensprognose. ATLAS garantiert weder eine bestimmte Note noch den Prüfungserfolg. Die Inhalte dienen dem Studium und eignen sich nicht für medizinische Entscheidungen über einzelne Personen."
+        ]
+      },
+      {
+        id: "konto", title: "Dein Konto und geschützte Inhalte",
+        body: [
+          "Verwende eine erreichbare E-Mail-Adresse und nutze dein Konto persönlich. Gib Zugangsdaten, Sitzungen oder geschützte Downloadlinks nicht weiter. Informiere uns bei Verdacht auf Fremdzugriff.",
+          "Welche Inhalte verfügbar sind, hängt von deinem Studienjahr, den vorhandenen Katalogen und deinen Freigaben ab. Bei «Inhalte folgen» ist noch kein Inhalt zugesichert. Für Altfragen und geschützte Selbsttests ist eine separate Berechtigung nötig. Eine Anfrage allein gibt dir keinen Anspruch auf Freischaltung.",
+          "Für die Bearbeitung deiner Daten gilt die Datenschutzerklärung. Sie beschreibt auch lokale Notizen, die Synchronisierung und die Einsichtsmöglichkeiten der Administration."
+        ],
+        links: [["Datenschutzerklärung", "/datenschutz"]]
+      },
+      {
+        id: "semesterzugang", title: "Semesterzugang und Gesamtpreis",
+        body: [
+          "Die folgenden Kaufbedingungen gelten nur, wenn ATLAS dir einen kostenpflichtigen Zugang anbietet und du ihn kaufst. Eine Ankündigung oder ein Wechsel deines Lernsemesters löst keine Bestellung aus.",
+          "Der Gesamtpreis beträgt einmalig CHF 5.00 für den angezeigten Zeitraum, einschliesslich allfälliger Steuern und obligatorischer Zuschläge. Du erhältst ab bestätigter Zahlung Zugang zu den für dein Konto verfügbaren Lernfunktionen. Der Kauf erteilt keine zusätzliche Altfragen-Freigabe. Prüfe vor dem Kauf, ob die gewünschten Inhalte verfügbar sind.",
+          "Massgebend ist das im Bestellfenster angezeigte Kalendersemester, unabhängig von deinem Lernfilter. Bei einem späteren Kauf bleiben Preis und Enddatum gleich. Der Zugang endet automatisch. Es gibt kein Abo und keine automatische Abbuchung für das nächste Semester."
+        ],
+        items: [
+          "Herbstsemester. Kauf von August bis Januar, Zugang bis und mit 31. Januar.",
+          "Frühjahrssemester. Kauf von Februar bis Juli, Zugang für Nachprüfungen bis und mit 31. August. Mit gültigem Frühjahrszugang brauchst du im August keinen weiteren Kauf.",
+          "Alle Datumsgrenzen richten sich nach der Schweizer Ortszeit."
+        ],
+        links: [["Daten bei der Zahlung", "/datenschutz#zahlungen"]]
+      },
+      {
+        id: "bestellung", title: "Bestellung und Vertragsschluss",
+        body: [
+          "Kontrolliere vor dem Wechsel zu Stripe dein Konto, den Preis und das Enddatum. Falls etwas falsch ist, brich den Vorgang ab und korrigiere die Angaben oder kontaktiere uns. Du kannst diese Bedingungen über die Druckfunktion deines Browsers speichern.",
+          "Mit der Bestätigung der Bedingungen und dem Wechsel zu Stripe wird noch kein Betrag belastet. Wähle dort die Zahlungsart und prüfe die Angaben. Vor der verbindlichen Zahlungsbestätigung kannst du die Zahlungseingaben korrigieren oder die Seite verlassen.",
+          "Mit der abschliessenden Zahlungsbestätigung bei Stripe gibst du eine verbindliche Bestellung ab. ATLAS nimmt sie mit erfolgreicher Zahlung an. Die Zahlungsbestätigung geht per E-Mail an die angezeigte Adresse. ATLAS schaltet den Zugang nach technischer Bestätigung der Zahlung frei.",
+          "Fehlt der Beleg oder bleibt der Zugang gesperrt, prüfe den Status in ATLAS und deinen Spamordner. Zahle bei unklarem Status kein zweites Mal. Wende dich mit Kontoadresse, Zeitpunkt und Zahlungsreferenz an den Support. Sende keine Kartendaten."
+        ],
+        links: [["Support kontaktieren", "#kontakt"]]
+      },
+      {
+        id: "erstattung", title: "Fehler, Rücktritt und Rückerstattung",
+        body: [
+          "Im Schweizer Onlinehandel besteht grundsätzlich kein allgemeines gesetzliches Widerrufsrecht. Bei einem korrekt bereitgestellten Zugang begründen blosse Nichtnutzung oder ein Meinungswechsel keinen vertraglichen Anspruch auf Rückerstattung. Zwingende Rechte bleiben gewahrt.",
+          "Melde Doppelbelastungen, falsche Beträge oder fehlenden Zugang bitte möglichst rasch. Wir prüfen die Zahlung und korrigieren Fehler. Bei einer bestätigten Doppelbelastung erstatten wir den zu viel bezahlten Betrag. Können wir den vereinbarten Zugang nicht bereitstellen, prüfen wir eine angemessene Erstattung bis hin zum vollen Kaufpreis.",
+          "Rückerstattungen erfolgen in der Regel auf das ursprüngliche Zahlungsmittel. Bei vollständiger Rückerstattung des Kaufs endet der daraus entstandene Zugang. Andere gültige Freigaben bleiben bestehen."
+        ]
+      },
+      {
+        id: "inhalte", title: "Urheberrechte und faire Nutzung",
+        body: [
+          "Rechte an Fragen, Abbildungen, Texten, Dateien und Software verbleiben bei den jeweiligen Rechteinhabern. Du darfst freigegebene Inhalte im vorgesehenen Umfang für dein persönliches Studium verwenden. Ein Kauf überträgt keine Verwertungsrechte. Gesetzlich erlaubte Nutzungen bleiben vorbehalten.",
+          "Veröffentliche oder verkaufe geschützte Inhalte nicht ohne Erlaubnis. Umgehe keine Zugriffsbeschränkungen. Automatisiertes Auslesen ganzer Kataloge, Eingriffe in fremde Konten und die Nutzung als unerlaubtes Hilfsmittel in Prüfungen sind untersagt.",
+          "Übermittle nur Inhalte, die du weitergeben darfst. Melde Fehler oder mögliche Rechtsverletzungen unter Angabe des Katalogs und der betroffenen Frage. Teile dabei keine echten Patientendaten, fremden Personendaten oder vertraulichen Prüfungsinhalte mit."
+        ],
+        links: [["Problem melden", "#kontakt"]]
+      },
+      {
+        id: "verfuegbarkeit", title: "Verfügbarkeit, Sperrung und Kontoende",
+        body: [
+          "Wartung, Störungen oder Rechte Dritter können den Zugriff zeitweise einschränken. Inhalte können korrigiert oder aus rechtlichen Gründen entfernt werden. Bei erheblichen Einschränkungen eines gekauften Zugangs gilt Abschnitt 5.",
+          "Bei konkretem Missbrauchsverdacht können wir den Zugang im nötigen Umfang vorübergehend sperren. Wir informieren dich über den Grund, soweit zulässig, und geben dir Gelegenheit zur Stellungnahme. Schwere oder wiederholte Verstösse können zur Beendigung des Kontos führen.",
+          "Du kannst die Nutzung jederzeit beenden und die Kontolöschung per E-Mail verlangen. Sichere vorher benötigte Daten. Mit der Löschung verlierst du den Zugriff auf das Konto. Bestehende Ansprüche aus einem Kauf bleiben davon unberührt."
+        ]
+      },
+      {
+        id: "recht", title: "Haftung, Änderungen und anwendbares Recht",
+        body: [
+          "Für Schäden gelten die gesetzlichen Haftungsregeln. Diese Bedingungen schliessen insbesondere die Haftung für Absicht oder grobe Fahrlässigkeit sowie andere zwingende Ansprüche nicht aus.",
+          "Über wesentliche Änderungen informieren wir dich vor ihrem Inkrafttreten. Preis und Laufzeit eines bereits gekauften Zugangs bleiben unverändert. Neue Kaufbedingungen gelten für künftige Käufe. Soweit eine Zustimmung erforderlich ist, holen wir sie gesondert ein.",
+          "Es gilt Schweizer Recht unter Vorbehalt zwingender Schutzvorschriften. Für Streitigkeiten gelten die gesetzlichen Gerichtsstände. Bei Fragen oder Reklamationen erreichst du uns über die oben angegebene E-Mail-Adresse."
+        ]
+      }
+    ]}/>;
 }

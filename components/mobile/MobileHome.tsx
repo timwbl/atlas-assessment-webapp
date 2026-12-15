@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressFocus } from "@/components/ExamProgress";
 import { useEffect, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
 import { ChristmasGarland } from "@/components/ChristmasDecorations";
@@ -29,10 +30,6 @@ export function MobileHome() {
   const primaryUrl = primary
     ? `/quiz/${primary.id}?${resumeAssessment ? "resume=1" : "mode=training"}`
     : "/assessments";
-  const progressPercent = data.totalQuestions
-    ? Math.min(100, Math.round(data.seenCount / data.totalQuestions * 100))
-    : 0;
-
   return (
     <main className="mobile-action-page mobile-only mobile-study-home" id="top">
       <header className="mobile-action-header">
@@ -42,7 +39,6 @@ export function MobileHome() {
         </div>
         <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht und heutige Runde →</Link></nav>
 
       {data.loading ? <p role="status" className="mobile-exercise-count">Lernübersicht wird geladen …</p> : data.error ? (
         <p className="mobile-data-error" role="alert">{data.error}</p>
@@ -103,26 +99,8 @@ export function MobileHome() {
             </ul>
           </section>
 
-          <section className="mobile-study-overview" aria-labelledby="mobile-overview-title">
-            <div className="mobile-study-overview-head">
-              <h2 id="mobile-overview-title">Lernfortschritt</h2>
-              <Link href="/progress">Details</Link>
-            </div>
-            <div
-              aria-label="Gesehene Fragen"
-              aria-valuenow={progressPercent}
-              aria-valuemin={0}
-              aria-valuemax={100}
-              aria-valuetext={`${data.seenCount} von ${data.totalQuestions} Fragen`}
-              className="dashboard-progress-bar"
-              role="progressbar"
-            ><span style={{ width: `${progressPercent}%` }} /></div>
-            <dl>
-              <div><dt>Gesehen</dt><dd>{data.seenCount}/{data.totalQuestions}</dd></div>
-              <div><dt>Offene Fehler</dt><dd>{data.wrongCount}</dd></div>
-              <div><dt>Markiert</dt><dd>{data.markedCount}</dd></div>
-            </dl>
-          </section>
+          <ProgressFocus home wrongCount={data.wrongCount} markedCount={data.markedCount}
+            active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length} />
         </>
       )}
     </main>

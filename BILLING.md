@@ -1,6 +1,6 @@
 # ATLAS Semesterzugang
 
-ATLAS verkauft den Zugang zum jeweils aktuellen Semester für **5 CHF** mit Stripe Checkout. Die Freischaltung erfolgt erst nach bestätigter Zahlung. Der Kauf wird jedes Semester neu ausgelöst und verlängert sich nicht automatisch.
+Vorgesehen ist ein Zugang zum aktuellen Semester für **5 CHF** mit Stripe Checkout. Die Freischaltung erfolgt erst nach bestätigter Zahlung. Der Kauf wird jedes Semester neu ausgelöst und verlängert sich nicht automatisch.
 
 | Kauf | Verkaufszeitraum, Schweizer Zeit | Zugang bis und mit |
 | --- | --- | --- |
@@ -18,6 +18,14 @@ Close Circle und Administrator:innen haben mit ihrem bestehenden ATLAS-Konto kos
 - Ein lokales oder zugangsgeschütztes Test-Deployment mit `ATLAS_BILLING_MODE=test` einrichten. `ATLAS_BILLING_ORIGIN` ist die HTTPS-Adresse dieses Deployments oder `http://localhost:3000` lokal. `STRIPE_SECRET_KEY` und `STRIPE_WEBHOOK_SECRET` aus Stripe Test sowie den serverseitigen Supabase-Schlüssel hinterlegen. Der Preis von 5 CHF wird im Testmodus ohne separate Price-ID eingebaut.
 - Die Event-Zieladresse lautet `/api/billing/webhook` und muss im Stripe-Dashboard zum gewählten Test- oder Live-Modus passen. Ereignisse `checkout.session.completed`, `checkout.session.async_payment_succeeded` und `charge.refunded` abonnieren. Lokal geht das auch mit Stripe CLI über `stripe listen --forward-to localhost:3000/api/billing/webhook`.
 - `npm run billing:test` und `npm run membership:test` decken die Rollengrenzen, die August-Übergänge, Checkout, Signaturen und Rückerstattungen mit simulierten Schnittstellen ab. Ein echter Stripe-Testcheckout mit regulärem und mit Close-Circle-Konto prüft den gesamten Ablauf einschliesslich Rückkehr zur App.
+
+## Vor dem Verkauf
+
+- Der öffentliche Verkauf bleibt ausgeschaltet. Ohne freigegebene Kontaktadresse sind Live-Checkout und Bezahlschranke auch bei versehentlicher Aktivierung gesperrt. Webhooks für früher ausgelöste Bestellungen bleiben verarbeitbar.
+- Erst nach Freigabe eine vollständige, zustellfähige Anbieteradresse als `ATLAS_PUBLIC_CONTACT_ADDRESS` eintragen. Diese Angabe erscheint öffentlich auf beiden Rechtstexten und vor dem Kauf. Sichtbarkeit und geltende Fassung auf allen drei Seiten prüfen. Keine Privatadresse ins Repository eintragen.
+- Bei Änderungen der Bedingungen `TERMS_VERSION` und `LEGAL_DATE` in `lib/legal.ts` anpassen und den Text im zugehörigen Git-Stand archivieren. Der Server vergleicht die Bestellangaben mit dem aktuellen Angebot und speichert die bestätigte Version bei Stripe als Metadatum zur Session und Zahlung.
+- Vor dem ersten Verkauf Preis, Laufzeit, Altfragen-Berechtigung, Anbieteridentität, Steuern und Rückerstattungen fachlich prüfen. Im Testmodus die Fehlerfälle durchspielen. Bei der später ausdrücklich freigegebenen Live-Prüfung den tatsächlichen Bestelleingang per E-Mail samt Anbieter, Leistung, Betrag und Enddatum kontrollieren. Falls der Stripe-Beleg dafür nicht ausreicht, die Bestellbestätigung separat versenden. Auch den Zugang nach verspäteter Bestätigung und nach Erstattung prüfen.
+- Anbietervereinbarungen, konkreten Supabase-Standort, weitere Empfängerstaaten, Garantien und tatsächliche Löschfristen mit der Datenschutzerklärung abgleichen. Den Zugriff auf Bewertungen mit `supabase/review-privacy.sql` einschränken und mit zwei getrennten Konten prüfen. Beim Löschen eines Kontos zuvor die Pflichtbelege getrennt sichern.
 
 ## Bei einer späteren Aktivierung
 

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressFocus } from "@/components/ExamProgress";
 import { ProgressTools } from "@/components/ProgressTools";
 import type { CSSProperties } from "react";
 import { blockColor } from "@/lib/blockColors";
@@ -27,34 +28,13 @@ export function DesktopProgress() {
     .filter((row) => row.seen > 0 || row.lastAt > 0)
     .sort((left, right) => right.ratio - left.ratio || right.lastAt - left.lastAt);
 
-  const percent = data.totalQuestions ? Math.round((data.seenCount / data.totalQuestions) * 100) : 0;
-
   return (
     <main className="shell desktop-only atlas-subpage-shell progress-desktop-page" id="top">
       <header className="atlas-subpage-hero">
         <h1>Lernfortschritt</h1>
-        <p>Bearbeitete Fragen, offene Fehler und markierte Fragen.</p>
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht →</Link><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
-
-      <section className="dashboard-progress-panel progress-hero-panel">
-        <div className="dashboard-panel-head">
-          <div>
-            <p className="eyebrow">Fragenabdeckung</p>
-            <h2>{percent}% des aktuellen Pools gesehen</h2>
-          </div>
-          <span className="dashboard-pill">{data.seenCount}/{data.totalQuestions || 0}</span>
-        </div>
-        <div className="dashboard-progress-bar">
-          <span style={{ width: `${Math.min(percent, 100)}%` }} />
-        </div>
-        <div className="dashboard-metric-row">
-          <Metric label="Gesehen" value={data.seenCount} />
-          <Metric label="Offene Fehler" value={data.wrongCount} />
-          <Metric label="Markiert" value={data.markedCount} />
-          <Metric label="Aktive Bereiche" value={rows.length} />
-        </div>
-      </section>
+      <ProgressFocus wrongCount={data.wrongCount} markedCount={data.markedCount}
+        active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length}/>
 
       <section className="progress-table-panel">
         <div className="dashboard-panel-head">
@@ -98,15 +78,6 @@ export function DesktopProgress() {
       </section>
       <ProgressTools />
     </main>
-  );
-}
-
-function Metric({ label, value }: { label: string; value: number | string }) {
-  return (
-    <div className="dashboard-metric">
-      <strong>{value}</strong>
-      <span>{label}</span>
-    </div>
   );
 }
 

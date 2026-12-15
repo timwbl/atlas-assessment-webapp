@@ -4,36 +4,42 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AtlasIcon } from "@/components/AtlasIcon";
-import { formatSemesterEnd } from "@/lib/semesterBilling";
+import { CONTACT_EMAIL, PROVIDER, TERMS_VERSION } from "@/lib/legal";
+import { formatSemesterEnd, type checkoutOffer } from "@/lib/semesterBilling";
 import styles from "./SemesterBillingPanel.module.css";
 import { safeReturnPath } from "@/lib/memberAccess";
 import { syncMemberSession } from "@/lib/memberSession";
 import { ensureSession } from "@/lib/supabaseClient";
 
-type BillingStatus = {
+type BillingStatus = ReturnType<typeof checkoutOffer> & {
   enabled: true;
-  test: boolean;
-  label: string;
-  accessEndsAt: number;
-  priceRappen: number;
+  receiptEmail: string | null;
+  contactAddress: string;
   access: "included" | "paid" | "payment_required";
 };
 
-async function billingRequest(path: "status" | "checkout") {
+async function billingRequest(path: "status" | "checkout", order?: BillingStatus) {
   const session = await ensureSession();
   if (!session) throw new Error("Bitte melde dich erneut an.");
   const response = await fetch(`/api/billing/${path}`, {
     method: path === "status" ? "GET" : "POST",
-    headers: { Authorization: `Bearer ${session.access_token}` },
+    headers: { Authorization: `Bearer ${session.access_token}`, ...(order ? { "Content-Type": "application/json" } : {}) },
+    body: order ? JSON.stringify({
+      accepted: true, termsVersion: TERMS_VERSION, receiptEmail: order.receiptEmail,
+      semesterId: order.semesterId, accessEndsAt: order.accessEndsAt, priceRappen: order.priceRappen, test: order.test
+    }) : undefined,
     cache: "no-store"
   });
   const data = await response.json();
   if (!response.ok) throw new Error(data.error);
+  if (path === "status" && !data.enabled) throw new Error("Der Semesterkauf ist derzeit deaktiviert.");
+  if (path === "status" && data.termsVersion !== TERMS_VERSION) throw new Error("Die Bedingungen wurden aktualisiert. Bitte lade die Seite neu.");
   return data;
 }
 
 export function SemesterBillingPanel() {
   const [billing, setBilling] = useState<BillingStatus | null>(null);
+  const [accepted, setAccepted] = useState(false);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [nextPath, setNextPath] = useState("/");
@@ -43,11 +49,14 @@ export function SemesterBillingPanel() {
     const target = safeReturnPath(params.get("returnTo") || window.sessionStorage.getItem("atlas-semester-return"));
     setNextPath(target.split(/[?#]/)[0] === "/abo" ? "/" : target);
     if (params.get("zahlung") === "erfolg") setMessage("Stripe hat dich zurückgeleitet. ATLAS prüft deine Zahlung.");
-    if (params.get("zahlung") === "abgebrochen") setMessage("Der Checkout wurde abgebrochen.");
     void refresh(params.get("zahlung") === "erfolg");
+    if (params.get("zahlung") === "abgebrochen") setMessage("Der Checkout wurde abgebrochen.");
   }, []);
 
   async function refresh(awaitingPayment = false) {
+    setAccepted(false);
+    setBilling(null);
+    if (!awaitingPayment) setMessage("");
     setBusy(true);
     try {
       await syncMemberSession();
@@ -69,13 +78,15 @@ export function SemesterBillingPanel() {
   }
 
   async function checkout() {
+    if (!accepted || !billing?.receiptEmail || busy || billing.access !== "payment_required") return;
     setBusy(true);
     setMessage("");
     try {
       window.sessionStorage.setItem("atlas-semester-return", nextPath);
-      const { url } = await billingRequest("checkout");
+      const { url } = await billingRequest("checkout", billing);
       window.location.assign(url);
     } catch (error) {
+      setAccepted(false);
       setMessage(error instanceof Error ? error.message : "Der Checkout konnte nicht geöffnet werden.");
       setBusy(false);
     }
@@ -100,7 +111,7 @@ export function SemesterBillingPanel() {
           <>
             <div className={styles.order}>
               <div className={styles.orderHeader}>
-                <span>{billing.label}</span>
+                <span>{billing.label} · Gesamtpreis</span>
                 <strong>{price}</strong>
               </div>
               <dl className={styles.details}>
@@ -108,11 +119,24 @@ export function SemesterBillingPanel() {
                 <div><dt>Zahlung</dt><dd>Einmalig pro Semester</dd></div>
               </dl>
             </div>
-            <button className={`btn-primary ${styles.primary}`} type="button" disabled={busy} onClick={() => void checkout()}>
-              <span>{busy ? "Bitte warten …" : "Weiter zur Zahlung"}</span>
+            <div className={styles.review}>
+              <p>{PROVIDER}{billing.contactAddress && ` · ${billing.contactAddress}`}<br/>
+                <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+              <p>Keine automatische Verlängerung. Altfragen und geschützte Selbsttests erfordern eine separate Freigabe.</p>
+              <p>{billing.receiptEmail ? <>Zugang und Beleg für <strong>{billing.receiptEmail}</strong>. Bei falschen Angaben bitte abbrechen und das Konto prüfen.</> : "Bestätige zuerst deine Konto-E-Mail-Adresse."}</p>
+              <p>Du kannst deine Zahlungsangaben bei Stripe korrigieren. Erst dort bestätigst du die kostenpflichtige Bestellung.{" "}
+                <a href="/datenschutz#zahlungen" target="_blank" rel="noopener noreferrer">Datenschutz bei Zahlungen</a></p>
+              <label>
+                <input type="checkbox" checked={accepted} disabled={busy || !billing.receiptEmail}
+                  onChange={event => setAccepted(event.currentTarget.checked)}/>
+                <span>Ich akzeptiere die <a href="/nutzungsbedingungen#semesterzugang" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a> für diesen Semesterzugang.</span>
+              </label>
+            </div>
+            <button className={`btn-primary ${styles.primary}`} type="button" disabled={busy || !accepted || !billing.receiptEmail} onClick={() => void checkout()}>
+              <span>{busy ? "Bitte warten …" : "Weiter zu Stripe"}</span>
               <AtlasIcon name="arrowRight" size={18} aria-hidden />
             </button>
-            <p className={styles.stripe}><AtlasIcon name="shield" size={15} aria-hidden /> Apple Pay und Karte über Stripe</p>
+            <p className={styles.stripe}><AtlasIcon name="shield" size={15} aria-hidden /> Karte oder Apple Pay, falls verfügbar</p>
           </>
         )}
         {hasAccess && (

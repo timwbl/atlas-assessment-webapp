@@ -1,10 +1,26 @@
 import { fisherYatesShuffle } from "./sessionQuestions";
-import type { QuestionStat, QuickTrainingType } from "./types";
+import type { AssessmentProgress, QuestionStat, QuickTrainingType } from "./types";
 
 export const confidenceLabels = { guess: "Geraten", unsure: "Unsicher", sure: "Sicher" };
 export function isWeak(stat?: QuestionStat) {
   return !!stat?.seen && (stat.lastCorrect === false || stat.confidence === "guess" || stat.confidence === "unsure");
 }
+export function roundCounts(sources: {id: string; questionIds: string[]}[],
+  progress: Record<string, AssessmentProgress | null | undefined>, limit = 20) {
+  let total = 0, unseen = 0, weak = 0;
+  for (const source of sources) {
+    const stats = progress[source.id]?.questionStats;
+    for (const id of source.questionIds) {
+      const stat = stats?.[id];
+      total++;
+      if (!stat?.seen) unseen++;
+      else if (isWeak(stat)) weak++;
+    }
+  }
+  return { random: Math.min(limit,total), adaptive: Math.min(limit,total),
+    unseen: Math.min(limit,unseen), weak: Math.min(limit,weak) };
+}
+
 export const stages = ["Ungesehen","Unsicher","In Bearbeitung","Gefestigt","Wieder fällig"] as const;
 export type Stage = typeof stages[number];
 const day = 86400000;

@@ -1,0 +1,111 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useMemo, useState } from "react";
+import { examInsights } from "@/lib/examInsights";
+import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
+import { examLabel } from "@/lib/studyProgram";
+import { useUserStudyContext } from "./study/UserStudyProvider";
+import { useLearningCatalog } from "./useLearningCatalog";
+import { AtlasIcon } from "./AtlasIcon";
+import styles from "./ExamProgress.module.css";
+
+type Insights = ReturnType<typeof examInsights>;
+
+export function useExamClock() {
+  const [time,setTime] = useState(Date.now);
+  useEffect(() => {
+    const refresh = () => setTime(Date.now());
+    const timer = window.setInterval(refresh,60000);
+    window.addEventListener("focus",refresh);
+    document.addEventListener("visibilitychange",refresh);
+    return () => {
+      clearInterval(timer);
+      window.removeEventListener("focus",refresh);
+      document.removeEventListener("visibilitychange",refresh);
+    };
+  },[]);
+  return time;
+}
+
+export function ExamScore({data}:{data:Insights}) {
+  const score = data.index;
+  const initial = Math.min(data.first.known,data.last.known,20);
+  return <div className={styles.score} role="img" aria-label={score===null
+    ? `${initial} von 20 Fragen für den ersten Lernindikator` : `Lernindikator ${score} von 100`}>
+    <svg viewBox="0 0 80 80" aria-hidden="true">
+      <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-hairline)" strokeWidth="5"/>
+      <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-blue)" strokeWidth="5"
+        strokeLinecap={(score ?? initial) > 0 ? "round" : "butt"} pathLength="100" transform="rotate(-90 40 40)"
+        strokeDasharray={`${score ?? initial*5} 100`} />
+    </svg>
+    <strong>{score ?? initial}</strong>
+    <small>von {score===null ? 20 : 100}</small>
+  </div>;
+}
+
+export function ExamCounts({data}:{data:Insights}) {
+  return <dl className={styles.counts}>
+    <div><dt>Fällig</dt><dd>{data.totals.due}</dd></div>
+    <div><dt>Unsicher</dt><dd>{data.totals.weak}</dd></div>
+    <div><dt>Gefestigt</dt><dd>{data.totals.solid}</dd></div>
+  </dl>;
+}
+
+function ExamCards({term,now}:{term:ExamTerm;now:number}) {
+  const {settings} = useUserStudyContext();
+  const {catalogs,progress,loading,error} = useLearningCatalog();
+  const rows = useMemo(()=>profileExams(term,settings).map(exam=>({
+    exam, data:examInsights(catalogs,progress,term.year,exam,now)
+  })),[term,settings,catalogs,progress,now]);
+
+  if (loading) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
+  return <>
+    {error && <p role="alert">{error}</p>}
+    <div className={styles.comparison}>
+      {rows.map(({exam,data})=>
+        <Link className={styles.examRow} key={exam} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
+          {data.totals.total>0 && <ExamScore data={data} />}
+          <div className={styles.rowCopy}>
+            <strong>{examLabel(exam)}</strong>
+            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen" :
+              data.index===null ? "Bis zum ersten Lernindikator" : "Lernindikator"}</span>
+          </div>
+          {!!data.totals.total && <ExamCounts data={data}/>}
+          <AtlasIcon name="chevronRight" size={18}/>
+        </Link>)}
+    </div>
+  </>;
+}
+
+type Props = { home?: boolean; wrongCount:number; markedCount:number; active:number };
+
+export function ProgressFocus({home=false,wrongCount,markedCount,active}:Props) {
+  const {settings,hydrated} = useUserStudyContext();
+  const now = useExamClock();
+  const term = profileTerm(settings);
+  const inPhase = !!learningPhase(now);
+  const showExams = hydrated && inPhase && term && term.exams.length>0;
+  const href = "/progress/exams";
+  return <section className={styles.focus} aria-label="Lernstand">
+    <header>
+      <div>
+        {showExams && <small>{term.label}</small>}
+        <h2>{showExams ? "Prüfungsfortschritt" : home ? "Lernfortschritt" : "Übungen"}</h2>
+      </div>
+      <Link href={href}>{!term ? "Semester wählen" : showExams ? "Details" : "Prüfungsübersicht"} <AtlasIcon name="chevronRight" size={15}/></Link>
+    </header>
+    {hydrated && inPhase && !term && <p className={styles.quiet}>Wähle dein Semester, um hier deinen Prüfungsfortschritt zu sehen.</p>}
+    {showExams ? <ExamCards term={term} now={now}/> :
+      <dl className={styles.practice}>
+        <div><dt>Offene Fehler</dt><dd>{wrongCount}</dd></div>
+        <div><dt>Markiert</dt><dd>{markedCount}</dd></div>
+        <div><dt>Begonnen</dt><dd>{active}</dd></div>
+      </dl>}
+    <footer>
+      <Link href="/progress/journal"><AtlasIcon name="book" size={17}/> Fehlerjournal</Link>
+      {home ? <Link href="/progress">Lernfortschritt <AtlasIcon name="arrowRight" size={16}/></Link> :
+        showExams && <span>{wrongCount} offene Fehler · {markedCount} markiert in Übungen</span>}
+    </footer>
+  </section>;
+}

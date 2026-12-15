@@ -202,6 +202,11 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
               <button aria-pressed={mode === "signup"} className={mode === "signup" ? "is-active" : ""} onClick={() => showMode("signup")} type="button">Registrieren</button>
             </div>
 
+            <p className="auth-legal">
+              Mit der Kontoerstellung, auch über Google, akzeptierst du die{" "}
+              <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a>.{" "}
+              <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
+            </p>
             <div className="auth-provider-grid">
               {OAUTH_PROVIDERS.map((provider) => (
                 <button className="auth-provider-button" disabled={busy} key={provider.provider} onClick={() => void run(() => signInWithOAuthProvider(provider.provider, remember))} type="button">

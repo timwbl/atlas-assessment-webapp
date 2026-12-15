@@ -167,7 +167,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   }, [currentUserId]);
 
   const selectSemester = useCallback((semester: StudySemester) => {
-    updateSettings(settingsForSemester(settings, semester));
+    updateSettings(settingsForSemester(settings, semester, settings.studyYear || "year1"));
     const period = semesterPeriod();
     if (currentUserId && period) {
       saveSemesterPrompt(currentUserId, {

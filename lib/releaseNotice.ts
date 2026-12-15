@@ -32,7 +32,7 @@ async function sync(id:string) {
 }
 
 export function pendingRelease(user:CloudUser, version:string) {
-  if (!version.startsWith("5.0.")) return null;
+  if (!/^5\.[01]\./.test(version)) return null;
   if (user.user_metadata?.[key]===true) {
     remember(user.id);
     return null;

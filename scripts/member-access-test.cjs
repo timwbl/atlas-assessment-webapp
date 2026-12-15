@@ -10,6 +10,26 @@ function load(path, mocks = {}, globals = {}) {
   return module.exports;
 }
 (async () => {
+  for (const legacy of [true, false]) {
+    const reviews = load('lib/assessmentReviews.ts', {
+      './cloudProgress': {},
+      './supabaseClient': {
+        isSupabaseConfigured: () => true,
+        restRequest: async (path, init) => {
+          if (path === 'rpc/atlas_approved_reviews') {
+            if (legacy) throw new Error('Missing procedure');
+            assert.equal(JSON.parse(init.body).p_assessment_id, 'test');
+          } else {
+            assert.equal(legacy, true);
+            assert.match(path, /^assessment_reviews\?select=rating,comment&assessment_id=eq.test&approved=eq.true/);
+          }
+          return [{rating:4,comment:'Gut',user_email:'email@example.com',user_id:'private',display_name:'Private'}];
+        }
+      }
+    });
+    const rows = await reviews.loadApprovedAssessmentReviews('test');
+    assert.equal(JSON.stringify(rows), JSON.stringify([{rating:4,comment:'Gut'}]));
+  }
   const access = load('lib/memberAccess.ts');
   for (const profile of [null, {}, { role: 'student', close_circle: false }, { role: 'student', close_circle: 'true' }]) assert.equal(access.hasPriorityAccess(profile), false);
   assert.equal(access.hasPriorityAccess({ role: 'admin' }), true);
@@ -39,10 +59,12 @@ function load(path, mocks = {}, globals = {}) {
   assert.equal((await middleware(request('valid'))).status, 307, 'expired token must fail closed');
   assert.equal((await middleware(request('', '/auth/callback'))).status, 200);
   assert.equal((await middleware(request('', '/api/maintenance/member'))).status, 200);
+  for (const path of ['/datenschutz', '/nutzungsbedingungen']) assert.equal((await middleware(request('', path))).status, 200);
   enabled = false;
   assert.equal((await middleware(request())).status, 200);
   const billingEnv = {};
-  const billing = load('lib/semesterBilling.ts', {}, { process: { env: billingEnv } });
+  const legal = load('lib/legal.ts', {}, { process: { env: billingEnv } });
+  const billing = load('lib/semesterBilling.ts', { './legal': legal }, { process: { env: billingEnv } });
   const route = load('app/api/maintenance/member/route.ts', { '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': billing });
   const post = () => route.POST(new Request('https://atlas.test/api/maintenance/member', { method: 'POST', headers: { Authorization: 'Bearer valid' } }));
   assert.equal((await post()).status, 401);
@@ -54,6 +76,13 @@ function load(path, mocks = {}, globals = {}) {
   assert.equal(billing.canUseSemesterCheckout('student'), false);
   assert.match((await post()).headers.get('set-cookie'), /Max-Age=0/i);
   auth.user.id = 'preview';
+  billingEnv.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL = 'true';
+  billingEnv.ATLAS_PUBLIC_CONTACT_ADDRESS = '  ';
+  assert.equal(billing.canUseSemesterCheckout('preview'), false);
+  assert.equal(billing.semesterAccessRequired(), false);
+  billingEnv.ATLAS_PUBLIC_CONTACT_ADDRESS = 'Testadresse';
+  assert.equal(billing.semesterAccessRequired(), true);
+  billingEnv.NEXT_PUBLIC_ATLAS_SEMESTER_PAYWALL = 'false';
   assert.equal(billing.canUseSemesterCheckout('preview'), true);
   assert.match((await post()).headers.get('set-cookie'), /Max-Age=3600/i);
   auth.profile.close_circle = true;

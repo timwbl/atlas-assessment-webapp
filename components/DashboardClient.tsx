@@ -1,21 +1,15 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressFocus } from "@/components/ExamProgress";
 import { useEffect, useMemo, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
 import { ChristmasGarland } from "@/components/ChristmasDecorations";
 import { useMobileLearningData } from "@/components/mobile/useMobileLearningData";
-import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { cloudSyncAvailable, getCurrentProfile, getCurrentUser } from "@/lib/cloudProgress";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
-import {
-  examForBlock,
-  matchesStudyProfile,
-  semesterHeading,
-  semesterPeriod,
-  settingsForSemester
-} from "@/lib/studyProgram";
+import { examForBlock } from "@/lib/studyProgram";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 
 const NAME_KEY = "atlas-user-display-name";
@@ -45,13 +39,10 @@ type DashboardScope = {
   markedTarget: AssessmentSummary | null;
   wrongCount: number;
   markedCount: number;
-  seenCount: number;
-  totalQuestions: number;
 };
 
 export function DashboardClient() {
   const data = useMobileLearningData();
-  const { contentSettings: settings, isAdmin } = useUserStudyContext();
   const [firstName, setFirstName] = useState("");
 
   useEffect(() => {
@@ -85,15 +76,7 @@ export function DashboardClient() {
       window.removeEventListener(PROFILE_NAME_CHANGED_EVENT, refreshGreeting);
     };
   }, []);
-  const scopedSettings = useMemo(() => {
-    if (isAdmin || (settings.studyYear && settings.semester)) return settings;
-    const current = semesterPeriod();
-    return current ? settingsForSemester(settings, current.semester, "year1") : settings;
-  }, [isAdmin, settings]);
-  const scopedAssessments = useMemo(
-    () => data.allAssessments.filter((assessment) => matchesStudyProfile(assessment, scopedSettings)),
-    [data.allAssessments, scopedSettings]
-  );
+  const scopedAssessments = data.assessments;
   const scopedData = useMemo(
     () => deriveDashboardScope(scopedAssessments, data.progress),
     [data.progress, scopedAssessments]
@@ -124,11 +107,7 @@ export function DashboardClient() {
     ? scopedAssessments.find((assessment) => assessment.id === data.resume?.assessmentId) || null
     : null;
   const primaryAssessment = resumeAssessment || scopedData.recentAssessment;
-  const progressPercent = scopedData.totalQuestions
-    ? Math.round((scopedData.seenCount / scopedData.totalQuestions) * 100)
-    : 0;
   const activeSessionCount = scopedAssessments.filter((assessment) => data.progress[assessment.id]?.activeSession).length;
-  const scopeLabel = semesterHeading(scopedSettings);
   const todayLabel = new Intl.DateTimeFormat("de-CH", {
     weekday: "long",
     day: "numeric",
@@ -186,7 +165,6 @@ export function DashboardClient() {
         </div>
         <ChristmasGarland />
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht und heutige Runde →</Link></nav>
 
       {data.error ? <div className="dashboard-alert" role="alert">{data.error}</div> : null}
 
@@ -210,26 +188,8 @@ export function DashboardClient() {
         </section>
       </section>
 
-      <section className="dashboard-overview-grid dashboard-overview-grid--wide">
-        <article className="dashboard-progress-panel">
-          <div className="dashboard-panel-head">
-            <div>
-              <p className="eyebrow">Lernfortschritt · {scopeLabel}</p>
-              <h2>Semesterfortschritt</h2>
-            </div>
-            <span className="dashboard-pill">{progressPercent}% gesehen</span>
-          </div>
-          <div className="dashboard-progress-bar" aria-label={`${progressPercent}% der Fragen gesehen`}>
-            <span style={{ width: `${Math.min(progressPercent, 100)}%` }} />
-          </div>
-          <div className="dashboard-metric-row">
-            <Metric label="Gesehen" value={`${scopedData.seenCount}/${scopedData.totalQuestions || 0}`} />
-            <Metric label="Offene Fehler" value={scopedData.wrongCount} />
-            <Metric label="Markiert" value={scopedData.markedCount} />
-            <Metric label="Aktive Sessions" value={activeSessionCount} />
-          </div>
-        </article>
-      </section>
+      <ProgressFocus home wrongCount={scopedData.wrongCount} markedCount={scopedData.markedCount}
+        active={activeSessionCount} />
 
       <section className="dashboard-activity-panel">
         <div className="dashboard-panel-head">
@@ -277,15 +237,6 @@ function DashboardLearningLink({ action }: { action: DashboardAction }) {
     : <Link className="dashboard-study-row" href={action.href}>{content}</Link>;
 }
 
-function Metric({ label, value }: { label: string; value: number | string }) {
-  return (
-    <div className="dashboard-metric">
-      <strong>{value}</strong>
-      <span>{label}</span>
-    </div>
-  );
-}
-
 function ActivityItem({ row }: { row: ActivityRow }) {
   const score = row.progress.lastScore === null ? "offen" : `${Math.round(row.progress.lastScore)}%`;
   return (
@@ -329,15 +280,13 @@ function deriveDashboardScope(
   let highestMarked = 0;
   let wrongCount = 0;
   let markedCount = 0;
-  let seenCount = 0;
-  let totalQuestions = 0;
 
   assessments.forEach((assessment) => {
     const assessmentProgress = progress[assessment.id];
     const stats = Object.values(assessmentProgress?.questionStats || {});
     const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false).length;
     const assessmentMarked = stats.filter((stat) => stat.markedForReview).length;
-    const assessmentSeen = stats.filter((stat) => stat.seen > 0).length;
+
     const lastActivity = Math.max(
       assessmentProgress?.lastAttemptAt ? new Date(assessmentProgress.lastAttemptAt).getTime() : 0,
       assessmentProgress?.activeSession ? new Date(assessmentProgress.activeSession.lastOpenedAt).getTime() : 0
@@ -345,8 +294,6 @@ function deriveDashboardScope(
 
     wrongCount += assessmentWrong;
     markedCount += assessmentMarked;
-    seenCount += assessmentSeen;
-    totalQuestions += assessment.questionCount;
 
     if (assessmentWrong > highestWrong) {
       highestWrong = assessmentWrong;
@@ -368,7 +315,6 @@ function deriveDashboardScope(
     markedTarget,
     wrongCount,
     markedCount,
-    seenCount,
-    totalQuestions
+
   };
 }

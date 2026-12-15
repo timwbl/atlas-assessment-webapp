@@ -1,5 +1,6 @@
 import { createHmac, randomUUID, timingSafeEqual } from "node:crypto";
 import { academicSemester, billingMode, formatSemesterEnd, SEMESTER_PRICE_RAPPEN } from "./semesterBilling";
+import { CONTACT_EMAIL, TERMS_VERSION } from "./legal";
 import { supabaseConfig } from "./serverAuth";
 
 type Order = {
@@ -16,6 +17,7 @@ type StripeSession = {
   url: string | null;
   status: "open" | "complete" | "expired";
   payment_status: string;
+  customer_email?: string | null;
   amount_total: number;
   currency: string;
   mode: string;
@@ -108,13 +110,14 @@ function stripeCheckoutUrl(url: string | null): string {
   throw new Error("Stripe checkout URL missing.");
 }
 
-export async function createSemesterCheckout(userId: string): Promise<string> {
+export async function createSemesterCheckout(userId: string, receiptEmail: string, semesterId: string): Promise<string> {
   const { livemode } = requiredMode();
   const origin = checkoutOrigin(livemode);
   if (!process.env.STRIPE_WEBHOOK_SECRET?.startsWith("whsec_")) {
     throw new BillingProblem("Die Zahlungsbestätigung ist nicht eingerichtet.", 503);
   }
   const semester = academicSemester();
+  if (semester.id !== semesterId) throw new BillingProblem("Das Semester hat gewechselt. Bitte aktualisiere den Status.", 409);
   const expiresAt = Math.min(Math.floor(Date.now() / 1000) + 3600, Math.floor(semester.endsAt / 1000) - 60);
   const freshExpiry = new Date(expiresAt * 1000).toISOString();
   const orderKey = { user_id: userId, semester_id: semester.id, livemode };
@@ -136,7 +139,13 @@ export async function createSemesterCheckout(userId: string): Promise<string> {
 
   if (order.stripe_session_id) {
     const current = await stripe<StripeSession>(`checkout/sessions/${encodeURIComponent(order.stripe_session_id)}`);
-    if (current.status === "open") return stripeCheckoutUrl(current.url);
+    if (current.status === "open") {
+      if (current.metadata?.atlas_terms_version !== TERMS_VERSION || current.customer_email !== receiptEmail ||
+          current.amount_total !== SEMESTER_PRICE_RAPPEN || current.currency !== "chf") {
+        throw new BillingProblem("Ein früherer Checkout ist noch offen. Versuche es nach dessen Ablauf erneut.", 409);
+      }
+      return stripeCheckoutUrl(current.url);
+    }
     if (current.status === "complete") {
       await recordPayment(current, livemode);
       throw new BillingProblem("Die Zahlung wurde bereits eingereicht. Aktualisiere den Zugangsstatus.", 409);
@@ -178,6 +187,9 @@ export async function createSemesterCheckout(userId: string): Promise<string> {
     "custom_text[submit][message]": `${semester.label} · Zugang bis und mit ${formatSemesterEnd(semester.accessEndsAt)}. Verlängerung durch einen neuen Kauf.`,
     expires_at: String(orderExpiry),
     client_reference_id: userId,
+    customer_email: receiptEmail,
+    "payment_intent_data[receipt_email]": receiptEmail,
+    "payment_intent_data[description]": `ATLAS · ${semester.label} bis ${formatSemesterEnd(semester.accessEndsAt)} · Einmalzahlung · ${CONTACT_EMAIL}`,
     success_url: `${origin}/abo?zahlung=erfolg`,
     cancel_url: `${origin}/abo?zahlung=abgebrochen`,
     "line_items[0][quantity]": "1"
@@ -198,7 +210,7 @@ export async function createSemesterCheckout(userId: string): Promise<string> {
     fields.set("line_items[0][price_data][unit_amount]", String(SEMESTER_PRICE_RAPPEN));
     fields.set("line_items[0][price_data][product_data][name]", `ATLAS · ${semester.label}`);
   }
-  const metadata = { atlas_user_id: userId, atlas_semester_id: semester.id, atlas_attempt_id: order.attempt_id };
+  const metadata = { atlas_terms_version: TERMS_VERSION, atlas_user_id: userId, atlas_semester_id: semester.id, atlas_attempt_id: order.attempt_id };
   for (const [key, value] of Object.entries(metadata)) {
     fields.set(`metadata[${key}]`, value);
     fields.set(`payment_intent_data[metadata][${key}]`, value);

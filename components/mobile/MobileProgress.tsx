@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ProgressFocus } from "@/components/ExamProgress";
 import { ProgressTools } from "@/components/ProgressTools";
 import type { CSSProperties } from "react";
 import { blockColor } from "@/lib/blockColors";
@@ -20,27 +21,13 @@ export function MobileProgress() {
     })
     .filter((row) => row.seen > 0)
     .sort((a, b) => b.ratio - a.ratio);
-  const percent = data.totalQuestions ? Math.round((data.seenCount / data.totalQuestions) * 100) : 0;
-
   return (
     <main className="mobile-action-page mobile-only" id="top">
       <header className="mobile-action-header">
         <h1>Lernfortschritt</h1>
-        <p>Kompakt nach Aktivität und offenen Fehlern.</p>
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht →</Link><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
-
-      <section className="mobile-progress-hero">
-        <strong>{percent}%</strong>
-        <span>des verfügbaren Fragenpools gesehen</span>
-        <div><i style={{ width: `${percent}%` }} /></div>
-      </section>
-
-      <section className="mobile-stat-row">
-        <div><strong>{data.seenCount}</strong><span>gesehen</span></div>
-        <div><strong>{data.wrongCount}</strong><span>offen</span></div>
-        <div><strong>{data.markedCount}</strong><span>markiert</span></div>
-      </section>
+      <ProgressFocus wrongCount={data.wrongCount} markedCount={data.markedCount}
+        active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length}/>
 
       <section className="mobile-progress-list">
         <div className="mobile-section-heading"><h2>Aktuelle Bereiche</h2><span>{rows.length}</span></div>
