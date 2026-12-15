@@ -1,7 +1,9 @@
 "use client";
 
 import { examPool } from "./altfragenCatalog";
-import { stableAnswer } from "./score";
+import { answersIn, recentAnswers } from "./examInsights";
+import { afterAnswer, needsReview } from "./training";
+import { isAnswered, stableAnswer } from "./score";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "./supabaseClient";
 import type {
   QuestionHistory,
@@ -122,7 +124,7 @@ export function historyFromAttempt(attempt: QuizAttempt): QuestionHistory {
   const history: QuestionHistory = {};
   for (const row of attempt.questionResults || []) {
     const { questionId, answer, points, status, correctStatements } = row;
-    if (!answer.selected && !Object.keys(answer.kprim || {}).length) continue;
+    if (!answer.selected && Object.keys(answer.kprim || {}).length !== 4) continue;
     history[questionId] = [{ attemptId: attempt.id, completedAt: attempt.completedAt,
       answer, status, points, correctStatements, confidence: row.confidence }];
   }
@@ -184,6 +186,7 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
   return {
     assessmentId: local.assessmentId || remote.assessmentId,
     attempts,
+    recentResponses: recentAnswers(local.recentResponses,remote.recentResponses),
     ...(local.questionHistory || remote.questionHistory
       ? { questionHistory: mergeQuestionHistory(local.questionHistory, remote.questionHistory) } : {}),
     questionStats,
@@ -259,6 +262,7 @@ function defaultQuestionStat(): QuestionStat {
 function recordAnswer(progress: AssessmentProgress, id: string, row: QuizResultRow, completedAt: string, confidence?: QuestionStat["confidence"]) {
   const stat = { ...(progress.questionStats[id] || defaultQuestionStat()) };
   if (!stat.seen) stat.firstCorrect = row.correct;
+  Object.assign(stat,afterAnswer(stat,row.correct,confidence,completedAt));
   stat.confidence = confidence;
   stat.seen += 1;
   stat.lastCorrect = row.correct;
@@ -298,7 +302,7 @@ export function recordAttempt(
   const sourceVisits: Record<string, QuestionHistory> = {};
   for (const row of rows) {
     const { id, sourceAssessmentId, sourceQuestionId } = row.question;
-    if (!row.answer.selected && !Object.keys(row.answer.kprim || {}).length) continue;
+    if (!isAnswered(row.question,row.answer)) continue;
     if (visits && !visits[id]) continue;
     recordAnswer(progress, id, row, attempt.completedAt, visits[id]?.[0].confidence);
     if (mixed && visits && sourceAssessmentId && sourceQuestionId) {
@@ -310,8 +314,12 @@ export function recordAttempt(
   for (const [id, additions] of Object.entries(sourceVisits)) {
     const source = all[id];
     source.questionHistory = mergeQuestionHistory(source.questionHistory, additions);
+    source.recentResponses = recentAnswers(answersIn(additions),source.recentResponses);
   }
-  if (visits && !mixed) progress.questionHistory = mergeQuestionHistory(progress.questionHistory, visits);
+  if (!mixed) {
+    progress.questionHistory = mergeQuestionHistory(progress.questionHistory, visits);
+    progress.recentResponses = recentAnswers(answersIn(visits),progress.recentResponses);
+  }
   if (!preserveSession) {
     delete progress.activeSession;
     progress.activeSessionClearedAt = attempt.completedAt;
@@ -355,9 +363,12 @@ export function recordCrossAssessmentQuestionStats(
     const stat = assessmentProgress.questionStats[observation.sourceQuestionId]
       || defaultQuestionStat();
     const previousSeen = stat.seen;
-    if (!row.answer.selected && !Object.keys(row.answer.kprim || {}).length) return;
+    if (!isAnswered(row.question,row.answer)) return;
     if (!previousSeen) stat.firstCorrect = row.correct;
+    Object.assign(stat,afterAnswer(stat,row.correct,observation.confidence,completedAt));
     stat.confidence = observation.confidence;
+    assessmentProgress.recentResponses = recentAnswers([{attemptId: `fast-${completedAt}`,
+      questionId:observation.sourceQuestionId,completedAt,correct:row.correct}],assessmentProgress.recentResponses);
     assessmentProgress.questionHistory = mergeQuestionHistory(assessmentProgress.questionHistory, {
       [observation.sourceQuestionId]: [{attemptId: `fast-${completedAt}`, completedAt,
         answer: stableAnswer(row.question, row.answer), status: row.status, points: row.points,
@@ -441,14 +452,7 @@ export function reviewQuestionIds(assessment: Assessment): string[] {
   const now = Date.now();
 
   return assessment.questions
-    .filter((question) => {
-      const stat = progress.questionStats[question.id];
-      if (!stat) return false;
-      const old = stat.lastAnsweredAt
-        ? now - new Date(stat.lastAnsweredAt).getTime() > 1000 * 60 * 60 * 24 * 10
-        : false;
-      return stat.markedForReview || stat.priority === "high" || stat.lastCorrect === false || stat.wrong >= 2 || old;
-    })
+    .filter((question) => needsReview(progress.questionStats[question.id], now))
     .sort((a, b) => {
       const left = progress.questionStats[a.id];
       const right = progress.questionStats[b.id];
@@ -465,18 +469,7 @@ export function countReviewQuestions(
   if (!progress) return 0;
   const now = Date.now();
 
-  return questionIds.filter((questionId) => {
-    const stat = progress.questionStats[questionId];
-    if (!stat) return false;
-    const old = stat.lastAnsweredAt
-      ? now - new Date(stat.lastAnsweredAt).getTime() > 1000 * 60 * 60 * 24 * 10
-      : false;
-    return stat.markedForReview
-      || stat.priority === "high"
-      || stat.lastCorrect === false
-      || stat.wrong >= 2
-      || old;
-  }).length;
+  return questionIds.filter((id) => needsReview(progress.questionStats[id],now)).length;
 }
 
 function cloneProgress<T>(value: T): T {

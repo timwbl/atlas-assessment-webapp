@@ -172,20 +172,80 @@ async function main() {
   const login = (id) => local.set("atlas-supabase-session-v1", JSON.stringify({ access_token: "fixture", user: { id } }));
   login("one");
   const progress = load("lib/progressStore.ts");
-  const {chooseRound} = load("lib/training.ts");
-  const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2,
-    lastAnsweredAt: n>=20 && n<30 ? "2020-01-01" : "2030-01-01", lastCorrect:n<10 || n>=20,
-    confidence: n===10 ? "sure" : n>=40 ? "guess" : undefined }));
-  for(let run=0;run<100;run++) {
-    const draw = chooseRound(sample,q=>q,"adaptive",20,Date.parse("2026-01-01"));
-    assert.equal(new Set(draw).size,20);
-    assert.deepEqual([0,1,2,3].map(i=>draw.filter(q=>Math.floor(q.n/10)===i).length),[8,6,4,2]);
-    assert.ok(draw.includes(sample[10]));
+  {
+    const {chooseRound, afterAnswer, learningStage, needsReview} = load("lib/training.ts");
+    const {examInsights,recentAnswers} = load("lib/examInsights.ts");
+    const {pendingRelease,dismissRelease} = load("lib/releaseNotice.ts");
+    global.localStorage = window.localStorage;
+    assert.equal(pendingRelease({id:"first"},"4.9.0"),null);
+    assert.equal(pendingRelease({id:"first"},"5.0.0"),"first");
+    dismissRelease("first");
+    assert.equal(pendingRelease({id:"first"},"5.0.1"),null);
+    assert.equal(pendingRelease({id:"other"},"5.0.0"),"other");
+    assert.equal(pendingRelease({id:"remote",user_metadata:{atlas_release_5_0_seen:true}},"5.0.0"),null);
+    const day = n=>Date.parse("2026-01-01T12:00Z")+n*86400000;
+    let learning = {seen:0,wrong:0,correct:0};
+    const solve = (n,correct,confidence)=>{
+      const time = new Date(day(n)).toISOString();
+      Object.assign(learning,afterAnswer(learning,correct,confidence,time),{confidence,lastCorrect:correct,lastAnsweredAt:time});
+      learning.seen++;
+      if(correct)learning.correct++;else learning.wrong++;
+    };
+    assert.equal(learningStage(learning,day(0)),"Ungesehen");
+    solve(0,false,"sure"); solve(.1,false,"sure");
+    assert.equal(learningStage(learning,day(.1)),"Unsicher");
+    solve(.2,true,"guess");
+    assert.equal(learningStage(learning,day(.2)),"Unsicher");
+    solve(1,true); solve(1.5,true,"sure");
+    assert.equal(learning.spacedCorrect,1);
+    assert.equal(learningStage(learning,day(1.6)),"In Bearbeitung");
+    assert.equal(learningStage(learning,day(2)),"Wieder fällig");
+    solve(2,true);
+    assert.equal(learningStage(learning,day(2)),"Gefestigt");
+    assert.equal(needsReview(learning,day(2)),false);
+    solve(3,true);
+    assert.equal(Date.parse(learning.nextReviewAt),day(5));
+    solve(5,true);
+    assert.equal(Date.parse(learning.nextReviewAt),day(12));
+    solve(6,true,"unsure");
+    assert.equal(learning.spacedCorrect,0);
+    assert.equal(needsReview(learning,day(6)),true);
+    const ids=Array.from({length:20},(_,i)=>String(i));
+    const catalog=(id,block)=>({id,block,lectureCode:"Sample",title:"Sample",questionIds:ids});
+    const pools=[catalog("prior","Block 1"),catalog("j2","J2 Block 1"),
+      catalog("altfragen_j4_ekp_altpruefungen","Altfragen"),catalog("altfragen_j4_ekp_selbsttest","Altfragen")];
+    const responses=Array.from({length:200},(_,i)=>({attemptId:String(i),completedAt:new Date(day(i)).toISOString(),
+      questionId:String(i%20),correct:i>=100}));
+    assert.equal(recentAnswers(responses,responses).length,100);
+    const byQuestion = Object.fromEntries(ids.map(id=>[id,{seen:10,correct:5,wrong:5,lastCorrect:true,firstCorrect:false,spacedCorrect:2,nextReviewAt:new Date(day(220)).toISOString()}]));
+    const prior = {questionStats:byQuestion,attempts:[],recentResponses:responses};
+    const stats = examInsights(pools,{prior},"year1","eMC1",day(201));
+    assert.deepEqual(stats.first,{known:20,correct:0});
+    assert.deepEqual(stats.last,{known:100,correct:100});
+    assert.equal(stats.totals.total,20);
+    assert.equal(stats.index,80);
+    const otherYear = examInsights(pools,{prior},"year2","eMC1",day(201));
+    assert.equal(otherYear.totals.seen,0);
+    assert.equal(otherYear.totals.total,20);
+    assert.equal(otherYear.index,null);
+    const ekp = examInsights(pools,{},"year4","EKP",day(201));
+    assert.equal(ekp.past.total,20);
+    assert.equal(ekp.self.total,20);
+    assert.ok(ekp.today.id.startsWith("altfragen_j4_ekp_"));
+    const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2, spacedCorrect:2,
+      lastAnsweredAt: n>=20 && n<30 ? "2020-01-01" : "2030-01-01", lastCorrect:n<10 || n>=20,
+      confidence: n===10 ? "sure" : n>=40 ? "guess" : undefined }));
+    for(let run=0;run<100;run++) {
+      const draw = chooseRound(sample,q=>q,"adaptive",20,Date.parse("2026-01-01"));
+      assert.equal(new Set(draw).size,20);
+      assert.deepEqual([0,1,2,3].map(i=>draw.filter(q=>Math.floor(q.n/10)===i).length),[8,6,4,2]);
+      assert.ok(draw.includes(sample[10]));
+    }
+    assert.equal(chooseRound(sample,q=>q,"unseen").length,10);
+    assert.equal(chooseRound(sample,q=>q,"weak").length,20);
+    assert.equal(chooseRound(sample.slice(0,7),q=>q,"adaptive").length,7);
+    assert.equal(chooseRound(sample,()=>undefined,"adaptive").length,20);
   }
-  assert.equal(chooseRound(sample,q=>q,"unseen").length,10);
-  assert.equal(chooseRound(sample,q=>q,"weak").length,20);
-  assert.equal(chooseRound(sample.slice(0,7),q=>q,"adaptive").length,7);
-  assert.equal(chooseRound(sample,()=>undefined,"adaptive").length,20);
   for (const [year, exam] of [["year1","eMC1"], ["year1","eMC2"], ["year1","eMC3"], ["year1","eMC4"], ["year2","eMC1"]]) {
     const id = examPoolId(year, exam);
     const args = { params: Promise.resolve({ id }) };

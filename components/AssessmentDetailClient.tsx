@@ -213,7 +213,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
               <span><AtlasIcon name="bookmark" /></span>
               <div className="assessment-launch-action-copy">
                 <strong>Review</strong>
-                <small>{counts.review ? `${counts.review} markiert` : "Markierte Fragen"}</small>
+                <small>{counts.review ? `${counts.review} fällig, unsicher oder markiert` : "Noch nichts zur Wiederholung"}</small>
               </div>
               <AtlasIcon className="assessment-launch-arrow" name="arrowRight" />
             </Link>

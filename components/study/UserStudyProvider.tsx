@@ -24,12 +24,15 @@ import {
   getCurrentUser,
   updateCurrentUserStudySettings
 } from "@/lib/cloudProgress";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, type CloudUser } from "@/lib/supabaseClient";
 import {
   acknowledgeSemesterAnnouncement,
   getSemesterAnnouncement,
   type SemesterAnnouncement
 } from "@/lib/semesterAnnouncement";
+
+import { APP_VERSION } from "@/lib/appVersion";
+import { dismissRelease, noticeStorageKey, pendingRelease } from "@/lib/releaseNotice";
 
 const SETTINGS_KEY = "atlas:user-study-settings:v1";
 const ONBOARDING_DISMISSED_KEY = "atlas:user-study-onboarding-dismissed:v1";
@@ -50,6 +53,8 @@ type StudyContextValue = {
   semesterPromptOpen: boolean;
   suggestedSemester: StudySemester | null;
   authenticated: boolean;
+  releaseUser: string | null;
+  dismissReleaseNotice: () => void;
   semesterAnnouncement: SemesterAnnouncement | null;
   dismissSemesterAnnouncement: () => void;
   updateSettings: (next: UserStudySettings) => void;
@@ -71,6 +76,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [isAdmin, setIsAdmin] = useState(false);
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
+  const [releaseUser,setReleaseUser] = useState<string|null>(null);
   const [semesterAnnouncement, setSemesterAnnouncement] = useState<SemesterAnnouncement | null>(null);
   const loadGeneration = useRef(0);
 
@@ -86,10 +92,12 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     let userId: string | null = null;
     let admin = false;
     let announcement: SemesterAnnouncement | null = null;
+    let noticeUser: CloudUser | null = null;
     try {
       const user = await getCurrentUser();
       userId = user?.id || null;
       if (user) {
+        noticeUser = user;
         const accountLocal = readLocalSettings(user.id);
         const remote = normalizeStudySettings(
           user.user_metadata?.atlas_study_settings,
@@ -119,6 +127,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setIsAdmin(admin);
     setAuthenticated(!!userId);
     setCurrentUserId(userId);
+    setReleaseUser(noticeUser ? pendingRelease(noticeUser,APP_VERSION) : null);
     setSemesterAnnouncement(announcement);
     setHydrated(true);
 
@@ -185,6 +194,20 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setSemesterPromptOpen(false);
   }, [currentUserId, settings.semester]);
 
+  const dismissReleaseNotice = useCallback(() => {
+    if (releaseUser) dismissRelease(releaseUser);
+    setReleaseUser(null);
+  }, [releaseUser]);
+
+  useEffect(() => {
+    if (!releaseUser) return;
+    function closeOtherTab(event:StorageEvent) {
+      if (releaseUser && event.key===noticeStorageKey(releaseUser) && event.newValue==="1") setReleaseUser(null);
+    }
+    window.addEventListener("storage",closeOtherTab);
+    return () => window.removeEventListener("storage",closeOtherTab);
+  },[releaseUser]);
+
   const dismissSemesterAnnouncement = useCallback(() => {
     if (!semesterAnnouncement) return;
     acknowledgeSemesterAnnouncement(semesterAnnouncement.userId);
@@ -202,6 +225,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    releaseUser,
+    dismissReleaseNotice,
     semesterAnnouncement,
     dismissSemesterAnnouncement,
     updateSettings,
@@ -220,6 +245,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     onboardingOpen,
     profileEditorOpen,
     selectSemester,
+    releaseUser,
+    dismissReleaseNotice,
     semesterAnnouncement,
     semesterPromptOpen,
     settings,

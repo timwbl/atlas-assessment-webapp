@@ -186,6 +186,7 @@ export function DashboardClient() {
         </div>
         <ChristmasGarland />
       </header>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht und heutige Runde →</Link></nav>
 
       {data.error ? <div className="dashboard-alert" role="alert">{data.error}</div> : null}
 

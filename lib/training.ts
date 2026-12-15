@@ -5,11 +5,40 @@ export const confidenceLabels = { guess: "Geraten", unsure: "Unsicher", sure: "S
 export function isWeak(stat?: QuestionStat) {
   return !!stat?.seen && (stat.lastCorrect === false || stat.confidence === "guess" || stat.confidence === "unsure");
 }
+export const stages = ["Ungesehen","Unsicher","In Bearbeitung","Gefestigt","Wieder fällig"] as const;
+export type Stage = typeof stages[number];
+const day = 86400000;
 export function due(stat: QuestionStat, now: number) {
-  return !!stat.lastAnsweredAt && Date.parse(stat.lastAnsweredAt) + 10 * 86400000 <= now;
+  if (!stat.seen) return false;
+  return stat.nextReviewAt ? Date.parse(stat.nextReviewAt) <= now
+    : !!stat.lastAnsweredAt && Date.parse(stat.lastAnsweredAt) + 10 * day <= now;
 }
 function mastered(stat: QuestionStat) {
-  return stat.correct >= 2 && stat.lastCorrect && !isWeak(stat);
+  return (stat.spacedCorrect || 0) >= 2 && stat.lastCorrect && !isWeak(stat);
+}
+export function learningStage(stat?: QuestionStat, now=Date.now()): Stage {
+  if (!stat?.seen) return "Ungesehen";
+  if (isWeak(stat)) return "Unsicher";
+  if (due(stat,now)) return "Wieder fällig";
+  return mastered(stat) ? "Gefestigt" : "In Bearbeitung";
+}
+export function needsReview(stat:QuestionStat|undefined, now=Date.now()) {
+  return !!stat && (stat.markedForReview || stat.priority==="high" || isWeak(stat) || due(stat,now));
+}
+
+// An early correct repetition neither increases the interval nor postpones the due date.
+export function afterAnswer(stat:QuestionStat,correct:boolean,confidence:QuestionStat["confidence"],at:string) {
+  const now = Date.parse(at);
+  const next = (days:number) => new Date(now+days*day).toISOString();
+  if (!correct || confidence==="guess" || confidence==="unsure") {
+    return {spacedCorrect:0, lastCreditAt:undefined, nextReviewAt:next(1)};
+  }
+  const earned = stat.spacedCorrect || 0;
+  if (earned && stat.lastCreditAt && (now-Date.parse(stat.lastCreditAt)<day || !due(stat,now))) {
+    return {spacedCorrect:earned, lastCreditAt:stat.lastCreditAt, nextReviewAt:stat.nextReviewAt};
+  }
+  const delays = [1,3,7,14,30];
+  return {spacedCorrect:earned+1,lastCreditAt:at,nextReviewAt:next(delays[Math.min(earned,delays.length-1)])};
 }
 export function chooseRound<T>(items: T[], lookup: (item:T) => QuestionStat | undefined,
   kind: QuickTrainingType, limit = 20, now = Date.now()) {

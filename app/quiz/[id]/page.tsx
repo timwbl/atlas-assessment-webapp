@@ -6,7 +6,7 @@ export default async function QuizPage({
   searchParams
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ mode?: string; resume?: string; quick?: string; question?: string; limit?: string }>;
+  searchParams: Promise<{ mode?: string; resume?: string; quick?: string; question?: string | string[]; limit?: string }>;
 }) {
   const { id } = await params;
   const { mode, resume, quick, limit, question } = await searchParams;
@@ -21,7 +21,7 @@ export default async function QuizPage({
       id={id}
       limit={parsedLimit}
       mode={parsedMode}
-      single={typeof question === "string" ? question : undefined}
+      selectedIds={Array.isArray(question) ? question.slice(0,20) : question ? [question] : undefined}
       quick={parsedQuick}
       resume={resume === "1"}
     />

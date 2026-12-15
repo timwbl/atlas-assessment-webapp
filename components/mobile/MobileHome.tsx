@@ -42,6 +42,7 @@ export function MobileHome() {
         </div>
         <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>
       </header>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht und heutige Runde →</Link></nav>
 
       {data.loading ? <p role="status" className="mobile-exercise-count">Lernübersicht wird geladen …</p> : data.error ? (
         <p className="mobile-data-error" role="alert">{data.error}</p>

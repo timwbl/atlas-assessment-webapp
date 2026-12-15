@@ -35,7 +35,7 @@ export function DesktopProgress() {
         <h1>Lernfortschritt</h1>
         <p>Bearbeitete Fragen, offene Fehler und markierte Fragen.</p>
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht →</Link><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
 
       <section className="dashboard-progress-panel progress-hero-panel">
         <div className="dashboard-panel-head">

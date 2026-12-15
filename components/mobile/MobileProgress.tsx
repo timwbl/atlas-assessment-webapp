@@ -28,7 +28,7 @@ export function MobileProgress() {
         <h1>Lernfortschritt</h1>
         <p>Kompakt nach Aktivität und offenen Fehlern.</p>
       </header>
-      <nav className="learning-nav"><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
+      <nav className="learning-nav"><Link className="learn-link" href="/progress/exams">Prüfungsübersicht →</Link><Link className="learn-link" href="/progress/journal">Fehlerjournal →</Link></nav>
 
       <section className="mobile-progress-hero">
         <strong>{percent}%</strong>

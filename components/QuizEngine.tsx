@@ -58,7 +58,7 @@ type Props = {
   initialMode: QuizMode;
   resume?: boolean;
   quick?: QuickTrainingType;
-  single?: string;
+  selectedIds?: string[];
   limit?: number;
 };
 
@@ -86,7 +86,7 @@ export function QuizEngine({
   assessment,
   initialMode,
   resume = false,
-  single: requestedSingle,
+  selectedIds,
   quick: requestedQuick = "",
   limit: requestedLimit = 0
 }: Props) {
@@ -95,19 +95,17 @@ export function QuizEngine({
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
     [assessment.id, resume]);
   const quick = resumed?.quickType ?? requestedQuick;
-  const single = resumed?.quickType === "single" ? resumed.questionOrder[0] : requestedSingle;
   const limit = resumed?.quickType
     ? resumed.randomLimit || resumed.questionOrder.length : requestedLimit;
   const initial = useRef<InitialQuizState | null>(null);
   if (!initial.current) {
-    initial.current = createInitialQuizState(assessment, initialMode, resume, quick, limit, single);
+    initial.current = createInitialQuizState(assessment, initialMode, resume, quick, limit, selectedIds);
   }
   const didMount = useRef(false);
   const consecutiveErrors = useRef(0);
   const pendingSession = useRef<{ assessmentId: string; session: ActiveQuizSession } | null>(null);
   const localSaveTimer = useRef<number | null>(null);
   const cloudSyncTimer = useRef<number | null>(null);
-  // Confidence- und asynchrone Analyse-Events bleiben vorbereitet, bis der Quiz-Flow diese Zustände erfasst.
   const {
     setCompanionAssessmentActive,
     setCompanionExamMode,
@@ -139,7 +137,7 @@ export function QuizEngine({
     window.addEventListener("online", retry);
     return () => window.removeEventListener("online", retry);
   }, [syncState]);
-  const indicator = <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
+  const indicator = quick === "single" && !result ? <span className="learn-sync">Speichern beim Abschluss</span> : <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
   const [finishError, setFinishError] = useState("");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [progress, setProgress] = useState(() => getProgress(assessment.id));
@@ -150,7 +148,7 @@ export function QuizEngine({
       return;
     }
 
-    const next = createInitialQuizState(assessment, initialMode, resume, quick, limit, single);
+    const next = createInitialQuizState(assessment, initialMode, resume, quick, limit, selectedIds);
     setMode(next.mode);
     setQuestions(next.questions);
     setIndex(next.index);
@@ -162,7 +160,7 @@ export function QuizEngine({
     setProgress(getProgress(assessment.id));
     setResult(null);
     setFinishError("");
-  }, [assessment, initialMode, limit, quick, resume, resumed, single]);
+  }, [assessment, initialMode, limit, quick, resume, resumed, selectedIds]);
 
   useEffect(() => {
     setCompanionExamMode(mode === "exam" && !result);
@@ -207,12 +205,12 @@ export function QuizEngine({
   }, []);
 
   useEffect(() => {
-    if (result) return;
+    if (result || quick === "single") return;
     const url = new URL(window.location.href);
     if (url.searchParams.get("resume") === "1") return;
     url.searchParams.set("resume", "1");
     window.history.replaceState(window.history.state, "", url);
-  }, [result]);
+  }, [result, quick]);
 
   const sessionOrder = useMemo(() => ({
     questionOrder: questions.map((item) => item.id),
@@ -313,7 +311,7 @@ export function QuizEngine({
 
   const steps = useMemo(() => questions.map((item) =>
     questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
-  const detailHref = mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
+  const detailHref = quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
     ? `/assessment/${assessment.id}?origin=altfragen`
     : `/assessment/${assessment.id}`;
 
@@ -466,7 +464,7 @@ export function QuizEngine({
 
   function restart(nextMode: QuizMode) {
     focusNextQuestion.current = true;
-    const selected = selectQuestions(assessment, nextMode, quick, limit, single);
+    const selected = selectQuestions(assessment, nextMode, quick, limit, selectedIds);
     setMode(nextMode);
     setQuestions(createSessionQuestions(selected));
     setIndex(0);
@@ -754,11 +752,14 @@ function selectQuestions(
   mode: QuizMode,
   quick: QuickTrainingType = "",
   limit = 0,
-  single?: string
+  selectedIds?: string[]
 ): AssessmentQuestion[] {
   let selected: AssessmentQuestion[];
 
-  if (quick === "single") return assessment.questions.filter(item => item.id === single).slice(0,1);
+  if (quick === "single") {
+    const ids = new Set(selectedIds?.slice(0,20));
+    return assessment.questions.filter(item => ids.has(item.id));
+  }
   if (quick === "unseen" || quick === "weak" || quick === "adaptive") {
     const all = getAllProgress();
     const mixed = !!examPool(assessment.id);
@@ -795,7 +796,7 @@ function createInitialQuizState(
   resume: boolean,
   quick: QuickTrainingType,
   limit: number,
-  single?: string
+  selectedIds?: string[]
 ): InitialQuizState {
   const saved = resume ? getProgress(assessment.id).activeSession : undefined;
   if (saved) {
@@ -815,7 +816,7 @@ function createInitialQuizState(
 
   return {
     mode,
-    questions: createSessionQuestions(selectQuestions(assessment, mode, quick, limit, single)),
+    questions: createSessionQuestions(selectQuestions(assessment, mode, quick, limit, selectedIds)),
     index: 0,
     answers: {},
     revealed: {},

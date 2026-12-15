@@ -175,6 +175,9 @@ export type QuestionStat = {
   wrong: number;
   lastCorrect: boolean | null;
   firstCorrect?: boolean;
+  spacedCorrect?: number;
+  nextReviewAt?: string;
+  lastCreditAt?: string;
   markedForReview: boolean;
   priority: "normal" | "high";
   lastAnsweredAt?: string;
@@ -242,7 +245,15 @@ export type QuestionVisit = Pick<StoredQuestionResult, "answer" | "status" | "po
 };
 export type QuestionHistory = Record<string, QuestionVisit[]>;
 
+export type RecentResponse = {
+  questionId: string;
+  attemptId: string;
+  completedAt: string;
+  correct: boolean;
+};
+
 export type AssessmentProgress = {
+  recentResponses?: RecentResponse[];
   questionHistory?: QuestionHistory;
   assessmentId: string;
   attempts: QuizAttempt[];

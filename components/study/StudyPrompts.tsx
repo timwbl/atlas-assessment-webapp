@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { semesterConfig } from "@/lib/studyProgram";
 import { AtlasDialog } from "../ui/AtlasDialog";
+import { ReleaseNotice } from "./ReleaseNotice";
 import { SemesterAnnouncementDialog } from "./SemesterAnnouncementDialog";
 import { StudyProfileSettings } from "./StudyProfileSettings";
 import { useUserStudyContext } from "./UserStudyProvider";
@@ -16,6 +17,8 @@ export function StudyPrompts() {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    releaseUser,
+    dismissReleaseNotice,
     semesterAnnouncement,
     dismissSemesterAnnouncement,
     dismissOnboarding,
@@ -36,6 +39,10 @@ export function StudyPrompts() {
 
   return (
     <>
+      {authenticated && releaseUser && !semesterAnnouncement && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen &&
+        ["/","/progress","/progress/journal","/progress/exams","/assessments","/altfragen","/train","/downloads"].includes(pathname) && (
+        <ReleaseNotice key={releaseUser} onDismiss={dismissReleaseNotice} />
+      )}
       {authenticated && semesterAnnouncement && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen && (
         <SemesterAnnouncementDialog
           key={semesterAnnouncement.userId}
