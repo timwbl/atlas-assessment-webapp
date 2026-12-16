@@ -113,16 +113,9 @@ const SUMMARY_BLOCK_CONFIG: Record<SemesterId, Array<Omit<SummaryBlock, "semeste
       order: index + 1
     })),
     {
-      id: "FS2026-pruefungssimulationen",
-      title: "Prüfungssimulationen",
-      order: 6,
-      assessmentOnly: true,
-      matchTerms: ["prüfungssimulationen", "pruefungssimulationen"]
-    },
-    {
       id: "FS2026-altfragen",
       title: "Altfragen",
-      order: 7,
+      order: 6,
       assessmentOnly: true,
       matchTerms: ["altfragen", "altfrage", "alte fragen"]
     }

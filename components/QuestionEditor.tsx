@@ -211,7 +211,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
         </summary>
         <div className="mt-4 grid gap-3">
           <label>
-            <span className="eyebrow">Core Idea</span>
+            <span className="eyebrow">Grundidee</span>
             <textarea
               className="input mt-2 min-h-20 py-3"
               value={question.structuredExplanation?.coreIdea || ""}
@@ -228,6 +228,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
           </label>
           <div className="grid gap-3">
             <span className="eyebrow">Erklärung pro Antwortoption</span>
+            <p className="text-sm text-[var(--muted)]">Begründe jede Falschantwort und bei Kprim jede Aussage. Die Reihenfolge wird beim Lernen gemischt.</p>
             {question.options.map((option) => (
               <label className="question-option-explanation-editor" key={option.id}>
                 <strong>{option.id}</strong>
@@ -254,9 +255,27 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
               </label>
             ))}
           </div>
+          <div className="grid gap-2">
+            <span className="eyebrow">Fachliteratur</span>
+            {(question.structuredExplanation?.references || []).map((ref,index,refs) =>
+              <div key={index} className="grid gap-2 md:grid-cols-[1fr_1fr_auto]">
+                {(["title","url"] as const).map(field => <input className="input" key={field}
+                  aria-label={field==="url" ? "Quellenlink" : "Quellentitel"}
+                  placeholder={field==="url" ? "https://…" : "Titel und Abschnitt"}
+                  value={ref[field]} onChange={event=>{
+                    const references=refs.map((r,i)=>i===index ? {...r,[field]:event.target.value} : r);
+                    onChange({...question,structuredExplanation:{...structuredExplanation(question),references}});
+                  }}/>)}
+                <button type="button" className="btn-secondary" onClick={()=>onChange({...question,
+                  structuredExplanation:{...structuredExplanation(question),references:refs.filter((_,i)=>i!==index)}})}>Entfernen</button>
+              </div>)}
+            <button type="button" className="btn-secondary justify-self-start" onClick={()=>onChange({...question,
+              structuredExplanation:{...structuredExplanation(question),references:[
+                ...(question.structuredExplanation?.references || []),{title:"",url:""}]}})}>Quelle hinzufügen</button>
+          </div>
           <div className="grid gap-3 md:grid-cols-2">
             <label>
-              <span className="eyebrow">Common Trap</span>
+              <span className="eyebrow">Typische Falle</span>
               <textarea
                 className="input mt-2 min-h-20 py-3"
                 value={question.structuredExplanation?.commonTrap || question.trap}

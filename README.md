@@ -231,3 +231,11 @@ Zugang während des Wartungsmodus. Die Wartungsseite bietet dafür Passwort- und
 Der Server prüft den Account und die aktuelle Mitgliedschaft bei jedem Wartungszugriff;
 entzogene Mitgliedschaften verlieren den Zugang auch mit vorhandenem Cookie. Altfragenrechte
 und E-Mail-Bestätigung bleiben unverändert.
+
+### Redaktion von Fragen
+
+Bei neuen und überarbeiteten Katalogen erhält jede Aufgabe eine belegte Kernbegründung. Jede falsche Option bei Typ A und jede der vier Kprim-Aussagen benötigt eine eigene fachliche Erklärung unter ihrer stabilen Options-ID. Buchstaben im Erklärungstext sind ungeeignet, weil ATLAS die Optionen mischt. Unvollständige Quellen und uneindeutige Schlüssel werden für neue Ausgaben zurückgestellt. Originalstamm und Optionen bleiben wortgetreu. Für abweichende Fassungen wird eine eigene Fragen-ID vergeben.
+
+Vor der Veröffentlichung prüft `node scripts/check-answer-feedback.cjs DATEI.json` die Einzelbegründungen und Quellen. Der Build wendet diese Prüfung auf neue und geänderte Übungskataloge an. Die Prüfsummen in `scripts/legacy-question-files.json` gelten ausschliesslich für den unveränderten Altbestand. Die inhaltliche Freigabe bleibt ein separater Schritt.
+
+Für das erste Studienjahr und die MC1-Erklärungen im zweiten Jahr prüft der geschützte Admin-Import die gemeinsame Ausgabe gegen die unveränderte MC1-Vorlage. Der Abgleich umfasst Fragentyp, Wortlaut, Antwort-IDs, Reihenfolge und Lösungsschlüssel. Geschützte Inhalte gehören weder ins öffentliche Verzeichnis noch ins Repository. Der Integrationstest kann mit zwei lokalen Dateien ausgeführt werden über `node scripts/mc1-altfragen-test.cjs MC1_ORIGINAL.json AUSGABE.json`.

@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import { loadEkpAssessment, saveEkpAssessment, validateEkpCatalog } from "@/lib/serverEkpAltfragen";
 import { summarizeAssessment } from "@/lib/assessmentSummary";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
-import { loadMc1Catalogs, saveMc1Catalogs, validateMc1Catalogs } from "@/lib/serverMc1Altfragen";
+import { loadStudyCatalogs, saveEdition, saveMc1Catalogs, validateMc1Catalogs } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
 const HEADERS = { "Cache-Control": "private, no-store", Vary: "Authorization" };
@@ -21,8 +21,8 @@ export async function GET(request: Request) {
   try {
     const family = new URL(request.url).searchParams.get("family");
     const [catalogs, ...ekp] = await Promise.all([
-      family === "ekp" ? Promise.resolve([]) : loadMc1Catalogs(),
-      ...(family === "mc1" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage").map(({ id }) => loadEkpAssessment(id)))
+      loadStudyCatalogs(family),
+      ...(family === "mc1" || family === "year1" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage").map(({ id }) => loadEkpAssessment(id)))
     ]);
     const assessments = [...catalogs, ...ekp.filter((entry) => entry !== null)].map((assessment) => ({
       file: `${assessment.id}.json`,
@@ -49,6 +49,11 @@ export async function POST(request: Request) {
   let ekp;
   try {
     const raw: unknown = JSON.parse(body);
+    if (raw && typeof raw === "object" && "kind" in raw && raw.kind === "atlas-altfragen-edition-v1") {
+      const result = await saveEdition(raw);
+      if (!result) return error("Es ist bereits eine andere Ausgabe hinterlegt.", 409);
+      return NextResponse.json(result, {headers:HEADERS});
+    }
     if (Array.isArray(raw)) {
       if (Buffer.byteLength(body) > MAX_MC1_IMPORT_BYTES) return error("Die MC1-Importdatei ist zu gross.", 413);
       catalogs = validateMc1Catalogs(raw);

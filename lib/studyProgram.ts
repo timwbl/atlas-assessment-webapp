@@ -290,7 +290,7 @@ export function matchesStudyProfile(
 
   const blockId = blockIdForContent(assessment);
   if (!blockId) {
-    return settings.studyYear === "year1" && settings.semester === "fs" && isExamSimulation(assessment.block);
+    return false;
   }
   return selectedBlockIds(settings).includes(blockId);
 }
@@ -358,8 +358,10 @@ function normalizeLegacyExamId(value: unknown, studyYear: StudyYear | null): Exa
   return isExamId(value) ? value : null;
 }
 
-function isExamSimulation(value: string): boolean {
-  return normalizeText(value).includes("prufungssimulation");
+// Historical attempts remain in the account, but fixed 60-question sets are retired.
+export function retiredSimulationExam(id?: string): ExamId | undefined {
+  if (id === "assessment_pruefungssimulationen_emc3_total_60_v1") return "eMC3";
+  if (id === "assessment_pruefungssimulationen_emc4_total_60_v1") return "eMC4";
 }
 
 function normalizeText(value: string): string {

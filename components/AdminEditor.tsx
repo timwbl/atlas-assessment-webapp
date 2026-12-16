@@ -10,7 +10,7 @@ import { AdminAltfragenCatalogImport } from "./AdminMc1CatalogImport";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { EKP_CATALOGS, EKP_SELF_TEST_ID, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { validateAssessment } from "@/lib/assessmentValidator";
+import { explanationErrors, validateAssessment } from "@/lib/assessmentValidator";
 import { analyzeQuestionQuality } from "@/lib/questionQuality";
 import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
 import {
@@ -119,6 +119,11 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     const result = validateAssessment(draft);
     if (!result.ok) {
       setValidation(result.errors);
+      return;
+    }
+    const missing = result.value.active ? explanationErrors(result.value) : [];
+    if (missing.length) {
+      setValidation(missing);
       return;
     }
     const blob = new Blob([JSON.stringify(result.value, null, 2)], { type: "application/json;charset=utf-8" });

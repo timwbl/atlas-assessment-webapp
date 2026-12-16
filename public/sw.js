@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-mobile-v5-6-1";
+const CACHE_NAME = "atlas-mobile-2026-12-catalogs-1";
 const APP_SHELL = [
   "/manifest.webmanifest",
   "/atlas-logo.svg"

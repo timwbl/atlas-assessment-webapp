@@ -30,6 +30,9 @@ export function QuestionExplanationPanel({
 
   return (
     <section className={`question-explanation-panel ${compact ? "is-compact" : ""}`}>
+      {explanation?.reviewNote && <p className="text-sm leading-relaxed">
+        <strong>Einordnung · </strong>{explanation.reviewNote}
+      </p>}
       {explanation?.coreIdea && (
         <div className="question-core-idea">
           <span>Grundidee</span>
@@ -106,6 +109,9 @@ export function QuestionExplanationPanel({
         </details>
       )}
 
+      {explanation?.sourceNote && <p className="text-xs leading-relaxed text-[var(--muted)]">
+        {explanation.sourceNote}
+      </p>}
       {objective && (
         <details>
           <summary className="atlas-disclosure-summary">

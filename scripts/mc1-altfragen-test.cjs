@@ -56,6 +56,11 @@ function load(file) {
         },
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
+          if (_key !== "hs2026-mc1") {
+            if (ekpStorage.has(_key)) return {modified:false};
+            ekpStorage.set(_key,value);
+            return {modified:true};
+          }
           if (stored) return { modified: false };
           stored = value;
           return { modified: true };
@@ -102,7 +107,7 @@ async function main() {
   for (const [index, exam] of j1Exams.entries()) {
     const number = index + 1;
     const fixture = JSON.parse(fs.readFileSync(
-      path.join(root, "public/assessments", `Altfragen_Block_${number}_ATLAS_Assessment.json`), "utf8"
+      path.join(root, "archive/assessments", `Altfragen_Block_${number}_ATLAS_Assessment.json`), "utf8"
     ));
     const blocks = altfragenCatalogBlocks(fixture);
     assert.deepEqual(blocks, [`block${number}`]);
@@ -137,7 +142,7 @@ async function main() {
     id: catalog.id, block: "Altfragen", title: "Synthetischer Katalog",
     lectureCode: catalog.id, learningObjectives: [{ id: "lo", text: "Testlernziel" }],
     questions: Array.from({ length: catalog.count }, (_, index) => ({
-      id: `${catalog.id}-${index}`, stem: `Frage ${index} aus ${catalog.id}`, type: "A",
+      blockId:catalog.id.includes("mischserie") ? "j2-block"+(index%3+1) : undefined, id: `${catalog.id}-${index}`, stem: `Frage ${index} aus ${catalog.id}`, type: "A",
       learningObjectiveId: "lo", explanation: "Synthetische Begründung",
       options: [{ id: "A", text: "Richtig", correct: true }, { id: "B", text: "Falsch", correct: false }],
     })),
@@ -296,9 +301,9 @@ async function main() {
   assert.equal(catalog.status, 200);
   assert.match(catalog.headers.get("cache-control"), /private, no-store/);
   const { assessments } = await catalog.json();
-  assert.equal(assessments.length, 6);
+  assert.equal(assessments.length, 13);
   assert.ok(assessments.every(({ assessment }) => !("questions" in assessment)));
-  for (const [family, expected] of [["mc1",6], ["ekp",0]]) {
+  for (const [family, expected] of [["mc1",4], ["year1",9], ["ekp",0]]) {
     const filtered = token => new Request(`https://atlas.fixture.invalid?family=${family}`, { headers:request(token).headers });
     assert.equal((await list.GET(filtered("pending"))).status,403);
     const response = await list.GET(filtered("approved"));
@@ -309,7 +314,7 @@ async function main() {
   const authorized = await detail.GET(request("approved"), params);
   assert.equal(authorized.status, 200);
   assert.match(authorized.headers.get("cache-control"), /private, no-store/);
-  assert.equal((await authorized.json()).assessment.questions.length, catalogs[0].questions.length);
+  assert.equal((await authorized.json()).assessment.questions.length, catalogs[0].questions.length+24);
   assert.equal((await detail.GET(request("pending"), params)).status, 403);
   const reportApi = load("app/api/question-reports/route.ts");
   const issue = { assessmentId: catalogs[0].id, questionId: catalogs[0].questions[0].id,
@@ -560,7 +565,7 @@ async function main() {
     if (year === "year2") assert.equal(assessment.questions.length, 185);
     const fromFiles = (await load("lib/serverAssessments.ts").loadAssessmentFiles()).flatMap((file) =>
       file.assessment ? [file.assessment] : []);
-    const sources = [...fromFiles, ...catalogs].filter((a) => catalogMatchesExam(a, year, exam));
+    const sources = [...fromFiles, ...await load("lib/serverMc1Altfragen.ts").loadStudyCatalogs(null)].filter((a) => catalogMatchesExam(a, year, exam));
     assert.ok(assessment.questions.every((q) => sources.some((a) =>
       a.id === q.sourceAssessmentId && a.questions.some((item) => item.id === q.sourceQuestionId))));
     for (let count = 0; count < 50; count++) {
@@ -617,6 +622,103 @@ async function main() {
   assert.equal(row.points, 0.5);
   assert.equal(analyzeAssessmentResults({ learningObjectives: [] }, [row]).weaknesses.length, 0);
   console.log("Quiz, Altfragen, Jahresfilter, Freigaben, 250 Runden, Kontotrennung und Verlauf geprüft.");
+  {
+    const {examFocus}=load("lib/examFocus.ts");
+    const {includeMc1History}=load("lib/progressStore.ts");
+    const {normalizeLoadedAssessmentSummaries}=load("lib/assessmentSummary.ts");
+    const {retiredSimulationExam}=load("lib/studyProgram.ts");
+    const {practiceHref,practiceExamId,practiceScope}=load("lib/practicePool.ts");
+    const now=Date.parse("2026-12-15T12:00:00Z");
+    const sample=(id,block,count)=>({id,block,title:"Block 1",lectureCode:"KV01",questionIds:Array.from({length:count},(_,n)=>id+n)});
+    const responses=(c,n,date=now)=>({questionStats:Object.fromEntries(c.questionIds.map((q,i)=>
+      [q,{seen:9,lastCorrect:i>=n,lastAnsweredAt:new Date(date).toISOString()}]))});
+    const c=sample("basic","Block 1",12), other=sample("other","J2 Block 1",20);
+    const past=sample("altfragen_block_1_hs_v1","Altfragen",8);
+    const hint=(items,progress)=>examFocus(items,progress,"year1","eMC1",now);
+    assert.equal(hint([c],{}),null);
+    assert.equal(hint([other],{other:responses(other,17)}),null);
+    assert.equal(hint([c,c],{basic:responses(c,3)}),null);
+    assert.equal(hint([c],{basic:responses(c,8,now-31*86400000)}),null);
+    assert.equal(hint([{...c,questionIds:Array(20).fill("basic1")}],{basic:responses(c,9)}),null);
+    const focus=hint([c,c],{basic:responses(c,5)});
+    assert.equal(focus.total,12);
+    assert.equal(focus.missed,5);
+    assert.equal(focus.block,"block1");
+    assert.equal(focus.href,practiceHref("block-readiness:block1"));
+    assert.equal(hint([c],{basic:responses(c,0)}),null);
+    const both=hint([c,past],{basic:responses(c,1),[past.id]:responses(past,5)});
+    assert.equal(both.total,20);
+    assert.equal(both.href,"/assessment/"+past.id);
+    assert.equal(hint([c,past],{basic:responses(c,6),[past.id]:responses(past,0)}),null);
+    assert.equal(examFocus([c],{basic:responses(c,8)},"year4","EKP",now),null);
+    for(const n of [3,4]){
+      const id="assessment_pruefungssimulationen_emc"+n+"_total_60_v1";
+      const exam=retiredSimulationExam(id);
+      assert.equal(exam,"eMC"+n);
+      assert.equal(practiceScope(practiceExamId("year1",exam)).exam,exam);
+      assert.deepEqual(normalizeLoadedAssessmentSummaries([{...c,id,questionCount:12}]),[]);
+    }
+    const id="altfragen_j2_mc1_mischserie_a",qid=id+"_a01",dest="altfragen_j2_mc1_block_3";
+    const history={[id]:{assessmentId:id,attempts:[],questionStats:{[qid]:{seen:1,correct:0,wrong:1,lastCorrect:false}},
+      errorTags:{},questionHistory:{[qid]:[{attemptId:"a",status:"incorrect",completedAt:new Date(now).toISOString()}]}}};
+    includeMc1History(history);
+    includeMc1History(history);
+    assert.equal(history[dest].questionStats[qid].seen,1);
+    assert.equal(history[dest].questionHistory[qid].length,1);
+    assert.equal(history[dest].recentResponses.length,1);
+    assert.equal(history[dest].attempts.length,0);
+    assert.equal(history[id].questionHistory[qid].length,1);
+    console.log("Dashboard signal, sample, dates, year, weights, retired exams and legacy progress verified.");
+  }
+  // Optional private fixtures are never checked into the source repository.
+  if(process.argv[2] && process.argv[3]){
+    const api=load("lib/serverMc1Altfragen.ts");
+    const base=api.validateMc1Catalogs(JSON.parse(fs.readFileSync(process.argv[2],"utf8")));
+    const release=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));
+    stored=base;
+    const ids=api.groupMc1Catalogs(base);
+    assert.deepEqual(ids.map(c=>c.questions.length),[65,73,39,8]);
+    assert.equal(new Set(ids.flatMap(c=>c.questions.map(q=>q.id))).size,185);
+    assert.equal(release.digest,api.mc1Digest(base));
+    assert.equal((await list.POST(request("approved",release))).status,403);
+    assert.equal((await list.POST(request("admin",{...release,digest:"wrong"}))).status,400);
+    const bad=structuredClone(release);
+    bad.firstYear[0].questions[0].structuredExplanation.wrongAnswerExplanations={};
+    assert.equal((await list.POST(request("admin",bad))).status,400);
+    const first=await list.POST(request("admin",release));
+    assert.equal(first.status,200,await first.text());
+    const retry=await list.POST(request("admin",release));
+    assert.equal(retry.status,200);
+    const all=await api.loadStudyCatalogs(null);
+    const totals=[];
+    const {explanationErrors}=load("lib/assessmentValidator.ts");
+    const {createSessionQuestions}=load("lib/sessionQuestions.ts");
+    for(const catalog of all){
+      assert.deepEqual(explanationErrors(catalog),[]);
+      assert.equal((await detail.GET(request("pending"),{params:Promise.resolve({id:catalog.id})})).status,403);
+      const read=await detail.GET(request("approved"),{params:Promise.resolve({id:catalog.id})});
+      assert.equal(read.status,200);
+      const item=(await read.json()).assessment;
+      assert.equal(item.questions.length,catalog.questions.length);
+      for(const q of createSessionQuestions(item.questions)){
+        const reasons=q.structuredExplanation.wrongAnswerExplanations;
+        for(const o of q.options) if(!o.correct||q.type==="KPRIM") assert.ok(reasons[o.originalId]);
+      }
+    }
+    for(const year of ["year1","year2"]) for(const exam of year==="year1"?["eMC1","eMC2","eMC3","eMC4"]:["eMC1"]) {
+      const pool=await load("lib/serverExamPool.ts").loadExamPool("altfragen_mix_"+year+"_"+exam);
+      const expected=all.filter(c=>catalogMatchesExam(c,year,exam)).flatMap(c=>c.questions).length;
+      assert.equal(pool.questions.length,expected);
+      totals.push(expected);
+    }
+    const original=new Map(base.flatMap(c=>c.questions.map(q=>[q.id,q])));
+    for(const c of all.slice(0,4))for(const q of c.questions){
+      const {structuredExplanation,...rest}=q;
+      assert.deepEqual(rest,original.get(q.id));
+    }
+    console.log("Private release round-trip, auth, original IDs/options/keys and distractors verified",totals);
+  }
+
 }
 
 main().catch((error) => {

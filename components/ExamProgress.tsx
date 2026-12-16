@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
+import { examFocus, type ExamFocus } from "@/lib/examFocus";
 import { examInsights, READINESS_POINTS, READINESS_SAMPLE, READINESS_WEIGHTS } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
@@ -113,12 +114,21 @@ export function ExamCounts({data}:{data:Insights}) {
 
 type Supplement = { access: boolean; extra: AssessmentSummary[]; error?: boolean };
 
-function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning: MobileLearningData}) {
+function BlockHint({focus,exam}:{focus:ExamFocus;exam:string}) {
+  return <Link href={focus.href} className={styles.blockHint}>
+    <div><strong>{exam} · Block {focus.block.slice(-1)} wiederholen</strong>
+      <span>Bei {focus.missed} von {focus.total} Fragen war deine letzte Antwort falsch. Gezählt werden die letzten 30 Tage.</span>
+    </div>
+    <b>{focus.practice ? "Block trainieren" : "Altfragen üben"} <AtlasIcon name="arrowRight" size={15}/></b>
+  </Link>;
+}
+
+function ExamCards({term, now, learning, hintsOnly=false}: {hintsOnly?:boolean; term: ExamTerm; now: number; learning: MobileLearningData}) {
   const { settings } = useUserStudyContext();
   // Keep the per-exam counts visible while the available sources are resolved.
   const { allAssessments, progress, error, loading } = learning;
   const [supplement, setSupplement] = useState<Supplement | null>(null);
-  const family = term.year === "year4" ? "ekp" : term.year === "year2" && term.semester === "hs" ? "mc1" : undefined;
+  const family = term.year === "year1" ? "year1" : term.year === "year4" ? "ekp" : term.year === "year2" && term.semester === "hs" ? "mc1" : undefined;
   useEffect(() => {
     let version = 0;
     async function refresh() {
@@ -155,16 +165,21 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
     return Array.from(unique.values());
   }, [allAssessments, supplement]);
   const rows = useMemo(()=>profileExams(term,settings).map(exam=>({
-    exam, data:examInsights(catalogs,progress,term.year,exam,now)
-  })),[term,settings,catalogs,progress,now]);
+    exam, data:examInsights(catalogs,progress,term.year,exam,now),
+    focus:(!loading && !error && supplement && !supplement.error)
+      ? examFocus(catalogs,progress,term.year,exam,now) : null
+  })),[term,settings,catalogs,progress,now,loading,error,supplement]);
 
+  if (hintsOnly) return <>{rows.map(({exam,focus})=>focus &&
+    <BlockHint key={exam} exam={examLabel(exam)} focus={focus}/>)}</>;
   if (loading && (!allAssessments.length || term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
   return <>
     {error && <p role="alert">{error}</p>}
     {supplement?.error && <p className={styles.quiet}>Altfragen konnten nicht aktualisiert werden.</p>}
     <div className={styles.comparison}>
-      {rows.map(({exam,data})=>
-        <Link className={styles.examRow} key={exam} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
+      {rows.map(({exam,data,focus})=>
+        <div key={exam}>
+        <Link className={styles.examRow} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
           {data.totals.total>0 && (supplement ? <ExamScore data={data} /> :
             <div className={styles.scoreLoading} aria-hidden="true"/>)}
           <div className={styles.rowCopy}>
@@ -177,7 +192,9 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
           <ReadinessSources data={data}/>
           {!!data.totals.total && <ExamCounts data={data}/>}
           <AtlasIcon name="chevronRight" size={18}/>
-        </Link>)}
+        </Link>
+        {focus && <BlockHint exam={examLabel(exam)} focus={focus}/>}
+        </div>)}
     </div>
     {supplement && rows.some(row=>row.data.totals.total>0) &&
       <ReadinessGuide split={rows.some(row=>row.data.split)} data={rows.length===1 ? rows[0].data : undefined}/>}
@@ -208,6 +225,8 @@ export function ProgressFocus({learning,home=false,wrongCount,markedCount,active
         <div><dt>Markiert</dt><dd>{markedCount}</dd></div>
         <div><dt>Begonnen</dt><dd>{active}</dd></div>
       </dl>}
+    {!showExams && home && hydrated && term && term.exams.length>0 &&
+      <ExamCards key={term.id} term={term} learning={learning} now={now} hintsOnly/>}
     <footer>
       <Link href="/progress/journal"><AtlasIcon name="book" size={17}/> Fehlerjournal</Link>
       {home ? <Link href="/progress">Lernfortschritt <AtlasIcon name="arrowRight" size={16}/></Link> :

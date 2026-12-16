@@ -31,6 +31,8 @@ export type AssessmentSubject =
   | "Sonstiges";
 
 export type StructuredQuestionExplanation = {
+  sourceNote?: string;
+  reviewNote?: string;
   references?: { title: string; url: string }[];
   coreIdea: string;
   correctReasoning: string;

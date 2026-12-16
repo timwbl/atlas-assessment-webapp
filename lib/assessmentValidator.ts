@@ -39,7 +39,7 @@ function stringArray(value: unknown): string[] | undefined {
   return value.map(String).map((item) => item.trim()).filter(Boolean);
 }
 
-function normalizeStructuredExplanation(value: unknown): StructuredQuestionExplanation | undefined {
+export function normalizeStructuredExplanation(value: unknown): StructuredQuestionExplanation | undefined {
   if (!isRecord(value)) return undefined;
   const wrongAnswerExplanations = isRecord(value.wrongAnswerExplanations)
     ? Object.fromEntries(Object.entries(value.wrongAnswerExplanations)
@@ -65,6 +65,8 @@ function normalizeStructuredExplanation(value: unknown): StructuredQuestionExpla
     coreIdea,
     correctReasoning,
     wrongAnswerExplanations,
+    ...(stringValue(value.sourceNote) ? { sourceNote:stringValue(value.sourceNote) } : {}),
+    ...(stringValue(value.reviewNote) ? { reviewNote:stringValue(value.reviewNote) } : {}),
     ...(references.length ? { references } : {}),
     ...(commonTrap ? { commonTrap } : {}),
     ...(highYield ? { highYield } : {})
@@ -308,4 +310,20 @@ function escapeRegExp(value: string): string {
 export function collectAssessmentTags(assessment: Assessment): string[] {
   return [...new Set(assessment.questions.flatMap((question) => question.tags))]
     .sort((a, b) => a.localeCompare(b, "de", { sensitivity: "base" }));
+}
+
+// Publication gate. Legacy imports may still be read for comparison and past results.
+export function explanationErrors(assessment: Assessment): string[] {
+  return assessment.questions.flatMap(q => {
+    const reason = q.structuredExplanation;
+    const missing = q.options.filter(o => (q.type === "KPRIM" || !o.correct)
+      && !reason?.wrongAnswerExplanations[o.id]?.trim());
+    const errors: string[] = [];
+    if (!reason?.correctReasoning?.trim() || !reason.coreIdea?.trim()) errors.push("Kernbegründung fehlt");
+    if (!reason?.references?.length) errors.push("Fachquelle fehlt");
+    if (missing.length) errors.push("Einzelbegründung fehlt für "+missing.map(o=>o.id).join(", "));
+    if (q.options.length < 2 || new Set(q.options.map(o=>o.id)).size !== q.options.length)
+      errors.push("Antwortoptionen sind unvollständig oder doppelt");
+    return errors.length ? [q.id+" · "+errors.join(" · ")] : [];
+  });
 }

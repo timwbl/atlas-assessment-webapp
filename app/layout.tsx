@@ -12,7 +12,7 @@ import "./atlas-design-system.css";
 import "./atlas-interface.css";
 
 export const metadata: Metadata = {
-  title: "ATLAS Study OS",
+  title: "ATLAS",
   description: "Ruhige Lern- und Übungs-App für medizinische Vorlesungen.",
   // Only the public homepage opts in. Signed-out views of study routes share the login form.
   robots: { index: false, follow: false },

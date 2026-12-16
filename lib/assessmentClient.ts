@@ -1,5 +1,7 @@
 "use client";
 
+import { isYearOneCatalog } from "./mc1Altfragen";
+import { retiredSimulationExam } from "./studyProgram";
 import type {
   Assessment,
   AssessmentSummary,
@@ -80,7 +82,7 @@ async function requestAssessmentList(): Promise<LoadedAssessment[]> {
 let localSummaries: Promise<LoadedAssessmentSummary[]> | null = null;
 export function previewAssessmentSummaries() {
   if (warmSummaries.length) return Promise.resolve(warmSummaries);
-  localSummaries ||= readCachedAssessmentSummaries().then(normalizeLoadedAssessmentSummaries).catch(() => []);
+  localSummaries ||= readCachedAssessmentSummaries().then(normalizeLoadedAssessmentSummaries).then(rows => rows.filter(row=>!isYearOneCatalog(row.assessment?.id || ""))).catch(() => []);
   return localSummaries;
 }
 export async function loadAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
@@ -98,7 +100,7 @@ async function requestAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> 
     if (!Array.isArray(payload.assessments)) {
       throw new Error("Assessment-Katalog ist unvollständig.");
     }
-    const assessments = normalizeLoadedAssessmentSummaries(payload.assessments);
+    const assessments = normalizeLoadedAssessmentSummaries(payload.assessments).filter(row=>!isYearOneCatalog(row.assessment?.id || ""));
     if (assessments.length && !assessments.some((item) => item.assessment)) {
       throw new Error("Der Assessment-Katalog enthielt keine gültigen Übersichten.");
     }
@@ -253,7 +255,7 @@ export function prepareEkpSelfTest() {
   });
 }
 
-export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1"): Promise<LoadedAssessmentSummary[]> {
+export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1" | "year1"): Promise<LoadedAssessmentSummary[]> {
   const session = await ensureSession();
   if (!session) return [];
   const response = await fetch("/api/altfragen/kataloge" + (family ? "?family=" + family : ""), {
@@ -354,7 +356,7 @@ function normalizeLoadedAssessments(value: unknown): LoadedAssessment[] {
         ...result.warnings
       ]
     };
-  });
+  }).filter(row => !retiredSimulationExam(row.assessment?.id) && !isYearOneCatalog(row.assessment?.id || ""));
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

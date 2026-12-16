@@ -251,6 +251,9 @@ export function AltfragenLibrary() {
                 </div>
               </div>
             ) : <p className="text-[var(--muted)]">Inhalte folgen.</p>)}
+            <p className="max-w-[85ch] text-[0.8125rem] leading-relaxed text-[var(--muted)]">
+              Altfragen wurden mithilfe von Algorithmen aus studentischen Gedächtnisprotokollen und Probeprüfungen zusammengestellt. ATLAS kann ihre fachliche Richtigkeit nicht garantieren.
+            </p>
             {scope && <div className={`assessment-filters grid gap-3 ${blockOptions.length ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
               <input
                 autoCapitalize="none"
@@ -425,7 +428,7 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
   const blockLabel = altfragenCatalogBlockLabel(assessment);
   const exam = altfragenCatalogExam(assessment);
   const icon = mc1?.blocks.length === 3
-    ? assessment.title.includes("Mischserie") ? "target" : "archive"
+    ? "archive"
     : blocks.length === 1 ? blockIcon(mc1 ? assessment.title : blocks[0]) : "archive";
   const title = cleanAltfragenTitle(assessment.title, blockLabel || "Altfragen");
   const j1Semester = blocks.length === 1 && /^block[1-9]$/.test(blocks[0])
@@ -441,7 +444,7 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
     >
       <CatalogCardHeader
         badge={`${percent}%`}
-        description={mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
+        description={mc1 ? "3. Fachsemester"
           : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
         icon={icon}
         label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}

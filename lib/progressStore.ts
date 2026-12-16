@@ -1,5 +1,6 @@
 "use client";
 
+import { mc1Destination, isLegacyMc1Series } from "./mc1Altfragen";
 import { isMixedRound } from "./practicePool";
 import { answersIn, recentAnswers } from "./examInsights";
 import { afterAnswer, needsReview } from "./training";
@@ -45,6 +46,33 @@ function emptyProgress(assessmentId: string): AssessmentProgress {
   };
 }
 
+// Carry over individual observations without turning an old cross-block round
+// into three completed rounds. Keep original results untouched for past reviews.
+export function includeMc1History(all:Record<string,AssessmentProgress>) {
+  for (const [oldId,source] of Object.entries(all)) {
+    if(!isLegacyMc1Series(oldId)) continue;
+    const split = new Map<string,AssessmentProgress>();
+    const history=mergeQuestionHistory(source.questionHistory,...source.attempts.map(historyFromAttempt));
+    const responses=recentAnswers(source.recentResponses,answersIn(history));
+    for(const id of new Set([...Object.keys(source.questionStats),...Object.keys(history),...responses.map(r=>r.questionId)])) {
+      const target = mc1Destination(id);
+      if(!target || !id.startsWith(oldId+"_")) continue;
+      const slice=split.get(target) || emptyProgress(target);
+      split.set(target,slice);
+      if(source.questionStats[id]) slice.questionStats[id]=source.questionStats[id];
+      if(history[id]) (slice.questionHistory ||= {})[id]=history[id];
+      slice.recentResponses=responses.filter(r=>mc1Destination(r.questionId)===target);
+    }
+    for(const [id,slice] of split) {
+      const current=all[id] || emptyProgress(id);
+      const merged=mergeProgress(current,slice);
+      all[id]={...current,questionStats:merged.questionStats,questionHistory:merged.questionHistory,
+        recentResponses:recentAnswers(current.recentResponses,slice.recentResponses)};
+    }
+  }
+  return all;
+}
+
 function readAll(): Record<string, AssessmentProgress> {
   if (typeof window === "undefined") return {};
   ensureStorageListener();
@@ -68,7 +96,7 @@ function readAll(): Record<string, AssessmentProgress> {
       Object.assign(memoryProgress, scoped);
     } catch { /* Other assessments remain available if the personal cache is corrupt. */ }
   }
-  return memoryProgress;
+  return includeMc1History(memoryProgress);
 }
 
 // A revision belongs to one signed-in account and one confirmed snapshot.
@@ -149,6 +177,7 @@ export function saveProgress(progress: AssessmentProgress): void {
 export function saveProgressBatch(items: AssessmentProgress[], source: "local" | "cloud" = "local") {
   const next = { ...readAll() };
   for (const item of items) next[item.assessmentId] = item;
+  if (items.some(item=>isLegacyMc1Series(item.assessmentId))) includeMc1History(next);
   writeAll(next, source === "local" ? items.map(({ assessmentId }) => assessmentId) : undefined);
 }
 

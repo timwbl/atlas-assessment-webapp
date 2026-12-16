@@ -6,7 +6,7 @@ import { loadServerAssessmentById } from "@/lib/serverAssessments";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
-import { mc1Catalog } from "@/lib/mc1Altfragen";
+import { isYearOneCatalog, mc1Catalog } from "@/lib/mc1Altfragen";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { reportReasons, type QuestionReport } from "@/lib/questionReports";
 
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     return response({ error: "Bitte prüfe deine Angaben." }, 400);
   try {
     const ekp = ekpCatalog(assessmentId);
-    const mc1 = mc1Catalog(assessmentId);
+    const mc1 = mc1Catalog(assessmentId) || isYearOneCatalog(assessmentId);
     const protectedContent = !!(ekp || mc1) && !isEkpSelfTest(assessmentId);
     if (protectedContent && !await canAccessAltfragen(auth)) return response({}, 403);
     const assessment = ekp ? await loadEkpAssessment(assessmentId)

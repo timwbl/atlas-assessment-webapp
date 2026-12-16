@@ -1,3 +1,4 @@
+import { retiredSimulationExam } from "./studyProgram";
 import { normalizeAssessmentSubject } from "./assessmentCatalog";
 import { validateAssessment } from "./assessmentValidator";
 import type { Assessment, AssessmentSummary, LoadedAssessmentSummary } from "./types";
@@ -79,7 +80,7 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
       errors: [],
       warnings
     };
-  });
+  }).filter(row => !retiredSimulationExam(row.assessment?.id));
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {

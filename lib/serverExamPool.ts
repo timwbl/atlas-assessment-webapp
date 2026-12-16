@@ -1,7 +1,7 @@
 import "server-only";
 import { catalogMatchesExam, examPool } from "./altfragenCatalog";
 import { loadAssessmentFiles } from "./serverAssessments";
-import { loadMc1Catalogs } from "./serverMc1Altfragen";
+import { loadMc1Catalogs, loadYearOneCatalogs } from "./serverMc1Altfragen";
 import { examLabel, isAltfragenValue, isThreeDContent, STUDY_PROGRAM_CONFIG } from "./studyProgram";
 import type { Assessment } from "./types";
 
@@ -12,7 +12,7 @@ export async function loadExamPool(id: string): Promise<Assessment | null> {
   const { year, exam } = pool;
   const [files, protectedCatalogs] = await Promise.all([
     loadAssessmentFiles(),
-    year === "year2" && exam === "eMC1" ? loadMc1Catalogs() : []
+    year === "year1" ? loadYearOneCatalogs() : year === "year2" && exam === "eMC1" ? loadMc1Catalogs() : []
   ]);
   const sources = [...files.flatMap(({ assessment }) => assessment ? [assessment] : []), ...protectedCatalogs]
     .filter((item) => item.active !== false && isAltfragenValue(item.block) && !isThreeDContent(item)
@@ -28,7 +28,8 @@ export async function loadExamPool(id: string): Promise<Assessment | null> {
     seen.add(identity);
     return [{
       ...question,
-      id: `${source.id}:${question.id}`,
+      // Keep composite IDs of previously answered mixed rounds stable.
+      id: `${question.id.match(/^(altfragen_j2_mc1_mischserie_[ab])_/)?.[1] || source.id}:${question.id}`,
       learningObjectiveId: `${source.id}:${question.learningObjectiveId}`,
       sourceAssessmentId: source.id,
       sourceQuestionId: question.id

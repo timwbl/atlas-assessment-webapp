@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { ResponsiveLearningRoute } from "@/components/responsive/ResponsiveLearningRoute";
 import { HOME_SUMMARY, HOME_URL } from "@/lib/publicHome";
 
-const title = "ATLAS – MC-Fragen für das Medizinstudium in Bern";
+const title = "ATLAS";
 
 export const metadata: Metadata = {
   title,

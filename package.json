@@ -1,13 +1,14 @@
 {
   "name": "atlas-assessment-webapp",
-  "version": "5.7.3",
+  "version": "5.1.0",
   "private": true,
   "engines": {
     "node": ">=20 <23"
   },
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/check-answer-feedback.cjs && next build",
+    "feedback:test": "node scripts/check-answer-feedback.cjs && node scripts/mc1-altfragen-test.cjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

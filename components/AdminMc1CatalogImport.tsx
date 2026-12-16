@@ -44,7 +44,7 @@ export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => 
   return (
     <section className="card admin-panel mb-4" aria-label="Altfragen importieren">
       <h2>Altfragen importieren</h2>
-      <p>Eine EKP-Datei ersetzt den bisherigen Stand des Katalogs. Aktive Selbsttestfragen erscheinen unter «Übungen» für alle angemeldeten Konten. Altprüfungsfragen und MC1 bleiben freigabepflichtig.</p>
+      <p>Die gemeinsame Ausgabe für das 1. Studienjahr und MC1 im 3. Fachsemester wird vor dem Speichern auf vollständige Einzelbegründungen geprüft. Eine EKP-Datei ersetzt den bisherigen Stand des Katalogs. Aktive Selbsttestfragen erscheinen unter «Übungen» für alle angemeldeten Konten. Altprüfungsfragen und MC1 bleiben freigabepflichtig.</p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label>
           <span className="eyebrow">Katalogdatei</span>

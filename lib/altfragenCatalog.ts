@@ -1,6 +1,6 @@
 import { EKP_CATALOG, ekpCatalog } from "./ekpAltfragen";
 import { blockColor } from "./blockColors";
-import { mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
+import { isYearOneCatalog, mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
 import { examForBlock, examsForSemester, type StudyYear, type ExamId } from "./studyProgram";
 import type { AssessmentSummary } from "./types";
 
@@ -20,7 +20,7 @@ function legacyBlock(value: string): string | null {
 }
 
 export function isProtectedAltfragenCatalog(id: string): boolean {
-  return !!ekpCatalog(id) || !!mc1Catalog(id) || !!examPool(id);
+  return isYearOneCatalog(id) || !!ekpCatalog(id) || !!mc1Catalog(id) || !!examPool(id);
 }
 
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {

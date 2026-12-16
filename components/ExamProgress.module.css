@@ -152,3 +152,14 @@
   .examRow { padding:.75rem .55rem; }
   .practice dt,.counts dt { font-size:.745rem; }
 }
+
+.blockHint {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap;
+  gap:.55rem 1rem; padding:.85rem 1rem; margin-top:.45rem; border-radius:14px;
+  text-decoration:none; background:var(--atlas-blue-soft); color:inherit;
+}
+.blockHint div { flex:1 1 16rem; min-width:0; }
+.blockHint strong { font-size:.96rem; font-weight:660; }
+.blockHint span { display:block; margin-top:.25rem; font-size:.855rem; line-height:1.45; color:var(--atlas-secondary-text); }
+.blockHint b { display:inline-flex; align-items:center; gap:.35rem; font-size:.88rem; font-weight:600; color:var(--atlas-active-text); }
+.blockHint:hover b { text-decoration:underline; text-underline-offset:.18em; }

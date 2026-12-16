@@ -830,10 +830,11 @@ function createInitialQuizState(
   const saved = resume ? getProgress(assessment.id).activeSession : undefined;
   if (saved) {
     const restoredQuestions = restoreSessionQuestions(assessment.questions, saved.questionOrder, saved.optionOrder);
+    if (!restoredQuestions.length) return createInitialQuizState(assessment, mode, false, quick, limit, selectedIds);
     return {
       mode: saved.mode,
       questions: restoredQuestions,
-      index: Math.min(saved.currentQuestionIndex, Math.max(0, restoredQuestions.length - 1)),
+      index: Math.max(0, restoredQuestions.findIndex(q => q.id === saved.questionOrder[saved.currentQuestionIndex])),
       answers: saved.answers,
       revealed: saved.revealedQuestionIds.reduce<Record<string, boolean>>((acc, id) => {
         acc[id] = true;

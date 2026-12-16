@@ -7,7 +7,7 @@ import { ekpCatalog } from "./ekpAltfragen";
 import { loadEkpAssessment } from "./serverEkpAltfragen";
 import { examPool } from "./altfragenCatalog";
 import { loadExamPool } from "./serverExamPool";
-import { mc1Catalog } from "./mc1Altfragen";
+import { isYearOneCatalog, mc1Catalog } from "./mc1Altfragen";
 import type { QuizAttempt, StoredQuestionResult, UserAnswer } from "./types";
 
 type ExportKind = "questions" | "solutions";
@@ -101,7 +101,7 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
 function loadExportAssessment(id: string, includeDraft: boolean) {
   if (examPool(id)) return loadExamPool(id);
   if (ekpCatalog(id)) return loadEkpAssessment(id, includeDraft);
-  return mc1Catalog(id) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
+  return (mc1Catalog(id) || isYearOneCatalog(id)) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
 }
 
 function parseAttempt(raw: unknown, assessmentId: string): QuizAttempt | null {

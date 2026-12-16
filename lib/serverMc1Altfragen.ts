@@ -1,4 +1,10 @@
 import "server-only";
+import { createHash } from "node:crypto";
+import { promises as fs } from "node:fs";
+import path from "node:path";
+import { isLegacyMc1Series, isYearOneCatalog, yearOneCatalogIds, mc1Destination } from "./mc1Altfragen";
+import { explanationErrors, normalizeStructuredExplanation } from "./assessmentValidator";
+import type { StructuredQuestionExplanation } from "./types";
 import { getStore } from "@netlify/blobs";
 import { validateAssessment } from "./assessmentValidator";
 import { MC1_CATALOGS, mc1Catalog } from "./mc1Altfragen";
@@ -39,12 +45,117 @@ export function validateMc1Catalogs(raw: unknown): Assessment[] {
   return MC1_CATALOGS.map(({ id }) => byId.get(id)!);
 }
 
-export async function loadMc1Catalogs(): Promise<Assessment[]> {
-  const data = await store().get(KEY, { type: "json" });
-  return data === null ? [] : validateMc1Catalogs(data);
+const EDITION_KEY = "altfragen-edition-2026-12-v1";
+type Edition = { firstYear: Assessment[]; mc1: Record<string,StructuredQuestionExplanation>; digest:string };
+
+export function mc1Digest(catalogs:Assessment[]) {
+  const input = catalogs.flatMap(c => c.questions.map(q =>
+    [c.id,q.id,q.type,q.stem,q.options.map(o=>[o.id,o.text,o.correct])]));
+  return createHash("sha256").update(JSON.stringify(input)).digest("hex");
+}
+
+// The full original is immutable. A separately validated edition adds explanations
+// to exactly the questions they were written for and supplies the SJ1 selection.
+export function validateEdition(raw:unknown, base:Assessment[]): Edition {
+  if (!raw || typeof raw!=="object" || !("firstYear" in raw) || !Array.isArray(raw.firstYear)
+    || !("mc1" in raw) || !raw.mc1 || typeof raw.mc1!=="object"
+    || !("digest" in raw) || raw.digest!==mc1Digest(base) || base.length!==6)
+    throw new Error("Die Referenz passt nicht zum aktuellen MC1-Original.");
+  const seen=new Set<string>();
+  const firstYear=raw.firstYear.map((item,index)=>{
+    const result=validateAssessment(item);
+    if(!result.ok) throw new Error(result.errors.slice(0,3).join(" "));
+    const catalog=result.value;
+    if(!catalog.active || catalog.id!==yearOneCatalogIds[index] || catalog.block!=="Altfragen"
+      || catalog.title!=="Altfragen Block "+(index+1)) throw new Error("Ungültiger Katalog im ersten Studienjahr.");
+    for(const q of catalog.questions) {
+      if(seen.has(q.id) || !q.id.startsWith("b"+(index+1)+"_") || q.reviewStatus!=="reviewed")
+        throw new Error("Kennung oder Prüfung fehlt für "+q.id);
+      seen.add(q.id);
+    }
+    return catalog;
+  });
+  if(firstYear.length!==9) throw new Error("Alle neun Blöcke des ersten Studienjahres sind erforderlich.");
+  const answers=raw.mc1 as Record<string,unknown>;
+  const mc1:Edition["mc1"]={};
+  for (const q of base.flatMap(c=>c.questions)) {
+    const solution=normalizeStructuredExplanation(answers[q.id]);
+    if(!solution) throw new Error("Fehlende Begründung für "+q.id);
+    mc1[q.id]=solution;
+  }
+  if(Object.keys(answers).length!==Object.keys(mc1).length) throw new Error("Unbekannte Frage in MC1.");
+  const errors=[...firstYear,...groupMc1Catalogs(base,mc1)].flatMap(explanationErrors);
+  if(errors.length) throw new Error(errors.slice(0,4).join(" "));
+  return {firstYear,mc1,digest:raw.digest};
+}
+
+export function groupMc1Catalogs(base:Assessment[], solutions?:Edition["mc1"]) {
+  const assigned=base.filter(c=>!isLegacyMc1Series(c.id)).map(c=>({...c,questions:[...c.questions]}));
+  for(const source of base.filter(c=>isLegacyMc1Series(c.id))) {
+    for(const q of source.questions) {
+      const destination=mc1Destination(q.id);
+      const block=q.blockId || (destination && mc1Catalog(destination)?.blocks[0]);
+      const target=assigned.find(c=>mc1Catalog(c.id)?.blocks.length===1 &&
+        mc1Catalog(c.id)?.blocks[0]===block);
+      if(!target || (destination && destination!==target.id) ||
+        !target.learningObjectives.some(o=>o.id===q.learningObjectiveId)) {
+        throw new Error("Blockzuordnung fehlt für "+q.id);
+      }
+      target.questions.push(q);
+    }
+  }
+  if(solutions) for(const c of assigned) {
+    c.questions=c.questions.map(q=>({...q,structuredExplanation:solutions[q.id]}));
+  }
+  return assigned;
+}
+
+async function originalMc1() {
+  const data=await store().get(KEY,{type:"json"});
+  return data===null ? [] : validateMc1Catalogs(data);
+}
+async function readEdition() {
+  return await store().get(EDITION_KEY,{type:"json"}) as Edition|null;
+}
+
+export async function saveEdition(raw:unknown) {
+  const edition=validateEdition(raw,await originalMc1());
+  const result=await store().setJSON(EDITION_KEY,edition,{onlyIfNew:true});
+  const saved=await readEdition();
+  if(!saved || JSON.stringify(saved)!==JSON.stringify(edition)) return null;
+  return {catalogCount:edition.firstYear.length+4,
+    questionCount:edition.firstYear.reduce((n,c)=>n+c.questions.length,0)+Object.keys(edition.mc1).length,
+    imported:result.modified};
+}
+
+export async function loadMc1Catalogs(edition=readEdition()): Promise<Assessment[]> {
+  const [base,extra]=await Promise.all([originalMc1(),edition]);
+  return groupMc1Catalogs(base,extra?.digest===mc1Digest(base) ? extra.mc1 : undefined);
+}
+
+export async function loadYearOneCatalogs(edition=readEdition()): Promise<Assessment[]> {
+  const saved=await edition;
+  if(saved) return saved.firstYear;
+  // During the initial rollout keep the existing catalogue behind the same permission.
+  return Promise.all(yearOneCatalogIds.map(async (_,i)=>{
+    const file=path.join(process.cwd(),"archive","assessments",`Altfragen_Block_${i+1}_ATLAS_Assessment.json`);
+    const result=validateAssessment(JSON.parse(await fs.readFile(file,"utf8")));
+    if(!result.ok) throw new Error("Das Archiv ist unvollständig.");
+    return result.value;
+  }));
+}
+export async function loadStudyCatalogs(family:string|null) {
+  if(family==="ekp") return [];
+  const edition=readEdition();
+  const [yearOne,mc1]=await Promise.all([
+    family==="mc1" ? [] : loadYearOneCatalogs(edition),
+    family==="year1" ? [] : loadMc1Catalogs(edition)
+  ]);
+  return [...mc1,...yearOne];
 }
 
 export async function loadMc1Assessment(id: string): Promise<Assessment | null> {
+  if (isYearOneCatalog(id)) return (await loadYearOneCatalogs()).find(c=>c.id===id) || null;
   if (!mc1Catalog(id)) return null;
   return (await loadMc1Catalogs()).find((assessment) => assessment.id === id) || null;
 }
