@@ -113,6 +113,7 @@ export type AssessmentSummary = {
   sourceSummary: string;
   questionCount: number;
   questionIds: string[];
+  reviewQuestionIds?: string[];
   tags: string[];
   active?: boolean;
 };

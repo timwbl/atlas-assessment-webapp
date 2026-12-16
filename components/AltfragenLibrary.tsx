@@ -71,19 +71,30 @@ export function AltfragenLibrary() {
     }
   }, []);
 
+  const family = year === "year1" ? "year1" : year === "year2" ? "mc1" : year === "year4" ? "ekp" : null;
+  const [loadedFamily, setLoadedFamily] = useState("");
+  const [catalogError, setCatalogError] = useState("");
+  const [retry, setRetry] = useState(0);
   useEffect(() => {
-    if (!access) {
-      setProtectedCatalogs([]);
-      return;
-    }
+    setLoadedFamily("");
+    setCatalogError("");
+    setProtectedCatalogs([]);
+    if (!access || !family) return;
     let active = true;
-    void loadProtectedAltfragenSummaries()
-      .then((items) => { if (active) setProtectedCatalogs(items); })
+    // A missing catalogue in another year must never hide this year's questions.
+    void loadProtectedAltfragenSummaries(family)
+      .then(items => {
+        if (!active) return;
+        if (!items.some(item => item.assessment))
+          throw new Error("Die Altfragen konnten nicht abgerufen werden. Bitte prüfe deine Anmeldung.");
+        setProtectedCatalogs(items);
+        setLoadedFamily(family);
+      })
       .catch((cause: unknown) => {
-        if (active) setError(cause instanceof Error ? cause.message : "Die geschützten Kataloge konnten nicht geladen werden.");
+        if (active) setCatalogError(cause instanceof Error ? cause.message : "Die geschützten Kataloge konnten nicht geladen werden.");
       });
     return () => { active = false; };
-  }, [access]);
+  }, [access, family, retry]);
 
   useEffect(() => {
     void loadAssessmentSummaries()
@@ -285,7 +296,14 @@ export function AltfragenLibrary() {
 
           {error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
 
-          {year && scope && <section className="mt-6">
+          {year && scope && loadedFamily !== family && (
+            <div className="card mt-6 p-5" role="status">
+              {catalogError ? <><p>{catalogError}</p>
+                <button type="button" className="btn-secondary mt-3" onClick={() => setRetry(r=>r+1)}>Erneut laden</button>
+              </> : <p>Altfragen werden geladen …</p>}
+            </div>
+          )}
+          {year && scope && loadedFamily === family && <section className="mt-6">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="eyebrow">{STUDY_YEARS.find(({ id }) => id === year)?.label}</p>

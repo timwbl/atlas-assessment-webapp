@@ -34,7 +34,6 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
-    "/api/**": ["./archive/assessments/Altfragen_Block_*.json"],
     "/api/assessments/[id]/export/questions-pdf": [
       "./assets/fonts/**/*",
       "./node_modules/pdfkit/js/data/**/*"

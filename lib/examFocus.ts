@@ -38,7 +38,8 @@ export function examFocus(catalogs:AssessmentSummary[], all:Record<string,Assess
     const sample=past ? row.past : row.practice;
     for(const id of new Set(c.questionIds)) {
       const stat=stats[id];
-      if(!stat?.seen || typeof stat.lastCorrect!=="boolean" || !stat.lastAnsweredAt || ambiguous.has(id)) continue;
+      if(!stat?.seen || typeof stat.lastCorrect!=="boolean" || !stat.lastAnsweredAt || ambiguous.has(id)
+        || c.reviewQuestionIds?.includes(id)) continue;
       const age=now-Date.parse(stat.lastAnsweredAt);
       if(!Number.isFinite(age) || age<0 || age>30*DAY) continue;
       sample.total++;

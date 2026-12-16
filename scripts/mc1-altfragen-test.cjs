@@ -68,6 +68,7 @@ function load(file) {
       }),
     };
     if (name.startsWith("@/")) return load(name.slice(2) + ".ts");
+    if (name.endsWith(".json")) return require(path.resolve(path.dirname(filename), name));
     if (name.startsWith(".")) return load(path.resolve(path.dirname(filename), name + ".ts"));
     return require(name);
   };
@@ -684,6 +685,14 @@ async function main() {
     const base=api.validateMc1Catalogs(JSON.parse(fs.readFileSync(process.argv[2],"utf8")));
     const release=JSON.parse(fs.readFileSync(process.argv[3],"utf8"));
     stored=base;
+    for(const [family,counts] of [["year1",[47,10,33,48,20,34,19,30,43]],["mc1",[65,73,39,8]]]){
+      const input=request("approved");
+      const response=await list.GET(new Request(input.url+"?family="+family,{headers:input.headers}));
+      assert.equal(response.status,200);
+      const {normalizeLoadedAssessmentSummaries}=load("lib/assessmentSummary.ts");
+      const rows=normalizeLoadedAssessmentSummaries((await response.json()).assessments);
+      assert.deepEqual(rows.map(r=>r.assessment?.questionCount),counts);
+    }
     const ids=api.groupMc1Catalogs(base);
     assert.deepEqual(ids.map(c=>c.questions.length),[65,73,39,8]);
     assert.equal(new Set(ids.flatMap(c=>c.questions.map(q=>q.id))).size,185);

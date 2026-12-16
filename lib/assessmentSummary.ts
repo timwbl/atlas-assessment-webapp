@@ -4,7 +4,9 @@ import { validateAssessment } from "./assessmentValidator";
 import type { Assessment, AssessmentSummary, LoadedAssessmentSummary } from "./types";
 
 export function summarizeAssessment(assessment: Assessment): AssessmentSummary {
+  const reviewQuestionIds = assessment.questions.filter(q => q.structuredExplanation?.reviewNote).map(q => q.id);
   return {
+    ...(reviewQuestionIds.length ? {reviewQuestionIds} : {}),
     id: assessment.id,
     lectureCode: assessment.lectureCode,
     title: assessment.title,
@@ -74,6 +76,7 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
         sourceSummary,
         questionCount,
         questionIds,
+        ...(Array.isArray(raw.reviewQuestionIds) ? {reviewQuestionIds: stringList(raw.reviewQuestionIds)} : {}),
         tags: stringList(raw.tags),
         active: true
       },

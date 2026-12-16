@@ -1,7 +1,14 @@
 import "server-only";
 import { createHash } from "node:crypto";
-import { promises as fs } from "node:fs";
-import path from "node:path";
+import block1 from "../archive/assessments/Altfragen_Block_1_ATLAS_Assessment.json";
+import block2 from "../archive/assessments/Altfragen_Block_2_ATLAS_Assessment.json";
+import block3 from "../archive/assessments/Altfragen_Block_3_ATLAS_Assessment.json";
+import block4 from "../archive/assessments/Altfragen_Block_4_ATLAS_Assessment.json";
+import block5 from "../archive/assessments/Altfragen_Block_5_ATLAS_Assessment.json";
+import block6 from "../archive/assessments/Altfragen_Block_6_ATLAS_Assessment.json";
+import block7 from "../archive/assessments/Altfragen_Block_7_ATLAS_Assessment.json";
+import block8 from "../archive/assessments/Altfragen_Block_8_ATLAS_Assessment.json";
+import block9 from "../archive/assessments/Altfragen_Block_9_ATLAS_Assessment.json";
 import { isLegacyMc1Series, isYearOneCatalog, yearOneCatalogIds, mc1Destination } from "./mc1Altfragen";
 import { explanationErrors, normalizeStructuredExplanation } from "./assessmentValidator";
 import type { StructuredQuestionExplanation } from "./types";
@@ -136,13 +143,13 @@ export async function loadMc1Catalogs(edition=readEdition()): Promise<Assessment
 export async function loadYearOneCatalogs(edition=readEdition()): Promise<Assessment[]> {
   const saved=await edition;
   if(saved) return saved.firstYear;
-  // During the initial rollout keep the existing catalogue behind the same permission.
-  return Promise.all(yearOneCatalogIds.map(async (_,i)=>{
-    const file=path.join(process.cwd(),"archive","assessments",`Altfragen_Block_${i+1}_ATLAS_Assessment.json`);
-    const result=validateAssessment(JSON.parse(await fs.readFile(file,"utf8")));
-    if(!result.ok) throw new Error("Das Archiv ist unvollständig.");
+  // Bundle the historical fallback server-side. A deployed function need not
+  // have the checkout's directory tree or run with the checkout as its cwd.
+  return [block1,block2,block3,block4,block5,block6,block7,block8,block9].map((item,i)=>{
+    const result=validateAssessment(item);
+    if(!result.ok || result.value.id!==yearOneCatalogIds[i]) throw new Error("Das Archiv ist unvollständig.");
     return result.value;
-  }));
+  });
 }
 export async function loadStudyCatalogs(family:string|null) {
   if(family==="ekp") return [];
