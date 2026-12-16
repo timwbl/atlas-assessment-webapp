@@ -2,6 +2,7 @@
 
 import { ReportQuestion } from "./QuestionReports";
 import { AtlasIcon } from "./AtlasIcon";
+import { isMixedRound, practiceScope, practiceHref } from "@/lib/practicePool";
 import { examPool, examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { EkpHistory } from "./EkpHistory";
@@ -34,6 +35,7 @@ type Props = {
   attempt: QuizAttempt;
   onRepeatWrong: () => void;
   daily?: boolean;
+  practiceSummary?: React.ReactNode;
   onRestart: () => void;
 };
 
@@ -43,7 +45,7 @@ type ReviewFilter = ReviewStatus | "all" | "practice";
 const states = Object.keys(statusNames) as ReviewStatus[];
 const pageSize = 20;
 
-export function ResultsPage({ daily, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ daily, practiceSummary, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -70,6 +72,7 @@ export function ResultsPage({ daily, saveWarning, syncIndicator, history, random
   const analysis = attempt.analysis;
   const altfragen = isAltfragenBlock(assessment.block);
   const pool = examPool(assessment.id);
+  const practice = practiceScope(assessment.id);
   const mode = attempt.mode === "exam" ? "Prüfung" : attempt.mode === "review" ? "Wiederholung" : "Training";
   function selectFilter(value: ReviewFilter) {
     setFilter(value);
@@ -117,14 +120,15 @@ export function ResultsPage({ daily, saveWarning, syncIndicator, history, random
             </button>
           )}
           {daily ? <Link className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
-            {random ? "Neue Zufallsrunde" : "Erneut starten"}
+            {practice ? "Neue Runde" : random ? "Neue Zufallsrunde" : "Erneut starten"}
           </button>}
-          <Link className="btn-secondary" href={altfragen ? examSelection(assessment) : "/assessments"}>
-            {altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
+          <Link className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : "/assessments"}>
+            {practice ? "Zur Readiness" : altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
           </Link>
         </div>
       </header>
 
+      {practiceSummary}
       {analysis && (analysis.weaknesses.length > 0 || analysis.errorPatterns.length > 0) && (
         <details className="card result-more mt-4">
           <summary className="atlas-disclosure-summary">
@@ -181,8 +185,8 @@ export function ResultsPage({ daily, saveWarning, syncIndicator, history, random
           </nav>
         )}
       </section>
-      {!daily && <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>}
-      {!daily && !pool && <AssessmentReviewPrompt assessment={assessment} />}
+      {!daily && !practice && <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>}
+      {!daily && !pool && !practice && <AssessmentReviewPrompt assessment={assessment} />}
     </main>
   );
 }
@@ -218,8 +222,8 @@ function ReviewQuestion({ visits, assessment, number, row, status }: {
               ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
               : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
-          <div className="px-5"><ReportQuestion assessmentId={(assessment.id.startsWith("atlas_day_") || examPool(assessment.id)) ? question.sourceAssessmentId! : assessment.id}
-            questionId={(assessment.id.startsWith("atlas_day_") || examPool(assessment.id)) ? question.sourceQuestionId! : question.id} /></div>
+          <div className="px-5"><ReportQuestion assessmentId={isMixedRound(assessment.id) ? question.sourceAssessmentId! : assessment.id}
+            questionId={isMixedRound(assessment.id) ? question.sourceQuestionId! : question.id} /></div>
           <EkpHistory question={question} visits={visits} />
           <QuestionExplanationPanel answer={row.answer}
             objective={assessment.learningObjectives.find((item) => item.id === question.learningObjectiveId)?.text}

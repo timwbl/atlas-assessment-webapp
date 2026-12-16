@@ -1,6 +1,7 @@
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { NextResponse } from "next/server";
-import { loadServerAssessmentById } from "@/lib/serverAssessments";
+import { buildPracticeRound, practiceScope } from "@/lib/practicePool";
+import { loadAssessmentFiles, loadServerAssessmentById } from "@/lib/serverAssessments";
 import { loadExamPool } from "@/lib/serverExamPool";
 import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { ekpCatalog } from "@/lib/ekpAltfragen";
@@ -64,4 +65,21 @@ export async function GET(
       }
     }
   );
+}
+
+// The client selects IDs from lightweight summaries. Validate the entire scope
+// again here, then return only this round, never the whole semester.
+export async function POST(request:Request,context:{params:Promise<{id:string}>}) {
+  const scope = practiceScope((await context.params).id);
+  const headers = {"Cache-Control":"private, no-store",Vary:"Authorization"};
+  if (!scope) return NextResponse.json({error:"Ungültiger Bereich."},{status:404,headers});
+  const ids:unknown = await request.json().catch(()=>null);
+  if (!Array.isArray(ids) || !ids.length || ids.length>35 || new Set(ids).size!==ids.length ||
+      !ids.every(id=>typeof id==="string" && id.length<=500)) {
+    return NextResponse.json({error:"Ungültige Auswahl."},{status:400,headers});
+  }
+  const files = await loadAssessmentFiles();
+  const assessment = buildPracticeRound(scope,files.flatMap(row=>row.assessment ? [row.assessment] : []),ids);
+  return assessment ? NextResponse.json({assessment},{headers})
+    : NextResponse.json({error:"Der Fragenkatalog hat sich geändert."},{status:409,headers});
 }

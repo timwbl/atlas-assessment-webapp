@@ -1,3 +1,5 @@
+import { FastQuizClient } from "@/components/FastQuizClient";
+import { practiceScope } from "@/lib/practicePool";
 import { QuizPageClient } from "@/components/QuizPageClient";
 import type { QuickTrainingType, QuizMode } from "@/lib/types";
 
@@ -16,6 +18,12 @@ export default async function QuizPage({
     : "";
   const parsedLimit = Math.max(0, Math.min(80, Number(limit) || 0));
 
+  const scope=practiceScope(id);
+  if (scope) {
+    const kind=parsedQuick==="weak" || parsedQuick==="unseen" || parsedQuick==="random" || parsedQuick==="adaptive" ? parsedQuick : "";
+    return <FastQuizClient key={[id,kind,parsedLimit,parsedMode,resume].join("/")} scope={scope}
+      quick={kind} mode={parsedMode} limit={parsedLimit} resume={resume==="1"}/>;
+  }
   return (
     <QuizPageClient
       id={id}

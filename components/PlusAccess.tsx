@@ -92,7 +92,7 @@ export function AccessContent({plan,children}:{plan:Plan;children:ReactNode}) {
   const alt=path==="/altfragen" || path.startsWith("/altfragen/");
   if(plan.mode==="plus" && !plan.approved && alt)return <main className="shell"><AltfragenPanel approvalOnly onUnlocked={refresh}/></main>;
   if(plan.mode!=="free")return <>{children}</>;
-  if(alt || path.startsWith("/blocks/") || path.startsWith("/progress/"))return <main className="shell atlas-subpage-shell">
+  if(alt || /^\/quiz\/(block|exam)-readiness(?:%3A|:)/i.test(path) || path.startsWith("/blocks/") || path.startsWith("/progress/"))return <main className="shell atlas-subpage-shell">
     <PlusCard alt={alt}/><Link className="learn-link" href="/train">Zum kostenlosen Training</Link></main>;
   if(path==="/train")return <FreeTraining plan={plan}/>;
   if(path.startsWith("/assessment/") || path.startsWith("/quiz/")){

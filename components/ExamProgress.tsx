@@ -37,7 +37,7 @@ export function ExamScore({data}:{data:Insights}) {
   const score = data.index;
   const initial = Math.min(data.first.known,data.last.known,20);
   return <div className={styles.score} role="img" aria-label={score===null
-    ? `${initial} von 20 Fragen für den ersten Lernindikator` : `Lernindikator ${score} von 100`}>
+    ? `${initial} von 20 Fragen für die erste Readiness` : `Readiness ${score} von 100`}>
     <svg viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-hairline)" strokeWidth="5"/>
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-blue)" strokeWidth="5"
@@ -115,7 +115,7 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
           <div className={styles.rowCopy}>
             <strong>{examLabel(exam)}</strong>
             <span>{!data.totals.total ? "Noch keine verfügbaren Fragen" : !supplement || supplement.error ? "Nur Übungsfragen" :
-              data.index===null ? "Bis zum ersten Lernindikator" : "Lernindikator"}</span>
+              data.index===null ? "Bis zur ersten Readiness" : "Readiness"}</span>
           </div>
           {!!data.totals.total && <ExamCounts data={data}/>}
           <AtlasIcon name="chevronRight" size={18}/>

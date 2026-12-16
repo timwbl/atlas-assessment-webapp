@@ -6,6 +6,11 @@ import { useUserStudyContext } from "./study/UserStudyProvider";
 import { useLearningCatalog } from "./useLearningCatalog";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { AtlasIcon } from "./AtlasIcon";
+import { BlockReadinessCard } from "./BlockReadinessCard";
+import { TrainingChoices } from "./TrainingChoices";
+import { blockPoolId, practiceBlock, practiceExamId, practiceHref } from "@/lib/practicePool";
+import { blockMatchesExam, catalogMatchesExam } from "@/lib/altfragenCatalog";
+import { isAltfragenValue } from "@/lib/studyProgram";
 import { examInsights } from "@/lib/examInsights";
 import { activeExam, examTerms, profileTerm, termSettings } from "@/lib/examSemester";
 import { stages } from "@/lib/training";
@@ -31,8 +36,23 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
   const now=useExamClock();
   const data=useMemo(()=>term && exam ? examInsights(catalogs,progress,term.year,exam,now) : null,
     [catalogs,progress,term,exam,now]);
+  const groups=useMemo(()=>{
+    const blocks=new Map<string,typeof catalogs>();
+    const past:typeof catalogs=[];
+    if (exam && term) for(const item of catalogs) {
+      const id=practiceBlock(item);
+      if (id && blockMatchesExam(id,term.year,exam)) {
+        const list=blocks.get(id) || [];
+        list.push(item);
+        blocks.set(id,list);
+      } else if (isAltfragenValue(item.block) && catalogMatchesExam(item,term.year,exam)) past.push(item);
+    }
+    return {blocks:[...blocks].sort(([a],[b])=>a.localeCompare(b,"de",{numeric:true})),past};
+  },[catalogs,term,exam]);
+  const mix=term && exam ? practiceExamId(term.year,exam) : "";
   const today=data?.today;
   const resume=today && progress[today.id]?.activeSession;
+  const running=!!progress[mix]?.activeSession?.questionOrder.length;
   const edited=term && term.id!==saved?.id;
   return <main id="top" className={`shell atlas-subpage-shell learning-page ${styles.page}`}>
     <Link className="learn-link" href="/progress"><AtlasIcon name="chevronLeft" size={16}/>Lernfortschritt</Link>
@@ -72,19 +92,42 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         <section className={styles.surface} aria-label="Prüfungsfortschritt">
           <div className={styles.overview}>
             <ExamScore data={data}/>
-            <div><h2>{examLabel(exam)} · Prüfungsfortschritt</h2>
-              <p>{data.index===null ? "Ab 20 auswertbaren Erstversuchen zeigt dir ATLAS deinen Lernindikator." : "Lernindikator aus gefestigten Fragen und Trefferquoten"}</p></div>
+            <div><h2>{examLabel(exam)} · Readiness</h2>
+              <p>{data.index===null ? "Ab 20 auswertbaren Erstversuchen siehst du deine Readiness." : "Lernstand aus gefestigten Fragen und Trefferquoten"}</p></div>
           </div>
           <ExamCounts data={data}/>
-          {today && <div className={styles.next}>
-            <div><small>{resume ? "Laufende Runde" : "Heute üben"}</small>
-              <h3>{today.title}</h3></div>
+          {data.practice.total>0 && <div className={styles.next}>
+            <div><small>Übungsfragen · alle Blöcke</small><h3>{data.practice.total} Fragen{running ? "" : " · Prüftiefe wählen"}</h3></div>
+            <Link className="btn-primary" prefetch={false} href={practiceHref(mix)+(running?"?resume=1":"")}>
+              {running ? "Runde fortsetzen" : "Kurztraining öffnen"}
+            </Link>
+          </div>}
+        </section>
+        {!!groups.blocks.length && <section className={styles.surface}>
+          <h2>Readiness pro Block</h2>
+          <p>Hier zählen die Übungsfragen. In die gesamte Prüfung fliessen zusätzlich deine freigeschalteten Altfragen ein.</p>
+          {groups.blocks.map(([block,items])=><BlockReadinessCard key={block} id={blockPoolId(block)}
+            catalogs={items} progress={progress}/>)}
+        </section>}
+        {!!groups.past.length && <section className={styles.surface}>
+          <h2>{exam==="EKP" ? "EKP-Kataloge" : "Altfragen"}</h2>
+          {exam==="EKP" ? groups.past.map(item=><details key={item.id} className={styles.fold}>
+            <summary>{item.title}</summary>
+            <TrainingChoices id={item.id} sources={[item]} progress={progress} title={item.title} altfragen/>
+          </details>) : <Link className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>
+            Kurztraining · {examLabel(exam)} <AtlasIcon name="chevronRight" size={16}/></Link>}
+        </section>}
+        {today && <details className={styles.surface}>
+          <summary>Heute empfohlen · {today.title}</summary>
+          <div className={styles.next}>
+            <div><small>{resume ? "Laufende Runde" : "Adaptiv"}</small>
+              <h3>{today.counts.due} fällig · {today.counts.weak} unsicher</h3></div>
             <Link className="btn-primary" prefetch={false}
               href={`/quiz/${encodeURIComponent(today.id)}?${resume?"resume=1":"mode=training&quick=adaptive&limit=20"}`}>
               {resume ? "Fortsetzen" : `${Math.min(20,today.counts.total)} Fragen üben`}
             </Link>
-          </div>}
-        </section>
+          </div>
+        </details>}
         <ExamBreakdown data={data} ekp={exam==="EKP"}/>
       </div>}
   </main>;
@@ -97,7 +140,7 @@ function ExamBreakdown({data,ekp}:{data:Data;ekp:boolean}) {
       <h2>Trefferquote</h2>
       <Detail label="Beim ersten Versuch" n={data.first.correct} d={data.first.known}/>
       <Detail label={data.last.known===1?"Letzte Antwort":`Letzte ${data.last.known||100} Antworten`} n={data.last.correct} d={data.last.known}/>
-      <details className={styles.hint}><summary>Wie wird der Lernindikator berechnet?</summary>
+      <details className={styles.hint}><summary>Wie wird die Readiness berechnet?</summary>
         <p>Der Anteil gefestigter Fragen zählt 50 %, die Trefferquote der letzten bis zu 100 Antworten 30 % und die der belegten Erstversuche 20 %. Der Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Er ist keine Bestehensprognose.</p>
         <p>Es zählen vollständige Antworten aus abgeschlossenen Runden. Teilpunkte gelten hier als Fehler. Ältere Verläufe können lückenhaft sein.</p>
       </details>

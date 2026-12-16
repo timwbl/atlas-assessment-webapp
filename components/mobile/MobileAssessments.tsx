@@ -4,6 +4,8 @@ import Link from "next/link";
 import { currentPlan } from "@/lib/plusClient";
 import { LockKeyhole } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
+import { BlockReadinessCard } from "../BlockReadinessCard";
+import { blockPoolId } from "@/lib/practicePool";
 import { AssessmentCard } from "@/components/AssessmentCard";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 import { AtlasDropdown } from "@/components/ui/AtlasDropdown";
@@ -69,6 +71,7 @@ export function MobileAssessments() {
       .map(([blockId, assessments]) => ({
         blockId,
         label: formatBlockLabel(assessments[0].block),
+        pool: assessments,
         assessments: assessments.filter((assessment) => !needle || searchText([
           assessment.title, assessment.lectureCode, getAssessmentSubject(assessment),
           formatBlockLabel(assessment.block), ...assessment.tags
@@ -153,12 +156,13 @@ export function MobileAssessments() {
         {!data.loading && data.error && (
           <p className="mobile-data-error" role="alert">Der Fragenkatalog ist gerade nicht erreichbar.</p>
         )}
-        {visibleGroups.map(({ blockId, label, assessments }) => (
+        {visibleGroups.map(({ blockId, label, assessments, pool }) => (
           <section className="mobile-assessment-group" key={blockId}>
             <header className="mobile-assessment-group-head">
               <h2><i aria-hidden="true" style={{ backgroundColor: blockColor(blockId) }} />{label}</h2>
-              {blockId !== "other" && <Link href={`/blocks/${blockId}/fast-quiz`} prefetch={false}>Schnellquiz</Link>}
             </header>
+            {blockId !== "other" && currentPlan().mode!=="free" &&
+              <BlockReadinessCard id={blockPoolId(blockId)} catalogs={pool} progress={data.progress}/>}
             <div className="catalog-card-grid">
               {assessments.map((assessment) => (
                 <AssessmentCard assessment={assessment} progress={data.progress[assessment.id]} key={assessment.id} />

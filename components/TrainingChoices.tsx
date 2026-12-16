@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState, type MouseEvent } from "react";
 import { loadRoundSources, type RoundSource } from "@/lib/assessmentClient";
 import { examPool, ROUND_SIZE } from "@/lib/altfragenCatalog";
+import { estimatedMinutes } from "@/lib/practicePool";
 import { roundCounts } from "@/lib/training";
 import type { AssessmentProgress, ActiveQuizSession } from "@/lib/types";
 import { AtlasIcon } from "./AtlasIcon";
@@ -31,9 +32,10 @@ type Props = {
   altfragen?: boolean;
   catalogLabel?: string;
   reviewCount?: number;
+  depth?: number;
 };
 
-export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, catalogLabel}: Props) {
+export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, catalogLabel, depth}: Props) {
   const [pending, setPending] = useState<{href: string; label: string} | null>(null);
   const [pool, setPool] = useState<RoundSource[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -43,7 +45,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
   const session = saved?.questionOrder.length ? saved : null;
   const path = `/quiz/${encodeURIComponent(id)}?`;
   const origin = altfragen ? "&origin=altfragen" : "";
-  const counts = roundCounts(mixed ? pool ?? [] : sources, progress, ROUND_SIZE);
+  const counts = roundCounts(mixed ? pool ?? [] : sources, progress, depth || ROUND_SIZE);
   const loading = mixed && !pool;
 
   useEffect(() => {
@@ -92,9 +94,9 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
         ) : title && <small>{title}</small>}
       </header>
       <div className={styles.grid} aria-busy={loading && !failed}>
-        {kinds.map(kind => {
+        {(depth ? [kinds[1],kinds[0],...kinds.slice(2)] : kinds).map(kind => {
           const amount = counts[kind.key];
-          const href = `${path}mode=training&quick=${kind.key}&limit=${ROUND_SIZE}${origin}`;
+          const href = `${path}mode=${depth===35 ? "exam" : "training"}&quick=${kind.key}&limit=${depth || ROUND_SIZE}${origin}`;
           const hint = !loading && !amount ? (kind.key === "weak" ? "Keine vorhanden" :
             kind.key === "unseen" ? "Alle beantwortet" : "Keine Fragen") : kind.hint;
           const copy = <>
@@ -102,7 +104,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
               <AtlasIcon name={kind.icon} size={20} />
               <small>{loading ? "–" : `${amount} ${amount === 1 ? "Frage" : "Fragen"}`}</small>
             </span>
-            <strong>{kind.title}{catalogLabel && <span className="sr-only"> · {title}</span>}</strong><small>{hint}</small>
+            <strong>{kind.title}{catalogLabel && <span className="sr-only"> · {title}</span>}</strong><small>{hint}{depth && amount ? ` · ca. ${estimatedMinutes(depth,amount)} Min.` : ""}</small>
           </>;
           return amount ? <Link key={kind.key} className={styles.kind} prefetch={false}
             href={href} onClick={event=>start(event,href,kind.title)}>{copy}</Link> :

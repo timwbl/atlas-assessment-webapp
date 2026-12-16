@@ -13,7 +13,8 @@ import { SummaryLinkButton } from "./SummaryLinkPanel";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { useCompanion } from "./companion/CompanionProvider";
 import { getStoredSession } from "@/lib/supabaseClient";
-import { examPool, examSelection } from "@/lib/altfragenCatalog";
+import { isMixedRound, practiceHref, practiceScope } from "@/lib/practicePool";
+import { examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { analyzeAssessmentResults } from "@/lib/assessmentAnalysis";
 import {
@@ -59,6 +60,8 @@ type Props = {
   assessment: Assessment;
   initialMode: QuizMode;
   onDailyFinish?: () => void;
+  onNewPractice?: () => void;
+  practiceSummary?: React.ReactNode;
   resume?: boolean;
   quick?: QuickTrainingType;
   selectedIds?: string[];
@@ -88,14 +91,15 @@ type InitialQuizState = {
 export function QuizEngine({
   assessment,
   initialMode,
-  onDailyFinish,
+  onDailyFinish, onNewPractice, practiceSummary,
   resume = false,
   selectedIds,
   quick: requestedQuick = "",
   limit: requestedLimit = 0
 }: Props) {
   const [owner] = useState(() => getStoredSession()?.user.id);
-  const mixed = !!examPool(assessment.id) || !!onDailyFinish;
+  const practice = practiceScope(assessment.id);
+  const mixed = isMixedRound(assessment.id) || !!onDailyFinish;
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
     [assessment.id, resume]);
   const quick = resumed?.quickType ?? requestedQuick;
@@ -327,7 +331,7 @@ export function QuizEngine({
 
   const steps = useMemo(() => questions.map((item) =>
     questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
-  const detailHref = onDailyFinish ? "/train" : quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
+  const detailHref = practice ? practiceHref(assessment.id) : onDailyFinish ? "/train" : quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
     ? `/assessment/${assessment.id}?origin=altfragen`
     : `/assessment/${assessment.id}`;
 
@@ -335,6 +339,7 @@ export function QuizEngine({
     return (
       <ResultsPage
         daily={!!onDailyFinish}
+        practiceSummary={practiceSummary}
         syncIndicator={indicator}
         saveWarning={finishError}
         history={progress.questionHistory}
@@ -343,7 +348,7 @@ export function QuizEngine({
         rows={result.rows}
         attempt={result.attempt}
         random={quick === "random"}
-        onRestart={() => restart(quick === "random" && mode === "review" ? "training" : mode)}
+        onRestart={onNewPractice || (() => restart(quick === "random" && mode === "review" ? "training" : mode))}
         onRepeatWrong={() => restartWithQuestions(result.rows.filter((row) => !row.correct).map((row) => row.question), "review")}
       />
     );
@@ -371,7 +376,9 @@ export function QuizEngine({
     : steps[index] === "open" ? "Unvollständig"
     : evaluation.status === "correct" ? "Richtig"
       : evaluation.status === "partial" ? "Teilweise richtig" : "Nicht richtig";
-  const stat = progress.questionStats[question.id];
+  const sourceId = mixed && question.sourceAssessmentId || assessment.id;
+  const sourceQuestion = mixed && question.sourceQuestionId || question.id;
+  const stat = (mixed ? getProgress(sourceId) : progress).questionStats[sourceQuestion];
   const modeLabel = QUIZ_MODE_LABELS[mode];
   const progressPercent = Math.round(((index + 1) / questions.length) * 100);
   const answeredCount = steps.filter((step) => step !== "open").length;
@@ -529,8 +536,8 @@ export function QuizEngine({
             aria-pressed={!!stat?.markedForReview}
             className={stat?.markedForReview ? "atlas-quiz-review-button is-marked" : "atlas-quiz-review-button"}
             onClick={() => {
-              toggleQuestionReview(assessment.id, question.id);
-              setProgress(getProgress(assessment.id));
+              toggleQuestionReview(sourceId, sourceQuestion);
+              setProgress({...getProgress(assessment.id)});
             }}
           >
             <AtlasIcon name="bookmark" />
@@ -774,13 +781,16 @@ function selectQuestions(
 ): AssessmentQuestion[] {
   let selected: AssessmentQuestion[];
 
+  // A practice response contains exactly the selected questions, already
+  // ranked from the source histories. A second draw would drop long rounds.
+  if (practiceScope(assessment.id)) return assessment.questions;
   if (quick === "single") {
     const ids = new Set(selectedIds?.slice(0,20));
     return assessment.questions.filter(item => ids.has(item.id));
   }
   if (quick === "unseen" || quick === "weak" || quick === "adaptive") {
     const all = getAllProgress();
-    const mixed = !!examPool(assessment.id);
+    const mixed = isMixedRound(assessment.id);
     return chooseRound(assessment.questions, q => mixed && q.sourceAssessmentId && q.sourceQuestionId
       ? all[q.sourceAssessmentId]?.questionStats[q.sourceQuestionId]
       : all[assessment.id]?.questionStats[q.id], quick, Math.min(limit || 20,20));

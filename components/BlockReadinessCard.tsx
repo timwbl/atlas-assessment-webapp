@@ -1,57 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import {
-  latestReadinessResults,
-  readinessStatusLabel
-} from "@/lib/blockReadiness";
-import type { AssessmentProgress } from "@/lib/types";
+import { useMemo } from "react";
+import { catalogInsights } from "@/lib/examInsights";
+import { practiceHref, practiceScope, practiceTitle } from "@/lib/practicePool";
+import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
+import { ExamCounts, ExamScore, useExamClock } from "./ExamProgress";
+import { AtlasIcon } from "./AtlasIcon";
+import styles from "./Practice.module.css";
 
-export function BlockReadinessCard({
-  blockId,
-  progress,
-  questionCount
-}: {
-  blockId: string;
-  progress?: AssessmentProgress;
-  questionCount: number;
-}) {
-  const results = latestReadinessResults(progress);
-  const latest = results[0];
-  const previous = results[1];
-  const trend = latest && previous
-    ? latest.readinessScore - previous.readinessScore
-    : null;
+type Data = ReturnType<typeof catalogInsights>;
 
-  return (
-    <section className="block-readiness-card" aria-label="Block Readiness">
-      <div className="block-readiness-copy">
-        <p className="eyebrow">Block Readiness</p>
-        <h3>{latest ? readinessStatusLabel(latest.status) : "Kurzer Block-Check"}</h3>
-        <p>
-          {latest
-            ? `${latest.weakLearningObjectiveIds.length} offene Schwäche${latest.weakLearningObjectiveIds.length === 1 ? "" : "n"}`
-            : `${questionCount} Fragen im Pool`}
-        </p>
-      </div>
-      {latest && (
-        <div className={`block-readiness-status is-${latest.status}`}>
-          <strong>{latest.readinessScore}%</strong>
-          <span>{trend === null ? "Erster Check" : `${trend > 0 ? "+" : ""}${trend} Punkte`}</span>
-          <small>{formatDate(latest.createdAt)}</small>
-        </div>
-      )}
-      <Link className="btn-primary block-readiness-action" href={`/blocks/${blockId}/fast-quiz`}>
-        {latest ? "Erneut prüfen" : "Fast Quiz"}
-      </Link>
-    </section>
-  );
+export function ReadinessCaption({data}:{data:Data}) {
+  const known = Math.min(20,data.first.known,data.last.known);
+  const {total,seen} = data.totals;
+  return <span>{seen} von {total} bearbeitet{data.index===null
+    ? total<20 ? " · Zu wenige Fragen für einen Wert" : ` · Noch ${20-known} für die erste Einschätzung`
+    : " · Lernstand aus deinem Verlauf"}</span>;
 }
 
-function formatDate(value: string): string {
-  return new Intl.DateTimeFormat("de-CH", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric"
-  }).format(new Date(value));
+export function ReadinessSummary({data,title}:{data:Data; title:string}) {
+  return <div className={styles.summary}>
+    {data.totals.total>=20 && <ExamScore data={data}/>}
+    <div className={styles.copy}><strong>{title}</strong><ReadinessCaption data={data}/></div>
+    <ExamCounts data={data}/>
+  </div>;
+}
+
+type Props = {
+  id:string;
+  catalogs:AssessmentSummary[];
+  progress:Record<string,AssessmentProgress>;
+  label?:string;
+};
+export function BlockReadinessCard({id,catalogs,progress,label}:Props) {
+  const scope=practiceScope(id);
+  const now=useExamClock();
+  const data=useMemo(()=>catalogInsights(catalogs,progress,now),[catalogs,progress,now]);
+  if (!scope || !data.totals.total) return null;
+  const title=label || practiceTitle(scope);
+  const active=progress[id]?.activeSession;
+  return <Link className={styles.row} href={practiceHref(id)+(active?.questionOrder.length?"?resume=1":"")} prefetch={false}>
+    <ReadinessSummary data={data} title={`${title} · Readiness`}/>
+    <span className={styles.action}>{active?.questionOrder.length ? "Fortsetzen" : "Kurztraining"}<AtlasIcon name="chevronRight" size={17}/></span>
+  </Link>;
 }

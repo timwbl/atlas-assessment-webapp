@@ -1,6 +1,6 @@
 "use client";
 
-import { examPool } from "./altfragenCatalog";
+import { isMixedRound } from "./practicePool";
 import { answersIn, recentAnswers } from "./examInsights";
 import { afterAnswer, needsReview } from "./training";
 import { isAnswered, stableAnswer } from "./score";
@@ -332,7 +332,7 @@ export function recordAttempt(
   }
   const progress = editable(assessment.id);
   const visits = historyFromAttempt(attempt);
-  const mixed = !!examPool(assessment.id) || assessment.id.startsWith("atlas_day_");
+  const mixed = isMixedRound(assessment.id);
   const sourceVisits: Record<string, QuestionHistory> = {};
   for (const row of rows) {
     const { id, sourceAssessmentId, sourceQuestionId } = row.question;

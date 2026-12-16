@@ -1,5 +1,6 @@
 import { blockMatchesExam, catalogMatchesExam, examPoolId, type AltfragenExamId } from "./altfragenCatalog";
-import { blockIdForContent, isAltfragenValue, type StudyYear } from "./studyProgram";
+import { practiceBlock } from "./practicePool";
+import { isAltfragenValue, type StudyYear } from "./studyProgram";
 import { learningStage, stages, type Stage } from "./training";
 import type { AssessmentProgress, AssessmentSummary, QuestionHistory, RecentResponse } from "./types";
 
@@ -43,16 +44,29 @@ function priority(c:Counts) {
 
 export function examInsights(catalogs:AssessmentSummary[], all:Record<string,AssessmentProgress>,
   year:StudyYear,exam:AltfragenExamId,now=Date.now()) {
+  const matching=catalogs.filter(catalog=>{
+    if(catalog.active===false) return false;
+    if(isAltfragenValue(catalog.block)) return catalogMatchesExam(catalog,year,exam);
+    const block=practiceBlock(catalog);
+    return !!block && blockMatchesExam(block,year,exam);
+  });
+  return catalogInsights(matching,all,now,{year,exam});
+}
+
+// Only original catalogues enter the denominator. A single question can be
+// answered in many different rounds without becoming multiple questions.
+export function catalogInsights(catalogs:AssessmentSummary[], all:Record<string,AssessmentProgress>,
+  now=Date.now(),scope?:{year:StudyYear;exam:AltfragenExamId}) {
+  const exam=scope?.exam;
   const totals=empty(),practice=empty(),past=empty(),self=empty();
   const byStage=Object.fromEntries(stages.map(name=>[name,0])) as Record<Stage,number>;
   const groups=new Map<string,Counts>();
   const options:{id:string;title:string;counts:Counts}[]=[];
   const recent:RecentResponse[]=[];
   const first={known:0,correct:0};
-  for (const catalog of catalogs) {
+  for (const catalog of new Map(catalogs.map(c=>[c.id,c])).values()) {
+    if (catalog.active===false) continue;
     const alt=isAltfragenValue(catalog.block);
-    const block=blockIdForContent(catalog);
-    if(alt ? !catalogMatchesExam(catalog,year,exam) : !block || !blockMatchesExam(block,year,exam)) continue;
     const progress=all[catalog.id];
     const counts=empty();
     const category=!alt ? practice : catalog.id==="altfragen_j4_ekp_selbsttest" ? self : past;
@@ -79,7 +93,7 @@ export function examInsights(catalogs:AssessmentSummary[], all:Record<string,Ass
     }
     if(counts.total && (!alt || exam==="EKP")) options.push({id:catalog.id,title:catalog.title,counts});
   }
-  if(exam!=="EKP" && past.total) options.push({id:examPoolId(year,exam),title:"Altfragen · "+exam,counts:past});
+  if(scope && scope.exam!=="EKP" && past.total) options.push({id:examPoolId(scope.year,scope.exam),title:"Altfragen · "+exam,counts:past});
   const latest=recentAnswers(recent);
   const last={known:latest.length,correct:latest.filter(row=>row.correct).length};
   const sorted=options.sort((a,b)=>priority(b.counts)-priority(a.counts) || b.counts.total-a.counts.total);

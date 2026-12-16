@@ -1,6 +1,6 @@
 {
   "name": "atlas-assessment-webapp",
-  "version": "5.5.0",
+  "version": "5.6.0",
   "private": true,
   "engines": {
     "node": ">=20 <23"
@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "quality:report": "node scripts/question-quality-report.mjs",
     "quality:test": "rm -rf .quality-test && tsc lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .quality-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/question-quality-test.cjs .quality-test && rm -rf .quality-test",
-    "readiness:test": "rm -rf .readiness-test && tsc lib/blockReadiness.ts lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .readiness-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/block-readiness-test.cjs .readiness-test && rm -rf .readiness-test",
+    "readiness:test": "rm -rf .readiness-test && tsc lib/blockReadiness.ts lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .readiness-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/block-readiness-test.cjs .readiness-test && rm -rf .readiness-test && node scripts/practice-round-test.cjs",
     "catalog:test": "rm -rf .catalog-test && tsc lib/assessmentCatalog.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .catalog-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/assessment-catalog-test.cjs ./.catalog-test/assessmentCatalog.js && rm -rf .catalog-test",
     "downloads:test": "node scripts/download-history-test.cjs",
     "progress:test": "node scripts/progress-sync-test.cjs",

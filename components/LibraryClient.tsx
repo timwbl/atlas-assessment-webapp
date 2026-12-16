@@ -31,7 +31,10 @@ import {
   saveAssessmentLibrarySelection
 } from "@/lib/librarySelection";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
-import { readinessProgressId } from "@/lib/blockReadiness";
+import { blockPoolId } from "@/lib/practicePool";
+import { currentPlan } from "@/lib/plusClient";
+import { catalogInsights } from "@/lib/examInsights";
+import { useExamClock } from "./ExamProgress";
 import {
   examLabel,
   isAltfragenValue,
@@ -75,7 +78,7 @@ export function LibraryClient() {
     void loadAssessmentSummaries()
       .then(setLoaded)
       .catch((loadError: unknown) => setError(loadError instanceof Error ? loadError.message : "Laden fehlgeschlagen."));
-    setProgress(getAllProgress());
+    setProgress({...getAllProgress()});
   }, []);
 
   useEffect(() => {
@@ -91,7 +94,7 @@ export function LibraryClient() {
 
   useEffect(() => {
     function updateProgress() {
-      setProgress(getAllProgress());
+      setProgress({...getAllProgress()});
     }
 
     window.addEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
@@ -165,6 +168,8 @@ export function LibraryClient() {
       : [];
   }, [examConfig, profileSemesterId, selectedExam, semester, settings]);
   const selectedBlock = blockId ? getSummaryBlock(blockId) : null;
+  const now=useExamClock();
+  const free=currentPlan().mode==="free";
   const blockCards = useMemo(() => {
     return blockOptions.map((block) => {
       const matching = assessments.filter((assessment) => assessmentMatchesLibraryBlock(assessment, block));
@@ -172,12 +177,14 @@ export function LibraryClient() {
       return {
         block,
         accent: blockColor(block.canonicalBlockId || block.title),
+        readiness: !free && matching.length && (block.canonicalBlockId || normalizedBlockId(block.title))
+          ? catalogInsights(matching,progress,now) : null,
         exerciseCount: matching.length,
         icon: blockIcon([block.title, block.subtitle].filter(Boolean).join(" ")),
         questionCount
       };
     });
-  }, [assessments, blockOptions]);
+  }, [assessments, blockOptions, progress, now, free]);
 
   useEffect(() => {
     if (blockId && !blockOptions.some((block) => block.id === blockId)) {
@@ -343,7 +350,9 @@ export function LibraryClient() {
                   title={item.block.title}
                 />
                 <div className="catalog-card-footer">
-                  <span>{item.questionCount} Fragen</span>
+                  <span>{item.readiness ? item.readiness.index===null
+                    ? `${item.readiness.totals.seen}/${item.questionCount} bearbeitet`
+                    : `Readiness ${item.readiness.index}/100` : `${item.questionCount} Fragen`}</span>
                   <strong className="catalog-card-action">Öffnen <AtlasIcon name="arrowRight" size={14} /></strong>
                 </div>
               </button>
@@ -431,11 +440,11 @@ export function LibraryClient() {
               <span className="pill">{filtered.length} Übungen</span>
             </div>
 
-            {selectedBlockKey && blockQuestionCount > 0 && (
+            {!free && selectedBlockKey && blockQuestionCount > 0 && (
               <BlockReadinessCard
-                blockId={selectedBlockKey}
-                progress={progress[readinessProgressId(selectedBlockKey)]}
-                questionCount={blockQuestionCount}
+                id={blockPoolId(selectedBlockKey)}
+                progress={progress}
+                catalogs={blockAssessments}
               />
             )}
 
