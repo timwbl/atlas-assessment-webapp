@@ -76,6 +76,14 @@ function load(file) {
 }
 
 async function main() {
+  const { initialEditorSelection } = load("lib/questionQualityReviewStore.ts");
+  const target = { assessmentId: "private", questionId: "q42" };
+  const items = [{ id: "other" }, { id: "private" }];
+  assert.deepEqual(initialEditorSelection([], null), { assessment: null, questionId: "" });
+  assert.deepEqual(initialEditorSelection([], target), { assessment: null, questionId: "" });
+  assert.deepEqual(initialEditorSelection(items, null), { assessment: items[0], questionId: "" });
+  assert.deepEqual(initialEditorSelection(items, target), { assessment: items[1], questionId: "q42" });
+  assert.deepEqual(initialEditorSelection(items.slice(0,1), target), { assessment: items[0], questionId: "" });
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://auth.fixture.invalid";
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "fixture-anon-key";
   global.fetch = async (input, options) => {

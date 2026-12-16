@@ -15,7 +15,8 @@ import { analyzeQuestionQuality } from "@/lib/questionQuality";
 import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
 import {
   applyStoredQuestionQualityReviews,
-  consumeAdminQuestionTarget
+  consumeAdminQuestionTarget,
+  initialEditorSelection
 } from "@/lib/questionQualityReviewStore";
 import type { Assessment, AssessmentQuestion } from "@/lib/types";
 
@@ -34,50 +35,46 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   const [questionPage, setQuestionPage] = useState(0);
   const [questionSearch, setQuestionSearch] = useState("");
 
-  async function addImportedCatalogs() {
-    const summaries = await loadProtectedAltfragenSummaries();
-    const ids = new Set(summaries.flatMap(({ assessment }) => assessment ? [assessment.id] : []));
-    for (const catalog of EKP_CATALOGS) if (!isEkpSelfTest(catalog.id)) ids.add(catalog.id);
-    const imported = (await Promise.all([...ids].map(loadAssessmentById)))
-      .filter((item): item is Assessment => !!item);
-    setDraft((current) => current || (imported[0] ? structuredClone(imported[0]) : null));
-    setSelectedId((current) => current || imported[0]?.id || "");
-    setAssessments((current) => {
-      const items = new Map(current.map((entry) => [entry.id, entry]));
-      for (const entry of imported) items.set(entry.id, entry);
-      return [...items.values()].sort(compareAssessmentsByNumber);
-    });
-  }
+  const [revision, setRevision] = useState(0);
 
   useEffect(() => {
+    let current = true;
     setLoading(true);
     setError("");
-    void Promise.all([
-      loadActiveAssessments(),
-      contentType==="assessment" ? loadAssessmentById(EKP_SELF_TEST_ID).catch(()=>null) : null
-    ]).then(([base,self]) => {
-        const items=self ? [...base,self] : base;
-        const matching = items.filter((item) => (
-          contentType === "altfragen" ? isAltfragenAssessment(item) : !isAltfragenAssessment(item)
-        )).map(applyStoredQuestionQualityReviews).sort(compareAssessmentsByNumber);
-        const target = consumeAdminQuestionTarget();
-        const initialAssessment = matching.find((item) => item.id === target?.assessmentId) || matching[0];
-        setAssessments(matching);
-        setSelectedId(initialAssessment?.id || "");
-        setDraft(initialAssessment ? structuredClone(initialAssessment) : null);
-        setTargetQuestionId(target?.assessmentId === initialAssessment?.id ? target.questionId : "");
-      })
-      .catch((loadError) => {
-        setError(loadError instanceof Error ? loadError.message : "Assessments konnten nicht geladen werden.");
-      })
-      .finally(() => setLoading(false));
-  }, [contentType]);
-
-  useEffect(() => {
-    if (contentType === "altfragen" && !loading && !error) {
-      void addImportedCatalogs().catch(() => undefined);
+    async function loadEditorItems() {
+      if (contentType === "altfragen") {
+        const summaries = await loadProtectedAltfragenSummaries();
+        const ids = new Set(summaries.flatMap(({ assessment }) => assessment ? [assessment.id] : []));
+        for (const catalog of EKP_CATALOGS) if (!isEkpSelfTest(catalog.id)) ids.add(catalog.id);
+        const imported = await Promise.all([...ids].map(loadAssessmentById));
+        return imported.filter((item): item is Assessment => !!item);
+      }
+      const [base, self] = await Promise.all([
+        loadActiveAssessments(),
+        loadAssessmentById(EKP_SELF_TEST_ID).catch(() => null)
+      ]);
+      const practice = base.filter(item => !isAltfragenAssessment(item));
+      return self ? [...practice, self] : practice;
     }
-  }, [contentType, loading, error]);
+    void loadEditorItems().then(items => {
+      if (!current) return;
+      const matching = items.map(applyStoredQuestionQualityReviews).sort(compareAssessmentsByNumber);
+      const { assessment, questionId } = initialEditorSelection(matching, consumeAdminQuestionTarget());
+      setAssessments(matching);
+      setSelectedId(assessment?.id || "");
+      setDraft(assessment ? structuredClone(assessment) : null);
+      setTargetQuestionId(questionId);
+      setValidation([]);
+      setQuestionPage(0);
+      setQuestionSearch("");
+      setQuery("");
+    }).catch(loadError => {
+      if (current) setError(loadError instanceof Error ? loadError.message : "Die Kataloge konnten nicht geladen werden.");
+    }).finally(() => {
+      if (current) setLoading(false);
+    });
+    return () => { current = false; };
+  }, [contentType, revision]);
 
   useLayoutEffect(() => {
     if (loading || !draft || !targetQuestionId || preview) return;
@@ -159,30 +156,26 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     }
   }
 
-  if (loading) {
+  // Initial import and recovery must work even when no catalogue can be loaded.
+  const catalogImport = contentType === "altfragen" &&
+    <AdminAltfragenCatalogImport onImported={() => setRevision(value => value + 1)} />;
+
+  if (loading || error || !draft) {
     return (
-      <div className="admin-loading card" aria-label="Übungen werden geladen"><span /><span /><span /></div>
-    );
-  }
-
-  if (error) {
-    return <div className="admin-alert admin-alert--error">{error}</div>;
-  }
-
-  const catalogImport = contentType === "altfragen" && <AdminAltfragenCatalogImport onImported={() => {
-    void addImportedCatalogs().catch(() => undefined);
-  }} />;
-
-  if (!draft) {
-    return (
-      <>
+      <div>
         {catalogImport}
-        <section className="card admin-empty-state">
-          <div className="eyebrow">{contentType === "altfragen" ? "Altfragen" : "Übungen"}</div>
-          <h2>Keine Inhalte gefunden</h2>
-          <p>In diesem Bereich sind aktuell keine passenden JSON-Übungen vorhanden.</p>
-        </section>
-      </>
+        {loading ? (
+          <div className="admin-loading card" aria-label="Kataloge werden geladen"><span /><span /><span /></div>
+        ) : error ? (
+          <div className="admin-alert admin-alert--error" role="alert">{error}</div>
+        ) : (
+          <section className="card admin-empty-state">
+            <div className="eyebrow">{contentType === "altfragen" ? "Altfragen" : "Übungen"}</div>
+            <h2>Keine Inhalte gefunden</h2>
+            <p>In diesem Bereich sind aktuell keine passenden JSON-Übungen vorhanden.</p>
+          </section>
+        )}
+      </div>
     );
   }
 

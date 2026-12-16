@@ -71,3 +71,14 @@ export function applyStoredQuestionQualityReviews(assessment: Assessment): Asses
     })
   };
 }
+
+// The protected editor may start without a catalogue or a link from a report.
+export function initialEditorSelection(
+  items: Assessment[],
+  target: ReturnType<typeof consumeAdminQuestionTarget>
+) {
+  const assessment = items.find(item => item.id === target?.assessmentId) ?? items[0] ?? null;
+  const questionId = target && assessment && target.assessmentId === assessment.id
+    ? target.questionId : "";
+  return { assessment, questionId };
+}
