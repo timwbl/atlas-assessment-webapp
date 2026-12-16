@@ -111,7 +111,7 @@ function blockName(id:string,block:string) {
 }
 
 function FreeTraining({plan,selectedId}:{plan:FreePlan;selectedId?:string}) {
-  const {allAssessments,assessments,loading,error}=useMobileLearningData(isEkpSelfTest(selectedId) ? true : undefined);
+  const {allAssessments,assessments,loading,error}=useMobileLearningData({includeEkp:isEkpSelfTest(selectedId) ? true : undefined});
   const router=useRouter();
   const [block,setBlock]=useState("");
   const [busy,setBusy]=useState(false);

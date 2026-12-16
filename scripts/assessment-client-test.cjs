@@ -61,6 +61,94 @@ for (const file of fs.readdirSync(path.join(__dirname,'../public/assessments')).
 }
 
 function client(){delete require.cache[require.resolve(clientPath)];return require(clientPath);}
+
+async function selfTestRequests() {
+ const {EKP_SELF_TEST_ID:id}=require(path.join(compiled,'ekpAltfragen.js'));
+ const {publishPlan}=require(path.join(compiled,'plusClient.js'));
+ const {saveSession}=require(path.join(compiled,'supabaseClient.js'));
+ const storage=new Map();
+ global.window=Object.assign(new EventTarget(),{
+   localStorage:{getItem:key=>storage.get(key)||null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+   sessionStorage:{getItem:()=>null,removeItem:()=>{}}
+ });
+ const api=client();
+ const login=user=>saveSession(user ? {user:{id:user},access_token:user} : null);
+ const self={...full.assessment,id,block:'EKP',active:true};
+ const index=summarizeAssessment(self);
+ const originalNow=Date.now;
+ let now=Date.now(), summaries=0, details=0;
+ Date.now=()=>now;
+ try {
+   global.fetch=async(url,options)=>{
+     assert.equal(options.cache,'no-store');
+     assert.ok(options.headers.Authorization);
+     if(url==='/api/assessments/ekp-summary'){
+       summaries++;
+       return Response.json({assessment:index});
+     }
+     assert.equal(url,'/api/assessments/'+id);
+     details++;
+     return Response.json({assessment:self});
+   };
+   assert.equal(await api.loadEkpSelfTestSummary(),null);
+   login('one');
+   const cards=await Promise.all([api.loadEkpSelfTestSummary(),api.loadEkpSelfTestSummary()]);
+   assert.equal(cards[0].id,id);
+   assert.equal(api.previewEkpSelfTestSummary(),cards[1]);
+   assert.equal(summaries,1);
+   assert.equal(details,0);
+   api.prepareEkpSelfTest();
+   await Promise.all([api.loadStudyAssessment(id),api.loadStudyAssessment(id)]);
+   assert.equal((await api.loadStudyAssessment(id)).questions.length,self.questions.length);
+   assert.equal(details,1);
+   await api.loadAssessmentById(id); // Fresh editor view.
+   assert.equal(details,2);
+   now+=46_000;
+   await api.loadStudyAssessment(id);
+   assert.equal(details,3);
+   assert.equal(await api.loadEkpSelfTestSummary(),cards[0]);
+   now+=15_000;
+   assert.equal(api.previewEkpSelfTestSummary(),undefined);
+   await api.loadEkpSelfTestSummary();
+   assert.equal(summaries,2);
+   login('two');
+   assert.equal(api.previewEkpSelfTestSummary(),undefined);
+   await api.loadStudyAssessment(id);
+   assert.equal(details,4);
+   publishPlan({mode:'free'});
+   api.prepareEkpSelfTest();
+   assert.equal(await api.loadStudyAssessment(id),null);
+   assert.equal(details,4);
+   assert.equal((await api.loadEkpSelfTestSummary()).id,id);
+   publishPlan({mode:'off'});
+   api.clearEkpSelfTest();
+   let finish;
+   global.fetch=()=>new Promise(resolve=>{finish=resolve;});
+   const pending=api.loadStudyAssessment(id);
+   await Promise.resolve();
+   login('three');
+   finish(Response.json({assessment:self}));
+   await assert.rejects(pending);
+   for(const invalid of [{...self,active:false},{...self,block:'Altfragen'},{...self,id:'other'}]){
+     global.fetch=async()=>Response.json({assessment:invalid});
+     await assert.rejects(api.loadStudyAssessment(id));
+   }
+   global.fetch=async()=>Response.json({},{status:503});
+   await assert.rejects(api.loadEkpSelfTestSummary());
+   await assert.rejects(api.loadStudyAssessment(id));
+   global.fetch=async()=>Response.json({assessment:self});
+   assert.equal((await api.loadStudyAssessment(id)).id,id);
+   login(null);
+   await assert.rejects(api.loadStudyAssessment(id));
+   console.log('EKP request sharing, expiry, draft exclusion, retries and session boundaries passed.');
+ } finally {
+   api.clearEkpSelfTest();
+   delete global.window;
+   Date.now=originalNow;
+   publishPlan({mode:'off'});
+ }
+}
+
 async function main(){
  const originalFetch=global.fetch;
  const originalRead=cache.readCachedAssessmentSummaries;
@@ -84,6 +172,7 @@ async function main(){
   await assert.rejects(retry.loadAssessmentSummaries(),/keine gültigen Übersichten/);
   global.fetch=async()=>({ok:true,json:async()=>({assessments:[summary]})});
   assert.deepEqual(await retry.loadAssessmentSummaries(),[summary]);
+  await selfTestRequests();
   console.log('Assessment client regression tests passed (HTTP shapes, offline cache, retry, all shipped sets).');
  } finally {global.fetch=originalFetch;cache.readCachedAssessmentSummaries=originalRead;}
 }

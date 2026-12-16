@@ -34,7 +34,9 @@ export type MobileLearningData = {
   totalQuestions: number;
 };
 
-export function useMobileLearningData(includeEkp?:boolean): MobileLearningData {
+export function useMobileLearningData({includeEkp, includeBase=true}:{
+  includeEkp?:boolean; includeBase?:boolean;
+} = {}): MobileLearningData {
   const { contentSettings: settings, settings:profile, hydrated } = useUserStudyContext();
   const ekp = useEkpSelfTest(includeEkp ?? profile.studyYear==="year4");
   const [base, setAssessments] = useState<AssessmentSummary[]>([]);
@@ -47,7 +49,18 @@ export function useMobileLearningData(includeEkp?:boolean): MobileLearningData {
       setProgress(getAllProgress());
     }
     refreshProgress();
+    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
+    window.addEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
+    return () => {
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
+      window.removeEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!includeBase) return;
     let active = true, fresh = false;
+    setError("");
     void previewAssessmentSummaries().then(local => {
       if (!active || fresh) return;
       const available = local.flatMap(item => item.assessment ? [item.assessment] : []);
@@ -64,14 +77,8 @@ export function useMobileLearningData(includeEkp?:boolean): MobileLearningData {
       if (active) setError(cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden.");
     }).finally(() => { if (active) setLoading(false); });
 
-    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
-    window.addEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
-    return () => {
-      active = false;
-      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
-      window.removeEventListener(PROGRESS_CHANGED_EVENT, refreshProgress);
-    };
-  }, []);
+    return () => { active = false; };
+  }, [includeBase]);
 
   const assessments = useMemo(()=>ekp.self ? [...base,ekp.self] : base,[base,ekp.self]);
   const visibleAssessments = useMemo(
@@ -82,7 +89,7 @@ export function useMobileLearningData(includeEkp?:boolean): MobileLearningData {
     () => deriveLearningData(visibleAssessments, assessments, progress),
     [assessments, progress, visibleAssessments]
   );
-  return { allAssessments: assessments, assessments: visibleAssessments, progress, loading: loading || !hydrated || ekp.loading, error, ...derived };
+  return { allAssessments: assessments, assessments: visibleAssessments, progress, loading: (includeBase && loading) || !hydrated || ekp.loading, error, ...derived };
 }
 
 function deriveLearningData(

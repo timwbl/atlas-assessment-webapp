@@ -6,7 +6,7 @@ import { loadExamPool } from "@/lib/serverExamPool";
 import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
-import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
+import { authenticateRequest, authenticateWithRead, canAccessAltfragen } from "@/lib/serverAuth";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
@@ -18,9 +18,18 @@ export async function GET(
   const id = decodeURIComponent((await context.params).id);
   if (isProtectedAltfragenCatalog(id)) {
     const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
+    const unauthorized = () => NextResponse.json({ error: "Bitte melde dich mit deinem ATLAS-Konto an." }, { status: 401, headers });
+    const missing = () => NextResponse.json({ error: "Katalog nicht gefunden." }, { status: 404, headers });
+    if (isEkpSelfTest(id)) {
+      const result = await authenticateWithRead(request, () => loadEkpAssessment(id, true));
+      if (!result) return unauthorized();
+      const { auth, data: assessment } = result;
+      if (!assessment || (!assessment.active && auth.profile.role !== "admin")) return missing();
+      return NextResponse.json({ assessment }, { headers });
+    }
     const auth = await authenticateRequest(request);
-    if (!auth) return NextResponse.json({ error: "Bitte melde dich mit deinem ATLAS-Konto an." }, { status: 401, headers });
-    if (!isEkpSelfTest(id) && !await canAccessAltfragen(auth)) {
+    if (!auth) return unauthorized();
+    if (!await canAccessAltfragen(auth)) {
       return NextResponse.json({ error: "Die Altfragen-Freigabe fehlt." }, { status: 403, headers });
     }
     try {
@@ -37,8 +46,7 @@ export async function GET(
         }
         return NextResponse.json({ sources: Array.from(sources, ([id, questionIds]) => ({ id, questionIds })) }, { headers });
       }
-      return assessment ? NextResponse.json({ assessment }, { headers })
-        : NextResponse.json({ error: "Katalog nicht gefunden." }, { status: 404, headers });
+      return assessment ? NextResponse.json({ assessment }, { headers }) : missing();
     } catch {
       return NextResponse.json({ error: "Der Fragenkatalog ist zurzeit nicht verfügbar." }, { status: 503, headers });
     }

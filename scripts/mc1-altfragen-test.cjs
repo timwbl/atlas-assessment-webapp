@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 const modules = new Map();
 let stored = null;
 const ekpStorage = new Map();
+const selfTestReads = { full:0, unchanged:0 };
 const reports = new Map();
 const dailyRows = new Map();
 const dailyStore = {
@@ -41,6 +42,18 @@ function load(file) {
     if (name === "@netlify/blobs") return {
       getStore: ({ name }) => name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
         get: async (key) => key === "hs2026-mc1" ? stored : ekpStorage.get(key) ?? null,
+        getWithMetadata: async (key, options) => {
+          assert.equal(options.type, "text");
+          if (!ekpStorage.has(key)) return null;
+          const data = JSON.stringify(ekpStorage.get(key));
+          const etag = require("node:crypto").createHash("sha256").update(data).digest("hex");
+          if (options.etag === etag) {
+            selfTestReads.unchanged++;
+            return {data:null, etag};
+          }
+          selfTestReads.full++;
+          return {data, etag};
+        },
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
           if (stored) return { modified: false };
@@ -64,11 +77,12 @@ async function main() {
     const url = new URL(input);
     const role = options.headers.Authorization.slice(7);
     assert.equal(url.hostname, "auth.fixture.invalid");
-    if (!["admin", "approved", "pending", "circle"].includes(role)) {
+    if (!["admin", "approved", "pending", "circle", "no-profile"].includes(role)) {
       return Response.json({}, { status: 401 });
     }
     if (url.pathname === "/auth/v1/user") return Response.json({ id: role });
     if (url.pathname === "/rest/v1/profiles") {
+      if (role === "no-profile") return Response.json([]);
       assert.ok(url.searchParams.get("select").split(",").includes("atlas_plus_free"));
       return Response.json([{ id: role, role: role === "admin" ? "admin" : "student", close_circle:role==="circle", atlas_plus_free:grantFor===role }]);
     }
@@ -154,6 +168,8 @@ async function main() {
     ekpStorage.set(pastSpec.id,past);
     assert.equal((await summary.GET(request())).status,401);
     assert.equal((await get()).status,401);
+    assert.equal((await get("invalid")).status,401);
+    assert.equal(selfTestReads.full,0);
     const index=await summary.GET(request("pending"));
     assert.equal(index.status,200);
     assert.match(index.headers.get("cache-control"),/private, no-store/);
@@ -164,6 +180,16 @@ async function main() {
     const detailSelf=await (await get("pending")).json();
     assert.equal(detailSelf.assessment.id,selfSpec.id);
     assert.deepEqual(detailSelf.assessment.questions.map(q=>q.id),self.questions.map(q=>q.id));
+    assert.deepEqual(selfTestReads,{full:1,unchanged:1});
+    assert.equal((await get("no-profile")).status,401);
+    assert.equal((await summary.GET(request("no-profile"))).status,401);
+    ekpStorage.set(selfSpec.id,ekpSample({...selfSpec},true));
+    ekpStorage.get(selfSpec.id).questions[0].stem = "Aktualisierte Frage";
+    assert.equal((await (await get("pending")).json()).assessment.questions[0].stem,"Aktualisierte Frage");
+    assert.equal(selfTestReads.full,2);
+    ekpStorage.delete(selfSpec.id);
+    assert.equal((await get("pending")).status,404);
+    ekpStorage.set(selfSpec.id,self);
     assert.equal((await get("pending",pastSpec.id)).status,403);
     assert.equal((await get("approved",pastSpec.id)).status,200);
     const catalog=await list.GET(new Request("https://atlas.fixture.invalid/?family=ekp",{headers:{Authorization:"Bearer approved"}}));

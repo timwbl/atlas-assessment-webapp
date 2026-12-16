@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 import { EKP_CATALOG, isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { prepareEkpSelfTest } from "@/lib/assessmentClient";
 import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { getAssessmentSubject } from "@/lib/assessmentCatalog";
@@ -35,6 +36,7 @@ export function AssessmentCard({ assessment, progress }: Props) {
     <Link
       className="catalog-card catalog-card--assessment"
       href={`/assessment/${assessment.id}`}
+      onClick={selfTest ? prepareEkpSelfTest : undefined}
       prefetch={false}
       style={{ "--catalog-accent": blockColor(assessment.block) } as CSSProperties}
     >

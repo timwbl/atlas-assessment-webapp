@@ -28,12 +28,19 @@ export type AuthenticatedRequest = {
 };
 
 export async function authenticateRequest(request: Request): Promise<AuthenticatedRequest | null> {
+  const identity = await verifyIdentity(request);
+  return identity && loadProfile(identity);
+}
+
+async function verifyIdentity(request: Request) {
   const token = bearerToken(request);
   if (!token) return null;
 
   const user = await supabaseAuthRequest<CloudUser>("user", token).catch(() => null);
-  if (!user?.id) return null;
+  return user?.id ? { user, token } : null;
+}
 
+async function loadProfile({user,token}: Pick<AuthenticatedRequest,"user"|"token">) {
   const profiles = await supabaseServerRestRequest<CloudProfile[]>(
     `profiles?select=id,email,display_name,role,close_circle,atlas_plus_free&id=eq.${encodeURIComponent(user.id)}&limit=1`,
     token
@@ -42,6 +49,15 @@ export async function authenticateRequest(request: Request): Promise<Authenticat
   if (!profile) return null;
 
   return { token, user, profile };
+}
+
+// Overlap independent reads only after verifying the identity. The profile
+// must still exist before the caller can receive any data.
+export async function authenticateWithRead<T>(request: Request, read: () => Promise<T>) {
+  const identity = await verifyIdentity(request);
+  if (!identity) return null;
+  const [auth, data] = await Promise.all([loadProfile(identity), read()]);
+  return auth ? { auth, data } : null;
 }
 
 export async function canExportAssessment(auth: AuthenticatedRequest, assessment: Assessment): Promise<boolean> {

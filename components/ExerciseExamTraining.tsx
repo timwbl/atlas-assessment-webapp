@@ -2,6 +2,8 @@
 
 import { useMemo, useState } from "react";
 import { catalogInsights } from "@/lib/examInsights";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { prepareEkpSelfTest } from "@/lib/assessmentClient";
 import { exerciseExamPools } from "@/lib/practicePool";
 import { examLabel, type ExamId } from "@/lib/studyProgram";
 import type { SemesterId } from "@/lib/summaryDownloads";
@@ -36,7 +38,10 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
       const count=data.totals.total;
       return <div key={id} className={styles.examItem}>
         <button type="button" className={styles.examToggle} aria-expanded={open}
-          aria-controls={panelId} onClick={()=>setExpanded(open ? "" : id)}>
+          aria-controls={panelId} onClick={()=>{
+            if (!open && isEkpSelfTest(id)) prepareEkpSelfTest();
+            setExpanded(open ? "" : id);
+          }}>
           <span className={styles.examIcon}><AtlasIcon name="target" size={22}/></span>
           <span className={styles.examCopy}>
             <strong>{title}</strong>

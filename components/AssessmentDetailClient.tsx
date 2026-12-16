@@ -9,7 +9,7 @@ import { AssessmentPublicReviews } from "./AssessmentPublicReviews";
 import { PageState } from "./ui/PageState";
 import { SummaryLinkPanel } from "./SummaryLinkPanel";
 import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessment } from "@/lib/altfragenAccess";
-import { loadAssessmentById } from "@/lib/assessmentClient";
+import { loadStudyAssessment } from "@/lib/assessmentClient";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT } from "@/lib/assessmentRouteContext";
 import { collectAssessmentTags } from "@/lib/assessmentValidator";
 import { EkpHistoryList } from "./EkpHistory";
@@ -34,7 +34,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
     let active = true;
     setAssessment(null);
     setError("");
-    void loadAssessmentById(id)
+    void loadStudyAssessment(id)
       .then((value) => {
         if (!active) return;
         setAssessment(value);
@@ -46,7 +46,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
       .catch(() => {
         if (active) setError("Die Übung konnte gerade nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.");
       });
-    void refreshAltfragenAccess();
+    if (!isEkpSelfTest(id)) void refreshAltfragenAccess();
     return () => {
       active = false;
     };
@@ -69,6 +69,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
   }, [assessment]);
 
   useEffect(() => {
+    if (isEkpSelfTest(id)) return;
     function updateAltfragenAccess() {
       void refreshAltfragenAccess();
     }
@@ -79,7 +80,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
       window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, updateAltfragenAccess);
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, updateAltfragenAccess);
     };
-  }, []);
+  }, [id]);
 
   async function refreshAltfragenAccess() {
     setAltfragenAccess(await canAccessAltfragen().catch(() => false));

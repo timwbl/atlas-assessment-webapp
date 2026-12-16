@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ensureSession } from "@/lib/supabaseClient";
+import { clearEkpSelfTest } from "@/lib/assessmentClient";
 
 export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => void }) {
   const [file, setFile] = useState<File | null>(null);
@@ -31,6 +32,7 @@ export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => 
       setMessage(payload.draft
         ? `EKP-Entwurf mit ${payload.questionCount} Fragen gespeichert.`
         : `${payload.catalogCount} ${payload.catalogCount === 1 ? "Katalog" : "Kataloge"} mit ${payload.questionCount} Fragen gespeichert.`);
+      clearEkpSelfTest();
       onImported();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Der Import ist fehlgeschlagen.");

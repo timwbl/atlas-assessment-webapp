@@ -29,7 +29,7 @@ import { useMobileLearningData } from "./useMobileLearningData";
 export function MobileAssessments() {
   const term=useExerciseTerm();
   const {year,semester}=term;
-  const data = useMobileLearningData(false);
+  const data = useMobileLearningData({includeEkp:false, includeBase:!!semester});
   const { allAssessments } = data;
   const { contentSettings: settings, settings: profile } = useUserStudyContext();
   const [query, setQuery] = useState("");

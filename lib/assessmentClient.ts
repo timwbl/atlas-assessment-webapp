@@ -2,15 +2,16 @@
 
 import type {
   Assessment,
+  AssessmentSummary,
   LoadedAssessment,
   LoadedAssessmentSummary
 } from "./types";
 import { validateAssessment } from "./assessmentValidator";
 import { normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
 import { isProtectedAltfragenCatalog } from "./altfragenCatalog";
-import { isEkpSelfTest } from "./ekpAltfragen";
+import { EKP_SELF_TEST_ID, isEkpSelfTest } from "./ekpAltfragen";
 import { currentPlan } from "./plusClient";
-import { ensureSession } from "./supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, ensureSession, getStoredSession, type CloudSession } from "./supabaseClient";
 import {
   readCachedAssessment,
   readCachedAssessments,
@@ -157,9 +158,56 @@ export async function loadRoundSources(id: string, signal: AbortSignal): Promise
   return sources;
 }
 
-export async function loadEkpSelfTestSummary() {
-  const session = await ensureSession();
-  if (!session) return null;
+// A short, tab-local handoff between library, details and quiz. Never put
+// signed-in questions in the public IndexedDB cache or reuse another login.
+function selfTestLoader<T extends Assessment | AssessmentSummary>(
+  read: (session: CloudSession) => Promise<T | null>, lifetime: number
+) {
+  type Entry = {
+    user: string; token: string; mode: string; expires: number;
+    request: Promise<T | null>; value?: T;
+  };
+  let entry: Entry | undefined;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  function clear() {
+    clearTimeout(timer);
+    entry = undefined;
+  }
+  function current() {
+    if (!entry) return undefined;
+    const session = getStoredSession();
+    if (!session || entry.user !== session.user.id || entry.token !== session.access_token ||
+        entry.mode !== currentPlan().mode || entry.expires <= Date.now() ||
+        (session.expires_at && session.expires_at * 1000 <= Date.now())) return undefined;
+    return entry;
+  }
+  async function load() {
+    const session = await ensureSession();
+    if (!session) { clear(); return null; }
+    if (getStoredSession()?.access_token !== session.access_token) return null;
+    const hit = current();
+    if (hit) return hit.request;
+    clear();
+    const request = read(session).then(item => {
+      if (current() !== next) return null;
+      if (!item?.active || !isEkpSelfTest(item.id) || item.block !== "EKP") return null;
+      next.value = item;
+      return item;
+    }).finally(() => {
+      if (entry === next && !next.value) clear();
+    });
+    const next: Entry = {
+      user: session.user.id, token: session.access_token, mode: currentPlan().mode,
+      expires: Date.now() + lifetime, request
+    };
+    entry = next;
+    timer = setTimeout(clear, lifetime);
+    return request;
+  }
+  return { load, clear, preview: () => current()?.value, onSessionChange: () => { if (!current()) clear(); } };
+}
+
+const selfTestSummary = selfTestLoader<AssessmentSummary>(async session => {
   const response = await fetch("/api/assessments/ekp-summary", {
     cache:"no-store", headers:{Authorization:"Bearer " + session.access_token}
   });
@@ -167,7 +215,42 @@ export async function loadEkpSelfTestSummary() {
   if (!response.ok) throw new Error("Selbsttestfragen konnten nicht geladen werden.");
   const [row] = normalizeLoadedAssessmentSummaries([await response.json()]);
   const item = row?.assessment;
-  return item?.active && isEkpSelfTest(item.id) && item.block === "EKP" ? item : null;
+  return item ?? null;
+}, 60_000);
+
+const selfTestQuestions = selfTestLoader<Assessment>(
+  session => requestProtectedAssessment(EKP_SELF_TEST_ID, session), 45_000
+);
+
+export const loadEkpSelfTestSummary = selfTestSummary.load;
+export const previewEkpSelfTestSummary = selfTestSummary.preview;
+export function clearEkpSelfTest() {
+  selfTestSummary.clear();
+  selfTestQuestions.clear();
+}
+
+if (typeof window !== "undefined") {
+  const sync = () => {
+    selfTestSummary.onSessionChange();
+    selfTestQuestions.onSessionChange();
+  };
+  window.addEventListener(AUTH_SESSION_CHANGED_EVENT, sync);
+  window.addEventListener("storage", sync);
+}
+
+// The editor continues to use loadAssessmentById for a fresh read including drafts.
+export async function loadStudyAssessment(id: string) {
+  if (!isEkpSelfTest(id)) return loadAssessmentById(id);
+  if (["free", "loading", "error"].includes(currentPlan().mode)) return null;
+  const item = await selfTestQuestions.load();
+  if (!item) throw new Error("Die Selbsttestfragen sind gerade nicht verfügbar.");
+  return item;
+}
+
+export function prepareEkpSelfTest() {
+  void loadStudyAssessment(EKP_SELF_TEST_ID).catch(() => {
+    // An explicit open can retry after a speculative request failed.
+  });
 }
 
 export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1"): Promise<LoadedAssessmentSummary[]> {
@@ -183,8 +266,8 @@ export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1"): P
   return normalizeLoadedAssessmentSummaries(payload.assessments);
 }
 
-async function requestProtectedAssessment(id: string): Promise<Assessment | null> {
-  const session = await ensureSession();
+async function requestProtectedAssessment(id: string, verifiedSession?: CloudSession): Promise<Assessment | null> {
+  const session = verifiedSession ?? await ensureSession();
   if (!session) throw new Error("Melde dich mit deinem freigeschalteten ATLAS-Konto an.");
   const response = await fetch(`/api/assessments/${encodeURIComponent(id)}`, {
     cache: "no-store",
