@@ -389,3 +389,44 @@
   .pagination { padding-inline: .6rem; gap: .45rem; }
   .pagination button { padding-inline: .55rem; }
 }
+
+.downloadRows {
+  container-type: inline-size;
+  margin: .5rem 0;
+  padding: 0;
+  list-style: none;
+}
+.downloadRows li {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) auto;
+  gap: .45rem 1rem;
+  padding: .85rem 0;
+  font-size: .89rem;
+  overflow-wrap: anywhere;
+  border-top: 1px solid var(--atlas-hairline);
+}
+.downloadRows li.personalDownload { grid-template-columns: minmax(0, 1fr) auto; }
+.downloadRows li > div { display: grid; gap: .16rem; }
+.downloadRows small, .downloadRows time {
+  color: var(--atlas-secondary-text);
+  font-size: .8rem;
+  font-variant-numeric: tabular-nums;
+}
+.downloadRefresh {
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--atlas-blue-soft);
+  color: var(--atlas-active-text);
+}
+.downloadRefresh:hover { background: color-mix(in srgb, var(--atlas-blue) 20%, transparent); }
+.downloadPages { display: flex; align-items: center; justify-content: space-between; gap: .45rem; font-size: .82rem; }
+@container (max-width: 38rem) {
+  .downloadRows li:not(.personalDownload) { grid-template-columns: minmax(0, 1fr) auto; }
+  .downloadRows li:not(.personalDownload) div:first-child { grid-column: 1 / -1; }
+}
+@container (max-width: 26rem) {
+  .downloadRows li:not(.personalDownload), .downloadRows li.personalDownload { grid-template-columns: minmax(0, 1fr); }
+}

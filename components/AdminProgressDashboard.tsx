@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import {
@@ -251,6 +252,8 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
               </ul>
             ) : <p className={styles.detailStatus}>Keine Semesterbestellungen erfasst.</p>}
           </section>
+
+          <AdminDownloadHistory key={person.id} personId={person.id} />
 
           <section className={styles.detailSection} aria-labelledby="person-learning">
             <div className={styles.sectionHeading}>

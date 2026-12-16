@@ -1,7 +1,7 @@
 "use client";
 
 import { getCurrentProfile } from "./cloudProgress";
-import { getSupabaseConfig, isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
+import { ensureSession, getStoredSession, getSupabaseConfig, isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
 
 export type SemesterId = "HS2025" | "FS2026" | "HS2026" | "FS2027";
 
@@ -419,7 +419,31 @@ export async function deleteSummaryDownload(id: string, cloudOnly = false): Prom
   notifyDownloadsChanged();
 }
 
-export async function triggerSummaryDownload(summary: SummaryDownload, onProgress?: (fraction: number) => void): Promise<void> {
+// Only the two user-facing libraries opt in. Previews and admin tests never send events.
+async function recordLibraryDownload(file: SummaryDownload, account: string) {
+  const body = JSON.stringify({
+    event_key: crypto.randomUUID(), document_id: file.id,
+    document_updated_at: file.updatedAt, received_bytes: file.fileSize
+  });
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const session = await ensureSession();
+    if (session?.user.id !== account) return;
+    try {
+      await restRequest("rpc/atlas_record_download", {
+        method: "POST", body, cache: "no-store", keepalive: true
+      }, session.access_token);
+      return;
+    } catch {
+      // A temporary reporting failure must never prevent the download or count it twice.
+      if (!attempt) await new Promise(resolve => window.setTimeout(resolve, 800));
+    }
+  }
+}
+
+export async function triggerSummaryDownload(
+  summary: SummaryDownload, onProgress?: (fraction: number) => void, origin?: "library"
+): Promise<void> {
+  const account = origin === "library" && isSupabaseConfigured() ? getStoredSession()?.user.id : null;
   const complete = summary.fileData || summary.filePath || summary.downloadUrl ? summary : await loadSummaryDownloadFile(summary.id);
   if (!complete?.fileData && !complete?.downloadUrl && !complete?.filePath) {
     throw new Error("Download ist nicht verfügbar.");
@@ -428,7 +452,20 @@ export async function triggerSummaryDownload(summary: SummaryDownload, onProgres
   const link = document.createElement("a");
   const chunkManifest = decodeChunkManifest(complete.filePath);
   if (chunkManifest) {
+    if (origin === "library" && complete.fileSize !== chunkManifest.fileSize) {
+      throw new Error("Die Dateigrösse stimmt nicht überein. Bitte lade die Seite neu.");
+    }
     link.href = await createChunkDownloadUrl(chunkManifest, onProgress);
+  } else if (origin === "library") {
+    const url = complete.filePath ? await storageDownloadUrl(complete.filePath) : complete.fileData || complete.downloadUrl!;
+    const response = await fetch(url);
+    if (!response.ok) throw new Error("Die Datei konnte nicht geladen werden. Bitte versuche es erneut.");
+    const blob = await response.blob();
+    if (!blob.size || blob.size !== complete.fileSize) {
+      throw new Error("Der Download ist unvollständig. Bitte versuche es erneut.");
+    }
+    link.href = URL.createObjectURL(blob);
+    onProgress?.(1);
   } else if (complete.filePath && privateDownloadLinks()) {
     const url = new URL(await storageDownloadUrl(complete.filePath));
     url.searchParams.set("download", complete.fileName);
@@ -440,9 +477,13 @@ export async function triggerSummaryDownload(summary: SummaryDownload, onProgres
   }
   link.download = complete.fileName || `${complete.title}.pdf`;
   document.body.appendChild(link);
-  link.click();
-  if (chunkManifest) window.setTimeout(() => URL.revokeObjectURL(link.href), 5000);
-  link.remove();
+  try {
+    link.click();
+    if (account) void recordLibraryDownload(complete, account).catch(() => undefined);
+  } finally {
+    if (link.href.startsWith("blob:")) window.setTimeout(() => URL.revokeObjectURL(link.href), 60_000);
+    link.remove();
+  }
 }
 
 export async function openSummaryDownload(summary: SummaryDownload, options: { page?: number } = {}): Promise<void> {

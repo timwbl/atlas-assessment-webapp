@@ -213,6 +213,19 @@ Für die Übersicht und Kontodetails `supabase/admin-insights.sql` nach den Migr
 für Profile und Semesterbestellungen ausführen. Die Datenbankfunktionen erfordern ein
 angemeldetes Supabase-Admin-Konto. Diese Rolle verwaltet weiterhin auch den Close Circle.
 
+Unter **Admin → Downloads → Downloadverlauf** können Admins nach Name, E-Mail,
+Titel oder Dateiname suchen. **Admin → Nutzer:innen → Konto → Downloadverlauf**
+zeigt die Abrufe einer Person. Beide Ansichten verwenden das gleiche Zeitfenster von
+30 Tagen und zeigen Uhrzeiten für die Schweiz.
+
+Für den Verlauf nach `schema.sql` und `semester-billing.sql` die Migration
+`supabase/download-history.sql` ausführen. Der Auftrag `atlas-download-retention`
+in Supabase Cron bereinigt abgelaufene Einträge stündlich. Eine Kontolöschung entfernt
+zugehörige Einträge direkt. Die App meldet die Übergabe der vollständigen Datei an den
+Browser. Gastabrufe, Testdownloads, Vorschauen und Altfragen-Dokumente bleiben ausgenommen.
+Die Rückmeldung kann bei Netzproblemen fehlen und belegt keine lokale Speicherung.
+`npm run downloads:test` prüft die entsprechenden Abläufe ohne echte Konten.
+
 Close Circle (golden) und Admin (rot) werden neben dem ATLAS-Logo angezeigt. Beide erhalten
 Zugang während des Wartungsmodus. Die Wartungsseite bietet dafür Passwort- und Google-Login.
 Der Server prüft den Account und die aktuelle Mitgliedschaft bei jedem Wartungszugriff;

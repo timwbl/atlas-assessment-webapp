@@ -34,7 +34,7 @@ export function DownloadCard({ file, block, icon, showCopyright = false }: Props
     setError("");
     setProgress(0);
     try {
-      await triggerSummaryDownload(file, (fraction) => setProgress(Math.round(fraction * 100)));
+      await triggerSummaryDownload(file, (fraction) => setProgress(Math.round(fraction * 100)), "library");
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Download nicht verfügbar.");
     } finally {

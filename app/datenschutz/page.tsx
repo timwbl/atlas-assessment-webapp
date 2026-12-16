@@ -37,6 +37,14 @@ export default function PrivacyPage() {
         ]
       },
       {
+        id: "downloads", title: "Downloads von Unterlagen",
+        body: [
+          "Wenn du angemeldet bist und unter «Unterlagen» eine Zusammenfassung oder einen Anki-Stapel herunterlädst, erfasst ATLAS deine Kontokennung, die Dateikennung, den Titel, den Dateinamen, die Version und den Zeitpunkt. Erfasst wird die Übergabe der vollständigen Datei an den Browser. Ob du sie danach speicherst oder öffnest, erfährt ATLAS nicht.",
+          "Nur berechtigte Administratoren können diese Abrufe deinem Namen und deiner E-Mail-Adresse zuordnen. Der Verlauf hilft ihnen, Rückfragen zu Dateiversionen und Probleme beim Bezug von Unterlagen zu klären. Gastdownloads werden keinem Konto zugeordnet.",
+          "Der Verlauf liegt bei Supabase und ist 30 Tage einsehbar. Danach löscht ein stündlicher Bereinigungslauf die Einträge. Bei Löschung deines Kontos werden die zugehörigen Einträge direkt entfernt."
+        ]
+      },
+      {
         id: "verwaltung", title: "Freigaben, Administration und Support",
         items: [
           "Berechtigte Administratoren können für Kontoverwaltung, Support und Qualitätssicherung Namen, E-Mail-Adresse, Anmeldeart, Aktivität, Studienjahr, Zugriffsrechte und Lernstatistiken einsehen. Dazu zählen Versuche und Ergebnisse einzelner Kataloge. Diese Ansicht ist anderen Lernenden nicht zugänglich.",

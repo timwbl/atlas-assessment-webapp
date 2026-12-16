@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CONTACT_EMAIL, LEGAL_DATE, PROVIDER, publicContactAddress } from "@/lib/legal";
+import { CONTACT_EMAIL, LEGAL_DATE, PRIVACY_DATE, PROVIDER, publicContactAddress } from "@/lib/legal";
 import styles from "./LegalPage.module.css";
 
 type LegalSection = {
@@ -32,7 +32,7 @@ export function LegalPage({ intro, sections, title, privacy = false }: {
         </div>
         <div className="legal-page-meta">
           <span>Stand</span>
-          <strong>{LEGAL_DATE}</strong>
+          <strong>{privacy ? PRIVACY_DATE : LEGAL_DATE}</strong>
         </div>
       </header>
       <section className="legal-page-note" id="kontakt" aria-label="Kontakt">

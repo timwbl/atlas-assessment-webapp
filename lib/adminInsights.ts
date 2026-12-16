@@ -63,7 +63,7 @@ export type AdminPeopleFilters = {
 
 type PeoplePage = { total: number; people: AdminPerson[] };
 
-async function readInsights<T>(path: string, params: Record<string, string | number>, signal: AbortSignal): Promise<T> {
+async function readInsights<T>(path: string, params: Record<string, string | number | null>, signal: AbortSignal): Promise<T> {
   const session = await ensureSession();
   if (!session) throw new Error("Melde dich mit einem ATLAS-Admin-Konto an, um Kontodaten zu sehen.");
 
@@ -101,4 +101,24 @@ export function readAdminPeople(filters: AdminPeopleFilters, signal: AbortSignal
 
 export function readAdminPerson(id: string, signal: AbortSignal): Promise<AdminPersonDetail | null> {
   return readInsights("atlas_admin_person", { person_id: id }, signal);
+}
+
+export type DownloadHistory = {
+  total: number;
+  pageSize: number;
+  events: Array<{
+    id: string;
+    title: string;
+    fileName: string;
+    version: string | null;
+    at: string;
+    name: string | null;
+    email: string | null;
+  }>;
+};
+
+export function readDownloadHistory(personId: string | null, search: string, page: number, signal: AbortSignal) {
+  return readInsights<DownloadHistory>("atlas_download_history", {
+    person_id: personId, search_term: search, page_index: page
+  }, signal);
 }

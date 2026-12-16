@@ -29,11 +29,11 @@ type Props = {
   progress: Record<string, AssessmentProgress | null | undefined>;
   title?: string;
   altfragen?: boolean;
-  compactResume?: boolean;
+  catalogLabel?: string;
   reviewCount?: number;
 };
 
-export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, compactResume = false}: Props) {
+export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, catalogLabel}: Props) {
   const [pending, setPending] = useState<{href: string; label: string} | null>(null);
   const [pool, setPool] = useState<RoundSource[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -68,8 +68,8 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
       hint: reviewCount ? `${reviewCount} fällig, unsicher oder markiert` : "Nichts zur Wiederholung"}
   ] as const;
 
-  return <section className={styles.panel} aria-label={title || "Fragerunden"}>
-    {session && !compactResume &&
+  return <section className={styles.panel} aria-label={catalogLabel ? `Kurztraining · ${catalogLabel}` : title || "Fragerunden"}>
+    {session && !catalogLabel &&
       <Link prefetch={false} className={styles.resume} href={`${path}resume=1${origin}`}>
         <AtlasIcon name="play" size={25} />
         <span><strong>Runde fortsetzen</strong>
@@ -78,9 +78,11 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
         <AtlasIcon name="arrowRight" size={19} />
       </Link>}
     <div className={styles.group}>
-      <header className={compactResume ? styles.compactHeader : undefined}>
-        <strong>{session && !compactResume ? "Neue Runde" : "Kurztraining"}</strong>
-        {compactResume ? session && (
+      <header className={catalogLabel ? styles.compactHeader : undefined}>
+        <strong>{session && !catalogLabel ? "Neue Runde" : "Kurztraining"}{" "}
+          {catalogLabel && <span className={styles.catalogLabel}>{catalogLabel}</span>}
+        </strong>
+        {catalogLabel ? session && (
           <Link prefetch={false} className={styles.continueLink} href={`${path}resume=1${origin}`}
             aria-label={`${title}: ${sessionName(session)} fortsetzen, Frage ${session.currentQuestionIndex + 1} von ${session.questionOrder.length}`}
             title={`${sessionName(session)} · Frage ${session.currentQuestionIndex + 1} von ${session.questionOrder.length}`}>
@@ -100,7 +102,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
               <AtlasIcon name={kind.icon} size={20} />
               <small>{loading ? "–" : `${amount} ${amount === 1 ? "Frage" : "Fragen"}`}</small>
             </span>
-            <strong>{kind.title}</strong><small>{hint}</small>
+            <strong>{kind.title}{catalogLabel && <span className="sr-only"> · {title}</span>}</strong><small>{hint}</small>
           </>;
           return amount ? <Link key={kind.key} className={styles.kind} prefetch={false}
             href={href} onClick={event=>start(event,href,kind.title)}>{copy}</Link> :
@@ -125,7 +127,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
       onDismiss={()=>setPending(null)}>
       {dismiss=><div className={styles.confirm}>
         <h2>Laufende Runde ersetzen?</h2>
-        <p>Du bist bei Frage {session.currentQuestionIndex+1} von {session.questionOrder.length}.
+        <p>Du bist {catalogLabel && <>in «{title}» </>}bei Frage {session.currentQuestionIndex+1} von {session.questionOrder.length}.
           Wenn du «{pending.label}» startest, geht der Zwischenstand dieser Runde verloren.
           Abgeschlossene Versuche bleiben gespeichert.</p>
         <button className="btn-secondary" onClick={()=>dismiss()} type="button">Abbrechen</button>

@@ -38,7 +38,7 @@ import {
   type StudyYear
 } from "@/lib/studyProgram";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
-import { EKP_CATALOG, ekpCatalog } from "@/lib/ekpAltfragen";
+import { ekpCatalog } from "@/lib/ekpAltfragen";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
 import type {
   AssessmentProgress,
@@ -287,7 +287,9 @@ export function AltfragenLibrary() {
                 <p className="eyebrow">{STUDY_YEARS.find(({ id }) => id === year)?.label}</p>
                 <h2 className="text-3xl font-black">{examLabel(scope)}</h2>
               </div>
-              <span className="pill">{filtered.length} Übungen</span>
+              <span className="pill">{filtered.length} {scope === "EKP"
+                ? filtered.length === 1 ? "Katalog" : "Kataloge"
+                : filtered.length === 1 ? "Übung" : "Übungen"}</span>
             </div>
             {roundId && (
               <div className="mb-4">
@@ -296,7 +298,7 @@ export function AltfragenLibrary() {
               </div>
             )}
             {filtered.length ? (
-              <div className="catalog-card-grid">
+              <div className={scope === "EKP" ? "ekp-catalog-grid" : "catalog-card-grid"}>
                 {filtered.map((assessment) => (
                   <AltfragenAssessmentCard
                     assessment={assessment}
@@ -412,8 +414,37 @@ function documentBlockIds(document: AltfragenDocument): string[] {
 }
 
 function AltfragenAssessmentCard({ assessment, progress }: { assessment: AssessmentSummary; progress?: AssessmentProgress }) {
-  const seen = Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
+  const ekp = ekpCatalog(assessment.id);
+  const seen = ekp && assessment.questionIds?.length
+    ? assessment.questionIds.filter(id => (progress?.questionStats?.[id]?.seen ?? 0) > 0).length
+    : Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
+  const href = `/assessment/${assessment.id}?origin=altfragen`;
+  if (ekp) {
+    const past = ekp.tag === "Altfrage";
+    const title = past ? "Altprüfungsfragen" : "Selbsttestfragen";
+    const heading = `catalog-${assessment.id}`;
+    return (
+      <article className="ekp-catalog" data-source={ekp.tag} aria-labelledby={heading}>
+        <Link href={href} prefetch={false} className="ekp-catalog-link">
+          <span className="ekp-catalog-icon"><AtlasIcon name={past ? "archive" : "clipboard"} size={23} /></span>
+          <h3 id={heading}>{title}</h3>
+          <span className="ekp-catalog-open"><span>Öffnen</span><AtlasIcon name="arrowRight" size={17} /></span>
+          <div className="ekp-catalog-count">
+            <span>{seen} von {assessment.questionCount} Fragen gesehen</span>
+            <strong>{percent} %</strong>
+          </div>
+          <div className="altfragen-practice-progress" aria-hidden="true">
+            <span style={{ width: `${Math.min(percent, 100)}%` }} />
+          </div>
+        </Link>
+        {assessment.questionCount >= ROUND_SIZE && (
+          <TrainingChoices id={assessment.id} progress={{ [assessment.id]: progress }} sources={[assessment]}
+            title={title} altfragen catalogLabel={past ? "Altprüfung" : "Selbsttest"} />
+        )}
+      </article>
+    );
+  }
   const blocks = altfragenCatalogBlocks(assessment);
   const accent = altfragenBlockAccent(blocks);
   const mc1 = mc1Catalog(assessment.id);
@@ -427,16 +458,16 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
     ? `${blockNumberFromId(blocks[0]) <= 4 ? 1 : 2}. Fachsemester`
     : null;
 
-  const card = (
+  return (
     <Link
       className="catalog-card"
-      href={`/assessment/${assessment.id}?origin=altfragen`}
+      href={href}
       prefetch={false}
       style={{ "--catalog-accent": accent } as CSSProperties}
     >
       <CatalogCardHeader
         badge={`${percent}%`}
-        description={ekpCatalog(assessment.id) ? EKP_CATALOG.yearLabel : mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
+        description={mc1 ? (assessment.title.includes("Mischserie") ? "Prüfungssimulation" : "3. Fachsemester")
           : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
         icon={icon}
         label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}
@@ -455,15 +486,6 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
         </strong>
       </div>
     </Link>
-  );
-  const ekp = ekpCatalog(assessment.id);
-  if (!ekp || assessment.questionCount < ROUND_SIZE) return card;
-  return (
-    <div className="ekp-catalog">
-      {card}
-      <TrainingChoices id={assessment.id} progress={{[assessment.id]:progress}} sources={[assessment]}
-        title={ekp.tag === "Altfrage" ? "Altprüfungsfragen" : "Selbsttestfragen"} altfragen compactResume />
-    </div>
   );
 }
 

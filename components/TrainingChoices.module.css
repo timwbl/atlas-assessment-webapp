@@ -104,3 +104,38 @@
   .meta svg { display:none; }
   .kind > small { grid-column:1/-1; }
 }
+
+/* Group every shortcut with its own source, including the pending round. */
+:global(.ekp-catalog) .panel {
+  padding: 10px var(--catalog-pad) var(--catalog-pad);
+  border-top: 1px solid var(--atlas-hairline);
+  background: color-mix(in srgb, var(--catalog-accent) 4%, var(--atlas-panel-strong));
+  border-radius: 0 0 21px 21px;
+}
+.compactHeader strong {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 1px 8px;
+}
+.catalogLabel {
+  color: var(--catalog-ink);
+  font-size: .875rem;
+  font-weight: 570;
+  letter-spacing: -.01em;
+}
+.compactHeader .continueLink {
+  min-height: 44px;
+  color: var(--catalog-ink);
+  background: color-mix(in srgb, var(--catalog-accent) 11%, transparent);
+}
+.compactHeader .continueLink:hover { background: color-mix(in srgb, var(--catalog-accent) 18%, transparent); }
+.compactHeader + .grid { gap: 10px; }
+.compactHeader + .grid .meta { color: var(--catalog-ink); }
+.compactHeader + .grid [aria-disabled=true] .meta { color: inherit; }
+.compactHeader + .grid a:is(:hover,:focus-visible) { border-color: var(--catalog-accent); }
+.compactHeader + .grid a:is(:hover,:focus-visible) strong { color: var(--catalog-ink); }
+@container (max-width: 24rem) {
+  .group .compactHeader strong { display: grid; gap: 1px; }
+  .catalogLabel { font-size: .8125rem; }
+}

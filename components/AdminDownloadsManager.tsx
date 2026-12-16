@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
 import { AdminAltfragenDocumentsManager } from "./AdminAltfragenDocumentsManager";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
@@ -52,7 +53,7 @@ const emptyDraft = (): Draft => {
 };
 
 export function AdminDownloadsManager() {
-  const [area, setArea] = useState<"summaries" | "anki" | "altfragen">("summaries");
+  const [area, setArea] = useState<"summaries" | "anki" | "altfragen" | "history">("summaries");
 
   return (
     <div className="grid gap-4">
@@ -74,9 +75,13 @@ export function AdminDownloadsManager() {
           <button className={area === "altfragen" ? "is-active" : ""} onClick={() => setArea("altfragen")} type="button">
             Altfragen-Dokumente
           </button>
+          <button className={area === "history" ? "is-active" : ""} onClick={() => setArea("history")} type="button">
+            Downloadverlauf
+          </button>
         </div>
       </section>
-      {area === "altfragen" ? <AdminAltfragenDocumentsManager /> : <SummaryDownloadsManager key={area} anki={area === "anki"} />}
+      {area === "history" ? <AdminDownloadHistory /> :
+        area === "altfragen" ? <AdminAltfragenDocumentsManager /> : <SummaryDownloadsManager key={area} anki={area === "anki"} />}
     </div>
   );
 }
