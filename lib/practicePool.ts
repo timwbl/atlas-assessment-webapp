@@ -1,5 +1,8 @@
 import { blockMatchesExam, examPool, isProtectedAltfragenCatalog, type AltfragenExamId } from "./altfragenCatalog";
-import { examForBlock, isAltfragenValue, isThreeDContent, normalizedBlockId, type StudyYear } from "./studyProgram";
+import {
+  examForBlock, examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
+  studyProfileForLegacyId, type ExamId, type StudyYear, type UserStudySettings
+} from "./studyProgram";
 import { chooseRound } from "./training";
 import type { Assessment, AssessmentProgress, AssessmentSummary, QuickTrainingType } from "./types";
 
@@ -42,6 +45,33 @@ export function practiceBlock(item:Source) {
 export function matchesScope(item:Source,scope:PracticeScope) {
   const block = practiceBlock(item);
   return !!block && (scope.block ? scope.block === block : blockMatchesExam(block,scope.year,scope.exam));
+}
+
+// undefined follows the profile. An explicit null means "Alle Prüfungen".
+export function exerciseExamFilter(semester:string, profile:UserStudySettings, override?:ExamId|null) {
+  const term=studyProfileForLegacyId(semester);
+  if (!term) return null;
+  const preferred=profile.studyYear===term.studyYear && profile.semester===term.semester
+    && profile.examPreparation.mode==="singleExam" ? profile.examPreparation.selectedExams[0] : null;
+  const exam=override===undefined ? preferred : override;
+  return exam && examsForSemester(term.semester,term.studyYear).includes(exam) ? exam : null;
+}
+
+// Exam rounds span the whole exam, independently of the lecture search or a
+// selected individual block. Do not combine identical exam names across years.
+export function exerciseExamPools(semester:string, exam:ExamId|null, catalogs:AssessmentSummary[]) {
+  const term=studyProfileForLegacyId(semester);
+  if (!term) return [];
+  const exams=examsForSemester(term.semester,term.studyYear);
+  return exams.flatMap(name=>{
+    if (exam && exam!==name) return [];
+    const scope=practiceScope(practiceExamId(term.studyYear,name));
+    if (!scope) return [];
+    const sources=catalogs.filter(item=>matchesScope(item,scope) && item.questionIds.length>0);
+    if (!sources.length) return [];
+    const blocks=[...new Set(sources.map(item=>practiceBlock(item)!.slice(-1)))].sort();
+    return [{id:scope.id,exam:name,sources,blocks}];
+  });
 }
 
 export function practiceSelection(scope:PracticeScope,catalogs:AssessmentSummary[],

@@ -43,3 +43,42 @@
   .depth strong { margin:0; }
   .summary dl dt::before { display:none; }
 }
+
+.options { min-width:0; display:grid; gap:1rem; container-type:inline-size; }
+.depthTitle { font-size:1.08rem; font-weight:660; letter-spacing:-.022em; }
+.examTraining {
+  min-width:0; container-type:inline-size; margin-block:1.25rem;
+  padding:clamp(1rem,2vw,1.4rem); color:var(--atlas-text);
+  background:var(--atlas-panel-strong); border:1px solid var(--atlas-hairline);
+  border-radius:var(--atlas-radius-lg);
+}
+.examTraining h2 { margin:0 0 .5rem; font-size:1.16rem; font-weight:680; letter-spacing:-.026em; }
+.examItem+.examItem { border-top:1px solid var(--atlas-hairline); }
+.examToggle {
+  display:flex; align-items:center; gap:1rem; width:100%; padding:.9rem .15rem;
+  color:inherit; background:transparent; text-align:left; border:0; border-radius:12px;
+}
+.examItem:last-child .examToggle[aria-expanded=false] { padding-bottom:.15rem; }
+.examToggle:focus-visible { outline:3px solid var(--atlas-blue); outline-offset:4px; }
+.examIcon {
+  display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:13px;
+  color:var(--atlas-active-text); background:var(--atlas-blue-soft);
+}
+.examCopy { flex:1; display:grid; gap:.17rem; min-width:0; line-height:1.35; }
+.examCopy strong { font-size:1.06rem; font-weight:670; letter-spacing:-.02em; }
+.examCopy span,.examIndex { font-size:.87rem; color:var(--atlas-secondary-text); font-weight:480; }
+.examAction,.examChevron { color:var(--atlas-active-text); font-weight:610; font-size:.9rem; }
+.examChevron { flex:none; transition:transform .18s ease; }
+.examToggle[aria-expanded=true] .examChevron { transform:rotate(180deg); }
+.examToggle:hover .examAction { text-decoration:underline; text-underline-offset:.18rem; }
+.examBody:not([hidden]) { border-top:1px solid var(--atlas-hairline); padding-top:1rem; }
+.examItem:not(:last-child) .examBody:not([hidden]) { padding-bottom:1.25rem; }
+@container (max-width:38rem) {
+  .examToggle { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.22rem .72rem; }
+  .examIcon { grid-column:1; grid-row:1; width:36px; height:36px; border-radius:11px; }
+  .examCopy,.examAction,.examIndex { grid-column:2; }
+  .examCopy span,.examAction,.examIndex { font-size:.825rem; }
+  .examChevron { grid-column:3; grid-row:1; }
+  .examTraining h2 { font-size:1.075rem; }
+}
+@media (prefers-reduced-motion:reduce) { .examChevron { transition:none; } }

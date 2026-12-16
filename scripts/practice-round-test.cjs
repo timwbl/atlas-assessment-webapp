@@ -9,7 +9,7 @@ global.window=Object.assign(new EventTarget(),{localStorage:{getItem:k=>store.ge
   setItem:(k,v)=>store.set(k,v),removeItem:k=>store.delete(k)}});
 window.sessionStorage=window.localStorage;
 const {practiceScope,practiceBlock,practiceDepths,estimatedMinutes,practiceSelection,buildPracticeRound,
-  blockPoolId,practiceExamId,matchesScope}=require("../lib/practicePool");
+  blockPoolId,practiceExamId,matchesScope,exerciseExamPools,exerciseExamFilter}=require("../lib/practicePool");
 const {loadAssessmentFiles}=require("../lib/serverAssessments");
 const {summarizeAssessment}=require("../lib/assessmentSummary");
 const {validateAssessment}=require("../lib/assessmentValidator");
@@ -54,6 +54,27 @@ async function main(){
     const bad=list.find(a=>!matchesScope(a,scope)&&a.questionIds.length);
     assert.equal(buildPracticeRound(scope,items,[bad.id+"::"+bad.questionIds[0]]),null);
     assert.equal(practiceSelection(scope,list,{},"weak",20).length,0);
+  }
+  const single={studyYear:"year1",semester:"hs",examPreparation:{mode:"singleExam",selectedExams:["eMC2"]}};
+  assert.equal(exerciseExamFilter("HS2025",single),"eMC2");
+  assert.equal(exerciseExamFilter("HS2025",single,"eMC1"),"eMC1");
+  assert.equal(exerciseExamFilter("HS2025",single,null),null);
+  assert.equal(exerciseExamFilter("FS2027",single),null);
+  assert.equal(exerciseExamFilter("FS2026",single,"eMC2"),null);
+  const first=exerciseExamPools("HS2025",null,list);
+  const third=exerciseExamPools("HS2026",null,list);
+  assert.deepEqual(first.map(x=>[x.exam,x.blocks]),[["eMC1",["1"]],["eMC2",["2","3","4"]]]);
+  assert.deepEqual(third.map(x=>[x.exam,x.blocks]),[["eMC1",["1","2","3"]]]);
+  assert(!third[0].sources.some(a=>first[0].sources.includes(a)));
+  assert.deepEqual(exerciseExamPools("FS2026","eMC3",list).map(x=>x.blocks),[["5","7","8"]]);
+  assert.deepEqual(exerciseExamPools("HS2026","eMC2",list),[]);
+  assert.deepEqual(exerciseExamPools("HS2025",null,[]),[]);
+  assert.deepEqual(exerciseExamPools("",null,list),[]);
+  for (const pool of [...first,...third]) {
+    const selected=practiceSelection(practiceScope(pool.id),pool.sources,{},"adaptive",35);
+    assert.equal(selected.length,35);
+    const round=buildPracticeRound(practiceScope(pool.id),items,selected);
+    assert(round.questions.every(q=>pool.sources.some(a=>a.id===q.sourceAssessmentId)));
   }
   const scope=practiceScope("block-readiness:j2-block1");
   const example=items.find(a=>matchesScope(a,scope));

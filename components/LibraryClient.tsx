@@ -6,6 +6,7 @@ import type { CSSProperties } from "react";
 import { AssessmentCard } from "./AssessmentCard";
 import { AtlasPageLoading } from "./AtlasPageLoading";
 import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { ExerciseExamTraining } from "./ExerciseExamTraining";
 import { BlockReadinessCard } from "./BlockReadinessCard";
 import { PrivacyNotice } from "./PrivacyNotice";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -31,7 +32,7 @@ import {
   saveAssessmentLibrarySelection
 } from "@/lib/librarySelection";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
-import { blockPoolId } from "@/lib/practicePool";
+import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
 import { currentPlan } from "@/lib/plusClient";
 import { catalogInsights } from "@/lib/examInsights";
 import { useExamClock } from "./ExamProgress";
@@ -41,7 +42,6 @@ import {
   isThreeDContent,
   legacySemesterId,
   normalizedBlockId,
-  selectedBlockIds,
   semesterConfig,
   studyProfileForLegacyId,
   studySemesterForLegacyId,
@@ -57,7 +57,7 @@ import { useUserStudyContext } from "./study/UserStudyProvider";
 const EXERCISES_PER_PAGE = 8;
 
 export function LibraryClient() {
-  const { hydrated, contentSettings: settings, isAdmin } = useUserStudyContext();
+  const { hydrated, contentSettings: settings, settings: profile, isAdmin } = useUserStudyContext();
   const [loaded, setLoaded] = useState<LoadedAssessmentSummary[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
   const [query, setQuery] = useState("");
@@ -82,15 +82,15 @@ export function LibraryClient() {
   }, []);
 
   useEffect(() => {
-    if (!hydrated || !settings.studyYear || !settings.semester) return;
-    const preferredSemester = legacySemesterId(settings.semester, settings.studyYear);
+    if (!hydrated || !profile.studyYear || !profile.semester) return;
+    const preferredSemester = legacySemesterId(profile.semester, profile.studyYear);
     if (!preferredSemester) return;
     setSemester(preferredSemester);
     setBlockId((current) => {
       const selected = current ? getSummaryBlock(current) : null;
       return selected?.semester === preferredSemester ? current : "";
     });
-  }, [hydrated, settings.semester, settings.studyYear]);
+  }, [hydrated, profile.semester, profile.studyYear]);
 
   useEffect(() => {
     function updateProgress() {
@@ -145,28 +145,19 @@ export function LibraryClient() {
   const studySemester = studySemesterForLegacyId(semester);
   const studyProfile = studyProfileForLegacyId(semester);
   const examConfig = semesterConfig(studySemester, studyProfile?.studyYear || settings.studyYear);
-  const [localExam, setLocalExam] = useState<ExamId | null>(null);
-  const selectedExam = localExam;
-  const profileSemesterId = settings.studyYear && settings.semester
-    ? legacySemesterId(settings.semester, settings.studyYear)
-    : null;
+  const [localExam, setLocalExam] = useState<ExamId | null>();
+  const selectedExam = exerciseExamFilter(semester, profile, localExam);
 
   const blockOptions = useMemo(() => {
-    const profileBlockIds = selectedBlockIds(settings);
-    const localExamBlockIds = selectedExam && examConfig
-      ? new Set(examConfig.exams[selectedExam]?.blocks || [])
-      : null;
-    return semester
-      ? blocksForSemester(semester).filter((block) => {
+    if (!semester) return [];
+    const examBlocks = selectedExam && examConfig?.exams[selectedExam]?.blocks;
+    return blocksForSemester(semester).filter((block) => {
       if (isAltfragenValue(block.title) || isThreeDContent(block.title)) return false;
-      const blockIdFromTitle = block.canonicalBlockId || normalizedBlockId(block.title);
-      if (localExamBlockIds && blockIdFromTitle) return localExamBlockIds.has(blockIdFromTitle);
-      if (!settings.studyYear || !settings.semester || semester !== profileSemesterId) return true;
-      if (!blockIdFromTitle) return settings.semester === "fs" && normalizeText(block.title).includes("prufungssimulation");
-      return profileBlockIds.includes(blockIdFromTitle);
-    })
-      : [];
-  }, [examConfig, profileSemesterId, selectedExam, semester, settings]);
+      if (!examBlocks) return true;
+      const id = block.canonicalBlockId || normalizedBlockId(block.title);
+      return !!id && examBlocks.includes(id);
+    });
+  }, [examConfig, selectedExam, semester]);
   const selectedBlock = blockId ? getSummaryBlock(blockId) : null;
   const now=useExamClock();
   const free=currentPlan().mode==="free";
@@ -210,7 +201,7 @@ export function LibraryClient() {
   }
 
   useEffect(() => {
-    setLocalExam(null);
+    setLocalExam(undefined);
   }, [semester]);
 
   const subjects = availableAssessmentSubjects(blockAssessments);
@@ -260,7 +251,7 @@ export function LibraryClient() {
               Übungen
             </h1>
             <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              Übungsfragen nach Fachsemester, Block und Thema.
+              Übungsfragen nach Fachsemester, Prüfung, Block und Thema.
             </p>
           </div>
         </div>
@@ -297,13 +288,14 @@ export function LibraryClient() {
               Zurücksetzen
             </button>
           )}
-          {examConfig && (
-            <div className="study-filter-chips study-filter-chips--library" aria-label="Prüfungsfilter">
-              <button className={!selectedExam ? "is-active" : ""} onClick={() => setExamFilter(null)} type="button">
+          {examConfig && examConfig.defaultExamGroup.length > 1 && (
+            <div className="study-filter-chips study-filter-chips--library" role="group" aria-label="Prüfungsfilter">
+              <button aria-pressed={!selectedExam} className={!selectedExam ? "is-active" : ""} onClick={() => setExamFilter(null)} type="button">
                 Alle
               </button>
               {examConfig.defaultExamGroup.map((exam) => (
                 <button
+                  aria-pressed={selectedExam === exam}
                   className={selectedExam === exam ? "is-active" : ""}
                   key={exam}
                   onClick={() => setExamFilter(exam)}
@@ -316,6 +308,10 @@ export function LibraryClient() {
           )}
         </div>
       </section>
+
+      {semester && !free && (
+        <ExerciseExamTraining semester={semester} exam={selectedExam} catalogs={assessments} progress={progress}/>
+      )}
 
       {semester && (
         <section className="library-block-showcase">

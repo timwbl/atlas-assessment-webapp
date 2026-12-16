@@ -8,7 +8,7 @@ import { examTerms } from "@/lib/examSemester";
 import { catalogInsights } from "@/lib/examInsights";
 import { currentPlan } from "@/lib/plusClient";
 import {
-  estimatedMinutes, matchesScope, practiceDepth, practiceDepths, practiceHref, practiceScope, practiceSelection, practiceTitle,
+  matchesScope, practiceDepth, practiceHref, practiceScope, practiceSelection, practiceTitle,
   type PracticeScope
 } from "@/lib/practicePool";
 import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
@@ -19,7 +19,7 @@ import { AtlasIcon } from "./AtlasIcon";
 import { ReadinessSummary } from "./BlockReadinessCard";
 import { useExamClock } from "./ExamProgress";
 import { QuizEngine } from "./QuizEngine";
-import { TrainingChoices } from "./TrainingChoices";
+import { PracticeOptions } from "./PracticeOptions";
 import { PageState } from "./ui/PageState";
 import styles from "./Practice.module.css";
 
@@ -42,7 +42,6 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
   const scope=useMemo(()=>practiceScope(id)!,[id]);
   const [loaded,setLoaded]=useState<Loaded>();
   const [error,setError]=useState("");
-  const [depth,setDepth]=useState(practiceDepth(limit).size);
   const [progress,setProgress]=useState<Record<string,AssessmentProgress>>({});
   const [generation,setGeneration]=useState(0);
   const [retry,setRetry]=useState(0);
@@ -123,13 +122,12 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
     practiceSummary={<FinalReadiness catalogs={loaded.catalogs} title={`${heading} · Readiness der Übungsfragen`}/>}/>;
   if (!loaded || !data) return <PageState loading title="Kurztraining" message="Deine Fragen werden vorbereitet."/>;
 
-  const total=data.totals.total;
   return <main className={`shell atlas-subpage-shell ${styles.page}`}>
     <div className={styles.links}>
-      <Link className="learn-link" href={scope.block ? "/assessments" : examHref}>
-        <AtlasIcon name="chevronLeft" size={16}/>{scope.block ? "Übungen" : "Prüfungsübersicht"}
+      <Link className="learn-link" href="/assessments">
+        <AtlasIcon name="chevronLeft" size={16}/>Übungen
       </Link>
-      {scope.block && <Link href={examHref} className="learn-link">Gesamte Prüfung · {scope.exam}<AtlasIcon name="chevronRight" size={16}/></Link>}
+      <Link href={examHref} className="learn-link">Prüfungsübersicht · {scope.exam}<AtlasIcon name="chevronRight" size={16}/></Link>
     </div>
     <header><div className="eyebrow">{STUDY_PROGRAM_CONFIG[scope.year].label} · {scope.block ? scope.exam : "Alle Blöcke"}</div>
       <h1>{heading} · Kurztraining</h1></header>
@@ -140,17 +138,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
       </details>
     </section>
     <section className={styles.panel}>
-      <h2>Prüftiefe</h2>
-      <div className={styles.depth} role="group" aria-label="Prüftiefe">
-        {practiceDepths.map(d=>{
-          const n=Math.min(d.size,total);
-          return <button type="button" key={d.size} onClick={()=>setDepth(d.size)} aria-pressed={depth===d.size}>
-            <strong>{d.label}</strong><span>{n} {n===1?"Frage":"Fragen"}</span><span>ca. {estimatedMinutes(d.size,n)} Min.</span>
-          </button>;
-        })}
-      </div>
-      <p className={styles.hint}>{depth===35 ? "Prüfungsmodus mit Feedback am Schluss." : "Training mit direktem Feedback."} Du kannst den Modus wechseln. Es gibt kein Zeitlimit.</p>
-      <TrainingChoices id={scope.id} depth={depth} sources={loaded.catalogs} progress={progress} title={heading}/>
+      <PracticeOptions id={scope.id} title={heading} catalogs={loaded.catalogs} progress={progress} limit={limit}/>
     </section>
   </main>;
 }

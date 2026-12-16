@@ -4,8 +4,9 @@ import Link from "next/link";
 import { currentPlan } from "@/lib/plusClient";
 import { LockKeyhole } from "lucide-react";
 import { useDeferredValue, useMemo, useState } from "react";
+import { ExerciseExamTraining } from "../ExerciseExamTraining";
 import { BlockReadinessCard } from "../BlockReadinessCard";
-import { blockPoolId } from "@/lib/practicePool";
+import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
 import { AssessmentCard } from "@/components/AssessmentCard";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 import { AtlasDropdown } from "@/components/ui/AtlasDropdown";
@@ -28,13 +29,13 @@ import { useMobileLearningData } from "./useMobileLearningData";
 export function MobileAssessments() {
   const data = useMobileLearningData();
   const { allAssessments } = data;
-  const { contentSettings: settings, isAdmin } = useUserStudyContext();
+  const { contentSettings: settings, settings: profile, isAdmin } = useUserStudyContext();
   const [query, setQuery] = useState("");
   const [selection, setSelection] = useState<SemesterId | "" | null>(null);
   const [block, setBlock] = useState("");
-  const [exam, setExam] = useState<ExamId | null>(null);
+  const [exam, setExam] = useState<ExamId | null>();
   const deferredQuery = useDeferredValue(query);
-  const profileSemester = legacySemesterId(settings.semester, settings.studyYear) ?? "";
+  const profileSemester = legacySemesterId(profile.semester, profile.studyYear) ?? "";
   const semesterOptions = DOWNLOAD_SEMESTERS.filter(({ id }) => (
     isAdmin || !settings.studyYear || studyProfileForLegacyId(id)?.studyYear === settings.studyYear
   ));
@@ -43,13 +44,13 @@ export function MobileAssessments() {
     : profileSemester;
   const appliedSettings = useMemo(() => {
     const semesterProfile = studyProfileForLegacyId(semester);
-    if (selection === null || !semesterProfile) {
+    if (!semesterProfile) {
       return selection === "" ? { ...settings, semester: null } : settings;
     }
     return settingsForSemester(settings, semesterProfile.semester, semesterProfile.studyYear);
   }, [selection, semester, settings]);
   const examConfig = semesterConfig(appliedSettings.semester, appliedSettings.studyYear);
-  const selectedExam = exam && examConfig?.defaultExamGroup.includes(exam) ? exam : null;
+  const selectedExam = exerciseExamFilter(semester, profile, exam);
 
   const grouped = useMemo(() => {
     const examBlocks = selectedExam && examConfig ? examConfig.exams[selectedExam]?.blocks : null;
@@ -109,7 +110,7 @@ export function MobileAssessments() {
             onChange={(next) => {
               setSelection(next === profileSemester ? null : next);
               setBlock("");
-              setExam(null);
+              setExam(undefined);
             }}
             options={[
               ...(!settings.studyYear || isAdmin ? [{ value: "" as const, label: "Alle Fachsemester" }] : []),
@@ -148,6 +149,10 @@ export function MobileAssessments() {
           </div>
         )}
       </div>
+
+      {semester && !data.loading && currentPlan().mode!=="free" && (
+        <ExerciseExamTraining semester={semester} exam={selectedExam} catalogs={allAssessments} progress={data.progress}/>
+      )}
 
       <section className="mobile-assessment-list" aria-label="Übungskatalog">
         {data.loading ? <p role="status" className="mobile-exercise-count">Übungen werden geladen …</p> : (
