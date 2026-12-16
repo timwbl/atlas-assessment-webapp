@@ -6,6 +6,8 @@ import {
   Activity, Archive, CalendarDays, Check, ChevronRight, Circle, Cloud, CreditCard,
   GraduationCap, Heart, Pencil, RefreshCw, Target, X, type LucideIcon
 } from "lucide-react";
+import { SupporterThanks } from "./SupporterThanks";
+import { SupporterBadge } from "./SupporterBadge";
 import { BrandContext } from "./AtlasBrand";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { syncAllProgress, updateCurrentProfileName, type CloudProfile } from "@/lib/cloudProgress";
@@ -24,7 +26,7 @@ const nameKey = "atlas-user-display-name";
 
 export function SettingsPageClient({ showSemesterAccess = false }: { showSemesterAccess?: boolean }) {
   const { hydrated, profile, authenticated } = useUserStudyContext();
-  const { variant, plan } = useContext(BrandContext);
+  const { variant, plan, introActive } = useContext(BrandContext);
   const owner = getStoredSession()?.user;
   const unavailable = (!!owner || authenticated) && (!profile || owner?.id !== profile.id);
   return (
@@ -37,6 +39,7 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
             <button className={styles.action} onClick={() => window.location.reload()}>Erneut laden</button>
           </div> : <>
             <Identity profile={profile} email={owner?.email} />
+            {profile && owner?.id === profile.id && !introActive && <SupporterThanks key={profile.id} account={profile.id} />}
             <StudySettings />
             {(profile || showSemesterAccess) && <section aria-labelledby="account-heading">
               <h2 id="account-heading">Konto</h2>
@@ -120,6 +123,7 @@ function Identity({ profile, email }: { profile: CloudProfile | null; email?: st
             {variant === "circle" && <><Circle />Close-Circle</>}
             {variant === "heart" && <Heart aria-label="Herz" />}
           </span>}
+          {profile?.atlas_supporter && <SupporterBadge />}
         </div>
         <span>{address && domain > 0
           ? <>{address.slice(0, domain + 1)}<wbr />{address.slice(domain + 1)}</>

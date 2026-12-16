@@ -131,7 +131,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       </div>
       {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
       {versionReady && !intro.active && <StudyPrompts />}
-      <BrandContext.Provider value={{ variant, plan }}>
+      <BrandContext.Provider value={{ variant, plan, introActive: intro.active }}>
         <AccessContent plan={plan}>{children}</AccessContent>
       </BrandContext.Provider>
       {!isQuiz && (

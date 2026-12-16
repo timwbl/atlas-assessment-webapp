@@ -28,6 +28,7 @@ export type CloudProfile = {
   study_year: number | null;
   close_circle: boolean;
   atlas_plus_free: boolean;
+  atlas_supporter: boolean;
 };
 
 export type SignUpResult = {
@@ -127,7 +128,7 @@ export async function upsertCurrentProfile(user: CloudUser): Promise<CloudProfil
   const metadataName = typeof user.user_metadata?.name === "string"
     ? user.user_metadata.name.trim()
     : "";
-  const select = "id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free";
+  const select = "id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free,atlas_supporter";
   const existing = await restRequest<CloudProfile[]>(
     `profiles?select=${select}&id=eq.${encodeURIComponent(user.id)}&limit=1`
   );
@@ -172,7 +173,7 @@ export async function updateCurrentProfileName(displayName: string): Promise<Clo
   }, session.access_token);
   if (getStoredSession()?.user.id !== session.user.id) throw new Error("Konto gewechselt.");
 
-  const data = await restRequest<CloudProfile[]>("profiles?on_conflict=id&select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free", {
+  const data = await restRequest<CloudProfile[]>("profiles?on_conflict=id&select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free,atlas_supporter", {
     method: "POST",
     headers: { Prefer: "resolution=merge-duplicates,return=representation" },
     body: JSON.stringify([{
@@ -206,13 +207,13 @@ export async function getCurrentProfile(currentUser?: CloudUser): Promise<CloudP
   const user = currentUser || await getCurrentUser();
   if (!user) return null;
   const rows = await restRequest<CloudProfile[]>(
-    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free&id=eq.${encodeURIComponent(user.id)}`
+    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free,atlas_supporter&id=eq.${encodeURIComponent(user.id)}`
   );
   return rows[0] || upsertCurrentProfile(user);
 }
 
 export async function setProfileAccess(
-  userId: string, field: "close_circle" | "atlas_plus_free", enabled: boolean
+  userId: string, field: "close_circle" | "atlas_plus_free" | "atlas_supporter", enabled: boolean
 ): Promise<void> {
   const profile = await getCurrentProfile();
   if (profile?.role !== "admin") throw new Error("Admin-Zugang erforderlich.");

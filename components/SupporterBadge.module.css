@@ -1,0 +1,32 @@
+.mark, .label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.mark {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 18px;
+  height: 18px;
+  color: white;
+  background: linear-gradient(160deg, #199aff, #0065db);
+  box-shadow: 0 0 0 2px var(--atlas-panel-strong);
+}
+.mark svg { width: 11px; height: 11px; }
+.label {
+  gap: .32rem;
+  padding: .24rem .56rem;
+  background: var(--atlas-blue-soft);
+  color: var(--atlas-active-text);
+  font-size: .75rem;
+  font-weight: 650;
+  line-height: 1.28;
+}
+.label svg { width: .83rem; height: .83rem; color: var(--atlas-blue); }
+@media (max-width: 900px) {
+  .mark { display: none; }
+}

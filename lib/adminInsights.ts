@@ -21,6 +21,7 @@ export type AdminPerson = {
   studyYear: number | null;
   closeCircle: boolean;
   freePlus: boolean;
+  supporter: boolean;
   createdAt: string;
   lastSignInAt: string | null;
   emailConfirmedAt: string | null;

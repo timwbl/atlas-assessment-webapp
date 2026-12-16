@@ -1,5 +1,7 @@
 "use client";
 
+import { SupporterBadge } from "./SupporterBadge";
+
 import Image from "next/image";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/legal";
@@ -135,6 +137,7 @@ export function AccountMenu() {
   const initials = displayName
     ? displayName.split(/\s+/).map((part) => part[0]).join("").slice(0, 2).toUpperCase()
     : user?.email?.[0]?.toUpperCase() || "A";
+  const supporter = !compact && profile?.id === user?.id && profile?.atlas_supporter === true;
   const requiresName = !!user && profileChecked && !profile?.display_name?.trim();
   const localProgressCount = Object.keys(getAllProgress()).length;
   const accountEmail = user?.email || "Fortschritt lokal gespeichert";
@@ -390,7 +393,7 @@ export function AccountMenu() {
         <button
           type="button"
           className="account-avatar"
-          aria-label="Account-Menü"
+          aria-label={supporter ? "Account-Menü, ATLAS Supporter*in" : "Account-Menü"}
           aria-controls={open && !compact ? popoverId : undefined}
           aria-expanded={open}
           aria-haspopup="dialog"
@@ -400,7 +403,10 @@ export function AccountMenu() {
             setOpen((value) => !value);
           }}
         >
-          <span className="account-avatar-mark">{initials}</span>
+          <span className="account-avatar-mark">
+            {initials}
+            {supporter && <SupporterBadge compact />}
+          </span>
           <span className="account-avatar-copy">
             <strong>{displayName || "Gastprofil"}</strong>
             <small>{isAdmin ? "ADMIN · Alle Studienjahre" : semesterHeading(studySettings)}</small>

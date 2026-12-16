@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
+import { PersonalThanksEditor } from "./admin/PersonalThanksEditor";
+import { SupporterBadge } from "./SupporterBadge";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import {
@@ -29,7 +31,8 @@ const accessLabels = { pending: "Offen", approved: "Freigegeben", denied: "Abgel
 const orderLabels = { pending: "Zahlung offen", paid: "Bezahlt", refunded: "Erstattet" };
 const providerLabels: Record<string, string> = { email: "E-Mail", google: "Google", apple: "Apple" };
 
-type AccessField = "freePlus" | "closeCircle";
+const profileFields = { freePlus: "atlas_plus_free", closeCircle: "close_circle", supporter: "atlas_supporter" } as const;
+type AccessField = keyof typeof profileFields;
 type Selection = { id: string; label: string; input: "keyboard" | "pointer" };
 
 export function AdminProgressDashboard() {
@@ -94,7 +97,7 @@ export function AdminProgressDashboard() {
           <Filter label="Rolle" value={filters.role} onChange={(value) => filter("role", value)} options={[["all", "Alle Rollen"], ["student", "Nutzer:innen"], ["admin", "Admins"]]} />
           <Filter label="Studienjahr" value={filters.year} onChange={(value) => filter("year", value)} options={[["all", "Alle Studienjahre"], ...years, ["unknown", "Ohne Angabe"]]} />
           <Filter label="E-Mail" value={filters.confirmation} onChange={(value) => filter("confirmation", value)} options={[["all", "Alle Konten"], ["yes", "Bestätigt"], ["no", "Offen"]]} />
-          <Filter label="Zugang" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Zugänge"], ["plus_free", "ATLAS+ kostenlos"], ["yes", "Im Close Circle"], ["no", "Ohne Close Circle"]]} />
+          <Filter label="Status" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Konten"], ["supporter", "ATLAS Supporter*innen"], ["plus_free", "ATLAS+ kostenlos"], ["yes", "Im Close Circle"], ["no", "Ohne Close Circle"]]} />
           <Filter label="Sortieren nach" value={filters.sort} onChange={(value) => filter("sort", value)} options={[["activity", "Letzte Anmeldung"], ["new", "Neuste Konten"], ["name", "Name"]]} />
         </div>
       </section>
@@ -121,7 +124,7 @@ export function AdminProgressDashboard() {
                       <span aria-hidden="true" className={`${styles.avatar} study-year-color--${person.studyYear ?? "unknown"}`}>{initials(person)}</span>
                       <span><strong>{person.displayName || person.email || "Konto ohne Namen"}</strong>{person.displayName && <small>{person.email}</small>}</span>
                     </span>
-                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span>{person.freePlus && <span className={styles.plusLabel}>ATLAS+ kostenlos</span>}</span>
+                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span>{person.freePlus && <span className={styles.plusLabel}>ATLAS+ kostenlos</span>}{person.supporter && <SupporterBadge />}</span>
                     <span className={styles.rowMeta}><small>E-Mail</small><span className={person.emailConfirmedAt ? styles.confirmed : styles.pending}>{person.emailConfirmedAt ? "Bestätigt" : person.email ? "Offen" : "Ohne E-Mail"}</span></span>
                     <span className={styles.rowMeta}><small>Letzte Anmeldung</small><span>{formatDate(person.lastSignInAt)}</span></span>
                     <AtlasIcon className={styles.personArrow} name="chevronRight" size={17} />
@@ -189,10 +192,12 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
     setSaving(true);
     setMessage("");
     try {
-      await setProfileAccess(person.id, field === "freePlus" ? "atlas_plus_free" : "close_circle", enabled);
+      await setProfileAccess(person.id, profileFields[field], enabled);
       setPerson({ ...person, [field]: enabled });
       onMembershipChange(person.id, field, enabled);
-      if (field === "freePlus") {
+      if (field === "supporter") {
+        setMessage(enabled ? "Supporter-Badge aktiviert." : "Supporter-Badge entfernt.");
+      } else if (field === "freePlus") {
         setMessage(enabled ? "ATLAS+ kostenlos freigeschaltet." : "Gratiszugang aufgehoben. Bezahlte Semester bleiben gültig.");
       } else {
         setMessage(enabled ? "Close Circle aktiviert." : "Close Circle entfernt.");
@@ -234,11 +239,14 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
           <section className={styles.detailSection} aria-labelledby="person-access">
             <h3 id="person-access">Zugang und Freigaben</h3>
             <div aria-busy={saving}>
+              <AccessSwitch name="ATLAS Supporter*in" description="Zeigt das blaue Herz im Profil und am Desktop. Die Zugriffsrechte bleiben gleich."
+                checked={person.supporter} disabled={saving} onToggle={() => void toggleMembership("supporter")} />
               <AccessSwitch name="ATLAS+ kostenlos" description="Gilt bis zum Widerruf. Altfragen brauchen eine separate Freigabe."
                 checked={person.freePlus} disabled={saving} onToggle={() => void toggleMembership("freePlus")} />
               <AccessSwitch name="Close Circle" description="Enthält kostenlosen Zugang und Zugriff während Wartungsarbeiten."
                 checked={person.closeCircle} disabled={saving} onToggle={() => void toggleMembership("closeCircle")} />
             </div>
+            <PersonalThanksEditor key={person.id} person={person} />
             {(saving || message) && <p className={styles.detailStatus} role="status">{saving ? "Speichert …" : message}</p>}
             <dl className={styles.detailsGrid}>
               <Fact label="Rolle" value={person.role === "admin" ? "Admin" : "Nutzer:in"} />

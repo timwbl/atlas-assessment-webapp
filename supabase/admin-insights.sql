@@ -1,6 +1,30 @@
 -- Apply after schema.sql, profile-membership.sql, semester-billing.sql and plus-grants.sql.
 begin;
 
+-- A private profile decoration, independent of payments and learning access.
+alter table public.profiles add column if not exists atlas_supporter boolean not null default false;
+
+create or replace function public.guard_atlas_supporter()
+returns trigger language plpgsql security invoker set search_path = '' as $$
+begin
+  if tg_op = 'INSERT' then
+    if not new.atlas_supporter then return new; end if;
+  elsif new.atlas_supporter is not distinct from old.atlas_supporter then
+    return new;
+  end if;
+  if auth.uid() is null then
+    if current_user in ('postgres','supabase_admin','service_role') then return new; end if;
+  elsif public.is_admin(auth.uid()) then
+    return new;
+  end if;
+  raise insufficient_privilege using message = 'Admin account required';
+end;
+$$;
+
+create or replace trigger guard_atlas_supporter
+before insert or update on public.profiles
+for each row execute function public.guard_atlas_supporter();
+
 create or replace function public.atlas_admin_overview()
 returns jsonb
 language plpgsql stable security definer set search_path = ''
@@ -47,7 +71,7 @@ begin
     select u.id, coalesce(u.email, p.email, '') as email,
       coalesce(nullif(trim(p.display_name), ''), nullif(trim(u.raw_user_meta_data->>'name'), ''), '') as name,
       coalesce(p.role, 'student') as role, p.study_year, coalesce(p.close_circle, false) as close_circle,
-      coalesce(p.atlas_plus_free, false) as free_plus, u.created_at, u.last_sign_in_at, u.email_confirmed_at
+      coalesce(p.atlas_plus_free, false) as free_plus, coalesce(p.atlas_supporter, false) as supporter, u.created_at, u.last_sign_in_at, u.email_confirmed_at
     from auth.users u
     left join public.profiles p on p.id = u.id
     where (needle = '' or strpos(lower(coalesce(u.email, p.email, '')), needle) > 0
@@ -55,7 +79,8 @@ begin
            or strpos(u.id::text, needle) > 0)
       and (role_filter = 'all' or coalesce(p.role, 'student') = role_filter)
       and (year_filter = 'all' or coalesce(p.study_year::text, 'unknown') = year_filter)
-      and (circle_filter = 'all' or (circle_filter = 'plus_free' and p.atlas_plus_free)
+      and (circle_filter = 'all' or (circle_filter = 'supporter' and p.atlas_supporter)
+           or (circle_filter = 'plus_free' and p.atlas_plus_free)
            or (circle_filter in ('yes','no') and coalesce(p.close_circle, false) = (circle_filter = 'yes')))
       and (confirmation_filter = 'all'
            or (u.email is not null and (u.email_confirmed_at is not null) = (confirmation_filter = 'yes')))
@@ -74,7 +99,7 @@ begin
   select jsonb_build_object('total', (select count(*) from filtered), 'people', coalesce(jsonb_agg(
     jsonb_build_object(
       'id', id, 'email', email, 'displayName', name, 'role', role, 'studyYear', study_year,
-      'closeCircle', close_circle, 'freePlus', free_plus, 'createdAt', created_at, 'lastSignInAt', last_sign_in_at,
+      'closeCircle', close_circle, 'freePlus', free_plus, 'supporter', supporter, 'createdAt', created_at, 'lastSignInAt', last_sign_in_at,
       'emailConfirmedAt', email_confirmed_at
     ) order by position
   ), '[]'::jsonb)) into result from page;
@@ -121,7 +146,7 @@ begin
     'id', u.id, 'email', coalesce(u.email, p.email, ''),
     'displayName', coalesce(nullif(trim(p.display_name), ''), nullif(trim(u.raw_user_meta_data->>'name'), ''), ''),
     'role', coalesce(p.role, 'student'), 'studyYear', p.study_year, 'closeCircle', coalesce(p.close_circle, false),
-    'freePlus', coalesce(p.atlas_plus_free, false),
+    'freePlus', coalesce(p.atlas_plus_free, false), 'supporter', coalesce(p.atlas_supporter, false),
     'createdAt', u.created_at, 'emailConfirmedAt', u.email_confirmed_at, 'lastSignInAt', u.last_sign_in_at,
     'hasPassword', coalesce(length(u.encrypted_password) > 0, false),
     'providers', coalesce((select jsonb_agg(distinct i.provider) from auth.identities i where i.user_id = u.id), '[]'::jsonb),
