@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
 import { getSemesterAccess } from "@/lib/semesterAccess";
 import { PLUS_START, plusActive } from "@/lib/semesterBilling";
+import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
+import { EKP_SELF_TEST_ID, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadAssessmentFiles } from "@/lib/serverAssessments";
 import { DailyError, grantDay, publicDay, quota, renderGrant } from "@/lib/dailyRounds";
 
@@ -27,14 +29,21 @@ async function handle(request: Request, mutate=false) {
       return reply({mode:"free",...publicDay(day)});
     }
     if (typeof target!=="string" || !target || target.length>256) throw new DailyError("Ungültige Auswahl.");
-    const bank=(await loadAssessmentFiles()).flatMap(row=>row.assessment ? [row.assessment] : []);
+    async function practiceBank(source:string) {
+      if (isEkpSelfTest(source)) {
+        const self = await loadEkpAssessment(EKP_SELF_TEST_ID);
+        return self ? [self] : [];
+      }
+      return (await loadAssessmentFiles()).flatMap(row=>row.assessment ? [row.assessment] : []);
+    }
     if(kind==="open"){
       const grant=(await quota(id)).grants.find(g=>g.id===target);
       if(!grant) throw new DailyError("Die Runde ist nicht mehr verfügbar.",404);
-      return reply({assessment:renderGrant(grant,bank)});
+      return reply({assessment:renderGrant(grant,await practiceBank(grant.target))});
     }
     if ((kind!=="practice" && kind!=="short") || typeof attempt!=="string" ||
         !/^[a-f0-9-]{36}$/i.test(attempt)) throw new DailyError("Ungültige Runde.");
+    const bank=await practiceBank(target);
     const day=await quota(id,state=>grantDay(state,bank,kind,target,attempt));
     return reply({mode:"free",...publicDay(day),id:day.grants.find(row=>row.attempt===attempt)?.id});
   } catch(error) {

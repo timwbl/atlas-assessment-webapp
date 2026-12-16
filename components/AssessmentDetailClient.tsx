@@ -13,12 +13,12 @@ import { loadAssessmentById } from "@/lib/assessmentClient";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT } from "@/lib/assessmentRouteContext";
 import { collectAssessmentTags } from "@/lib/assessmentValidator";
 import { EkpHistoryList } from "./EkpHistory";
-import { EKP_CATALOG, ekpCatalog } from "@/lib/ekpAltfragen";
+import { EKP_CATALOG, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
-import { rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
+import { exerciseLibraryHref, rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
 import { getProgress, PROGRESS_CHANGED_EVENT, resetProgress, reviewQuestionIds } from "@/lib/progressStore";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import type { Assessment, AssessmentProgress } from "@/lib/types";
@@ -125,7 +125,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
   const primaryDescription = assessment.sourceSummary || "Keine Beschreibung hinterlegt.";
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
   const isAltfragen = isAltfragenAssessment(assessment);
-  const backHref = isAltfragen ? examSelection(assessment) : "/assessments";
+  const backHref = isAltfragen ? examSelection(assessment) : exerciseLibraryHref(assessment);
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
   const blockLabel = isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
@@ -278,7 +278,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
           </button>
         </aside>
       </section>
-      {isAltfragen && progress?.questionHistory &&
+      {(isAltfragen || isEkpSelfTest(assessment.id)) && progress?.questionHistory &&
         <EkpHistoryList assessment={assessment} history={progress.questionHistory} />}
     </main>
   );

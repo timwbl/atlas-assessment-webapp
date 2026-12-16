@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useEkpSelfTest } from "./useEkpSelfTest";
 import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen } from "@/lib/altfragenAccess";
 import { isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
 import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
@@ -51,5 +52,7 @@ export function useLearningCatalog() {
       window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
     };
   },[]);
-  return {catalogs,progress,loading,owner,error};
+  const ekp=useEkpSelfTest(true);
+  const combined=useMemo(()=>ekp.self ? [...catalogs,ekp.self] : catalogs,[catalogs,ekp.self]);
+  return {catalogs:combined,progress,loading,owner,error,ekpLoading:ekp.loading};
 }

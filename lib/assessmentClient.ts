@@ -8,6 +8,7 @@ import type {
 import { validateAssessment } from "./assessmentValidator";
 import { normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
 import { isProtectedAltfragenCatalog } from "./altfragenCatalog";
+import { isEkpSelfTest } from "./ekpAltfragen";
 import { currentPlan } from "./plusClient";
 import { ensureSession } from "./supabaseClient";
 import {
@@ -154,6 +155,19 @@ export async function loadRoundSources(id: string, signal: AbortSignal): Promise
   const { sources } = await response.json();
   if (!Array.isArray(sources)) throw new Error("Ungültige Fragenliste.");
   return sources;
+}
+
+export async function loadEkpSelfTestSummary() {
+  const session = await ensureSession();
+  if (!session) return null;
+  const response = await fetch("/api/assessments/ekp-summary", {
+    cache:"no-store", headers:{Authorization:"Bearer " + session.access_token}
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error("Selbsttestfragen konnten nicht geladen werden.");
+  const [row] = normalizeLoadedAssessmentSummaries([await response.json()]);
+  const item = row?.assessment;
+  return item?.active && isEkpSelfTest(item.id) && item.block === "EKP" ? item : null;
 }
 
 export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1"): Promise<LoadedAssessmentSummary[]> {

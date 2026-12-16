@@ -1,0 +1,43 @@
+.panel,.empty,.locked {
+  background:var(--atlas-panel-strong); color:var(--atlas-text); border:1px solid var(--atlas-hairline);
+  border-radius:var(--atlas-radius-lg); padding:clamp(16px,2vw,22px); margin-block:1rem;
+}
+.panel { display:flex; flex-wrap:wrap; align-items:flex-end; gap:1.25rem 2rem; }
+.field { display:grid; gap:.55rem; min-width:0; max-width:100%; }
+.field>span { font-weight:680; font-size:.77rem; letter-spacing:.055em; text-transform:uppercase; color:var(--atlas-secondary-text); }
+.segment,.only {
+  border-radius:14px; display:flex; align-items:stretch; padding:4px; gap:2px;
+  background:var(--atlas-panel-tint); border:1px solid var(--atlas-hairline);
+}
+.segment button,.only {
+  font-size:.92rem; line-height:1.2; text-align:center; min-height:38px; font-weight:610;
+  padding:.55rem .82rem; color:var(--atlas-secondary-text);
+}
+.segment button { flex:1 1 auto; border-radius:10px; white-space:nowrap; transition:background .15s,color .15s; }
+.segment button[aria-pressed=true] {
+  color:var(--atlas-text); background:var(--atlas-panel-strong);
+  box-shadow:0 1px 4px rgb(0 0 0 / 12%),0 0 0 1px var(--atlas-hairline);
+}
+.segment button:hover { color:var(--atlas-active-text); }
+.segment button:focus-visible { outline:2px solid var(--atlas-focus); outline-offset:1px; }
+.segment b { display:none; font-weight:inherit; }
+.only { align-items:center; justify-content:center; min-height:48px; color:var(--atlas-active-text); background:var(--atlas-blue-soft); }
+.empty { text-align:center; padding-block:clamp(40px,6vw,80px); }
+.empty h2 { font-size:1.4rem; letter-spacing:-.03em; margin:.4rem 0 0; font-weight:680; }
+.prompt { margin:1.25rem 0; color:var(--atlas-secondary-text); }
+.locked { display:flex; align-items:center; gap:.85rem; text-decoration:none; }
+.locked>svg { color:var(--atlas-active-text); flex:none; }
+.locked>span { display:grid; gap:3px; flex:1; }
+.locked small { color:var(--atlas-secondary-text); font-size:.87rem; }
+.locked:hover { background:var(--atlas-blue-soft); }
+@media(max-width:760px) {
+  .panel { gap:1.1rem; margin-block:.65rem 1rem; padding:14px; }
+  .field { width:100%; }
+  .segment button { flex:1 1 0; padding:.65rem .12rem; min-height:40px; font-size:clamp(.76rem,3.55vw,.92rem); }
+  .segment button span { display:none; }
+  .segment b { display:inline; }
+  .only { justify-self:start; min-width:5rem; min-height:40px; }
+}
+@media(max-width:350px) {
+  .segment button { white-space:normal; }
+}

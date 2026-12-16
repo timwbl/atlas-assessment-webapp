@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { currentPlan } from "@/lib/plusClient";
 import { LockKeyhole } from "lucide-react";
-import { useDeferredValue, useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ExerciseExamTraining } from "../ExerciseExamTraining";
 import { BlockReadinessCard } from "../BlockReadinessCard";
 import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
@@ -13,11 +13,11 @@ import { AtlasDropdown } from "@/components/ui/AtlasDropdown";
 import { compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
 import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { DOWNLOAD_SEMESTERS, type SemesterId } from "@/lib/summaryDownloads";
+import { ExerciseTerm, useExerciseTerm } from "../ExerciseTerm";
+import { EkpExercises } from "../EkpCatalog";
 import {
   blockIdForContent,
   examLabel,
-  legacySemesterId,
   matchesStudyProfile,
   semesterConfig,
   settingsForSemester,
@@ -27,32 +27,30 @@ import {
 import { useMobileLearningData } from "./useMobileLearningData";
 
 export function MobileAssessments() {
-  const data = useMobileLearningData();
+  const term=useExerciseTerm();
+  const {year,semester}=term;
+  const data = useMobileLearningData(false);
   const { allAssessments } = data;
-  const { contentSettings: settings, settings: profile, isAdmin } = useUserStudyContext();
+  const { contentSettings: settings, settings: profile } = useUserStudyContext();
   const [query, setQuery] = useState("");
-  const [selection, setSelection] = useState<SemesterId | "" | null>(null);
   const [block, setBlock] = useState("");
   const [exam, setExam] = useState<ExamId | null>();
   const deferredQuery = useDeferredValue(query);
-  const profileSemester = legacySemesterId(profile.semester, profile.studyYear) ?? "";
-  const semesterOptions = DOWNLOAD_SEMESTERS.filter(({ id }) => (
-    isAdmin || !settings.studyYear || studyProfileForLegacyId(id)?.studyYear === settings.studyYear
-  ));
-  const semester = selection === "" || semesterOptions.some(({ id }) => id === selection)
-    ? selection ?? profileSemester
-    : profileSemester;
+  useEffect(()=>{
+    setQuery("");
+    setBlock("");
+    setExam(undefined);
+  },[semester,year]);
+  const semesterProfile = studyProfileForLegacyId(semester);
   const appliedSettings = useMemo(() => {
-    const semesterProfile = studyProfileForLegacyId(semester);
-    if (!semesterProfile) {
-      return selection === "" ? { ...settings, semester: null } : settings;
-    }
-    return settingsForSemester(settings, semesterProfile.semester, semesterProfile.studyYear);
-  }, [selection, semester, settings]);
-  const examConfig = semesterConfig(appliedSettings.semester, appliedSettings.studyYear);
+    const configured = studyProfileForLegacyId(semester);
+    return configured ? settingsForSemester(settings, configured.semester, configured.studyYear) : null;
+  }, [semester, settings]);
+  const examConfig = semesterProfile && semesterConfig(semesterProfile.semester, semesterProfile.studyYear);
   const selectedExam = exerciseExamFilter(semester, profile, exam);
 
   const grouped = useMemo(() => {
+    if (!appliedSettings) return [];
     const examBlocks = selectedExam && examConfig ? examConfig.exams[selectedExam]?.blocks : null;
     const groups = new Map<string, typeof allAssessments>();
     allAssessments.forEach((assessment) => {
@@ -90,48 +88,7 @@ export function MobileAssessments() {
         <Link href="/altfragen">Altfragen {currentPlan().mode==="free" && <LockKeyhole size={14} aria-label="Gesperrt"/>}</Link>
       </nav>
 
-      <div className="mobile-exercise-filters">
-        <label className="mobile-exercise-search">
-          <span>Übung suchen</span>
-          <input
-            autoComplete="off"
-            className="mobile-assessment-search"
-            inputMode="search"
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Thema, Fach oder KV"
-            type="search"
-            value={query}
-          />
-        </label>
-        <div className="mobile-exercise-field">
-          <span>Fachsemester</span>
-          <AtlasDropdown
-            ariaLabel="Fachsemester auswählen"
-            onChange={(next) => {
-              setSelection(next === profileSemester ? null : next);
-              setBlock("");
-              setExam(undefined);
-            }}
-            options={[
-              ...(!settings.studyYear || isAdmin ? [{ value: "" as const, label: "Alle Fachsemester" }] : []),
-              ...semesterOptions.map(({ id, title, order }) => ({ value: id, label: title, shortLabel: `${order}. Semester` }))
-            ]}
-            value={semester}
-          />
-        </div>
-        <div className="mobile-exercise-field">
-          <span>Block</span>
-          <AtlasDropdown
-            ariaLabel="Block auswählen"
-            disabled={!grouped.length}
-            onChange={setBlock}
-            options={[
-              { value: "", label: "Alle Blöcke" },
-              ...grouped.map(([id, items]) => ({ value: id, label: formatBlockLabel(items[0].block) }))
-            ]}
-            value={block}
-          />
-        </div>
+      <ExerciseTerm term={term}>
         {examConfig && examConfig.defaultExamGroup.length > 1 && (
           <div className="study-filter-chips mobile-exam-filters" aria-label="Prüfungsfilter" role="group">
             <button aria-pressed={!selectedExam} className={!selectedExam ? "is-active" : ""} onClick={() => { setExam(null); setBlock(""); }} type="button">Alle Prüfungen</button>
@@ -148,6 +105,35 @@ export function MobileAssessments() {
             ))}
           </div>
         )}
+      </ExerciseTerm>
+      {year==="year4" && <EkpExercises progress={data.progress}/>}
+      {semester && <>
+      <div className="mobile-exercise-filters">
+        <label className="mobile-exercise-search">
+          <span>Übung suchen</span>
+          <input
+            autoComplete="off"
+            className="mobile-assessment-search"
+            inputMode="search"
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Thema, Fach oder KV"
+            type="search"
+            value={query}
+          />
+        </label>
+        <div className="mobile-exercise-field">
+          <span>Block</span>
+          <AtlasDropdown
+            ariaLabel="Block auswählen"
+            disabled={!grouped.length}
+            onChange={setBlock}
+            options={[
+              { value: "", label: "Alle Blöcke" },
+              ...grouped.map(([id, items]) => ({ value: id, label: formatBlockLabel(items[0].block) }))
+            ]}
+            value={block}
+          />
+        </div>
       </div>
 
       {semester && !data.loading && currentPlan().mode!=="free" && (
@@ -182,6 +168,7 @@ export function MobileAssessments() {
           </div>
         )}
       </section>
+      </>}
     </main>
   );
 }

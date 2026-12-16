@@ -5,10 +5,14 @@ export const EKP_CATALOG = {
   block: "Altfragen"
 } as const;
 
+// Keep the historical key stable across scopes, grants and saved sessions.
+export const EKP_SELF_TEST_ID = "altfragen_j4_ekp_selbsttest";
 export const EKP_CATALOGS = [
   { id: "altfragen_j4_ekp_altpruefungen", title: "EKP · Altprüfungsfragen", tag: "Altfrage" },
-  { id: "altfragen_j4_ekp_selbsttest", title: "EKP · Selbsttestfragen", tag: "Selbsttest" }
+  { id: EKP_SELF_TEST_ID, title: "EKP · Selbsttestfragen", tag: "Selbsttest" }
 ] as const;
+
+export const isEkpSelfTest = (id?: string) => id === EKP_SELF_TEST_ID;
 
 export function ekpCatalog(id: string) {
   return EKP_CATALOGS.find((item) => item.id === id);

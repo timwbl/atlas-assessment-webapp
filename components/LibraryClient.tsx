@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
+import { EkpExercises } from "./EkpCatalog";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AssessmentCard } from "./AssessmentCard";
@@ -21,10 +22,7 @@ import {
 } from "@/lib/assessmentCatalog";
 import {
   blocksForSemester,
-  DOWNLOAD_SEMESTERS,
-  getSummaryBlock,
-  semesterTitle,
-  type SemesterId
+  semesterTitle
 } from "@/lib/summaryDownloads";
 import {
   clearAssessmentLibrarySelection,
@@ -40,7 +38,6 @@ import {
   examLabel,
   isAltfragenValue,
   isThreeDContent,
-  legacySemesterId,
   normalizedBlockId,
   semesterConfig,
   studyProfileForLegacyId,
@@ -57,11 +54,13 @@ import { useUserStudyContext } from "./study/UserStudyProvider";
 const EXERCISES_PER_PAGE = 8;
 
 export function LibraryClient() {
-  const { hydrated, contentSettings: settings, settings: profile, isAdmin } = useUserStudyContext();
+  const { hydrated, settings: profile } = useUserStudyContext();
+  const term=useExerciseTerm();
+  const {semester,year}=term;
+  const needsCatalog=!!semester;
   const [loaded, setLoaded] = useState<LoadedAssessmentSummary[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
   const [query, setQuery] = useState("");
-  const [semester, setSemester] = useState<SemesterId | "">("");
   const [blockId, setBlockId] = useState("");
   const [tag, setTag] = useState("");
   const [subject, setSubject] = useState("");
@@ -69,65 +68,31 @@ export function LibraryClient() {
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const savedSelection = loadAssessmentLibrarySelection();
-    if (savedSelection) {
-      setSemester(savedSelection.semester);
-      setBlockId(savedSelection.blockId);
-    }
-
+    if (!needsCatalog) return;
     void loadAssessmentSummaries()
       .then(setLoaded)
       .catch((loadError: unknown) => setError(loadError instanceof Error ? loadError.message : "Laden fehlgeschlagen."));
-    setProgress({...getAllProgress()});
-  }, []);
+  }, [needsCatalog]);
 
   useEffect(() => {
-    if (!hydrated || !profile.studyYear || !profile.semester) return;
-    const preferredSemester = legacySemesterId(profile.semester, profile.studyYear);
-    if (!preferredSemester) return;
-    setSemester(preferredSemester);
-    setBlockId((current) => {
-      const selected = current ? getSummaryBlock(current) : null;
-      return selected?.semester === preferredSemester ? current : "";
-    });
-  }, [hydrated, profile.semester, profile.studyYear]);
+    const saved = loadAssessmentLibrarySelection();
+    setBlockId(saved?.semester===semester ? saved.blockId : "");
+    setTag("");
+    setSubject("");
+    setQuery("");
+    setPage(1);
+  }, [semester,year]);
 
   useEffect(() => {
     function updateProgress() {
       setProgress({...getAllProgress()});
     }
-
+    updateProgress();
     window.addEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
     return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
   }, []);
 
-  function resetToMainSelection() {
-    clearAssessmentLibrarySelection();
-    setSemester("");
-    setBlockId("");
-    setTag("");
-    setSubject("");
-    setQuery("");
-    setPage(1);
-  }
-
-  function selectSemester(nextSemester: SemesterId) {
-    setSemester(nextSemester);
-    setBlockId("");
-    setTag("");
-    setSubject("");
-    setQuery("");
-    setPage(1);
-    clearAssessmentLibrarySelection();
-  }
-
   const deferredQuery = useDeferredValue(query);
-  const semesterOptions = useMemo(() => {
-    if (isAdmin) return DOWNLOAD_SEMESTERS;
-    const activeStudyYear = settings.studyYear || (semester ? studyProfileForLegacyId(semester)?.studyYear : null);
-    if (!activeStudyYear) return DOWNLOAD_SEMESTERS;
-    return DOWNLOAD_SEMESTERS.filter((item) => studyProfileForLegacyId(item.id)?.studyYear === activeStudyYear);
-  }, [isAdmin, semester, settings.studyYear]);
   const assessments = useMemo(
     () => loaded
       .map((item) => item.assessment)
@@ -144,7 +109,7 @@ export function LibraryClient() {
   );
   const studySemester = studySemesterForLegacyId(semester);
   const studyProfile = studyProfileForLegacyId(semester);
-  const examConfig = semesterConfig(studySemester, studyProfile?.studyYear || settings.studyYear);
+  const examConfig = semesterConfig(studySemester, studyProfile?.studyYear);
   const [localExam, setLocalExam] = useState<ExamId | null>();
   const selectedExam = exerciseExamFilter(semester, profile, localExam);
 
@@ -158,7 +123,7 @@ export function LibraryClient() {
       return !!id && examBlocks.includes(id);
     });
   }, [examConfig, selectedExam, semester]);
-  const selectedBlock = blockId ? getSummaryBlock(blockId) : null;
+  const selectedBlock = blockOptions.find(item=>item.id===blockId);
   const now=useExamClock();
   const free=currentPlan().mode==="free";
   const blockCards = useMemo(() => {
@@ -234,7 +199,7 @@ export function LibraryClient() {
   const visibleAssessments = sortedAssessments.slice(pageStart, pageEnd);
   const selectedBlockKey = selectedBlock ? selectedBlock.canonicalBlockId || normalizedBlockId(selectedBlock.title) : null;
   const blockQuestionCount = blockAssessments.reduce((sum, assessment) => sum + assessment.questionCount, 0);
-  const loadingCatalog = hydrated && loaded.length === 0 && !error;
+  const loadingCatalog = !hydrated || (!!semester && loaded.length === 0 && !error);
 
   useEffect(() => {
     setPage(1);
@@ -251,7 +216,7 @@ export function LibraryClient() {
               Übungen
             </h1>
             <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              Übungsfragen nach Fachsemester, Prüfung, Block und Thema.
+              Wähle dein Studienjahr und das passende Fachsemester.
             </p>
           </div>
         </div>
@@ -261,33 +226,7 @@ export function LibraryClient() {
         <PrivacyNotice />
       </div>
 
-      <section className="exercise-control-panel">
-        <div className="exercise-control-copy">
-          <div className="eyebrow">Lernphase</div>
-          <h2>{semester ? semesterTitle(semester) : "Fachsemester wählen"}</h2>
-          <Link className="exercise-profile-link" href="/settings">
-            {isAdmin ? "Admin · Alle Studienjahre verfügbar" : "Fachsemester im Profil ändern"}
-            <AtlasIcon name="arrowRight" size={14} />
-          </Link>
-        </div>
-        <div className="exercise-control-actions">
-          <div className="exercise-semester-tabs" aria-label="Fachsemester auswählen">
-            {semesterOptions.map((item) => (
-              <button
-                className={semester === item.id ? "is-active" : ""}
-                key={item.id}
-                onClick={() => selectSemester(item.id)}
-                type="button"
-              >
-                {item.title}
-              </button>
-            ))}
-          </div>
-          {(semester || blockId) && (
-            <button className="exercise-reset-button" type="button" onClick={resetToMainSelection}>
-              Zurücksetzen
-            </button>
-          )}
+      <ExerciseTerm term={term}>
           {examConfig && examConfig.defaultExamGroup.length > 1 && (
             <div className="study-filter-chips study-filter-chips--library" role="group" aria-label="Prüfungsfilter">
               <button aria-pressed={!selectedExam} className={!selectedExam ? "is-active" : ""} onClick={() => setExamFilter(null)} type="button">
@@ -306,8 +245,8 @@ export function LibraryClient() {
               ))}
             </div>
           )}
-        </div>
-      </section>
+      </ExerciseTerm>
+      {year==="year4" && <EkpExercises progress={progress}/>}
 
       {semester && !free && (
         <ExerciseExamTraining semester={semester} exam={selectedExam} catalogs={assessments} progress={progress}/>
@@ -402,9 +341,9 @@ export function LibraryClient() {
         </section>
       )}
 
-      {error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
+      {semester && error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
 
-      {invalid.length > 0 && (
+      {semester && invalid.length > 0 && (
         <section className="card library-panel mt-5 p-4">
           <h2 className="font-black">Validierungsfehler</h2>
           <div className="mt-3 grid gap-2">
@@ -414,14 +353,6 @@ export function LibraryClient() {
               </div>
             ))}
           </div>
-        </section>
-      )}
-
-      {!semester && (
-        <section className="card library-empty-card mt-5 p-8 text-center">
-          <div className="eyebrow">Start</div>
-          <h2 className="mt-2 text-2xl font-black">Bitte wähle ein Fachsemester</h2>
-          <p className="mt-2 text-[var(--muted)]">Danach kannst du den passenden Block auswählen.</p>
         </section>
       )}
 

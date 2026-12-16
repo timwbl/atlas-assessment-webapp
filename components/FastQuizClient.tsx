@@ -134,7 +134,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
     <section className={styles.panel}>
       <ReadinessSummary data={data} title="Readiness der Übungsfragen"/>
       <details className={styles.help}><summary>Wie entsteht der Wert?</summary>
-        <p>Gefestigte Fragen zählen 50 %, die letzten bis zu 100 Antworten 30 % und die Erstversuche 20 %. Der Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Er ist keine Bestehensprognose. Freigeschaltete Altfragen zählen zusätzlich in der Prüfungsübersicht.</p>
+        <p>Gefestigte Fragen zählen 50 %, die letzten bis zu 100 Antworten 30 % und die Erstversuche 20 %. Der Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Er ist keine Bestehensprognose. In der Gesamt-Readiness zählen freigeschaltete Altfragen zu 65 % und Übungsfragen zu 35 %.</p>
       </details>
     </section>
     <section className={styles.panel}>

@@ -9,7 +9,7 @@ import { loadActiveAssessments, loadAssessmentById, loadProtectedAltfragenSummar
 import { AdminAltfragenCatalogImport } from "./AdminMc1CatalogImport";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
-import { EKP_CATALOGS, ekpCatalog } from "@/lib/ekpAltfragen";
+import { EKP_CATALOGS, EKP_SELF_TEST_ID, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { analyzeQuestionQuality } from "@/lib/questionQuality";
 import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
@@ -37,7 +37,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   async function addImportedCatalogs() {
     const summaries = await loadProtectedAltfragenSummaries();
     const ids = new Set(summaries.flatMap(({ assessment }) => assessment ? [assessment.id] : []));
-    for (const catalog of EKP_CATALOGS) ids.add(catalog.id);
+    for (const catalog of EKP_CATALOGS) if (!isEkpSelfTest(catalog.id)) ids.add(catalog.id);
     const imported = (await Promise.all([...ids].map(loadAssessmentById)))
       .filter((item): item is Assessment => !!item);
     setDraft((current) => current || (imported[0] ? structuredClone(imported[0]) : null));
@@ -52,8 +52,11 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   useEffect(() => {
     setLoading(true);
     setError("");
-    void loadActiveAssessments()
-      .then((items) => {
+    void Promise.all([
+      loadActiveAssessments(),
+      contentType==="assessment" ? loadAssessmentById(EKP_SELF_TEST_ID).catch(()=>null) : null
+    ]).then(([base,self]) => {
+        const items=self ? [...base,self] : base;
         const matching = items.filter((item) => (
           contentType === "altfragen" ? isAltfragenAssessment(item) : !isAltfragenAssessment(item)
         )).map(applyStoredQuestionQualityReviews).sort(compareAssessmentsByNumber);
@@ -216,7 +219,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
             <h2>{contentType === "altfragen" ? "Altfragen verwalten" : "Übungseditor"}</h2>
             <p>
               {!!ekpCatalog(draft.id)
-                ? (draft.active ? "Freigegebener EKP-Katalog." : "EKP-Entwurf · nur für die Redaktion sichtbar.")
+                ? (draft.active ? (isEkpSelfTest(draft.id) ? "EKP-Selbsttest · unter Übungen ohne Altfragen-Freigabe verfügbar." : "EKP-Altprüfungsfragen · persönliche Freigabe erforderlich.") : "EKP-Entwurf · nur für die Redaktion sichtbar.")
                 : isProtectedAltfragenCatalog(draft.id)
                   ? "Dieser Katalog wird über die Altfragen-Freigabe bereitgestellt. Änderungen im Editor dienen der Vorschau."
                   : "Änderungen bleiben lokal im Browser, bis du das JSON exportierst und in /public/assessments ersetzt."}

@@ -3,6 +3,7 @@
 import { ReportQuestion } from "./QuestionReports";
 import { AtlasIcon } from "./AtlasIcon";
 import { isMixedRound, practiceScope, practiceHref } from "@/lib/practicePool";
+import { exerciseLibraryHref } from "@/lib/librarySelection";
 import { examPool, examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { EkpHistory } from "./EkpHistory";
@@ -122,7 +123,7 @@ export function ResultsPage({ daily, practiceSummary, saveWarning, syncIndicator
           {daily ? <Link className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
             {practice ? "Neue Runde" : random ? "Neue Zufallsrunde" : "Erneut starten"}
           </button>}
-          <Link className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : "/assessments"}>
+          <Link className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : exerciseLibraryHref(assessment)}>
             {practice ? "Zur Readiness" : altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
           </Link>
         </div>

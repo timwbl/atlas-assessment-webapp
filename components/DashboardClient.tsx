@@ -9,6 +9,7 @@ import { useMobileLearningData } from "@/components/mobile/useMobileLearningData
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { cloudSyncAvailable, getCurrentProfile, getCurrentUser } from "@/lib/cloudProgress";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { examForBlock } from "@/lib/studyProgram";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 
@@ -43,6 +44,7 @@ type DashboardScope = {
 
 export function DashboardClient() {
   const data = useMobileLearningData();
+  const ekp = data.assessments.length===1 && isEkpSelfTest(data.assessments[0].id);
   const [firstName, setFirstName] = useState("");
 
   useEffect(() => {
@@ -130,7 +132,7 @@ export function DashboardClient() {
   const actions: DashboardAction[] = [
     {
       title: "Übungen",
-      description: "Nach Block, Titel oder Fach suchen",
+      description: ekp ? "EKP · Selbsttestfragen" : "Nach Block, Titel oder Fach suchen",
       href: "/assessments",
       icon: "book",
       meta: `${scopedAssessments.length} verfügbar`
@@ -173,7 +175,8 @@ export function DashboardClient() {
         <article className="dashboard-next-study">
           <p className="eyebrow">{first ? "Dein Einstieg" : data.resume && resumeAssessment ? "Laufende Übung" : "Training"}</p>
           <h2>{primaryAssessment ? compactAssessmentTitle(primaryAssessment) : "Wähle eine Übung"}</h2>
-          {first && <p>Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung.</p>}
+          {first && <p>{ekp ? "Starte mit den EKP-Selbsttestfragen. Im Training siehst du nach jeder Antwort die Erklärung."
+              : "Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung."}</p>}
           {primaryAssessment && <p>{assessmentMeta(primaryAssessment)} · {primaryAssessment.questionCount} Fragen</p>}
           <Link className="btn-primary" href={resumeHref}>
             <AtlasIcon name="play" />
@@ -184,7 +187,7 @@ export function DashboardClient() {
           <h2 id="study-directory-heading">{first ? "Weitere Möglichkeiten" : "Übungen und Wiederholung"}</h2>
           <ul className="dashboard-study-list">
             {(first ? [
-              { title: "Kurz trainieren", description: "Fragen aus einem Block", icon: "play" as const, href: "/train", meta: "" },
+              { title: "Kurz trainieren", description: ekp ? "EKP · Selbsttestfragen" : "Fragen aus einem Block", icon: "play" as const, href: ekp ? "/assessments?year=year4" : "/train", meta: "" },
               { title: "Zusammenfassungen", description: "Unterlagen nach Studienjahr", icon: "book" as const, href: "/downloads", meta: "" }
             ] : actions).map((action) => (
               <li key={action.title}><DashboardLearningLink action={action} /></li>

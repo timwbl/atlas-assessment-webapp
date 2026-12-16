@@ -22,7 +22,7 @@ export async function GET(request: Request) {
     const family = new URL(request.url).searchParams.get("family");
     const [catalogs, ...ekp] = await Promise.all([
       family === "ekp" ? Promise.resolve([]) : loadMc1Catalogs(),
-      ...(family === "mc1" ? [] : EKP_CATALOGS.map(({ id }) => loadEkpAssessment(id)))
+      ...(family === "mc1" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage").map(({ id }) => loadEkpAssessment(id)))
     ]);
     const assessments = [...catalogs, ...ekp.filter((entry) => entry !== null)].map((assessment) => ({
       file: `${assessment.id}.json`,

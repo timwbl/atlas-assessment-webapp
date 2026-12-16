@@ -11,11 +11,11 @@ import { TrainingChoices } from "./TrainingChoices";
 import { blockPoolId, practiceBlock, practiceExamId, practiceHref } from "@/lib/practicePool";
 import { blockMatchesExam, catalogMatchesExam } from "@/lib/altfragenCatalog";
 import { isAltfragenValue } from "@/lib/studyProgram";
-import { examInsights } from "@/lib/examInsights";
+import { READINESS_WEIGHTS, examInsights } from "@/lib/examInsights";
 import { activeExam, examTerms, profileTerm, termSettings } from "@/lib/examSemester";
 import { stages } from "@/lib/training";
 import { examLabel } from "@/lib/studyProgram";
-import { ExamCounts, ExamScore, useExamClock } from "./ExamProgress";
+import { ExamCounts, ExamScore, ReadinessSources, sourceLabels, readinessTitle, useExamClock } from "./ExamProgress";
 import styles from "./ExamProgress.module.css";
 
 const terms = examTerms.map(term=>({value:term.id,label:term.label}));
@@ -27,7 +27,7 @@ function Detail({label,n,d}:{label:string;n:number;d:number}) {
 
 export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;initialExam?:string}) {
   const {settings,hydrated,updateSettings}=useUserStudyContext();
-  const {catalogs,progress,loading,owner,error}=useLearningCatalog();
+  const {catalogs,progress,loading,owner,error,ekpLoading}=useLearningCatalog();
   const saved=profileTerm(settings);
   const [choice,setChoice]=useState<{id:string;exam?:string;owner:string}>();
   const chosen=choice?.owner===owner ? choice : undefined;
@@ -80,7 +80,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
       </div>}
     </div>}
     {error && <p role="alert">{error}</p>}
-    {!hydrated || loading ? <p role="status">Prüfungsstand laden …</p> : !term ?
+    {!hydrated || loading || (term?.year==="year4" && ekpLoading) ? <p role="status">Prüfungsstand laden …</p> : !term ?
       <section className={styles.surface}><h2>Für welches Semester lernst du?</h2>
         <p>Wähle oben dein Semester. Wenn du die Auswahl speicherst, öffnet ATLAS künftig direkt die passenden Prüfungen.</p></section> :
       !exam || !data?.totals.total ? <section className={styles.surface}>
@@ -92,10 +92,17 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         <section className={styles.surface} aria-label="Prüfungsfortschritt">
           <div className={styles.overview}>
             <ExamScore data={data}/>
-            <div><h2>{examLabel(exam)} · Readiness</h2>
-              <p>{data.index===null ? "Ab 20 auswertbaren Erstversuchen siehst du deine Readiness." : "Lernstand aus gefestigten Fragen und Trefferquoten"}</p></div>
+            <div><h2>{examLabel(exam)} · {data.split ? "Gesamt-Readiness" : "Readiness"}</h2>
+              <p>{data.split ? (data.index===null ? "Ab 20 auswertbaren Erstversuchen je Fragenart." :
+                "Gewichteter Lernstand aus beiden Fragenarten.") :
+                `Nur ${readinessTitle(data)}${data.index===null ? " · Ab 20 auswertbaren Erstversuchen" : ""}`}</p></div>
           </div>
+          <ReadinessSources data={data}/>
           <ExamCounts data={data}/>
+          {data.self.total>0 && <div className={styles.next}>
+            <div><small>4. Studienjahr · EKP</small><h3>Selbsttestfragen</h3></div>
+            <Link className="btn-primary" href="/assessments?year=year4">Zu den Übungen</Link>
+          </div>}
           {data.practice.total>0 && <div className={styles.next}>
             <div><small>Übungsfragen · alle Blöcke</small><h3>{data.practice.total} Fragen{running ? "" : " · Prüftiefe wählen"}</h3></div>
             <Link className="btn-primary" prefetch={false} href={practiceHref(mix)+(running?"?resume=1":"")}>
@@ -105,12 +112,12 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         </section>
         {!!groups.blocks.length && <section className={styles.surface}>
           <h2>Readiness pro Block</h2>
-          <p>Hier zählen die Übungsfragen. In die gesamte Prüfung fliessen zusätzlich deine freigeschalteten Altfragen ein.</p>
+          <p>Die Blockwerte basieren auf deinen Übungsfragen. In der Gesamt-Readiness zählen freigeschaltete Altfragen zu 65 %.</p>
           {groups.blocks.map(([block,items])=><BlockReadinessCard key={block} id={blockPoolId(block)}
             catalogs={items} progress={progress}/>)}
         </section>}
         {!!groups.past.length && <section className={styles.surface}>
-          <h2>{exam==="EKP" ? "EKP-Kataloge" : "Altfragen"}</h2>
+          <h2>{exam==="EKP" ? "Altprüfungsfragen" : "Altfragen"}</h2>
           {exam==="EKP" ? groups.past.map(item=><details key={item.id} className={styles.fold}>
             <summary>{item.title}</summary>
             <TrainingChoices id={item.id} sources={[item]} progress={progress} title={item.title} altfragen/>
@@ -137,11 +144,18 @@ function ExamBreakdown({data,ekp}:{data:Data;ekp:boolean}) {
   const groups=[...data.groups].sort(([,a],[,b])=>b.due-a.due || b.weak-a.weak);
   return <>
     <section className={styles.surface}>
-      <h2>Trefferquote</h2>
-      <Detail label="Beim ersten Versuch" n={data.first.correct} d={data.first.known}/>
-      <Detail label={data.last.known===1?"Letzte Antwort":`Letzte ${data.last.known||100} Antworten`} n={data.last.correct} d={data.last.known}/>
+      <h2>Trefferquoten</h2>
+      {(["past","practice"] as const).map(key=>{
+        const {total,first,last}=data.sources[key];
+        return total>0 && <div key={key}>
+          {data.split && <h3 className={styles.sourceTitle}>{sourceLabels(data)[key]}</h3>}
+          <Detail label="Beim ersten Versuch" n={first.correct} d={first.known}/>
+          <Detail label={last.known===1?"Letzte Antwort":`Letzte ${last.known||100} Antworten`} n={last.correct} d={last.known}/>
+        </div>;
+      })}
       <details className={styles.hint}><summary>Wie wird die Readiness berechnet?</summary>
-        <p>Der Anteil gefestigter Fragen zählt 50 %, die Trefferquote der letzten bis zu 100 Antworten 30 % und die der belegten Erstversuche 20 %. Der Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Er ist keine Bestehensprognose.</p>
+        {data.split && <p>Für die Gesamt-Readiness zählen {sourceLabels(data).past} zu {READINESS_WEIGHTS.past} % und {sourceLabels(data).practice} zu {READINESS_WEIGHTS.practice} %. ATLAS rundet erst nach der Gewichtung.</p>}
+        <p>Je Fragenart zählen der Anteil gefestigter Fragen zu 50 %, die Trefferquote der letzten bis zu 100 Antworten zu 30 % und die der auswertbaren Erstversuche zu 20 %. Jeder Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Die Readiness ist keine Bestehensprognose.</p>
         <p>Es zählen vollständige Antworten aus abgeschlossenen Runden. Teilpunkte gelten hier als Fehler. Ältere Verläufe können lückenhaft sein.</p>
       </details>
     </section>

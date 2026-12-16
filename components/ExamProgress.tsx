@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { examInsights } from "@/lib/examInsights";
+import { examInsights, READINESS_MINIMUM, READINESS_WEIGHTS } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
@@ -33,20 +33,52 @@ export function useExamClock() {
   return time;
 }
 
+export function sourceLabels(data:Insights) {
+  return {past:data.self.total ? "Altprüfungsfragen" : "Altfragen",
+    practice:data.self.total ? "Selbsttestfragen" : "Übungsfragen"};
+}
+
+export function readinessTitle(data:Insights) {
+  const labels=sourceLabels(data);
+  return data.split ? "Gesamt-Readiness" : data.past.total ? labels.past : labels.practice;
+}
+
 export function ExamScore({data}:{data:Insights}) {
-  const score = data.index;
-  const initial = Math.min(data.first.known,data.last.known,20);
+  const score=data.index;
+  const qualified=data.sources.past.qualified+data.sources.practice.qualified;
+  const target=READINESS_MINIMUM*(data.split ? 2 : 1);
+  const fill=score ?? qualified*100/target;
   return <div className={styles.score} role="img" aria-label={score===null
-    ? `${initial} von 20 Fragen für die erste Readiness` : `Readiness ${score} von 100`}>
+    ? `${qualified} von ${target} Fragen für die erste ${data.split ? "Gesamt-Readiness" : "Readiness"}`
+    : `${data.split ? "Gesamt-Readiness" : "Readiness"} ${score} von 100`}>
     <svg viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-hairline)" strokeWidth="5"/>
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-blue)" strokeWidth="5"
-        strokeLinecap={(score ?? initial) > 0 ? "round" : "butt"} pathLength="100" transform="rotate(-90 40 40)"
-        strokeDasharray={`${score ?? initial*5} 100`} />
+        strokeLinecap={fill>0 ? "round" : "butt"} pathLength="100" transform="rotate(-90 40 40)"
+        strokeDasharray={`${fill} 100`} />
     </svg>
-    <strong>{score ?? initial}</strong>
-    <small>von {score===null ? 20 : 100}</small>
+    <strong>{score ?? qualified}</strong>
+    <small>von {score===null ? target : 100}</small>
   </div>;
+}
+
+export function ReadinessSources({data}:{data:Insights}) {
+  if (!data.split) return null;
+  const labels=sourceLabels(data);
+  return <dl className={styles.sources} aria-label="Readiness nach Fragenart">
+    {(["past","practice"] as const).map(key=>{
+      const source=data.sources[key];
+      const missing=READINESS_MINIMUM-source.qualified;
+      return <div key={key}>
+        <dt>{labels[key]} <span aria-label={`Gewichtung ${READINESS_WEIGHTS[key]} Prozent`}>{READINESS_WEIGHTS[key]} %</span></dt>
+        {source.index===null ?
+          <dd className={styles.pending}>{source.total<READINESS_MINIMUM ? "Zu wenige Fragen" :
+            `Noch ${missing} ${missing===1 ? "Frage" : "Fragen"}`}</dd> :
+          <dd><span className={styles.track} aria-hidden="true"><i style={{width:source.index+"%"}}/></span>
+            <b>{source.index}<small>/100</small></b></dd>}
+      </div>;
+    })}
+  </dl>;
 }
 
 export function ExamCounts({data}:{data:Insights}) {
@@ -104,7 +136,7 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
     exam, data:examInsights(catalogs,progress,term.year,exam,now)
   })),[term,settings,catalogs,progress,now]);
 
-  if ((loading && !allAssessments.length && term.year !== "year4") || (!supplement && term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
+  if ((loading && !allAssessments.length && term.year !== "year4") || ((loading || !supplement) && term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
   return <>
     {error && <p role="alert">{error}</p>}
     {supplement?.error && <p className={styles.quiet}>Altfragen konnten nicht aktualisiert werden.</p>}
@@ -114,9 +146,11 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
           {data.totals.total>0 && <ExamScore data={data} />}
           <div className={styles.rowCopy}>
             <strong>{examLabel(exam)}</strong>
-            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen" : !supplement || supplement.error ? "Nur Übungsfragen" :
-              data.index===null ? "Bis zur ersten Readiness" : "Readiness"}</span>
+            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen"
+              : data.split ? (data.index===null ? "Bis zur Gesamt-Readiness" : "Gesamt-Readiness")
+              : `Nur ${readinessTitle(data)}`}</span>
           </div>
+          <ReadinessSources data={data}/>
           {!!data.totals.total && <ExamCounts data={data}/>}
           <AtlasIcon name="chevronRight" size={18}/>
         </Link>)}

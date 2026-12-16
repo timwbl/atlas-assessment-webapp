@@ -42,7 +42,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
             <strong>{title}</strong>
             <span>{blocks.length===1 ? "Block" : "Blöcke"} {blocks.join(", ")} · {count.toLocaleString("de-CH")} {count===1?"Frage":"Fragen"}</span>
           </span>
-          {data.index!==null && <span className={styles.examIndex}>Readiness {data.index}/100</span>}
+          {data.index!==null && <span className={styles.examIndex}>Übungs-Readiness {data.index}/100</span>}
           <span className={styles.examAction}>
             {open ? "Schliessen" : session?.questionOrder.length
               ? `Laufende Runde · ${session.currentQuestionIndex+1}/${session.questionOrder.length}`

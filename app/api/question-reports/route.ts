@@ -7,7 +7,7 @@ import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
-import { ekpCatalog } from "@/lib/ekpAltfragen";
+import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { reportReasons, type QuestionReport } from "@/lib/questionReports";
 
 export const dynamic = "force-dynamic";
@@ -35,7 +35,7 @@ export async function POST(request: Request) {
   try {
     const ekp = ekpCatalog(assessmentId);
     const mc1 = mc1Catalog(assessmentId);
-    const protectedContent = !!(ekp || mc1);
+    const protectedContent = !!(ekp || mc1) && !isEkpSelfTest(assessmentId);
     if (protectedContent && !await canAccessAltfragen(auth)) return response({}, 403);
     const assessment = ekp ? await loadEkpAssessment(assessmentId)
       : mc1 ? await loadMc1Assessment(assessmentId) : await loadServerAssessmentById(assessmentId);

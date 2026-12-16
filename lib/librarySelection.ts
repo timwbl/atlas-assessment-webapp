@@ -6,6 +6,8 @@ import {
   type SemesterId
 } from "./summaryDownloads";
 import type { Assessment } from "./types";
+import { isEkpSelfTest } from "./ekpAltfragen";
+import { studyProfileForLegacyId } from "./studyProgram";
 import { assessmentMatchesLibraryBlock } from "./assessmentCatalog";
 
 const STORAGE_KEY = "atlas-assessment-library-selection-v1";
@@ -47,6 +49,13 @@ export function saveAssessmentLibrarySelection(semester: SemesterId, blockId: st
 export function clearAssessmentLibrarySelection(): void {
   if (typeof window === "undefined") return;
   window.localStorage.removeItem(STORAGE_KEY);
+}
+
+export function exerciseLibraryHref(assessment: Assessment) {
+  if (isEkpSelfTest(assessment.id)) return "/assessments?year=year4";
+  const match = findAssessmentLibraryBlock(assessment);
+  const year = match && studyProfileForLegacyId(match.semester)?.studyYear;
+  return match && year ? `/assessments?year=${year}&semester=${match.semester}` : "/assessments";
 }
 
 export function rememberAssessmentLibrarySelectionFromAssessment(assessment: Assessment): void {

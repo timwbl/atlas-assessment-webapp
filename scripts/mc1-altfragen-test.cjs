@@ -6,6 +6,7 @@ const ts = require("typescript");
 const root = path.resolve(__dirname, "..");
 const modules = new Map();
 let stored = null;
+const ekpStorage = new Map();
 const reports = new Map();
 const dailyRows = new Map();
 const dailyStore = {
@@ -39,7 +40,7 @@ function load(file) {
     if (name === "server-only") return {};
     if (name === "@netlify/blobs") return {
       getStore: ({ name }) => name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
-        get: async (key) => key === "hs2026-mc1" ? stored : null,
+        get: async (key) => key === "hs2026-mc1" ? stored : ekpStorage.get(key) ?? null,
         setJSON: async (_key, value, options) => {
           assert.equal(options.onlyIfNew, true);
           if (stored) return { modified: false };
@@ -133,6 +134,48 @@ async function main() {
     ...(body === undefined ? {} : { method: "POST", body: JSON.stringify(body) }),
   });
   const params = { params: Promise.resolve({ id: catalogs[0].id }) };
+  const [pastSpec,selfSpec] = load("lib/ekpAltfragen.ts").EKP_CATALOGS;
+  function ekpSample(spec,active=true) {
+    const item=example({...spec,count:20});
+    item.active=active;
+    item.questions.forEach(q=>Object.assign(q,{
+      tags:[spec.tag],reviewStatus:"reviewed",
+      structuredExplanation:{correctReasoning:"Begründung",wrongAnswerExplanations:{B:"Begründung"},
+        references:[{title:"Testquelle",url:"https://fixture.invalid/"}]}
+    }));
+    return item;
+  }
+  {
+    const summary=load("app/api/assessments/ekp-summary/route.ts");
+    const get=(role,id=selfSpec.id)=>detail.GET(request(role),{params:Promise.resolve({id})});
+    const self=ekpSample(selfSpec);
+    const past=ekpSample(pastSpec);
+    ekpStorage.set(selfSpec.id,self);
+    ekpStorage.set(pastSpec.id,past);
+    assert.equal((await summary.GET(request())).status,401);
+    assert.equal((await get()).status,401);
+    const index=await summary.GET(request("pending"));
+    assert.equal(index.status,200);
+    assert.match(index.headers.get("cache-control"),/private, no-store/);
+    const {assessment}=await index.json();
+    assert.equal(assessment.id,selfSpec.id);
+    assert.equal(assessment.block,"EKP");
+    assert.ok(!("questions" in assessment));
+    const detailSelf=await (await get("pending")).json();
+    assert.equal(detailSelf.assessment.id,selfSpec.id);
+    assert.deepEqual(detailSelf.assessment.questions.map(q=>q.id),self.questions.map(q=>q.id));
+    assert.equal((await get("pending",pastSpec.id)).status,403);
+    assert.equal((await get("approved",pastSpec.id)).status,200);
+    const catalog=await list.GET(new Request("https://atlas.fixture.invalid/?family=ekp",{headers:{Authorization:"Bearer approved"}}));
+    assert.deepEqual((await catalog.json()).assessments.map(row=>row.assessment.id),[pastSpec.id]);
+    ekpStorage.set(selfSpec.id,ekpSample(selfSpec,false));
+    assert.equal((await get("pending")).status,404);
+    assert.equal((await summary.GET(request("admin"))).status,404);
+    assert.equal((await get("admin")).status,200);
+    ekpStorage.set(selfSpec.id,self);
+    ekpStorage.delete(pastSpec.id);
+    console.log("EKP access, active self-test only, IDs, summaries and draft isolation passed.");
+  }
   {
     const api=load("app/api/plus/route.ts");
     const {localDay,quota}=load("lib/dailyRounds.ts");
@@ -164,6 +207,17 @@ async function main() {
     const state=async()=> (await api.GET(request("approved"))).json();
     assert.equal((await state()).mode,"free");
     assert.equal((await call("practice",catalogs[0].id)).status,404);
+    assert.equal((await call("practice",pastSpec.id,randomUUID(),"pending")).status,404);
+    const dailySelf=await (await call("practice",selfSpec.id,randomUUID(),"pending")).json();
+    assert.ok(dailySelf.id);
+    const dailyAttempt=await (await call("open",dailySelf.id,randomUUID(),"pending")).json();
+    assert.ok(dailyAttempt.assessment.questions.every(q=>q.sourceAssessmentId===selfSpec.id));
+    assert.equal((await call("practice",selfSpec.id,randomUUID(),"pending")).status,409);
+    const ekpQuick=await (await call("short",selfSpec.id,randomUUID(),"pending")).json();
+    const shortSelf=await (await call("open",ekpQuick.id,randomUUID(),"pending")).json();
+    assert.equal(shortSelf.assessment.questions.length,5);
+    assert.ok(shortSelf.assessment.questions.every(q=>q.sourceAssessmentId===selfSpec.id));
+    ekpStorage.clear();
     const same=randomUUID();
     const simultaneous=await Promise.all([call("practice",target.id,same),call("practice",target.id,same)]);
     const a=await simultaneous[0].json(),b=await simultaneous[1].json();
@@ -372,6 +426,37 @@ async function main() {
     const ekp = examInsights(pools,{},"year4","EKP",day(201));
     assert.equal(ekp.past.total,20);
     assert.equal(ekp.self.total,20);
+    const open={...pools[3],block:"EKP"};
+    const {matchesStudyProfile}=load("lib/studyProgram.ts");
+    assert.equal(matchesStudyProfile(open,{studyYear:"year4",semester:null}),true);
+    assert.equal(matchesStudyProfile(open,{studyYear:"year2",semester:"hs"}),false);
+    assert.equal(matchesStudyProfile(pools[0],{studyYear:"year4",semester:null}),false);
+    const scored=(known,right,solid=right)=>({
+      attempts:[],questionStats:Object.fromEntries(ids.slice(0,known).map((id,i)=>[id,{
+        seen:2,firstCorrect:i<right,correct:i<right?2:0,wrong:i<right?0:2,lastCorrect:i<right,
+        spacedCorrect:i<solid?2:0,nextReviewAt:new Date(day(220)).toISOString()
+      }])),recentResponses:ids.slice(0,known).map((id,i)=>({questionId:id,attemptId:"r",
+        completedAt:new Date(day(200)).toISOString(),correct:i<right}))
+    });
+    const weighted=(past,self)=>examInsights([pools[2],open,open],{[pools[2].id]:past,[open.id]:self},"year4","EKP",day(201));
+    const split=weighted(scored(20,16),scored(20,8));
+    assert.equal(split.sources.past.index,80);
+    assert.equal(split.sources.practice.index,40);
+    assert.equal(split.index,66);
+    assert.equal(split.totals.total,40);
+    assert.equal(weighted(scored(20,20),scored(20,0)).index,65);
+    assert.equal(weighted(scored(20,0),scored(20,20)).index,35);
+    assert.equal(weighted(scored(20,20),scored(19,19)).index,null);
+    assert.equal(weighted(undefined,scored(20,20)).sources.practice.index,100);
+    assert.equal(examInsights([open],{[open.id]:prior},"year4","EKP",day(201)).index,80);
+    const large=Array.from({length:10},(_,i)=>catalog("a"+i,"Block 1"));
+    const small={...catalog("past","Altfragen"),title:"Block 1"};
+    const combined=examInsights([...large,small,pools[1],open],
+      {past:prior,...Object.fromEntries(large.map(c=>[c.id,scored(20,0)]))},"year1","eMC1",day(201));
+    assert.equal(combined.totals.total,220);
+    assert.equal(combined.sources.practice.last.known,100);
+    assert.deepEqual(combined.sources.past.last,{known:100,correct:100});
+    assert.equal(combined.index,52);
     assert.ok(ekp.today.id.startsWith("altfragen_j4_ekp_"));
     const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2, spacedCorrect:2,
       lastAnsweredAt: n>=20 && n<30 ? "2020-01-01" : "2030-01-01", lastCorrect:n<10 || n>=20,

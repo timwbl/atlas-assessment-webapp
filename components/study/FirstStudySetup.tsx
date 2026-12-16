@@ -46,7 +46,7 @@ export function FirstStudySetup() {
                 }
               }}>
               <strong>{item.label}</strong>
-              {!item.available && <small>Inhalte folgen</small>}
+              {item.id==="year4" ? <small>EKP</small> : !item.available && <small>Inhalte folgen</small>}
               {year === item.id && <Check aria-hidden size={16}/>}
             </button>)}
         </div>
@@ -64,8 +64,8 @@ export function FirstStudySetup() {
         </div>
       </fieldset>}
       {year && !available && <p role="status">
-        {year === "year4" ? "Die EKP findest du bei freigeschalteten «Altfragen». " : ""}
-        Bis die Übungen für dein Studienjahr bereit sind, kannst du alle vorhandenen Studienjahre ansehen.
+        {year === "year4" ? "Die EKP-Selbsttestfragen findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe."
+          : "Inhalte folgen. Du kannst schon jetzt die Übungen anderer Studienjahre öffnen."}
       </p>}
       {semesterAnnouncement && <aside>
         {semesterAnnouncement.closeCircle ? "Als Teil des Close Circle behältst du deinen kostenlosen Zugang." :

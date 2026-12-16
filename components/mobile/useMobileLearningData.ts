@@ -12,6 +12,7 @@ import type {
   AssessmentProgress,
   AssessmentSummary
 } from "@/lib/types";
+import { useEkpSelfTest } from "../useEkpSelfTest";
 import { matchesStudyProfile } from "@/lib/studyProgram";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 
@@ -33,9 +34,10 @@ export type MobileLearningData = {
   totalQuestions: number;
 };
 
-export function useMobileLearningData(): MobileLearningData {
-  const { contentSettings: settings, hydrated } = useUserStudyContext();
-  const [assessments, setAssessments] = useState<AssessmentSummary[]>([]);
+export function useMobileLearningData(includeEkp?:boolean): MobileLearningData {
+  const { contentSettings: settings, settings:profile, hydrated } = useUserStudyContext();
+  const ekp = useEkpSelfTest(includeEkp ?? profile.studyYear==="year4");
+  const [base, setAssessments] = useState<AssessmentSummary[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -71,6 +73,7 @@ export function useMobileLearningData(): MobileLearningData {
     };
   }, []);
 
+  const assessments = useMemo(()=>ekp.self ? [...base,ekp.self] : base,[base,ekp.self]);
   const visibleAssessments = useMemo(
     () => assessments.filter((assessment) => matchesStudyProfile(assessment, settings)),
     [assessments, settings]
@@ -79,7 +82,7 @@ export function useMobileLearningData(): MobileLearningData {
     () => deriveLearningData(visibleAssessments, assessments, progress),
     [assessments, progress, visibleAssessments]
   );
-  return { allAssessments: assessments, assessments: visibleAssessments, progress, loading: loading || !hydrated, error, ...derived };
+  return { allAssessments: assessments, assessments: visibleAssessments, progress, loading: loading || !hydrated || ekp.loading, error, ...derived };
 }
 
 function deriveLearningData(

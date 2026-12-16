@@ -1,4 +1,5 @@
 import { blockMatchesExam, catalogMatchesExam, examPoolId, type AltfragenExamId } from "./altfragenCatalog";
+import { isEkpSelfTest } from "./ekpAltfragen";
 import { practiceBlock } from "./practicePool";
 import { isAltfragenValue, type StudyYear } from "./studyProgram";
 import { learningStage, stages, type Stage } from "./training";
@@ -42,10 +43,34 @@ function priority(c:Counts) {
   return Math.min(c.weak,6)*4 + Math.min(c.due,4)*3 + Math.min(c.total-c.seen,8);
 }
 
+export const READINESS_WEIGHTS = {past:65,practice:35} as const;
+export const READINESS_MINIMUM = 20;
+
+function observations() {
+  return {first:{known:0,correct:0}, recent:[] as RecentResponse[]};
+}
+
+function accuracy(answers:RecentResponse[]) {
+  return {known:answers.length,correct:answers.filter(row=>row.correct).length};
+}
+
+// Each source has its own denominator and its own window of up to 100 answers.
+// Keep full precision until the combined index and each display value are rounded.
+function sourceReadiness(counts:Counts, {first,recent}:ReturnType<typeof observations>) {
+  const latest=recentAnswers(recent);
+  const last=accuracy(latest);
+  const qualified=Math.min(READINESS_MINIMUM,counts.seen,first.known,last.known);
+  const raw=qualified===READINESS_MINIMUM
+    ? 50*counts.solid/counts.total + 30*last.correct/last.known + 20*first.correct/first.known
+    : null;
+  return {latest,raw,summary:{total:counts.total,first,last,qualified,index:raw===null ? null : Math.round(raw)}};
+}
+
 export function examInsights(catalogs:AssessmentSummary[], all:Record<string,AssessmentProgress>,
   year:StudyYear,exam:AltfragenExamId,now=Date.now()) {
   const matching=catalogs.filter(catalog=>{
     if(catalog.active===false) return false;
+    if(isEkpSelfTest(catalog.id)) return year==="year4" && exam==="EKP";
     if(isAltfragenValue(catalog.block)) return catalogMatchesExam(catalog,year,exam);
     const block=practiceBlock(catalog);
     return !!block && blockMatchesExam(block,year,exam);
@@ -62,15 +87,16 @@ export function catalogInsights(catalogs:AssessmentSummary[], all:Record<string,
   const byStage=Object.fromEntries(stages.map(name=>[name,0])) as Record<Stage,number>;
   const groups=new Map<string,Counts>();
   const options:{id:string;title:string;counts:Counts}[]=[];
-  const recent:RecentResponse[]=[];
-  const first={known:0,correct:0};
+  const pastVisits=observations(), practiceVisits=observations();
   for (const catalog of new Map(catalogs.map(c=>[c.id,c])).values()) {
     if (catalog.active===false) continue;
     const alt=isAltfragenValue(catalog.block);
     const progress=all[catalog.id];
     const counts=empty();
-    const category=!alt ? practice : catalog.id==="altfragen_j4_ekp_selbsttest" ? self : past;
-    const label=alt ? catalog.title : [catalog.block,catalog.subject].filter(Boolean).join(" · ");
+    const category=isEkpSelfTest(catalog.id) ? self : alt ? past : practice;
+    // EKP self-tests belong to the practice side.
+    const {first,recent}=category===past ? pastVisits : practiceVisits;
+    const label=alt || category===self ? catalog.title : [catalog.block,catalog.subject].filter(Boolean).join(" · ");
     const group=groups.get(label) || empty();
     groups.set(label,group);
     const valid=new Set(catalog.questionIds);
@@ -94,13 +120,25 @@ export function catalogInsights(catalogs:AssessmentSummary[], all:Record<string,
     if(counts.total && (!alt || exam==="EKP")) options.push({id:catalog.id,title:catalog.title,counts});
   }
   if(scope && scope.exam!=="EKP" && past.total) options.push({id:examPoolId(scope.year,scope.exam),title:"Altfragen · "+exam,counts:past});
-  const latest=recentAnswers(recent);
-  const last={known:latest.length,correct:latest.filter(row=>row.correct).length};
+  const previous=sourceReadiness(past,pastVisits);
+  const exercises=sourceReadiness({
+    total:practice.total+self.total,seen:practice.seen+self.seen,solid:practice.solid+self.solid,
+    weak:practice.weak+self.weak,due:practice.due+self.due
+  },practiceVisits);
+  const sources={past:previous.summary,practice:exercises.summary};
+  const split=!!sources.past.total && !!sources.practice.total;
+  const first={known:pastVisits.first.known+practiceVisits.first.known,
+    correct:pastVisits.first.correct+practiceVisits.first.correct};
+  const last=split ? accuracy(recentAnswers(previous.latest,exercises.latest))
+    : sources.past.total ? sources.past.last : sources.practice.last;
   const sorted=options.sort((a,b)=>priority(b.counts)-priority(a.counts) || b.counts.total-a.counts.total);
   const today=sorted.find(o=>o.counts.total>=20 && !all[o.id]?.activeSession) ||
     sorted.find(o=>!all[o.id]?.activeSession) || sorted[0];
-  // This is a transparent study indicator, never a pass probability.
-  const index=totals.seen>=20 && last.known>=20 && first.known>=20
-    ? Math.round(50*totals.solid/totals.total + 30*last.correct/last.known + 20*first.correct/first.known) : null;
-  return {totals,practice,past,self,byStage,groups:[...groups].sort(([a],[b])=>a.localeCompare(b,"de",{numeric:true})),first,last,index,today};
+  // Never substitute a zero or a partial score for a missing component.
+  // A single available catalogue family retains its clearly labelled own index.
+  const index=!split ? (sources.past.index ?? sources.practice.index)
+    : previous.raw===null || exercises.raw===null ? null
+    : Math.round((READINESS_WEIGHTS.past*previous.raw + READINESS_WEIGHTS.practice*exercises.raw)/100);
+  return {totals,practice,past,self,sources,split,byStage,
+    groups:[...groups].sort(([a],[b])=>a.localeCompare(b,"de",{numeric:true})),first,last,index,today};
 }

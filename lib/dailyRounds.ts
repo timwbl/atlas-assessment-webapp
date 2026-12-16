@@ -1,6 +1,6 @@
 import { createHash, randomInt, randomUUID } from "node:crypto";
 import { getStore } from "@netlify/blobs";
-import { blockIdForContent, isAltfragenValue, isThreeDContent } from "./studyProgram";
+import { dailyTrainingScope, isAltfragenValue, isThreeDContent } from "./studyProgram";
 import type { Assessment } from "./types";
 
 type Grant = {id:string; kind:"practice"|"short"; target:string; refs:[string,string][]; finished:boolean; attempt:string};
@@ -34,7 +34,7 @@ export function grantDay(day: Day, bank: Assessment[], kind: Grant["kind"], targ
   }
   const refs:[string,string][] = [];
   for (const a of bank) {
-    if (!practiceOnly(a) || (kind==="practice" ? a.id : blockIdForContent(a))!==target) continue;
+    if (!practiceOnly(a) || (kind==="practice" ? a.id : dailyTrainingScope(a))!==target) continue;
     for (const q of a.questions) refs.push([a.id,q.id]);
   }
   if (kind==="short") {
@@ -60,7 +60,7 @@ export function renderGrant(grant:Grant, bank:Assessment[]):Assessment {
   const questions = grant.refs.map(([a,q])=>{
     const source = byId.get(a);
     const question = source?.questions.find(item=>item.id===q);
-    if (!question || !source || (grant.kind==="practice" ? a : blockIdForContent(source))!==grant.target)
+    if (!question || !source || (grant.kind==="practice" ? a : dailyTrainingScope(source))!==grant.target)
       throw new DailyError("Der Katalog wurde aktualisiert. Bitte wende dich an den Support.",409);
     return {...question,id:`${a}:${q}`,sourceAssessmentId:a,sourceQuestionId:q,
       learningObjectiveId:`${a}:${question.learningObjectiveId}`};

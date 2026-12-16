@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { useMobileLearningData } from "./useMobileLearningData";
 
@@ -19,7 +20,7 @@ export function MobileTrain() {
         <Link className="mobile-train-primary" href={`/quiz/${recent.id}?mode=training&quick=random&limit=5`}>
           <span>Kurze Runde</span>
           <strong>5 zufällige Fragen</strong>
-          <small>{formatBlockLabel(recent.block)} · {recent.lectureCode}</small>
+          <small>{isEkpSelfTest(recent.id) ? "4. Studienjahr · EKP" : `${formatBlockLabel(recent.block)} · ${recent.lectureCode}`}</small>
         </Link>
       ) : (
         <Link className="btn-primary mobile-primary-action" href="/assessments">Übung wählen</Link>
@@ -45,7 +46,7 @@ export function MobileTrain() {
           disabled={!recent}
           href={recent ? `/quiz/${recent.id}?mode=training&quick=random&limit=10` : "#"}
           title="10 zufällige Fragen"
-          subtitle={recent ? `${formatBlockLabel(recent.block)} · ${recent.lectureCode}` : "Übung auswählen"}
+          subtitle={recent ? isEkpSelfTest(recent.id) ? "4. Studienjahr · EKP" : `${formatBlockLabel(recent.block)} · ${recent.lectureCode}` : "Übung auswählen"}
         />
         <TrainCard
           count={data.resume ? 1 : 0}

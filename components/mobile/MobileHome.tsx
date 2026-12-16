@@ -7,11 +7,13 @@ import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
 import { ChristmasGarland } from "@/components/ChristmasDecorations";
 import christmas from "@/components/ChristmasDecorations.module.css";
 import { formatBlockLabel } from "@/lib/blockLabels";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { examForBlock } from "@/lib/studyProgram";
 import { useMobileLearningData } from "./useMobileLearningData";
 
 export function MobileHome() {
   const data = useMobileLearningData();
+  const ekp = data.assessments.length===1 && isEkpSelfTest(data.assessments[0].id);
   const [name, setName] = useState("");
 
   useEffect(() => {
@@ -49,10 +51,11 @@ export function MobileHome() {
           <section className="dashboard-next-study">
             <p className="eyebrow">{first ? "Dein Einstieg" : resumeAssessment ? "Laufende Übung" : "Training"}</p>
             <h2>{primary?.title ?? "Wähle eine Übung"}</h2>
-            {first && <p>Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung.</p>}
+            {first && <p>{ekp ? "Starte mit den EKP-Selbsttestfragen. Im Training siehst du nach jeder Antwort die Erklärung."
+              : "Wähle einen Block und eine Vorlesung. Im Training siehst du nach jeder Antwort die Erklärung."}</p>}
             {primary && (
               <p>
-                {formatBlockLabel(primary.block)} · {primary.lectureCode}
+                {isEkpSelfTest(primary.id) ? "4. Studienjahr · EKP" : `${formatBlockLabel(primary.block)} · ${primary.lectureCode}`}
                 {examForBlock(primary.block) ? ` · ${examForBlock(primary.block)}` : ""}
                 {resumeAssessment && data.resume ? ` · Frage ${data.resume.currentQuestionIndex + 1}` : ` · ${primary.questionCount} Fragen`}
               </p>
@@ -66,7 +69,7 @@ export function MobileHome() {
           <section className="mobile-study-quick" aria-labelledby="mobile-quick-title">
             <h2 id="mobile-quick-title">{first ? "Weitere Möglichkeiten" : "Kurz trainieren"}</h2>
             <ul className="dashboard-study-list">
-              {first && <QuickLink href="/train" icon="play" label="Kurz trainieren" detail="Fragen aus einem Block" />}
+              {first && <QuickLink href={ekp ? "/assessments?year=year4" : "/train"} icon="play" label="Kurz trainieren" detail={ekp ? "EKP" : "Fragen aus einem Block"} />}
               {first && <QuickLink href="/downloads" icon="book" label="Zusammenfassungen" />}
               {primary && (
                 <QuickLink

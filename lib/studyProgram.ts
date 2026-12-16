@@ -1,3 +1,4 @@
+import { isEkpSelfTest } from "./ekpAltfragen";
 import type { AssessmentSummary } from "./types";
 
 export type StudyYear = "year1" | "year2" | "year3" | "year4";
@@ -87,7 +88,7 @@ export const STUDY_PROGRAM_CONFIG = {
   },
   year4: {
     label: "4. Studienjahr",
-    available: false,
+    available: true,
     semesters: {}
   }
 } as const;
@@ -96,7 +97,7 @@ export const STUDY_YEARS: Array<{ id: StudyYear; label: string; available: boole
   { id: "year1", label: "1. Studienjahr", available: true },
   { id: "year2", label: "2. Studienjahr", available: true },
   { id: "year3", label: "3. Studienjahr", available: false },
-  { id: "year4", label: "4. Studienjahr", available: false }
+  { id: "year4", label: "4. Studienjahr", available: true }
 ];
 
 export function defaultStudySettings(ariEnabled = false): UserStudySettings {
@@ -229,6 +230,11 @@ export function blockIdForContent(
     || normalizedBlockId(value.lectureCode || "");
 }
 
+// The fourth year has one EKP semester and no teaching blocks.
+export function dailyTrainingScope(item:Pick<AssessmentSummary,"id"|"title"|"block"|"lectureCode">) {
+  return isEkpSelfTest(item.id) ? item.id : blockIdForContent(item);
+}
+
 export function examForContent(
   value: { block?: string; title?: string; lectureCode?: string } | string
 ): ExamId | null {
@@ -271,13 +277,15 @@ export function legacySemesterId(
 }
 
 export function matchesStudyProfile(
-  assessment: Pick<AssessmentSummary, "block" | "title" | "lectureCode">,
+  assessment: Pick<AssessmentSummary, "block" | "title" | "lectureCode"> & {id?:string},
   settings: UserStudySettings,
   options: { altfragen?: boolean } = {}
 ): boolean {
   if (isThreeDContent(assessment)) return false;
   const altfragen = isAltfragenValue(assessment.block);
   if (options.altfragen ? !altfragen : altfragen) return false;
+  if (!options.altfragen && settings.studyYear==="year4") return isEkpSelfTest(assessment.id);
+  if (!options.altfragen && isEkpSelfTest(assessment.id)) return !settings.studyYear;
   if (!settings.studyYear || !settings.semester) return true;
 
   const blockId = blockIdForContent(assessment);

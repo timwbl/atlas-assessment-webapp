@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { EkpCatalogCard } from "./EkpCatalog";
 import { TrainingChoices } from "./TrainingChoices";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
@@ -38,7 +39,7 @@ import {
   type StudyYear
 } from "@/lib/studyProgram";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
-import { ekpCatalog } from "@/lib/ekpAltfragen";
+import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
 import type {
   AssessmentProgress,
@@ -147,7 +148,7 @@ export function AltfragenLibrary() {
       .filter((assessment): assessment is AssessmentSummary => (
         !!assessment
         && assessment.active !== false
-        && isAltfragenValue(assessment.block)
+        && !isEkpSelfTest(assessment.id) && isAltfragenValue(assessment.block)
         && !isThreeDContent(assessment)
       )),
     [loaded, protectedCatalogs]
@@ -414,37 +415,10 @@ function documentBlockIds(document: AltfragenDocument): string[] {
 }
 
 function AltfragenAssessmentCard({ assessment, progress }: { assessment: AssessmentSummary; progress?: AssessmentProgress }) {
-  const ekp = ekpCatalog(assessment.id);
-  const seen = ekp && assessment.questionIds?.length
-    ? assessment.questionIds.filter(id => (progress?.questionStats?.[id]?.seen ?? 0) > 0).length
-    : Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
+  if (ekpCatalog(assessment.id)) return <EkpCatalogCard assessment={assessment} progress={progress}/>;
+  const seen = Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
   const href = `/assessment/${assessment.id}?origin=altfragen`;
-  if (ekp) {
-    const past = ekp.tag === "Altfrage";
-    const title = past ? "Altprüfungsfragen" : "Selbsttestfragen";
-    const heading = `catalog-${assessment.id}`;
-    return (
-      <article className="ekp-catalog" data-source={ekp.tag} aria-labelledby={heading}>
-        <Link href={href} prefetch={false} className="ekp-catalog-link">
-          <span className="ekp-catalog-icon"><AtlasIcon name={past ? "archive" : "clipboard"} size={23} /></span>
-          <h3 id={heading}>{title}</h3>
-          <span className="ekp-catalog-open"><span>Öffnen</span><AtlasIcon name="arrowRight" size={17} /></span>
-          <div className="ekp-catalog-count">
-            <span>{seen} von {assessment.questionCount} Fragen gesehen</span>
-            <strong>{percent} %</strong>
-          </div>
-          <div className="altfragen-practice-progress" aria-hidden="true">
-            <span style={{ width: `${Math.min(percent, 100)}%` }} />
-          </div>
-        </Link>
-        {assessment.questionCount >= ROUND_SIZE && (
-          <TrainingChoices id={assessment.id} progress={{ [assessment.id]: progress }} sources={[assessment]}
-            title={title} altfragen catalogLabel={past ? "Altprüfung" : "Selbsttest"} />
-        )}
-      </article>
-    );
-  }
   const blocks = altfragenCatalogBlocks(assessment);
   const accent = altfragenBlockAccent(blocks);
   const mc1 = mc1Catalog(assessment.id);

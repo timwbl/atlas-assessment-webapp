@@ -161,7 +161,8 @@ export function StudyProfileSettings({
       {draft.studyYear && semestersForStudyYear(draft.studyYear).length === 0 && (
         <div className="study-placeholder" role="status">
           <strong>{STUDY_YEARS.find((year) => year.id === draft.studyYear)?.label}</strong>
-          <span>Diese Inhalte werden später ergänzt. Bis dahin bleiben alle vorhandenen Inhalte erreichbar.</span>
+          <span>{draft.studyYear==="year4" ? "EKP · Selbsttestfragen unter Übungen. Altprüfungsfragen benötigen eine separate Freigabe."
+            : "Inhalte folgen. Die Übungen der anderen Studienjahre bleiben erreichbar."}</span>
         </div>
       )}
 

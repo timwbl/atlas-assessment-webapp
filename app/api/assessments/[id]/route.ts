@@ -4,7 +4,7 @@ import { buildPracticeRound, practiceScope } from "@/lib/practicePool";
 import { loadAssessmentFiles, loadServerAssessmentById } from "@/lib/serverAssessments";
 import { loadExamPool } from "@/lib/serverExamPool";
 import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
-import { ekpCatalog } from "@/lib/ekpAltfragen";
+import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
@@ -20,7 +20,7 @@ export async function GET(
     const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
     const auth = await authenticateRequest(request);
     if (!auth) return NextResponse.json({ error: "Bitte melde dich mit deinem ATLAS-Konto an." }, { status: 401, headers });
-    if (!await canAccessAltfragen(auth)) {
+    if (!isEkpSelfTest(id) && !await canAccessAltfragen(auth)) {
       return NextResponse.json({ error: "Die Altfragen-Freigabe fehlt." }, { status: 403, headers });
     }
     try {
@@ -40,7 +40,7 @@ export async function GET(
       return assessment ? NextResponse.json({ assessment }, { headers })
         : NextResponse.json({ error: "Katalog nicht gefunden." }, { status: 404, headers });
     } catch {
-      return NextResponse.json({ error: "Der Altfragen-Katalog ist zurzeit nicht verfügbar." }, { status: 503, headers });
+      return NextResponse.json({ error: "Der Fragenkatalog ist zurzeit nicht verfügbar." }, { status: 503, headers });
     }
   }
 

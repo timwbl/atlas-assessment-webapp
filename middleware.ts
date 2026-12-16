@@ -62,7 +62,7 @@ async function semesterAccessResponse(request: NextRequest): Promise<NextRespons
     // daily-round route returns questions to free accounts.
     const raw = pathname.startsWith("/assessments/") && pathname.toLowerCase().endsWith(".json");
     if ((!pathname.startsWith("/api/") && !raw) || pathname === "/api/assessments/summaries" ||
-        pathname === "/api/assessments/counts") return NextResponse.next();
+        pathname === "/api/assessments/ekp-summary" || pathname === "/api/assessments/counts") return NextResponse.next();
   }
   const token = request.cookies.get(MEMBER_SESSION_COOKIE)?.value;
   const authorization = request.headers.get("authorization") || (token ? `Bearer ${token}` : "");

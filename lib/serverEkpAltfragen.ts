@@ -1,7 +1,7 @@
 import "server-only";
 import { getStore } from "@netlify/blobs";
 import { validateAssessment } from "./assessmentValidator";
-import { EKP_CATALOG, EKP_CATALOGS, ekpCatalog } from "./ekpAltfragen";
+import { EKP_CATALOG, EKP_CATALOGS, ekpCatalog, isEkpSelfTest } from "./ekpAltfragen";
 import type { Assessment } from "./types";
 
 function store() {
@@ -77,7 +77,9 @@ export async function loadEkpAssessment(id: string, includeDraft = false): Promi
     if (data === null) return null;
     const assessment = validateEkpCatalog(data);
     if (assessment.id !== id) throw new Error("Falscher EKP-Speicherschlüssel.");
-    return assessment.active || includeDraft ? assessment : null;
+    if (!assessment.active && !includeDraft) return null;
+    // Only project the validated self-test into exercises. Keep the blob format unchanged.
+    return isEkpSelfTest(id) ? {...assessment, block: EKP_CATALOG.title} : assessment;
   } catch {
     console.warn("EKP catalogue unavailable", id);
     return null;

@@ -1,5 +1,7 @@
 "use client";
 
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
+
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname, useRouter } from "next/navigation";
@@ -10,7 +12,7 @@ import { currentPlan, plusRequest, publishPlan, quotasChanged, type Plan } from 
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { syncMemberSession } from "@/lib/memberSession";
 import { ALTFRAGEN_ACCESS_CHANGED_EVENT } from "@/lib/altfragenAccess";
-import { blockIdForContent, isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
+import { dailyTrainingScope, isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { useMobileLearningData } from "./mobile/useMobileLearningData";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -104,11 +106,12 @@ export function AccessContent({plan,children}:{plan:Plan;children:ReactNode}) {
 }
 
 function blockName(id:string,block:string) {
+  if(isEkpSelfTest(id))return "4. Studienjahr · EKP";
   return `${id.startsWith("j2-")?"2.":"1."} Studienjahr · ${formatBlockLabel(block)}`;
 }
 
 function FreeTraining({plan,selectedId}:{plan:FreePlan;selectedId?:string}) {
-  const {allAssessments,assessments,loading,error}=useMobileLearningData();
+  const {allAssessments,assessments,loading,error}=useMobileLearningData(isEkpSelfTest(selectedId) ? true : undefined);
   const router=useRouter();
   const [block,setBlock]=useState("");
   const [busy,setBusy]=useState(false);
@@ -119,7 +122,7 @@ function FreeTraining({plan,selectedId}:{plan:FreePlan;selectedId?:string}) {
   const selected=allAssessments.find(a=>a.id===selectedId);
   const blocks = new Map<string,{value:string;label:string;count:number}>();
   for(const a of assessments){
-    const id=blockIdForContent(a);
+    const id=dailyTrainingScope(a);
     if(!id || isAltfragenValue(a.block) || isThreeDContent(a) || /prüfungssimulation|pruefungssimulation/i.test(a.title+" "+a.block))continue;
     const row=blocks.get(id) || {value:id,label:blockName(id,a.block),count:0};
     row.count+=a.questionCount;
@@ -146,7 +149,7 @@ function FreeTraining({plan,selectedId}:{plan:FreePlan;selectedId?:string}) {
   if(loading)return <AtlasPageLoading/>;
   if(selectedId && (!selected || isAltfragenValue(selected.block) || isThreeDContent(selected) ||
       /prüfungssimulation|pruefungssimulation/i.test(selected.title+" "+selected.block)))
-    return <main className="shell atlas-subpage-shell"><PlusCard alt={!!selected && isAltfragenValue(selected.block) || selectedId.startsWith("altfragen")}/></main>;
+    return <main className="shell atlas-subpage-shell"><PlusCard alt={!!selected && isAltfragenValue(selected.block) || (!isEkpSelfTest(selectedId) && selectedId.startsWith("altfragen"))}/></main>;
   return <main className={`shell atlas-subpage-shell ${styles.page}`} id="top">
     <h1>{selected?.title || "Trainieren"}</h1>
     <p>Deine kostenlosen Runden werden täglich um Mitternacht Schweizer Zeit erneuert.</p>
@@ -164,7 +167,7 @@ function FreeTraining({plan,selectedId}:{plan:FreePlan;selectedId?:string}) {
       {short.filter(row=>!row.finished).map(row=><Link className="learn-link" key={row.id} href={`/quiz/${row.id}`}>
         Runde {short.indexOf(row)+1} · {blocks.get(row.target)?.label || row.target} fortsetzen</Link>)}
       {short.length<5 && (current ? <>
-        <AtlasDropdown ariaLabel="Block für die Kurzrunde" value={current.value} options={choices} onChange={setBlock}/>
+        <AtlasDropdown ariaLabel="Bereich für die Kurzrunde" value={current.value} options={choices} onChange={setBlock}/>
         <button className="btn-primary" disabled={busy} onClick={()=>start("short",current.value)}>5 zufällige Fragen starten</button>
       </> : <p>Für diese Auswahl ist noch kein Block mit fünf Fragen verfügbar.</p>)}
     </section>}
