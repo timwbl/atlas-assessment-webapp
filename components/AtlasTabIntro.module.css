@@ -18,6 +18,8 @@
   color: var(--atlas-text);
   background: var(--atlas-bg);
   overscroll-behavior: contain;
+  touch-action: manipulation;
+  user-select: none;
 }
 .screen[data-variant="plus"], .screen[data-variant="heart"], .screen[data-variant="circle"], .screen[data-variant="admin"] { --drawn: 2500ms; }
 .screen[open] { display: grid; place-items: center; }
@@ -148,32 +150,6 @@
   animation-delay: calc(var(--exit) + 150ms);
   animation-duration: 760ms;
   animation-iteration-count: 1;
-}
-
-.skip {
-  position: absolute;
-  inset: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  outline: 0;
-  box-shadow: none;
-  touch-action: manipulation;
-}
-.skip span {
-  position: absolute;
-  inset-inline-end: max(20px, env(safe-area-inset-right));
-  bottom: max(20px, env(safe-area-inset-bottom));
-  padding: 8px 14px;
-  color: var(--atlas-secondary-text);
-  background: var(--atlas-panel);
-  border-radius: 999px;
-  font-size: .875rem;
-  opacity: 0;
-}
-.skip:focus-visible span {
-  opacity: 1;
-  outline: 2px solid var(--atlas-focus);
 }
 
 @keyframes reveal {

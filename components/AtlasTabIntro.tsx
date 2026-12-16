@@ -72,6 +72,16 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
 
   return (
     <dialog ref={dialog} className={styles.screen} aria-label={plus ? "ATLAS+" : variant === "circle" ? "ATLAS Close-Circle" : "ATLAS"}
+      aria-description="Zum Überspringen der Startanimation tippen oder eine Taste drücken."
+      onClick={dismiss}
+      onKeyDown={event => {
+        // Let the browser handle shortcuts and the dialog's native Escape action.
+        if (event.key === "Escape" || event.metaKey || event.ctrlKey || event.altKey ||
+            event.key === "Shift" || event.repeat || event.nativeEvent.isComposing) return;
+        event.preventDefault();
+        event.stopPropagation();
+        dismiss();
+      }}
       onCancel={dismiss} onAnimationEnd={event => {
         if (event.target === event.currentTarget && !loading) dismiss();
       }} data-ready={!loading} data-variant={variant}>
@@ -100,9 +110,6 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
           <div className={styles.shimmer} aria-hidden="true"><AtlasPageLoading /></div>
         </>
       )}
-      <button className={styles.skip} type="button" onClick={dismiss}>
-        <span>Überspringen</span>
-      </button>
     </dialog>
   );
 }
