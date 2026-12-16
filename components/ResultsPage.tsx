@@ -1,5 +1,7 @@
 "use client";
 
+import { RoundReadiness } from "./RoundReadiness";
+import type { ReadinessImpact } from "@/lib/readinessImpact";
 import { ReportQuestion } from "./QuestionReports";
 import { AtlasIcon } from "./AtlasIcon";
 import { isMixedRound, practiceScope, practiceHref } from "@/lib/practicePool";
@@ -26,6 +28,7 @@ import type {
 } from "@/lib/types";
 
 type Props = {
+  readiness?:ReadinessImpact | "loading" | null;
   syncIndicator?: React.ReactNode;
   random: boolean;
   saveWarning?: string;
@@ -46,7 +49,7 @@ type ReviewFilter = ReviewStatus | "all" | "practice";
 const states = Object.keys(statusNames) as ReviewStatus[];
 const pageSize = 20;
 
-export function ResultsPage({ daily, practiceSummary, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -113,6 +116,7 @@ export function ResultsPage({ daily, practiceSummary, saveWarning, syncIndicator
             <span key={status} data-status={status}><b>{counts[status]}</b> {statusNames[status].toLowerCase()}</span>
           ))}
         </div>
+        {readiness!==undefined && <RoundReadiness key={attempt.id} value={readiness}/>}
         {syncIndicator}
         <div className="result-buttons">
           {!daily && practiceCount > 0 && (
@@ -129,7 +133,12 @@ export function ResultsPage({ daily, practiceSummary, saveWarning, syncIndicator
         </div>
       </header>
 
-      {practiceSummary}
+      {practiceSummary && <details className="card result-more mt-4">
+        <summary className="atlas-disclosure-summary">Details zu den Übungsfragen
+          <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16}/>
+        </summary>
+        {practiceSummary}
+      </details>}
       {analysis && (analysis.weaknesses.length > 0 || analysis.errorPatterns.length > 0) && (
         <details className="card result-more mt-4">
           <summary className="atlas-disclosure-summary">

@@ -1,0 +1,46 @@
+.review,.status {
+  margin-top:1.2rem; padding:1rem 1.35rem; border-radius:var(--atlas-radius-lg);
+  background:var(--atlas-panel-tint); color:var(--atlas-text);
+}
+.status { color:var(--atlas-secondary-text); font-size:.93rem; }
+.review {
+  --accent-tone:var(--atlas-blue);
+  background:linear-gradient(115deg,color-mix(in srgb,var(--accent-tone) 8%,var(--atlas-panel-strong)),var(--atlas-panel-tint) 78%);
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center;
+  gap:.55rem 1.3rem; font-variant-numeric:tabular-nums;
+}
+.review[data-gold="true"] { --accent-tone:#e2a81d; }
+.copy { min-width:0; }
+.review .copy h2 { font-size:1rem; margin:0; font-weight:640; line-height:1.35; letter-spacing:-.01em; }
+.change { font-size:clamp(1.55rem,3vw,2.15rem); font-weight:735; line-height:1.15; letter-spacing:-.036em; margin:.28rem 0 .4rem; }
+.change[data-direction="up"] { color:#007653; }
+.change[data-direction="down"] { color:#b34a15; }
+.change[data-direction="same"] { font-size:1.45rem; }
+.review[data-gold="true"] .change[data-direction="up"] { color:#915900; }
+.route { color:var(--atlas-secondary-text); font-size:.95rem; }
+.route span { margin-inline:.28rem; }
+.route b { color:var(--atlas-text); }
+.review .note { max-width:13rem; font-weight:560; text-wrap:balance; font-size:.94rem; text-align:right; margin:0; line-height:1.4; }
+@media(prefers-color-scheme:dark) {
+  .change[data-direction="up"] { color:#55daaa; }
+  .change[data-direction="down"] { color:#ffad79; }
+  .review[data-gold="true"] .change[data-direction="up"] { color:#ffda7e; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .change { transform-origin:left center; animation:arrive 360ms var(--atlas-ease-spring) 160ms backwards; }
+  .review .note { animation:arrive 360ms var(--atlas-ease-out) 420ms backwards; }
+}
+@keyframes arrive {
+  from { opacity:0; transform:translateY(5px) scale(.96); }
+  to { opacity:1; transform:none; }
+}
+@media(max-width:760px) {
+  .review { grid-template-columns:auto minmax(0,1fr); padding:1rem .85rem; column-gap:.85rem; }
+  .review .note { grid-column:1/-1; max-width:none; text-align:center; padding-top:.6rem; border-top:1px solid var(--atlas-hairline); font-size:.88rem; }
+  .review .copy h2,.route { font-size:.875rem; }
+  .change[data-direction="same"] { font-size:1.13rem; }
+}
+@media(max-width:385px) {
+  .review { grid-template-columns:minmax(0,1fr); justify-items:center; text-align:center; }
+  .change { transform-origin:center; }
+}

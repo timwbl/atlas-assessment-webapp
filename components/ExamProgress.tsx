@@ -7,11 +7,12 @@ import { examInsights, READINESS_POINTS, READINESS_SAMPLE, READINESS_WEIGHTS } f
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
-import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen } from "@/lib/altfragenAccess";
+import { ALTFRAGEN_ACCESS_CHANGED_EVENT } from "@/lib/altfragenAccess";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
-import { loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
-import { isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
-import type { AssessmentSummary } from "@/lib/types";
+import { examFamily, readinessCatalogs, readinessSupplement, type Supplement } from "@/lib/readinessCatalog";
+import type { ReadinessOverview } from "@/lib/readinessPreview";
+import { ReadinessRing } from "./ReadinessRing";
+import { useReadinessPreview } from "./useReadinessPreview";
 import type { MobileLearningData } from "./mobile/useMobileLearningData";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./ExamProgress.module.css";
@@ -34,14 +35,14 @@ export function useExamClock() {
   return time;
 }
 
-export function sourceLabels(data:Insights) {
+export function sourceLabels(data:ReadinessOverview) {
   return {past:data.self.total ? "Altprüfungsfragen" : "Altfragen",
     practice:data.self.total ? "Selbsttestfragen" : "Übungsfragen"};
 }
 
-export function readinessTitle(data:Insights) {
+export function readinessTitle(data:ReadinessOverview) {
   const labels=sourceLabels(data);
-  return data.split ? "Gesamt-Readiness" : data.past.total ? labels.past : labels.practice;
+  return data.split ? "Gesamt-Readiness" : data.sources.past.total ? labels.past : labels.practice;
 }
 
 export function readinessStatus(data:Insights) {
@@ -51,22 +52,12 @@ export function readinessStatus(data:Insights) {
   return data.early ? "Erste Einschätzung" : "Aktueller Lernstand";
 }
 
-export function ExamScore({data}:{data:Insights}) {
-  const score=data.index;
-  return <div className={styles.score} role="img"
-    aria-label={`${data.split ? "Gesamt-Readiness" : "Readiness"} ${score} von 100${data.totals.seen ? "" : " · Startwert"}`}>
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-hairline)" strokeWidth="5"/>
-      <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-blue)" strokeWidth="5"
-        strokeLinecap="round" pathLength="100" transform="rotate(-90 40 40)"
-        strokeDasharray={`${score} 100`} />
-    </svg>
-    <strong>{score}</strong>
-    <small>von 100</small>
-  </div>;
+export function ExamScore({data,entryKey,detail=false}:{data:ReadinessOverview;entryKey?:string;detail?:boolean}) {
+  return <ReadinessRing score={data.index} entryKey={entryKey} size={detail ? "detail" : "small"}
+    label={`${data.split ? "Gesamt-Readiness" : "Readiness"} ${data.index} von 100${data.totals.seen ? "" : " · Startwert"}`}/>;
 }
 
-export function ReadinessSources({data}:{data:Insights}) {
+export function ReadinessSources({data}:{data:ReadinessOverview}) {
   if (!data.split) return null;
   const labels=sourceLabels(data);
   return <dl className={styles.sources} aria-label="Readiness nach Fragenart">
@@ -104,15 +95,13 @@ export function ReadinessGuide({data,split=data?.split}:{data?:Insights;split?:b
   </details>;
 }
 
-export function ExamCounts({data}:{data:Insights}) {
+export function ExamCounts({data}:{data:ReadinessOverview}) {
   return <dl className={styles.counts}>
     <div><dt>Fällig</dt><dd>{data.totals.due}</dd></div>
     <div><dt>Unsicher</dt><dd>{data.totals.weak}</dd></div>
     <div><dt>Gefestigt</dt><dd>{data.totals.solid}</dd></div>
   </dl>;
 }
-
-type Supplement = { access: boolean; extra: AssessmentSummary[]; error?: boolean };
 
 function BlockHint({focus,exam}:{focus:ExamFocus;exam:string}) {
   return <Link href={focus.href} className={styles.blockHint}>
@@ -125,10 +114,9 @@ function BlockHint({focus,exam}:{focus:ExamFocus;exam:string}) {
 
 function ExamCards({term, now, learning, hintsOnly=false}: {hintsOnly?:boolean; term: ExamTerm; now: number; learning: MobileLearningData}) {
   const { settings } = useUserStudyContext();
-  // Keep the per-exam counts visible while the available sources are resolved.
-  const { allAssessments, progress, error, loading } = learning;
+  const { allAssessments, progress, owner, error, loading, catalogsPending, ekpFailed } = learning;
   const [supplement, setSupplement] = useState<Supplement | null>(null);
-  const family = term.year === "year1" ? "year1" : term.year === "year4" ? "ekp" : term.year === "year2" && term.semester === "hs" ? "mc1" : undefined;
+  const family=examFamily(term);
   useEffect(() => {
     let version = 0;
     async function refresh() {
@@ -136,12 +124,8 @@ function ExamCards({term, now, learning, hintsOnly=false}: {hintsOnly?:boolean; 
       const owner = getStoredSession()?.user.id || "";
       setSupplement(null);
       try {
-        const access = await canAccessAltfragen();
-        if (version !== current) return;
-        const additions = access && family ? await loadProtectedAltfragenSummaries(family) : [];
-        if (version === current && owner === (getStoredSession()?.user.id || "")) {
-          setSupplement({access, extra: additions.flatMap(row => row.assessment ? [row.assessment] : [])});
-        }
+        const result=await readinessSupplement(family);
+        if (version === current && owner === (getStoredSession()?.user.id || "")) setSupplement(result);
       } catch {
         if (version === current) setSupplement({access: false, extra: [], error: true});
       }
@@ -155,50 +139,54 @@ function ExamCards({term, now, learning, hintsOnly=false}: {hintsOnly?:boolean; 
       window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
     };
   }, [family]);
-  const catalogs = useMemo(() => {
-    const unique = new Map<string, AssessmentSummary>();
-    for (const row of [...allAssessments, ...(supplement?.extra || [])]) {
-      if (row.active !== false && !isThreeDContent(row) && (supplement?.access || !isAltfragenValue(row.block))) {
-        unique.set(row.id, row);
-      }
-    }
-    return Array.from(unique.values());
-  }, [allAssessments, supplement]);
+  const catalogs=useMemo(()=>readinessCatalogs(allAssessments,supplement),[allAssessments,supplement]);
+  const failed=!!(error || supplement?.error || ekpFailed);
+  const pending=loading || catalogsPending || !supplement || failed;
   const rows = useMemo(()=>profileExams(term,settings).map(exam=>({
     exam, data:examInsights(catalogs,progress,term.year,exam,now),
-    focus:(!loading && !error && supplement && !supplement.error)
+    focus:!pending
       ? examFocus(catalogs,progress,term.year,exam,now) : null
-  })),[term,settings,catalogs,progress,now,loading,error,supplement]);
+  })),[term,settings,catalogs,progress,now,pending]);
 
   if (hintsOnly) return <>{rows.map(({exam,focus})=>focus &&
     <BlockHint key={exam} exam={examLabel(exam)} focus={focus}/>)}</>;
-  if (loading && (!allAssessments.length || term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
   return <>
     {error && <p role="alert">{error}</p>}
     {supplement?.error && <p className={styles.quiet}>Altfragen konnten nicht aktualisiert werden.</p>}
+    {ekpFailed && <p className={styles.quiet}>Selbsttestfragen konnten nicht aktualisiert werden.</p>}
     <div className={styles.comparison}>
       {rows.map(({exam,data,focus})=>
         <div key={exam}>
-        <Link className={styles.examRow} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
-          {data.totals.total>0 && (supplement ? <ExamScore data={data} /> :
-            <div className={styles.scoreLoading} aria-hidden="true"/>)}
-          <div className={styles.rowCopy}>
-            <strong>{examLabel(exam)}</strong>
-            <span>{!data.totals.total ? "Noch keine verfügbaren Fragen"
-              : !supplement ? "Readiness wird berechnet …"
-              : data.split ? "Gesamt-Readiness" : `Nur ${readinessTitle(data)}`}</span>
-            {supplement && data.totals.total>0 && data.early && <span>{readinessStatus(data)}</span>}
-          </div>
-          <ReadinessSources data={data}/>
-          {!!data.totals.total && <ExamCounts data={data}/>}
-          <AtlasIcon name="chevronRight" size={18}/>
-        </Link>
-        {focus && <BlockHint exam={examLabel(exam)} focus={focus}/>}
+          <ExamRow {...{owner,term,exam,data,pending,failed}}/>
+          {focus && <BlockHint exam={examLabel(exam)} focus={focus}/>}
         </div>)}
     </div>
-    {supplement && rows.some(row=>row.data.totals.total>0) &&
+    {!pending && rows.some(row=>row.data.totals.total>0) &&
       <ReadinessGuide split={rows.some(row=>row.data.split)} data={rows.length===1 ? rows[0].data : undefined}/>}
   </>;
+}
+
+function ExamRow({owner,term,exam,data,pending,failed}:{
+  owner:string;term:ExamTerm;exam:ExamTerm["exams"][number];data:Insights;pending:boolean;failed:boolean;
+}) {
+  const scope=term.id+":"+exam;
+  const cached=useReadinessPreview(owner,scope,data,pending);
+  const visible=pending ? cached : data;
+  return <Link className={styles.examRow} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
+    {visible?.totals.total ? <ExamScore entryKey={scope} data={visible}/> :
+      pending && <div className={styles.scoreLoading} aria-hidden="true"/>}
+    <div className={styles.rowCopy}>
+      <strong>{examLabel(exam)}</strong>
+      <span>{cached ? failed ? "Letzter Stand" : "Letzter Stand · Aktualisiere …"
+        : failed ? "Readiness nicht verfügbar" : pending ? "Readiness wird berechnet …"
+        : !data.totals.total ? "Noch keine verfügbaren Fragen"
+        : data.split ? "Gesamt-Readiness" : `Nur ${readinessTitle(data)}`}</span>
+      {!pending && data.totals.total>0 && data.early && <span>{readinessStatus(data)}</span>}
+    </div>
+    {visible && <ReadinessSources data={visible}/>}
+    {!!visible?.totals.total && <ExamCounts data={visible}/>}
+    <AtlasIcon name="chevronRight" size={18}/>
+  </Link>;
 }
 
 type Props = { learning: MobileLearningData; home?: boolean; wrongCount:number; markedCount:number; active:number };

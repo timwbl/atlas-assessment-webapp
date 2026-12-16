@@ -202,7 +202,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
             </div>
           </div>
         </div>
-        <QuizEngine assessment={draft} initialMode="training" />
+        <QuizEngine preview assessment={draft} initialMode="training" />
       </div>
     );
   }

@@ -2,7 +2,7 @@
 
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import { useEffect, useMemo, useState } from "react";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { loadAssessmentSummaries, previewAssessmentSummaries } from "@/lib/assessmentClient";
 import {
   getAllProgress,
@@ -18,6 +18,9 @@ import { matchesStudyProfile } from "@/lib/studyProgram";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 
 export type MobileLearningData = {
+  owner: string;
+  catalogsPending: boolean;
+  ekpFailed: boolean;
   allAssessments: AssessmentSummary[];
   assessments: AssessmentSummary[];
   progress: Record<string, AssessmentProgress>;
@@ -43,10 +46,13 @@ export function useMobileLearningData({includeEkp, includeBase=true}:{
   const [base, setAssessments] = useState<AssessmentSummary[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
   const [loading, setLoading] = useState(true);
+  const [owner, setOwner] = useState("");
+  const [catalogsPending, setCatalogsPending] = useState(true);
   const [error, setError] = useState("");
 
   useEffect(() => {
     function refreshProgress() {
+      setOwner(getStoredSession()?.user.id || "");
       setProgress(getAllProgress());
     }
     refreshProgress();
@@ -61,6 +67,7 @@ export function useMobileLearningData({includeEkp, includeBase=true}:{
   useEffect(() => {
     if (!includeBase) return;
     let active = true, fresh = false;
+    setCatalogsPending(true);
     setError("");
     void previewAssessmentSummaries().then(local => {
       if (!active || fresh) return;
@@ -76,7 +83,7 @@ export function useMobileLearningData({includeEkp, includeBase=true}:{
       setAssessments(loaded.flatMap(item => item.assessment ? [item.assessment] : []));
     }).catch(cause => {
       if (active) setError(cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden.");
-    }).finally(() => { if (active) setLoading(false); });
+    }).finally(() => { if (active) {setLoading(false); setCatalogsPending(false);} });
 
     return () => { active = false; };
   }, [includeBase]);
@@ -90,7 +97,8 @@ export function useMobileLearningData({includeEkp, includeBase=true}:{
     () => deriveLearningData(visibleAssessments, assessments, progress),
     [assessments, progress, visibleAssessments]
   );
-  return { allAssessments: assessments, assessments: visibleAssessments, progress, loading: (includeBase && loading) || !hydrated || ekp.loading, error, ...derived };
+  return { owner, catalogsPending:includeBase && catalogsPending, ekpFailed:ekp.failed,
+    allAssessments: assessments, assessments: visibleAssessments, progress, loading: (includeBase && loading) || !hydrated || ekp.loading, error, ...derived };
 }
 
 function deriveLearningData(

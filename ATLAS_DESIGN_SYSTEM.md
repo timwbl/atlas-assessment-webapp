@@ -26,6 +26,8 @@ Navigation, Suchresultate, Lernfortschritt und Fragenwechsel erscheinen direkt. 
 | Auswahlfelder und Account-Menü | Der Auslöser gibt den Ursprung vor. Bei Zeigereingabe werden Deckkraft und Skalierung in 155 ms angepasst. Tastatureingaben erscheinen sofort. |
 | Dialoge | Fläche und Hintergrund öffnen gemeinsam in 240 ms. Mobile Dialoge übernehmen Weg und Geschwindigkeit der Geste. Eine unterbrechbare Feder bewegt die Fläche nach dem Loslassen weiter. |
 | Bildbetrachter | Beim Antippen wächst das Bild in 240 ms von der Vorschau in die Vollbildansicht. Derselbe Weg führt beim Schliessen zurück, solange das Bild eingepasst und seine Vorschau sichtbar ist. Zoomen und Verschieben folgen der Geste direkt. |
+| Readiness | Beim ersten Seitenaufbau füllt sich der Ring nach dem Logo in 760 ms. Aktualisierungen übernehmen den neuen Stand direkt. Ab 90 von 100 Punkten ist der Ring goldfarben. |
+| Rückblick | Nach dem Speichern läuft der Ring vom bisherigen zum neuen Wert. Die beiden Werte und die Differenz bleiben als Text stehen. Bei reduzierter Bewegung ist der Endwert direkt sichtbar. |
 | Quizabschluss | Bei einer Abgabe per Maus oder Touch setzt sich die Punktübersicht in 240 ms mit leichter Perspektive ins Bild. Die Detailauswertung ist sofort lesbar. |
 | Profil und E-Mail | Beim Antippen von «Bearbeiten» blendet die Profilansicht in 160 ms um. Bei der Bestätigung einer neuen E-Mail-Adresse bewegt sich das Häkchen einmalig in 240 ms in seine Endposition. |
 | Import von Fortschrittsdaten | Kurzes Einblenden der Rückmeldung in 160 ms. Der Status ist auch über einen Screenreader verfügbar. |

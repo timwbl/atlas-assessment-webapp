@@ -1,6 +1,7 @@
 "use client";
 
 import { mc1Destination, isLegacyMc1Series } from "./mc1Altfragen";
+import { clearReadiness } from "./readinessPreview";
 import { isMixedRound } from "./practicePool";
 import { answersIn, recentAnswers } from "./examInsights";
 import { afterAnswer, needsReview } from "./training";
@@ -297,6 +298,7 @@ export function resetProgress(assessmentId: string): void {
   const all = readAll();
   delete all[assessmentId];
   writeAll(all, [assessmentId]);
+  clearReadiness();
 }
 
 export function exportProgressJson(): string {
@@ -309,6 +311,7 @@ export function importProgressJson(text: string): void {
     throw new Error("Ungültige Fortschrittsdatei.");
   }
   writeAll(parsed, Object.keys(parsed));
+  clearReadiness();
 }
 
 function defaultQuestionStat(): QuestionStat {
@@ -346,9 +349,13 @@ export function recordAttempt(
   assessment: Assessment,
   attempt: QuizAttempt,
   rows: QuizResultRow[],
-  preserveSession = false
+  preserveSession = false,
+  onSaved?: (before:Record<string,AssessmentProgress>, after:Record<string,AssessmentProgress>)=>void
 ): AssessmentProgress {
-  const all = { ...readAll() };
+  // Edits below copy every touched record and stat. The unchanged records
+  // can be shared for a point-in-time comparison without cloning all attempts.
+  const before = readAll();
+  const all = { ...before };
   const touched = new Set<string>();
   function editable(id: string): AssessmentProgress {
     if (!touched.has(id)) {
@@ -392,6 +399,7 @@ export function recordAttempt(
   progress.bestScore = Math.max(progress.bestScore || 0, attempt.score);
   progress.lastAttemptAt = attempt.completedAt;
   writeAll(all, [...touched]);
+  onSaved?.(before,all);
   if (!mixed) return progress;
   // In a mixed result, read each history from its single canonical catalogue.
   const questionHistory: QuestionHistory = {};

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useUserStudyContext } from "./study/UserStudyProvider";
+import { useReadinessPreview } from "./useReadinessPreview";
 import { useLearningCatalog } from "./useLearningCatalog";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { AtlasIcon } from "./AtlasIcon";
@@ -27,7 +28,7 @@ function Detail({label,n,d}:{label:string;n:number;d:number}) {
 
 export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;initialExam?:string}) {
   const {settings,hydrated,updateSettings}=useUserStudyContext();
-  const {catalogs,progress,loading,owner,error,ekpLoading}=useLearningCatalog();
+  const {catalogs,progress,loading,owner,error,ekpLoading,ekpFailed}=useLearningCatalog();
   const saved=profileTerm(settings);
   const [choice,setChoice]=useState<{id:string;exam?:string;owner:string}>();
   const chosen=choice?.owner===owner ? choice : undefined;
@@ -36,6 +37,11 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
   const now=useExamClock();
   const data=useMemo(()=>term && exam ? examInsights(catalogs,progress,term.year,exam,now) : null,
     [catalogs,progress,term,exam,now]);
+  const failure=error || (term?.year==="year4" && ekpFailed ? "Selbsttestfragen konnten nicht aktualisiert werden." : "");
+  const pending=!hydrated || loading || (term?.year==="year4" && ekpLoading) || !!failure;
+  const scope=term && exam ? term.id+":"+exam : "";
+  const cached=useReadinessPreview(owner,scope,data,pending);
+  const visible=pending ? cached : data;
   const groups=useMemo(()=>{
     const blocks=new Map<string,typeof catalogs>();
     const past:typeof catalogs=[];
@@ -79,11 +85,11 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         {saved && <button type="button" className="learn-link" onClick={()=>setChoice({id:saved.id,owner})}>Zurück zur Profilwahl</button>}
       </div>}
     </div>}
-    {error && <p role="alert">{error}</p>}
-    {!hydrated || loading || (term?.year==="year4" && ekpLoading) ? <p role="status">Prüfungsstand laden …</p> : !term ?
+    {failure && <p role="alert">{failure}</p>}
+    {pending && !cached ? (!failure && <p role="status">Prüfungsstand laden …</p>) : !term ?
       <section className={styles.surface}><h2>Für welches Semester lernst du?</h2>
         <p>Wähle oben dein Semester. Wenn du die Auswahl speicherst, öffnet ATLAS künftig direkt die passenden Prüfungen.</p></section> :
-      !exam || !data?.totals.total ? <section className={styles.surface}>
+      !exam || !data || !visible?.totals.total ? <section className={styles.surface}>
         <h2>{!exam ? "Inhalte folgen" : `${examLabel(exam)} · Noch keine verfügbaren Fragen`}</h2>
         <p>{!exam ? "Für dieses Studienjahr sind noch keine Prüfungen hinterlegt." : "Hier erscheinen deine Ergebnisse, sobald für dich Fragen zu dieser Prüfung verfügbar sind."}</p>
         {exam && <Link className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>Altfragen öffnen →</Link>}
@@ -91,13 +97,14 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
       <div className={styles.stack} key={term.id+exam}>
         <section className={styles.surface} aria-label="Prüfungsfortschritt">
           <div className={styles.overview}>
-            <ExamScore data={data}/>
-            <div><h2>{examLabel(exam)} · {data.split ? "Gesamt-Readiness" : "Readiness"}</h2>
-              <p>{!data.split && `Nur ${readinessTitle(data)} · `}{readinessStatus(data)}</p></div>
+            <ExamScore entryKey={scope} data={visible} detail/>
+            <div><h2>{examLabel(exam)} · {visible.split ? "Gesamt-Readiness" : "Readiness"}</h2>
+              <p>{cached ? failure ? "Letzter Stand" : "Letzter Stand · Aktualisiere …" :
+                <>{!data.split && `Nur ${readinessTitle(data)} · `}{readinessStatus(data)}</>}</p></div>
           </div>
-          <ReadinessSources data={data}/>
-          <ExamCounts data={data}/>
-          <ReadinessGuide data={data}/>
+          <ReadinessSources data={visible}/>
+          <ExamCounts data={visible}/>
+          {!pending && <><ReadinessGuide data={data}/>
           {data.self.total>0 && <div className={styles.next}>
             <div><small>4. Studienjahr · EKP</small><h3>Selbsttestfragen</h3></div>
             <Link className="btn-primary" href="/assessments?year=year4">Zu den Übungen</Link>
@@ -108,8 +115,9 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
               {running ? "Runde fortsetzen" : "Kurztraining öffnen"}
             </Link>
           </div>}
+          </>}
         </section>
-        {!!groups.blocks.length && <section className={styles.surface}>
+        {!pending && <>{!!groups.blocks.length && <section className={styles.surface}>
           <h2>Readiness pro Block</h2>
           <p>Für die einzelnen Blöcke zählen nur deine Übungsfragen.</p>
           {groups.blocks.map(([block,items])=><BlockReadinessCard key={block} id={blockPoolId(block)}
@@ -134,7 +142,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
             </Link>
           </div>
         </details>}
-        <ExamBreakdown data={data} ekp={exam==="EKP"}/>
+        <ExamBreakdown data={data} ekp={exam==="EKP"}/></>}
       </div>}
   </main>;
 }

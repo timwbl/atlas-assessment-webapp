@@ -16,9 +16,9 @@ export function ReadinessCaption({data}:{data:Data}) {
   return <span>{seen>0 && `${seen} ${seen===1 ? "Frage" : "Fragen"} bearbeitet · `}{readinessStatus(data)}</span>;
 }
 
-export function ReadinessSummary({data,title}:{data:Data; title:string}) {
+export function ReadinessSummary({data,title,entryKey}:{data:Data; title:string;entryKey?:string}) {
   return <div className={styles.summary}>
-    {data.totals.total>0 && <ExamScore data={data}/>}
+    {data.totals.total>0 && <ExamScore data={data} entryKey={entryKey}/>}
     <div className={styles.copy}><strong>{title}</strong><ReadinessCaption data={data}/></div>
     <ExamCounts data={data}/>
   </div>;
@@ -38,7 +38,7 @@ export function BlockReadinessCard({id,catalogs,progress,label}:Props) {
   const title=label || practiceTitle(scope);
   const active=progress[id]?.activeSession;
   return <Link className={styles.row} href={practiceHref(id)+(active?.questionOrder.length?"?resume=1":"")} prefetch={false}>
-    <ReadinessSummary data={data} title={`${title} · Readiness`}/>
+    <ReadinessSummary entryKey={id} data={data} title={`${title} · Readiness`}/>
     <span className={styles.action}>{active?.questionOrder.length ? "Fortsetzen" : "Kurztraining"}<AtlasIcon name="chevronRight" size={17}/></span>
   </Link>;
 }

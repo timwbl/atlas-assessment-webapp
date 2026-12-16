@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useLayoutEffect, useState, type MouseEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
 import { brandVariant } from "@/lib/brandAssets";
@@ -33,6 +33,11 @@ const AdminShortcut = dynamic(
 
 export function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
+  // A fresh browser document owns one set of entrance animations. Neither
+  // client navigation nor session refresh should replay a dashboard sweep.
+  const initialPage=useRef<string | null>(pathname);
+  const [entryRings]=useState(()=>new Set<string>());
+  useLayoutEffect(()=>{ if (initialPage.current!==pathname) initialPage.current=null; },[pathname]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean | null>(null);
   const isAltfragenContext = useAltfragenRouteContext(pathname);
   const plan = useAccessPlan(pathname);
@@ -131,7 +136,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       </div>
       {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
       {versionReady && !intro.active && <StudyPrompts />}
-      <BrandContext.Provider value={{ variant, plan, introActive: intro.active }}>
+      <BrandContext.Provider value={{ variant, plan, introActive: intro.active, entryRings: initialPage.current===pathname ? entryRings : undefined }}>
         <AccessContent plan={plan}>{children}</AccessContent>
       </BrandContext.Provider>
       {!isQuiz && (

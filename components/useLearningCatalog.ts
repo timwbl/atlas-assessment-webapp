@@ -17,21 +17,27 @@ export function useLearningCatalog() {
   const [error,setError] = useState("");
   useEffect(() => {
     let version = 0;
-    const update = () => setProgress({...getAllProgress()});
+    const update = () => {
+      setOwner(getStoredSession()?.user.id || "");
+      setProgress(getAllProgress());
+    };
     async function refresh() {
       const current = ++version;
-      setOwner(getStoredSession()?.user.id || "");
+      const account=getStoredSession()?.user.id || "";
       setCatalogs([]);
       update();
       setLoading(true);
       setError("");
       try {
-        const [available,access] = await Promise.all([loadAssessmentSummaries(),canAccessAltfragen().catch(()=>false)]);
+        const [available,access] = await Promise.all([loadAssessmentSummaries(),canAccessAltfragen({strict:true}).catch(()=>{
+          if (version===current) setError("Die Altfragen-Freigabe konnte nicht geprüft werden.");
+          return false;
+        })]);
         const extra = access ? await loadProtectedAltfragenSummaries().catch(() => {
           if (version === current) setError("Geschützte Kataloge konnten nicht geladen werden.");
           return [];
         }) : [];
-        if (current !== version) return;
+        if (current !== version || account!==(getStoredSession()?.user.id || "")) return;
         const unique = new Map<string,AssessmentSummary>();
         for (const {assessment:a} of [...available,...extra]) {
           if (a && a.active !== false && !isThreeDContent(a) && (access || !isAltfragenValue(a.block))) unique.set(a.id,a);
@@ -54,5 +60,5 @@ export function useLearningCatalog() {
   },[]);
   const ekp=useEkpSelfTest(true);
   const combined=useMemo(()=>ekp.self ? [...catalogs,ekp.self] : catalogs,[catalogs,ekp.self]);
-  return {catalogs:combined,progress,loading,owner,error,ekpLoading:ekp.loading};
+  return {catalogs:combined,progress,loading,owner,error,ekpLoading:ekp.loading,ekpFailed:ekp.failed};
 }

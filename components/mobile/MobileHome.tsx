@@ -109,9 +109,8 @@ export function MobileHome() {
 
         </>
       )}
-      {(!data.loading || data.allAssessments.length > 0) && !data.error &&
-        <ProgressFocus learning={data} home wrongCount={data.wrongCount} markedCount={data.markedCount}
-          active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length} />}
+      <ProgressFocus learning={data} home wrongCount={data.wrongCount} markedCount={data.markedCount}
+        active={data.assessments.filter(a=>data.progress[a.id]?.activeSession).length} />
     </main>
   );
 }

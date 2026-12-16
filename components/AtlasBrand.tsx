@@ -10,7 +10,7 @@ import { AtlasLogo } from "./ChristmasDecorations";
 import { brandVariant, type BrandVariant } from "@/lib/brandAssets";
 import Link from "next/link";
 
-export const BrandContext = createContext<{ variant: BrandVariant; plan: Plan; introActive?: boolean }>({
+export const BrandContext = createContext<{ variant: BrandVariant; plan: Plan; introActive?: boolean; entryRings?: Set<string> }>({
   variant: "standard", plan: { mode: "loading" }
 });
 

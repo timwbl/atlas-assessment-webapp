@@ -7,6 +7,7 @@ import { QuizKeyboard, SyncIndicator, type SyncState } from "./QuizControls";
 import { QuestionImages } from "./QuestionImages";
 import { QuestionRenderer } from "./QuestionRenderer";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
+import { useRoundReadiness } from "./useRoundReadiness";
 import { ResultsPage } from "./ResultsPage";
 import { AtlasIcon } from "./AtlasIcon";
 import { SummaryLinkButton } from "./SummaryLinkPanel";
@@ -60,6 +61,7 @@ import type {
 type Props = {
   assessment: Assessment;
   initialMode: QuizMode;
+  preview?: boolean;
   onDailyFinish?: () => void;
   onNewPractice?: () => void;
   practiceSummary?: React.ReactNode;
@@ -92,13 +94,14 @@ type InitialQuizState = {
 export function QuizEngine({
   assessment,
   initialMode,
-  onDailyFinish, onNewPractice, practiceSummary,
+  onDailyFinish, onNewPractice, practiceSummary, preview=false,
   resume = false,
   selectedIds,
   quick: requestedQuick = "",
   limit: requestedLimit = 0
 }: Props) {
   const [owner] = useState(() => getStoredSession()?.user.id);
+  const readiness=useRoundReadiness(assessment, owner, preview);
   const practice = practiceScope(assessment.id);
   const mixed = isMixedRound(assessment.id) || !!onDailyFinish;
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
@@ -343,6 +346,7 @@ export function QuizEngine({
         practiceSummary={practiceSummary}
         syncIndicator={indicator}
         saveWarning={finishError}
+        readiness={finishError ? undefined : readiness.forAttempt(result.attempt.id)}
         history={progress.questionHistory}
         assessment={assessment}
         animateArrival={result.animateArrival}
@@ -468,7 +472,7 @@ export function QuizEngine({
         pendingSession.current = null;
         if (localSaveTimer.current !== null) window.clearTimeout(localSaveTimer.current);
         if (cloudSyncTimer.current !== null) window.clearTimeout(cloudSyncTimer.current);
-        const savedProgress = recordAttempt(assessment, attempt, rows, quick === "single");
+        const savedProgress = recordAttempt(assessment, attempt, rows, quick === "single", readiness.capture(attempt));
         onDailyFinish?.();
         const sources = mixed ? rows.flatMap(({ question }) =>
           question.sourceAssessmentId && answers[question.id] ? [question.sourceAssessmentId] : []) : [];

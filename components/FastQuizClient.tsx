@@ -132,7 +132,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
     <header><div className="eyebrow">{STUDY_PROGRAM_CONFIG[scope.year].label} · {scope.block ? scope.exam : "Alle Blöcke"}</div>
       <h1>{heading} · Kurztraining</h1></header>
     <section className={styles.panel}>
-      <ReadinessSummary data={data} title="Readiness der Übungsfragen"/>
+      <ReadinessSummary entryKey={scope.id} data={data} title="Readiness der Übungsfragen"/>
       <ReadinessGuide data={data}/>
     </section>
     <section className={styles.panel}>

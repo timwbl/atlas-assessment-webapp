@@ -60,18 +60,19 @@ export function verifyAltfragenPassword(password: string): boolean {
   return ok;
 }
 
-export async function canAccessAltfragen(): Promise<boolean> {
+export async function canAccessAltfragen({strict=false}:{strict?:boolean}={}): Promise<boolean> {
   const plan = currentPlan();
   if (plan.mode==="free") return false;
   if (plan.mode==="plus") return plan.approved;
   if (hasAltfragenPasswordAccess()) return true;
   if (!isSupabaseConfigured()) return false;
 
-  const profile = await getCurrentProfile().catch(() => null);
+  const profile = strict ? await getCurrentProfile() : await getCurrentProfile().catch(() => null);
+  if (strict && !profile) throw new Error("Die Freigabe konnte nicht geprüft werden.");
   if (!profile) return false;
   if (profile.role === "admin") return true;
 
-  const request = await loadOwnAltfragenRequest(profile).catch(() => null);
+  const request = strict ? await loadOwnAltfragenRequest(profile) : await loadOwnAltfragenRequest(profile).catch(() => null);
   return request?.status === "approved";
 }
 
