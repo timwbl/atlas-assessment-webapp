@@ -1,6 +1,7 @@
 import { blockMatchesExam, catalogMatchesExam, examPoolId, type AltfragenExamId } from "./altfragenCatalog";
 import { isEkpSelfTest } from "./ekpAltfragen";
 import { practiceBlock } from "./practicePool";
+import { readinessScore } from "./readinessScore";
 import { isAltfragenValue, type StudyYear } from "./studyProgram";
 import { learningStage, stages, type Stage } from "./training";
 import type { AssessmentProgress, AssessmentSummary, QuestionHistory, RecentResponse } from "./types";
@@ -44,7 +45,8 @@ function priority(c:Counts) {
 }
 
 export const READINESS_WEIGHTS = {past:65,practice:35} as const;
-export const READINESS_MINIMUM = 20;
+export const READINESS_SAMPLE = 20;
+export const READINESS_POINTS = {solid:50, recent:30, first:20} as const;
 
 function observations() {
   return {first:{known:0,correct:0}, recent:[] as RecentResponse[]};
@@ -54,16 +56,26 @@ function accuracy(answers:RecentResponse[]) {
   return {known:answers.length,correct:answers.filter(row=>row.correct).length};
 }
 
-// Each source has its own denominator and its own window of up to 100 answers.
-// Keep full precision until the combined index and each display value are rounded.
+// A few correct answers should neither unlock half the scale nor be hidden.
+// Ramp up each accuracy component independently. Repeating a single question
+// cannot stand in for answering different questions. Small pools can reach 100.
 function sourceReadiness(counts:Counts, {first,recent}:ReturnType<typeof observations>) {
   const latest=recentAnswers(recent);
   const last=accuracy(latest);
-  const qualified=Math.min(READINESS_MINIMUM,counts.seen,first.known,last.known);
-  const raw=qualified===READINESS_MINIMUM
-    ? 50*counts.solid/counts.total + 30*last.correct/last.known + 20*first.correct/first.known
-    : null;
-  return {latest,raw,summary:{total:counts.total,first,last,qualified,index:raw===null ? null : Math.round(raw)}};
+  const sample=Math.min(READINESS_SAMPLE,counts.total);
+  function points(result:typeof first, weight:number) {
+    if (!sample || !result.known) return 0;
+    const evidence=Math.min(sample,counts.seen,result.known);
+    return weight*result.correct/result.known*(evidence/sample);
+  }
+  const parts={
+    solid:counts.total ? READINESS_POINTS.solid*counts.solid/counts.total : 0,
+    recent:points(last,READINESS_POINTS.recent),
+    first:points(first,READINESS_POINTS.first)
+  };
+  const early=Math.min(counts.seen,first.known,last.known)<sample;
+  const index=readinessScore(parts.solid+parts.recent+parts.first);
+  return {latest,parts,summary:{total:counts.total,seen:counts.seen,first,last,early,index}};
 }
 
 export function examInsights(catalogs:AssessmentSummary[], all:Record<string,AssessmentProgress>,
@@ -134,11 +146,15 @@ export function catalogInsights(catalogs:AssessmentSummary[], all:Record<string,
   const sorted=options.sort((a,b)=>priority(b.counts)-priority(a.counts) || b.counts.total-a.counts.total);
   const today=sorted.find(o=>o.counts.total>=20 && !all[o.id]?.activeSession) ||
     sorted.find(o=>!all[o.id]?.activeSession) || sorted[0];
-  // Never substitute a zero or a partial score for a missing component.
-  // A single available catalogue family retains its clearly labelled own index.
-  const index=!split ? (sources.past.index ?? sources.practice.index)
-    : previous.raw===null || exercises.raw===null ? null
-    : Math.round((READINESS_WEIGHTS.past*previous.raw + READINESS_WEIGHTS.practice*exercises.raw)/100);
-  return {totals,practice,past,self,sources,split,byStage,
+  // A locked or absent family has no weight. An available but unattempted
+  // family keeps its weight, so the first answer cannot change the formula.
+  function component(key:keyof typeof READINESS_POINTS) {
+    if (!split) return (past.total ? previous : exercises).parts[key];
+    return (READINESS_WEIGHTS.past*previous.parts[key] + READINESS_WEIGHTS.practice*exercises.parts[key])/100;
+  }
+  const points={solid:component("solid"),recent:component("recent"),first:component("first")};
+  const index=readinessScore(points.solid+points.recent+points.first);
+  const early=sources.past.early || sources.practice.early;
+  return {totals,practice,past,self,sources,split,byStage,points,early,
     groups:[...groups].sort(([a],[b])=>a.localeCompare(b,"de",{numeric:true})),first,last,index,today};
 }

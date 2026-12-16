@@ -278,9 +278,7 @@ export function LibraryClient() {
                   title={item.block.title}
                 />
                 <div className="catalog-card-footer">
-                  <span>{item.readiness ? item.readiness.index===null
-                    ? `${item.readiness.totals.seen}/${item.questionCount} bearbeitet`
-                    : `Readiness ${item.readiness.index}/100` : `${item.questionCount} Fragen`}</span>
+                  <span>{item.readiness ? `Readiness ${item.readiness.index}/100` : `${item.questionCount} Fragen`}</span>
                   <strong className="catalog-card-action">Öffnen <AtlasIcon name="arrowRight" size={14} /></strong>
                 </div>
               </button>

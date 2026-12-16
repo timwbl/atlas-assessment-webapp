@@ -17,7 +17,7 @@ import { STUDY_PROGRAM_CONFIG } from "@/lib/studyProgram";
 import type { Assessment, AssessmentProgress, AssessmentSummary, QuickTrainingType, QuizMode } from "@/lib/types";
 import { AtlasIcon } from "./AtlasIcon";
 import { ReadinessSummary } from "./BlockReadinessCard";
-import { useExamClock } from "./ExamProgress";
+import { ReadinessGuide, useExamClock } from "./ExamProgress";
 import { QuizEngine } from "./QuizEngine";
 import { PracticeOptions } from "./PracticeOptions";
 import { PageState } from "./ui/PageState";
@@ -35,7 +35,7 @@ function FinalReadiness({catalogs,title}:{catalogs:AssessmentSummary[];title:str
     return ()=>window.removeEventListener(PROGRESS_CHANGED_EVENT,update);
   },[]);
   const data=useMemo(()=>catalogInsights(catalogs,progress,now),[catalogs,progress,now]);
-  return <div className={styles.panel}><ReadinessSummary data={data} title={title}/></div>;
+  return <div className={styles.panel}><ReadinessSummary data={data} title={title}/><ReadinessGuide data={data}/></div>;
 }
 
 export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
@@ -133,9 +133,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
       <h1>{heading} · Kurztraining</h1></header>
     <section className={styles.panel}>
       <ReadinessSummary data={data} title="Readiness der Übungsfragen"/>
-      <details className={styles.help}><summary>Wie entsteht der Wert?</summary>
-        <p>Gefestigte Fragen zählen 50 %, die letzten bis zu 100 Antworten 30 % und die Erstversuche 20 %. Der Wert erscheint ab 20 belegten Erstversuchen und 20 gespeicherten Antworten. Er ist keine Bestehensprognose. In der Gesamt-Readiness zählen freigeschaltete Altfragen zu 65 % und Übungsfragen zu 35 %.</p>
-      </details>
+      <ReadinessGuide data={data}/>
     </section>
     <section className={styles.panel}>
       <PracticeOptions id={scope.id} title={heading} catalogs={loaded.catalogs} progress={progress} limit={limit}/>

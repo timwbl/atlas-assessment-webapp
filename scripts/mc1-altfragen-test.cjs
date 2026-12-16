@@ -393,7 +393,7 @@ async function main() {
   }
   {
     const {chooseRound, afterAnswer, learningStage, needsReview} = load("lib/training.ts");
-    const {examInsights,recentAnswers} = load("lib/examInsights.ts");
+    const {examInsights,catalogInsights,recentAnswers} = load("lib/examInsights.ts");
     const {pendingRelease,dismissRelease} = load("lib/releaseNotice.ts");
     global.localStorage = window.localStorage;
     assert.equal(pendingRelease({id:"first"},"4.9.0"),null);
@@ -448,7 +448,7 @@ async function main() {
     const otherYear = examInsights(pools,{prior},"year2","eMC1",day(201));
     assert.equal(otherYear.totals.seen,0);
     assert.equal(otherYear.totals.total,20);
-    assert.equal(otherYear.index,null);
+    assert.equal(otherYear.index,1);
     const ekp = examInsights(pools,{},"year4","EKP",day(201));
     assert.equal(ekp.past.total,20);
     assert.equal(ekp.self.total,20);
@@ -472,7 +472,39 @@ async function main() {
     assert.equal(split.totals.total,40);
     assert.equal(weighted(scored(20,20),scored(20,0)).index,65);
     assert.equal(weighted(scored(20,0),scored(20,20)).index,35);
-    assert.equal(weighted(scored(20,20),scored(19,19)).index,null);
+    assert.equal(weighted(scored(20,20),scored(19,19)).index,98);
+    assert.equal(weighted(undefined,undefined).index,1);
+    assert.equal(weighted(scored(20,0),scored(20,0)).index,1);
+    assert.equal(weighted(scored(20,20),scored(20,20)).index,100);
+    assert.equal(weighted(undefined,scored(20,20)).index,35);
+    assert.equal(weighted(scored(20,20),undefined).index,65);
+    assert.equal(weighted(scored(20,20),scored(1,0)).index,65);
+    assert.deepEqual(split.points,{solid:33,recent:19.8,first:13.2});
+    // No personal Altfragen approval: the exercise score stands on its own.
+    const exercise=(p,size=20)=>catalogInsights([{...open,questionIds:ids.slice(0,size)}],{[open.id]:p},day(201));
+    assert.equal(exercise(scored(20,20)).index,100);
+    assert.equal(exercise(scored(4,4),4).index,100);
+    assert.equal(exercise(scored(4,4),4).early,false);
+    assert.equal(exercise(scored(1,1,0)).index,3);
+    assert.equal(exercise(scored(19,19,0)).index,48);
+    assert.equal(exercise(scored(20,20,0)).index,50);
+    assert.equal(exercise(scored(19,19,0)).early,true);
+    assert.equal(exercise(scored(20,20,0)).early,false);
+    const repeated=scored(1,1,0);
+    repeated.recentResponses=Array.from({length:100},(_,i)=>({...repeated.recentResponses[0],attemptId:String(i)}));
+    assert.equal(exercise(repeated).index,3);
+    const legacy=scored(10,7,0);
+    delete legacy.recentResponses;
+    assert.equal(exercise(legacy).index,7);
+    for(let n=0;n<=20;n++) {
+      const next=exercise(scored(n,n,0));
+      assert.ok(Number.isInteger(next.index) && next.index>=1 && next.index<=100);
+      if(n) {
+        const before=exercise(scored(n-1,n-1,0)).index;
+        assert.ok(next.index>=before && next.index-before<=3);
+      }
+    }
+    console.log("Readiness 1–100, early estimates, source contributions, small pools and account scopes passed.");
     assert.equal(weighted(undefined,scored(20,20)).sources.practice.index,100);
     assert.equal(examInsights([open],{[open.id]:prior},"year4","EKP",day(201)).index,80);
     const large=Array.from({length:10},(_,i)=>catalog("a"+i,"Block 1"));

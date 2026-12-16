@@ -1,4 +1,5 @@
 import { validateKPrimQuestion } from "./questionQuality";
+import { readinessScore as displayReadiness } from "./readinessScore";
 import { blockIdForContent } from "./studyProgram";
 import type {
   Assessment,
@@ -234,12 +235,12 @@ export function calculateBlockReadiness(input: ReadinessCalculationInput): Block
   ];
   const stabilityScore = calculateStabilityScore(stabilityScores);
   const readinessScore = assessmentPerformance === null
-    ? Math.round(
+    ? displayReadiness(
       fastQuizPerformance * 0.60
       + learningObjectiveCoverage * 0.25
       + stabilityScore * 0.15
     )
-    : Math.round(
+    : displayReadiness(
       assessmentPerformance * 0.45
       + fastQuizPerformance * 0.30
       + learningObjectiveCoverage * 0.15

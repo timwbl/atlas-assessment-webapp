@@ -22,7 +22,7 @@
 .examRow:hover { background:var(--atlas-blue-soft); }
 .examRow>svg { color:var(--atlas-active-text); grid-area:1/4; }
 .rowCopy:first-child { grid-column:1/3; }
-.score {
+.score,.scoreLoading {
   --diameter:4.75rem;
   position:relative;
   width:var(--diameter);
@@ -34,6 +34,7 @@
   justify-content:center;
   font-variant-numeric:tabular-nums;
 }
+.scoreLoading { border:5px solid var(--atlas-hairline); border-radius:50%; }
 .score svg { position:absolute;inset:0;width:100%;height:100%; }
 .score strong { font-size:1.38rem; line-height:1.1; letter-spacing:-.035em; }
 .score small { color:var(--atlas-secondary-text); font-size:.7rem; line-height:1.15; white-space:nowrap; }
@@ -60,9 +61,9 @@
 .sources>div { display:grid; gap:.35rem; min-width:0; }
 .sources dt,.sources dd { display:flex; align-items:center; justify-content:space-between; gap:.35rem; margin:0; }
 .sources dt { font-size:.91rem; font-weight:610; line-height:1.35; flex-wrap:wrap; }
-.sources dt span,.sources small,.pending { font-weight:510; font-size:.8rem; color:var(--atlas-secondary-text); white-space:nowrap; }
+.sources dt span,.sources small { font-weight:510; font-size:.8rem; color:var(--atlas-secondary-text); white-space:nowrap; }
 .sources dd { min-height:1.4rem; }
-.sources b { font-size:1rem; font-weight:680; }
+.sources b { white-space:nowrap; font-size:1rem; font-weight:680; }
 .track { height:.32rem; flex:1; margin-right:.35rem; background:var(--atlas-hairline); border-radius:6px; }
 .track i { display:block; height:100%; border-radius:inherit; background:var(--atlas-blue); }
 .sources>div+div .track i { background:var(--atlas-violet); }
@@ -76,7 +77,7 @@
   .sources { grid-template-columns:1fr; gap:.7rem; }
   .sources>div { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:.14rem .7rem; }
   .sources dt { font-size:.86rem; justify-content:flex-start; column-gap:.5rem; }
-  .sources dt span,.pending { font-size:.76rem; }
+  .sources dt span { font-size:.76rem; }
   .track { display:none; }
 }
 .practice { margin-top:1rem; }
@@ -92,6 +93,7 @@
 .segment button[aria-pressed=true] { color:var(--atlas-text); background:var(--atlas-panel-strong); box-shadow:0 1px 5px #0001; }
 .change { margin-top:.5rem; gap:.35rem; }
 .overview { justify-content:flex-start; }
+.overview>div:last-child { min-width:0; overflow-wrap:anywhere; }
 .overview .score { --diameter:5.625rem; }
 .overview .score strong { font-size:1.65rem; }
 .surface .counts { margin:1.4rem 0; }
@@ -104,8 +106,24 @@
 .detail + .detail { border-top:1px solid var(--atlas-hairline); }
 .detail b { font-weight:600; font-variant-numeric:tabular-nums; }
 .surface h2 + .detail { margin-top:.35rem; }
-.hint summary,.fold summary { cursor:pointer; line-height:1.45; }
-.hint summary { font-size:.9rem; color:var(--atlas-active-text); font-weight:540; margin-top:.5rem; }
+.guide summary,.fold summary { cursor:pointer; line-height:1.45; }
+.guide { color:var(--atlas-text); min-width:0; font-size:.9rem; }
+.guide summary { color:var(--atlas-active-text); font-weight:570; padding-block:.45rem; }
+.guide summary:focus-visible { outline:3px solid var(--atlas-blue); outline-offset:3px; border-radius:6px; }
+.guide p,.page .surface .guide p { margin:.5rem 0; font-size:.87rem; color:var(--atlas-secondary-text); line-height:1.5; }
+.guide dl { display:grid; gap:.55rem; padding:.85rem; border-radius:14px; background:var(--atlas-panel-tint); margin:.75rem 0; font-variant-numeric:tabular-nums; }
+.guide dl>div { display:flex; justify-content:space-between; gap:.65rem; align-items:baseline; }
+.guide dt { display:flex; gap:.65rem; min-width:0; line-height:1.4; }
+.guide dt b { white-space:nowrap; color:var(--atlas-active-text); font-weight:630; }
+.guide dd { margin:0; white-space:nowrap; font-weight:620; }
+.focus .guide { margin-top:.65rem; }
+.surface .guide { margin-bottom:.65rem; }
+@container (max-width:23rem) {
+  .guide dl { padding:.65rem; font-size:.81rem; }
+  .guide dt { flex-direction:column; gap:.1rem; }
+  .guide dl>div+div { border-top:1px solid var(--atlas-hairline); padding-top:.5rem; }
+  .sources b small:first-child:not(:last-child) { display:block; text-align:right; }
+}
 .fold summary { font-weight:620; font-size:1rem; }
 .fold+.fold { border-top:1px solid var(--atlas-hairline); margin-top:1rem; padding-top:1rem; }
 .stages { display:grid; gap:.8rem; padding:1rem 0; border-top:1px solid var(--atlas-hairline); }

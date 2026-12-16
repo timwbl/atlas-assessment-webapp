@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { examInsights, READINESS_MINIMUM, READINESS_WEIGHTS } from "@/lib/examInsights";
+import { examInsights, READINESS_POINTS, READINESS_SAMPLE, READINESS_WEIGHTS } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
@@ -43,22 +43,25 @@ export function readinessTitle(data:Insights) {
   return data.split ? "Gesamt-Readiness" : data.past.total ? labels.past : labels.practice;
 }
 
+export function readinessStatus(data:Insights) {
+  if (!data.totals.seen) return "Startwert · Noch keine Antworten";
+  if (data.split && !data.past.seen) return `Noch keine ${sourceLabels(data).past} beantwortet`;
+  if (data.split && !data.sources.practice.seen) return `Noch keine ${sourceLabels(data).practice} beantwortet`;
+  return data.early ? "Erste Einschätzung" : "Aktueller Lernstand";
+}
+
 export function ExamScore({data}:{data:Insights}) {
   const score=data.index;
-  const qualified=data.sources.past.qualified+data.sources.practice.qualified;
-  const target=READINESS_MINIMUM*(data.split ? 2 : 1);
-  const fill=score ?? qualified*100/target;
-  return <div className={styles.score} role="img" aria-label={score===null
-    ? `${qualified} von ${target} Fragen für die erste ${data.split ? "Gesamt-Readiness" : "Readiness"}`
-    : `${data.split ? "Gesamt-Readiness" : "Readiness"} ${score} von 100`}>
+  return <div className={styles.score} role="img"
+    aria-label={`${data.split ? "Gesamt-Readiness" : "Readiness"} ${score} von 100${data.totals.seen ? "" : " · Startwert"}`}>
     <svg viewBox="0 0 80 80" aria-hidden="true">
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-hairline)" strokeWidth="5"/>
       <circle cx="40" cy="40" r="35" fill="none" stroke="var(--atlas-blue)" strokeWidth="5"
-        strokeLinecap={fill>0 ? "round" : "butt"} pathLength="100" transform="rotate(-90 40 40)"
-        strokeDasharray={`${fill} 100`} />
+        strokeLinecap="round" pathLength="100" transform="rotate(-90 40 40)"
+        strokeDasharray={`${score} 100`} />
     </svg>
-    <strong>{score ?? qualified}</strong>
-    <small>von {score===null ? target : 100}</small>
+    <strong>{score}</strong>
+    <small>von 100</small>
   </div>;
 }
 
@@ -68,17 +71,36 @@ export function ReadinessSources({data}:{data:Insights}) {
   return <dl className={styles.sources} aria-label="Readiness nach Fragenart">
     {(["past","practice"] as const).map(key=>{
       const source=data.sources[key];
-      const missing=READINESS_MINIMUM-source.qualified;
       return <div key={key}>
-        <dt>{labels[key]} <span aria-label={`Gewichtung ${READINESS_WEIGHTS[key]} Prozent`}>{READINESS_WEIGHTS[key]} %</span></dt>
-        {source.index===null ?
-          <dd className={styles.pending}>{source.total<READINESS_MINIMUM ? "Zu wenige Fragen" :
-            `Noch ${missing} ${missing===1 ? "Frage" : "Fragen"}`}</dd> :
-          <dd><span className={styles.track} aria-hidden="true"><i style={{width:source.index+"%"}}/></span>
-            <b>{source.index}<small>/100</small></b></dd>}
+        <dt>{labels[key]} <span>{READINESS_WEIGHTS[key]} % Gewicht</span></dt>
+        <dd><span className={styles.track} aria-hidden="true"><i style={{width:source.index+"%"}}/></span>
+          <b>{!source.seen && <small>Startwert </small>}{source.index}<small>/100</small></b></dd>
       </div>;
     })}
   </dl>;
+}
+
+const formatPoints=new Intl.NumberFormat("de-CH",{maximumFractionDigits:1});
+
+export function ReadinessGuide({data,split=data?.split}:{data?:Insights;split?:boolean}) {
+  const labels=data ? sourceLabels(data) : {past:"Altfragen",practice:"Übungsfragen"};
+  const showPoints=data && data.totals.seen>0;
+  return <details className={styles.guide}>
+    <summary>Wie entsteht die Readiness?</summary>
+    <p>Die Skala reicht von 1 bis 100. Je höher der Wert, desto besser sitzt der Stoff. Die Readiness ist keine Bestehenswahrscheinlichkeit.</p>
+    {split && <p>{labels.past} zählen {READINESS_WEIGHTS.past} %, {labels.practice} {READINESS_WEIGHTS.practice} %. Eine verfügbare Fragenart trägt erst Punkte bei, wenn du sie übst.</p>}
+    <dl>
+      {([["solid","Anteil gefestigter Fragen"],["recent","Trefferquote der letzten bis zu 100 Antworten"],["first","Trefferquote beim ersten Versuch"]] as const).map(([key,label])=>
+        <div key={key}>
+          <dt><b>{READINESS_POINTS[key]} %</b>{label}</dt>
+          {showPoints && <dd>{formatPoints.format(data.points[key])} Pkt.</dd>}
+        </div>)}
+    </dl>
+    <p>Du startest bei 1. Die Trefferquoten zählen mit jeder weiteren Frage mehr, bis du je Fragenart {READINESS_SAMPLE} verschiedene Fragen beantwortet hast. Bei kleineren Katalogen reichen alle vorhandenen Fragen.</p>
+    <p>ATLAS berücksichtigt vollständige Antworten aus abgeschlossenen Runden. Teilpunkte zählen hier als Fehler.</p>
+    <p>Eine Frage gilt als gefestigt, wenn du sie mit mindestens einem Tag Abstand zweimal richtig beantwortet hast, ohne zu raten oder sie als unsicher zu markieren. Sobald sie wieder fällig ist, zählt sie vorübergehend nicht mehr als gefestigt.</p>
+    {showPoints && <p>ATLAS rundet den Gesamtwert erst am Schluss. Der kleinste angezeigte Wert ist 1.</p>}
+  </details>;
 }
 
 export function ExamCounts({data}:{data:Insights}) {
@@ -93,7 +115,7 @@ type Supplement = { access: boolean; extra: AssessmentSummary[]; error?: boolean
 
 function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning: MobileLearningData}) {
   const { settings } = useUserStudyContext();
-  // Never hold the exercise indicator behind unrelated protected catalogues.
+  // Keep the per-exam counts visible while the available sources are resolved.
   const { allAssessments, progress, error, loading } = learning;
   const [supplement, setSupplement] = useState<Supplement | null>(null);
   const family = term.year === "year4" ? "ekp" : term.year === "year2" && term.semester === "hs" ? "mc1" : undefined;
@@ -136,25 +158,29 @@ function ExamCards({term, now, learning}: {term: ExamTerm; now: number; learning
     exam, data:examInsights(catalogs,progress,term.year,exam,now)
   })),[term,settings,catalogs,progress,now]);
 
-  if ((loading && !allAssessments.length && term.year !== "year4") || ((loading || !supplement) && term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
+  if (loading && (!allAssessments.length || term.year === "year4")) return <p role="status" className={styles.quiet}>Prüfungsfortschritt laden …</p>;
   return <>
     {error && <p role="alert">{error}</p>}
     {supplement?.error && <p className={styles.quiet}>Altfragen konnten nicht aktualisiert werden.</p>}
     <div className={styles.comparison}>
       {rows.map(({exam,data})=>
         <Link className={styles.examRow} key={exam} href={`/progress/exams?term=${term.id}&exam=${exam}`}>
-          {data.totals.total>0 && <ExamScore data={data} />}
+          {data.totals.total>0 && (supplement ? <ExamScore data={data} /> :
+            <div className={styles.scoreLoading} aria-hidden="true"/>)}
           <div className={styles.rowCopy}>
             <strong>{examLabel(exam)}</strong>
             <span>{!data.totals.total ? "Noch keine verfügbaren Fragen"
-              : data.split ? (data.index===null ? "Bis zur Gesamt-Readiness" : "Gesamt-Readiness")
-              : `Nur ${readinessTitle(data)}`}</span>
+              : !supplement ? "Readiness wird berechnet …"
+              : data.split ? "Gesamt-Readiness" : `Nur ${readinessTitle(data)}`}</span>
+            {supplement && data.totals.total>0 && data.early && <span>{readinessStatus(data)}</span>}
           </div>
           <ReadinessSources data={data}/>
           {!!data.totals.total && <ExamCounts data={data}/>}
           <AtlasIcon name="chevronRight" size={18}/>
         </Link>)}
     </div>
+    {supplement && rows.some(row=>row.data.totals.total>0) &&
+      <ReadinessGuide split={rows.some(row=>row.data.split)} data={rows.length===1 ? rows[0].data : undefined}/>}
   </>;
 }
 

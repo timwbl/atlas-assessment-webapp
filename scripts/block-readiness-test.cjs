@@ -156,7 +156,7 @@ const withoutNormal = readiness.calculateBlockReadiness({
   assessmentProgress: {}
 });
 assert.equal(withoutNormal.assessmentPerformance, null);
-assert.ok(withoutNormal.readinessScore >= 0 && withoutNormal.readinessScore <= 100);
+assert.ok(withoutNormal.readinessScore >= 1 && withoutNormal.readinessScore <= 100);
 
 const withNormalProgress = {
   "kv-a": {

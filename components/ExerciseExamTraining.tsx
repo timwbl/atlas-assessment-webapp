@@ -9,7 +9,7 @@ import { examLabel, type ExamId } from "@/lib/studyProgram";
 import type { SemesterId } from "@/lib/summaryDownloads";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 import { AtlasIcon } from "./AtlasIcon";
-import { useExamClock } from "./ExamProgress";
+import { ReadinessGuide, useExamClock } from "./ExamProgress";
 import { PracticeOptions } from "./PracticeOptions";
 import styles from "./Practice.module.css";
 
@@ -47,7 +47,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
             <strong>{title}</strong>
             <span>{blocks.length>0 && <>{blocks.length===1 ? "Block" : "Blöcke"} {blocks.join(", ")} · </>}{count.toLocaleString("de-CH")} {count===1?"Frage":"Fragen"}</span>
           </span>
-          {data.index!==null && <span className={styles.examIndex}>Übungs-Readiness {data.index}/100</span>}
+          <span className={styles.examIndex}>Übungs-Readiness {data.index}/100</span>
           <span className={styles.examAction}>
             {open ? "Schliessen" : session?.questionOrder.length
               ? `Laufende Runde · ${session.currentQuestionIndex+1}/${session.questionOrder.length}`
@@ -56,7 +56,10 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
           <AtlasIcon name="chevronDown" size={18} className={styles.examChevron}/>
         </button>
         <div id={panelId} hidden={!open} className={styles.examBody}>
-          {open && <PracticeOptions id={id} title={title} catalogs={sources} progress={progress}/>}
+          {open && <>
+            <ReadinessGuide data={data}/>
+            <PracticeOptions id={id} title={title} catalogs={sources} progress={progress}/>
+          </>}
         </div>
       </div>;
     })}

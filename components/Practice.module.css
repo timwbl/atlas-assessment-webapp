@@ -11,12 +11,11 @@
 .summary dl dd { font-size:1.24rem; }
 .copy { flex:1; min-width:0; line-height:1.34; }
 .copy strong,.panel h2 { font-size:1.08rem; font-weight:660; letter-spacing:-.022em; }
-.copy span,.help p,.hint { display:block; font-size:.88rem; line-height:1.5; color:var(--atlas-secondary-text); }
+.copy span,.hint { display:block; font-size:.88rem; line-height:1.5; color:var(--atlas-secondary-text); }
 .copy span { margin-top:.2rem; }
 .action,.links,.links a { display:flex; align-items:center; gap:.3rem; }
-.action,.help summary { color:var(--atlas-active-text); font-weight:590; font-size:.91rem; cursor:pointer; }
+.action { color:var(--atlas-active-text); font-weight:590; font-size:.91rem; cursor:pointer; }
 .links { justify-content:space-between; flex-wrap:wrap; }
-.help p { margin-top:.45rem; }
 .depth { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
 .depth button { color:var(--atlas-text); display:grid; align-content:center; gap:.14rem; padding:.85rem .25rem;
   background:var(--atlas-panel-tint); border-radius:15px; border:1px solid var(--atlas-hairline); }
@@ -72,6 +71,7 @@
 .examToggle[aria-expanded=true] .examChevron { transform:rotate(180deg); }
 .examToggle:hover .examAction { text-decoration:underline; text-underline-offset:.18rem; }
 .examBody:not([hidden]) { border-top:1px solid var(--atlas-hairline); padding-top:1rem; }
+.examBody>details { margin-bottom:.85rem; }
 .examItem:not(:last-child) .examBody:not([hidden]) { padding-bottom:1.25rem; }
 @container (max-width:38rem) {
   .examToggle { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.22rem .72rem; }

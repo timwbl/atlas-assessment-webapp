@@ -5,23 +5,20 @@ import { useMemo } from "react";
 import { catalogInsights } from "@/lib/examInsights";
 import { practiceHref, practiceScope, practiceTitle } from "@/lib/practicePool";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
-import { ExamCounts, ExamScore, useExamClock } from "./ExamProgress";
+import { ExamCounts, ExamScore, readinessStatus, useExamClock } from "./ExamProgress";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./Practice.module.css";
 
 type Data = ReturnType<typeof catalogInsights>;
 
 export function ReadinessCaption({data}:{data:Data}) {
-  const known = Math.min(20,data.first.known,data.last.known);
-  const {total,seen} = data.totals;
-  return <span>{seen} von {total} bearbeitet{data.index===null
-    ? total<20 ? " · Zu wenige Fragen für einen Wert" : ` · Noch ${20-known} für die erste Einschätzung`
-    : " · Lernstand aus deinem Verlauf"}</span>;
+  const {seen} = data.totals;
+  return <span>{seen>0 && `${seen} ${seen===1 ? "Frage" : "Fragen"} bearbeitet · `}{readinessStatus(data)}</span>;
 }
 
 export function ReadinessSummary({data,title}:{data:Data; title:string}) {
   return <div className={styles.summary}>
-    {data.totals.total>=20 && <ExamScore data={data}/>}
+    {data.totals.total>0 && <ExamScore data={data}/>}
     <div className={styles.copy}><strong>{title}</strong><ReadinessCaption data={data}/></div>
     <ExamCounts data={data}/>
   </div>;
