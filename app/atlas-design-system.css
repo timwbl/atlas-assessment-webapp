@@ -1296,7 +1296,7 @@ body {
   gap: 14px;
 }
 
-/* Each EKP source owns its catalogue link and all of its training options. */
+/* Protected EKP catalogue with its training options. */
 .ekp-catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr));
@@ -1316,11 +1316,6 @@ body {
   border-radius: 22px;
   box-shadow: 0 6px 20px rgb(24 29 38 / 4%);
 }
-.ekp-catalog[data-source="Selbsttest"] {
-  --catalog-accent: var(--atlas-violet);
-  --catalog-ink: color-mix(in srgb, var(--atlas-violet) 64%, var(--atlas-text));
-}
-/* Keep both sections aligned even if only one catalogue has a saved round. */
 @supports (grid-template-rows: subgrid) {
   .ekp-catalog {
     grid-row: span 2;

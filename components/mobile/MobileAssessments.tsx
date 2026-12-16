@@ -14,7 +14,7 @@ import { compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessme
 import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { ExerciseTerm, useExerciseTerm } from "../ExerciseTerm";
-import { EkpExercises } from "../EkpCatalog";
+import { EkpExercises } from "../EkpExercises";
 import {
   blockIdForContent,
   examLabel,
@@ -106,7 +106,7 @@ export function MobileAssessments() {
           </div>
         )}
       </ExerciseTerm>
-      {year==="year4" && <EkpExercises progress={data.progress}/>}
+      {year==="year4" && <EkpExercises progress={data.progress} mobile/>}
       {semester && <>
       <div className="mobile-exercise-filters">
         <label className="mobile-exercise-search">

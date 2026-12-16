@@ -12,7 +12,7 @@ import { PracticeOptions } from "./PracticeOptions";
 import styles from "./Practice.module.css";
 
 type Props = {
-  semester: SemesterId;
+  semester: SemesterId | "EKP";
   exam: ExamId | null;
   catalogs: AssessmentSummary[];
   progress: Record<string,AssessmentProgress>;
@@ -40,7 +40,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
           <span className={styles.examIcon}><AtlasIcon name="target" size={22}/></span>
           <span className={styles.examCopy}>
             <strong>{title}</strong>
-            <span>{blocks.length===1 ? "Block" : "Blöcke"} {blocks.join(", ")} · {count.toLocaleString("de-CH")} {count===1?"Frage":"Fragen"}</span>
+            <span>{blocks.length>0 && <>{blocks.length===1 ? "Block" : "Blöcke"} {blocks.join(", ")} · </>}{count.toLocaleString("de-CH")} {count===1?"Frage":"Fragen"}</span>
           </span>
           {data.index!==null && <span className={styles.examIndex}>Übungs-Readiness {data.index}/100</span>}
           <span className={styles.examAction}>

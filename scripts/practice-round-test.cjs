@@ -10,6 +10,9 @@ global.window=Object.assign(new EventTarget(),{localStorage:{getItem:k=>store.ge
 window.sessionStorage=window.localStorage;
 const {practiceScope,practiceBlock,practiceDepths,estimatedMinutes,practiceSelection,buildPracticeRound,
   blockPoolId,practiceExamId,matchesScope,exerciseExamPools,exerciseExamFilter}=require("../lib/practicePool");
+const {roundCounts,chooseRound}=require("../lib/training");
+const {blockColor}=require("../lib/blockColors");
+const {formatBlockLabel}=require("../lib/blockLabels");
 const {loadAssessmentFiles}=require("../lib/serverAssessments");
 const {summarizeAssessment}=require("../lib/assessmentSummary");
 const {validateAssessment}=require("../lib/assessmentValidator");
@@ -70,6 +73,28 @@ async function main(){
   assert.deepEqual(exerciseExamPools("HS2026","eMC2",list),[]);
   assert.deepEqual(exerciseExamPools("HS2025",null,[]),[]);
   assert.deepEqual(exerciseExamPools("",null,list),[]);
+  const self={id:"altfragen_j4_ekp_selbsttest",active:true,block:"EKP",questionIds:Array.from({length:123},(_,i)=>String(i))};
+  const past={...self,id:"altfragen_j4_ekp_altpruefungen",block:"Altfragen"};
+  const ekp=exerciseExamPools("EKP",null,[...list,past,self]);
+  assert.deepEqual(ekp,[{id:self.id,exam:"EKP",sources:[self],blocks:[]}]);
+  assert.deepEqual(exerciseExamPools("EKP",null,[past,{...self,active:false}]),[]);
+  assert.deepEqual(exerciseExamPools("EKP","eMC1",[self]),[]);
+  assert.deepEqual(exerciseExamPools("EKP",null,[{...self,block:"Altfragen"},past]),[]);
+  assert.deepEqual(exerciseExamPools("EKP",null,[{...self,questionIds:[]}]),[]);
+  assert.equal(formatBlockLabel(self.block),"EKP");
+  assert.equal(blockColor(self.block),"var(--atlas-violet)");
+  const history=Object.fromEntries(self.questionIds.slice(0,40).map(id=>[id,{seen:1,lastCorrect:false}]));
+  for (const {size} of practiceDepths) {
+    const counts=roundCounts(ekp[0].sources,{[self.id]:{questionStats:history}},size);
+    for (const kind of ["random","adaptive","unseen","weak"]) {
+      const selected=chooseRound(self.questionIds,id=>history[id],kind,size);
+      assert.equal(counts[kind],size);
+      assert.equal(new Set(selected).size,size);
+      if (kind==="weak") assert(selected.every(id=>history[id]));
+      if (kind==="unseen") assert(selected.every(id=>!history[id]));
+    }
+  }
+  assert.deepEqual(exerciseExamPools("HS2026",null,[self,past]),[]);
   for (const pool of [...first,...third]) {
     const selected=practiceSelection(practiceScope(pool.id),pool.sources,{},"adaptive",35);
     assert.equal(selected.length,35);

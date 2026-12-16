@@ -58,3 +58,18 @@ export function ExerciseTerm({term,children}:{term:ReturnType<typeof useExercise
       <p className={styles.prompt}>Wähle {year ? "ein Fachsemester" : "ein Studienjahr"}, um die Übungen zu sehen.</p>}
   </>;
 }
+
+export function ExerciseCatalogSection({semester,title,count,children}:{
+  semester:string; title:string; count:string; children:ReactNode;
+}) {
+  return <section className="library-block-showcase" aria-label={title}>
+    <div className="library-section-head">
+      <div>
+        <div className="eyebrow">{semester}</div>
+        <h2>{title}</h2>
+      </div>
+      <span className="pill">{count}</span>
+    </div>
+    <div className="catalog-card-grid">{children}</div>
+  </section>;
+}

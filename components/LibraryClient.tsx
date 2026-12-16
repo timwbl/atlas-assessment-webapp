@@ -1,7 +1,7 @@
 "use client";
 
-import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
-import { EkpExercises } from "./EkpCatalog";
+import { ExerciseCatalogSection, ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
+import { EkpExercises } from "./EkpExercises";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AssessmentCard } from "./AssessmentCard";
@@ -253,15 +253,8 @@ export function LibraryClient() {
       )}
 
       {semester && (
-        <section className="library-block-showcase">
-          <div className="library-section-head">
-            <div>
-              <div className="eyebrow">{semesterTitle(semester)}</div>
-              <h2>Block öffnen</h2>
-            </div>
-            <span className="pill">{blockCards.length} Blöcke</span>
-          </div>
-          <div className="catalog-card-grid">
+        <ExerciseCatalogSection semester={semesterTitle(semester)} title="Block öffnen"
+          count={`${blockCards.length} ${blockCards.length===1 ? "Block" : "Blöcke"}`}>
             {blockCards.map((item) => (
               <button
                 aria-pressed={blockId === item.block.id}
@@ -292,8 +285,7 @@ export function LibraryClient() {
                 </div>
               </button>
             ))}
-          </div>
-        </section>
+        </ExerciseCatalogSection>
       )}
 
       {selectedBlock && (

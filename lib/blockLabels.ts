@@ -1,6 +1,7 @@
 export function formatBlockLabel(block: string): string {
   const value = String(block || "").trim();
   if (!value) return "Block";
+  if (value === "EKP") return value;
   const normalized = value
     .toLowerCase()
     .normalize("NFD")

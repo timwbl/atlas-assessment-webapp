@@ -1,4 +1,4 @@
-.panel,.empty,.locked {
+.panel,.empty {
   background:var(--atlas-panel-strong); color:var(--atlas-text); border:1px solid var(--atlas-hairline);
   border-radius:var(--atlas-radius-lg); padding:clamp(16px,2vw,22px); margin-block:1rem;
 }
@@ -25,11 +25,6 @@
 .empty { text-align:center; padding-block:clamp(40px,6vw,80px); }
 .empty h2 { font-size:1.4rem; letter-spacing:-.03em; margin:.4rem 0 0; font-weight:680; }
 .prompt { margin:1.25rem 0; color:var(--atlas-secondary-text); }
-.locked { display:flex; align-items:center; gap:.85rem; text-decoration:none; }
-.locked>svg { color:var(--atlas-active-text); flex:none; }
-.locked>span { display:grid; gap:3px; flex:1; }
-.locked small { color:var(--atlas-secondary-text); font-size:.87rem; }
-.locked:hover { background:var(--atlas-blue-soft); }
 @media(max-width:760px) {
   .panel { gap:1.1rem; margin-block:.65rem 1rem; padding:14px; }
   .field { width:100%; }

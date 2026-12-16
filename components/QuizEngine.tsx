@@ -14,6 +14,7 @@ import { AtlasDialog } from "./ui/AtlasDialog";
 import { useCompanion } from "./companion/CompanionProvider";
 import { getStoredSession } from "@/lib/supabaseClient";
 import { isMixedRound, practiceHref, practiceScope } from "@/lib/practicePool";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { analyzeAssessmentResults } from "@/lib/assessmentAnalysis";
@@ -793,7 +794,7 @@ function selectQuestions(
     const mixed = isMixedRound(assessment.id);
     return chooseRound(assessment.questions, q => mixed && q.sourceAssessmentId && q.sourceQuestionId
       ? all[q.sourceAssessmentId]?.questionStats[q.sourceQuestionId]
-      : all[assessment.id]?.questionStats[q.id], quick, Math.min(limit || 20,20));
+      : all[assessment.id]?.questionStats[q.id], quick, Math.min(limit || 20, isEkpSelfTest(assessment.id) ? 35 : 20));
   }
   if (quick === "wrong") {
     const progress = getProgress(assessment.id);

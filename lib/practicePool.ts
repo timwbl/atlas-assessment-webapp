@@ -3,6 +3,7 @@ import {
   examForBlock, examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
   studyProfileForLegacyId, type ExamId, type StudyYear, type UserStudySettings
 } from "./studyProgram";
+import { EKP_CATALOG, isEkpSelfTest } from "./ekpAltfragen";
 import { chooseRound } from "./training";
 import type { Assessment, AssessmentProgress, AssessmentSummary, QuickTrainingType } from "./types";
 
@@ -60,6 +61,13 @@ export function exerciseExamFilter(semester:string, profile:UserStudySettings, o
 // Exam rounds span the whole exam, independently of the lecture search or a
 // selected individual block. Do not combine identical exam names across years.
 export function exerciseExamPools(semester:string, exam:ExamId|null, catalogs:AssessmentSummary[]) {
+  // EKP has a single exercise catalogue, no teaching blocks. Reuse its
+  // original ID for every depth so current sessions and history stay intact.
+  if (semester===EKP_CATALOG.title && !exam) {
+    const self=catalogs.find(c=>isEkpSelfTest(c.id) && c.active===true &&
+      c.block===EKP_CATALOG.title && c.questionIds.length>0);
+    return self ? [{id:self.id,exam:EKP_CATALOG.title,sources:[self],blocks:[] as string[]}] : [];
+  }
   const term=studyProfileForLegacyId(semester);
   if (!term) return [];
   const exams=examsForSemester(term.semester,term.studyYear);
