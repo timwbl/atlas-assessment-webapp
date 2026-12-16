@@ -1,5 +1,6 @@
 "use client";
 
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
@@ -19,9 +20,7 @@ type Props = {
 
 export function AssessmentCard({ assessment, progress }: Props) {
   const selfTest = isEkpSelfTest(assessment.id);
-  const seen = selfTest
-    ? assessment.questionIds.filter(id => (progress?.questionStats?.[id]?.seen ?? 0) > 0).length
-    : Object.values(progress?.questionStats || {}).filter(stat => stat.seen > 0).length;
+  const seen = currentQuestionStats(assessment.questionIds, progress).filter(stat => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
   const masteredInExam = progress?.attempts.some((attempt) => attempt.mode === "exam" && attempt.score > 90) ?? false;
   const icons: Record<string, AtlasIconName> = {

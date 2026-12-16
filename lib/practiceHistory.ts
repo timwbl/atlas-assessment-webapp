@@ -1,3 +1,4 @@
+import { currentQuestionStats } from "./currentQuestionStats";
 import { blockIdForContent, examForBlock } from "./studyProgram";
 import { formatBlockLabel } from "./blockLabels";
 import type { AssessmentProgress, AssessmentSummary } from "./types";
@@ -11,7 +12,7 @@ export function practiceHistory(assessments: AssessmentSummary[], progress: Reco
   return assessments.flatMap(assessment => {
     const result = progress[assessment.id];
     if (!result) return [];
-    const stats = Object.values(result.questionStats || {});
+    const stats = currentQuestionStats(assessment.questionIds, result);
     const seen = Math.min(assessment.questionCount, stats.filter(stat => stat.seen > 0).length);
     const wrong = stats.filter(stat => stat.lastCorrect === false).length;
     const marked = stats.filter(stat => stat.markedForReview).length;

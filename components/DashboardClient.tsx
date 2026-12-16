@@ -1,5 +1,6 @@
 "use client";
 
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "next/link";
 import { ProgressFocus } from "@/components/ExamProgress";
 import { useEffect, useMemo, useState } from "react";
@@ -89,7 +90,7 @@ export function DashboardClient() {
       .map((assessment) => {
         const progress = data.progress[assessment.id];
         if (!progress) return null;
-        const stats = Object.values(progress.questionStats || {});
+        const stats = currentQuestionStats(assessment.questionIds, progress);
         const seen = stats.filter((stat) => stat.seen > 0).length;
         const wrong = stats.filter((stat) => stat.lastCorrect === false).length;
         const marked = stats.filter((stat) => stat.markedForReview).length;
@@ -291,7 +292,7 @@ function deriveDashboardScope(
 
   assessments.forEach((assessment) => {
     const assessmentProgress = progress[assessment.id];
-    const stats = Object.values(assessmentProgress?.questionStats || {});
+    const stats = currentQuestionStats(assessment.questionIds, assessmentProgress);
     const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false).length;
     const assessmentMarked = stats.filter((stat) => stat.markedForReview).length;
 

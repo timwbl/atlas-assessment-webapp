@@ -1,5 +1,6 @@
 "use client";
 
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "next/link";
 import { TrainingChoices } from "./TrainingChoices";
 import type { CSSProperties } from "react";
@@ -91,7 +92,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
     return {
       a: assessment.questions.filter((question) => question.type === "A").length,
       kprim: assessment.questions.filter((question) => question.type === "KPRIM").length,
-      seen: Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length,
+      seen: currentQuestionStats(assessment.questions.map(q => q.id), progress).filter((stat) => stat.seen > 0).length,
       review: reviewQuestionIds(assessment).length
     };
   }, [assessment, progress]);

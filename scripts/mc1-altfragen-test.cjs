@@ -77,6 +77,15 @@ function load(file) {
 }
 
 async function main() {
+  const { currentQuestionStats } = load("lib/currentQuestionStats.ts");
+  const previous = { questionStats: Object.fromEntries(Array.from({length:20},(_,i)=>["q"+i,{seen:1,wrong:i}])) };
+  const currentIds = ["q1", "q2", "q3", ...Array.from({length:10},(_,i)=>"new"+i)];
+  const visible = currentQuestionStats(currentIds,previous);
+  assert.equal(visible.length,3);
+  assert.equal(Math.round(100*visible.length/currentIds.length),23);
+  assert.equal(currentQuestionStats(["q1","q1"],previous).length,1);
+  assert.equal(currentQuestionStats(["unseen"],previous).length,0);
+  assert.equal(Object.keys(previous.questionStats).length,20);
   const { initialEditorSelection } = load("lib/questionQualityReviewStore.ts");
   const target = { assessmentId: "private", questionId: "q42" };
   const items = [{ id: "other" }, { id: "private" }];
@@ -359,7 +368,7 @@ async function main() {
     const { semesterPeriod } = load("lib/studyProgram.ts");
     assert.equal(semesterPeriod(new Date(2027,0,31)).semester,"hs");
     assert.equal(semesterPeriod(new Date(2027,1,1)).semester,"fs");
-    const examples = ["short","full","unused"].map(id=>({ id, title:id, block:"Block 1", questionCount:20 }));
+    const examples = ["short","full","unused"].map(id=>({ id, title:id, block:"Block 1", questionCount:20, questionIds:Array.from({length:20},(_,i)=>String(i)) }));
     const stats = (n, wrong, date) => Array.from({length:n},(_,i)=>({
       seen:1, lastCorrect:i>=wrong, lastAnsweredAt:date, markedForReview:n===2 && i===0
     }));

@@ -1,5 +1,6 @@
 "use client";
 
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import { useEffect, useMemo, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import { loadAssessmentSummaries, previewAssessmentSummaries } from "@/lib/assessmentClient";
@@ -125,7 +126,7 @@ function deriveLearningData(
   let totalQuestions = 0;
 
   assessments.forEach((assessment) => {
-    const stats = Object.values(progress[assessment.id]?.questionStats || {});
+    const stats = currentQuestionStats(assessment.questionIds, progress[assessment.id]);
     const assessmentWrong = stats.filter((stat) => stat.lastCorrect === false).length;
     const assessmentMarked = stats.filter((stat) => stat.markedForReview).length;
     wrongCount += assessmentWrong;

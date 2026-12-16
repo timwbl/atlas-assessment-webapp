@@ -1,5 +1,6 @@
 "use client";
 
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "next/link";
 import { EkpCatalogCard } from "./EkpCatalog";
 import { TrainingChoices } from "./TrainingChoices";
@@ -437,7 +438,7 @@ function documentBlockIds(document: AltfragenDocument): string[] {
 
 function AltfragenAssessmentCard({ assessment, progress }: { assessment: AssessmentSummary; progress?: AssessmentProgress }) {
   if (ekpCatalog(assessment.id)) return <EkpCatalogCard assessment={assessment} progress={progress}/>;
-  const seen = Object.values(progress?.questionStats || {}).filter((stat) => stat.seen > 0).length;
+  const seen = currentQuestionStats(assessment.questionIds, progress).filter((stat) => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
   const href = `/assessment/${assessment.id}?origin=altfragen`;
   const blocks = altfragenCatalogBlocks(assessment);
