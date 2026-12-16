@@ -1,10 +1,20 @@
 .garland {
   display: block;
-  align-self: start;
-  justify-self: end;
-  inline-size: clamp(13rem, 31vw, 27rem);
+  align-self: center;
+  inline-size: clamp(14rem, 29vw, 24rem);
+  min-inline-size: 0;
   block-size: auto;
   pointer-events: none;
+  user-select: none;
+}
+
+/* The desktop dashboard still renders between 761 and 900 px. */
+:global(.atlas-dashboard-hero):has(> .garland) {
+  flex-direction: row;
+}
+
+:global(.atlas-dashboard-hero):has(> .garland) > div {
+  flex: 1 0 min(62%, 23rem);
 }
 
 .mobileGreeting {
@@ -14,9 +24,18 @@
   justify-content: space-between;
 }
 
+.mobileGreeting > p {
+  flex: none;
+  max-inline-size: 100%;
+}
+
+/* End the single arc just past the centre pin. */
 .mobileGreeting .garland {
-  flex: 0 1 auto;
-  inline-size: min(47%, 11rem);
+  inline-size: min(44%, 10rem);
+  aspect-ratio: 214 / 74;
+  object-fit: cover;
+  object-position: left center;
+  margin-block: -.45rem;
 }
 
 /* Keep the same logo box with or without the decorative cap. */

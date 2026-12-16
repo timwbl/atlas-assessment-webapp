@@ -9,6 +9,7 @@ import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
 import { Eye, EyeOff } from "lucide-react";
 import auth from "./AccountEntry.module.css";
 import { AtlasIcon } from "@/components/AtlasIcon";
+import { HOME_SUMMARY } from "@/lib/publicHome";
 import {
   cloudSyncAvailable,
   getCurrentUser,
@@ -73,7 +74,7 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
 
   const guestIntro = useTabIntro(pathname, checked && !user && !isPublicPath);
   if (isPublicPath) return children;
-  if (!checked || (!user && !guestIntro.resolved)) return <AccountGateLoading />;
+  if (!checked || (!user && !guestIntro.resolved)) return <AccountGateLoading home={pathname === "/"} />;
   if (!user) return <>
     <AccountRequired onAuthenticated={setUser} />
     {guestIntro.active && <AtlasTabIntro dismiss={guestIntro.dismiss} />}
@@ -81,14 +82,18 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
   return children;
 }
 
-function AccountGateLoading() {
+function AccountGateLoading({ home }: { home: boolean }) {
   return (
-    <main className="account-gate account-gate--loading" aria-label="Anmeldung wird geprüft">
+    <main className="account-gate account-gate--loading">
       <div className="account-gate-spinner">
         <AtlasIcon name="loaderCircle" size={92} nonScalingStroke />
         <Image alt="" height={64} src="/atlas-loader-logo.svg" width={64} priority />
       </div>
-      <p>Anmeldung wird geprüft …</p>
+      {home && <div className={auth.introduction}>
+        <h1>ATLAS</h1>
+        <p>{HOME_SUMMARY}</p>
+      </div>}
+      <p role="status">Anmeldung wird geprüft …</p>
     </main>
   );
 }
@@ -175,7 +180,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
           <span className="account-gate-logo"><AtlasLogo size={58} alt="ATLAS" priority /></span>
-          <div><strong>ATLAS</strong><small>Humanmedizin · Universität Bern</small></div>
+          <div><strong>ATLAS</strong><small>Humanmedizin · Bern</small></div>
         </div>
 
         {mode === "check-email" ? (
@@ -193,7 +198,7 @@ function AccountRequired({ onAuthenticated }: { onAuthenticated: (user: CloudUse
           <>
             <div className={auth.heading}>
               <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>{mode === "signup" ? "Konto erstellen" : "Willkommen bei ATLAS"}</h1>
-              <p>{mode === "signup" ? "Wähle nach der Anmeldung dein Studienjahr. Du kannst kostenlos starten." : "Übe Prüfungsfragen und behalte deinen Lernfortschritt im Blick."}</p>
+              <p>{mode === "signup" ? "Wähle nach der Anmeldung dein Studienjahr. Du kannst kostenlos starten." : HOME_SUMMARY}</p>
             </div>
             <div className="auth-tabs" role="group" aria-label="Zugang">
               <button disabled={busy} aria-pressed={mode === "signin"} className={mode === "signin" ? "is-active" : ""} onClick={() => showMode("signin")} type="button">Anmelden</button>

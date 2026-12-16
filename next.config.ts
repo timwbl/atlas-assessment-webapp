@@ -4,6 +4,10 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   async headers() {
     return [
+      {
+        source: "/:section(api|assessments|question-images|images)/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }]
+      },
       ...["/datenschutz", "/nutzungsbedingungen", "/abo"].map(source => ({
         source,
         headers: [

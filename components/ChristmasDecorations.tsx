@@ -46,7 +46,7 @@ export function ChristmasGarland() {
     <Image
       alt=""
       className={lightUp ? `${styles.garland} ${styles.lightUp}` : styles.garland}
-      height={182}
+      height={74}
       loading="eager"
       onLoad={() => {
         try {
@@ -58,9 +58,9 @@ export function ChristmasGarland() {
           // The static decoration also works when browser storage is unavailable.
         }
       }}
-      src="/assets/christmas/garland.webp"
+      src="/assets/christmas/garland.svg"
       unoptimized
-      width={840}
+      width={420}
     />
   );
 }

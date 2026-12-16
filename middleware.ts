@@ -43,6 +43,8 @@ export async function middleware(request: NextRequest) {
 
 function isMaintenanceBypassPath(pathname: string): boolean {
   return PUBLIC_MAINTENANCE_PATHS.has(pathname)
+    || pathname === "/robots.txt"
+    || pathname === "/sitemap.xml"
     || pathname.startsWith("/admin")
     || pathname.startsWith("/api/admin")
     || pathname.startsWith("/api/maintenance")
