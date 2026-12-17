@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { examFocus, type ExamFocus } from "@/lib/examFocus";
-import { examInsights, READINESS_POINTS, READINESS_SAMPLE, READINESS_WEIGHTS } from "@/lib/examInsights";
+import { examInsights, READINESS_POINTS, READINESS_SAMPLE, READINESS_WEIGHTS, type ReadinessComponent } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
@@ -73,34 +73,43 @@ export function ReadinessSources({data}:{data:ReadinessOverview}) {
 }
 
 const formatPoints=new Intl.NumberFormat("de-CH",{maximumFractionDigits:1});
+const pointLabels:Record<ReadinessComponent,string> = {
+  coverage:"Abdeckung",
+  latest:"Letzte Versuche",
+  first:"Erstversuche"
+};
+const pointTypes=Object.keys(pointLabels) as ReadinessComponent[];
 
-export function ReadinessGuide({data,split=data?.split}:{data?:Insights;split?:boolean}) {
-  const labels=data ? sourceLabels(data) : {past:"Altfragen",practice:"Übungsfragen"};
-  const showPoints=data && data.totals.seen>0;
-  return <details className={styles.guide}>
-    <summary>Wie entsteht die Readiness?</summary>
-    <p>Die Skala reicht von 1 bis 100. Je höher der Wert, desto besser sitzt der Stoff. Die Readiness ist keine Bestehenswahrscheinlichkeit.</p>
-    {split && <p>{labels.past} zählen {READINESS_WEIGHTS.past} %, {labels.practice} {READINESS_WEIGHTS.practice} %. Eine verfügbare Fragenart trägt erst Punkte bei, wenn du sie übst.</p>}
-    <dl>
-      {([["solid","Anteil gefestigter Fragen"],["recent","Trefferquote der letzten bis zu 100 Antworten"],["first","Trefferquote beim ersten Versuch"]] as const).map(([key,label])=>
-        <div key={key}>
-          <dt><b>{READINESS_POINTS[key]} %</b>{label}</dt>
-          {showPoints && <dd>{formatPoints.format(data.points[key])} Pkt.</dd>}
-        </div>)}
-    </dl>
-    <p>Du startest bei 1. Die Trefferquoten zählen mit jeder weiteren Frage mehr, bis du je Fragenart {READINESS_SAMPLE} verschiedene Fragen beantwortet hast. Bei kleineren Katalogen reichen alle vorhandenen Fragen.</p>
-    <p>ATLAS berücksichtigt vollständige Antworten aus abgeschlossenen Runden. Teilpunkte zählen hier als Fehler.</p>
-    <p>Eine Frage gilt als gefestigt, wenn du sie mit mindestens einem Tag Abstand zweimal richtig beantwortet hast, ohne zu raten oder sie als unsicher zu markieren. Sobald sie wieder fällig ist, zählt sie vorübergehend nicht mehr als gefestigt.</p>
-    {showPoints && <p>ATLAS rundet den Gesamtwert erst am Schluss. Der kleinste angezeigte Wert ist 1.</p>}
-  </details>;
+export function ReadinessBreakdown({data}:{data:Pick<ReadinessOverview,"points">}) {
+  return <dl className={styles.breakdown} aria-label="Beiträge zum Readiness-Score in Punkten">
+    {pointTypes.map(key=>{
+      const value=data.points[key];
+      const maximum=READINESS_POINTS[key];
+      return <div key={key} data-part={key}>
+        <dt>{pointLabels[key]}</dt>
+        <dd>
+          <span><b>{formatPoints.format(value)}</b><small> / {maximum} Pkt.</small></span>
+          <span className={styles.pointTrack} aria-hidden="true"><i style={{width:`${value/maximum*100}%`}}/></span>
+        </dd>
+      </div>;
+    })}
+  </dl>;
 }
 
-export function ExamCounts({data}:{data:ReadinessOverview}) {
-  return <dl className={styles.counts}>
-    <div><dt>Fällig</dt><dd>{data.totals.due}</dd></div>
-    <div><dt>Unsicher</dt><dd>{data.totals.weak}</dd></div>
-    <div><dt>Gefestigt</dt><dd>{data.totals.solid}</dd></div>
-  </dl>;
+export function ReadinessGuide({data,split=data?.split}:{data?:ReadinessOverview;split?:boolean}) {
+  const labels=data ? sourceLabels(data) : {past:"Altfragen",practice:"Übungsfragen"};
+  return <details className={styles.guide}>
+    <summary>Wie entsteht die Readiness?</summary>
+    {split && <p>{labels.past} zählen {READINESS_WEIGHTS.past} %, {labels.practice} {READINESS_WEIGHTS.practice} %. Ist nur eine Fragenart verfügbar, zählt sie zu 100 %.</p>}
+    <dl>
+      <div><dt><b>{READINESS_POINTS.coverage} Pkt.</b>Abdeckung</dt><dd>Anteil bearbeiteter Fragen</dd></div>
+      <div><dt><b>{READINESS_POINTS.latest} Pkt.</b>Letzte Versuche</dt><dd>Trefferquote der letzten Antwort je Frage</dd></div>
+      <div><dt><b>{READINESS_POINTS.first} Pkt.</b>Erstversuche</dt><dd>Trefferquote der ersten Antwort je Frage</dd></div>
+    </dl>
+    <p>Die Trefferquoten erhalten ihr volles Gewicht ab {READINESS_SAMPLE} verschiedenen beantworteten Fragen je Fragenart. Enthält eine Fragenart weniger Fragen, reichen alle verfügbaren Fragen.</p>
+    <p>ATLAS zählt vollständige Antworten aus abgeschlossenen Runden. Für die Trefferquoten zählt eine Frage als richtig, wenn du die volle Punktzahl erzielt hast.</p>
+    <p>ATLAS rundet den Gesamtwert nach dem Addieren. Der Startwert ist 1.</p>
+  </details>;
 }
 
 function BlockHint({focus,exam}:{focus:ExamFocus;exam:string}) {
@@ -143,7 +152,7 @@ function ExamCards({term, now, learning, hintsOnly=false}: {hintsOnly?:boolean; 
   const failed=!!(error || supplement?.error || ekpFailed);
   const pending=loading || catalogsPending || !supplement || failed;
   const rows = useMemo(()=>profileExams(term,settings).map(exam=>({
-    exam, data:examInsights(catalogs,progress,term.year,exam,now),
+    exam, data:examInsights(catalogs,progress,term.year,exam),
     focus:!pending
       ? examFocus(catalogs,progress,term.year,exam,now) : null
   })),[term,settings,catalogs,progress,now,pending]);
@@ -184,7 +193,7 @@ function ExamRow({owner,term,exam,data,pending,failed}:{
       {!pending && data.totals.total>0 && data.early && <span>{readinessStatus(data)}</span>}
     </div>
     {visible && <ReadinessSources data={visible}/>}
-    {!!visible?.totals.total && <ExamCounts data={visible}/>}
+    {!!visible?.totals.total && <ReadinessBreakdown data={visible}/>}
     <AtlasIcon name="chevronRight" size={18}/>
   </Link>;
 }

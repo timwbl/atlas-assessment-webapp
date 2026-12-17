@@ -5,9 +5,8 @@ import { examLabel } from "@/lib/studyProgram";
 import { ReadinessRing } from "./ReadinessRing";
 import styles from "./RoundReadiness.module.css";
 
-function progressLine({firstSeen,solidGain,before,after}:ReadinessImpact) {
+function progressLine({firstSeen,before,after}:ReadinessImpact) {
   if (before<90 && after>=90) return "Gold erreicht";
-  if (solidGain>0) return `${solidGain} ${solidGain===1 ? "Frage" : "Fragen"} mehr gefestigt`;
   if (firstSeen>0) return `${firstSeen} ${firstSeen===1 ? "Frage" : "Fragen"} erstmals beantwortet`;
   if (after===100) return "Höchstwert erreicht";
   return null;

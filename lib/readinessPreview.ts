@@ -1,9 +1,11 @@
-import type { examInsights } from "./examInsights";
+import { READINESS_POINTS, type examInsights } from "./examInsights";
+import { readinessScore } from "./readinessScore";
 import { getStoredSession, shouldRememberSession } from "./supabaseClient";
 
 type Insights = ReturnType<typeof examInsights>;
 type Source = Pick<Insights["sources"]["practice"],"index"|"seen"|"total">;
-export type ReadinessOverview = Pick<Insights,"index"|"split"|"totals"> & {
+export type ReadinessOverview = Pick<Insights,"index"|"split"|"points"> & {
+  totals: Pick<Insights["totals"],"total"|"seen">;
   sources: {past:Source; practice:Source};
   self: {total:number};
 };
@@ -14,19 +16,26 @@ function storageFor(owner:string) {
   if (!owner || getStoredSession()?.user.id !== owner) return null;
   return shouldRememberSession() ? window.localStorage : window.sessionStorage;
 }
-function key(owner:string) { return "atlas:readiness:v1:"+owner; }
+function key(owner:string) { return "atlas:readiness:v2:"+owner; }
 function score(n:number) { return Number.isInteger(n) && n>=1 && n<=100; }
 function count(n:number) { return Number.isSafeInteger(n) && n>=0; }
 function source({index,seen,total}:Source):Source { return {index,seen,total}; }
-function overview({index,split,totals,sources,self}:ReadinessOverview):ReadinessOverview {
-  const {total,seen,solid,weak,due}=totals;
-  return {index,split,totals:{total,seen,solid,weak,due},self:{total:self.total},
+function overview({index,split,totals,sources,self,points}:ReadinessOverview):ReadinessOverview {
+  const {total,seen}=totals;
+  const {coverage,latest,first}=points;
+  return {index,split,totals:{total,seen},self:{total:self.total},points:{coverage,latest,first},
     sources:{past:source(sources.past),practice:source(sources.practice)}};
 }
 function valid(data: ReadinessOverview) {
-  const {index,split,totals:t,sources:{past,practice},self}=data;
+  const {index,split,totals:t,sources:{past,practice},self,points}=data;
+  const {coverage,latest,first}=points;
   return score(index) && Object.values(t).every(count) && t.total>0 && t.seen<=t.total &&
-    t.solid+t.weak+t.due<=t.seen && count(self.total) && self.total<=practice.total &&
+    [coverage,latest,first].every(Number.isFinite) &&
+    coverage>=0 && coverage<=READINESS_POINTS.coverage &&
+    latest>=0 && latest<=READINESS_POINTS.latest &&
+    first>=0 && first<=READINESS_POINTS.first &&
+    index===readinessScore(coverage+latest+first) &&
+    count(self.total) && self.total<=practice.total &&
     split===(past.total>0 && practice.total>0) &&
     [past,practice].every(s=>score(s.index) && count(s.seen) && count(s.total) && s.seen<=s.total) &&
     t.total===past.total+practice.total && t.seen===past.seen+practice.seen;

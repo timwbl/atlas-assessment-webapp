@@ -33,7 +33,6 @@ import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
 import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
 import { currentPlan } from "@/lib/plusClient";
 import { catalogInsights } from "@/lib/examInsights";
-import { useExamClock } from "./ExamProgress";
 import {
   examLabel,
   isAltfragenValue,
@@ -124,7 +123,6 @@ export function LibraryClient() {
     });
   }, [examConfig, selectedExam, semester]);
   const selectedBlock = blockOptions.find(item=>item.id===blockId);
-  const now=useExamClock();
   const free=currentPlan().mode==="free";
   const blockCards = useMemo(() => {
     return blockOptions.map((block) => {
@@ -134,13 +132,13 @@ export function LibraryClient() {
         block,
         accent: blockColor(block.canonicalBlockId || block.title),
         readiness: !free && matching.length && (block.canonicalBlockId || normalizedBlockId(block.title))
-          ? catalogInsights(matching,progress,now) : null,
+          ? catalogInsights(matching,progress) : null,
         exerciseCount: matching.length,
         icon: blockIcon([block.title, block.subtitle].filter(Boolean).join(" ")),
         questionCount
       };
     });
-  }, [assessments, blockOptions, progress, now, free]);
+  }, [assessments, blockOptions, progress, free]);
 
   useEffect(() => {
     if (blockId && !blockOptions.some((block) => block.id === blockId)) {

@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { catalogInsights } from "@/lib/examInsights";
 import { practiceHref, practiceScope, practiceTitle } from "@/lib/practicePool";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
-import { ExamCounts, ExamScore, readinessStatus, useExamClock } from "./ExamProgress";
+import { ExamScore, ReadinessBreakdown, readinessStatus } from "./ExamProgress";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./Practice.module.css";
 
@@ -20,7 +20,7 @@ export function ReadinessSummary({data,title,entryKey}:{data:Data; title:string;
   return <div className={styles.summary}>
     {data.totals.total>0 && <ExamScore data={data} entryKey={entryKey}/>}
     <div className={styles.copy}><strong>{title}</strong><ReadinessCaption data={data}/></div>
-    <ExamCounts data={data}/>
+    <ReadinessBreakdown data={data}/>
   </div>;
 }
 
@@ -32,8 +32,7 @@ type Props = {
 };
 export function BlockReadinessCard({id,catalogs,progress,label}:Props) {
   const scope=practiceScope(id);
-  const now=useExamClock();
-  const data=useMemo(()=>catalogInsights(catalogs,progress,now),[catalogs,progress,now]);
+  const data=useMemo(()=>catalogInsights(catalogs,progress),[catalogs,progress]);
   if (!scope || !data.totals.total) return null;
   const title=label || practiceTitle(scope);
   const active=progress[id]?.activeSession;

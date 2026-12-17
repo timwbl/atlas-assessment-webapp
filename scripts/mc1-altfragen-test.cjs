@@ -463,16 +463,16 @@ async function main() {
     assert.equal(recentAnswers(responses,responses).length,100);
     const byQuestion = Object.fromEntries(ids.map(id=>[id,{seen:10,correct:5,wrong:5,lastCorrect:true,firstCorrect:false,spacedCorrect:2,nextReviewAt:new Date(day(220)).toISOString()}]));
     const prior = {questionStats:byQuestion,attempts:[],recentResponses:responses};
-    const stats = examInsights(pools,{prior},"year1","eMC1",day(201));
+    const stats = examInsights(pools,{prior},"year1","eMC1");
     assert.deepEqual(stats.first,{known:20,correct:0});
-    assert.deepEqual(stats.last,{known:100,correct:100});
+    assert.deepEqual(stats.last,{known:20,correct:20});
     assert.equal(stats.totals.total,20);
     assert.equal(stats.index,80);
-    const otherYear = examInsights(pools,{prior},"year2","eMC1",day(201));
+    const otherYear = examInsights(pools,{prior},"year2","eMC1");
     assert.equal(otherYear.totals.seen,0);
     assert.equal(otherYear.totals.total,20);
     assert.equal(otherYear.index,1);
-    const ekp = examInsights(pools,{},"year4","EKP",day(201));
+    const ekp = examInsights(pools,{},"year4","EKP");
     assert.equal(ekp.past.total,20);
     assert.equal(ekp.self.total,20);
     const open={...pools[3],block:"EKP"};
@@ -487,57 +487,70 @@ async function main() {
       }])),recentResponses:ids.slice(0,known).map((id,i)=>({questionId:id,attemptId:"r",
         completedAt:new Date(day(200)).toISOString(),correct:i<right}))
     });
-    const weighted=(past,self)=>examInsights([pools[2],open,open],{[pools[2].id]:past,[open.id]:self},"year4","EKP",day(201));
+    const weighted=(past,self)=>examInsights([pools[2],open,open],{[pools[2].id]:past,[open.id]:self},"year4","EKP");
     const split=weighted(scored(20,16),scored(20,8));
-    assert.equal(split.sources.past.index,80);
-    assert.equal(split.sources.practice.index,40);
-    assert.equal(split.index,66);
+    assert.equal(split.sources.past.index,86);
+    assert.equal(split.sources.practice.index,58);
+    assert.equal(split.index,76);
     assert.equal(split.totals.total,40);
-    assert.equal(weighted(scored(20,20),scored(20,0)).index,65);
-    assert.equal(weighted(scored(20,0),scored(20,20)).index,35);
+    assert.equal(weighted(scored(20,20),scored(20,0)).index,76);
+    assert.equal(weighted(scored(20,0),scored(20,20)).index,55);
     assert.equal(weighted(scored(20,20),scored(19,19)).index,98);
     assert.equal(weighted(undefined,undefined).index,1);
-    assert.equal(weighted(scored(20,0),scored(20,0)).index,1);
+    assert.equal(weighted(scored(20,0),scored(20,0)).index,30);
     assert.equal(weighted(scored(20,20),scored(20,20)).index,100);
     assert.equal(weighted(undefined,scored(20,20)).index,35);
     assert.equal(weighted(scored(20,20),undefined).index,65);
-    assert.equal(weighted(scored(20,20),scored(1,0)).index,65);
-    assert.deepEqual(split.points,{solid:33,recent:19.8,first:13.2});
+    assert.equal(weighted(scored(20,20),scored(1,0)).index,66);
+    assert.deepEqual(split.points,{coverage:30,latest:33,first:13.2});
     // No personal Altfragen approval: the exercise score stands on its own.
-    const exercise=(p,size=20)=>catalogInsights([{...open,questionIds:ids.slice(0,size)}],{[open.id]:p},day(201));
+    const exercise=(p,size=20)=>catalogInsights([{...open,questionIds:ids.slice(0,size)}],{[open.id]:p});
     assert.equal(exercise(scored(20,20)).index,100);
     assert.equal(exercise(scored(4,4),4).index,100);
     assert.equal(exercise(scored(4,4),4).early,false);
-    assert.equal(exercise(scored(1,1,0)).index,3);
-    assert.equal(exercise(scored(19,19,0)).index,48);
-    assert.equal(exercise(scored(20,20,0)).index,50);
+    assert.equal(exercise(scored(1,1,0)).index,5);
+    assert.equal(exercise(scored(19,19,0)).index,95);
+    assert.equal(exercise(scored(20,20,0)).index,100);
     assert.equal(exercise(scored(19,19,0)).early,true);
     assert.equal(exercise(scored(20,20,0)).early,false);
     const repeated=scored(1,1,0);
     repeated.recentResponses=Array.from({length:100},(_,i)=>({...repeated.recentResponses[0],attemptId:String(i)}));
-    assert.equal(exercise(repeated).index,3);
+    assert.equal(exercise(repeated).index,5);
     const legacy=scored(10,7,0);
     delete legacy.recentResponses;
-    assert.equal(exercise(legacy).index,7);
+    assert.equal(exercise(legacy).index,40);
+    const recovered=scored(20,0);
+    recovered.questionStats["0"].lastCorrect=true;
+    assert.deepEqual(exercise(recovered).points,{coverage:30,latest:2.5,first:0});
+    const unsure=scored(20,20,0);
+    for (const entry of Object.values(unsure.questionStats)) {
+      entry.confidence="unsure";
+      entry.nextReviewAt=new Date(day(0)).toISOString();
+    }
+    assert.deepEqual(exercise(unsure).points,{coverage:30,latest:50,first:20});
     for(let n=0;n<=20;n++) {
       const next=exercise(scored(n,n,0));
       assert.ok(Number.isInteger(next.index) && next.index>=1 && next.index<=100);
       if(n) {
         const before=exercise(scored(n-1,n-1,0)).index;
-        assert.ok(next.index>=before && next.index-before<=3);
+        assert.ok(next.index>=before && next.index-before<=5);
       }
     }
     console.log("Readiness 1–100, early estimates, source contributions, small pools and account scopes passed.");
     assert.equal(weighted(undefined,scored(20,20)).sources.practice.index,100);
-    assert.equal(examInsights([open],{[open.id]:prior},"year4","EKP",day(201)).index,80);
+    assert.equal(examInsights([open],{[open.id]:prior},"year4","EKP").index,80);
     const large=Array.from({length:10},(_,i)=>catalog("a"+i,"Block 1"));
     const small={...catalog("past","Altfragen"),title:"Block 1"};
     const combined=examInsights([...large,small,pools[1],open],
-      {past:prior,...Object.fromEntries(large.map(c=>[c.id,scored(20,0)]))},"year1","eMC1",day(201));
+      {past:prior,...Object.fromEntries(large.map(c=>[c.id,scored(20,0)]))},"year1","eMC1");
     assert.equal(combined.totals.total,220);
-    assert.equal(combined.sources.practice.last.known,100);
-    assert.deepEqual(combined.sources.past.last,{known:100,correct:100});
-    assert.equal(combined.index,52);
+    assert.equal(combined.sources.practice.last.known,200);
+    assert.deepEqual(combined.sources.past.last,{known:20,correct:20});
+    assert.equal(combined.index,63);
+    const afterFirstSet=catalogInsights(large,{[large[0].id]:scored(20,20,0)});
+    assert.deepEqual(afterFirstSet.points,{coverage:3,latest:10,first:4});
+    assert.equal(afterFirstSet.index,17);
+    assert.equal(afterFirstSet.early,true);
     assert.ok(ekp.today.id.startsWith("altfragen_j4_ekp_"));
     const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2, spacedCorrect:2,
       lastAnsweredAt: n>=20 && n<30 ? "2020-01-01" : "2030-01-01", lastCorrect:n<10 || n>=20,

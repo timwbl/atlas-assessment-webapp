@@ -14,9 +14,8 @@ import { blockMatchesExam, catalogMatchesExam } from "@/lib/altfragenCatalog";
 import { isAltfragenValue } from "@/lib/studyProgram";
 import { examInsights } from "@/lib/examInsights";
 import { activeExam, examTerms, profileTerm, termSettings } from "@/lib/examSemester";
-import { stages } from "@/lib/training";
 import { examLabel } from "@/lib/studyProgram";
-import { ExamCounts, ExamScore, ReadinessGuide, ReadinessSources, sourceLabels, readinessTitle, readinessStatus, useExamClock } from "./ExamProgress";
+import { ExamScore, ReadinessBreakdown, ReadinessGuide, ReadinessSources, sourceLabels, readinessTitle, readinessStatus } from "./ExamProgress";
 import styles from "./ExamProgress.module.css";
 
 const terms = examTerms.map(term=>({value:term.id,label:term.label}));
@@ -34,9 +33,8 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
   const chosen=choice?.owner===owner ? choice : undefined;
   const term=examTerms.find(t=>t.id===(chosen?.id ?? initialTerm)) || saved;
   const exam=term && activeExam(term,settings,chosen ? chosen.exam : initialExam);
-  const now=useExamClock();
-  const data=useMemo(()=>term && exam ? examInsights(catalogs,progress,term.year,exam,now) : null,
-    [catalogs,progress,term,exam,now]);
+  const data=useMemo(()=>term && exam ? examInsights(catalogs,progress,term.year,exam) : null,
+    [catalogs,progress,term,exam]);
   const failure=error || (term?.year==="year4" && ekpFailed ? "Selbsttestfragen konnten nicht aktualisiert werden." : "");
   const pending=!hydrated || loading || (term?.year==="year4" && ekpLoading) || !!failure;
   const scope=term && exam ? term.id+":"+exam : "";
@@ -103,7 +101,10 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
                 <>{!data.split && `Nur ${readinessTitle(data)} · `}{readinessStatus(data)}</>}</p></div>
           </div>
           <ReadinessSources data={visible}/>
-          <ExamCounts data={visible}/>
+          <div className={styles.contributions}>
+            <h3>Deine Readiness-Punkte</h3>
+            <ReadinessBreakdown data={visible}/>
+          </div>
           {!pending && <><ReadinessGuide data={data}/>
           {data.self.total>0 && <div className={styles.next}>
             <div><small>4. Studienjahr · EKP</small><h3>Selbsttestfragen</h3></div>
@@ -135,7 +136,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
           <summary>Heute empfohlen · {today.title}</summary>
           <div className={styles.next}>
             <div><small>{resume ? "Laufende Runde" : "Adaptiv"}</small>
-              <h3>{today.counts.due} fällig · {today.counts.weak} unsicher</h3></div>
+              <h3>{today.counts.seen} von {today.counts.total} Fragen bearbeitet</h3></div>
             <Link className="btn-primary" prefetch={false}
               href={`/quiz/${encodeURIComponent(today.id)}?${resume?"resume=1":"mode=training&quick=adaptive&limit=20"}`}>
               {resume ? "Fortsetzen" : `${Math.min(20,today.counts.total)} Fragen üben`}
@@ -148,7 +149,6 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
 }
 
 function ExamBreakdown({data,ekp}:{data:Data;ekp:boolean}) {
-  const groups=[...data.groups].sort(([,a],[,b])=>b.due-a.due || b.weak-a.weak);
   return <>
     <section className={styles.surface}>
       <h2>Trefferquoten</h2>
@@ -157,26 +157,20 @@ function ExamBreakdown({data,ekp}:{data:Data;ekp:boolean}) {
         return total>0 && <div key={key}>
           {data.split && <h3 className={styles.sourceTitle}>{sourceLabels(data)[key]}</h3>}
           <Detail label="Beim ersten Versuch" n={first.correct} d={first.known}/>
-          <Detail label={last.known===1?"Letzte Antwort":`Letzte ${last.known||100} Antworten`} n={last.correct} d={last.known}/>
+          <Detail label="Beim letzten Versuch je Frage" n={last.correct} d={last.known}/>
         </div>;
       })}
     </section>
     <section className={styles.surface}>
       <details className={styles.fold}>
         <summary>{ekp ? "Kataloge" : "Blöcke und Fächer"}</summary>
-        {groups.map(([label,c])=><div key={label} className={styles.detail}><span>{label}</span>
-          <b>{c.due} fällig · {c.weak} unsicher</b></div>)}
+        {data.groups.map(([label,c])=><Detail key={label} label={label} n={c.seen} d={c.total}/>)}
       </details>
       <details className={styles.fold}>
-        <summary>Fragenabdeckung und Lernstufen</summary>
+        <summary>Fragenabdeckung</summary>
         {!!data.practice.total && <Detail label="Übungsfragen" n={data.practice.seen} d={data.practice.total}/>}
-        {!!data.past.total && <Detail label="Altprüfungsfragen" n={data.past.seen} d={data.past.total}/>}
+        {!!data.past.total && <Detail label={sourceLabels(data).past} n={data.past.seen} d={data.past.total}/>}
         {!!data.self.total && <Detail label="Selbsttestfragen" n={data.self.seen} d={data.self.total}/>}
-        <div className={styles.stages}>{stages.map(name=><div key={name}>
-          <span>{name}</span><div><i style={{width:`${data.byStage[name]*100/data.totals.total}%`}}/></div><b>{data.byStage[name]}</b>
-        </div>)}</div>
-        <p>Nach zwei richtigen Antworten mit mindestens 24 Stunden Abstand gilt eine Frage als gefestigt. Weitere Wiederholungen folgen nach 3, 7, 14 und 30 Tagen. Früheres Üben verlängert die Frist nicht.</p>
-        <p>Fehler, geratene und unsichere Antworten starten die Reihe neu. Sie bleiben als «Unsicher» sichtbar. «Fällig» zeigt die übrigen Fragen, deren Wiederholung ansteht.</p>
       </details>
     </section>
     <Link className="learn-link" href="/progress/journal"><AtlasIcon name="book" size={17}/> Fehlerjournal öffnen</Link>

@@ -7,8 +7,7 @@
 .row { display:flex; flex-wrap:wrap; gap:1rem; align-items:center; margin-top:1rem; text-decoration:none; }
 .row:hover { border-color:var(--atlas-blue); }
 .summary { display:flex; flex:1 1 28rem; align-items:center; min-width:0; gap:1rem; }
-.summary dl { flex:1.1; min-width:17rem; }
-.summary dl dd { font-size:1.24rem; }
+.summary dl { flex:1.1; min-width:15rem; }
 .copy { flex:1; min-width:0; line-height:1.34; }
 .copy strong,.panel h2 { font-size:1.08rem; font-weight:660; letter-spacing:-.022em; }
 .copy span,.hint { display:block; font-size:.88rem; line-height:1.5; color:var(--atlas-secondary-text); }
@@ -29,8 +28,6 @@
 @container (max-width: 38rem) {
   .summary { flex-wrap:wrap; gap:.75rem; }
   .summary dl { flex:1 0 100%; min-width:0; }
-  .summary dl dd { font-size:1.12rem; }
-  .summary dl dt { font-size:.79rem; }
   .action { justify-content:space-between; width:100%; padding-top:.7rem; border-top:1px solid var(--atlas-hairline); }
   .depth { gap:.375rem; }
   .depth strong { font-size:.91rem; }
@@ -40,7 +37,6 @@
   .depth { grid-template-columns:1fr; }
   .depth button { display:flex; align-items:center; justify-content:space-between; padding:.7rem; gap:.4rem; flex-wrap:wrap; }
   .depth strong { margin:0; }
-  .summary dl dt::before { display:none; }
 }
 
 .options { min-width:0; display:grid; gap:1rem; container-type:inline-size; }

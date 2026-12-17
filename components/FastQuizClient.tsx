@@ -17,7 +17,7 @@ import { STUDY_PROGRAM_CONFIG } from "@/lib/studyProgram";
 import type { Assessment, AssessmentProgress, AssessmentSummary, QuickTrainingType, QuizMode } from "@/lib/types";
 import { AtlasIcon } from "./AtlasIcon";
 import { ReadinessSummary } from "./BlockReadinessCard";
-import { ReadinessGuide, useExamClock } from "./ExamProgress";
+import { ReadinessGuide } from "./ExamProgress";
 import { QuizEngine } from "./QuizEngine";
 import { PracticeOptions } from "./PracticeOptions";
 import { PageState } from "./ui/PageState";
@@ -27,14 +27,13 @@ type Props = {scope:PracticeScope; quick:QuickTrainingType; mode:QuizMode; limit
 type Loaded = {catalogs:AssessmentSummary[]; round?:Assessment; quick:QuickTrainingType; size:number; resume:boolean};
 
 function FinalReadiness({catalogs,title}:{catalogs:AssessmentSummary[];title:string}) {
-  const now=useExamClock();
   const [progress,setProgress]=useState(getAllProgress);
   useEffect(()=>{
     const update=()=>setProgress({...getAllProgress()});
     window.addEventListener(PROGRESS_CHANGED_EVENT,update);
     return ()=>window.removeEventListener(PROGRESS_CHANGED_EVENT,update);
   },[]);
-  const data=useMemo(()=>catalogInsights(catalogs,progress,now),[catalogs,progress,now]);
+  const data=useMemo(()=>catalogInsights(catalogs,progress),[catalogs,progress]);
   return <div className={styles.panel}><ReadinessSummary data={data} title={title}/><ReadinessGuide data={data}/></div>;
 }
 
@@ -46,7 +45,6 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
   const [generation,setGeneration]=useState(0);
   const [retry,setRetry]=useState(0);
   const [again,setAgain]=useState<{kind:QuickTrainingType;size:number}>();
-  const now=useExamClock();
   const heading=practiceTitle(scope);
   const term=examTerms.find(t=>t.year===scope.year && t.exams.includes(scope.exam));
   const examHref=`/progress/exams?term=${term?.id}&exam=${scope.exam}`;
@@ -111,7 +109,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
     };
   },[scope,quick,limit,resume,again,generation,retry]);
 
-  const data=useMemo(()=>loaded && !loaded.round ? catalogInsights(loaded.catalogs,progress,now) : null,[loaded,progress,now]);
+  const data=useMemo(()=>loaded && !loaded.round ? catalogInsights(loaded.catalogs,progress) : null,[loaded,progress]);
   if (error) return <main className="shell atlas-subpage-shell">
     <section className={styles.panel} role="alert"><h1>{heading}</h1><p>{error}</p>
       <div className={styles.links}><Link className="learn-link" href={quick || resume ? base : "/assessments"}>Zurück</Link>

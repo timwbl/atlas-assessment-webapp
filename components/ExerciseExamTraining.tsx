@@ -9,7 +9,7 @@ import { examLabel, type ExamId } from "@/lib/studyProgram";
 import type { SemesterId } from "@/lib/summaryDownloads";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 import { AtlasIcon } from "./AtlasIcon";
-import { ReadinessGuide, useExamClock } from "./ExamProgress";
+import { ReadinessBreakdown, ReadinessGuide } from "./ExamProgress";
 import { PracticeOptions } from "./PracticeOptions";
 import styles from "./Practice.module.css";
 
@@ -22,11 +22,10 @@ type Props = {
 
 export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
   const [expanded,setExpanded]=useState("");
-  const now=useExamClock();
   const pools=useMemo(()=>exerciseExamPools(semester,exam,catalogs),[semester,exam,catalogs]);
   const rows=useMemo(()=>pools.map(pool=>({
-    ...pool, data:catalogInsights(pool.sources,progress,now)
-  })),[pools,progress,now]);
+    ...pool, data:catalogInsights(pool.sources,progress)
+  })),[pools,progress]);
   if (!rows.length) return null;
   return <section className={styles.examTraining} aria-label="Kurztraining nach Prüfung">
     <h2>Kurztraining nach Prüfung</h2>
@@ -57,6 +56,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
         </button>
         <div id={panelId} hidden={!open} className={styles.examBody}>
           {open && <>
+            <ReadinessBreakdown data={data}/>
             <ReadinessGuide data={data}/>
             <PracticeOptions id={id} title={title} catalogs={sources} progress={progress}/>
           </>}
