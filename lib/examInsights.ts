@@ -43,7 +43,7 @@ function priority(c:Counts) {
   return Math.min(c.wrong,6)*4 + Math.min(c.total-c.seen,8);
 }
 
-export const READINESS_WEIGHTS = {past:65,practice:35} as const;
+export const READINESS_WEIGHTS = {past:50,practice:50} as const;
 export const READINESS_SAMPLE = 100;
 export const READINESS_POINTS = {coverage:50, latest:35, first:15} as const;
 export type ReadinessComponent = keyof typeof READINESS_POINTS;

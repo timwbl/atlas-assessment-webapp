@@ -49,7 +49,7 @@ export function examFocus(catalogs:AssessmentSummary[], all:Record<string,Assess
   let result:ExamFocus|null=null;
   let highest=0;
   for(const [block,row] of byBlock) {
-    // Require several different mistakes. One old exam item must not carry 65%.
+    // Require enough observations from each source before giving it equal weight.
     const {past,practice}=row;
     const total=past.total+practice.total, missed=past.missed+practice.missed;
     if(total<12 || missed<4) continue;

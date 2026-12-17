@@ -491,18 +491,18 @@ async function main() {
     const split=weighted(scored(20,16),scored(20,8));
     assert.equal(split.sources.past.index,90);
     assert.equal(split.sources.practice.index,70);
-    assert.equal(split.index,83);
+    assert.equal(split.index,80);
     assert.equal(split.totals.total,40);
-    assert.equal(weighted(scored(20,20),scored(20,0)).index,83);
-    assert.equal(weighted(scored(20,0),scored(20,20)).index,68);
+    assert.equal(weighted(scored(20,20),scored(20,0)).index,75);
+    assert.equal(weighted(scored(20,0),scored(20,20)).index,75);
     assert.equal(weighted(scored(20,20),scored(19,19)).index,98);
     assert.equal(weighted(undefined,undefined).index,1);
     assert.equal(weighted(scored(20,0),scored(20,0)).index,50);
     assert.equal(weighted(scored(20,20),scored(20,20)).index,100);
-    assert.equal(weighted(undefined,scored(20,20)).index,35);
-    assert.equal(weighted(scored(20,20),undefined).index,65);
-    assert.equal(weighted(scored(20,20),scored(1,0)).index,66);
-    assert.deepEqual(split.points,{coverage:50,latest:23.1,first:9.9});
+    assert.equal(weighted(undefined,scored(20,20)).index,50);
+    assert.equal(weighted(scored(20,20),undefined).index,50);
+    assert.equal(weighted(scored(20,20),scored(1,0)).index,51);
+    assert.deepEqual(split.points,{coverage:50,latest:21,first:9});
     // No personal Altfragen approval: the exercise score stands on its own.
     const exercise=(p,size=20)=>catalogInsights([{...open,questionIds:ids.slice(0,size)}],{[open.id]:p});
     assert.equal(exercise(scored(20,20)).index,100);
@@ -546,7 +546,7 @@ async function main() {
     assert.equal(combined.totals.total,220);
     assert.equal(combined.sources.practice.last.known,200);
     assert.deepEqual(combined.sources.past.last,{known:20,correct:20});
-    assert.equal(combined.index,73);
+    assert.equal(combined.index,68);
     const afterFirstSet=catalogInsights(large,{[large[0].id]:scored(20,20,0)});
     assert.deepEqual(afterFirstSet.points,{coverage:5,latest:7,first:3});
     assert.equal(afterFirstSet.index,15);
