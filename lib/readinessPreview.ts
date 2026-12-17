@@ -16,7 +16,7 @@ function storageFor(owner:string) {
   if (!owner || getStoredSession()?.user.id !== owner) return null;
   return shouldRememberSession() ? window.localStorage : window.sessionStorage;
 }
-function key(owner:string) { return "atlas:readiness:v4:"+owner; }
+function key(owner:string) { return "atlas:readiness:v5:"+owner; }
 function score(n:number) { return Number.isInteger(n) && n>=1 && n<=100; }
 function count(n:number) { return Number.isSafeInteger(n) && n>=0; }
 function source({index,seen,total}:Source):Source { return {index,seen,total}; }

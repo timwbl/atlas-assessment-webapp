@@ -78,7 +78,7 @@ async function main(){
   assert.deepEqual([same.impact.before,same.impact.after],[100,100]);
   const loss=complete(b,b,2,false);
   assert.equal(loss.impact.before,100);
-  assert.equal(loss.impact.after,83);
+  assert.equal(loss.impact.after,88);
   assert.equal(complete(c,c,2).impact.before,1);
   assert.equal(complete(self,self,2).impact.after,50);
   assert.equal(complete(past,past,2).impact.after,100);
@@ -86,7 +86,7 @@ async function main(){
   assert.equal(lastReadiness("alice",key).index,loss.impact.after);
   assert.deepEqual(lastReadiness("alice",key).points,loss.current.points);
   assert.equal(lastReadiness("alice","year2-hs:eMC1"),null);
-  const cacheKey="atlas:readiness:v4:alice";
+  const cacheKey="atlas:readiness:v5:alice";
   assert(!/questionIds|recentResponses|lecture|attempt|groups|answers|today/.test(window.localStorage.getItem(cacheKey)));
   login("bob");
   assert.equal(lastReadiness("alice",key),null);
@@ -96,8 +96,8 @@ async function main(){
   assert.equal(lastReadiness("alice",key).index,loss.impact.after);
   resetProgress(a.id);
   assert.equal(lastReadiness("alice",key),null);
-  const previousWeights={...one.current,index:35,points:{coverage:17.5,latest:12.25,first:5.25}};
-  window.localStorage.setItem("atlas:readiness:v3:alice",JSON.stringify({[key]:previousWeights}));
+  const previousWeights={...one.current,points:{coverage:25,latest:17.5,first:7.5}};
+  window.localStorage.setItem("atlas:readiness:v4:alice",JSON.stringify({[key]:previousWeights}));
   assert.equal(lastReadiness("alice",key),null);
   window.localStorage.setItem(cacheKey,"invalid");
   assert.equal(lastReadiness("alice",key),null);

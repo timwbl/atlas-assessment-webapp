@@ -489,20 +489,20 @@ async function main() {
     });
     const weighted=(past,self)=>examInsights([pools[2],open,open],{[pools[2].id]:past,[open.id]:self},"year4","EKP");
     const split=weighted(scored(20,16),scored(20,8));
-    assert.equal(split.sources.past.index,90);
-    assert.equal(split.sources.practice.index,70);
-    assert.equal(split.index,80);
+    assert.equal(split.sources.past.index,92);
+    assert.equal(split.sources.practice.index,76);
+    assert.equal(split.index,84);
     assert.equal(split.totals.total,40);
-    assert.equal(weighted(scored(20,20),scored(20,0)).index,75);
-    assert.equal(weighted(scored(20,0),scored(20,20)).index,75);
+    assert.equal(weighted(scored(20,20),scored(20,0)).index,80);
+    assert.equal(weighted(scored(20,0),scored(20,20)).index,80);
     assert.equal(weighted(scored(20,20),scored(19,19)).index,98);
     assert.equal(weighted(undefined,undefined).index,1);
-    assert.equal(weighted(scored(20,0),scored(20,0)).index,50);
+    assert.equal(weighted(scored(20,0),scored(20,0)).index,60);
     assert.equal(weighted(scored(20,20),scored(20,20)).index,100);
     assert.equal(weighted(undefined,scored(20,20)).index,50);
     assert.equal(weighted(scored(20,20),undefined).index,50);
-    assert.equal(weighted(scored(20,20),scored(1,0)).index,51);
-    assert.deepEqual(split.points,{coverage:50,latest:21,first:9});
+    assert.equal(weighted(scored(20,20),scored(1,0)).index,52);
+    assert.deepEqual(split.points,{coverage:60,latest:15,first:9});
     // No personal Altfragen approval: the exercise score stands on its own.
     const exercise=(p,size=20)=>catalogInsights([{...open,questionIds:ids.slice(0,size)}],{[open.id]:p});
     assert.equal(exercise(scored(20,20)).index,100);
@@ -518,16 +518,16 @@ async function main() {
     assert.equal(exercise(repeated).index,5);
     const legacy=scored(10,7,0);
     delete legacy.recentResponses;
-    assert.equal(exercise(legacy).index,43);
+    assert.equal(exercise(legacy).index,44);
     const recovered=scored(20,0);
     recovered.questionStats["0"].lastCorrect=true;
-    assert.deepEqual(exercise(recovered).points,{coverage:50,latest:1.75,first:0});
+    assert.deepEqual(exercise(recovered).points,{coverage:60,latest:1.25,first:0});
     const unsure=scored(20,20,0);
     for (const entry of Object.values(unsure.questionStats)) {
       entry.confidence="unsure";
       entry.nextReviewAt=new Date(day(0)).toISOString();
     }
-    assert.deepEqual(exercise(unsure).points,{coverage:50,latest:35,first:15});
+    assert.deepEqual(exercise(unsure).points,{coverage:60,latest:25,first:15});
     for(let n=0;n<=20;n++) {
       const next=exercise(scored(n,n,0));
       assert.ok(Number.isInteger(next.index) && next.index>=1 && next.index<=100);
@@ -546,10 +546,10 @@ async function main() {
     assert.equal(combined.totals.total,220);
     assert.equal(combined.sources.practice.last.known,200);
     assert.deepEqual(combined.sources.past.last,{known:20,correct:20});
-    assert.equal(combined.index,68);
+    assert.equal(combined.index,73);
     const afterFirstSet=catalogInsights(large,{[large[0].id]:scored(20,20,0)});
-    assert.deepEqual(afterFirstSet.points,{coverage:5,latest:7,first:3});
-    assert.equal(afterFirstSet.index,15);
+    assert.deepEqual(afterFirstSet.points,{coverage:6,latest:5,first:3});
+    assert.equal(afterFirstSet.index,14);
     assert.equal(afterFirstSet.early,true);
     assert.ok(ekp.today.id.startsWith("altfragen_j4_ekp_"));
     const sample = Array.from({length:50},(_,n) => ({ n, seen:n<10 ? 0 : 2, correct:2, spacedCorrect:2,

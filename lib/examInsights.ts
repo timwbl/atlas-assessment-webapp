@@ -45,7 +45,7 @@ function priority(c:Counts) {
 
 export const READINESS_WEIGHTS = {past:50,practice:50} as const;
 export const READINESS_SAMPLE = 100;
-export const READINESS_POINTS = {coverage:50, latest:35, first:15} as const;
+export const READINESS_POINTS = {coverage:60, latest:25, first:15} as const;
 export type ReadinessComponent = keyof typeof READINESS_POINTS;
 
 function observations() {
