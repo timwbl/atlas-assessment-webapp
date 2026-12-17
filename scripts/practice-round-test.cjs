@@ -148,10 +148,10 @@ async function main(){
   assert.equal(data.totals.seen,20);
   assert.equal(data.first.known,20);
   assert.equal(data.last.known,20);
-  assert.equal(data.points.coverage,30*20/data.totals.total);
-  assert.equal(data.points.latest,50*19/100);
-  assert.equal(data.points.first,20*19/100);
-  assert.equal(data.index,14);
+  assert.equal(data.points.coverage,50*20/data.totals.total);
+  assert.equal(data.points.latest,35*19/100);
+  assert.equal(data.points.first,15*19/100);
+  assert.equal(data.index,11);
   assert.equal(examInsights(list,progress,scope.year,scope.exam).totals.seen,20);
   assert.equal(examInsights(list,progress,"year1",scope.exam).totals.seen,0);
   assert.deepEqual(practiceSelection(scope,list,progress,"weak",35),[ids[0]]);
