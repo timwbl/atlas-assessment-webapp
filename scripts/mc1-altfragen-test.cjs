@@ -407,6 +407,38 @@ async function main() {
     assert.deepEqual(profileTerm(settingsForSemester(base,"fs","year1")).exams,["eMC3","eMC4"]);
     assert.deepEqual(examTerms.find(t=>t.year==="year3").exams,[]);
     assert.deepEqual(examTerms.find(t=>t.year==="year4").exams,["EKP"]);
+    const { examCountdown } = load("lib/examCountdown.ts");
+    const winter = Date.parse("2026-12-20T15:30:00Z");
+    const spring = Date.parse("2027-02-01T00:00:00Z");
+    const third = { ...base, studyYear:"year3" };
+    const fourth = { ...base, studyYear:"year4" };
+    const secondFS = settingsForSemester(base, "fs", "year2");
+    for (const [target, now, label, date] of [
+      [profile, winter, "eMC1 + eMC2", "2027-01-14"],
+      [single, winter, "eMC2", "2027-01-14"],
+      [saved, winter, "eMC1", "2027-01-25"],
+      [third, winter, "MC1", "2027-01-15"],
+      [fourth, winter, "EKP", "2027-01-26"],
+      [settingsForSemester(base, "fs", "year1"), spring, "eMC3 + eMC4", "2027-06-21"],
+      [secondFS, spring, "eMC2", "2027-06-07"],
+      [third, spring, "MC2", "2027-06-19"]
+    ]) {
+      const exam = examCountdown(target, now);
+      assert.equal(exam.label, label);
+      assert.equal(exam.date, date);
+    }
+    assert.equal(examCountdown(saved, winter).remaining, "Noch 36 Tage");
+    assert.equal(examCountdown(saved, Date.parse("2027-01-24T22:59:59Z")).remaining, "Morgen");
+    assert.equal(examCountdown(saved, Date.parse("2027-01-24T23:00:00Z")).remaining, "Heute");
+    assert.equal(examCountdown(saved, Date.parse("2027-01-25T23:00:00Z")), null);
+    assert.equal(examCountdown(secondFS, Date.parse("2027-03-27T23:00:00Z")).days, 71);
+    assert.equal(examCountdown(secondFS, Date.parse("2027-06-06T22:00:00Z")).remaining, "Heute");
+    assert.equal(examCountdown(secondFS, Date.parse("2027-06-07T22:00:00Z")), null);
+    for (const [target, now] of [
+      [base, winter], [{...base, studyYear:"year1"}, winter], [secondFS, winter], [saved, spring],
+      [fourth, spring], [third, Date.parse("2027-01-16")], [saved, Date.parse("2027-12-01")],
+      [saved, NaN]
+    ]) assert.equal(examCountdown(target, now), null);
     for (const [time,expected] of [
       ["2026-11-30T22:59:59Z",null], ["2026-11-30T23:00:00Z","hs"],
       ["2027-01-31T22:59:59Z","hs"], ["2027-01-31T23:00:00Z",null],

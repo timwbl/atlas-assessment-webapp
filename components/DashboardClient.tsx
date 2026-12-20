@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ProgressFocus } from "@/components/ExamProgress";
 import { useEffect, useMemo, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
-import { ChristmasGarland } from "@/components/ChristmasDecorations";
+import { DashboardHeader } from "@/components/DashboardHeader";
 import { useMobileLearningData } from "@/components/mobile/useMobileLearningData";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { cloudSyncAvailable, getCurrentProfile, getCurrentUser } from "@/lib/cloudProgress";
@@ -112,11 +112,6 @@ export function DashboardClient() {
   const first = !data.loading && !data.error && !data.resume && !recentRows.length;
   const primaryAssessment = first ? null : resumeAssessment || scopedData.recentAssessment;
   const activeSessionCount = scopedAssessments.filter((assessment) => data.progress[assessment.id]?.activeSession).length;
-  const todayLabel = new Intl.DateTimeFormat("de-CH", {
-    weekday: "long",
-    day: "numeric",
-    month: "long"
-  }).format(new Date());
 
   const wrongHref = scopedData.wrongTarget
     ? `/quiz/${scopedData.wrongTarget.id}?quick=wrong`
@@ -162,13 +157,7 @@ export function DashboardClient() {
 
   return (
     <main className="shell atlas-dashboard-shell">
-      <header className="atlas-dashboard-hero">
-        <div>
-          <p className="eyebrow">{todayLabel}</p>
-          <h1>{firstName ? `Hallo ${firstName}` : "Deine Lernübersicht"}</h1>
-        </div>
-        <ChristmasGarland />
-      </header>
+      <DashboardHeader name={firstName} />
 
       {data.error ? <div className="dashboard-alert" role="alert">{data.error}</div> : null}
 

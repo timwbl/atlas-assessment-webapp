@@ -4,8 +4,7 @@ import Link from "next/link";
 import { ProgressFocus } from "@/components/ExamProgress";
 import { useEffect, useState } from "react";
 import { AtlasIcon, type AtlasIconName } from "@/components/AtlasIcon";
-import { ChristmasGarland } from "@/components/ChristmasDecorations";
-import christmas from "@/components/ChristmasDecorations.module.css";
+import { DashboardHeader } from "@/components/DashboardHeader";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { examForBlock } from "@/lib/studyProgram";
@@ -36,13 +35,7 @@ export function MobileHome() {
     : "/assessments";
   return (
     <main className="mobile-action-page mobile-only mobile-study-home" id="top">
-      <header className="mobile-action-header">
-        <div className={christmas.mobileGreeting}>
-          <p className="eyebrow">{new Intl.DateTimeFormat("de-CH", { weekday: "long", day: "numeric", month: "long" }).format(new Date())}</p>
-          <ChristmasGarland />
-        </div>
-        <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>
-      </header>
+      <DashboardHeader name={name} mobile />
 
       {data.loading ? <p role="status" className="mobile-exercise-count">Lernübersicht wird geladen …</p> : data.error ? (
         <p className="mobile-data-error" role="alert">{data.error}</p>

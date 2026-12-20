@@ -1,0 +1,50 @@
+.desktop:global(.atlas-dashboard-hero) {
+  row-gap: 7px !important;
+}
+
+.timer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .25rem .6rem;
+  margin-top: .25rem;
+  color: var(--atlas-secondary-text);
+  font-size: .875rem;
+  font-weight: 470;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+
+.exam {
+  display: inline-flex;
+  align-items: center;
+  gap: .375rem;
+  color: var(--atlas-text);
+  font-weight: 620;
+}
+
+.exam svg, .remaining {
+  color: var(--atlas-active-text);
+}
+
+.remaining {
+  font-weight: 600;
+  padding-inline-start: .6rem;
+  border-inline-start: 1px solid var(--atlas-hairline);
+}
+
+@media (max-width: 760px) {
+  .timer { font-size: .8125rem; gap: .25rem .45rem; margin-top: .125rem; }
+  .remaining { padding-inline-start: .45rem; }
+}
+
+@media (max-width: 389px) {
+  .year { display: none; }
+}
+
+@media (max-width: 359px) {
+  .timer { column-gap: .35rem; }
+  .exam svg { display: none; }
+  .remaining { border: 0; padding: 0; }
+}
