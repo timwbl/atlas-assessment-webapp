@@ -1,6 +1,6 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `5.2.0`
+Aktuelle sichtbare WebApp-Version: `5.2.1`
 
 Die sichtbare Nummer wurde nach 5.7.3 auf 5.1.0 zurückgesetzt. Für die Reihenfolge von Deployments und Datenmigrationen gilt der Git-Stand.
 

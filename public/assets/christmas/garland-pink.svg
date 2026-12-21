@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 420 74" fill="none">
+  <style>
+    .wire { stroke: #455c75 }
+    .light { opacity: .52 }
+    @media (prefers-color-scheme: dark) {
+      .wire { stroke: #91abc4 }
+      .light { opacity: .94 }
+    }
+  </style>
+  <defs>
+    <linearGradient id="silver">
+      <stop stop-color="#30445f"/>
+      <stop offset=".26" stop-color="#8396ad"/>
+      <stop offset=".43" stop-color="#dbe8f6"/>
+      <stop offset=".68" stop-color="#677e98"/>
+      <stop offset="1" stop-color="#243d57"/>
+    </linearGradient>
+    <radialGradient id="blue" cx=".42" cy=".57" r=".59">
+      <stop stop-color="#f1ffff"/>
+      <stop offset=".32" stop-color="#9deaff"/>
+      <stop offset=".62" stop-color="#42bdff"/>
+      <stop offset=".85" stop-color="#0a84ff"/>
+      <stop offset="1" stop-color="#1351ac"/>
+    </radialGradient>
+    <radialGradient id="pink" cx=".42" cy=".57" r=".59">
+      <stop stop-color="#fff8fc"/>
+      <stop offset=".35" stop-color="#ffbfdf"/>
+      <stop offset=".67" stop-color="#ff77b8"/>
+      <stop offset=".87" stop-color="#f34694"/>
+      <stop offset="1" stop-color="#b31f65"/>
+    </radialGradient>
+    <path id="drop" d="M-4 6C-4 10-8 10-8 17C-8 23-3 30 0 30S8 23 8 17C8 10 4 10 4 6Z"/>
+    <g id="cap">
+      <path d="M0-1V3" class="wire" stroke-width="3.2" stroke-linecap="round"/>
+      <rect x="-4.2" y="1.5" width="8.4" height="6.2" rx="1.6" fill="url(#silver)" stroke="#32465d" stroke-width=".55"/>
+      <path d="M-4 4H4M-4 6H4" stroke="#203750" stroke-width=".8" opacity=".72"/>
+      <path d="M-5.6 17Q-5.9 13-3.2 11" stroke="white" stroke-width="1.7" stroke-linecap="round" opacity=".94"/>
+      <path d="M6.3 17Q6.2 22 2 26.5" stroke="white" stroke-width=".9" stroke-linecap="round" opacity=".73"/>
+      <path d="M-2.4 20L0 14.2 2.4 20" stroke="#fff" opacity=".91" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/>
+    </g>
+    <g id="ice">
+      <circle class="light" cx="0" cy="18" r="20" fill="url(#iceGlow)"/>
+      <use xlink:href="#drop" fill="url(#blue)" stroke="#0973dc" stroke-width=".7"/>
+      <use xlink:href="#cap"/>
+    </g>
+    <g id="rose">
+      <circle class="light" cx="0" cy="18" r="20" fill="url(#pinkGlow)"/>
+      <use xlink:href="#drop" fill="url(#pink)" stroke="#d8317f" stroke-width=".7"/>
+      <use xlink:href="#cap"/>
+    </g>
+    <radialGradient id="iceGlow">
+      <stop stop-color="#5ac8fa"/>
+      <stop offset=".45" stop-color="#36acff" stop-opacity=".48"/>
+      <stop offset="1" stop-color="#0a84ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="pinkGlow">
+      <stop stop-color="#ffb3db"/>
+      <stop offset=".45" stop-color="#ff70b8" stop-opacity=".58"/>
+      <stop offset="1" stop-color="#f34694" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <path class="wire" d="M4 6Q107 66 210 6Q313 66 416 6" stroke-width="1.9" stroke-linecap="round"/>
+  <g fill="url(#silver)" stroke="#506981" stroke-width=".6">
+    <circle cx="4" cy="6" r="2.6"/>
+    <circle cx="210" cy="6" r="2.6"/>
+    <circle cx="416" cy="6" r="2.6"/>
+  </g>
+  <use xlink:href="#rose" transform="translate(26 17.45) rotate(19)"/>
+  <use xlink:href="#ice" transform="translate(65.5 31.13) rotate(9)"/>
+  <use xlink:href="#rose" transform="translate(107 36) rotate(-2)"/>
+  <use xlink:href="#ice" transform="translate(148.5 31.13) rotate(-10)"/>
+  <use xlink:href="#rose" transform="translate(188 17.45) rotate(-18)"/>
+  <use xlink:href="#ice" transform="translate(232 17.45) rotate(19)"/>
+  <use xlink:href="#rose" transform="translate(271.5 31.13) rotate(9)"/>
+  <use xlink:href="#ice" transform="translate(313 36) rotate(1)"/>
+  <use xlink:href="#rose" transform="translate(354.5 31.13) rotate(-10)"/>
+  <use xlink:href="#ice" transform="translate(394 17.45) rotate(-19)"/>
+</svg>

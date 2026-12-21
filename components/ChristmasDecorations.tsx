@@ -36,7 +36,7 @@ export function AtlasLogo({ size, alt = "", priority = false, className }: LogoP
   );
 }
 
-export function ChristmasGarland() {
+export function ChristmasGarland({ accent }: { accent: "gold" | "pink" }) {
   const visible = useChristmasSeason();
   const [lightUp, setLightUp] = useState(false);
 
@@ -58,7 +58,7 @@ export function ChristmasGarland() {
           // The static decoration also works when browser storage is unavailable.
         }
       }}
-      src="/assets/christmas/garland.svg"
+      src={accent === "pink" ? "/assets/christmas/garland-pink.svg" : "/assets/christmas/garland.svg"}
       unoptimized
       width={420}
     />
