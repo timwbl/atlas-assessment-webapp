@@ -1,6 +1,7 @@
 "use client";
 
 import { useContext } from "react";
+import type { UserStudySettings } from "@/lib/studyProgram";
 import { examCountdown } from "@/lib/examCountdown";
 import { BrandContext } from "./BrandContext";
 import { AtlasIcon } from "./AtlasIcon";
@@ -15,12 +16,18 @@ const today = new Intl.DateTimeFormat("de-CH", {
 });
 
 export function DashboardHeader({ name, mobile = false }: { name: string; mobile?: boolean }) {
-  const { variant } = useContext(BrandContext);
   const { settings } = useUserStudyContext();
+  return <DashboardHeading name={name} settings={settings} mobile={mobile} />;
+}
+
+export function DashboardHeading({ name, settings, mobile, preview = false }: {
+  name: string; settings: UserStudySettings; mobile: boolean; preview?: boolean;
+}) {
+  const { variant } = useContext(BrandContext);
   const now = useExamClock();
   const exam = examCountdown(settings, now);
   const day = <p className="eyebrow">{today.format(now)}</p>;
-  const garland = <ChristmasGarland accent={variant === "heart" ? "pink" : "gold"} />;
+  const garland = <ChristmasGarland preview={preview} accent={variant === "heart" ? "pink" : "gold"} />;
   const greeting = <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>;
   const timer = exam && (
     <div className={styles.timer} role="status">

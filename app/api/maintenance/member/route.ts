@@ -1,4 +1,4 @@
-import { createHash } from "node:crypto";
+import { isHeartProfile } from "@/lib/heartProfile";
 import { billingMode, canUseSemesterCheckout, semesterAccessRequired } from "@/lib/semesterBilling";
 import { NextResponse } from "next/server";
 import { authenticateRequest } from "@/lib/serverAuth";
@@ -11,10 +11,7 @@ export async function POST(request: Request) {
     closeCircle: auth.profile.close_circle,
     freePlus: auth.profile.atlas_plus_free === true,
     priority: hasPriorityAccess(auth.profile),
-    // Presentation only. Never infer privileges from a badge, name or email.
-    heartBadge: auth.profile.close_circle && auth.profile.role === "student"
-      && createHash("sha256").update(auth.user.id).digest("hex") ===
-        "bf50a609ef6b07263ac992be659007bf3709b978408067375fa131c6bb0bad1b"
+    heartBadge: isHeartProfile(auth.user.id, auth.profile.role, auth.profile.close_circle)
   } : { error: "Bitte melde dich an." }, {
     status: auth ? 200 : 401,
     headers: { "Cache-Control": "no-store" }

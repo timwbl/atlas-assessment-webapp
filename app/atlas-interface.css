@@ -36,7 +36,7 @@
 
 /* The existing brand tokens feed the entire signed-in interface. Keep solid
    fills dark enough for white labels, even when links brighten in dark mode. */
-:root[data-atlas-accent="pink"] {
+:root[data-atlas-accent="pink"], [data-atlas-preview-accent="pink"] {
   --atlas-blue: #bf176f;
   --atlas-blue-soft: rgb(243 70 148 / 11%);
   --atlas-action: #bc176b;
@@ -53,7 +53,7 @@
 }
 
 @media (prefers-color-scheme: dark) {
-  :root[data-atlas-accent="pink"] {
+  :root[data-atlas-accent="pink"], [data-atlas-preview-accent="pink"] {
     --atlas-blue: #ff85bf;
     --atlas-blue-soft: rgb(255 107 176 / 16%);
     --atlas-action: #c21e72;

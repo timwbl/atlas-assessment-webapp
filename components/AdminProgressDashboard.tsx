@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
+import { PreviewPanel, useProfilePreview } from "./admin/ProfilePreview";
 import { PersonalThanksEditor } from "./admin/PersonalThanksEditor";
 import { SupporterBadge } from "./SupporterBadge";
 import { AtlasIcon } from "./AtlasIcon";
@@ -157,6 +158,7 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
   onClose: (event?: { detail: number }) => void;
   onMembershipChange: (id: string, field: AccessField, enabled: boolean) => void;
 }) {
+  const preview = useProfilePreview(selection.id);
   const [person, setPerson] = useState<AdminPersonDetail | null>(null);
   const [titles, setTitles] = useState<ReadonlyMap<string, string>>(() => new Map());
   const [error, setError] = useState("");
@@ -187,7 +189,7 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
   }, [person?.learning.recent.length]);
 
   async function toggleMembership(field: AccessField) {
-    if (!person || saving || typeof person[field] !== "boolean") return;
+    if (!person || saving || preview.busy || typeof person[field] !== "boolean") return;
     const enabled = !person[field];
     setSaving(true);
     setMessage("");
@@ -209,6 +211,10 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
     }
   }
 
+  if (preview.active) {
+    return <PreviewPanel snapshot={preview.active} remaining={preview.remaining} onEnd={preview.end} />;
+  }
+
   return (
     <>
       <header className={styles.detailHeader}>
@@ -223,6 +229,17 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
         <p role="status" className={styles.emptyState}>Kontodetails werden geladen …</p>
       ) : (
         <div className={styles.detailSections}>
+          {person.role === "student" && <div className={styles.previewLaunch}>
+            <div>
+              <button type="button" className="btn-secondary" ref={preview.trigger}
+                disabled={saving || preview.busy} onClick={preview.open}>
+                <AtlasIcon name="user" size={17} />
+                {preview.busy ? "Vorschau wird geladen …" : "Als Nutzer:in ansehen"}
+              </button>
+              <small>Nur lesen · 15 Minuten · Zugriff wird protokolliert</small>
+            </div>
+            {preview.message && <p role="status">{preview.message}</p>}
+          </div>}
           <section className={styles.detailSection} aria-labelledby="person-account">
             <h3 id="person-account">Konto und Anmeldung</h3>
             <dl className={styles.detailsGrid}>
@@ -240,11 +257,11 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
             <h3 id="person-access">Zugang und Freigaben</h3>
             <div aria-busy={saving}>
               <AccessSwitch name="ATLAS Supporter*in" description="Zeigt das blaue Herz im Profil und am Desktop. Die Zugriffsrechte bleiben gleich."
-                checked={person.supporter} disabled={saving} onToggle={() => void toggleMembership("supporter")} />
+                checked={person.supporter} disabled={saving || preview.busy} onToggle={() => void toggleMembership("supporter")} />
               <AccessSwitch name="ATLAS+ kostenlos" description="Gilt bis zum Widerruf. Altfragen brauchen eine separate Freigabe."
-                checked={person.freePlus} disabled={saving} onToggle={() => void toggleMembership("freePlus")} />
+                checked={person.freePlus} disabled={saving || preview.busy} onToggle={() => void toggleMembership("freePlus")} />
               <AccessSwitch name="Close Circle" description="Enthält kostenlosen Zugang und Zugriff während Wartungsarbeiten."
-                checked={person.closeCircle} disabled={saving} onToggle={() => void toggleMembership("closeCircle")} />
+                checked={person.closeCircle} disabled={saving || preview.busy} onToggle={() => void toggleMembership("closeCircle")} />
             </div>
             <PersonalThanksEditor key={person.id} person={person} />
             {(saving || message) && <p className={styles.detailStatus} role="status">{saving ? "Speichert …" : message}</p>}

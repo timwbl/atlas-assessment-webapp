@@ -34,6 +34,7 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
+    "/api/admin/profile-preview": ["./public/assessments/*.json"],
     "/api/assessments/[id]/export/questions-pdf": [
       "./assets/fonts/**/*",
       "./node_modules/pdfkit/js/data/**/*"

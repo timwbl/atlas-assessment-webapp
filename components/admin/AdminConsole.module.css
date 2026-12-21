@@ -430,3 +430,12 @@
 @container (max-width: 26rem) {
   .downloadRows li:not(.personalDownload), .downloadRows li.personalDownload { grid-template-columns: minmax(0, 1fr); }
 }
+
+.previewLaunch > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem 1rem;
+}
+.previewLaunch button { gap: .45rem; }
+.previewLaunch small, .previewLaunch p { color: var(--atlas-secondary-text); font-size: .83rem; }

@@ -20,7 +20,7 @@ function key(owner:string) { return "atlas:readiness:v5:"+owner; }
 function score(n:number) { return Number.isInteger(n) && n>=1 && n<=100; }
 function count(n:number) { return Number.isSafeInteger(n) && n>=0; }
 function source({index,seen,total}:Source):Source { return {index,seen,total}; }
-function overview({index,split,totals,sources,self,points}:ReadinessOverview):ReadinessOverview {
+export function overview({index,split,totals,sources,self,points}:ReadinessOverview):ReadinessOverview {
   const {total,seen}=totals;
   const {coverage,latest,first}=points;
   return {index,split,totals:{total,seen},self:{total:self.total},points:{coverage,latest,first},

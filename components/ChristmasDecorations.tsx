@@ -38,7 +38,7 @@ export function AtlasLogo({ size, alt = "", priority = false, className }: LogoP
   );
 }
 
-export function ChristmasGarland({ accent }: { accent: "gold" | "pink" }) {
+export function ChristmasGarland({ accent, preview = false }: { accent: "gold" | "pink"; preview?: boolean }) {
   const visible = useChristmasSeason();
   const [lightUp, setLightUp] = useState(false);
 
@@ -51,6 +51,7 @@ export function ChristmasGarland({ accent }: { accent: "gold" | "pink" }) {
       height={74}
       loading="eager"
       onLoad={() => {
+        if (preview) return;
         try {
           const key = "atlas-christmas-garland-lit";
           if (window.sessionStorage.getItem(key)) return;
