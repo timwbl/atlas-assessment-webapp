@@ -1,44 +1,52 @@
 "use client";
 
-import { createContext, useEffect, useState } from "react";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { useEffect, useState } from "react";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { syncMemberSession, type MemberStatus } from "@/lib/memberSession";
-import type { Plan } from "@/lib/plusClient";
 import { AtlasPlusMark } from "./AtlasPlusMark";
 import { MembershipSign } from "./MembershipSign";
 import { AtlasLogo } from "./ChristmasDecorations";
 import { brandVariant, type BrandVariant } from "@/lib/brandAssets";
 import Link from "next/link";
 
-export const BrandContext = createContext<{ variant: BrandVariant; plan: Plan; introActive?: boolean; entryRings?: Set<string> }>({
-  variant: "standard", plan: { mode: "loading" }
-});
-
 export function useBrandMember(enabled: boolean) {
   const [member, setMember] = useState<MemberStatus | null>();
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      setMember(undefined);
+      return;
+    }
     let active = true;
     let generation = 0;
+    let owner = getStoredSession()?.user.id;
     async function refresh() {
       const current = ++generation;
+      const id = getStoredSession()?.user.id;
+      // Clear the previous account's appearance while the new status is pending.
+      if (id !== owner) setMember(undefined);
+      owner = id;
       const status = await syncMemberSession().catch(() => null);
-      if (active && current === generation) setMember(status);
+      if (active && current === generation && id === getStoredSession()?.user.id) setMember(status);
+    }
+    function onStorage() {
+      if (owner !== getStoredSession()?.user.id) void refresh();
     }
     void refresh();
     const timer = window.setInterval(refresh, 60_000);
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
     window.addEventListener("atlas-membership-changed", refresh);
     window.addEventListener("focus", refresh);
+    window.addEventListener("storage", onStorage);
     return () => {
       active = false;
       window.clearInterval(timer);
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
       window.removeEventListener("atlas-membership-changed", refresh);
       window.removeEventListener("focus", refresh);
+      window.removeEventListener("storage", onStorage);
     };
   }, [enabled]);
-  return member;
+  return enabled ? member : undefined;
 }
 
 export function AtlasBrand({ inline = false, variant }: { inline?: boolean; variant?: BrandVariant }) {

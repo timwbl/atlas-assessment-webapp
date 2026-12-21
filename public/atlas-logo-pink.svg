@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <style>
+    .dark-mark { display: none; }
+    @media (prefers-color-scheme: dark) {
+      .light-mark { display: none; }
+      .dark-mark { display: inline; }
+    }
+  </style>
+  <defs>
+    <linearGradient id="tile" x1="166" y1="146" x2="872" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".38" stop-color="#fff0f7"/>
+      <stop offset=".72" stop-color="#ffd8eb"/>
+      <stop offset="1" stop-color="#fff1f9"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="210" y1="146" x2="822" y2="878" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+      <stop offset=".48" stop-color="#ff9ec8" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".58"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="292" y1="760" x2="730" y2="294" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset=".46" stop-color="#ff91c2"/>
+      <stop offset="1" stop-color="#f34694"/>
+    </linearGradient>
+    <clipPath id="tileFace">
+      <rect x="72" y="72" width="880" height="880" rx="218"/>
+    </clipPath>
+    <filter id="softShadow" filterUnits="userSpaceOnUse" x="0" y="0" width="1024" height="1024">
+      <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#771442" flood-opacity=".2"/>
+    </filter>
+    <filter id="glassBlur" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+
+  <g class="light-mark">
+    <rect x="72" y="72" width="880" height="880" rx="218" fill="url(#tile)" filter="url(#softShadow)"/>
+    <g clip-path="url(#tileFace)">
+      <rect x="72" y="72" width="880" height="880" rx="218" fill="#ffffff" opacity=".18"/>
+      <circle cx="304" cy="226" r="242" fill="#ffffff" opacity=".56" filter="url(#glassBlur)"/>
+      <circle cx="768" cy="274" r="226" fill="#ff77b8" opacity=".16" filter="url(#glassBlur)"/>
+      <circle cx="700" cy="764" r="288" fill="#bf408c" opacity=".13" filter="url(#glassBlur)"/>
+      <rect x="92" y="92" width="840" height="840" rx="202" fill="none" stroke="url(#rim)" stroke-width="28"/>
+      <rect x="126" y="126" width="772" height="772" rx="184" fill="none" stroke="#ffffff" stroke-opacity=".46" stroke-width="4"/>
+    </g>
+
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="512" cy="512" rx="246" ry="94" transform="rotate(-14 512 512)" stroke="#ffffff" stroke-opacity=".48" stroke-width="24"/>
+      <path d="M338 742 512 270 686 742" stroke="#591437" stroke-opacity=".12" stroke-width="92"/>
+      <path d="M338 742 512 270 686 742" stroke="url(#mark)" stroke-width="68"/>
+      <path d="M426 576H598" stroke="#591437" stroke-opacity=".14" stroke-width="78"/>
+      <path d="M426 576H598" stroke="url(#mark)" stroke-width="54"/>
+      <path d="M512 270 365 670" stroke="#ffffff" stroke-opacity=".46" stroke-width="16"/>
+      <path d="M512 270 658 670" stroke="#ffffff" stroke-opacity=".32" stroke-width="14"/>
+    </g>
+
+    <circle cx="512" cy="576" r="52" fill="#f34694" opacity=".16"/>
+    <circle cx="512" cy="576" r="36" fill="#fff7fb" opacity=".86"/>
+    <circle cx="512" cy="576" r="23" fill="#f34694"/>
+    <circle cx="512" cy="576" r="34" fill="none" stroke="#ffffff" stroke-opacity=".72" stroke-width="5"/>
+  </g>
+
+  <g class="dark-mark">
+    <rect x="76" y="76" width="872" height="872" rx="216" fill="#40182e" stroke="#974368" stroke-width="23"/>
+    <ellipse cx="512" cy="524" rx="293" ry="108" transform="rotate(-14 512 524)" fill="none" stroke="#da659a" stroke-width="29"/>
+    <path d="M307 747 512 247 717 747 M389 574H635" fill="none" stroke="#ffbfde" stroke-width="66" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="512" cy="574" r="49" fill="#40182e"/>
+    <circle cx="512" cy="574" r="32" fill="#ff78b9"/>
+  </g>
+</svg>

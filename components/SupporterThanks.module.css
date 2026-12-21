@@ -3,7 +3,7 @@
 .letter h2 { margin: 0; font-size: clamp(1.5rem, 4vw, 1.85rem); line-height: 1.16; font-weight: 745; letter-spacing: -.035em; }
 .letter p { margin: 0; white-space: pre-line; color: color-mix(in srgb, var(--atlas-text) 82%, var(--atlas-secondary-text)); }
 .stamp { display: flex; gap: 9px; align-items: center; font-weight: 800; letter-spacing: .05em; }
-.stamp svg { background: #087cec; color: white; width: 33px; height: 33px; padding: 7px; border-radius: 50%; }
+.stamp svg { background: var(--atlas-accent-fill, #087cec); color: white; width: 33px; height: 33px; padding: 7px; border-radius: 50%; }
 .letter button { width: 100%; }
 .editor { margin: .85rem 0; border-top: 1px solid var(--atlas-hairline); padding-block: .8rem; }
 .editor summary { font-size: .9rem; font-weight: 650; color: var(--atlas-active-text); cursor: pointer; }

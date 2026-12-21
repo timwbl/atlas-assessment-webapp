@@ -2,7 +2,7 @@
 
 import { useContext } from "react";
 import { examCountdown } from "@/lib/examCountdown";
-import { BrandContext } from "./AtlasBrand";
+import { BrandContext } from "./BrandContext";
 import { AtlasIcon } from "./AtlasIcon";
 import { ChristmasGarland } from "./ChristmasDecorations";
 import { useExamClock } from "./ExamProgress";

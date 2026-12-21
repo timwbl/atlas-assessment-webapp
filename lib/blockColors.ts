@@ -16,7 +16,7 @@ export function blockColor(block: string): string {
       "5": "#006b5f",
       "6": "#008a96"
     };
-    return yearTwoColors[j2Match[1]] || "#0a84ff";
+    return yearTwoColors[j2Match[1]] || "var(--atlas-blue, #0a84ff)";
   }
 
   const number = value.match(/\d+/)?.[0] || "";
@@ -37,5 +37,5 @@ export function blockColor(block: string): string {
     "pruefungssimulationen": "#1d1d1f"
   };
 
-  return colors[number] || colors[value] || "#0a84ff";
+  return colors[number] || colors[value] || "var(--atlas-blue, #0a84ff)";
 }

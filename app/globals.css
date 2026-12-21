@@ -275,7 +275,7 @@ button:disabled {
   border-radius: var(--radius-control);
   padding: 0 16px;
   border: 1px solid color-mix(in srgb, var(--accent) 74%, transparent);
-  background: var(--accent);
+  background: var(--atlas-accent-fill, var(--accent));
   color: white;
   font-weight: 760;
   line-height: 1;
@@ -501,7 +501,7 @@ button:disabled {
 }
 
 .main-nav-item.is-active {
-  background: var(--accent);
+  background: var(--atlas-accent-fill, var(--accent));
   color: white;
 }
 
@@ -923,7 +923,7 @@ button:disabled {
 
 .auth-remember-row input:checked + .auth-checkbox {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--atlas-accent-fill, var(--accent));
   color: white;
 }
 
@@ -1364,9 +1364,9 @@ button:disabled {
 }
 
 .review-priority.is-low {
-  border-color: rgba(37, 99, 235, 0.25);
-  background: rgba(37, 99, 235, 0.08);
-  color: #265cc5;
+  border-color: rgba(var(--atlas-accent-rgb, 37, 99, 235), 0.25);
+  background: rgba(var(--atlas-accent-rgb, 37, 99, 235), 0.08);
+  color: var(--atlas-accent-ink, #265cc5);
 }
 
 .review-pattern {
@@ -1900,7 +1900,7 @@ button:disabled {
 
 .study-filter-chips button.is-active {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--atlas-accent-fill, var(--accent));
   color: white;
 }
 
@@ -2223,7 +2223,7 @@ button:disabled {
   }
 
   .mobile-nav-item.is-active {
-    background: var(--accent);
+    background: var(--atlas-accent-fill, var(--accent));
     color: white;
   }
 
@@ -2825,7 +2825,7 @@ button:disabled {
     min-height: 52px;
     place-items: center;
     border-radius: 16px;
-    background: var(--accent);
+    background: var(--atlas-accent-fill, var(--accent));
     color: white;
     font-size: 16px;
     font-weight: 880;
@@ -2924,7 +2924,7 @@ button:disabled {
     height: 28px;
     place-items: center;
     border-radius: 999px;
-    background: var(--accent);
+    background: var(--atlas-accent-fill, var(--accent));
     color: white;
     font-size: 13px;
     font-weight: 900;
@@ -5027,7 +5027,7 @@ button:disabled {
 }
 
 .block-readiness-status.is-almost_ready strong {
-  color: #2277d7;
+  color: var(--atlas-accent-ink, #2277d7);
 }
 
 .block-readiness-status.is-risk_zone strong {
@@ -5132,7 +5132,7 @@ button:disabled {
 
 .fast-readiness-orb.is-almost_ready strong,
 .fast-quiz-result-hero.is-almost_ready h1 {
-  color: #2277d7;
+  color: var(--atlas-accent-ink, #2277d7);
 }
 
 .fast-readiness-orb.is-risk_zone strong,
@@ -5330,7 +5330,7 @@ button:disabled {
 
 .fast-quiz-question-nav button.is-current {
   border-color: var(--accent);
-  background: var(--accent);
+  background: var(--atlas-accent-fill, var(--accent));
   color: white;
 }
 

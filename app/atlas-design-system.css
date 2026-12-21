@@ -2844,7 +2844,7 @@ samp {
 .atlas-quiz-progress-track {
   height: 6px !important;
   border-radius: 999px !important;
-  background: color-mix(in srgb, var(--atlas-blue) 10%, #e8edf5) !important;
+  background: color-mix(in srgb, var(--atlas-blue) 10%, var(--atlas-accent-tint, #e8edf5)) !important;
 }
 
 .atlas-quiz-progress-track > div {
@@ -2959,7 +2959,7 @@ samp {
 }
 
 .atlas-quiz-card .question-option.is-selected strong {
-  background: var(--atlas-blue) !important;
+  background: var(--atlas-accent-fill, var(--atlas-blue)) !important;
   color: #fff !important;
 }
 
@@ -4553,7 +4553,7 @@ select.input {
   height: 38px;
   place-items: center;
   border-radius: 999px;
-  background: linear-gradient(145deg, var(--atlas-blue), var(--atlas-violet));
+  background: var(--atlas-badge-gradient, linear-gradient(145deg, var(--atlas-blue), var(--atlas-violet)));
   color: white;
   font-size: 12px;
   font-weight: 880;
@@ -4654,7 +4654,7 @@ select.input {
   font-size: 13px;
   font-weight: 860;
   letter-spacing: 0;
-  box-shadow: 0 10px 24px rgba(36, 143, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(var(--atlas-accent-rgb, 36, 143, 255), 0.12);
 }
 
 .account-popover-identity {
@@ -5998,9 +5998,9 @@ select.input {
 
 .atlas-quiz-step.is-current {
   border-color: transparent;
-  background: var(--atlas-blue);
+  background: var(--atlas-accent-fill, var(--atlas-blue));
   color: white;
-  box-shadow: 0 10px 24px rgba(36, 143, 255, 0.22) !important;
+  box-shadow: 0 10px 24px rgba(var(--atlas-accent-rgb, 36, 143, 255), 0.22) !important;
 }
 
 .atlas-quiz-card {
@@ -6485,7 +6485,7 @@ select.input {
   color: var(--atlas-blue);
   font-size: 24px;
   font-weight: 840;
-  box-shadow: 0 14px 34px rgba(36, 143, 255, 0.12);
+  box-shadow: 0 14px 34px rgba(var(--atlas-accent-rgb, 36, 143, 255), 0.12);
 }
 
 .settings-profile-copy {
@@ -7287,7 +7287,7 @@ body:has(.summary-library-shell) .account-avatar {
 
 body:has(.summary-library-shell) .account-avatar-mark {
   border: 1px solid color-mix(in srgb, var(--atlas-blue) 16%, var(--atlas-hairline));
-  background: #f2f7ff;
+  background: var(--atlas-accent-tint, #f2f7ff);
   color: var(--atlas-blue);
 }
 
@@ -7895,7 +7895,7 @@ body:has(.settings-page-shell) .account-avatar {
 
 body:has(.settings-page-shell) .account-avatar-mark {
   border: 1px solid color-mix(in srgb, var(--atlas-blue) 16%, var(--atlas-hairline));
-  background: #f2f7ff;
+  background: var(--atlas-accent-tint, #f2f7ff);
   color: var(--atlas-blue);
 }
 
@@ -7948,7 +7948,7 @@ body:has(.settings-page-shell) .account-avatar-mark {
   height: 52px;
   border-color: color-mix(in srgb, var(--atlas-blue) 16%, var(--atlas-hairline));
   border-radius: 14px;
-  background: #f2f7ff;
+  background: var(--atlas-accent-tint, #f2f7ff);
   box-shadow: none;
   font-size: 18px;
 }
@@ -10175,7 +10175,7 @@ body.dark:has(.settings-page-shell) .settings-edit-actions,
 .summary-link-button,
 .summary-link-save {
   border: 1px solid color-mix(in srgb, var(--atlas-blue) 34%, var(--atlas-hairline));
-  background: var(--atlas-blue);
+  background: var(--atlas-accent-fill, var(--atlas-blue));
   color: #fff;
 }
 

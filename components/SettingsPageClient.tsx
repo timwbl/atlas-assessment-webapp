@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { SupporterThanks } from "./SupporterThanks";
 import { SupporterBadge } from "./SupporterBadge";
-import { BrandContext } from "./AtlasBrand";
+import { BrandContext } from "./BrandContext";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { syncAllProgress, updateCurrentProfileName, type CloudProfile } from "@/lib/cloudProgress";
 import { getStoredSession } from "@/lib/supabaseClient";

@@ -7,7 +7,8 @@ import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "r
 import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
 import { brandVariant } from "@/lib/brandAssets";
-import { AtlasBrand, BrandContext, useBrandMember } from "./AtlasBrand";
+import { AtlasBrand, useBrandMember } from "./AtlasBrand";
+import { BrandContext } from "./BrandContext";
 import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
@@ -46,6 +47,14 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const intro = useTabIntro(pathname, versionReady);
   const member = useBrandMember(!/^\/(admin|auth|datenschutz|nutzungsbedingungen|maintenance)(\/|$)/.test(pathname));
   const variant = brandVariant(member, plan.mode === "plus");
+
+  // Root tokens also reach dialogs and menus rendered through portals.
+  useLayoutEffect(() => {
+    if (variant !== "heart") return;
+    const root = document.documentElement;
+    root.dataset.atlasAccent = "pink";
+    return () => { delete root.dataset.atlasAccent; };
+  }, [variant]);
 
   useEffect(() => {
     const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
@@ -113,7 +122,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const isQuiz = pathname.startsWith("/quiz/");
 
   return (
-    <>
+    <BrandContext.Provider value={{ variant, plan, introActive: intro.active, entryRings: initialPage.current===pathname ? entryRings : undefined }}>
       <ServiceWorkerRegistration />
       <CloudProgressSync />
       <a className="atlas-skip-link" href="#top" onClick={skipToContent}>Zum Inhalt springen</a>
@@ -136,9 +145,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       </div>
       {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
       {versionReady && !intro.active && <StudyPrompts />}
-      <BrandContext.Provider value={{ variant, plan, introActive: intro.active, entryRings: initialPage.current===pathname ? entryRings : undefined }}>
-        <AccessContent plan={plan}>{children}</AccessContent>
-      </BrandContext.Provider>
+      <AccessContent plan={plan}>{children}</AccessContent>
       {!isQuiz && (
         <footer className="atlas-footer">
           <span>ATLAS {APP_VERSION}</span>
@@ -148,7 +155,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
         </footer>
       )}
       {!isQuiz && <AdminShortcut />}
-    </>
+    </BrandContext.Provider>
   );
 }
 

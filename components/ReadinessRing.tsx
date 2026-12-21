@@ -1,7 +1,7 @@
 "use client";
 
 import { useContext, useId, useLayoutEffect, useRef, useState } from "react";
-import { BrandContext } from "./AtlasBrand";
+import { BrandContext } from "./BrandContext";
 import styles from "./ReadinessRing.module.css";
 
 type Props={

@@ -1,9 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useState, useSyncExternalStore } from "react";
+import { useContext, useState, useSyncExternalStore } from "react";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { isChristmasSeason } from "@/lib/christmasSeason";
+import { BrandContext } from "./BrandContext";
 import styles from "./ChristmasDecorations.module.css";
 
 function subscribeToSeason(refresh: () => void) {
@@ -28,9 +29,10 @@ type LogoProps = {
 
 export function AtlasLogo({ size, alt = "", priority = false, className }: LogoProps) {
   const christmas = useChristmasSeason();
+  const { variant } = useContext(BrandContext);
   return (
     <span className={styles.mark} data-christmas={christmas || undefined}>
-      <Image src={ATLAS_LOGO_SRC} alt={alt} width={size} height={size}
+      <Image src={variant === "heart" ? "/atlas-logo-pink.svg" : ATLAS_LOGO_SRC} alt={alt} width={size} height={size}
         unoptimized priority={priority} className={className} />
     </span>
   );

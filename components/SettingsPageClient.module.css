@@ -94,7 +94,7 @@
 }
 .page .edit { background: var(--atlas-blue-soft); flex-shrink: 0; }
 .edit svg, .nameForm svg { width: 1.04rem; height: 1.04rem; }
-.page .primary, .nameForm button[type="submit"] { background: #066bcc; color: white; }
+.page .primary, .nameForm button[type="submit"] { background: var(--atlas-accent-fill, #066bcc); color: white; }
 .page button:disabled { opacity: .5; cursor: default; }
 .page button:focus-visible, .page a:focus-visible, .segment input:focus-visible + span {
   outline: 3px solid var(--atlas-blue);
@@ -193,7 +193,7 @@
   .segment label:hover input:not(:checked, :disabled) + span { color: var(--atlas-text); background: #8881; }
   .action:hover:not(:disabled), .panel a:hover { background: var(--atlas-panel-tint); }
   .page .edit:hover { background: color-mix(in srgb, var(--atlas-blue) 19%, transparent); }
-  .page .primary:hover { background: #055db1; }
+  .page .primary:hover { background: var(--atlas-accent-hover, #055db1); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .page button, .segment label > span, .panel a { transition: color 140ms ease, background-color 140ms ease, transform 170ms ease-out, box-shadow 140ms ease; }

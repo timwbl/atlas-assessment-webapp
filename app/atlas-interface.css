@@ -34,6 +34,35 @@
   }
 }
 
+/* The existing brand tokens feed the entire signed-in interface. Keep solid
+   fills dark enough for white labels, even when links brighten in dark mode. */
+:root[data-atlas-accent="pink"] {
+  --atlas-blue: #bf176f;
+  --atlas-blue-soft: rgb(243 70 148 / 11%);
+  --atlas-action: #bc176b;
+  --atlas-active-text: #a00f59;
+  --atlas-focus: #b8166b;
+  --page-glow-accent: var(--atlas-blue-soft);
+  --atlas-accent-fill: var(--atlas-action);
+  --atlas-accent-hover: color-mix(in srgb, var(--atlas-action) 86%, black);
+  --atlas-accent-ink: var(--atlas-active-text);
+  --atlas-accent-tint: #fff1f7;
+  --atlas-accent-rgb: 243, 70, 148;
+  --atlas-badge-gradient: linear-gradient(160deg, #ed3e91, #ad105c);
+  accent-color: var(--atlas-action);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root[data-atlas-accent="pink"] {
+    --atlas-blue: #ff85bf;
+    --atlas-blue-soft: rgb(255 107 176 / 16%);
+    --atlas-action: #c21e72;
+    --atlas-active-text: #ffacd4;
+    --atlas-focus: #ff8ac3;
+    --atlas-accent-tint: #482337;
+  }
+}
+
 html {
   scroll-behavior: auto;
   scroll-padding-block: calc(var(--atlas-topbar-height) + 10px) 1rem;
