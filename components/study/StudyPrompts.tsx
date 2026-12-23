@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { semesterConfig } from "@/lib/studyProgram";
 import { AtlasDialog } from "../ui/AtlasDialog";
+import { ChristmasGreeting } from "./ChristmasGreeting";
 import { ReleaseNotice } from "./ReleaseNotice";
 import { SemesterAnnouncementDialog } from "./SemesterAnnouncementDialog";
 import { FirstStudySetup } from "./FirstStudySetup";
@@ -17,6 +18,7 @@ export function StudyPrompts() {
     semesterPromptOpen,
     suggestedSemester,
     authenticated,
+    profile,
     releaseUser,
     dismissReleaseNotice,
     semesterAnnouncement,
@@ -36,14 +38,18 @@ export function StudyPrompts() {
   }, [pathname, profileEditorOpen, router, setProfileEditorOpen]);
 
   if (!hydrated) return null;
+  const readyForNotice = authenticated && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen;
 
   return (
     <>
-      {authenticated && releaseUser && !semesterAnnouncement && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen &&
+      {readyForNotice && profile && pathname === "/" && !releaseUser && !semesterAnnouncement && (
+        <ChristmasGreeting key={profile.id} account={profile.id} />
+      )}
+      {readyForNotice && releaseUser && !semesterAnnouncement &&
         ["/","/progress","/progress/journal","/progress/exams","/assessments","/altfragen","/train","/downloads"].includes(pathname) && (
         <ReleaseNotice key={releaseUser} onDismiss={dismissReleaseNotice} />
       )}
-      {authenticated && semesterAnnouncement && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen && (
+      {readyForNotice && semesterAnnouncement && (
         <SemesterAnnouncementDialog
           key={semesterAnnouncement.userId}
           closeCircle={semesterAnnouncement.closeCircle}

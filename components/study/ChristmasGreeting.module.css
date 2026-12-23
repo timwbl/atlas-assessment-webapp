@@ -1,0 +1,132 @@
+.card.card {
+  width: min(100%, 31rem);
+  border-radius: 1.75rem;
+  padding: 0;
+  text-align: center;
+}
+
+@media (prefers-reduced-transparency: no-preference) {
+  :global(.atlas-dialog):has(.card) > :global(.atlas-dialog-shade) {
+    backdrop-filter: blur(6px);
+  }
+}
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  background: #133d78;
+}
+
+.scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.close {
+  position: absolute;
+  top: .4rem;
+  right: .4rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  color: white;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(4 25 58 / .52) 48%, transparent 51%);
+}
+
+.close:hover { background-color: rgb(4 25 58 / .16); }
+.close:focus-visible { outline-color: white !important; }
+
+.letter {
+  display: grid;
+  justify-items: center;
+  gap: .8rem;
+  padding: 1.65rem 2rem 1.8rem;
+  font-family: var(--atlas-font-ui);
+  text-wrap: balance;
+}
+
+.letter h2 {
+  margin: 0;
+  font-size: clamp(1.55rem, 6.8vw, 2rem);
+  line-height: 1.12;
+  font-weight: 740;
+  letter-spacing: -.04em;
+}
+
+.letter p {
+  margin: 0;
+  max-width: 24rem;
+  font-size: 1rem;
+  line-height: 1.46;
+  color: color-mix(in srgb, var(--atlas-text) 65%, var(--atlas-secondary-text));
+}
+
+.signature {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .35rem 0 .6rem;
+  font-size: .9375rem;
+  font-weight: 630;
+  letter-spacing: -.015em;
+}
+
+.heart { color: #f34694; }
+
+.letter button {
+  width: 100%;
+  min-height: 3rem;
+  font-size: 1rem;
+  gap: .5rem;
+}
+
+@media (max-width: 760px) {
+  .letter { padding: 1.4rem 1.35rem .4rem; }
+  .card > :global(.atlas-sheet-handle) {
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    translate: -50% 0;
+    align-items: start;
+    padding-top: .6rem;
+  }
+  .card > :global(.atlas-sheet-handle)::before {
+    content: "";
+    width: 2.4rem;
+    height: .25rem;
+    background: rgb(255 255 255 / .7);
+    border-radius: 1rem;
+  }
+  .card > :global(.atlas-sheet-handle) > svg { display: none; }
+}
+
+@media (max-height: 620px) {
+  .scene img { max-height: 30dvh; object-fit: cover; object-position: 50% 6%; }
+  .letter { padding: 1rem 1.2rem; gap: .6rem; }
+  .signature { margin: .15rem 0; }
+}
+
+/* A brief snowfall over the illustration only. */
+@media (prefers-reduced-motion: no-preference) {
+  .scene::before, .scene::after {
+    content: "";
+    position: absolute;
+    inset: -100% -10% 0;
+    background:
+      radial-gradient(circle at 24% 38%, white 1px, transparent 1.6px) 0 0 / 87px 99px,
+      radial-gradient(circle at 72% 66%, #fff 1.4px, transparent 2px) 0 0 / 139px 113px;
+    opacity: 0;
+    animation: snowfall 4.8s linear;
+    pointer-events: none;
+  }
+  .scene::after { background-size: 116px 83px, 177px 146px; animation-duration: 3.9s; }
+}
+
+@keyframes snowfall {
+  0% { transform: translate(2%, 0); }
+  15%, 72% { opacity: .75; }
+  100% { transform: translate(-3%, 42%); }
+}
