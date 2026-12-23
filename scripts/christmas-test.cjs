@@ -127,6 +127,8 @@ async function main() {
     insert into atlas_semester_orders(user_id,semester_id,livemode,checkout_expires_at,status)
       values ('${id(1)}','HS2026',false,now(),'paid'),('${id(8)}','FS2027',false,now(),'paid');`);
   assert.equal((await checkout(1)).status,404);
+  const totals=async()=> (await (await admin.GET(req(9))).json());
+  assert.match((await totals()).status,/noch nicht begonnen/);
   await clock("2026-12-23T21:23:00Z");
   assert.equal(remaining(time,false),"Noch 9 Tage");
   assert.equal(remaining(SALE_END-24*60*60*1000,false),"24 Std. 0 Min.");
@@ -143,8 +145,15 @@ async function main() {
   await assert.rejects(rpc("admin",id(9)),/permission denied/);
   await assert.rejects(sql("select * from atlas_xmas27"),/permission denied/);
   await db.exec("reset role");
-  price=500;assert.equal((await route.GET(req(1))).status,409);price=400;
-  env.ATLAS_XMAS_FS27_ENABLED="false";assert(!(await get(1)).available);env.ATLAS_XMAS_FS27_ENABLED="true";
+  price=500;assert.equal((await route.GET(req(1))).status,409);
+  assert.match((await totals()).status,/nicht bestätigt/);price=400;
+  env.ATLAS_XMAS_FS27_ENABLED="false";assert(!(await get(1)).available);
+  assert.match((await totals()).status,/nicht freigeschaltet/);env.ATLAS_XMAS_FS27_ENABLED="true";
+  assert.match((await totals()).status,/Vorverkauf aktiv/);
+  assert.equal(sessions.size,0);
+  assert.equal((await totals()).remaining,75);
+  assert.equal((await sql("select count(*) as n from atlas_xmas27_prompts"))[0].n,0);
+  ok("Geschützte Stripe-Prüfung ohne Checkout, Reservierung oder Einblendung");
   for(const invalid of [{priceRappen:1},{semesterId:"HS2026"},{email:email(2)},{accepted:false},{test:false}])
     assert.equal((await checkout(1,invalid)).status,400);
   assert((await get(1)).available && (await get(2)).available);
@@ -230,6 +239,7 @@ async function main() {
   assert.equal(await emit("payment_intent.succeeded",{id:"pi_early",status:"succeeded",metadata:delayed.metadata}),503);
   pay(delayed);
   await clock("2027-01-01T00:00:00+01:00");
+  assert.match((await totals()).status,/beendet/);
   pay(late);
   assert.equal((await checkout(15)).status,404);
   assert.equal(await rpc("reserve",id(15)),null);
@@ -247,14 +257,14 @@ async function main() {
   ok("Zürcher Mitternacht, Ablauf, Session-Schliessung, verspäteter Webhook und Rückzahlung nach Frist");
   await clock("2026-12-30T13:56:00Z");
   for(let i=20;i<90;i++){const session=await open(i);pay(session);assert.equal(await emit("checkout.session.completed",session),200);}
-  const totals=async()=> (await (await admin.GET(req(9))).json());
   assert.equal((await totals()).sold,74);
   const race=await Promise.all(Array.from({length:32},(_,i)=>checkout(i+90)));
   assert.equal(race.filter(r=>r.status===200).length,1);
   assert.equal((await totals()).reserved,1);
+  assert.match((await totals()).status,/reserviert/);
   const winner=sessions.get((await race.find(r=>r.status===200).json()).url.split("/").pop());
   pay(winner);await emit("checkout.session.completed",winner);
-  assert.deepEqual(await totals(),{sold:75,remaining:0,gross:30000,refunds:800,reserved:0,test:true});
+  assert.deepEqual(await totals(),{sold:75,remaining:0,gross:30000,refunds:800,reserved:0,test:true,status:"Ausverkauft."});
   assert.equal((await checkout(139)).status,409);
   assert(!(await get(139)).available);assert.equal((await get(139)).closed,true);
   assert.equal((await rpc("admin",id(9),{},true)).sold,0);

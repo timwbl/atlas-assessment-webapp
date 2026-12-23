@@ -127,7 +127,7 @@ function formatCount(value: number | undefined) {
 }
 
 function ChristmasStats({revision,refresh}:{revision:number;refresh:()=>void}) {
-  const [data,setData]=useState<{sold:number;reserved:number;remaining:number;gross:number;refunds:number;test:boolean}>();
+  const [data,setData]=useState<{sold:number;reserved:number;remaining:number;gross:number;refunds:number;test:boolean;status:string}>();
   const [error,setError]=useState(false);
   useEffect(()=>{
     let active=true;
@@ -147,6 +147,7 @@ function ChristmasStats({revision,refresh}:{revision:number;refresh:()=>void}) {
   return <section className={styles.surface} aria-labelledby="christmas-stats">
     <div className={styles.sectionHeading}>
       <div><h2 id="christmas-stats">Weihnachtsvorverkauf · FS 2027{data?.test?" · Test":""}</h2>
+        {data && !error && <p role="status">{data.status}</p>}
         <p>75 Plätze insgesamt. Erstattete Verkäufe bleiben mitgezählt.</p></div>
       <button type="button" className="btn-secondary" onClick={refresh}>Aktualisieren</button>
     </div>

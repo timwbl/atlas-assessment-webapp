@@ -77,6 +77,21 @@ async function verifyPrice() {
   checkedUntil = Date.now() + 60_000;
 }
 
+// Read-only check for the protected admin page. Never claim a prompt or a slot.
+export async function adminSaleStatus(stats: {sold:number; remaining:number}) {
+  if (Date.now() < SALE_START) return "Der Vorverkauf hat noch nicht begonnen.";
+  if (Date.now() >= SALE_END) return "Der Vorverkauf ist beendet.";
+  if (stats.sold >= 75) return "Ausverkauft.";
+  if (stats.remaining === 0) return "Alle übrigen Plätze sind derzeit reserviert.";
+  try {
+    if (!released()) return "Vorverkauf nicht freigeschaltet.";
+    await verifyPrice();
+    return "Vorverkauf aktiv · Einmalpreis CHF 4.– und Kartenzahlung bei Stripe geprüft.";
+  } catch {
+    return "Der Stripe-Preis oder die Zahlungskonfiguration konnte nicht bestätigt werden.";
+  }
+}
+
 function matches(meta: Meta | undefined, order: Reservation) {
   return meta?.atlas_purpose === purpose && meta.atlas_attempt_id === order.attempt
     && meta.atlas_user_id === order.account && meta.atlas_semester_id === offer.semesterId;
