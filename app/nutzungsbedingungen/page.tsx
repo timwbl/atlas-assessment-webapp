@@ -34,12 +34,12 @@ export default function TermsPage() {
           "ATLAS+ ist frühestens ab dem 1. Februar 2027 verfügbar. Ab der Umstellung steht regulären Konten ohne ATLAS+ täglich eine frei gewählte Übungsrunde sowie fünf Kurzrunden mit je fünf zufälligen Fragen aus einem gewählten Block zur Verfügung. Der Start zählt. Eine offene Runde kann am selben Schweizer Kalendertag fortgesetzt werden. Ungenutzte Runden verfallen um Mitternacht.",
           "ATLAS+ ermöglicht unbegrenzte Übungsrunden, Prüfungsmodus und gezielte Wiederholungen. Altfragen erfordern zusätzlich eine persönliche Freigabe. Konten mit gesondertem kostenlosem Zugang behalten ihre bisherigen Berechtigungen.",
           "Die folgenden Kaufbedingungen gelten nur, wenn ATLAS dir einen kostenpflichtigen Zugang anbietet und du ihn kaufst. Eine Ankündigung oder ein Wechsel deines Lernsemesters löst keine Bestellung aus.",
-          "Der Gesamtpreis beträgt einmalig CHF 5.00 für den angezeigten Zeitraum, einschliesslich allfälliger Steuern und obligatorischer Zuschläge. Du erhältst ab bestätigter Zahlung Zugang zu den für dein Konto verfügbaren Lernfunktionen. Der Kauf erteilt keine zusätzliche Altfragen-Freigabe. Prüfe vor dem Kauf, ob die gewünschten Inhalte verfügbar sind.",
+          "Der reguläre Gesamtpreis beträgt einmalig CHF 5.00 für den angezeigten Zeitraum, einschliesslich allfälliger Steuern und obligatorischer Zuschläge. Bei einem freiwilligen Vorverkauf gelten der vor der Bestellung angezeigte reduzierte Gesamtpreis und der angezeigte Gültigkeitszeitraum. Du erhältst nach bestätigter Zahlung frühestens ab Beginn dieses Zeitraums Zugang zu den für dein Konto verfügbaren Lernfunktionen. Der Kauf erteilt keine zusätzliche Altfragen-Freigabe. Prüfe vor dem Kauf, ob die gewünschten Inhalte verfügbar sind.",
           "Massgebend ist das im Bestellfenster angezeigte Kalendersemester, unabhängig von deinem Lernfilter. Bei einem späteren Kauf bleiben Preis und Enddatum gleich. Der Zugang endet automatisch. Es gibt kein Abo und keine automatische Abbuchung für das nächste Semester."
         ],
         items: [
           "Herbstsemester. Kauf von August bis Januar, Zugang bis und mit 31. Januar.",
-          "Frühjahrssemester. Kauf von Februar bis Juli, Zugang für Nachprüfungen bis und mit 31. August. Mit gültigem Frühjahrszugang brauchst du im August keinen weiteren Kauf.",
+          "Frühjahrssemester. Regulärer Kauf von Februar bis Juli, Zugang für Nachprüfungen bis und mit 31. August. Mit gültigem Frühjahrszugang brauchst du im August keinen weiteren Kauf.",
           "Alle Datumsgrenzen richten sich nach der Schweizer Ortszeit."
         ],
         links: [["Daten bei der Zahlung", "/datenschutz#zahlungen"]]
@@ -49,7 +49,7 @@ export default function TermsPage() {
         body: [
           "Kontrolliere vor dem Wechsel zu Stripe dein Konto, den Preis und das Enddatum. Falls etwas falsch ist, brich den Vorgang ab und korrigiere die Angaben oder kontaktiere uns. Du kannst diese Bedingungen über die Druckfunktion deines Browsers speichern.",
           "Mit der Bestätigung der Bedingungen und dem Wechsel zu Stripe wird noch kein Betrag belastet. Wähle dort die Zahlungsart und prüfe die Angaben. Vor der verbindlichen Zahlungsbestätigung kannst du die Zahlungseingaben korrigieren oder die Seite verlassen.",
-          "Mit der abschliessenden Zahlungsbestätigung bei Stripe gibst du eine verbindliche Bestellung ab. ATLAS nimmt sie mit erfolgreicher Zahlung an. Die Zahlungsbestätigung geht per E-Mail an die angezeigte Adresse. ATLAS schaltet den Zugang nach technischer Bestätigung der Zahlung frei.",
+          "Mit der abschliessenden Zahlungsbestätigung bei Stripe gibst du eine verbindliche Bestellung ab. ATLAS nimmt sie mit erfolgreicher Zahlung an. Die Zahlungsbestätigung geht per E-Mail an die angezeigte Adresse. ATLAS schaltet den Zugang nach technischer Bestätigung der Zahlung zum angegebenen Beginn frei. Bei einem zeitlich begrenzten Vorverkauf wird eine erst nach Ende des Angebots erfolgreiche Zahlung zurückerstattet.",
           "Fehlt der Beleg oder bleibt der Zugang gesperrt, prüfe den Status in ATLAS und deinen Spamordner. Zahle bei unklarem Status kein zweites Mal. Wende dich mit Kontoadresse, Zeitpunkt und Zahlungsreferenz an den Support. Sende keine Kartendaten."
         ],
         links: [["Support kontaktieren", "#kontakt"]]

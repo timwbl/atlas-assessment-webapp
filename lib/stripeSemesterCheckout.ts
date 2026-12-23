@@ -35,6 +35,7 @@ type StripeCharge = {
 };
 
 export type StripeEvent = {
+  created?: number;
   livemode: boolean;
   type: string;
   data: { object: unknown };
@@ -46,7 +47,7 @@ export class BillingProblem extends Error {
   }
 }
 
-function requiredMode() {
+export function requiredMode() {
   const mode = billingMode();
   const key = process.env.STRIPE_SECRET_KEY?.trim();
   if (mode === "off" || !key || !new RegExp(`^(sk|rk)_${mode}_`).test(key)) {
@@ -55,7 +56,7 @@ function requiredMode() {
   return { key, livemode: mode === "live" };
 }
 
-function checkoutOrigin(livemode: boolean): string {
+export function checkoutOrigin(livemode: boolean): string {
   const raw = process.env.ATLAS_BILLING_ORIGIN;
   const origin = raw ? new URL(raw) : null;
   if (!origin || origin.username || origin.password || (livemode && origin.origin !== "https://atlas-app.ch")
@@ -65,12 +66,13 @@ function checkoutOrigin(livemode: boolean): string {
   return origin.origin;
 }
 
-async function stripe<T>(path: string, data?: URLSearchParams, idempotencyKey?: string): Promise<T> {
+export async function stripe<T>(path: string, data?: URLSearchParams, idempotencyKey?: string, version?: string): Promise<T> {
   const { key } = requiredMode();
   const response = await fetch(`https://api.stripe.com/v1/${path}`, {
     method: data ? "POST" : "GET",
     headers: {
       Authorization: `Bearer ${key}`,
+      ...(version ? { "Stripe-Version": version } : {}),
       ...(data ? { "Content-Type": "application/x-www-form-urlencoded" } : {}),
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {})
     },
@@ -106,7 +108,7 @@ async function orders(query: URLSearchParams, init: RequestInit = {}): Promise<O
   return body ? JSON.parse(body) : [];
 }
 
-function stripeCheckoutUrl(url: string | null): string {
+export function stripeCheckoutUrl(url: string | null): string {
   if (url && new URL(url).origin === "https://checkout.stripe.com") return url;
   throw new Error("Stripe checkout URL missing.");
 }

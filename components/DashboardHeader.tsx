@@ -3,6 +3,7 @@
 import { useContext } from "react";
 import type { UserStudySettings } from "@/lib/studyProgram";
 import { examCountdown } from "@/lib/examCountdown";
+import { ChristmasDeal } from "./ChristmasDeal";
 import { BrandContext } from "./BrandContext";
 import { AtlasIcon } from "./AtlasIcon";
 import { ChristmasGarland } from "./ChristmasDecorations";
@@ -15,13 +16,13 @@ const today = new Intl.DateTimeFormat("de-CH", {
   timeZone: "Europe/Zurich", weekday: "long", day: "numeric", month: "long"
 });
 
-export function DashboardHeader({ name, mobile = false }: { name: string; mobile?: boolean }) {
+export function DashboardHeader({ name, mobile = false, ready }: { name: string; ready:boolean; mobile?: boolean }) {
   const { settings } = useUserStudyContext();
-  return <DashboardHeading name={name} settings={settings} mobile={mobile} />;
+  return <DashboardHeading name={name} settings={settings} mobile={mobile} ready={ready} />;
 }
 
-export function DashboardHeading({ name, settings, mobile, preview = false }: {
-  name: string; settings: UserStudySettings; mobile: boolean; preview?: boolean;
+export function DashboardHeading({ name, settings, mobile, ready = false, preview = false }: {
+  name: string; settings: UserStudySettings; mobile: boolean; ready?: boolean; preview?: boolean;
 }) {
   const { variant } = useContext(BrandContext);
   const now = useExamClock();
@@ -37,17 +38,21 @@ export function DashboardHeading({ name, settings, mobile, preview = false }: {
     </div>
   );
 
+  const details = <div className={styles.details}>
+    {timer}
+    {!preview && ready && <ChristmasDeal ready={ready} mobile={mobile}/>}
+  </div>;
   return mobile ? (
     <header className="mobile-action-header">
       <div className={christmas.mobileGreeting}>{day}{garland}</div>
       {greeting}
-      {timer}
+      {details}
     </header>
   ) : (
     <header className={`atlas-dashboard-hero ${styles.desktop}`}>
       <div>{day}{greeting}</div>
       {garland}
-      {timer}
+      {details}
     </header>
   );
 }

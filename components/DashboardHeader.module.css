@@ -48,3 +48,31 @@
   .exam svg { display: none; }
   .remaining { border: 0; padding: 0; }
 }
+
+.desktop:global(.atlas-dashboard-hero):has(.details) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+}
+.details {
+  display:flex;
+  grid-column:1/-1;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.6rem 1rem;
+  width:100%;
+}
+.details:empty {display:none}
+.details .timer {margin-top:0}
+@media(max-width:760px){
+  /* Wrap the chip onto a separate line when the name or timer needs room. */
+  :global(.mobile-action-header):has(.details > button) {
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:.55rem;
+  }
+  :global(.mobile-action-header):has(.details > button) > div:first-child {width:100%}
+  .details:has(> button) {display:contents}
+  .details:has(> button) .timer {order:1;width:100%}
+}

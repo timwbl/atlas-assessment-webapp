@@ -1,6 +1,6 @@
 {
   "name": "atlas-assessment-webapp",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "private": true,
   "engines": {
     "node": ">=20 <23"
@@ -21,7 +21,8 @@
     "progress:test": "node scripts/progress-sync-test.cjs",
     "membership:test": "node scripts/member-access-test.cjs",
     "client:test": "node scripts/run-assessment-client-tests.cjs",
-    "billing:test": "node scripts/semester-billing-test.cjs"
+    "billing:test": "node scripts/semester-billing-test.cjs",
+    "christmas:test": "node scripts/christmas-test.cjs && node scripts/christmas-ui-test.cjs"
   },
   "dependencies": {
     "@netlify/blobs": "11.1.9",
@@ -35,6 +36,7 @@
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "0.3.16",
     "@types/node": "^22.15.0",
     "@types/nodemailer": "^8.0.0",
     "@types/react": "^19.0.0",

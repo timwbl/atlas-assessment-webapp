@@ -12,6 +12,7 @@ import styles from "./ChristmasGreeting.module.css";
 const start = Date.parse("2026-12-24T00:00:00+01:00");
 const end = Date.parse("2026-12-25T00:00:00+01:00");
 const shown = new Set<string>();
+export const greetingVisit = new Map<string,number>();
 
 export function ChristmasGreeting({ account }: { account: string }) {
   const { variant } = useContext(BrandContext);
@@ -36,6 +37,7 @@ export function ChristmasGreeting({ account }: { account: string }) {
         if (localStorage.getItem(key)) return;
         localStorage.setItem(key, "1");
       } catch { /* Keep the once-per-tab fallback when storage is unavailable. */ }
+      greetingVisit.set(account, Date.now());
       shown.add(account);
       setOpen(true);
     }

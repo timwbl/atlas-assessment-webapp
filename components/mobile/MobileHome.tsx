@@ -35,7 +35,7 @@ export function MobileHome() {
     : "/assessments";
   return (
     <main className="mobile-action-page mobile-only mobile-study-home" id="top">
-      <DashboardHeader name={name} mobile />
+      <DashboardHeader ready={!data.loading && !data.error} name={name} mobile />
 
       {data.loading ? <p role="status" className="mobile-exercise-count">Lernübersicht wird geladen …</p> : data.error ? (
         <p className="mobile-data-error" role="alert">{data.error}</p>

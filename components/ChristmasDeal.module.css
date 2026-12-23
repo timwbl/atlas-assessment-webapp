@@ -1,0 +1,121 @@
+.chip {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  flex:none;
+  min-height:44px;
+  margin-inline-start:auto;
+  padding:.55rem .95rem;
+  border:1px solid color-mix(in srgb,var(--atlas-blue) 17%,transparent);
+  border-radius:999px;
+  background:color-mix(in srgb,var(--atlas-blue) 6%,var(--atlas-panel-strong));
+  font:660 .83rem/1.2 var(--atlas-font-ui);
+  color:var(--atlas-text);
+  white-space:nowrap;
+}
+.chip:hover {background:color-mix(in srgb,var(--atlas-blue) 11%,var(--atlas-panel-strong))}
+.chip > svg,.chip strong {color:var(--atlas-active-text)}
+.time {
+  padding-inline-start:.55rem;
+  border-inline-start:1px solid var(--atlas-hairline);
+  color:var(--atlas-secondary-text);
+  font-weight:520;
+  font-variant-numeric:tabular-nums;
+}
+.card.card {
+  width:min(100%,29.5rem);
+  padding:0;
+  text-align:center;
+  border-radius:1.7rem;
+  background:var(--atlas-panel-strong);
+  color:var(--atlas-text);
+}
+@media (prefers-reduced-transparency:no-preference) {
+  :global(.atlas-dialog):has(.card) > :global(.atlas-dialog-shade) {backdrop-filter:blur(5px)}
+}
+.content {
+  display:grid;
+  justify-items:center;
+  gap:1rem;
+  padding:2rem 2.1rem 1.65rem;
+  font-family:var(--atlas-font-ui);
+  background:radial-gradient(ellipse 84% 48% at 50% -5%,color-mix(in srgb,var(--atlas-blue) 12%,transparent),transparent);
+  text-wrap:balance;
+}
+.content .close {
+  position:absolute;
+  top:.6rem;
+  right:.6rem;
+  width:44px;
+  height:44px;
+  border:0;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--atlas-text) 6%,transparent) 50%,transparent 52%);
+  color:var(--atlas-text);
+}
+.close:hover {background-color:var(--atlas-blue-soft)}
+.winter {display:flex;align-items:center;gap:1.3rem;color:var(--atlas-active-text);margin:.3rem 0 .15rem}
+.winter svg:nth-child(2) {
+  padding:.95rem;
+  width:4.1rem;
+  height:4.1rem;
+  border-radius:50%;
+  background:var(--atlas-panel-strong);
+  box-shadow:0 5px 18px color-mix(in srgb,var(--atlas-blue) 13%,transparent);
+}
+.winter svg:first-child {opacity:.48;transform:rotate(16deg) translateY(-.6rem)}
+.winter svg:last-child {opacity:.6;transform:rotate(-18deg) translateY(.55rem)}
+.content h2 {
+  margin:0;
+  font-size:clamp(1.48rem,5.6vw,1.78rem);
+  letter-spacing:-.04em;
+  line-height:1.18;
+  font-weight:735;
+}
+.content h2 > span {display:block;margin-top:.16em;font-size:1.28em;letter-spacing:-.035em}
+.content p {margin:0;font-size:1rem;line-height:1.52;color:color-mix(in srgb,var(--atlas-text) 74%,var(--atlas-secondary-text))}
+.content s,.note,.content small {color:var(--atlas-secondary-text)}
+.content strong {color:var(--atlas-text);font-weight:650}
+.note {font-weight:540;font-size:.83rem;line-height:1.5}
+.content :global(.btn-primary) {width:100%;min-height:3rem;font-size:.98rem;margin-top:.28rem}
+.content small {font-size:.8rem;line-height:1.35;margin-top:-.25rem}
+.content .review {text-align:left;display:grid;gap:.75rem;overflow-wrap:anywhere;text-wrap:pretty;font-size:.89rem}
+.review p {font-size:inherit}
+.review a {color:var(--atlas-active-text);text-decoration:underline}
+.review label {display:flex;align-items:flex-start;gap:.75rem;line-height:1.45}
+.review input {accent-color:var(--atlas-blue);flex:none;width:1.2rem;height:1.2rem}
+.receipt {padding:var(--pad);font-size:.93rem;line-height:1.5}
+.receipt span {display:block;color:var(--atlas-secondary-text)}
+@media(max-width:760px) {
+  .card > :global(.atlas-sheet-handle) {
+    position:absolute;
+    z-index:1;
+    left:50%;
+    translate:-50% 0;
+    align-items:start;
+    padding-top:.6rem;
+  }
+  .card > :global(.atlas-sheet-handle)::before {
+    content:"";
+    width:2.4rem;
+    height:.25rem;
+    background:var(--atlas-hairline);
+    border-radius:1rem;
+  }
+  .card > :global(.atlas-sheet-handle) > svg {display:none}
+  .content {padding:1.85rem 1.25rem .4rem;gap:.88rem}
+  .content:has(.review) {padding-top:3.1rem}
+  .chip {font-size:.78rem;gap:.36rem;padding:.55rem .78rem}
+  .note {font-size:.785rem}
+  .content p {font-size:.95rem}
+  .content .close {top:.35rem;right:.4rem}
+}
+@media(max-height:630px),(max-width:359px) {
+  .content {gap:.65rem;padding:1.1rem 1rem}
+  .content h2 {font-size:1.32rem}
+  .winter svg:nth-child(2) {width:3.2rem;height:3.2rem;padding:.72rem}
+  .content :global(.btn-primary) {font-size:.9rem}
+}

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { ensureSession } from "@/lib/supabaseClient";
 import { AtlasIcon, type AtlasIconName } from "../AtlasIcon";
 import { readAdminOverview, type AdminOverview } from "@/lib/adminInsights";
 import type { AdminView } from "./AdminWorkspace";
@@ -71,6 +72,8 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (view: AdminView) =
         )}
       </section>
 
+      <ChristmasStats revision={revision} refresh={refresh}/>
+
       <div className={styles.dashboardColumns}>
         <section className={styles.surface} aria-labelledby="overview-work">
           <div className={styles.sectionHeading}><h2 id="overview-work">Offene Aufgaben</h2></div>
@@ -121,4 +124,37 @@ function Metric({ label, value, note }: { label: string; value?: number; note?: 
 
 function formatCount(value: number | undefined) {
   return value === undefined ? "–" : number.format(value);
+}
+
+function ChristmasStats({revision,refresh}:{revision:number;refresh:()=>void}) {
+  const [data,setData]=useState<{sold:number;reserved:number;remaining:number;gross:number;refunds:number;test:boolean}>();
+  const [error,setError]=useState(false);
+  useEffect(()=>{
+    let active=true;
+    async function load() {
+      const session=await ensureSession();
+      if (!session) return;
+      const response=await fetch("/api/admin/christmas",{cache:"no-store",headers:{Authorization:`Bearer ${session.access_token}`}});
+      if (response.status===404) return;
+      if (!response.ok) throw new Error();
+      const result=await response.json();
+      if (active) {setData(result);setError(false);}
+    }
+    void load().catch(()=>{if(active) setError(true);});
+    return ()=>{active=false;};
+  },[revision]);
+  if (!data && !error) return null;
+  return <section className={styles.surface} aria-labelledby="christmas-stats">
+    <div className={styles.sectionHeading}>
+      <div><h2 id="christmas-stats">Weihnachtsvorverkauf · FS 2027{data?.test?" · Test":""}</h2>
+        <p>75 Plätze insgesamt. Erstattete Verkäufe bleiben mitgezählt.</p></div>
+      <button type="button" className="btn-secondary" onClick={refresh}>Aktualisieren</button>
+    </div>
+    {error ? <p role="alert">Kennzahlen derzeit nicht verfügbar.</p> : data && <dl className={styles.metrics}>
+      <Metric label="Verkäufe" value={data.sold}/>
+      <Metric label="Offene Reservierungen" value={data.reserved}/>
+      <Metric label="Verbleibende Plätze" value={data.remaining}/>
+      <Metric label="Bruttoumsatz (CHF)" value={data.gross/100} note={`Erstattet CHF ${(data.refunds/100).toFixed(2)}`}/>
+    </dl>}
+  </section>;
 }

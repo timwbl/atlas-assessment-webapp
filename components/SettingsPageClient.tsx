@@ -6,6 +6,7 @@ import {
   Activity, Archive, CalendarDays, Check, ChevronRight, Circle, Cloud, CreditCard,
   GraduationCap, Heart, Pencil, RefreshCw, Target, X, type LucideIcon
 } from "lucide-react";
+import { ChristmasReceipt } from "./ChristmasReceipt";
 import { SupporterThanks } from "./SupporterThanks";
 import { SupporterBadge } from "./SupporterBadge";
 import { BrandContext } from "./BrandContext";
@@ -44,6 +45,7 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
             {(profile || showSemesterAccess) && <section aria-labelledby="account-heading">
               <h2 id="account-heading">Konto</h2>
               <div className={styles.panel}>
+                {profile && <ChristmasReceipt key={profile.id} account={profile.id}/>}
                 {profile && <SyncRow />}
                 {profile && <AccessRow profile={profile} />}
                 {showSemesterAccess && variant !== "admin" && variant !== "circle" && variant !== "heart" &&

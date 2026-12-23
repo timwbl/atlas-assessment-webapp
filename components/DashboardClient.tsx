@@ -157,7 +157,7 @@ export function DashboardClient() {
 
   return (
     <main className="shell atlas-dashboard-shell">
-      <DashboardHeader name={firstName} />
+      <DashboardHeader ready={!data.loading && !data.error} name={firstName} />
 
       {data.error ? <div className="dashboard-alert" role="alert">{data.error}</div> : null}
 

@@ -68,6 +68,7 @@ export default function PrivacyPage() {
       {
         id: "zahlungen", title: "Daten bei einem Semesterkauf",
         body: [
+          "Bei einem befristeten Vorverkauf speichert ATLAS für dein Konto die Tage der automatischen Einblendungen und eine kurzzeitige Sperre, damit sich Dialoge auf mehreren Geräten nicht wiederholen. Zur Begrenzung der Plätze speichern wir auch Reservierungen und deren Status.",
           "Dieser Abschnitt betrifft dich nur, wenn du einen angebotenen Bezahlvorgang nutzt. ATLAS prüft deine Zugangsrechte. Beim Wechsel zur Zahlungsseite erhält Stripe deine Kontokennung und E-Mail-Adresse, die Bestellkennung, Semester, Betrag und die bestätigte Fassung der Nutzungsbedingungen. Lernantworten und Notizen gehören nicht dazu.",
           "Auf der Zahlungsseite bearbeitet Stripe Zahlungs-, Geräte- und Verbindungsdaten zur Abwicklung und Betrugsprävention. Je nach Zahlungsart sind Banken, Kartennetzwerke und beispielsweise Apple Pay beteiligt. Vollständige Kartennummer und Kartenprüfcode gibst du nicht bei ATLAS ein.",
           "ATLAS verarbeitet Bestell- und Zahlungsreferenzen, Zeitangaben, Semester, Test- oder Echtbetrieb sowie Zahlungs- und Erstattungsstatus. Damit ordnen wir den Zugang zu, verhindern Doppelkäufe, bearbeiten Rückfragen und erfüllen allfällige Buchführungspflichten. Stripe kann für eigene gesetzliche Pflichten und Betrugsprävention selbst verantwortlich sein."
