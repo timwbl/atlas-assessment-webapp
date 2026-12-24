@@ -161,6 +161,17 @@ export function syncAssessmentProgress(assessmentId: string, sourceIds: string[]
   return synchronize([assessmentId, ...sourceIds]);
 }
 
+// A resume link may be opened before the initial cloud refresh on another device.
+// Never initialise a fresh session over an as-yet-unloaded saved round.
+export async function findSavedRound(assessmentId: string) {
+  const owner = getStoredSession()?.user.id;
+  if (!getProgress(assessmentId).activeSession && owner && navigator.onLine) {
+    await syncAssessmentProgress(assessmentId);
+  }
+  if (getStoredSession()?.user.id !== owner) return;
+  return getProgress(assessmentId).activeSession;
+}
+
 export async function resetCloudProgress(assessmentId: string) {
   const owner = getStoredSession()?.user.id;
   if (!owner) return;

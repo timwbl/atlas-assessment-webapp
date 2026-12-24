@@ -14,6 +14,8 @@ import { SummaryLinkButton } from "./SummaryLinkPanel";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { useCompanion } from "./companion/CompanionProvider";
 import { getStoredSession } from "@/lib/supabaseClient";
+import { studyEvent, type Action } from "@/lib/activity/tracker";
+import { restoredKey, roundMetadata } from "@/lib/activity/round";
 import { isMixedRound, practiceHref, practiceScope } from "@/lib/practicePool";
 import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { examSelection } from "@/lib/altfragenCatalog";
@@ -62,6 +64,7 @@ type Props = {
   assessment: Assessment;
   initialMode: QuizMode;
   preview?: boolean;
+  restarted?: boolean;
   onDailyFinish?: () => void;
   onNewPractice?: () => void;
   practiceSummary?: React.ReactNode;
@@ -89,12 +92,14 @@ type InitialQuizState = {
   answers: Record<string, UserAnswer>;
   revealed: Record<string, boolean>;
   startedAt: string;
+  roundId: string;
+  restored: boolean;
 };
 
 export function QuizEngine({
   assessment,
   initialMode,
-  onDailyFinish, onNewPractice, practiceSummary, preview=false,
+  onDailyFinish, onNewPractice, practiceSummary, preview=false, restarted=false,
   resume = false,
   selectedIds,
   quick: requestedQuick = "",
@@ -113,7 +118,7 @@ export function QuizEngine({
   if (!initial.current) {
     initial.current = createInitialQuizState(assessment, initialMode, resume, quick, limit, selectedIds);
   }
-  const didMount = useRef(false);
+  const inputs = useRef({ assessment, initialMode, resume, quick, limit, selectedIds });
   const consecutiveErrors = useRef(0);
   const pendingSession = useRef<{ assessmentId: string; session: ActiveQuizSession } | null>(null);
   const localSaveTimer = useRef<number | null>(null);
@@ -130,6 +135,9 @@ export function QuizEngine({
   const [answers, setAnswers] = useState<Record<string, UserAnswer>>(initial.current.answers);
   const [revealed, setRevealed] = useState<Record<string, boolean>>(initial.current.revealed);
   const [startedAt, setStartedAt] = useState(initial.current.startedAt);
+  const [round, setRound] = useState<{ id: string; action: Action }>(() => ({
+    id: initial.current!.roundId, action: initial.current!.restored ? "resume" : restarted ? "restart" : "start"
+  }));
   const [result, setResult] = useState<QuizResult | null>(null);
   const [gridOpen, setGridOpen] = useState(false);
   const [excluded, setExcluded] = useState<Record<string, string[]>>(resumed?.excludedOptions || {});
@@ -156,16 +164,17 @@ export function QuizEngine({
     window.addEventListener(PROGRESS_CONFIRMED_EVENT, check);
     return () => window.removeEventListener(PROGRESS_CONFIRMED_EVENT, check);
   }, [syncState, owner]);
-  const indicator = quick === "single" && !result ? <span className="learn-sync">Speichern beim Abschluss</span> : <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
+  const indicator = preview ? <span className="learn-sync">Vorschau</span> : quick === "single" && !result ? <span className="learn-sync">Speichern beim Abschluss</span> : <SyncIndicator status={syncState} retry={() => retrySave.current()} />;
   const [finishError, setFinishError] = useState("");
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
   const [progress, setProgress] = useState(() => getProgress(assessment.id));
 
   useEffect(() => {
-    if (!didMount.current) {
-      didMount.current = true;
-      return;
-    }
+    const previous = inputs.current;
+    if (previous.assessment === assessment && previous.initialMode === initialMode &&
+        previous.resume === resume && previous.quick === quick && previous.limit === limit &&
+        previous.selectedIds === selectedIds) return;
+    inputs.current = { assessment, initialMode, resume, quick, limit, selectedIds };
 
     const next = createInitialQuizState(assessment, initialMode, resume, quick, limit, selectedIds);
     setMode(next.mode);
@@ -176,10 +185,21 @@ export function QuizEngine({
     setAnswers(next.answers);
     setRevealed(next.revealed);
     setStartedAt(next.startedAt);
+    setRound({ id: next.roundId, action: next.restored ? "resume" : restarted ? "restart" : "start" });
     setProgress(getProgress(assessment.id));
     setResult(null);
     setFinishError("");
-  }, [assessment, initialMode, limit, quick, resume, resumed, selectedIds]);
+  }, [assessment, initialMode, limit, quick, resume, resumed, selectedIds, restarted]);
+
+  useEffect(() => {
+    if (process.env.NEXT_PUBLIC_ATLAS_ACTIVITY !== "1" || preview || !owner || !questions.length ||
+        owner !== getStoredSession()?.user.id || window.location.pathname.startsWith("/admin")) return;
+    try {
+      const action = result ? "finish" : round.action;
+      const meta = roundMetadata(assessment,round.id,mode,quick);
+      return studyEvent(owner,meta,action);
+    } catch { /* Instrumentation is optional even during a storage or network outage. */ }
+  }, [assessment, owner, mode, round, result, preview, quick, questions.length]);
 
   useEffect(() => {
     setCompanionExamMode(mode === "exam" && !result);
@@ -224,12 +244,22 @@ export function QuizEngine({
   }, []);
 
   useEffect(() => {
-    if (result || quick === "single") return;
+    if (preview) return;
+    if (quick === "single") {
+      // Journal items have no activeSession. Keep only their identity on this
+      // history entry so reloading the page does not create a second start.
+      try {
+        window.history.replaceState({ ...window.history.state, atlasSingleRound: result ? null :
+          { id: round.id, startedAt, catalog: assessment.id, owner, mode, path: window.location.href } }, "");
+      } catch {}
+      return;
+    }
+    if (result) return;
     const url = new URL(window.location.href);
     if (url.searchParams.get("resume") === "1") return;
     url.searchParams.set("resume", "1");
     window.history.replaceState(window.history.state, "", url);
-  }, [result, quick]);
+  }, [result, quick, preview, round.id, startedAt, assessment.id, owner, mode]);
 
   const sessionOrder = useMemo(() => ({
     questionOrder: questions.map((item) => item.id),
@@ -238,11 +268,12 @@ export function QuizEngine({
   const sessionAnswers = useMemo(() => stableSessionAnswers(questions, answers), [questions, answers]);
 
   useEffect(() => {
-    if (result || !questions.length || quick === "single") {
+    if (preview || result || !questions.length || quick === "single") {
       pendingSession.current = null;
       return;
     }
     const session: ActiveQuizSession = {
+      roundId: round.id,
       assessmentId: assessment.id,
       blockId: assessment.block,
       lectureId: assessment.lectureCode,
@@ -267,7 +298,12 @@ export function QuizEngine({
     const persist = () => {
       if (revision !== syncVersion.current || owner !== getStoredSession()?.user.id) return;
       try {
-        saveActiveQuizSession(assessment.id, session);
+        // A cloud merge may replace the object holding the same saved answers.
+        // Hide/unmount should only flush edits still waiting on the local timer.
+        if (pendingSession.current?.session === session) {
+          saveActiveQuizSession(assessment.id, session);
+          pendingSession.current = null;
+        }
         saved = true;
         setSyncState("local");
       } catch { setSyncState("failed"); }
@@ -287,13 +323,16 @@ export function QuizEngine({
       if (saved) void sync(revision);
       cloudSyncTimer.current = null;
     }, 2200);
-  }, [sessionAnswers, sessionOrder, excluded, confidence, sync, assessment, index, limit, mode, owner, questions, quick, result, revealed, startedAt]);
+  }, [sessionAnswers, sessionOrder, excluded, confidence, sync, assessment, index, limit, mode, owner, questions, quick, result, revealed, startedAt, preview, round.id]);
 
   useEffect(() => {
     function flushSession() {
       const pending = pendingSession.current;
       if (pending && owner === getStoredSession()?.user.id) {
-        try { saveActiveQuizSession(pending.assessmentId, pending.session); } catch { setSyncState("failed"); }
+        try {
+          saveActiveQuizSession(pending.assessmentId, pending.session);
+          pendingSession.current = null;
+        } catch { setSyncState("failed"); }
       }
     }
 
@@ -485,11 +524,13 @@ export function QuizEngine({
         setFinishError("Die Runde konnte nicht gespeichert werden. Bitte prüfe den verfügbaren Speicher.");
       }
     }
-    retrySave.current = saveResult;
-    saveResult();
+    if (!preview) {
+      retrySave.current = saveResult;
+      saveResult();
+    }
 
     setResult({ rows, attempt, animateArrival });
-    triggerAriEvent("assessment_completed");
+    if (!preview) triggerAriEvent("assessment_completed");
   }
 
   function restart(nextMode: QuizMode) {
@@ -503,6 +544,7 @@ export function QuizEngine({
     setAnswers({});
     setRevealed({});
     setStartedAt(new Date().toISOString());
+    setRound({ id: createAttemptId(), action: "restart" });
     setResult(null);
     setFinishError("");
     setProgress(getProgress(assessment.id));
@@ -519,6 +561,7 @@ export function QuizEngine({
     setAnswers({});
     setRevealed({});
     setStartedAt(new Date().toISOString());
+    setRound({ id: createAttemptId(), action: "restart" });
     setResult(null);
     setFinishError("");
     consecutiveErrors.current = 0;
@@ -537,10 +580,11 @@ export function QuizEngine({
           </div>
           <button
             type="button"
-            aria-label="Frage markieren"
+            disabled={preview} aria-label="Frage markieren"
             aria-pressed={!!stat?.markedForReview}
             className={stat?.markedForReview ? "atlas-quiz-review-button is-marked" : "atlas-quiz-review-button"}
             onClick={() => {
+              if (preview) return;
               toggleQuestionReview(sourceId, sourceQuestion);
               setProgress({...getProgress(assessment.id)});
             }}
@@ -597,7 +641,7 @@ export function QuizEngine({
             </div>}
             <div className="quiz-session-option-actions">
               <button
-                aria-pressed={stat?.priority === "high"}
+                disabled={preview} aria-pressed={stat?.priority === "high"}
                 className="btn-secondary"
                 onClick={() => {
                   setQuestionPriority(assessment.id, question.id, stat?.priority === "high" ? "normal" : "high");
@@ -844,17 +888,29 @@ function createInitialQuizState(
         acc[id] = true;
         return acc;
       }, {}),
+      restored: true,
+      roundId: restoredKey(assessment.id,saved.startedAt,saved.roundId),
       startedAt: saved.startedAt
     };
   }
 
+  let single: { id: string; startedAt: string } | undefined;
+  if (quick === "single" && typeof window !== "undefined") {
+    try {
+      const prior = window.history.state?.atlasSingleRound;
+      if (prior?.catalog === assessment.id && prior.path === window.location.href &&
+          prior.owner === getStoredSession()?.user.id && prior.mode === mode) single = prior;
+    } catch {}
+  }
   return {
     mode,
+    restored: !!single,
+    roundId: single?.id || (assessment.id.startsWith("atlas_day_") ? assessment.id : createAttemptId()),
     questions: createSessionQuestions(selectQuestions(assessment, mode, quick, limit, selectedIds)),
     index: 0,
     answers: {},
     revealed: {},
-    startedAt: new Date().toISOString()
+    startedAt: single?.startedAt || new Date().toISOString()
   };
 }
 

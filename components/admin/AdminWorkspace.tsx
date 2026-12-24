@@ -86,7 +86,8 @@ export function AdminWorkspace() {
   useEffect(() => {
     const applyHash = () => {
       const hash = window.location.hash.slice(1);
-      if (hash.startsWith("altfragen-request")) setView("requests");
+      if (hash.startsWith("users/")) setView("users");
+      else if (hash.startsWith("altfragen-request")) setView("requests");
       else if (NAV_ITEMS.some((item) => item.id === hash)) setView(hash as AdminView);
     };
     applyHash();
@@ -98,6 +99,7 @@ export function AdminWorkspace() {
   const navigate = useCallback((next: AdminView) => {
     setView(next);
     window.history.replaceState(null, "", `#${next}`);
+    if (next==="users") window.dispatchEvent(new Event("hashchange"));
     window.scrollTo({ top: 0, behavior: "auto" });
   }, []);
 
@@ -108,11 +110,18 @@ export function AdminWorkspace() {
   }
 
   return (
-    <main className={`admin-shell ${styles.workspace}`}>
+    <main className={`admin-shell ${styles.workspace} ${view==="users" ? styles.userWorkspace : ""}`}>
       <header className={`admin-topbar ${styles.topbar}`}>
         <div>
           <AtlasBrand inline />
-          <h1>{active.label}</h1>
+          <h1>{active.label}{view==="users" && <span className={styles.adminSelect}>
+            <AtlasIcon name="chevronDown" size={20}/>
+            <select aria-label="Admin-Bereich" value={view} onChange={event=>navigate(event.target.value as AdminView)}>
+              {NAV_GROUPS.map(group=><optgroup key={group.label} label={group.label}>
+                {group.items.map(item=><option key={item.id} value={item.id}>{item.label}</option>)}
+              </optgroup>)}
+            </select>
+          </span>}</h1>
         </div>
         <div className="admin-topbar-actions">
           <Link className="btn-secondary" href="/">Zur App</Link>

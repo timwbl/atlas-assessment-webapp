@@ -1,0 +1,36 @@
+.admin {
+  position:fixed;
+  top:calc((var(--atlas-topbar-height, 64px) - 36px) / 2);
+  right:clamp(26px, 3.2vw, 48px);
+  z-index:39;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+  gap:.4rem;
+  min-height:36px;
+  padding:0 14px;
+  border-radius:30px;
+  background:#be2938;
+  color:#fff;
+  font-size:.875rem;
+  font-weight:620;
+  text-decoration:none;
+  transition:background-color var(--atlas-motion-fast) ease;
+}
+.admin:is(:hover,:active) { background:#a51e2c }
+.admin:focus-visible { outline:2px solid var(--atlas-focus); outline-offset:3px }
+@media(max-width:900px) {
+  .admin {
+    position:static;
+    margin-inline-start:auto;
+    margin-inline-end:10px;
+    min-height:38px;
+    font-size:.81rem;
+    padding-inline:11px;
+  }
+  body :global(.atlas-account-chrome) > .admin + :global(.account-menu) { margin-inline-start:0 !important }
+}
+@media(prefers-reduced-motion:reduce) {
+  .admin { transition:none }
+}

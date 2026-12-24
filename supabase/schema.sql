@@ -433,30 +433,13 @@ on public.altfragen_access_requests
 for delete
 using (public.is_admin());
 
+-- Retired. No user identity, device or activity goes into this legacy table.
+-- Keep this safe if schema.sql is run again after activity.sql.
 drop policy if exists "online_presence_select_public" on public.online_presence;
-create policy "online_presence_select_public"
-on public.online_presence
-for select
-using (true);
-
 drop policy if exists "online_presence_insert_public" on public.online_presence;
-create policy "online_presence_insert_public"
-on public.online_presence
-for insert
-with check (true);
-
 drop policy if exists "online_presence_update_public" on public.online_presence;
-create policy "online_presence_update_public"
-on public.online_presence
-for update
-using (true)
-with check (true);
-
 drop policy if exists "online_presence_delete_public" on public.online_presence;
-create policy "online_presence_delete_public"
-on public.online_presence
-for delete
-using (true);
+revoke all on public.online_presence from public, anon, authenticated;
 
 drop policy if exists "app_settings_select_public" on public.app_settings;
 create policy "app_settings_select_public"

@@ -6,6 +6,7 @@ import { loadAssessmentSummaries } from "@/lib/assessmentClient";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { examTerms } from "@/lib/examSemester";
 import { catalogInsights } from "@/lib/examInsights";
+import { findSavedRound } from "@/lib/progressSync";
 import { currentPlan } from "@/lib/plusClient";
 import {
   matchesScope, practiceDepth, practiceHref, practiceScope, practiceSelection, practiceTitle,
@@ -69,14 +70,15 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
       const list=await loadAssessmentSummaries();
       if (abort.signal.aborted) return;
       const catalogs=list.flatMap(({assessment:a})=>a && matchesScope(a,scope) ? [a] : []);
+      const saved=resume && !again ? await findSavedRound(scope.id) : undefined;
+      if (abort.signal.aborted) return;
       const all=getAllProgress();
       if (!catalogs.length) throw new Error("Für diesen Bereich sind noch keine Übungsfragen verfügbar.");
-      const saved=resume && !again ? all[scope.id]?.activeSession : undefined;
       const size=practiceDepth(again?.size || saved?.randomLimit || (saved?.fastQuizMode==="readiness" ? 35
         : saved?.fastQuizMode==="pulse" ? 15 : limit)).size;
       const kind=again?.kind || saved?.quickType || quick || "adaptive";
       const ready={catalogs,quick:kind,size,resume:!!saved};
-      if (!saved && !again && !quick) {
+      if (!saved && !again && (!quick || resume)) {
         window.addEventListener(PROGRESS_CHANGED_EVENT,update);
         update();
         setLoaded(ready);
@@ -116,7 +118,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
         <button className="btn-secondary" type="button" onClick={()=>setRetry(n=>n+1)}>Erneut versuchen</button></div>
     </section></main>;
   if (loaded?.round) return <QuizEngine assessment={loaded.round} initialMode={mode} limit={loaded.size}
-    resume={loaded.resume} quick={loaded.quick} onNewPractice={()=>setAgain({kind:loaded.quick,size:loaded.size})}
+    resume={loaded.resume} restarted={!!again} quick={loaded.quick} onNewPractice={()=>setAgain({kind:loaded.quick,size:loaded.size})}
     practiceSummary={<FinalReadiness catalogs={loaded.catalogs} title={`${heading} · Readiness der Übungsfragen`}/>}/>;
   if (!loaded || !data) return <PageState loading title="Kurztraining" message="Deine Fragen werden vorbereitet."/>;
 

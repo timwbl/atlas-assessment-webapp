@@ -271,6 +271,7 @@ export type AssessmentProgress = {
 };
 
 export type ActiveQuizSession = {
+  roundId?: string;
   assessmentId: string;
   blockId: string;
   lectureId?: string;

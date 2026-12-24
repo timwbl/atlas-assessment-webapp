@@ -23,7 +23,7 @@ async function requestStripe(data: object, signal?: AbortSignal) {
   return result;
 }
 
-export function SupportAtlas() {
+export function SupportAtlas({ showTrigger }: { showTrigger: boolean }) {
   const [open,setOpen] = useState(false);
   const [view,setView] = useState<View>("input");
   const [value,setValue] = useState("");
@@ -100,11 +100,12 @@ export function SupportAtlas() {
   }
 
   return <>
-    <button type="button" className={styles.trigger} aria-haspopup="dialog" aria-label="Unterstütze ATLAS"
+    {/* Keep checkout return handling mounted even if the role changes. */}
+    {showTrigger && <button type="button" className={styles.trigger} aria-haspopup="dialog" aria-label="Unterstütze ATLAS"
       onClick={()=>setOpen(true)}>
       <AtlasIcon name="heart" size={17} aria-hidden/>
       <span>Unterstütze <span>ATLAS</span></span>
-    </button>
+    </button>}
     {open && <AtlasDialog className={styles.modal} label="Unterstütze ATLAS" onDismiss={close}>
       {dismiss=><div className={styles.content}>
         <div className={styles.top}>

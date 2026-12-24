@@ -72,7 +72,7 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
 
   return (
     <dialog ref={dialog} className={styles.screen} aria-label={plus ? "ATLAS+" : variant === "circle" ? "ATLAS Close-Circle" : "ATLAS"}
-      aria-description="Zum Überspringen der Startanimation tippen oder eine Taste drücken."
+      aria-describedby="atlas-intro-description"
       onClick={dismiss}
       onKeyDown={event => {
         // Let the browser handle shortcuts and the dialog's native Escape action.
@@ -85,6 +85,7 @@ export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }
       onCancel={dismiss} onAnimationEnd={event => {
         if (event.target === event.currentTarget && !loading) dismiss();
       }} data-ready={!loading} data-variant={variant}>
+      <span id="atlas-intro-description" hidden>Zum Überspringen der Startanimation tippen oder eine Taste drücken.</span>
       {loading ? <div className={styles.waiting}><AtlasPageLoading /></div> : (
         <>
           <div className={styles.stage} data-decorated={decorated} aria-hidden="true">

@@ -24,9 +24,9 @@ export default function TermsPage() {
         body: [
           "Verwende eine erreichbare E-Mail-Adresse und nutze dein Konto persönlich. Gib Zugangsdaten, Sitzungen oder geschützte Downloadlinks nicht weiter. Informiere uns bei Verdacht auf Fremdzugriff.",
           "Welche Inhalte verfügbar sind, hängt von deinem Studienjahr, den vorhandenen Katalogen und deinen Freigaben ab. Bei «Inhalte folgen» ist noch kein Inhalt zugesichert. Für Altfragen und geschützte Selbsttests ist eine separate Berechtigung nötig. Eine Anfrage allein gibt dir keinen Anspruch auf Freischaltung.",
-          "Für die Bearbeitung deiner Daten gilt die Datenschutzerklärung. Sie beschreibt auch lokale Notizen, die Synchronisierung und die Einsichtsmöglichkeiten der Administration."
+          "Bei angemeldeter Nutzung erfasst ATLAS die Aktivität aller Konten. Berechtigte Administratoren sehen, wer gerade lernt, welche Angebote genutzt werden und wie lange eine Sitzung ungefähr dauert. Der persönliche Aktivitätsverlauf umfasst bis zu 30 Tage. Die Datenschutzerklärung erläutert die Auswertung, den getrennten Lernfortschritt und deine Rechte."
         ],
-        links: [["Datenschutzerklärung", "/datenschutz"]]
+        links: [["Lernaktivität und Datenschutz", "/datenschutz#aktivitaet"]]
       },
       {
         id: "semesterzugang", title: "Semesterzugang und Gesamtpreis",

@@ -17,7 +17,7 @@ Im Frageneditor lassen sich pro Frage Bilddateien anhängen oder Bildadressen ei
 - Assessments werden aus `public/assessments/*.json` geladen
 - Zusammenfassungen können im eigenen Downloadbereich nach Semester und Block bereitgestellt werden
 - Fortschritt bleibt lokal im Browser
-- Versteckter Admin-Modus mit lokalem Passwort und JSON-Export
+- Admin-Modus mit Rollenprüfung, Nutzerverwaltung und JSON-Export
 
 ## Start
 
@@ -40,12 +40,11 @@ Die App listet JSON-Dateien automatisch über die lokale Next.js Route `/api/ass
 
 ## Admin-Modus
 
-1. `.env.local.example` zu `.env.local` kopieren.
-2. `NEXT_PUBLIC_ADMIN_PASSWORD` setzen.
-3. App neu starten.
-4. Admin öffnen mit `Ctrl + Alt + A` oder Doppelklick auf den kaum sichtbaren Punkt unten rechts.
+Wer mit einem bestätigten Supabase-Admin-Konto angemeldet ist, erreicht das Menü über den roten Button **Admin** rechts in der Kopfzeile. Auf dem Handy steht der Button neben dem Profil. Der Tastaturzugang `Ctrl + Alt + A` bleibt erhalten.
 
-Admin-Änderungen werden nicht serverseitig gespeichert. Nutze `Export Assessment JSON` und ersetze danach die JSON-Datei in `public/assessments/`.
+Für lokale Installationen `.env.local.example` nach `.env.local` kopieren und `ADMIN_SESSION_SECRET` serverseitig konfigurieren. Bei Bedarf `ATLAS_ADMIN_PASSWORD` für den ergänzenden Passwortzugang setzen. Die App nach Änderungen neu starten. Die personenbezogenen Ansichten setzen immer die Datenbankrolle `admin` voraus. Der lokale Passwortzugang allein reicht dafür nicht.
+
+Für den Dateiexport im Editor `Export Assessment JSON` verwenden. Geschützte Inhalte bleiben ausserhalb des öffentlichen Verzeichnisses.
 
 ## Zusammenfassungen / Downloads
 
@@ -122,9 +121,11 @@ Eingeloggte User sehen in jeder Assessment-Karte einen kleinen `PDF`-Button. Dar
 
 Die PDF-Erstellung läuft serverseitig mit `pdfkit`.
 
-## Online-Zähler
+## Aktivität und Nutzerverwaltung
 
-Oben rechts zeigt die WebApp aktive Verbindungen an. Dafür schreibt die App anonyme Heartbeats in `online_presence` und zählt Sessions, die gerade aktiv sind. Führe das aktuelle `supabase/schema.sql` erneut aus, damit die Tabelle und Policies vorhanden sind.
+Unter **Admin → Nutzer:innen** liegen Übersicht, Live-Aktivität, Nutzungsverlauf und Nutzerverwaltung. Die bisherige Tabelle `online_presence` ist gesperrt. Die Messung startet erst mit der Aktivierung im Build und in der Datenbank. Sie gilt dann für alle angemeldeten Konten im Lernbereich. Admin- und Testkonten lassen sich in den Statistiken einblenden.
+
+[Einrichtung, Kennzahlen, Datenschutz, Kosten und Tests](ACTIVITY.md)
 
 ## Optionaler Account-Sync
 
@@ -212,6 +213,8 @@ Die Detailansicht zeigt Anmeldearten, Freigaben, Semesterbestellungen und den sy
 Für die Übersicht und Kontodetails `supabase/admin-insights.sql` nach den Migrationen
 für Profile und Semesterbestellungen ausführen. Die Datenbankfunktionen erfordern ein
 angemeldetes Supabase-Admin-Konto. Diese Rolle verwaltet weiterhin auch den Close Circle.
+Danach `supabase/activity.sql` und `supabase/activity-reports.sql` in dieser Reihenfolge anwenden.
+Die Aktivierung ist in [ACTIVITY.md](ACTIVITY.md) separat beschrieben.
 
 Unter **Admin → Downloads → Downloadverlauf** können Admins nach Name, E-Mail,
 Titel oder Dateiname suchen. **Admin → Nutzer:innen → Konto → Downloadverlauf**

@@ -1,6 +1,7 @@
 "use client";
 
-import { ensureSession, restRequest, SupabaseRequestError } from "./supabaseClient";
+import type { Views, Parameters, Filters } from "./activity/reports";
+import { ensureSession, getStoredSession, restRequest, SupabaseRequestError } from "./supabaseClient";
 
 export const PEOPLE_PAGE_SIZE = 25;
 
@@ -24,6 +25,10 @@ export type AdminPerson = {
   supporter: boolean;
   createdAt: string;
   lastSignInAt: string | null;
+  lastActive?: string | null;
+  started?: number | null;
+  daysActive?: number | null;
+  testAccount?: boolean;
   emailConfirmedAt: string | null;
 };
 
@@ -64,21 +69,25 @@ export type AdminPeopleFilters = {
 
 type PeoplePage = { total: number; people: AdminPerson[] };
 
-async function readInsights<T>(path: string, params: Record<string, string | number | null>, signal: AbortSignal): Promise<T> {
+export class AdminAccessError extends Error {}
+
+async function readInsights<T>(path: string, params: Record<string, unknown>, signal: AbortSignal): Promise<T> {
   const session = await ensureSession();
-  if (!session) throw new Error("Melde dich mit einem ATLAS-Admin-Konto an, um Kontodaten zu sehen.");
+  if (!session) throw new AdminAccessError("Melde dich mit einem ATLAS-Admin-Konto an, um Kontodaten zu sehen.");
 
   try {
-    return await restRequest<T>(`rpc/${path}`, {
+    const data = await restRequest<T>(`rpc/${path}`, {
       method: "POST",
       body: JSON.stringify(params),
       cache: "no-store",
-      signal
+      signal: typeof AbortSignal.any === "function" ? AbortSignal.any([signal,AbortSignal.timeout(20000)]) : signal
     }, session.access_token);
+    if (session.user.id !== getStoredSession()?.user.id) throw new AdminAccessError("Das Konto wurde gewechselt.");
+    return data;
   } catch (error) {
-    if (signal.aborted) throw error;
+    if (signal.aborted || error instanceof AdminAccessError) throw error;
     if (error instanceof SupabaseRequestError && [401, 403].includes(error.status)) {
-      throw new Error("Diese Daten sind für ATLAS-Admin-Konten verfügbar.");
+      throw new AdminAccessError("Diese Daten sind für ATLAS-Admin-Konten verfügbar.");
     }
     throw new Error("Die Verwaltungsdaten konnten gerade nicht geladen werden.");
   }
@@ -88,8 +97,8 @@ export function readAdminOverview(signal: AbortSignal): Promise<AdminOverview> {
   return readInsights("atlas_admin_overview", {}, signal);
 }
 
-export function readAdminPeople(filters: AdminPeopleFilters, signal: AbortSignal): Promise<PeoplePage> {
-  return readInsights("atlas_admin_people", {
+export async function readAdminPeople(filters: AdminPeopleFilters, signal: AbortSignal, window?: Filters): Promise<PeoplePage> {
+  const args = {
     search_term: filters.query,
     role_filter: filters.role,
     year_filter: filters.year,
@@ -97,7 +106,16 @@ export function readAdminPeople(filters: AdminPeopleFilters, signal: AbortSignal
     confirmation_filter: filters.confirmation,
     sort_by: filters.sort,
     page_index: filters.page
-  }, signal);
+  };
+  if (window) {
+    try {
+      return await readInsights<PeoplePage>("atlas_activity_directory", { ...args, filters: window }, signal);
+    } catch (error) {
+      if (signal.aborted || error instanceof AdminAccessError || ["lastActive","daysActive","started"].includes(filters.sort)) throw error;
+      // Keep legacy account management available if reporting has not yet been installed.
+    }
+  }
+  return readInsights("atlas_admin_people", args, signal);
 }
 
 export function readAdminPerson(id: string, signal: AbortSignal): Promise<AdminPersonDetail | null> {
@@ -122,4 +140,12 @@ export function readDownloadHistory(personId: string | null, search: string, pag
   return readInsights<DownloadHistory>("atlas_download_history", {
     person_id: personId, search_term: search, page_index: page
   }, signal);
+}
+
+export function readActivity<K extends keyof Views>(view: K, params: Parameters, signal: AbortSignal) {
+  return readInsights<Views[K]>("atlas_admin_activity", { view_name: view, params }, signal);
+}
+
+export function setActivityTestAccount(id: string, enabled: boolean) {
+  return readInsights<void>("atlas_activity_test_account", { person_id: id, enabled }, new AbortController().signal);
 }

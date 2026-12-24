@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
 import { PreviewPanel, useProfilePreview } from "./admin/ProfilePreview";
 import { PersonalThanksEditor } from "./admin/PersonalThanksEditor";
@@ -10,14 +10,20 @@ import { AtlasDialog } from "./ui/AtlasDialog";
 import {
   PEOPLE_PAGE_SIZE,
   readAdminPeople,
+  setActivityTestAccount,
   readAdminPerson,
   type AdminPeopleFilters,
   type AdminPerson,
   type AdminPersonDetail
 } from "@/lib/adminInsights";
 import { loadAssessmentSummaries } from "@/lib/assessmentClient";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { setProfileAccess } from "@/lib/cloudProgress";
 import styles from "./admin/AdminConsole.module.css";
+import { ActivityWorkspace } from "./admin/activity/ActivityWorkspace";
+import { PersonActivity } from "./admin/activity/Profile";
+import type { Filters, OpenPerson } from "@/lib/activity/reports";
+import usage from "./admin/activity/Activity.module.css";
 
 const defaultFilters: AdminPeopleFilters = {
   query: "", role: "all", year: "all", circle: "all", confirmation: "all", sort: "activity", page: 0
@@ -34,9 +40,47 @@ const providerLabels: Record<string, string> = { email: "E-Mail", google: "Googl
 
 const profileFields = { freePlus: "atlas_plus_free", closeCircle: "close_circle", supporter: "atlas_supporter" } as const;
 type AccessField = keyof typeof profileFields;
-type Selection = { id: string; label: string; input: "keyboard" | "pointer" };
+type Selection = { activity?: boolean; id: string; label: string; input: "keyboard" | "pointer" };
 
 export function AdminProgressDashboard() {
+  const [owner, setOwner] = useState(() => getStoredSession()?.user.id);
+  useEffect(() => {
+    const sync = () => setOwner(getStoredSession()?.user.id);
+    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, sync);
+    window.addEventListener("storage", sync);
+    sync();
+    return () => {
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, []);
+  return <UserWorkspace key={owner || "signed-out"}/>;
+}
+
+function UserWorkspace() {
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const [windowFilters, setWindowFilters] = useState<Filters>({period:"week"});
+  const [revision, refresh] = useState(0);
+  const open = useCallback<OpenPerson>((person,input) => setSelected({
+    id:person.id, label:person.name, input, activity:true
+  }),[]);
+  const accountWindow:Filters = { period:windowFilters.period,start:windowFilters.start,end:windowFilters.end,includeStaff:true };
+  return <>
+    <ActivityWorkspace filters={windowFilters} update={setWindowFilters} onPerson={open} paused={!!selected}
+      revision={revision} directory={<Directory windowFilters={accountWindow} externalRevision={revision} setSelected={setSelected}/>}/>
+    {selected && (
+      <AtlasDialog className={styles.detailDialog} label={`Konto von ${selected.label}`} openingInput={selected.input} onDismiss={() => setSelected(null)}>
+        {(dismiss) => <PersonDetails selection={selected} onClose={dismiss} onMembershipChange={()=>refresh(n=>n+1)}
+          activityFilters={selected.activity ? windowFilters : accountWindow}/>}
+      </AtlasDialog>
+    )}
+  </>;
+}
+
+function Directory({windowFilters,externalRevision,setSelected}:{
+  windowFilters:Filters;externalRevision:number;setSelected:(v:Selection)=>void
+}) {
+  const filterKey=JSON.stringify(windowFilters);
   const [query, setQuery] = useState("");
   const [filters, setFilters] = useState(defaultFilters);
   const [people, setPeople] = useState<AdminPerson[]>([]);
@@ -44,7 +88,7 @@ export function AdminProgressDashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [revision, setRevision] = useState(0);
-  const [selected, setSelected] = useState<Selection | null>(null);
+
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -57,7 +101,7 @@ export function AdminProgressDashboard() {
     const pending = new AbortController();
     setLoading(true);
     setError("");
-    readAdminPeople(filters, pending.signal).then((result) => {
+    readAdminPeople(filters, pending.signal, JSON.parse(filterKey)).then((result) => {
       if (pending.signal.aborted) return;
       const lastPage = Math.max(0, Math.ceil(result.total / PEOPLE_PAGE_SIZE) - 1);
       if (filters.page > lastPage) {
@@ -73,15 +117,10 @@ export function AdminProgressDashboard() {
       setLoading(false);
     });
     return () => pending.abort();
-  }, [filters, revision]);
+  }, [filters, revision, filterKey, externalRevision]);
 
   function filter(key: keyof Omit<AdminPeopleFilters, "page" | "query">, value: string) {
     setFilters((current) => ({ ...current, [key]: value, query: query.trim(), page: 0 }));
-  }
-
-  function changeMembership(id: string, field: AccessField, enabled: boolean) {
-    setPeople((current) => current.map((row) => row.id === id ? { ...row, [field]: enabled } : row));
-    if (filters.circle !== "all") setRevision((value) => value + 1);
   }
 
   return (
@@ -99,8 +138,9 @@ export function AdminProgressDashboard() {
           <Filter label="Studienjahr" value={filters.year} onChange={(value) => filter("year", value)} options={[["all", "Alle Studienjahre"], ...years, ["unknown", "Ohne Angabe"]]} />
           <Filter label="E-Mail" value={filters.confirmation} onChange={(value) => filter("confirmation", value)} options={[["all", "Alle Konten"], ["yes", "Bestätigt"], ["no", "Offen"]]} />
           <Filter label="Status" value={filters.circle} onChange={(value) => filter("circle", value)} options={[["all", "Alle Konten"], ["supporter", "ATLAS Supporter*innen"], ["plus_free", "ATLAS+ kostenlos"], ["yes", "Im Close Circle"], ["no", "Ohne Close Circle"]]} />
-          <Filter label="Sortieren nach" value={filters.sort} onChange={(value) => filter("sort", value)} options={[["activity", "Letzte Anmeldung"], ["new", "Neuste Konten"], ["name", "Name"]]} />
+          <Filter label="Sortieren nach" value={filters.sort} onChange={(value) => filter("sort", value)} options={[["activity", "Letzte Anmeldung"], ["lastActive", "Letzte Aktivität"], ["daysActive", "Aktive Tage"], ["started", "Gestartete Übungen"], ["new", "Neuste Konten"], ["name", "Name"]]} />
         </div>
+        <p className={usage.note}>Der Zeitraum gilt für die Aktivitätswerte. Hier bleiben alle Konten einschliesslich Admin- und Testkonten auffindbar.</p>
       </section>
 
       {error && (
@@ -125,9 +165,15 @@ export function AdminProgressDashboard() {
                       <span aria-hidden="true" className={`${styles.avatar} study-year-color--${person.studyYear ?? "unknown"}`}>{initials(person)}</span>
                       <span><strong>{person.displayName || person.email || "Konto ohne Namen"}</strong>{person.displayName && <small>{person.email}</small>}</span>
                     </span>
-                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span>{person.freePlus && <span className={styles.plusLabel}>ATLAS+ kostenlos</span>}{person.supporter && <SupporterBadge />}</span>
+                    <span className={styles.rowMeta}><small>Konto</small><span>{person.role === "admin" ? "Admin" : person.studyYear ? `${person.studyYear}. Studienjahr` : "Studienjahr offen"}</span>{person.testAccount && <small>Testkonto</small>}{person.freePlus && <span className={styles.plusLabel}>ATLAS+ kostenlos</span>}{person.supporter && <SupporterBadge />}</span>
                     <span className={styles.rowMeta}><small>E-Mail</small><span className={person.emailConfirmedAt ? styles.confirmed : styles.pending}>{person.emailConfirmedAt ? "Bestätigt" : person.email ? "Offen" : "Ohne E-Mail"}</span></span>
-                    <span className={styles.rowMeta}><small>Letzte Anmeldung</small><span>{formatDate(person.lastSignInAt)}</span></span>
+                    <span className={styles.rowMeta}>
+                      {filters.sort==="daysActive" || filters.sort==="started" ? <>
+                        <small>{filters.sort==="started"?"Gestartete Übungen":"Aktive Tage"}</small>
+                        <span>{(filters.sort==="started"?person.started:person.daysActive)??"–"}</span></> :
+                        filters.sort==="lastActive" ? <><small>Letzte Aktivität</small><span>{formatDate(person.lastActive??null)}</span></> :
+                        <><small>Letzte Anmeldung</small><span>{formatDate(person.lastSignInAt)}</span></>}
+                    </span>
                     <AtlasIcon className={styles.personArrow} name="chevronRight" size={17} />
                   </button>
                 </li>
@@ -144,20 +190,17 @@ export function AdminProgressDashboard() {
         </section>
       )}
 
-      {selected && (
-        <AtlasDialog className={styles.detailDialog} label={`Konto von ${selected.label}`} openingInput={selected.input} onDismiss={() => setSelected(null)}>
-          {(dismiss) => <PersonDetails selection={selected} onClose={dismiss} onMembershipChange={changeMembership} />}
-        </AtlasDialog>
-      )}
     </div>
   );
 }
 
-function PersonDetails({ selection, onClose, onMembershipChange }: {
+function PersonDetails({ selection, onClose, onMembershipChange, activityFilters }: {
+  activityFilters: Filters;
   selection: Selection;
   onClose: (event?: { detail: number }) => void;
-  onMembershipChange: (id: string, field: AccessField, enabled: boolean) => void;
+  onMembershipChange: () => void;
 }) {
+  const [activity, setActivity] = useState(!!selection.activity);
   const preview = useProfilePreview(selection.id);
   const [person, setPerson] = useState<AdminPersonDetail | null>(null);
   const [titles, setTitles] = useState<ReadonlyMap<string, string>>(() => new Map());
@@ -196,7 +239,7 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
     try {
       await setProfileAccess(person.id, profileFields[field], enabled);
       setPerson({ ...person, [field]: enabled });
-      onMembershipChange(person.id, field, enabled);
+      onMembershipChange();
       if (field === "supporter") {
         setMessage(enabled ? "Supporter-Badge aktiviert." : "Supporter-Badge entfernt.");
       } else if (field === "freePlus") {
@@ -211,6 +254,18 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
     }
   }
 
+  async function changeTestAccount() {
+    if (!person || saving || preview.busy) return;
+    setSaving(true);
+    try {
+      await setActivityTestAccount(person.id,!person.testAccount);
+      setPerson({...person,testAccount:!person.testAccount});
+      setMessage(person.testAccount ? "Kennzeichnung entfernt." : "Als Testkonto markiert.");
+      onMembershipChange();
+    } catch { setMessage("Die Kennzeichnung konnte nicht gespeichert werden."); }
+    finally { setSaving(false); }
+  }
+
   if (preview.active) {
     return <PreviewPanel snapshot={preview.active} remaining={preview.remaining} onEnd={preview.end} />;
   }
@@ -221,12 +276,18 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
         <div><h2>{selection.label}</h2><p>{person?.email}</p></div>
         <button className={styles.closeDetail} type="button" onClick={onClose} aria-label="Kontodetails schliessen"><AtlasIcon name="x" size={20} /></button>
       </header>
+      <nav className={usage.profileNav} aria-label="Kontodetails">
+        <button type="button" aria-pressed={!activity} onClick={()=>setActivity(false)}>Konto</button>
+        <button type="button" aria-pressed={activity} onClick={()=>setActivity(true)}>Aktivität</button>
+      </nav>
       {error ? (
         <div className={styles.inlineNotice} role="alert">
           <span>{error}</span><button type="button" className="btn-secondary" onClick={() => setRevision((value) => value + 1)}>Erneut laden</button>
         </div>
       ) : !person ? (
         <p role="status" className={styles.emptyState}>Kontodetails werden geladen …</p>
+      ) : activity ? (
+        <PersonActivity id={person.id} filters={activityFilters} titles={titles}/>
       ) : (
         <div className={styles.detailSections}>
           {person.role === "student" && <div className={styles.previewLaunch}>
@@ -256,6 +317,9 @@ function PersonDetails({ selection, onClose, onMembershipChange }: {
           <section className={styles.detailSection} aria-labelledby="person-access">
             <h3 id="person-access">Zugang und Freigaben</h3>
             <div aria-busy={saving}>
+              {typeof person.testAccount === "boolean" && <AccessSwitch name="Testkonto"
+                description="In der Nutzungsstatistik standardmässig ausgeblendet. Die Zugriffsrechte bleiben gleich."
+                checked={person.testAccount} disabled={saving || preview.busy} onToggle={()=>void changeTestAccount()} />}
               <AccessSwitch name="ATLAS Supporter*in" description="Zeigt das blaue Herz im Profil und am Desktop. Die Zugriffsrechte bleiben gleich."
                 checked={person.supporter} disabled={saving || preview.busy} onToggle={() => void toggleMembership("supporter")} />
               <AccessSwitch name="ATLAS+ kostenlos" description="Gilt bis zum Widerruf. Altfragen brauchen eine separate Freigabe."

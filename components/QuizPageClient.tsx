@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
+import { findSavedRound } from "@/lib/progressSync";
 import { QuizEngine } from "./QuizEngine";
 import { PageState } from "./ui/PageState";
 import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessment } from "@/lib/altfragenAccess";
@@ -29,15 +30,20 @@ export function QuizPageClient({
   const [assessment, setAssessment] = useState<Assessment | null>(null);
   const [altfragenAccess, setAltfragenAccess] = useState(false);
   const [error, setError] = useState("");
+  const [missing, setMissing] = useState(false);
   const [loadVersion, setLoadVersion] = useState(0);
 
   useEffect(() => {
     let active = true;
     setAssessment(null);
     setError("");
-    void loadStudyAssessment(id)
-      .then((value) => {
+    setMissing(false);
+    void Promise.all([
+      loadStudyAssessment(id),
+      resume && quick !== "single" ? findSavedRound(id) : true
+    ]).then(([value,saved]) => {
         if (!active) return;
+        if (!saved) { setMissing(true); return; }
         setAssessment(value);
         if (value) rememberAssessmentLibrarySelectionFromAssessment(value);
       })
@@ -48,7 +54,7 @@ export function QuizPageClient({
     return () => {
       active = false;
     };
-  }, [id, loadVersion]);
+  }, [id, loadVersion, resume, quick]);
 
   useEffect(() => {
     if (isEkpSelfTest(id)) return;
@@ -68,6 +74,20 @@ export function QuizPageClient({
     setAltfragenAccess(await canAccessAltfragen().catch(() => false));
   }
 
+  if (missing) {
+    return <main className="shell page-state-shell">
+      <section className="card page-state-card">
+        <h1>Keine offene Runde gefunden</h1>
+        <p>Falls du auf einem anderen Gerät gelernt hast, prüfe dort den Speicherstand und versuche es nochmals.</p>
+        <button type="button" className="btn-secondary" onClick={()=>setLoadVersion(n=>n+1)}>Nochmals laden</button>
+        <button type="button" className="btn-primary" onClick={()=>{
+          const url=new URL(window.location.href);
+          url.searchParams.delete("resume");
+          window.location.replace(url);
+        }}>Neue Runde starten</button>
+      </section>
+    </main>;
+  }
   if (error) {
     return (
       <PageState

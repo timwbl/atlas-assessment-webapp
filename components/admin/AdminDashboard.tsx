@@ -54,13 +54,13 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (view: AdminView) =
         <div className={styles.sectionHeading}>
           <div>
             <h2 id="overview-people">Nutzer:innen</h2>
-            <p>Registrierungen und Aktivität im laufenden Betrieb</p>
+            <p>Konten, Anmeldungen und Synchronisierung</p>
           </div>
-          <button className="btn-secondary" onClick={() => onNavigate("users")} type="button">Konten öffnen <AtlasIcon name="chevronRight" size={15} /></button>
+          <button className="btn-secondary" onClick={() => onNavigate("users")} type="button">Nutzung und Konten <AtlasIcon name="chevronRight" size={15} /></button>
         </div>
         <dl className={styles.metrics}>
           <Metric label="Registrierte Konten" value={stats?.accounts} />
-          <Metric label="Aktiv in 7 Tagen" value={stats?.activeWeek} note="Anmeldung oder Lernfortschritt synchronisiert" />
+          <Metric label="Anmeldung oder Sync · 7 Tage" value={stats?.activeWeek} note="Inkl. automatischem Abgleich" />
           <Metric label="Neu in 7 Tagen" value={stats?.newWeek} />
           <Metric label="E-Mail offen" value={stats?.unconfirmed} />
         </dl>

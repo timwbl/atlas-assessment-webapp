@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
 import { AccessContent, useAccessPlan } from "./PlusAccess";
 import { SupportAtlas } from "./SupportAtlas";
+import { AdminShortcut } from "./AdminShortcut";
 import { brandVariant } from "@/lib/brandAssets";
 import { AtlasBrand, useBrandMember } from "./AtlasBrand";
 import { BrandContext } from "./BrandContext";
@@ -15,6 +16,7 @@ import { MobileNav } from "./MobileNav";
 import { ServiceWorkerRegistration } from "./ServiceWorkerRegistration";
 import { APP_VERSION } from "@/lib/appVersion";
 import { StudyPrompts } from "./study/StudyPrompts";
+import { ActivityBridge } from "./ActivityBridge";
 import { CloudProgressSync } from "./CloudProgressSync";
 import { AtlasIcon } from "./AtlasIcon";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT, type AssessmentRouteContext } from "@/lib/assessmentRouteContext";
@@ -25,10 +27,6 @@ const APP_REFRESH_KEY = `atlas:version-refresh:${APP_VERSION}`;
 
 const AccountMenu = dynamic(
   () => import("./AccountMenu").then((module) => module.AccountMenu),
-  { ssr: false }
-);
-const AdminShortcut = dynamic(
-  () => import("./AdminShortcut").then((module) => module.AdminShortcut),
   { ssr: false }
 );
 
@@ -125,6 +123,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     <BrandContext.Provider value={{ variant, plan, introActive: intro.active, entryRings: initialPage.current===pathname ? entryRings : undefined }}>
       <ServiceWorkerRegistration />
       <CloudProgressSync />
+      {process.env.NEXT_PUBLIC_ATLAS_ACTIVITY === "1" && <ActivityBridge path={pathname} />}
       <a className="atlas-skip-link" href="#top" onClick={skipToContent}>Zum Inhalt springen</a>
       {!isQuiz && (
         <>
@@ -140,7 +139,8 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
       )}
       <div className="atlas-account-chrome">
         <AtlasBrand variant={variant} />
-        {!isQuiz && pathname !== "/abo" && <SupportAtlas />}
+        {!isQuiz && pathname !== "/abo" && <SupportAtlas showTrigger={member?.role === "student"} />}
+        {!isQuiz && <AdminShortcut admin={member?.role === "admin"} />}
         <AccountMenu />
       </div>
       {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
@@ -154,7 +154,6 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
           <span>© Tim Weibel</span>
         </footer>
       )}
-      {!isQuiz && <AdminShortcut />}
     </BrandContext.Provider>
   );
 }

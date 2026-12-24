@@ -29,6 +29,17 @@ export default function PrivacyPage() {
         ]
       },
       {
+        id: "aktivitaet", title: "Wer deine Lernaktivität sehen kann",
+        body: [
+          "Wenn du ATLAS angemeldet nutzt, erfasst ATLAS die Nutzung für alle Konten. Damit erkennt der Betreiber, wann besonders viele Personen gleichzeitig lernen, welche Angebote genutzt werden und wo Übungen offen bleiben. Die Auswertung dient der Kapazitätsplanung, der Verbesserung der Lernangebote und dem Support. Sie hat keinen Einfluss auf Noten, Prüfungszulassung oder Zugangsrechte.",
+          "Berechtigte Administratoren können deinen Namen, dein Studienjahr, den aktuellen Lernbereich und die zuletzt bestätigte Aktivität in einer Live-Ansicht sehen. Sie können auch deinen Verlauf nach Tagen aufrufen. ATLAS protokolliert solche Zugriffe mit Zeitpunkt, Admin-Konto und Ansicht sowie bei einem Einzelaufruf mit dem aufgerufenen Konto. Andere Lernende erhalten keinen Zugriff.",
+          "Dazu speichert ATLAS bei Supabase deine Kontokennung, eine zufällige Kennung pro geöffneter Seite, Zeitintervalle und Lernereignisse. Bei Übungen kommen Rundenkennung, Katalog, Studienjahr, Semester, Block, Prüfung und Modus hinzu, soweit zuordenbar. Beginn, Neustart, Fortsetzung und Abgabe werden getrennt erfasst. Eine offene Übung bleibt offen. Auch bereits gespeicherte Versuche können mit Start und Abgabe im Profil erscheinen.",
+          "Die Anmeldung allein zählt nicht als Lernaktivität. Nach einer Interaktion oder einem Übungsstart sendet die sichtbare Seite in der Regel alle 30 Sekunden ein kurzes Lebenszeichen. Beim Ausblenden endet die Anzeige möglichst sofort. Ohne weitere Interaktion endet sie nach spätestens fünf Minuten, bei fehlender Verbindung normalerweise nach 75 Sekunden. Lernzeit und Sitzungsende sind Schätzungen. Für diese Auswertung speichert ATLAS keine Tasten, Mausbewegungen, Antwortinhalte oder Notizen und setzt keine externen Trackingdienste ein.",
+          "Die persönlichen Aktivitätsdaten und Zugriffsprotokolle sind auf 30 Tage begrenzt. Ein Bereinigungslauf entfernt abgelaufene Einträge alle 15 Minuten. Bei einer Kontolöschung werden sie direkt entfernt. Noch nicht übermittelte Lernereignisse können lokal zwischengespeichert werden. Nach 24 Stunden werden sie nicht mehr berücksichtigt und beim nächsten Start bereinigt. Dein separat gespeicherter Lernfortschritt bleibt davon unberührt."
+        ],
+        links: [["Auskunft und Widerspruch", "#rechte"]]
+      },
+      {
         id: "geraet", title: "Was auf deinem Gerät bleibt",
         body: [
           "ATLAS nutzt Cookies, Browser- und Sitzungsspeicher sowie Zwischenspeicher für Anmeldung, Zugriffskontrolle, Einstellungen, Lernstand und schnelleres Laden. «Eingeloggt bleiben» hält die Anmeldung auch nach dem Schliessen des Browsers aufrecht. ATLAS setzt keine eigenen Werbetracker ein.",
