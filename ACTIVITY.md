@@ -50,7 +50,7 @@ Vor dem Messbeginn müssen die [Datenschutzerklärung](app/datenschutz/page.tsx)
 1. In der Zielumgebung die bestehende Version und ein geeignetes Backup prüfen. Voraussetzung sind PostgreSQL ab 14 mit Multiranges, Supabase Auth, `pg_cron` sowie die bestehenden Migrationen `schema.sql`, `profile-membership.sql`, `semester-billing.sql`, `plus-grants.sql` und `admin-insights.sql`. Vorhandene Tabellen bleiben bestehen. Die Testdaten aus `scripts/activity` gehören ausschliesslich in die isolierte lokale Testumgebung.
 2. Zuerst [activity.sql](supabase/activity.sql), dann [activity-reports.sql](supabase/activity-reports.sql) mit der Migrationsrolle ausführen. Beide Dateien verwenden Transaktionen. Die erste Installation setzt `started_at` auf `null`. Wiederholungen setzen eine bestehende Konfiguration nicht zurück. Die zweite Migration kapselt die bisherige `atlas_admin_person`-Funktion mit der Zugriffsprotokollierung. Bei künftigen Änderungen an `admin-insights.sql` auch die gekapselte Projektion und zuletzt die öffentliche Funktion in `activity-reports.sql` berücksichtigen.
 3. Den Auftrag `atlas-activity-retention` und seine Ausführung kontrollieren. Die lokale Datenbank prüft die Löschfunktion selbst, der Zeitplan muss auf dem Zielsystem laufen. [Supabase Cron](https://supabase.com/docs/guides/cron).
-4. Die veröffentlichte Version gemäss [VERSIONING.md](VERSIONING.md) setzen. Die Anwendung mit `NEXT_PUBLIC_ATLAS_ACTIVITY=1` bauen und die aktualisierten Rechtstexte bereitstellen. Das ist ein öffentlicher Build-Schalter ohne Geheimnis. Die Steuerung der Erfassung liegt zusätzlich in der Datenbank. Mit einem Testkonto den Zugriffsschutz und die neue Navigation prüfen.
+4. Die veröffentlichte Version gemäss [VERSIONING.md](VERSIONING.md) setzen. Die Anwendung mit `NEXT_PUBLIC_ATLAS_ACTIVITY=1` bauen und die aktualisierten Rechtstexte bereitstellen. Für Produktionsbuilds setzt [netlify.toml](netlify.toml) diesen öffentlichen Schalter. Lokale Builds und Vorschauen bleiben standardmässig ausgeschaltet. Die Steuerung der Erfassung liegt zusätzlich in der Datenbank. Mit einem Testkonto den Zugriffsschutz und die neue Navigation prüfen.
 5. Erst nach Freigabe der Erfassung den Messbeginn in der Zielumgebung setzen. Danach mit einem gekennzeichneten Testkonto Start, Fortsetzung, Abgabe, Abmeldung und Rollenprüfung kontrollieren. Für diese Stichprobe im Filter die Testkonten einblenden.
 
 ```sql
@@ -76,7 +76,7 @@ set started_at = null, deployment = gen_random_uuid()
 where singleton;
 ```
 
-Beim Notstopp lehnt die Datenbank weitere Meldungen ab. Das Dashboard zeigt keine Aktivitätswerte mehr. In der nächsten App-Version zusätzlich `NEXT_PUBLIC_ATLAS_ACTIVITY=0` setzen. Eine spätere Aktivierung eröffnet einen neuen Messzeitraum. Die Nutzerverwaltung und der Lernfortschritt bleiben unabhängig nutzbar. Änderungen an den Zeitgrenzen in `atlas_activity.policy` in Sekunden vornehmen und die Angaben im Datenschutztext nachführen.
+Beim Notstopp lehnt die Datenbank weitere Meldungen ab. Das Dashboard zeigt keine Aktivitätswerte mehr. In der nächsten App-Version zusätzlich in `netlify.toml` den Produktionsschalter `NEXT_PUBLIC_ATLAS_ACTIVITY` auf `0` setzen. Eine spätere Aktivierung eröffnet einen neuen Messzeitraum. Die Nutzerverwaltung und der Lernfortschritt bleiben unabhängig nutzbar. Änderungen an den Zeitgrenzen in `atlas_activity.policy` in Sekunden vornehmen und die Angaben im Datenschutztext nachführen.
 
 ## Aufwand und Kapazität
 
