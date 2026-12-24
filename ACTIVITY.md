@@ -1,6 +1,6 @@
 # ATLAS · Aktivität und Nutzerverwaltung
 
-Die lokale Version startet mit ausgeschalteter Aktivitätsmessung. Weder das Installieren der Migrationen noch das Anmelden mit einem Admin-Konto aktiviert die Erfassung. Für die Veröffentlichung und den Messbeginn steht die Freigabe noch aus.
+Seit Version 6.0.0 enthält ATLAS eine Aktivitätsübersicht für die Administration. Bei einer Neuinstallation ist die Messung zunächst ausgeschaltet. Der tatsächliche Beginn steht im Dashboard unter «Messung und Datenstand». Die Messung setzt eine freigegebene App-Version und die Aktivierung in der Datenbank voraus.
 
 ## Orientierung
 
@@ -80,7 +80,7 @@ Beim Notstopp lehnt die Datenbank weitere Meldungen ab. Das Dashboard zeigt kein
 
 ## Aufwand und Kapazität
 
-Die Erfassung nutzt die bestehende Supabase-Datenbank. Es gibt keinen zusätzlichen Analysedienst, keine Abrechnung pro Sitzungsereignis und keine eigene Serverfunktion pro Heartbeat. Die Mehrkosten können bei **0 CHF pro Monat** liegen, solange Datenbank, Datenübertragung und Rechenleistung im bestehenden Tarif Platz haben. Die aktuelle Auslastung des Produktivprojekts wurde nicht ausgelesen.
+Die Erfassung nutzt die bestehende Supabase-Datenbank. Es gibt keinen zusätzlichen Analysedienst, keine Abrechnung pro Sitzungsereignis und keine eigene Serverfunktion pro Heartbeat. Die Mehrkosten können bei **0 CHF pro Monat** liegen, solange Datenbank, Datenübertragung und Rechenleistung im bestehenden Tarif Platz haben. Massgebend sind die aktuelle Auslastung des Projekts und der gebuchte Tarif.
 
 | Synthetischer Testlauf | 320 Konten | 1’920 Konten |
 | --- | ---: | ---: |
