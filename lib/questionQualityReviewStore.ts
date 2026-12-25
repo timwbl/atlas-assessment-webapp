@@ -77,7 +77,7 @@ export function initialEditorSelection(
   items: Assessment[],
   target: ReturnType<typeof consumeAdminQuestionTarget>
 ) {
-  const assessment = items.find(item => item.id === target?.assessmentId) ?? items[0] ?? null;
+  const assessment = target ? items.find(item => item.id === target.assessmentId && item.questions.some(q=>q.id===target.questionId)) ?? null : items[0] ?? null;
   const questionId = target && assessment && target.assessmentId === assessment.id
     ? target.questionId : "";
   return { assessment, questionId };

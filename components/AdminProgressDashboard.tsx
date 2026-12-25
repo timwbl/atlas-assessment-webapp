@@ -20,6 +20,7 @@ import { loadAssessmentSummaries } from "@/lib/assessmentClient";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { setProfileAccess } from "@/lib/cloudProgress";
 import styles from "./admin/AdminConsole.module.css";
+import {memory,remember} from "./admin/editorial/client";
 import { ActivityWorkspace } from "./admin/activity/ActivityWorkspace";
 import { PersonActivity } from "./admin/activity/Profile";
 import type { Filters, OpenPerson } from "@/lib/activity/reports";
@@ -58,8 +59,10 @@ export function AdminProgressDashboard() {
 }
 
 function UserWorkspace() {
-  const [selected, setSelected] = useState<Selection | null>(null);
-  const [windowFilters, setWindowFilters] = useState<Filters>({period:"week"});
+  const [selected, setSelected] = useState<Selection | null>(()=>{const id=memory("person","");return id?{id,label:"Konto",input:"keyboard"}:null});
+  useEffect(()=>remember("person",""),[]);
+  const [windowFilters, setWindowFilters] = useState<Filters>(()=>memory("activity",{period:"week"} as Filters));
+  useEffect(()=>remember("activity",windowFilters),[windowFilters]);
   const [revision, refresh] = useState(0);
   const open = useCallback<OpenPerson>((person,input) => setSelected({
     id:person.id, label:person.name, input, activity:true
@@ -234,6 +237,8 @@ function PersonDetails({ selection, onClose, onMembershipChange, activityFilters
   async function toggleMembership(field: AccessField) {
     if (!person || saving || preview.busy || typeof person[field] !== "boolean") return;
     const enabled = !person[field];
+    const effect=field==="closeCircle"?"Kostenloser Zugang und Zutritt während Wartungsarbeiten":field==="freePlus"?"Kostenloser ATLAS+ Zugang bis zum Widerruf":"Supporter-Herz am Konto";
+    if(!confirm((person.displayName||person.email)+" · "+effect+" "+(enabled?"aktivieren":"entfernen")+"? Bezahlte Semester und persönliche Altfragen-Freigabe bleiben unverändert."))return;
     setSaving(true);
     setMessage("");
     try {
@@ -316,6 +321,8 @@ function PersonDetails({ selection, onClose, onMembershipChange, activityFilters
 
           <section className={styles.detailSection} aria-labelledby="person-access">
             <h3 id="person-access">Zugang und Freigaben</h3>
+            <p className={styles.detailStatus}>{person.role==="admin"?"Administration mit Altfragenzugriff.":person.altfragenStatus==="approved"?"Geschützte Altfragen sind persönlich freigegeben.":"Geschützte Altfragen brauchen eine persönliche Freigabe."} Der EKP-Selbsttest bleibt mit Konto verfügbar.</p>
+            <p className={styles.detailStatus}>{person.closeCircle?"Close Circle gewährt kostenlosen Zugang und Zutritt während der Wartung.":person.freePlus?"ATLAS+ ist für dieses Konto kostenlos.":"Semesterzugang gemäss bezahlten Bestellungen."} Supporter- und Teststatus ändern keine Zugriffsrechte.</p>
             <div aria-busy={saving}>
               {typeof person.testAccount === "boolean" && <AccessSwitch name="Testkonto"
                 description="In der Nutzungsstatistik standardmässig ausgeblendet. Die Zugriffsrechte bleiben gleich."

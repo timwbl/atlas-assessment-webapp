@@ -1,3 +1,4 @@
+import {historical,sourceHeader} from "./editorial/storage";
 import { NextResponse } from "next/server";
 import { renderAssessmentPdf, renderAssessmentReviewPdf } from "./assessmentPdf";
 import { canExportAssessment, authenticateRequest } from "./serverAuth";
@@ -18,7 +19,8 @@ export async function handleAssessmentPdfExport(request: Request, id: string, ki
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const assessment = await loadExportAssessment(id, auth.profile.role === "admin");
+  const loaded=await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
+  const assessment=loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }
@@ -52,7 +54,8 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const assessment = await loadExportAssessment(id, auth.profile.role === "admin");
+  const loaded=await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
+  const assessment=loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }
@@ -98,8 +101,8 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
   }
 }
 
-function loadExportAssessment(id: string, includeDraft: boolean) {
-  if (examPool(id)) return loadExamPool(id);
+function loadExportAssessment(id: string, includeDraft: boolean,headers:Headers) {
+  if (examPool(id)) return loadExamPool(id,sourceHeader(headers));
   if (ekpCatalog(id)) return loadEkpAssessment(id, includeDraft);
   return (mc1Catalog(id) || isYearOneCatalog(id)) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
 }

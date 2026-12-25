@@ -2,6 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // Netlify's production context sets this non-secret build switch. Compile it
+  // into the server handlers and the middleware together, including rollbacks.
+  env: { ATLAS_EDITORIAL: process.env.ATLAS_EDITORIAL === "1" ? "1" : "0" },
   async headers() {
     return [
       {

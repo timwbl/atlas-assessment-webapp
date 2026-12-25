@@ -5,6 +5,9 @@ const ts = require("typescript");
 
 const root = path.resolve(__dirname, "..");
 const modules = new Map();
+const editorial = process.env.ATLAS_EDITORIAL === "1";
+let withAdminSession = false;
+if (editorial) process.env.ADMIN_SESSION_SECRET = require("node:crypto").randomUUID();
 let stored = null;
 const ekpStorage = new Map();
 const selfTestReads = { full:0, unchanged:0 };
@@ -39,8 +42,13 @@ function load(file) {
   modules.set(filename, module);
   const localRequire = (name) => {
     if (name === "server-only") return {};
+    if (name === "next/headers") return {cookies:async()=>({get:key=>
+      withAdminSession && key==="atlas-admin-session" ? {value:load("lib/adminSession.ts").createAdminSessionToken()} : undefined
+    })};
     if (name === "@netlify/blobs") return {
-      getStore: ({ name }) => name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
+      getStore: ({ name }) => name === "atlas-editorial" ? {
+        getWithMetadata: async (key,opts) => { assert.equal(key,"active");assert.equal(opts.type,"json");return null; }
+      } : name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
         get: async (key) => key === "hs2026-mc1" ? stored : ekpStorage.get(key) ?? null,
         getWithMetadata: async (key, options) => {
           assert.equal(options.type, "text");
@@ -88,12 +96,12 @@ async function main() {
   assert.equal(Object.keys(previous.questionStats).length,20);
   const { initialEditorSelection } = load("lib/questionQualityReviewStore.ts");
   const target = { assessmentId: "private", questionId: "q42" };
-  const items = [{ id: "other" }, { id: "private" }];
+  const items = [{ id: "other",questions:[] }, { id: "private",questions:[{id:"q42"}] }];
   assert.deepEqual(initialEditorSelection([], null), { assessment: null, questionId: "" });
   assert.deepEqual(initialEditorSelection([], target), { assessment: null, questionId: "" });
   assert.deepEqual(initialEditorSelection(items, null), { assessment: items[0], questionId: "" });
   assert.deepEqual(initialEditorSelection(items, target), { assessment: items[1], questionId: "q42" });
-  assert.deepEqual(initialEditorSelection(items.slice(0,1), target), { assessment: items[0], questionId: "" });
+  assert.deepEqual(initialEditorSelection(items.slice(0,1), target), { assessment: null, questionId: "" });
   process.env.NEXT_PUBLIC_SUPABASE_URL = "https://auth.fixture.invalid";
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY = "fixture-anon-key";
   global.fetch = async (input, options) => {
@@ -309,6 +317,10 @@ async function main() {
   assert.equal((await detail.GET(request(), params)).status, 401);
   assert.equal((await detail.GET(request("pending"), params)).status, 403);
   assert.equal((await list.POST(request("approved", catalogs))).status, 403);
+  if (editorial) {
+    assert.equal((await list.POST(request("admin", catalogs))).status,401);
+    withAdminSession=true;
+  }
   assert.equal((await list.POST(request("admin", catalogs.slice(1)))).status, 400);
   const count = await (await list.POST(request("admin", catalogs))).json();
   assert.deepEqual(count, { catalogCount: 6, questionCount: 185 });
@@ -347,8 +359,16 @@ async function main() {
   const change = { ...inbox.reports[0], resolved: true };
   assert.equal((await reportApi.PATCH(request("approved", change))).status, 403);
   assert.equal((await reportApi.PATCH(request("admin", { ...change, updatedAt: "old" }))).status, 409);
-  assert.equal((await reportApi.PATCH(request("admin", change))).status, 200);
-  assert.equal((await (await reportApi.GET(request("admin"))).json()).reports[0].resolved, true);
+  if (editorial) {
+    assert.equal((await reportApi.PATCH(request("admin", change))).status, 409);
+    assert.equal((await (await reportApi.GET(request("admin"))).json()).reports[0].resolved, false);
+    withAdminSession=false;
+    assert.equal((await reportApi.GET(request("admin"))).status,401);
+    withAdminSession=true;
+  } else {
+    assert.equal((await reportApi.PATCH(request("admin", change))).status, 200);
+    assert.equal((await (await reportApi.GET(request("admin"))).json()).reports[0].resolved, true);
+  }
   const { examPoolId, examPool, catalogMatchesExam, ROUND_SIZE } = load("lib/altfragenCatalog.ts");
   const { fisherYatesShuffle, createSessionQuestions, restoreSessionQuestions } = load("lib/sessionQuestions.ts");
   const { questionState, optionKey, buildResultRows, toStoredQuestionResult, toggleStatement,

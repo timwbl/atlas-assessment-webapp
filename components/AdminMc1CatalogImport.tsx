@@ -11,7 +11,7 @@ export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => 
   const [error, setError] = useState("");
 
   async function upload() {
-    if (!file) return;
+    if (!file||!confirm("Geschützten Erstimport aus "+file.name+" prüfen und gemäss Freigabestatus der Datei speichern? Bereits aktive Kataloge im Prüffall bearbeiten.")) return;
     setMessage("");
     setError("");
     setSaving(true);
@@ -44,7 +44,7 @@ export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => 
   return (
     <section className="card admin-panel mb-4" aria-label="Altfragen importieren">
       <h2>Altfragen importieren</h2>
-      <p>Die gemeinsame Ausgabe für das 1. Studienjahr und MC1 im 3. Fachsemester wird vor dem Speichern auf vollständige Einzelbegründungen geprüft. Eine EKP-Datei ersetzt den bisherigen Stand des Katalogs. Aktive Selbsttestfragen erscheinen unter «Übungen» für alle angemeldeten Konten. Altprüfungsfragen und MC1 bleiben freigabepflichtig.</p>
+      <p>Die gemeinsame Ausgabe für das 1. Studienjahr und MC1 im 3. Fachsemester wird vor dem Speichern auf vollständige Einzelbegründungen geprüft. Bestehende EKP-Fassungen über den Prüffall aktualisieren. Aktive Selbsttestfragen erscheinen unter «Übungen» für alle angemeldeten Konten. Altprüfungsfragen und MC1 bleiben freigabepflichtig.</p>
       <div className="mt-3 flex flex-wrap items-end gap-3">
         <label>
           <span className="eyebrow">Katalogdatei</span>

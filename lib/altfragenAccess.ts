@@ -131,17 +131,6 @@ export async function loadAdminAltfragenRequests(): Promise<AltfragenAccessReque
   return rows.map(fromRow);
 }
 
-export async function setAltfragenRequestStatus(id: string, status: AltfragenRequestStatus): Promise<void> {
-  const profile = await getCurrentProfile();
-  if (profile?.role !== "admin") throw new Error("Nur Admins können Altfragen-Anfragen moderieren.");
-
-  await restRequest(`altfragen_access_requests?id=eq.${encodeURIComponent(id)}`, {
-    method: "PATCH",
-    body: JSON.stringify({ status, updated_at: new Date().toISOString() })
-  });
-  notifyAltfragenAccessChanged();
-}
-
 function notifyAltfragenAccessChanged(): void {
   if (typeof window === "undefined") return;
   window.dispatchEvent(new Event(ALTFRAGEN_ACCESS_CHANGED_EVENT));

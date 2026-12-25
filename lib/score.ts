@@ -164,6 +164,7 @@ export function stableAnswer(question: AssessmentQuestion, answer: UserAnswer): 
 export function toStoredQuestionResult(row: QuizResultRow): StoredQuestionResult {
   return {
     questionId: row.question.id,
+    contentVersion: row.question.contentVersion, sourceAssessmentId: row.question.sourceAssessmentId, sourceQuestionId: row.question.sourceQuestionId,
     answer: stableAnswer(row.question, row.answer),
     optionOrder: row.question.options.map(stableOptionId),
     status: row.status,

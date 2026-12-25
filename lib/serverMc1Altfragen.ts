@@ -1,4 +1,5 @@
 import "server-only";
+import {serve,fixture,store as privateStore} from "./editorial/storage";
 import { createHash } from "node:crypto";
 import block1 from "../archive/assessments/Altfragen_Block_1_ATLAS_Assessment.json";
 import block2 from "../archive/assessments/Altfragen_Block_2_ATLAS_Assessment.json";
@@ -122,6 +123,7 @@ async function originalMc1() {
   return data===null ? [] : validateMc1Catalogs(data);
 }
 async function readEdition() {
+  if(fixture())return null;
   return await store().get(EDITION_KEY,{type:"json"}) as Edition|null;
 }
 
@@ -135,12 +137,22 @@ export async function saveEdition(raw:unknown) {
     imported:result.modified};
 }
 
-export async function loadMc1Catalogs(edition=readEdition()): Promise<Assessment[]> {
+export async function loadMc1Catalogs(edition=readEdition(),raw=false): Promise<Assessment[]> {
+  const items=await baseMc1(edition);
+  return raw?items:serve(items);
+}
+async function baseMc1(edition:ReturnType<typeof readEdition>){
+  if(fixture()) return await privateStore().get("mc1",{type:"json"}) as Assessment[]||[];
   const [base,extra]=await Promise.all([originalMc1(),edition]);
   return groupMc1Catalogs(base,extra?.digest===mc1Digest(base) ? extra.mc1 : undefined);
 }
 
-export async function loadYearOneCatalogs(edition=readEdition()): Promise<Assessment[]> {
+export async function loadYearOneCatalogs(edition=readEdition(),raw=false): Promise<Assessment[]> {
+  const items=await baseYearOne(edition);
+  return raw?items:serve(items);
+}
+async function baseYearOne(edition:ReturnType<typeof readEdition>){
+  if(fixture()) return await privateStore().get("year1",{type:"json"}) as Assessment[]||[];
   const saved=await edition;
   if(saved) return saved.firstYear;
   // Bundle the historical fallback server-side. A deployed function need not

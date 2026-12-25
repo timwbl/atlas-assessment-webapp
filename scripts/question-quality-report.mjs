@@ -1,8 +1,18 @@
+// No second copy of the quality heuristics. Same normalized input as the admin server.
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
-
-const assessmentDirectory = path.resolve(process.cwd(), "public/assessments");
-const files = (await readdir(assessmentDirectory)).filter((file) => file.endsWith(".json")).sort();
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+require("./editorial/load.cjs");
+const { validateAssessment, explanationErrors } = require("../lib/assessmentValidator");
+const { analyzeAssessmentQuality, QUESTION_QUALITY_FLAGS } = require("../lib/questionQuality");
+const { study, ruleVersion } = require("../lib/editorial/model");
+const folder = path.resolve("public/assessments");
+const findings = [],
+  errors = [],
+  inactive = [],
+  blocks = {},
+  counts = Object.fromEntries(QUESTION_QUALITY_FLAGS.map((k) => [k, 0]));
 const totals = {
   files: 0,
   questions: 0,
@@ -11,100 +21,72 @@ const totals = {
   allFalse: 0,
   missingExplanation: 0,
   recallHeavy: 0,
-  nameRecall: 0
+  nameRecall: 0,
+  releaseIssues: 0,
+  open: 0,
 };
-const blocks = new Map();
-const findings = [];
-
-for (const file of files) {
-  let assessment;
+for (const file of (await readdir(folder)).filter((f) => f.endsWith(".json")).sort()) {
   try {
-    assessment = JSON.parse(await readFile(path.join(assessmentDirectory, file), "utf8"));
-  } catch (error) {
-    findings.push({ file, question: "-", flags: [`invalid_json: ${error.message}`] });
-    continue;
-  }
-  totals.files += 1;
-  const block = normalizeBlock(assessment.block || file) || "unmapped";
-  const blockStats = blocks.get(block) || { questions: 0, kprim: 0, allTrue: 0, allFalse: 0, recallHeavy: 0 };
-
-  for (const [index, question] of (assessment.questions || []).entries()) {
-    totals.questions += 1;
-    blockStats.questions += 1;
-    const flags = [];
-    if (question.type === "KPRIM") {
-      totals.kprim += 1;
-      blockStats.kprim += 1;
-      const correct = (question.options || []).filter((option) => option.correct === true).length;
-      if (correct === 4) {
-        totals.allTrue += 1;
-        blockStats.allTrue += 1;
-        flags.push("all_true_kprim");
+    const parsed = validateAssessment(JSON.parse(await readFile(path.join(folder, file), "utf8")));
+    if (!parsed.ok) {
+      errors.push({ file, errors: parsed.errors });
+      continue;
+    }
+    const a = parsed.value;
+    if (!a.active) {
+      inactive.push(file);
+      continue;
+    }
+    totals.files++;
+    totals.releaseIssues += explanationErrors(a).length;
+    const block = study(a).scope;
+    const stats = (blocks[block] ??= {
+      questions: 0,
+      kprim: 0,
+      allTrue: 0,
+      allFalse: 0,
+      recallHeavy: 0,
+      open: 0,
+    });
+    for (const row of analyzeAssessmentQuality(a).questions) {
+      stats.questions++;
+      totals.questions++;
+      const flags = row.activeFlags;
+      if (row.questionType === "KPRIM") {
+        stats.kprim++;
+        totals.kprim++;
       }
-      if (correct === 0) {
-        totals.allFalse += 1;
-        blockStats.allFalse += 1;
-        flags.push("all_false_kprim");
+      for (const flag of row.flags) counts[flag]++;
+      for (const [k, flag] of Object.entries({
+        allTrue: "all_true_kprim",
+        allFalse: "all_false_kprim",
+        recallHeavy: "too_recall_heavy",
+        nameRecall: "name_recall",
+        missingExplanation: "missing_explanation",
+      })) {
+        if (row.flags.includes(flag)) {
+          totals[k]++;
+          if (k in stats) stats[k]++;
+        }
       }
+      if (flags.length || ["needs_review", "draft"].includes(row.reviewStatus)) {
+        totals.open++;
+        stats.open++;
+      }
+      if (flags.length) findings.push({ file, block, set: a.id, question: row.questionId, flags });
     }
-    if (!String(question.explanation || "").trim() && !question.structuredExplanation) {
-      totals.missingExplanation += 1;
-      flags.push("missing_explanation");
-    }
-    if (isRecallHeavy(question.stem || "")) {
-      totals.recallHeavy += 1;
-      blockStats.recallHeavy += 1;
-      flags.push("too_recall_heavy");
-    }
-    if ((block === "block5" || block === "block6") && isNameRecall(question.stem || "")) {
-      totals.nameRecall += 1;
-      flags.push("name_recall");
-    }
-    if (flags.length) {
-      findings.push({
-        file,
-        block,
-        question: question.id || `q${index + 1}`,
-        flags
-      });
-    }
+  } catch (e) {
+    errors.push({ file, errors: [e.message] });
   }
-  blocks.set(block, blockStats);
 }
-
-console.log("\nATLAS Question Quality Report\n");
-console.table(totals);
-console.log("\nBlocks");
-console.table([...blocks.entries()].map(([block, values]) => ({ block, ...values })));
-console.log(`\nReview findings: ${findings.length}`);
-console.log("Use the Admin area → Fragenqualität for filtering, review status and direct editing.");
-
-if (process.argv.includes("--json")) {
-  console.log(JSON.stringify({ totals, blocks: Object.fromEntries(blocks), findings }, null, 2));
+if (process.argv.includes("--json"))
+  console.log(JSON.stringify({ ruleVersion, totals, blocks, counts, findings, errors, inactive }, null, 2));
+else {
+  console.log("ATLAS · Übungsdateien ohne Serverentscheidungen · " + ruleVersion);
+  console.table(totals);
+  console.table(blocks);
+  console.table(counts);
+  console.log(errors.length + " fehlerhafte und " + inactive.length + " deaktivierte Dateien.");
+  if (errors.length) console.error(errors);
 }
-
-function normalizeBlock(value) {
-  const match = String(value).toLowerCase().match(/block[\s_-]*([1-9])/);
-  return match ? `block${match[1]}` : null;
-}
-
-function isRecallHeavy(stem) {
-  const value = normalize(stem);
-  return /^(wer|was|welches?|welche|wie heisst|wie lautet|wo befindet|wann)\b/.test(value)
-    && !/\b(warum|folge|konsequenz|am ehesten|patient|fall|mechanismus|interpret)\b/.test(value);
-}
-
-function isNameRecall(stem) {
-  return /\bwer (?:war|entwickelte|prägte|sagte|beschrieb|formulierte)\b/i.test(stem)
-    || /\bwelche[rs]? (?:autor|forscher|philosoph|person)\b/i.test(stem);
-}
-
-function normalize(value) {
-  return String(value)
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
+if (errors.length) process.exitCode = 1;

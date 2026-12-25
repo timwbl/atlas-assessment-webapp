@@ -3,7 +3,7 @@ import { getStore } from "@netlify/blobs";
 import { dailyTrainingScope, isAltfragenValue, isThreeDContent } from "./studyProgram";
 import type { Assessment } from "./types";
 
-type Grant = {id:string; kind:"practice"|"short"; target:string; refs:[string,string][]; finished:boolean; attempt:string};
+type Grant = {versions?:Record<string,string>;id:string; kind:"practice"|"short"; target:string; refs:[string,string][]; finished:boolean; attempt:string};
 type Day = {day:string; grants:Grant[]};
 const calendar = new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Zurich",year:"numeric",month:"2-digit",day:"2-digit"});
 export const localDay = (now = Date.now()) => calendar.format(now);
@@ -49,7 +49,8 @@ export function grantDay(day: Day, bank: Assessment[], kind: Grant["kind"], targ
     refs.length = 5;
   }
   if (!refs.length) throw new DailyError("Keine passende Übung gefunden.",404);
-  return {day:day.day,grants:[...day.grants,{id:"atlas_day_"+randomUUID(),kind,target,attempt,refs,finished:false}]};
+  const versions=Object.fromEntries(bank.filter(a=>a.contentVersion&&refs.some(([id])=>id===a.id)).map(a=>[a.id,a.contentVersion!]));
+  return {day:day.day,grants:[...day.grants,{...(Object.keys(versions).length?{versions}:{}),id:"atlas_day_"+randomUUID(),kind,target,attempt,refs,finished:false}]};
 }
 
 export function renderGrant(grant:Grant, bank:Assessment[]):Assessment {
@@ -62,7 +63,7 @@ export function renderGrant(grant:Grant, bank:Assessment[]):Assessment {
     const question = source?.questions.find(item=>item.id===q);
     if (!question || !source || (grant.kind==="practice" ? a : dailyTrainingScope(source))!==grant.target)
       throw new DailyError("Der Katalog wurde aktualisiert. Bitte wende dich an den Support.",409);
-    return {...question,id:`${a}:${q}`,sourceAssessmentId:a,sourceQuestionId:q,
+    return {...question,id:`${a}:${q}`,sourceAssessmentId:a,sourceQuestionId:q,...(source.contentVersion?{sourceVersion:source.contentVersion}:{}),
       learningObjectiveId:`${a}:${question.learningObjectiveId}`};
   });
   const unique = new Set(grant.refs.map(([a])=>a));

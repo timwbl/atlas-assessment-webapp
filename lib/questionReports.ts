@@ -9,6 +9,8 @@ export type QuestionReport = {
   questionId: string;
   title: string;
   stem: string;
+  optionId?:string;
+  version?:string;
   reason: string;
   note: string;
   updatedAt: string;

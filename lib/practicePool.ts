@@ -109,7 +109,7 @@ export function buildPracticeRound(scope:PracticeScope,items:Assessment[],ids:st
       const objectives = [...new Set([question.learningObjectiveId,...(question.learningObjectiveIds||[])].filter(Boolean))];
       const keys = objectives.map(key=>source.id+"::"+key);
       objectives.forEach((key,i)=>labels.set(keys[i],source.learningObjectives.find(o=>o.id===key)?.text || source.title));
-      questions.set(id,{...question,id,sourceAssessmentId:source.id,sourceQuestionId:question.id,
+      questions.set(id,{...question,id,...(source.contentVersion?{sourceVersion:source.contentVersion}:{}),sourceAssessmentId:source.id,sourceQuestionId:question.id,
         learningObjectiveId:keys[0]||"",learningObjectiveIds:keys,blockId:practiceBlock(source)!,lectureId:source.lectureCode});
     }
   }

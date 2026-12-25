@@ -1,3 +1,6 @@
+import {enabled,fixture,readManifest} from "@/lib/editorial/storage";
+import {cookies} from "next/headers";
+import {ADMIN_SESSION_COOKIE,verifyAdminSessionToken} from "@/lib/adminSession";
 import { EKP_CATALOGS } from "@/lib/ekpAltfragen";
 import { NextResponse } from "next/server";
 import { loadEkpAssessment, saveEkpAssessment, validateEkpCatalog } from "@/lib/serverEkpAltfragen";
@@ -40,6 +43,8 @@ export async function POST(request: Request) {
   const auth = await authenticateRequest(request);
   if (!auth) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
   if (auth.profile.role !== "admin") return error("Der Import ist für Admin-Konten vorgesehen.", 403);
+  if(enabled()&&!verifyAdminSessionToken((await cookies()).get(ADMIN_SESSION_COOKIE)?.value))return error("Admin-Sitzung abgelaufen.",401);
+  if(fixture())return error("Erstimport in der isolierten Vorschau deaktiviert. Die Testkataloge sind bereits eingerichtet.",409);
   if (Number(request.headers.get("content-length") || 0) > MAX_IMPORT_BYTES) {
     return error("Die Importdatei ist zu gross.", 413);
   }
@@ -49,6 +54,11 @@ export async function POST(request: Request) {
   let ekp;
   try {
     const raw: unknown = JSON.parse(body);
+    if(enabled()){
+      const {data:m}=await readManifest();
+      const grouped=Array.isArray(raw)||!!(raw&&typeof raw==="object"&&"kind" in raw);
+      if(grouped&&Object.keys(m.sets).some(k=>k.startsWith("altfragen_j2_")||k.startsWith("altfragen_block_")))return error("Vorhandene Ausgaben im Prüffall bearbeiten.",409);
+    }
     if (raw && typeof raw === "object" && "kind" in raw && raw.kind === "atlas-altfragen-edition-v1") {
       const result = await saveEdition(raw);
       if (!result) return error("Es ist bereits eine andere Ausgabe hinterlegt.", 409);
@@ -66,7 +76,8 @@ export async function POST(request: Request) {
   }
   try {
     if (ekp) {
-      if (!await saveEkpAssessment(ekp)) return error("Der Katalog wurde geändert oder enthält bereits weitere Fragen. Bitte zuerst die aktuelle Version einbeziehen.", 409);
+      if(enabled()&&await loadEkpAssessment(ekp.id,true,true))return error("Vorhandenen Katalog im Prüffall bearbeiten.",409);
+      if (!await saveEkpAssessment(ekp,enabled())) return error("Der Katalog wurde geändert oder enthält bereits weitere Fragen. Bitte zuerst die aktuelle Version einbeziehen.", 409);
       return NextResponse.json({
         catalogCount: 1,
         questionCount: ekp.questions.length,

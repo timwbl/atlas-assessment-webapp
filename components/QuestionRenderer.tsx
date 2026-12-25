@@ -6,6 +6,7 @@ import type { AssessmentQuestion, UserAnswer } from "@/lib/types";
 import { stableOptionId, optionKey, optionLabel, toggleStatement } from "@/lib/score";
 
 type Props = {
+  highlighted?:string[];
   question: AssessmentQuestion;
   answer?: UserAnswer;
   revealed?: boolean;
@@ -14,15 +15,15 @@ type Props = {
   onChange: (answer: UserAnswer) => void;
 };
 
-export const QuestionRenderer = memo(function QuestionRenderer({ question, answer, revealed, onChange, excluded, onExclude }: Props) {
+export const QuestionRenderer = memo(function QuestionRenderer({ highlighted,question, answer, revealed, onChange, excluded, onExclude }: Props) {
   if (question.type === "KPRIM") {
-    return <KPrimQuestion question={question} answer={answer} revealed={revealed} onChange={onChange} />;
+    return <KPrimQuestion highlighted={highlighted} question={question} answer={answer} revealed={revealed} onChange={onChange} />;
   }
 
-  return <TypeAQuestion excluded={excluded} onExclude={onExclude} question={question} answer={answer} revealed={revealed} onChange={onChange} />;
+  return <TypeAQuestion highlighted={highlighted} excluded={excluded} onExclude={onExclude} question={question} answer={answer} revealed={revealed} onChange={onChange} />;
 });
 
-function TypeAQuestion({ question, answer, revealed, onChange, excluded, onExclude }: Props) {
+function TypeAQuestion({ highlighted,question, answer, revealed, onChange, excluded, onExclude }: Props) {
   return (
     <div className="grid gap-3">
       {question.options.map((option) => {
@@ -38,6 +39,8 @@ function TypeAQuestion({ question, answer, revealed, onChange, excluded, onExclu
           <button
             type="button"
             aria-pressed={selected}
+            data-reported={highlighted?.includes(stableOptionId(option))||undefined}
+            data-reported-option={highlighted?.includes(stableOptionId(option))?stableOptionId(option):undefined}
             className={`question-option grid grid-cols-[34px_1fr] items-center gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4 text-left ${state}`}
             disabled={revealed}
             data-excluded={!revealed && strike}
@@ -45,7 +48,7 @@ function TypeAQuestion({ question, answer, revealed, onChange, excluded, onExclu
           >
             <strong className="grid h-8 w-8 place-items-center rounded-full bg-black/5 dark:bg-white/10">{optionLabel(option)}</strong>
             <span className="question-option-copy">
-              <span>{option.text}</span>
+              <span>{option.text}{highlighted?.includes(stableOptionId(option))&&<small> · Gemeldet</small>}</span>
               {revealed && (option.correct || selected) && (
                 <small>{option.correct ? "Richtige Antwort" : "Deine Antwort"}</small>
               )}
@@ -65,7 +68,7 @@ function TypeAQuestion({ question, answer, revealed, onChange, excluded, onExclu
   );
 }
 
-function KPrimQuestion({ question, answer, revealed, onChange }: Props) {
+function KPrimQuestion({ highlighted,question, answer, revealed, onChange }: Props) {
   const values = answer?.kprim || {};
 
   return (
@@ -80,11 +83,13 @@ function KPrimQuestion({ question, answer, revealed, onChange }: Props) {
 
         return (
           <div
+            data-reported={highlighted?.includes(stableOptionId(option))||undefined}
+            data-reported-option={highlighted?.includes(stableOptionId(option))?stableOptionId(option):undefined}
             className={`kprim-option grid gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface-strong)] p-4 md:grid-cols-[34px_1fr_auto] md:items-center ${state}`}
             key={key}
           >
             <strong className="grid h-8 w-8 place-items-center rounded-full bg-black/5 dark:bg-white/10">{optionLabel(option)}</strong>
-            <span>{option.text}</span>
+            <span>{option.text}{highlighted?.includes(stableOptionId(option))&&<small> · Gemeldet</small>}</span>
             <div aria-label={option.text} className="kprim-toggle-group flex gap-2" role="group">
               {[true, false].map((value) => (
                 <button

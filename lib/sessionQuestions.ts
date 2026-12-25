@@ -6,7 +6,8 @@ const KPRIM_LABELS = ["A", "B", "C", "D"];
 export function createSessionQuestions(questions: AssessmentQuestion[]): AssessmentQuestion[] {
   return questions.map((question) => {
     const labels = question.type === "KPRIM" ? KPRIM_LABELS : TYPE_A_LABELS;
-    const shuffledOptions = fisherYatesShuffle(
+    const shuffle = question.shuffleOptions === false ? (items: QuestionOption[])=>items : fisherYatesShuffle;
+    const shuffledOptions = shuffle(
       question.options.map((option, optionIndex) => ({
         ...option,
         originalId: option.originalId || option.id,

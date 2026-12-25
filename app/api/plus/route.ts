@@ -5,6 +5,7 @@ import { PLUS_START, plusActive } from "@/lib/semesterBilling";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { EKP_SELF_TEST_ID, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadAssessmentFiles } from "@/lib/serverAssessments";
+import {pinSources} from "@/lib/editorial/storage";
 import { DailyError, grantDay, publicDay, quota, renderGrant } from "@/lib/dailyRounds";
 
 export const dynamic = "force-dynamic";
@@ -39,7 +40,7 @@ async function handle(request: Request, mutate=false) {
     if(kind==="open"){
       const grant=(await quota(id)).grants.find(g=>g.id===target);
       if(!grant) throw new DailyError("Die Runde ist nicht mehr verfügbar.",404);
-      return reply({assessment:renderGrant(grant,await practiceBank(grant.target))});
+      return reply({assessment:renderGrant(grant,await pinSources(await practiceBank(grant.target),grant.versions))});
     }
     if ((kind!=="practice" && kind!=="short") || typeof attempt!=="string" ||
         !/^[a-f0-9-]{36}$/i.test(attempt)) throw new DailyError("Ungültige Runde.");

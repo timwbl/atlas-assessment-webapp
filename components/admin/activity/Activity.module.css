@@ -423,3 +423,13 @@
   .root *,.root *::before,.profileNav button { transition:none !important; animation:none !important; transform-origin:center }
   .root button:active:not(:disabled) { transform:none }
 }
+.root[data-compact-usage] { container-type:inline-size; }
+.root[data-compact-usage] .chart {margin:0;padding:0}
+.root[data-compact-usage] .plot {height:clamp(11rem,15vw,15rem)}
+.root[data-compact-usage] .chartFoot {flex-wrap:wrap;margin-top:2.2rem;gap:.3rem;padding-block:.5rem;min-height:0}
+@container (max-width: 46rem) {
+ .chart .tick span:first-child {display:none}
+ .chart .tick span+span {display:inline}
+ .chart .tick[data-short=false]{display:none}
+ .chart .tick {font-size:.74rem}
+}

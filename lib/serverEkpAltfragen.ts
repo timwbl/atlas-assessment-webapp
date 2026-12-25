@@ -1,4 +1,5 @@
 import "server-only";
+import {serve,fixture,store as privateStore} from "./editorial/storage";
 import { getStore } from "@netlify/blobs";
 import { validateAssessment } from "./assessmentValidator";
 import { EKP_CATALOG, EKP_CATALOGS, EKP_SELF_TEST_ID, ekpCatalog, isEkpSelfTest } from "./ekpAltfragen";
@@ -85,6 +86,7 @@ async function readSelfTest() {
 }
 
 async function readCatalog(id: string) {
+  if(fixture())return await privateStore().get(id,{type:"json"}) as Assessment|null;
   if (isEkpSelfTest(id)) return readSelfTest();
   const data = await store().get(id, { type: "json" });
   if (data === null) return null;
@@ -93,7 +95,7 @@ async function readCatalog(id: string) {
   return assessment;
 }
 
-export async function loadEkpAssessment(id: string, includeDraft = false): Promise<Assessment | null> {
+export async function loadEkpAssessment(id: string, includeDraft = false,raw=false): Promise<Assessment | null> {
   if (!ekpCatalog(id)) return null;
   // One unavailable EKP catalogue must not take the other exams offline.
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -104,7 +106,9 @@ export async function loadEkpAssessment(id: string, includeDraft = false): Promi
         timer = setTimeout(() => reject(new Error("EKP read timeout")), 6000);
       })
     ]);
-    return assessment?.active || includeDraft ? assessment : null;
+    if(!assessment)return null;
+    const current=raw?assessment:(await serve([assessment]))[0];
+    return current&&(current.active||includeDraft)?current:null;
   } catch {
     console.warn("EKP catalogue unavailable", id);
     return null;
@@ -113,12 +117,13 @@ export async function loadEkpAssessment(id: string, includeDraft = false): Promi
   }
 }
 
-export async function saveEkpAssessment(assessment: Assessment): Promise<boolean> {
+export async function saveEkpAssessment(assessment: Assessment,initialOnly=false): Promise<boolean> {
   const storage = store();
   // Create atomically without reading an absent blob. On a conflict, only
   // replace a complete catalogue if its version is still the one we read.
   const created = await storage.setJSON(assessment.id, assessment, { onlyIfNew: true });
   if (created.modified) return true;
+  if(initialOnly)return false;
   const current = await storage.getWithMetadata(assessment.id, { type: "json" });
   if (!current?.etag || !current.data) return false;
   if (JSON.stringify(current.data) === JSON.stringify(assessment)) return true;

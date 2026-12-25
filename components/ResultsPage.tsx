@@ -232,7 +232,7 @@ function ReviewQuestion({ visits, assessment, number, row, status }: {
               ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
               : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
-          <div className="px-5"><ReportQuestion assessmentId={isMixedRound(assessment.id) ? question.sourceAssessmentId! : assessment.id}
+          <div className="px-5"><ReportQuestion sourceVersion={question.sourceVersion||assessment.contentVersion} options={question.options} assessmentId={isMixedRound(assessment.id) ? question.sourceAssessmentId! : assessment.id}
             questionId={isMixedRound(assessment.id) ? question.sourceQuestionId! : question.id} /></div>
           <EkpHistory question={question} visits={visits} />
           <QuestionExplanationPanel answer={row.answer}

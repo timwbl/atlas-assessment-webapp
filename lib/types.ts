@@ -33,6 +33,7 @@ export type AssessmentSubject =
 export type StructuredQuestionExplanation = {
   sourceNote?: string;
   reviewNote?: string;
+  needsReview?:boolean;
   references?: { title: string; url: string }[];
   coreIdea: string;
   correctReasoning: string;
@@ -62,6 +63,9 @@ export type AssessmentQuestionImage = {
 };
 
 export type AssessmentQuestion = {
+  sourceVersion?:string;
+  contentVersion?: string;
+  shuffleOptions?: boolean;
   id: string;
   type: QuestionType;
   difficulty: number;
@@ -93,6 +97,8 @@ export type AssessmentQuestion = {
 };
 
 export type Assessment = {
+  contentVersion?: string;
+  quiz?: {mode:string; order:string; limit:number; feedback:string; shuffle:boolean};
   id: string;
   lectureCode: string;
   title: string;
@@ -105,6 +111,7 @@ export type Assessment = {
 };
 
 export type AssessmentSummary = {
+  contentVersion?:string;
   id: string;
   lectureCode: string;
   title: string;
@@ -138,6 +145,7 @@ export type AnswerStatus = "correct" | "partial" | "incorrect";
 export type AnalysisPriority = "high" | "medium" | "low";
 
 export type StoredQuestionResult = {
+  sourceAssessmentId?: string; sourceQuestionId?: string; contentVersion?: string;
   confidence?: QuestionConfidence;
   questionId: string;
   answer: UserAnswer;
@@ -191,6 +199,8 @@ export type QuestionStat = {
 };
 
 export type QuizAttempt = {
+  sourceVersions?:Record<string,string>;
+  contentVersion?: string;
   id: string;
   assessmentId: string;
   mode: QuizMode;
@@ -271,6 +281,9 @@ export type AssessmentProgress = {
 };
 
 export type ActiveQuizSession = {
+  sourceVersions?:Record<string,string>;
+  feedback?: string;
+  contentVersion?: string;
   roundId?: string;
   assessmentId: string;
   blockId: string;

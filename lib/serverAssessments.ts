@@ -1,3 +1,4 @@
+import {enabled, fixture, store, serve,readManifest,active,liveKey,version} from "./editorial/storage";
 import { promises as fs } from "fs";
 import path from "path";
 import { validateAssessment } from "./assessmentValidator";
@@ -11,6 +12,18 @@ import type {
 let assessmentFilesPromise: Promise<LoadedAssessment[]> | null = null;
 
 export async function loadAssessmentFiles(): Promise<LoadedAssessment[]> {
+  const files=await loadBaseFiles();
+  if (!enabled()) return files;
+  const {data:m}=await readManifest();
+  const added=await Promise.all(Object.entries(m.sets).flatMap(([id,state])=>state.created&&liveKey(state)&&!state.hidden?[version(state.created,id)]:[]));
+  const bases=[...files,...added.filter(x=>!files.some(r=>r.assessment?.id===x.id)).map(assessment=>({assessment,file:assessment.id+".json",errors:[],warnings:[]}))];
+  const sets=(await Promise.all(bases.flatMap(r=>r.assessment?[active(r.assessment,m)]:[]))).filter((a):a is Assessment=>!!a);
+  const byId=new Map(sets.map(a=>[a.id,a]));
+  return bases.filter(r=>!r.assessment||byId.has(r.assessment.id)).map(r=>r.assessment?{...r,assessment:byId.get(r.assessment.id)!}:r);
+}
+
+export async function loadBaseFiles(refresh=false): Promise<LoadedAssessment[]> {
+  if(refresh) assessmentFilesPromise=null;
   if (process.env.NODE_ENV === "production") {
     assessmentFilesPromise ||= readAssessmentFiles();
     return assessmentFilesPromise;
@@ -59,6 +72,10 @@ async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
     }
   }
 
+  if(fixture()){
+    const extra=await store().get("fixture",{type:"json"}) as Assessment[];
+    for(const a of extra||[]) loaded.unshift({file:a.id+".json",assessment:a,errors:[],warnings:[]});
+  }
   return loaded;
 }
 
@@ -73,9 +90,11 @@ export async function loadAssessmentSummaries(): Promise<LoadedAssessmentSummary
 }
 
 export async function loadServerAssessmentById(id: string): Promise<Assessment | null> {
-  const loaded = await loadAssessmentFiles();
-  return loaded
-    .map((item) => item.assessment)
-    .filter(Boolean)
-    .find((assessment) => assessment?.id === id) || null;
+  const loaded = await loadBaseFiles();
+  const a=loaded.find(item=>item.assessment?.id===id)?.assessment;
+  if(a)return (await serve([a]))[0]||null;
+  if(!enabled())return null;
+  const {data:m}=await readManifest();
+  const state=m.sets[id],key=liveKey(state);
+  return state?.created&&key&&!state.hidden?active(await version(key,id),m):null;
 }

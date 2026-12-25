@@ -45,9 +45,9 @@ function load(path, mocks = {}, globals = {}) {
       return Response.json([{ id, role: id === "admin" ? "admin" : "student",
         atlas_plus_free: id === "grant", close_circle: id === "circle" }]);
     }};
-    const api = load("lib/serverAuth.ts", { "./altfragenBlock": {} }, globals);
+    const api = load("lib/serverAuth.ts", { "./altfragenBlock": {}, "./altfragenCatalog":{}, "./ekpAltfragen":{} }, globals);
     const admin = load("lib/adminSession.ts", { "./serverAuth": api }, globals);
-    const login = load("app/api/admin/access/route.ts", { "@/lib/adminSession": admin }, globals);
+    const login = load("app/api/admin/access/route.ts", { "@/lib/adminSession": admin, "@/lib/editorial/storage": {enabled:()=>false,fixture:()=>false} }, globals);
     for (const id of ["admin", "student", "circle", "grant"]) {
       const response = await login.POST(new NextRequest("https://atlas.test/api/admin/access", {
         method: "POST", headers: { Authorization: "Bearer " + id }, body: "{}"

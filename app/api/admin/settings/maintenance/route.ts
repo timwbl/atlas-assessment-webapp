@@ -1,3 +1,4 @@
+import {enabled as editorial} from "@/lib/editorial/storage";
 import { NextRequest, NextResponse } from "next/server";
 import {
   ADMIN_SESSION_COOKIE,
@@ -30,7 +31,7 @@ export async function PATCH(request: NextRequest) {
   const sessionAdmin = verifyAdminSessionToken(
     request.cookies.get(ADMIN_SESSION_COOKIE)?.value
   );
-  if (!accountAdmin && !sessionAdmin) {
+  if (editorial()?(!sessionAdmin||!accountAdmin):(!accountAdmin && !sessionAdmin)) {
     return NextResponse.json({ error: "Admin-Zugang erforderlich." }, { status: 401 });
   }
 
@@ -69,6 +70,8 @@ export async function PATCH(request: NextRequest) {
 }
 
 async function isAdminRequest(request: NextRequest): Promise<boolean> {
-  if (verifyAdminSessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value)) return true;
+  const active=verifyAdminSessionToken(request.cookies.get(ADMIN_SESSION_COOKIE)?.value);
+  if (active&&!editorial()) return true;
+  if (!active&&editorial())return false;
   return bearerBelongsToAdmin(request.headers.get("authorization")).catch(() => false);
 }

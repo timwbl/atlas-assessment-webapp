@@ -32,10 +32,10 @@ type Props = {
   altfragen?: boolean;
   catalogLabel?: string;
   reviewCount?: number;
-  depth?: number;
+  depth?: number; defaults?:{mode:string;feedback:string;limit:number};
 };
 
-export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, catalogLabel, depth}: Props) {
+export function TrainingChoices({id, sources, progress, title, altfragen, reviewCount, catalogLabel, depth,defaults}: Props) {
   const [pending, setPending] = useState<{href: string; label: string} | null>(null);
   const [pool, setPool] = useState<RoundSource[] | null>(null);
   const [failed, setFailed] = useState(false);
@@ -64,7 +64,7 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
     setPending({href,label});
   }
   const modes = [
-    {key:"training", icon:"play", label:"Training", hint:"Direktes Feedback"},
+    {key:"training", icon:"play", label:"Training", hint:defaults?.feedback==="Abgabe"?"Feedback nach Abgabe":"Direktes Feedback"},
     {key:"exam", icon:"checklist", label:"Prüfung", hint:"Auswertung am Schluss"},
     {key:"review", icon:"bookmark", label:"Wiederholen",
       hint: reviewCount ? `${reviewCount} fällig, unsicher oder markiert` : "Nichts zur Wiederholung"}
@@ -115,10 +115,10 @@ export function TrainingChoices({id, sources, progress, title, altfragen, review
         <button type="button" onClick={()=>setRetry(n=>n+1)}>Erneut versuchen</button></div>}
     </div>
     {reviewCount !== undefined && <div className={styles.modes}>
-      {modes.map(mode=>{
+      {modes.slice().sort((a,b)=>Number(b.key===defaults?.mode)-Number(a.key===defaults?.mode)).map(mode=>{
         const href = `${path}mode=${mode.key}${origin}`;
         const copy = <><AtlasIcon name={mode.icon} size={20} /><span>
-          <strong>{mode.label}</strong><small>{mode.hint}</small></span></>;
+          <strong>{mode.label}</strong><small>{mode.key===defaults?.mode?"Standard · ":""}{mode.hint}{mode.key!=="review"&&defaults?.limit?" · "+defaults.limit+" Fragen":""}</small></span></>;
         return mode.key === "review" && !reviewCount
           ? <div key={mode.key} aria-disabled="true" role="link">{copy}</div>
           : <Link key={mode.key} href={href} prefetch={false} onClick={event=>start(event,href,mode.label)}>

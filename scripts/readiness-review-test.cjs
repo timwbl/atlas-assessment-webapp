@@ -16,6 +16,9 @@ const {roundExam,readinessCatalogs}=require("../lib/readinessCatalog");
 const {compareRound}=require("../lib/readinessImpact");
 const {examInsights}=require("../lib/examInsights");
 const {practiceBlock}=require("../lib/practicePool");
+// Keep the real versioning path while isolating the unit suite from Netlify.
+const editorialStorage=require("../lib/editorial/storage");
+editorialStorage.readManifest=async()=>({data:editorialStorage.empty(),etag:""});
 const {loadAssessmentFiles}=require("../lib/serverAssessments");
 
 const a={id:"lecture",block:"Block 1",lectureCode:"KV1",title:"Lecture",questionIds:["p1","p2"]};

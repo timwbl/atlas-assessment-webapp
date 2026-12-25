@@ -1,5 +1,6 @@
 "use client";
 
+import { ServiceOverview } from "./editorial/Operations";
 import { useEffect, useState } from "react";
 import { getStoredSession } from "@/lib/supabaseClient";
 import type { MaintenanceStatus } from "@/lib/maintenance";
@@ -34,6 +35,7 @@ export function AdminSystemSettings() {
   }, []);
 
   async function updateMode(enabled: boolean) {
+    if(!confirm(enabled?"Wartung aktivieren und den öffentlichen Zugang zu ATLAS sofort sperren?":"Wartung beenden und ATLAS öffentlich zugänglich machen?"))return;
     setSaving(true);
     setError("");
     setNotice("");
@@ -64,6 +66,7 @@ export function AdminSystemSettings() {
 
   return (
     <div className="admin-system-settings">
+      <ServiceOverview/>
       <section className="card admin-panel admin-maintenance-panel">
         <div className="admin-section-heading">
           <div>
@@ -71,7 +74,7 @@ export function AdminSystemSettings() {
             <h2>ATLAS Umbau-Modus</h2>
           </div>
           <span className={`admin-status-badge ${enabled ? "admin-status-badge--denied" : "admin-status-badge--success"}`}>
-            {loading ? "Prüft…" : enabled ? "Aktiv" : "Inaktiv"}
+            {loading ? "Prüft …" : !status?"–":enabled ? "Aktiv" : "Inaktiv"}
           </span>
         </div>
 

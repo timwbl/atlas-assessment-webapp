@@ -37,7 +37,7 @@ export async function loadAssessments(): Promise<LoadedAssessment[]> {
   const mode=currentPlan().mode;
   if (mode==="free") return [];
   if (mode==="plus") return requestAssessmentList();
-  fullListRequest ||= requestAssessmentList();
+  fullListRequest ||= requestAssessmentList().finally(()=>{fullListRequest=null});
   return fullListRequest;
 }
 
@@ -86,7 +86,7 @@ export function previewAssessmentSummaries() {
   return localSummaries;
 }
 export async function loadAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
-  summaryListRequest ||= requestAssessmentSummaries();
+  summaryListRequest ||= requestAssessmentSummaries().finally(()=>{summaryListRequest=null});
   return summaryListRequest;
 }
 
@@ -291,7 +291,7 @@ async function requestAssessmentById(id: string): Promise<Assessment | null> {
 
   try {
     const response = await fetch(`/api/assessments/${encodeURIComponent(id)}`);
-    if (response.status === 404) return null;
+    if ([401,403,404].includes(response.status)) return null;
     if (!response.ok) throw new Error("Assessment konnte nicht geladen werden.");
     const payload = await response.json() as { assessment?: unknown };
     const result = validateAssessment(payload.assessment);

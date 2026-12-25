@@ -66,6 +66,7 @@ export function normalizeStructuredExplanation(value: unknown): StructuredQuesti
     correctReasoning,
     wrongAnswerExplanations,
     ...(stringValue(value.sourceNote) ? { sourceNote:stringValue(value.sourceNote) } : {}),
+    ...(value.needsReview===true?{needsReview:true}:{}),
     ...(stringValue(value.reviewNote) ? { reviewNote:stringValue(value.reviewNote) } : {}),
     ...(references.length ? { references } : {}),
     ...(commonTrap ? { commonTrap } : {}),
@@ -88,8 +89,9 @@ function validateOptions(question: AssessmentQuestion, path: string): string[] {
     errors.push(`${path}: Typ A braucht genau eine korrekte Antwort.`);
   }
 
-  if (!question.options.some((option) => option.correct)) {
-    errors.push(`${path}: mindestens eine korrekte Antwort fehlt.`);
+  // A K-prim key may contain four false judgments. Preserve the source and report the distribution.
+  if (question.options.length < 2 || new Set(question.options.map(o=>o.id)).size!==question.options.length) {
+    errors.push(`${path}: unvollständige oder doppelte Options-IDs.`);
   }
 
   question.options.forEach((option, optionIndex) => {
@@ -124,8 +126,11 @@ function normalizeQuestionImages(value: unknown, path: string, errors: string[])
 }
 
 function normalizeQuestion(raw: unknown, index: number, errors: string[]): AssessmentQuestion | null {
-  if (!isRecord(raw)) return null;
+  if (!isRecord(raw)) {errors.push("questions["+index+"]: Kein Frageobjekt.");return null;}
 
+  if (Array.isArray(raw.options)) raw.options.forEach((o,i)=>{
+    if (!isRecord(o) || typeof o.correct !== "boolean") errors.push(`questions[${index}].options[${i}]: Wahrheitswert fehlt oder ist ungültig.`);
+  });
   const legacyOptions = isRecord(raw.options)
     ? raw.options
     : isRecord(raw.statements)
@@ -154,11 +159,19 @@ function normalizeQuestion(raw: unknown, index: number, errors: string[]): Asses
 
   const images = normalizeQuestionImages(raw.images, `questions[${index}].images`, errors);
   const rawType = stringValue(raw.type).toUpperCase();
+  if(rawType&&!questionTypes.has(rawType))errors.push("questions["+index+"]: Unbekannter Fragetyp "+rawType+".");
+  if(legacyCorrect&&legacyOptions&&Object.keys(legacyOptions).some(id=>typeof legacyCorrect[id]!=="boolean"))errors.push("questions["+index+"]: Wahrheitswert im Schlüssel fehlt.");
+  if(isRecord(raw.structuredExplanation)&&Array.isArray(raw.structuredExplanation.references)){
+    for(const ref of raw.structuredExplanation.references)if(!isRecord(ref)||!stringValue(ref.title)||!stringValue(ref.url).startsWith("https://")||!URL.canParse(stringValue(ref.url)))errors.push("questions["+index+"]: Fachquelle oder HTTPS-Adresse ungültig.");
+  }
   const difficultyLevel = stringValue(raw.difficultyLevel) as QuestionDifficulty;
   const bloomLevel = stringValue(raw.bloomLevel) as BloomLevel;
   const reviewStatus = stringValue(raw.reviewStatus) as QuestionReviewStatus;
 
   return {
+    ...(typeof raw.contentVersion==="string"?{contentVersion:raw.contentVersion}:{}),
+    ...(typeof raw.sourceVersion==="string"?{sourceVersion:raw.sourceVersion}:{}),
+    ...(typeof raw.shuffleOptions==="boolean"?{shuffleOptions:raw.shuffleOptions}:{}),
     id: stringValue(raw.id) || `q${index + 1}`,
     type: questionTypes.has(rawType) ? rawType as AssessmentQuestion["type"] : "A",
     difficulty: Math.max(1, Math.min(5, Number(raw.difficulty) || 1)),
@@ -215,6 +228,8 @@ export function validateAssessment(raw: unknown): ValidationResult<Assessment> {
   const title = stringValue(raw.title) || stripLectureCode(legacyTitle, lectureCode);
   const block = stringValue(raw.block);
   const assessment: Assessment = {
+    ...(typeof raw.contentVersion==="string"?{contentVersion:raw.contentVersion}:{}),
+    ...(isRecord(raw.quiz)?{quiz:raw.quiz as Assessment["quiz"]}:{}),
     id: stringValue(raw.id) || legacyAssessmentId(block, lectureCode, title),
     lectureCode,
     title,

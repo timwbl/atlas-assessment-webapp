@@ -273,6 +273,7 @@ export function QuizEngine({
       return;
     }
     const session: ActiveQuizSession = {
+      sourceVersions:sourceVersions(questions),contentVersion:assessment.contentVersion,feedback:assessment.quiz?.feedback,
       roundId: round.id,
       assessmentId: assessment.id,
       blockId: assessment.block,
@@ -411,7 +412,7 @@ export function QuizEngine({
   }
 
   const currentAnswer = answers[question.id] || {};
-  const usesImmediateFeedback = mode !== "exam";
+  const usesImmediateFeedback = mode !== "exam" && (mode==="review" || assessment.quiz?.feedback!=="Abgabe");
   const isRevealed = usesImmediateFeedback && revealed[question.id];
   const evaluation = evaluateQuestion(question, currentAnswer);
   const currentCorrect = evaluation.status === "correct";
@@ -482,6 +483,7 @@ export function QuizEngine({
     const completedAt = new Date().toISOString();
     const analysis = analyzeAssessmentResults(assessment, rows);
     const attempt: QuizAttempt = {
+      sourceVersions:sourceVersions(questions),contentVersion:assessment.contentVersion,
       id: createAttemptId(),
       assessmentId: assessment.id,
       mode,
@@ -725,8 +727,8 @@ export function QuizEngine({
           </div>
         </div>
         <div className="learn-tools">
-          <ReportQuestion key={question.id} assessmentId={mixed ? question.sourceAssessmentId! : assessment.id}
-            questionId={mixed ? question.sourceQuestionId! : question.id} />
+          {!preview && <ReportQuestion sourceVersion={question.sourceVersion||assessment.contentVersion} options={question.options} key={question.id} assessmentId={mixed ? question.sourceAssessmentId! : assessment.id}
+            questionId={mixed ? question.sourceQuestionId! : question.id} />}
         </div>
         {finishError && (
           <p className="quiz-save-warning" role="alert">
@@ -864,6 +866,11 @@ function selectQuestions(
     selected = assessment.questions;
   }
 
+  if(!quick && mode!=="review" && assessment.quiz){
+    if(assessment.quiz.order==="zufällig") selected=fisherYatesShuffle(assessment.questions);
+    if(assessment.quiz.order==="Reihenfolge") selected=assessment.questions;
+    if(!limit)limit=assessment.quiz.limit;
+  }
   return limit > 0 ? selected.slice(0, limit) : selected;
 }
 
@@ -922,4 +929,9 @@ function stableSessionAnswers(
     if (answers[question.id]) acc[question.id] = stableAnswer(question, answers[question.id]);
     return acc;
   }, {});
+}
+
+function sourceVersions(questions:AssessmentQuestion[]){
+ const versions=Object.fromEntries(questions.flatMap(q=>q.sourceAssessmentId&&q.sourceVersion?[[q.sourceAssessmentId,q.sourceVersion]]:[]));
+ return Object.keys(versions).length?versions:undefined;
 }

@@ -47,6 +47,8 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
         method: kind === "review" ? "POST" : "GET",
         headers: {
           Authorization: `Bearer ${session.access_token}`,
+          ...(attempt.sourceVersions?{"X-Atlas-Sources":encodeURIComponent(JSON.stringify(attempt.sourceVersions))}:{}),
+          ...(attempt.contentVersion?{"X-Atlas-Version":attempt.contentVersion}:{}),
           ...(kind === "review" ? { "Content-Type": "application/json" } : {})
         },
         ...(kind === "review" ? { body: JSON.stringify({ attempt }) } : {})

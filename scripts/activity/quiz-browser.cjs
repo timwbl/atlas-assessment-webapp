@@ -53,6 +53,7 @@ async function main(){
      return respond({assessment:{...assessment,id:fast,title:"Block 1 · Kurztraining",questions}});
    }
    if(path==="/api/admin/access")return respond({ok:true});
+   if(path==="/api/admin/editorial"&&req.postDataJSON()?.op==="system")return respond({enabled:false});
    if(path==="/api/assessments/full")return respond({assessments:[{file:"fixture.json",assessment}]});
    if(path==="/api/assessments/"+assessment.id)return respond({assessment});
    if(path==="/api/assessments/summaries")return respond({assessments:[{file:"fixture.json",assessment}]});
@@ -175,7 +176,7 @@ async function main(){
  if(!process.argv.includes("--skip-daily")){
    daily=true;await checkRound(origin+"/quiz/"+dailyId,"daily","random");daily=false;
  }
- await page.goto(origin+"/admin#assessments",{waitUntil:"domcontentloaded"});
+ await page.goto(origin+"/admin#import",{waitUntil:"domcontentloaded"});
  await page.getByText("Quiz Preview",{exact:true}).waitFor({timeout:20000});
  const before=activity.length,priorWrites=writes;
  await button("Quiz Preview");await ready();

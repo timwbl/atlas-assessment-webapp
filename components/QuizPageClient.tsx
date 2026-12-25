@@ -9,7 +9,7 @@ import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessme
 import { loadStudyAssessment } from "@/lib/assessmentClient";
 import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { ensureSession,AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
 import type { Assessment, QuickTrainingType, QuizMode } from "@/lib/types";
 
 export function QuizPageClient({
@@ -41,7 +41,19 @@ export function QuizPageClient({
     void Promise.all([
       loadStudyAssessment(id),
       resume && quick !== "single" ? findSavedRound(id) : true
-    ]).then(([value,saved]) => {
+    ]).then(async ([initial,saved]) => {
+        let value=initial;
+        if(saved && typeof saved==="object" && (saved.contentVersion||saved.sourceVersions) && value){
+          if(saved.sourceVersions||value.contentVersion!==saved.contentVersion||saved.questionOrder.some(id=>!value?.questions.some(q=>q.id===id))){
+            const session=await ensureSession();
+            const response=await fetch("/api/assessments/"+encodeURIComponent(id),{cache:"no-store",headers:{
+              ...(saved.contentVersion?{"X-Atlas-Version":saved.contentVersion}:{}),...(saved.sourceVersions?{"X-Atlas-Sources":encodeURIComponent(JSON.stringify(saved.sourceVersions))}:{}),...(session?{Authorization:"Bearer "+session.access_token}:{})
+            }});
+            if(!response.ok)throw Error("Ursprungsfassung nicht verfügbar.");
+            value=(await response.json()).assessment as Assessment;
+          }
+          if(value.quiz)value={...value,quiz:{...value.quiz,feedback:saved.feedback||"sofort"}};
+        }
         if (!active) return;
         if (!saved) { setMissing(true); return; }
         setAssessment(value);

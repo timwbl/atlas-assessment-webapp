@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdminWorkspace } from "./admin/AdminWorkspace";
-import { AUTH_SESSION_CHANGED_EVENT, ensureSession } from "@/lib/supabaseClient";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession, ensureSession } from "@/lib/supabaseClient";
 
 export function AdminGate() {
+  const [editorial, setEditorial] = useState(false);
+  const [account, setAccount] = useState("");
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
   const [error, setError] = useState("");
@@ -13,15 +15,35 @@ export function AdminGate() {
 
   useEffect(() => {
     let generation = 0;
+    let owner = getStoredSession()?.user.id;
+    const changed = () => {
+      const next = getStoredSession()?.user.id;
+      if (next !== owner) {
+        owner = next;
+        setUnlocked(false);
+        setAccount(next || "");
+        void checkAdminAccount();
+      }
+    };
     async function checkAdminAccount() {
       const current = ++generation;
       setCheckingAccount(true);
       try {
-        const [existing, session] = await Promise.all([
-          fetch("/api/admin/access", { cache: "no-store" }),
-          ensureSession().catch(() => null)
-        ]);
+        const session = await ensureSession().catch(() => null);
+        const existing = await fetch("/api/admin/access", {
+          cache: "no-store",
+          headers: session ? { Authorization: "Bearer " + session.access_token } : {},
+        });
+        setAccount(session?.user.id || "");
         if (current !== generation) return;
+        setEditorial(
+          (
+            await existing
+              .clone()
+              .json()
+              .catch(() => null)
+          )?.editorial === true,
+        );
         if (existing.ok) {
           setUnlocked(true);
           setError("");
@@ -32,7 +54,7 @@ export function AdminGate() {
           const response = await fetch("/api/admin/access", {
             method: "POST",
             headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
-            body: "{}"
+            body: "{}",
           });
           if (response.ok && current === generation) {
             setUnlocked(true);
@@ -47,10 +69,12 @@ export function AdminGate() {
     }
 
     void checkAdminAccount();
-    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, checkAdminAccount);
+    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, changed);
+    window.addEventListener("storage", changed);
     return () => {
       generation += 1;
-      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, checkAdminAccount);
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, changed);
+      window.removeEventListener("storage", changed);
     };
   }, []);
 
@@ -61,9 +85,9 @@ export function AdminGate() {
       const response = await fetch("/api/admin/access", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password })
+        body: JSON.stringify({ password }),
       });
-      const payload = await response.json().catch(() => null) as { error?: string } | null;
+      const payload = (await response.json().catch(() => null)) as { error?: string } | null;
       if (!response.ok) throw new Error(payload?.error || "Admin-Zugang abgelehnt.");
       setUnlocked(true);
       setPassword("");
@@ -74,33 +98,53 @@ export function AdminGate() {
     }
   }
 
-  if (unlocked) return <AdminWorkspace />;
+  if (unlocked) return <AdminWorkspace key={account} />;
 
   return (
     <main className="shell admin-login-page">
-      <Link className="btn-secondary inline-flex items-center" href="/">Zur App</Link>
+      <Link className="btn-secondary inline-flex items-center" href="/">
+        Zur App
+      </Link>
       <section className="glass admin-login-card mx-auto mt-8 max-w-xl">
         <h1>ATLAS Admin</h1>
         <p className="mt-3 text-[var(--muted)]">
-          Mit einem Admin-Konto öffnet sich die Verwaltung automatisch. Alternativ kannst du das Admin-Passwort eingeben.
+          {editorial
+            ? "Melde dich in ATLAS mit einem Admin-Konto an, um die Redaktion zu öffnen."
+            : "Mit einem Admin-Konto öffnet sich die Verwaltung automatisch. Alternativ kannst du das Admin-Passwort eingeben."}
         </p>
-        <form className="mt-5 grid gap-3" onSubmit={(event) => { event.preventDefault(); void login(); }}>
-          <label className="grid gap-1">
-            Admin-Passwort
-            <input
-              autoComplete="current-password"
-              className="input"
-              onChange={(event) => setPassword(event.target.value)}
-              required
-              type="password"
-              value={password}
-            />
-          </label>
-          {error && <p className="text-sm text-red-600" role="alert">{error}</p>}
-          <button className="btn-primary" disabled={checkingAccount || !password} type="submit">
-            {checkingAccount ? "Adminstatus wird geprüft …" : "Verwaltung öffnen"}
-          </button>
-        </form>
+        {editorial ? (
+          <Link className="btn-primary inline-flex mt-5" href="/">
+            Zur Anmeldung
+          </Link>
+        ) : (
+          <form
+            className="mt-5 grid gap-3"
+            onSubmit={(event) => {
+              event.preventDefault();
+              void login();
+            }}
+          >
+            <label className="grid gap-1">
+              Admin-Passwort
+              <input
+                autoComplete="current-password"
+                className="input"
+                onChange={(event) => setPassword(event.target.value)}
+                required
+                type="password"
+                value={password}
+              />
+            </label>
+            {error && (
+              <p className="text-sm text-red-600" role="alert">
+                {error}
+              </p>
+            )}
+            <button className="btn-primary" disabled={checkingAccount || !password} type="submit">
+              {checkingAccount ? "Adminstatus wird geprüft …" : "Verwaltung öffnen"}
+            </button>
+          </form>
+        )}
       </section>
     </main>
   );

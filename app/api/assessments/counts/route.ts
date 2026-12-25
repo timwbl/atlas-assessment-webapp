@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { loadAssessmentFiles } from "@/lib/serverAssessments";
 
-export const dynamic = "force-static";
+export const dynamic = "force-dynamic";
 
 export async function GET() {
   let exercises = 0;

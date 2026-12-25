@@ -1,4 +1,5 @@
 import "server-only";
+import {pinSources} from "./editorial/storage";
 import { catalogMatchesExam, examPool } from "./altfragenCatalog";
 import { loadAssessmentFiles } from "./serverAssessments";
 import { loadMc1Catalogs, loadYearOneCatalogs } from "./serverMc1Altfragen";
@@ -6,7 +7,7 @@ import { examLabel, isAltfragenValue, isThreeDContent, STUDY_PROGRAM_CONFIG } fr
 import type { Assessment } from "./types";
 
 // Use the same year and exam predicate as the library. EKP keeps its two separate pools.
-export async function loadExamPool(id: string): Promise<Assessment | null> {
+export async function loadExamPool(id: string,versions?:Record<string,string>): Promise<Assessment | null> {
   const pool = examPool(id);
   if (!pool) return null;
   const { year, exam } = pool;
@@ -14,9 +15,10 @@ export async function loadExamPool(id: string): Promise<Assessment | null> {
     loadAssessmentFiles(),
     year === "year1" ? loadYearOneCatalogs() : year === "year2" && exam === "eMC1" ? loadMc1Catalogs() : []
   ]);
-  const sources = [...files.flatMap(({ assessment }) => assessment ? [assessment] : []), ...protectedCatalogs]
+  const current = [...files.flatMap(({ assessment }) => assessment ? [assessment] : []), ...protectedCatalogs]
     .filter((item) => item.active !== false && isAltfragenValue(item.block) && !isThreeDContent(item)
       && catalogMatchesExam(item, year, exam));
+  const sources=await pinSources(current,versions);
   if (!sources.length) return null;
 
   const seen = new Set<string>();
@@ -31,6 +33,7 @@ export async function loadExamPool(id: string): Promise<Assessment | null> {
       // Keep composite IDs of previously answered mixed rounds stable.
       id: `${question.id.match(/^(altfragen_j2_mc1_mischserie_[ab])_/)?.[1] || source.id}:${question.id}`,
       learningObjectiveId: `${source.id}:${question.learningObjectiveId}`,
+      ...(source.contentVersion?{sourceVersion:source.contentVersion}:{}),
       sourceAssessmentId: source.id,
       sourceQuestionId: question.id
     }];

@@ -177,7 +177,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
             </div>
           </div>
           <div className="assessment-launch-actions">
-            <TrainingChoices key={assessment.id} id={assessment.id} altfragen={isAltfragen}
+            <TrainingChoices defaults={assessment.quiz} key={assessment.id} id={assessment.id} altfragen={isAltfragen}
               sources={[{id:assessment.id, questionIds:assessment.questions.map(q=>q.id)}]}
               progress={{[assessment.id]:progress}} reviewCount={counts.review} />
           </div>

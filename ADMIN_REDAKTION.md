@@ -1,0 +1,32 @@
+# ATLAS 7.0.0 · Administration und Redaktion
+
+## Im Alltag
+
+Unter `/admin` öffnet «Nächsten Fall prüfen» die erste Frage der priorisierten Arbeitsliste. Meldungen, Hinweise, Original, Lösung und Quellen gehören zum selben Prüffall. Eine reine Notiz ändert den Katalog nicht. Der Editor speichert Entwürfe getrennt vom ausgelieferten Set. Die Freigabe prüft das ganze Set, zeigt zusätzliche Anforderungen an ältere Fragen und vergleicht die ausgelieferte Version mit dem freigegebenen Stand. Eine Wiederherstellung im Verlauf benötigt eine Begründung. Laufende Runden beziehen weiter die referenzierten Fassungen.
+
+«Frageneinstellungen» zeigt vor einer Änderung die betroffenen Fragen, geerbten Werte und Ausnahmen. «System» zeigt die tatsächlich geladenen Quellen. Fehlende Messdaten bleiben als solche erkennbar. ⌘K bzw. Strg+K öffnet die Suche. Die Arbeitsliste speichert Auswahl und Position pro Sitzung. Frühere lokale Reviews lassen sich nach dem Vergleich mit dem aktuellen Serverstand übernehmen.
+
+## Betrieb
+
+- Die Produktionskonfiguration in `netlify.toml` setzt den Build-Schalter `ATLAS_EDITORIAL=1`. `next.config.ts` übernimmt diesen öffentlichen Schalter für Middleware und Serverfunktionen. Nach einer Änderung ist ein neuer Build erforderlich. Keine Zugangsschlüssel über diese Konfiguration veröffentlichen.
+- Die Redaktion verlangt ein angemeldetes Admin-Konto mit geprüfter Rolle und gültiger signierter Admin-Sitzung. Die persönliche Altfragen-Freigabe, die Semesterberechtigung und der EKP-Selbsttest behalten getrennte Prüfungen. Statische JSON-Direktzugriffe auf Übungsdateien werden bei aktiver Redaktion gesperrt.
+- Der private Netlify-Speicher `atlas-editorial` in `eu-central-1` enthält die aktive Zuordnung und referenzierte Versionen. Die erste Änderung legt den Stand bedingt an. Spätere Änderungen erfordern die zuletzt gelesene Versionskennung. Bei einem Konflikt den neuen Stand vergleichen. Den aktiven Verweis und die zugehörigen Daten immer zusammen sichern. Die Veröffentlichung einer App-Version verändert keine Fragen.
+- Für die Datenbank zuerst bestehende Sicherung, Admin-Rollen, Aktivität, Lernfortschritt, Unterlagen, Empfehlungen und Bestelltabellen prüfen. Nach Freigabe zuerst `supabase/editorial.sql`, dann `supabase/editorial-operations.sql` einspielen. Die Statistik aggregiert vorhandene Ergebnisse und weist Quoten erst bei mindestens zehn verschiedenen Konten aus. Die zweite Migration legt vier private Tabellen mit RLS, zwei Trigger und eine Rollenprüfung für die neuen Betriebsfunktionen an.
+- Die App kann vor der Datenbank freigegeben werden. In diesem Fall fehlen Antwortstatistik, Zuordnung von Kommentaren, Entscheidungsverlauf, Buchungsabgleich sowie Verlauf und Planung von Dateien und Empfehlungen. Nur bei einer explizit fehlenden Betriebsfunktion bleiben Altfragen-Entscheide über die bestehende Tabelle möglich. Sie prüfen Admin-Rolle, Sitzung, Zugriffsrichtlinien und Änderungszeit. Ein Berechtigungsfehler oder eine Zeitüberschreitung löst keinen zweiten Schreibversuch aus.
+- Die Migration richtet keinen Zeitdienst ein. Fragefassungen werden beim Abruf anhand ihres Gültigkeitszeitraums ausgewählt. Erst der ausdrücklich bestätigte erste Zeitplan für Dateien oder Empfehlungen kann den Minutenlauf `atlas-editorial-minute` mit `select atlas_editorial.tick()` einrichten. Vor der Nutzung die Verfügbarkeit von pg_cron und die Zeitzone Europe/Zurich prüfen.
+- Die Betriebsfunktion und der optionale Minutenlauf entfernen Entscheidungen, abgeschlossene Pläne und unreferenzierte Dateiversionen nach 30 Tagen. Bei älteren Einträgen im Regel-, Abschluss- und Setverlauf werden Name und Begründung beim nächsten Schreiben nach 90 Tagen ersetzt. Originaldateien, Entwürfe, Belege und referenzierte Fragefassungen bei Sicherung und Löschung gesondert berücksichtigen.
+
+## Lokale Prüfung
+
+Mit Node 22 und `npm ci` arbeiten. Für die Browserprüfungen Chromium und WebKit für Playwright bereitstellen. `npm run editorial:preview` startet die getrennte Vorschau mit Beispieldaten. `sh scripts/editorial/run-local.sh check` prüft den Start bis zum ersten Fall. Keine echten Umgebungsdateien oder Produktionsschlüssel in die Testkopie übernehmen.
+
+Für die vollständige Integration in einer separaten Testkopie zuerst `sh scripts/editorial/run-local.sh build` ausführen. Dann in getrennten Terminals `sh scripts/editorial/run-local.sh db` und `sh scripts/editorial/run-local.sh app` starten. Die Dienste verwenden ausschliesslich die lokalen Ports 47961 und 47960. `sh scripts/editorial/run-local.sh verify` prüft Datenbank, API, Browser, Aktivität und Kataloge. Mit `OUT` lässt sich der Ausgabeordner wählen. Im freizugebenden Arbeitsverzeichnis alle regulären Testreihen, `npm run editorial:test` und den Produktionsbuild mit den vorgesehenen Schaltern ausführen.
+
+Nach dem Deployment die sichtbare Version, Anmeldung, Zugriffsschutz, Katalogzahlen, gemeldeten Quellen, Auslieferung einer Übung und die unveränderten geschützten Kataloge prüfen. Schreibvorgänge mit Testkonten nur in der getrennten Umgebung erproben.
+
+## Wiederherstellung
+
+1. Bei einer einzelnen Frage im Verlauf die letzte freigegebene Fassung vergleichen, einen betroffenen Zeitplan prüfen und mit Grund wiederherstellen. Die Ausgabe in einer frischen Runde nachprüfen.
+2. Vor einer Rücknahme des gesamten Moduls Änderungen anhalten, laufende Pläne geordnet beenden und den privaten Stand samt Fassungen, Dateien und Nachweisen sichern. Nur im privaten Speicher veröffentlichte Fassungen werden bei deaktivierter Redaktion ausgeblendet.
+3. Den letzten passenden App-Stand wiederherstellen. Der Ausgangsstand dieser Version war 6.0.1 im Commit `b3b8604`. Falls die Migrationen aktiviert wurden und ebenfalls zurückgenommen werden sollen, zuerst `supabase/editorial-operations-rollback.sql`, danach `supabase/editorial-rollback.sql` verwenden. Bei laufenden Plänen stoppt der erste Rückweg. Die privaten Tabellen bleiben erhalten.
+4. Anschliessend Anmeldung, Zugriffsschutz, Kataloge, Lernansicht und bestehende Versuche prüfen.

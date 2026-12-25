@@ -16,6 +16,9 @@ const ADMIN_SESSION_COOKIE = "atlas-admin-session";
 
 export async function middleware(request: NextRequest) {
   const pathname = request.nextUrl.pathname;
+  if((process.env.ATLAS_EDITORIAL==="1"||process.env.ATLAS_EDITORIAL_FIXTURE==="local-only")&&pathname.startsWith("/assessments/")&&pathname.toLowerCase().endsWith(".json")){
+    return new NextResponse(null,{status:404,headers:{"Cache-Control":"private, no-store"}});
+  }
   if (isMaintenanceBypassPath(pathname)) return NextResponse.next();
   if (await hasValidAdminSession(request)) return semesterAccessResponse(request);
 

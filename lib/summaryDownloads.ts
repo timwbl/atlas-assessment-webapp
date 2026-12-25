@@ -306,8 +306,8 @@ export function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
-export async function loadSummaryDownloads(): Promise<SummaryDownload[]> {
-  const downloads = await loadAllDownloads();
+export async function loadSummaryDownloads(strict=false): Promise<SummaryDownload[]> {
+  const downloads = strict?await loadCloudDownloads():await loadAllDownloads();
   return downloads.filter((item) => !isAltfragenDocument(item) && !isAnkiPackage(item));
 }
 
@@ -320,8 +320,8 @@ export async function loadAnkiDownloads(): Promise<SummaryDownload[]> {
   return downloads.filter((item) => !isAltfragenDocument(item) && isAnkiPackage(item));
 }
 
-export async function loadAltfragenDocuments(): Promise<AltfragenDocument[]> {
-  const downloads = await loadAllDownloads();
+export async function loadAltfragenDocuments(strict=false): Promise<AltfragenDocument[]> {
+  const downloads = strict?await loadCloudDownloads():await loadAllDownloads();
   return downloads.filter(isAltfragenDocument);
 }
 

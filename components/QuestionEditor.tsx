@@ -15,7 +15,7 @@ type Props = {
   question: AssessmentQuestion;
   objectives: LearningObjective[];
   onChange: (question: AssessmentQuestion) => void;
-  onDelete: () => void;
+  onDelete?: () => void;
   onMove: (direction: -1 | 1) => void;
   qualityAnalysis?: QuestionQualityAnalysis;
 };
@@ -34,13 +34,16 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
             fullWidth={false}
             ariaLabel="Fragetyp auswählen"
             value={question.type}
-            onChange={(value) => update("type", value as AssessmentQuestion["type"])}
+            onChange={(value) => {
+              if(value===question.type)return;
+              if(confirm(`Wechsel zu ${value}. Die ${question.options.length} Optionen, Begründungen und Fachquellen bleiben erhalten. Schlüssel und Anzahl vor der Freigabe prüfen.`)) update("type",value as AssessmentQuestion["type"]);
+            }}
             options={[
               { value: "A", label: "Typ A" },
               { value: "KPRIM", label: "KPRIM" }
             ]}
           />
-          <input className="input w-28" type="number" min={1} max={5} value={question.difficulty} onChange={(event) => update("difficulty", Number(event.target.value))} />
+          <input aria-label="Schwierigkeitsstufe von 1 bis 5" className="input w-28" type="number" min={1} max={5} value={question.difficulty} onChange={(event) => update("difficulty", Number(event.target.value))} />
           <AtlasDropdown
             className="w-auto"
             fullWidth={false}
@@ -49,7 +52,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
             onChange={(value) => update("learningObjectiveId", value)}
             options={[
               { value: "", label: "Kein Lernziel" },
-              ...objectives.map((objective) => ({ value: objective.id, label: objective.id }))
+              ...objectives.map((objective) => ({ value: objective.id, label: objective.text }))
             ]}
           />
         </div>
@@ -60,7 +63,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
           <button aria-label="Frage nach unten verschieben" className="btn-secondary" onClick={() => onMove(1)} type="button">
             <AtlasIcon name="arrowDown" size={18} />
           </button>
-          <button className="btn-danger" onClick={onDelete}>Löschen</button>
+          {onDelete&&<button className="btn-danger" onClick={onDelete}>Löschen</button>}
         </div>
       </div>
 
@@ -73,7 +76,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
           </div>
           <div>
             {qualityAnalysis.activeFlags.map((flag) => <span key={flag}>{qualityFlagLabel(flag)}</span>)}
-            {!qualityAnalysis.activeFlags.length && <span className="is-clear">Keine offenen Flags</span>}
+            {!qualityAnalysis.activeFlags.length && <span className="is-clear">Keine offenen Hinweise</span>}
           </div>
         </div>
       )}
@@ -162,15 +165,11 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
             <input
               className="input"
               value={option.id}
-              onChange={(event) => {
-                const options = [...question.options];
-                options[index] = { ...option, id: event.target.value };
-                update("options", options);
-              }}
+              readOnly aria-label="Stabile Optionskennung"
             />
             <input
               className="input"
-              value={option.text}
+              aria-label="Optionstext" value={option.text}
               onChange={(event) => {
                 const options = [...question.options];
                 options[index] = { ...option, text: event.target.value };
@@ -219,7 +218,7 @@ export function QuestionEditor({ question, objectives, onChange, onDelete, onMov
             />
           </label>
           <label>
-            <span className="eyebrow">Correct Reasoning</span>
+            <span className="eyebrow">Lösungsweg</span>
             <textarea
               className="input mt-2 min-h-28 py-3"
               value={question.structuredExplanation?.correctReasoning || question.explanation}

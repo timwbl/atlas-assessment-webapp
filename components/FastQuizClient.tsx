@@ -90,7 +90,7 @@ export function FastQuizClient({scope:{id},quick,mode,limit,resume}:Props) {
       if (abort.signal.aborted) return;
       const response=await fetch(`/api/assessments/${encodeURIComponent(scope.id)}`,{
         method:"POST", cache:"no-store", signal:abort.signal,
-        headers:{"Content-Type":"application/json",...(session ? {Authorization:"Bearer "+session.access_token} : {})},
+        headers:{"Content-Type":"application/json",...(saved?.sourceVersions?{"X-Atlas-Sources":encodeURIComponent(JSON.stringify(saved.sourceVersions))}:{}),...(session ? {Authorization:"Bearer "+session.access_token} : {})},
         body:JSON.stringify(ids)
       });
       if (response.status===409) throw new Error("Eine Frage ist nicht mehr verfügbar. Wähle eine neue Runde.");

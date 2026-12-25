@@ -1,16 +1,17 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import {api,go,remember,useRead,Status,stamp} from "./admin/editorial/client";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
   ALTFRAGEN_ACCESS_CHANGED_EVENT,
   loadAdminAltfragenRequests,
-  setAltfragenRequestStatus,
   type AltfragenAccessRequest,
   type AltfragenRequestStatus
 } from "@/lib/altfragenAccess";
 
 type SortMode = "newest" | "status" | "name";
+type Decision = { decision: AltfragenRequestStatus; previous: AltfragenRequestStatus; at: string; reason: string; actor: string };
 
 export function AdminAltfragenRequests() {
   const [requests, setRequests] = useState<AltfragenAccessRequest[]>([]);
@@ -18,7 +19,7 @@ export function AdminAltfragenRequests() {
   const [status, setStatusFilter] = useState<AltfragenRequestStatus | "all">("all");
   const [studyYear, setStudyYear] = useState("all");
   const [period, setPeriod] = useState("all");
-  const [sort, setSort] = useState<SortMode>("newest");
+  const [sort, setSort] = useState<SortMode>("status");
   const [selectedId, setSelectedId] = useState("");
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
@@ -60,12 +61,22 @@ export function AdminAltfragenRequests() {
       .sort((a, b) => {
         if (sort === "name") return a.displayName.localeCompare(b.displayName, "de");
         if (sort === "status") return statusWeight(a.status) - statusWeight(b.status)
-          || new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
+          || Date.parse(a.createdAt)-Date.parse(b.createdAt);
         return new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
       });
   }, [period, query, requests, sort, status, studyYear]);
 
-  const selected = requests.find((request) => request.id === selectedId) || null;
+  const selected = filtered.find((request) => request.id === selectedId) || filtered[0];
+  const [reason,explain]=useState("");
+  useEffect(()=>explain(""),[selected?.id]);
+  const decisionQuery = selected ? { op: "operations", task: "decisions", params: { id: selected.id } } : null;
+  const decisions = useRead<Decision[] | { legacy: true }>(decisionQuery);
+  const history = Array.isArray(decisions.data) ? decisions.data : undefined;
+  const legacy = !!decisions.data && !Array.isArray(decisions.data) && decisions.data.legacy === true;
+  const disabled = !!busyId || loading || decisions.pending || decisions.key !== JSON.stringify(decisionQuery) ||
+    !!decisions.error || (!legacy && !history);
+  const norm=(v:string)=>v.trim().normalize("NFKC").toLocaleLowerCase("de-CH").replace(/\s+/g," ");
+  const similar=selected&&norm(selected.displayName)?requests.filter(x=>x.userId!==selected.userId&&norm(x.displayName)===norm(selected.displayName)):[];
   const counts = useMemo(() => ({
     all: requests.length,
     pending: requests.filter((item) => item.status === "pending").length,
@@ -79,7 +90,7 @@ export function AdminAltfragenRequests() {
     try {
       const next = await loadAdminAltfragenRequests();
       setRequests(next);
-      setSelectedId((current) => current || next[0]?.id || "");
+
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Altfragen-Anfragen konnten nicht geladen werden.");
     } finally {
@@ -88,13 +99,15 @@ export function AdminAltfragenRequests() {
   }
 
   async function updateStatus(id: string, nextStatus: AltfragenRequestStatus) {
+    if (disabled || !selected || selected.id !== id) return;
+    if (!legacy && !reason.trim()) { setError("Bitte den Entscheid begründen."); return; }
+    const note = legacy ? " Es wird nur der aktuelle Status gespeichert." : "";
+    if(!confirm(selected.userEmail+" · "+statusLabel(nextStatus)+". "+(nextStatus==="approved"?"Dieses Konto erhält Zugriff auf geschützte Altfragen.":"Die persönliche Altfragen-Freigabe entfällt.")+" ATLAS+ und andere Konten bleiben unverändert."+note+" Fortfahren?"))return;
     setBusyId(id);
     setError("");
     try {
-      await setAltfragenRequestStatus(id, nextStatus);
-      setRequests((current) => current.map((item) => (
-        item.id === id ? { ...item, status: nextStatus, updatedAt: new Date().toISOString() } : item
-      )));
+      await api({op:"operations",task:"decide",params:{id,status:nextStatus,expected:selected.updatedAt,...(legacy?{legacy:true}:{reason})}});
+      explain("");decisions.refresh();await refresh();
     } catch (statusError) {
       setError(statusError instanceof Error ? statusError.message : "Status konnte nicht geändert werden.");
     } finally {
@@ -177,7 +190,7 @@ export function AdminAltfragenRequests() {
               onChange={(value) => setSort(value as SortMode)}
               options={[
                 { value: "newest", label: "Neueste zuerst" },
-                { value: "status", label: "Status" },
+                { value: "status", label: "Offene zuerst · älteste zuerst" },
                 { value: "name", label: "Name A–Z" }
               ]}
             />
@@ -199,7 +212,7 @@ export function AdminAltfragenRequests() {
           <section className="card admin-request-list" aria-label="Altfragen-Anfragen">
             {filtered.map((request) => (
               <button
-                className={selectedId === request.id ? "is-active" : ""}
+                className={selected?.id === request.id ? "is-active" : ""}
                 id={`altfragen-request-${request.id}`}
                 key={request.id}
                 onClick={() => setSelectedId(request.id)}
@@ -242,25 +255,30 @@ export function AdminAltfragenRequests() {
                 </dl>
 
                 <div className="admin-detail-note">
-                  <strong>Verfügbare Angaben</strong>
-                  <p>
-                    Das aktuelle Datenmodell speichert Name, E-Mail und Studienjahr. Semester, Prüfung, Block,
-                    Nachricht und Uploads werden bewusst nicht erfunden und erst nach einer späteren Schema-Erweiterung angezeigt.
-                  </p>
+                  <button className="learn-link" onClick={()=>{remember("person",selected.userId);go("users/manage")}}>Zugänge im Konto prüfen</button>
+                  {similar.length>0&&<p>Gleicher Name bei {similar.length} weiteren Anfragen. Identität separat prüfen.</p>}
+                  {similar.map(x=><button className="learn-link" key={x.id} onClick={()=>{setQuery("");setStatusFilter("all");setPeriod("all");setStudyYear("all");setSelectedId(x.id)}}>{x.userEmail} · {statusLabel(x.status)}</button>)}
+                  <Status value={decisions}/>
+                  {legacy && <p>Der Entscheidungsverlauf ist noch nicht eingerichtet. ATLAS speichert den aktuellen Status.</p>}
+                  {history && <>
+                    <details><summary>Entscheide der letzten 30 Tage</summary>
+                      {history.map((x,i)=><p key={i}>{stamp(x.at)} · {statusLabel(x.previous)} → {statusLabel(x.decision)} · {x.reason} · {x.actor||"Konto entfernt"}</p>)}
+                      {history.length===0&&<p>Kein Entscheid im Protokoll.</p>}</details>
+                    <label>Entscheidungsgrund<textarea maxLength={600} className="input mt-2" value={reason} onChange={e=>explain(e.target.value)} placeholder="Gilt nur für diese Anfrage"/></label>
+                  </>}
                 </div>
-
                 <div className="admin-detail-actions">
                   <button
                     className="btn-primary"
-                    disabled={busyId === selected.id || selected.status === "approved"}
+                    disabled={disabled || selected.status === "approved"}
                     onClick={() => void updateStatus(selected.id, "approved")}
                     type="button"
                   >
-                    Als erledigt freigeben
+                    Freigeben
                   </button>
                   <button
                     className="btn-secondary"
-                    disabled={busyId === selected.id || selected.status === "pending"}
+                    disabled={disabled || selected.status === "pending"}
                     onClick={() => void updateStatus(selected.id, "pending")}
                     type="button"
                   >
@@ -268,7 +286,7 @@ export function AdminAltfragenRequests() {
                   </button>
                   <button
                     className="btn-danger"
-                    disabled={busyId === selected.id || selected.status === "denied"}
+                    disabled={disabled || selected.status === "denied"}
                     onClick={() => void updateStatus(selected.id, "denied")}
                     type="button"
                   >
@@ -315,7 +333,7 @@ function Detail(props: { label: string; value: string; onCopy?: () => void; copi
 }
 
 function statusLabel(status: AltfragenRequestStatus): string {
-  if (status === "approved") return "Erledigt";
+  if (status === "approved") return "Freigegeben";
   if (status === "denied") return "Abgelehnt";
   return "Neu";
 }

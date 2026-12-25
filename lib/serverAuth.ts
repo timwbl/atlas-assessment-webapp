@@ -1,3 +1,5 @@
+import {isProtectedAltfragenCatalog} from "./altfragenCatalog";
+import {isEkpSelfTest} from "./ekpAltfragen";
 import type { Assessment } from "./types";
 import { isAltfragenBlock } from "./altfragenBlock";
 
@@ -61,7 +63,8 @@ export async function authenticateWithRead<T>(request: Request, read: () => Prom
 }
 
 export async function canExportAssessment(auth: AuthenticatedRequest, assessment: Assessment): Promise<boolean> {
-  if (!isAltfragenBlock(assessment.block)) return true;
+  if (isEkpSelfTest(assessment.id))return true;
+  if (!isProtectedAltfragenCatalog(assessment.id) && !isAltfragenBlock(assessment.block)) return true;
   return canAccessAltfragen(auth);
 }
 
@@ -130,7 +133,10 @@ async function parseResponse<T>(response: Response): Promise<T> {
       record.error,
       typeof data === "string" ? data : ""
     ].find((value): value is string => typeof value === "string" && !!value.trim());
-    throw new Error(message || `HTTP ${response.status}`);
+    throw Object.assign(new Error(message || `HTTP ${response.status}`), {
+      code: record.code,
+      status: response.status
+    });
   }
   return data as T;
 }

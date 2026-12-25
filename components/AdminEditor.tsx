@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import {useRead,Status} from "./admin/editorial/client";
+import Catalogs from "./admin/editorial/Catalogs";
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { QuestionEditor } from "./QuestionEditor";
 import { QuizEngine } from "./QuizEngine";
@@ -11,7 +13,7 @@ import { isAltfragenAssessment } from "@/lib/altfragenAccess";
 import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { EKP_CATALOGS, EKP_SELF_TEST_ID, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { explanationErrors, validateAssessment } from "@/lib/assessmentValidator";
-import { analyzeQuestionQuality } from "@/lib/questionQuality";
+import { analyzeAssessmentQuality } from "@/lib/questionQuality";
 import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
 import {
   applyStoredQuestionQualityReviews,
@@ -23,6 +25,22 @@ import type { Assessment, AssessmentQuestion } from "@/lib/types";
 const EKP_QUESTIONS_PER_PAGE = 20;
 
 export function AdminEditor({ contentType = "assessment" }: { contentType?: "assessment" | "altfragen" }) {
+  const [legacy,allow]=useState(false);
+  const system=useRead<{enabled:boolean}>({op:"system"});
+  useEffect(()=>{
+    if(!system.error)return;
+    const ctrl=new AbortController();
+    void fetch("/api/admin/access",{signal:ctrl.signal,cache:"no-store"}).then(async res=>{
+      if(res.ok&&(await res.json()).editorial===false&&!ctrl.signal.aborted)allow(true)
+    }).catch(()=>{});
+    return ()=>ctrl.abort();
+  },[system.error]);
+  if(legacy&&!system.data?.enabled)return <LegacyEditor contentType={contentType}/>;
+  if(system.data?.enabled)return <Catalogs type={contentType}/>;
+  if(!system.data)return <Status value={system}/>;
+  return <LegacyEditor contentType={contentType}/>;
+}
+function LegacyEditor({contentType}:{contentType:"assessment"|"altfragen"}){
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [selectedId, setSelectedId] = useState("");
   const [draft, setDraft] = useState<Assessment | null>(null);
@@ -59,13 +77,16 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     void loadEditorItems().then(items => {
       if (!current) return;
       const matching = items.map(applyStoredQuestionQualityReviews).sort(compareAssessmentsByNumber);
-      const { assessment, questionId } = initialEditorSelection(matching, consumeAdminQuestionTarget());
+      const target=consumeAdminQuestionTarget();
+      const { assessment, questionId } = initialEditorSelection(matching,target);
+      if(target&&!assessment) setError("Die verlinkte Frage ist nicht vorhanden.");
       setAssessments(matching);
       setSelectedId(assessment?.id || "");
       setDraft(assessment ? structuredClone(assessment) : null);
       setTargetQuestionId(questionId);
+      if(assessment && questionId) setQuestionPage(Math.floor(assessment.questions.findIndex(q=>q.id===questionId)/EKP_QUESTIONS_PER_PAGE));
       setValidation([]);
-      setQuestionPage(0);
+      if(!questionId)setQuestionPage(0);
       setQuestionSearch("");
       setQuery("");
     }).catch(loadError => {
@@ -138,7 +159,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
     if (!draft) return;
     const typeAOptions = ["A", "B", "C", "D", "E"].map((id, index) => ({ id, text: "", correct: index === 0 }));
     const question: AssessmentQuestion = {
-      id: !!ekpCatalog(draft.id) ? `ekp-${crypto.randomUUID()}` : `q${draft.questions.length + 1}`,
+      id: !!ekpCatalog(draft.id) ? `ekp-${crypto.randomUUID()}` : `q-${crypto.randomUUID()}`,
       type: "A",
       difficulty: 3,
       learningObjectiveId: draft.learningObjectives[0]?.id || "",
@@ -180,6 +201,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
   }
 
   const isEkp = !!ekpCatalog(draft.id);
+  const setAnalysis = analyzeAssessmentQuality(draft);
   const questionNeedle = questionSearch.trim().toLowerCase();
   const matchingQuestions = draft.questions.map((question, index) => ({ question, index })).filter(({ question }) =>
     !isEkp || !questionNeedle || `${question.id} ${question.stem}`.toLowerCase().includes(questionNeedle)
@@ -220,7 +242,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
                 ? (draft.active ? (isEkpSelfTest(draft.id) ? "EKP-Selbsttest · unter Übungen ohne Altfragen-Freigabe verfügbar." : "EKP-Altprüfungsfragen · persönliche Freigabe erforderlich.") : "EKP-Entwurf · nur für die Redaktion sichtbar.")
                 : isProtectedAltfragenCatalog(draft.id)
                   ? "Dieser Katalog wird über die Altfragen-Freigabe bereitgestellt. Änderungen im Editor dienen der Vorschau."
-                  : "Änderungen bleiben lokal im Browser, bis du das JSON exportierst und in /public/assessments ersetzt."}
+                  : "Lokale Vorschau. Ohne Redaktionsspeicher steht nur ein JSON-Export zur Verfügung."}
             </p>
           </div>
           <div className="admin-editor-actions">
@@ -399,7 +421,7 @@ export function AdminEditor({ contentType = "assessment" }: { contentType?: "ass
             <QuestionEditor
               question={question}
               objectives={draft.learningObjectives}
-              qualityAnalysis={analyzeQuestionQuality(draft, question, index)}
+              qualityAnalysis={setAnalysis.questions[index]}
               onChange={(nextQuestion) => {
                 const questions = [...draft.questions];
                 questions[index] = isEkp && nextQuestion.type === question.type

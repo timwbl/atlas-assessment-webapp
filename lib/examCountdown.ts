@@ -4,7 +4,7 @@ type Schedule = Partial<Record<string, { date: string; label?: string }>>;
 
 // Regular written exams only. Keys match semesterPeriod. Never repeat a date in a later year.
 // ILIAS UniBE, Infos/News Human-/Zahnmedizin, checked on 20.12.2026.
-const exams: Record<StudyYear | "year5" | "year6", Schedule> = {
+export const exams: Record<StudyYear | "year5" | "year6", Schedule> = {
   // https://ilias.unibe.ch/go/fold/1360564 · Prüfungstermine, 19.11.2026
   year1: { "2026-hs": { date: "2027-01-14" }, "2027-fs": { date: "2027-06-21" } },
   // https://ilias.unibe.ch/go/fold/1362636 · Prüfungstermine, 21.09.2026

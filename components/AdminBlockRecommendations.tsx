@@ -1,5 +1,6 @@
 "use client";
 
+import { AssetVersions } from "./admin/editorial/Operations";
 import { useEffect, useState } from "react";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import {
@@ -88,6 +89,7 @@ export function AdminBlockRecommendations() {
               <div className="min-w-0">
                 <div className="eyebrow">{block.semesterTitle}</div>
                 <h3 className="mt-1 text-xl font-black">{block.blockTitle}</h3>
+                <AssetVersions id={current.id} area="recommendation" audience={"Studierende · "+block.semesterTitle+" · "+block.blockTitle} refresh={refresh}/>
               </div>
 
               <label className="min-w-0">

@@ -4,9 +4,10 @@ import { validateAssessment } from "./assessmentValidator";
 import type { Assessment, AssessmentSummary, LoadedAssessmentSummary } from "./types";
 
 export function summarizeAssessment(assessment: Assessment): AssessmentSummary {
-  const reviewQuestionIds = assessment.questions.filter(q => q.structuredExplanation?.reviewNote).map(q => q.id);
+  const reviewQuestionIds = assessment.questions.filter(q => q.structuredExplanation?.reviewNote||q.structuredExplanation?.needsReview).map(q => q.id);
   return {
     ...(reviewQuestionIds.length ? {reviewQuestionIds} : {}),
+    ...(assessment.contentVersion?{contentVersion:assessment.contentVersion}:{}),
     id: assessment.id,
     lectureCode: assessment.lectureCode,
     title: assessment.title,
@@ -68,6 +69,7 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
     return {
       file,
       assessment: {
+        ...(text(raw.contentVersion)?{contentVersion:text(raw.contentVersion)}:{}),
         id,
         lectureCode,
         title,

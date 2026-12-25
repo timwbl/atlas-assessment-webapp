@@ -1,5 +1,7 @@
 "use client";
 
+import {AssetVersions,LinkAudit} from "./admin/editorial/Operations";
+import {memory,remember} from "./admin/editorial/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
 import { AdminAltfragenDocumentsManager } from "./AdminAltfragenDocumentsManager";
@@ -53,7 +55,7 @@ const emptyDraft = (): Draft => {
 };
 
 export function AdminDownloadsManager() {
-  const [area, setArea] = useState<"summaries" | "anki" | "altfragen" | "history">("summaries");
+  const [area, setArea] = useState<"summaries" | "anki" | "altfragen" | "history">(()=>memory<{area:"summaries"|"anki"|"altfragen"}>("download",{area:"summaries"}).area);
 
   return (
     <div className="grid gap-4">
@@ -80,6 +82,7 @@ export function AdminDownloadsManager() {
           </button>
         </div>
       </section>
+      <LinkAudit/>
       {area === "history" ? <AdminDownloadHistory /> :
         area === "altfragen" ? <AdminAltfragenDocumentsManager /> : <SummaryDownloadsManager key={area} anki={area === "anki"} />}
     </div>
@@ -95,13 +98,16 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
   const [saving, setSaving] = useState(false);
   const [loading, setLoading] = useState(true);
   const [query, setQuery] = useState("");
+  const [order,sort]=useState("recent");
+  const [focus,choose]=useState(()=>memory("download",{id:""}).id);
+  useEffect(()=>{remember("download",null)},[]);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   const refresh = useCallback(async () => {
     setLoading(true);
     setError("");
     try {
-      setDownloads(await (anki ? loadAnkiDownloads() : loadSummaryDownloads()));
+      setDownloads(await (anki ? loadAnkiDownloads() : loadSummaryDownloads(true)));
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Downloads konnten nicht geladen werden.");
     } finally {
@@ -123,14 +129,16 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
   const blockOptions = useMemo(() => downloadBlocksForSemester(draft.semester), [draft.semester]);
   const filteredDownloads = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return downloads;
-    return downloads.filter((item) => [
+    const sorted=[...downloads].sort((a,b)=>order==="recent"?Date.parse(b.updatedAt)-Date.parse(a.updatedAt):order==="title"?a.title.localeCompare(b.title,"de"):b.version.localeCompare(a.version,"de",{numeric:true}));
+    if(focus)return sorted.filter(item=>item.id===focus);
+    if (!needle) return sorted;
+    return sorted.filter((item) => [
       item.title,
       item.fileName,
       item.blockTitle,
       semesterTitle(item.semester)
     ].join(" ").toLowerCase().includes(needle));
-  }, [downloads, query]);
+  }, [downloads, query,focus,order]);
 
   function resetForm() {
     setDraft(emptyDraft());
@@ -339,6 +347,8 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
             placeholder="Titel, Datei oder Block suchen"
           />
 
+          <div className="mt-3 flex flex-wrap gap-2"><select aria-label="Sortierung" className="input" value={order} onChange={e=>sort(e.target.value)}><option value="recent">Zuletzt geändert</option><option value="title">Titel</option><option value="version">Version</option></select>
+           {focus&&<button className="learn-link" onClick={()=>choose("")}>Alle Dateien zeigen</button>}</div>
           <div className="mt-4 grid max-h-[620px] gap-3 overflow-y-auto pr-1">
             {loading ? (
               <div className="admin-loading" aria-label="Downloads werden geladen"><span /><span /><span /></div>
@@ -358,6 +368,8 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
                       </p>
                     </div>
                   </div>
+                  <p className="mt-1 text-sm">Version {item.version||"–"} · {item.filePath?"Speicherpfad hinterlegt":item.downloadUrl?"Verweis hinterlegt":"Datei beim Abruf prüfen"}</p>
+                  <AssetVersions id={item.id} area="download" audience={anki?"Anki · auch Gäste":"Zusammenfassung · gültiger Semesterzugang"} refresh={refresh}/>
                   <div className="mt-3 grid gap-2 sm:grid-cols-3">
                     <button className="btn-secondary" onClick={() => edit(item)}>Bearbeiten</button>
                     <button className="btn-secondary" onClick={() => void triggerSummaryDownload(item)}>Testdownload</button>

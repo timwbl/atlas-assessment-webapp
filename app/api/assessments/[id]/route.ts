@@ -1,3 +1,4 @@
+import {historical,pinSources,sourceHeader} from "@/lib/editorial/storage";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { NextResponse } from "next/server";
 import { buildPracticeRound, practiceScope } from "@/lib/practicePool";
@@ -16,6 +17,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> }
 ) {
   const id = decodeURIComponent((await context.params).id);
+  const requested=request.headers.get("x-atlas-version");
   if (isProtectedAltfragenCatalog(id)) {
     const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
     const unauthorized = () => NextResponse.json({ error: "Bitte melde dich mit deinem ATLAS-Konto an." }, { status: 401, headers });
@@ -25,7 +27,8 @@ export async function GET(
       if (!result) return unauthorized();
       const { auth, data: assessment } = result;
       if (!assessment || (!assessment.active && auth.profile.role !== "admin")) return missing();
-      return NextResponse.json({ assessment }, { headers });
+      const current=await historical(assessment,requested);
+      return current?NextResponse.json({ assessment:current }, { headers }):missing();
     }
     const auth = await authenticateRequest(request);
     if (!auth) return unauthorized();
@@ -33,7 +36,7 @@ export async function GET(
       return NextResponse.json({ error: "Die Altfragen-Freigabe fehlt." }, { status: 403, headers });
     }
     try {
-      const assessment = examPool(id) ? await loadExamPool(id)
+      const assessment = examPool(id) ? await loadExamPool(id,sourceHeader(request.headers))
         : ekpCatalog(id) ? await loadEkpAssessment(id, auth.profile.role === "admin")
           : await loadMc1Assessment(id);
       // Count only questions retained by the same deduplication as the quiz, without sending solutions.
@@ -46,13 +49,15 @@ export async function GET(
         }
         return NextResponse.json({ sources: Array.from(sources, ([id, questionIds]) => ({ id, questionIds })) }, { headers });
       }
-      return assessment ? NextResponse.json({ assessment }, { headers }) : missing();
+      const current=assessment&&await historical(assessment,requested);
+      return current ? NextResponse.json({ assessment:current }, { headers }) : missing();
     } catch {
       return NextResponse.json({ error: "Der Fragenkatalog ist zurzeit nicht verfügbar." }, { status: 503, headers });
     }
   }
 
-  const assessment = await loadServerAssessmentById(id);
+  const loaded = await loadServerAssessmentById(id);
+  const assessment = loaded&&await historical(loaded,requested);
 
   if (assessment && request.headers.get("x-atlas-practice-only")==="1" && isAltfragenBlock(assessment.block)) {
     return NextResponse.json({error:"Die persönliche Freigabe fehlt."},{status:403,headers:{"Cache-Control":"private, no-store"}});
@@ -87,7 +92,12 @@ export async function POST(request:Request,context:{params:Promise<{id:string}>}
     return NextResponse.json({error:"Ungültige Auswahl."},{status:400,headers});
   }
   const files = await loadAssessmentFiles();
-  const assessment = buildPracticeRound(scope,files.flatMap(row=>row.assessment ? [row.assessment] : []),ids);
+  const current=files.flatMap(row=>row.assessment?[row.assessment]:[]);
+  let bank;
+  try{bank=await pinSources(current,sourceHeader(request.headers))}catch{
+    return NextResponse.json({error:"Eine frühere Fassung fehlt."},{status:409,headers})
+  }
+  const assessment = buildPracticeRound(scope,bank,ids);
   return assessment ? NextResponse.json({assessment},{headers})
     : NextResponse.json({error:"Der Fragenkatalog hat sich geändert."},{status:409,headers});
 }

@@ -263,7 +263,7 @@ function inferBloomLevel(question: AssessmentQuestion, transferSignals: readonly
   return "understanding";
 }
 
-function inferDifficulty(question: AssessmentQuestion, bloom: BloomLevel): QuestionDifficulty {
+export function inferDifficulty(question: AssessmentQuestion, bloom: BloomLevel): QuestionDifficulty {
   if (question.difficulty >= 5 || bloom === "clinical_reasoning") return "very_hard";
   if (question.difficulty >= 4 || bloom === "transfer" || bloom === "mechanism") return "hard";
   if (question.difficulty >= 2 || bloom === "application" || bloom === "understanding") return "medium";

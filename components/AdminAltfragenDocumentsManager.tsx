@@ -1,5 +1,7 @@
 "use client";
 
+import {AssetVersions} from "./admin/editorial/Operations";
+import {memory,remember} from "./admin/editorial/client";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -54,6 +56,9 @@ export function AdminAltfragenDocumentsManager() {
   const [draft, setDraft] = useState<Draft>(() => emptyDraft());
   const [editing, setEditing] = useState<AltfragenDocument | null>(null);
   const [query, setQuery] = useState("");
+  const [order,sort]=useState("recent");
+  const [focus,choose]=useState(()=>memory("download",{id:""}).id);
+  useEffect(()=>{remember("download",null)},[]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
@@ -73,21 +78,23 @@ export function AdminAltfragenDocumentsManager() {
   );
   const filtered = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    if (!needle) return documents;
-    return documents.filter((item) => [
+    const sorted=[...documents].sort((a,b)=>order==="recent"?Date.parse(b.updatedAt)-Date.parse(a.updatedAt):order==="title"?a.title.localeCompare(b.title,"de"):b.version.localeCompare(a.version,"de",{numeric:true}));
+    if(focus)return sorted.filter(item=>item.id===focus);
+    if (!needle) return sorted;
+    return sorted.filter((item) => [
       item.title,
       item.fileName,
       item.blockTitle,
       item.description,
       semesterTitle(item.semester)
     ].join(" ").toLowerCase().includes(needle));
-  }, [documents, query]);
+  }, [documents, query,focus,order]);
 
   async function refresh() {
     setLoading(true);
     setError("");
     try {
-      setDocuments(await loadAltfragenDocuments());
+      setDocuments(await loadAltfragenDocuments(true));
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Altfragen-Dokumente konnten nicht geladen werden.");
     } finally {
@@ -323,6 +330,8 @@ export function AdminAltfragenDocumentsManager() {
             placeholder="Titel, Datei oder Block suchen"
           />
 
+          <div className="mt-3 flex flex-wrap gap-2"><select aria-label="Sortierung" className="input" value={order} onChange={e=>sort(e.target.value)}><option value="recent">Zuletzt geändert</option><option value="title">Titel</option><option value="version">Version</option></select>
+           {focus&&<button className="learn-link" onClick={()=>choose("")}>Alle Dateien zeigen</button>}</div>
           <div className="mt-4 grid max-h-[620px] gap-3 overflow-y-auto pr-1">
             {loading ? (
               <div className="admin-loading" aria-label="Dokumente werden geladen"><span /><span /><span /></div>
@@ -338,6 +347,8 @@ export function AdminAltfragenDocumentsManager() {
                   <p className="mt-2 text-sm text-[var(--muted)]">
                     {item.fileName} · {formatFileSize(item.fileSize)} · {formatUploadDate(item.uploadDate)}
                   </p>
+                  <p className="mt-1 text-sm">Version {item.version||"–"} · {item.filePath?"Speicherpfad hinterlegt":item.downloadUrl?"Verweis hinterlegt":"Datei beim Abruf prüfen"}</p>
+                  <AssetVersions id={item.id} area="download" audience={"Altfragen · persönliche Freigabe"} refresh={refresh}/>
                   <div className="mt-3 grid gap-2 sm:grid-cols-3">
                     <button className="btn-secondary" onClick={() => edit(item)} type="button">Bearbeiten</button>
                     <button className="btn-secondary" onClick={() => void triggerSummaryDownload(item)} type="button">Testdownload</button>

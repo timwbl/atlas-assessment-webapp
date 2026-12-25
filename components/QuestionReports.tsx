@@ -22,7 +22,7 @@ async function reports(method: "GET" | "POST" | "PATCH", body?: unknown) {
   return value;
 }
 
-export function ReportQuestion({ assessmentId, questionId }: { assessmentId: string; questionId: string }) {
+export function ReportQuestion({ assessmentId, questionId,options,sourceVersion }: { assessmentId: string; questionId: string; sourceVersion?:string; options?:AssessmentQuestion["options"] }) {
   const [visible, setVisible] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
@@ -39,7 +39,7 @@ export function ReportQuestion({ assessmentId, questionId }: { assessmentId: str
           setBusy(true);
           setError("");
           try {
-            await reports("POST", { assessmentId, questionId, reason: form.get("reason"), note: form.get("note") });
+            await reports("POST", { assessmentId, questionId, sourceVersion, reason: form.get("reason"), note: form.get("note"),optionId:form.get("option") });
             setSent(true);
             dismiss();
           } catch (e) { setError(e instanceof Error ? e.message : "Senden fehlgeschlagen."); }
@@ -52,6 +52,11 @@ export function ReportQuestion({ assessmentId, questionId }: { assessmentId: str
               {reportReasons.map((label) => <option key={label}>{label}</option>)}
             </select>
           </label>
+          {options?.length&&<label>Betroffene Antwort (optional)
+            <select className="input mt-2" name="option" defaultValue=""><option value="">Ganze Frage</option>
+              {options.map((o,i)=><option key={o.originalId||o.id} value={o.originalId||o.id}>{o.displayId||String.fromCharCode(65+i)} · {o.text.slice(0,72)}</option>)}
+            </select>
+          </label>}
           <label>Hinweis an die Redaktion (optional)
             <textarea name="note" rows={3} maxLength={600} className="input mt-2" placeholder="Bitte keine persönlichen Daten eingeben." />
           </label>

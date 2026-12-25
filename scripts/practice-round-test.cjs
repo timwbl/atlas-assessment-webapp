@@ -13,6 +13,9 @@ const {practiceScope,practiceBlock,practiceDepths,estimatedMinutes,practiceSelec
 const {roundCounts,chooseRound}=require("../lib/training");
 const {blockColor}=require("../lib/blockColors");
 const {formatBlockLabel}=require("../lib/blockLabels");
+// Keep the real versioning path while isolating the unit suite from Netlify.
+const editorialStorage=require("../lib/editorial/storage");
+editorialStorage.readManifest=async()=>({data:editorialStorage.empty(),etag:""});
 const {loadAssessmentFiles}=require("../lib/serverAssessments");
 const {summarizeAssessment}=require("../lib/assessmentSummary");
 const {validateAssessment}=require("../lib/assessmentValidator");
