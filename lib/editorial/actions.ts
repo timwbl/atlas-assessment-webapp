@@ -1,4 +1,5 @@
 import type { Assessment } from "../types";
+import { mc2Catalog } from "../semesterFour";
 import { isAltfragenBlock } from "../altfragenBlock";
 import { validateAssessment } from "../assessmentValidator";
 import { validateEkpCatalog } from "../serverEkpAltfragen";
@@ -384,14 +385,20 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
       id = a.id;
     if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,160}$/.test(id) || id in m.sets || items.has(id))
       throw new Failure("Ungültige oder bereits belegte Set-ID.", 409);
-    if (
+    const spring = mc2Catalog(id);
+    if (spring) {
+      if (a.block !== spring.catalogBlock || a.questions.some(q => q.blockId && q.blockId !== spring.blockId))
+        throw new Failure("Der eMC2-Katalog gehört zu " + spring.catalogBlock + ".");
+    } else if (
       family(id) !== "Übung" ||
       isAltfragenBlock(a.block) ||
       /^(altfragen|practice|exam|daily|ekp|mixed|pool|review|simulation)[-_]/i.test(id) ||
-      (isEkpPractice(id) ? a.block !== "EKP" || a.lectureCode !== "EKP" : !study(a).block || a.block === "EKP") ||
-      a.questions.some((q) => q.sourceAssessmentId || q.sourceQuestionId)
-    )
+      (isEkpPractice(id) ? a.block !== "EKP" || a.lectureCode !== "EKP" : !study(a).block || a.block === "EKP")
+    ) {
       throw new Failure("Nur reguläre Übungen mit eindeutiger Studienzuordnung können angelegt werden.");
+    }
+    if (a.questions.some(q => q.sourceAssessmentId || q.sourceQuestionId))
+      throw new Failure("Mischrunden können nicht als Originalkatalog importiert werden.");
     if (a.questions.some((q) => q.id in Object.prototype || q.options.some((o) => o.id in Object.prototype)))
       throw new Failure("Reservierte Kennung im Import.");
     a.active = true;
@@ -404,7 +411,10 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
       if (!c.evidence || typeof c.evidence !== "object" || Array.isArray(c.evidence))
         throw new Failure("Ungültiges Format der internen Nachweise.", 422);
       const ids = new Set(a.questions.map(q => q.id));
-      for (const [qid, entry] of Object.entries(c.evidence)) {
+      for (const [qid, provided] of Object.entries(c.evidence)) {
+        const entry = spring && provided && typeof provided === "object"
+          ? { ...provided, anki: provided.anki ?? "", comparison: provided.comparison ?? "" }
+          : provided;
         if (!ids.has(qid) || !entry || typeof entry !== "object" ||
           ![entry.source, entry.anki, entry.comparison, entry.date].every(s => typeof s === "string") ||
           (entry.options !== undefined && (!entry.options || typeof entry.options !== "object" ||

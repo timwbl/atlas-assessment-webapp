@@ -2,7 +2,7 @@ import { getStore } from "@netlify/blobs";
 import { createHash } from "node:crypto";
 import type { Assessment } from "../types";
 import type { Manifest, SetState } from "./model";
-import { effective, identity } from "./model";
+import { effective, identity, family } from "./model";
 import { isEkpPractice } from "../ekpAltfragen";
 // Only this server module accesses the private revision store. No browser key or public file writes.
 export const fixture = () =>
@@ -130,7 +130,11 @@ async function releasedVersion(key: string, id: string) {
 
 // A created set has no local base file. Reading its original upload before
 // fetching its current publication would transfer the entire set twice.
-export async function activeCreated(id: string, m: Manifest, now = Date.now()): Promise<Assessment | null> {
+export async function activeCreated(
+  id: string, m: Manifest, now = Date.now(), kind: "Übung" | "Altfrage" = "Übung",
+): Promise<Assessment | null> {
+  // Public catalogue, search, exercise and daily loaders may only read exercises.
+  if (family(id) !== kind) return null;
   const state = m.sets[id];
   if (!state?.created || state.hidden) return null;
   const key = liveKey(state, now);

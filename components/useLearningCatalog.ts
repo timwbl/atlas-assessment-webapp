@@ -6,6 +6,7 @@ import { getProgressSnapshot, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore
 import { accessGeneration, readinessSupplement, subscribeToAccess } from "@/lib/readinessCatalog";
 import { isThreeDContent } from "@/lib/studyProgram";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { mc2Catalog } from "@/lib/semesterFour";
 import { isYearOneCatalog, mc1Catalog } from "@/lib/mc1Altfragen";
 import { isMixedRound } from "@/lib/practicePool";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
@@ -33,6 +34,7 @@ export function useLearningCatalog() {
       if (isEkpSelfTest(id)) includeEkp = true;
       else if (ekpCatalog(id)) families.add("ekp");
       else if (mc1Catalog(id)) families.add("mc1");
+      else if (mc2Catalog(id)) families.add("mc2");
       else if (isYearOneCatalog(id)) families.add("year1");
       else includeBase = true;
     }

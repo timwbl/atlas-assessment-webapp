@@ -447,7 +447,7 @@ export function prepareEkpSelfTest() {
   });
 }
 
-export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1" | "year1", strict=false): Promise<LoadedAssessmentSummary[]> {
+export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1" | "mc2" | "year1", strict=false): Promise<LoadedAssessmentSummary[]> {
   const session = await ensureSession();
   if (!session) {
     if (strict) throw new StudyLoadError(401,"Melde dich erneut an, um die Altfragen zu öffnen.");

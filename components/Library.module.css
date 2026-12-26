@@ -519,15 +519,18 @@
   align-items: center;
   line-height: 1.36;
 }
+.blockChoice[data-empty] {
+  cursor: default;
+}
 @media (hover: hover) {
-  .blockChoice:hover {
+  button.blockChoice:hover {
     background: color-mix(in srgb, var(--atlas-text) 4%, var(--atlas-panel-strong));
   }
   .blockChoice:hover .blockArrow {
     color: var(--atlas-active-text);
   }
 }
-.blockChoice:active {
+button.blockChoice:active {
   background: color-mix(in srgb, var(--atlas-text) 8%, var(--atlas-panel-strong));
 }
 .blocks .blockChoice:focus-visible {
@@ -550,6 +553,17 @@
   width: 3.25rem;
   height: 3.25rem;
   color: color-mix(in srgb, var(--course) 81%, var(--atlas-text));
+}
+[data-semester="FS2027"] .blockIcon {
+  color: var(--course);
+}
+@media (prefers-color-scheme: dark) {
+  [data-semester="FS2027"] .blockIcon {
+    color: color-mix(in srgb, var(--course) 62%, white);
+  }
+}
+:global(.dark) [data-semester="FS2027"] .blockIcon {
+  color: color-mix(in srgb, var(--course) 62%, white);
 }
 .blockIcon > svg {
   grid-area: 1/1;

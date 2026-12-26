@@ -5,6 +5,8 @@ import {cookies} from "next/headers";
 import { NextResponse } from "next/server";
 import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
 import { loadServerAssessmentById } from "@/lib/serverAssessments";
+import { mc2Catalog } from "@/lib/semesterFour";
+import { loadMc2Assessment } from "@/lib/serverMc2Altfragen";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
@@ -37,9 +39,11 @@ export async function POST(request: Request) {
   try {
     const ekp = ekpCatalog(assessmentId);
     const mc1 = mc1Catalog(assessmentId) || isYearOneCatalog(assessmentId);
-    const protectedContent = !!(ekp || mc1) && !isEkpSelfTest(assessmentId);
+    const mc2 = mc2Catalog(assessmentId);
+    const protectedContent = !!(ekp || mc1 || mc2) && !isEkpSelfTest(assessmentId);
     if (protectedContent && !await canAccessAltfragen(auth)) return response({}, 403);
     const loaded = ekp ? await loadEkpAssessment(assessmentId)
+      : mc2 ? await loadMc2Assessment(assessmentId)
       : mc1 ? await loadMc1Assessment(assessmentId) : await loadServerAssessmentById(assessmentId);
     if(sourceVersion&&(typeof sourceVersion!=="string"||!/^[0-9a-f]{32}$/.test(sourceVersion)))return response({error:"Fassung ungültig."},400);
     const assessment=loaded&&await historical(loaded,typeof sourceVersion==="string"?sourceVersion:null);

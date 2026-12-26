@@ -3,8 +3,8 @@ import type { AtlasIconName } from "./AtlasIcon";
 export const blockIcons: Record<string, AtlasIconName> = {
   block1: "heart",
   block2: "cells",
-  block3: "atom",
-  block4: "pulse",
+  block3: "pulse",
+  block4: "atom",
   block5: "ethics",
   block6: "planetary",
   block7: "psychosocial",

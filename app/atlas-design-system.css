@@ -884,7 +884,7 @@ body {
     background-color var(--atlas-motion-fast) var(--atlas-ease-out);
 }
 
-.catalog-card:hover {
+.catalog-card:not([data-empty]):hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 24%, var(--atlas-hairline));
   box-shadow: var(--atlas-shadow-card);
@@ -906,6 +906,10 @@ body {
   border-radius: 15px;
   background: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 13%, transparent);
   color: var(--catalog-accent, var(--atlas-blue));
+}
+
+.catalog-card[data-semester="FS2027"] .catalog-card-icon {
+  --catalog-dark-accent: color-mix(in srgb, var(--catalog-accent) 62%, white);
 }
 
 .catalog-card-icon .atlas-icon {
@@ -5003,9 +5007,9 @@ body.atlas-sidebar-collapsed .account-avatar {
   .catalog-card-icon,
   .download-file-icon,
   .auth-modal-mark {
-    border-color: color-mix(in srgb, var(--atlas-blue) 22%, var(--atlas-hairline)) !important;
-    background: color-mix(in srgb, var(--atlas-blue) 14%, var(--atlas-panel-tint)) !important;
-    color: var(--atlas-blue) !important;
+    border-color: color-mix(in srgb, var(--catalog-dark-accent, var(--atlas-blue)) 22%, var(--atlas-hairline)) !important;
+    background: color-mix(in srgb, var(--catalog-dark-accent, var(--atlas-blue)) 14%, var(--atlas-panel-tint)) !important;
+    color: var(--catalog-dark-accent, var(--atlas-blue)) !important;
   }
 
   .account-popover {
@@ -5265,9 +5269,9 @@ body.atlas-sidebar-collapsed .account-avatar {
 .dark .catalog-card-icon,
 .dark .download-file-icon,
 .dark .auth-modal-mark {
-  border-color: color-mix(in srgb, var(--atlas-blue) 22%, var(--atlas-hairline)) !important;
-  background: color-mix(in srgb, var(--atlas-blue) 14%, var(--atlas-panel-tint)) !important;
-  color: var(--atlas-blue) !important;
+  border-color: color-mix(in srgb, var(--catalog-dark-accent, var(--atlas-blue)) 22%, var(--atlas-hairline)) !important;
+  background: color-mix(in srgb, var(--catalog-dark-accent, var(--atlas-blue)) 14%, var(--atlas-panel-tint)) !important;
+  color: var(--catalog-dark-accent, var(--atlas-blue)) !important;
 }
 
 .dark .library-title,

@@ -1,5 +1,6 @@
 "use client";
 
+import { semesterFour } from "./semesterFour";
 import { getCurrentProfile } from "./cloudProgress";
 import { ensureSession, getStoredSession, getSupabaseConfig, isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
 
@@ -146,32 +147,14 @@ const SUMMARY_BLOCK_CONFIG: Record<SemesterId, Array<Omit<SummaryBlock, "semeste
       matchTerms: ["j2 block 3", "niere", "elektrolyt", "saure basen", "säure basen"]
     }
   ],
-  FS2027: [
-    {
-      id: "FS2027-block-4",
-      title: "Block 4",
-      subtitle: "Blut und Abwehr",
-      canonicalBlockId: "j2-block4",
-      order: 1,
-      matchTerms: ["j2 block 4", "blut", "abwehr"]
-    },
-    {
-      id: "FS2027-block-5",
-      title: "Block 5",
-      subtitle: "Endokrinologie, Reproduktionsorgane, Sexualität",
-      canonicalBlockId: "j2-block5",
-      order: 2,
-      matchTerms: ["j2 block 5", "endokrinologie", "reproduktion", "sexualitat", "sexualität"]
-    },
-    {
-      id: "FS2027-block-6",
-      title: "Block 6",
-      subtitle: "ZNS, Sinnesorgane, Verhalten",
-      canonicalBlockId: "j2-block6",
-      order: 3,
-      matchTerms: ["j2 block 6", "zns", "sinnesorgane", "verhalten"]
-    }
-  ]
+  FS2027: semesterFour.map(({ number, subtitle, blockId, matchTerms }, index) => ({
+    id: `FS2027-block-${number}`,
+    title: `Block ${number}`,
+    subtitle,
+    canonicalBlockId: blockId,
+    order: index + 1,
+    matchTerms,
+  }))
 };
 
 export const SUMMARY_BLOCKS: SummaryBlock[] = DOWNLOAD_SEMESTERS.flatMap((semester) => (

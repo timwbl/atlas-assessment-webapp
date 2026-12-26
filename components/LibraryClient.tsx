@@ -47,7 +47,7 @@ export function LibraryClient() {
       <div className={styles.bar}>
         <h1 className="sr-only">Übungen</h1>
         <ExerciseTerm term={term} />
-        <Link prefetch={false} className={styles.past} href={"/altfragen" + (term.year ? "?year=" + term.year : "")}>
+        <Link prefetch={false} className={styles.past} href={term.semester === "FS2027" ? "/altfragen?year=year2&exam=eMC2" : "/altfragen" + (term.year ? "?year=" + term.year : "")}>
           <AtlasIcon name="archive" size={18} /> Altfragen
         </Link>
       </div>
@@ -107,6 +107,10 @@ function Catalog({ term }: { term: Term }) {
   const groups = useMemo(() => {
     const ids = exam && config ? config.exams[exam]?.blocks : null;
     const map = new Map<string, AssessmentSummary[]>();
+    // Keep the semester visible as lectures are released one block at a time.
+    for (const { canonicalBlockId: id } of blocks) {
+      if (semester === "FS2027" && id && (!ids || ids.includes(id))) map.set(id, []);
+    }
     for (const item of list) {
       const id = blockIdForContent(item) || "EKP";
       if (ids && !ids.includes(id)) continue;
@@ -114,7 +118,7 @@ function Catalog({ term }: { term: Term }) {
       map.get(id)!.push(item);
     }
     return [...map].sort(([a], [b]) => a.localeCompare(b, "de", { numeric: true }));
-  }, [list, exam, config]);
+  }, [list, exam, config, blocks, semester]);
   const subjects = useMemo(() => availableAssessmentSubjects(list), [list]);
   const candidates = useMemo(() => searchLectures(list, filters.q), [list, filters.q]);
   const permitted = useMemo(
@@ -143,6 +147,7 @@ function Catalog({ term }: { term: Term }) {
   const locked = !!(filters.block || filters.subject || currentExam);
   const showBlocks =
     !searching && !ekp && !filters.subject && groups.length > 0 && (!filters.block || !!activeBlock);
+  const hasTraining = !free && permitted.size > 0;
   const showActive = !!(currentExam || filters.subject || (filters.block && !showBlocks));
   const change = (patch: Partial<Filter>) => {
     setTraining(false);
@@ -230,6 +235,14 @@ function Catalog({ term }: { term: Term }) {
       input.current?.blur();
       document.querySelector<HTMLAnchorElement>("[data-exercise]")?.focus();
     }
+  }
+  if (showBlocks && !list.length && !activeBlock && !data.loading && !data.error && !data.stale) {
+    return (
+      <>
+        <div className={styles.blockBar}><h2>Blöcke · {config?.defaultExamGroup[0]}</h2></div>
+        <ExerciseBlocks groups={groups} blocks={blocks} progress={data.progress} free={free} />
+      </>
+    );
   }
   const practice = (
     <>
@@ -323,7 +336,7 @@ function Catalog({ term }: { term: Term }) {
             value={filters.block}
             options={[
               { value: "", label: "Alle Blöcke" },
-              ...groups.map(([id, a]) => ({ value: id, label: formatBlockLabel(a[0].block) })),
+              ...groups.flatMap(([id, a]) => a.length ? [{ value: id, label: formatBlockLabel(a[0].block) }] : []),
             ]}
             onChange={(block) => change({ block })}
           />
@@ -344,7 +357,7 @@ function Catalog({ term }: { term: Term }) {
           )}
           {filters.block && !showBlocks && (
             <button type="button" onClick={() => change({ block: "" })} aria-label="Blockfilter entfernen">
-              {activeBlock ? formatBlockLabel(activeBlock[1][0].block) : "Blockfilter"}
+              {activeBlock ? formatBlockLabel(activeBlock[1][0]?.block || activeBlock[0]) : "Blockfilter"}
               <X size={15} />
             </button>
           )}
@@ -404,7 +417,7 @@ function Catalog({ term }: { term: Term }) {
                     Blöcke
                   </h2>
                 )}
-                {!free && (
+                {hasTraining && (
                   <button
                     type="button"
                     ref={trainingToggle}
@@ -416,7 +429,7 @@ function Catalog({ term }: { term: Term }) {
                   </button>
                 )}
               </div>
-              {!free && (
+              {hasTraining && (
                 <div id="exercise-training" hidden={!training}>
                   {training && practice}
                 </div>

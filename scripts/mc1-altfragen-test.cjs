@@ -363,7 +363,7 @@ async function main() {
   failCatalog=true;
   assert.equal((await score("approved")).status,503,"no stale IDs on failed revalidation");
   failCatalog=false;
-  for (const [family, expected] of [["mc1",4], ["year1",9], ["ekp",0]]) {
+  for (const [family, expected] of [["mc1",4], ["mc2",0], ["year1",9], ["ekp",0]]) {
     const filtered = token => new Request(`https://atlas.fixture.invalid?family=${family}`, { headers:request(token).headers });
     assert.equal((await list.GET(filtered("pending"))).status,403);
     const response = await list.GET(filtered("approved"));
@@ -385,6 +385,53 @@ async function main() {
     const {empty,digest}=load("lib/editorial/storage.ts");
     const data=empty();
     testManifest={etag:"test",data};
+    const { semesterFour } = load("lib/semesterFour.ts");
+    const { family, study } = load("lib/editorial/model.ts");
+    const { isProtectedAltfragenCatalog, catalogMatchesExam } = load("lib/altfragenCatalog.ts");
+    const { activeCreated } = load("lib/editorial/storage.ts");
+    const { loadServerAssessmentById, loadAssessmentSummaries } = load("lib/serverAssessments.ts");
+    const get = (id, role) => detail.GET(request(role), { params: Promise.resolve({id}) });
+    const springList = async () => (await (await score("approved", "mc2")).json()).assessments.map(r=>r.assessment);
+    assert.deepEqual(semesterFour.map(s=>s.blockId), ["j2-block4","j2-block5","j2-block6"]);
+    assert.deepEqual(semesterFour.map(s=>blockColor(s.blockId)), ["#1E7022","#005B4D","#007783"]);
+    for (const {catalogId:id,catalogBlock:block,blockId} of semesterFour) {
+      const entry = {...ekpSample({id,tag:"Altfrage"}),block};
+      const hash = digest(entry);
+      testVersions.set("v/"+hash,entry);
+      const state = data.sets[id] = {created:hash, draft:hash};
+      assert.equal(family(id),"Altfrage");
+      assert.equal(study(entry).term,"4. Fachsemester");
+      assert.equal(study(entry).block,blockId);
+      assert.ok(isProtectedAltfragenCatalog(id));
+      assert.ok(catalogMatchesExam(entry,"year2","eMC2"));
+      assert.ok(!catalogMatchesExam(entry,"year1","eMC2") && !catalogMatchesExam(entry,"year2","eMC1"));
+      assert.equal((await get(id,"approved")).status,404,"draft stays private");
+      assert.ok(!(await springList()).some(row=>row.id===id));
+      state.published=hash;
+      assert.equal((await get(id)).status,401);
+      assert.equal((await get(id,"pending")).status,403);
+      assert.equal((await get(id,"approved")).status,200);
+      assert.equal(await activeCreated(id,data),null,"private catalogue in public loader");
+      assert.equal(await loadServerAssessmentById(id),null);
+      state.paused=[entry.questions[0].id];
+      assert.equal((await springList()).find(row=>row.id===id).questionCount,19);
+      state.hidden=true;
+      assert.equal((await get(id,"approved")).status,404);
+      assert.ok(!(await springList()).some(row=>row.id===id));
+      state.hidden=false;
+    }
+    assert.equal((await springList()).length,3);
+    const fullSpring=await list.GET(new Request("https://atlas.fixture.invalid?family=mc2", {headers:request("approved").headers}));
+    assert.deepEqual((await fullSpring.json()).assessments.map(r=>r.assessment.id),semesterFour.map(s=>s.catalogId));
+    assert.ok(!(await loadAssessmentSummaries()).some(row=>row.assessment?.id.startsWith("altfragen_j2_mc2_")));
+    const mixed=await get("altfragen_mix_year2_eMC2","approved");
+    assert.equal(mixed.status,200);
+    const mixedItems=(await mixed.json()).assessment.questions;
+    assert.equal(mixedItems.length,57);
+    assert.ok(mixedItems.every(q=>semesterFour.some(s=>s.catalogId===q.sourceAssessmentId)));
+    assert.equal((await get("altfragen_mix_year2_eMC2","pending")).status,403);
+    for (const slot of semesterFour) delete data.sets[slot.catalogId];
+    assert.deepEqual(await springList(),[]);
     const [a,b,c]=assessments.map(row=>row.assessment);
     data.sets[a.id]={hidden:true};
     data.sets[b.id]={paused:[b.questionIds[0]]};

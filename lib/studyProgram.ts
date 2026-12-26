@@ -1,3 +1,4 @@
+import { semesterFour } from "./semesterFour";
 import { isEkpExercise } from "./ekpAltfragen";
 import type { AssessmentSummary } from "./types";
 
@@ -74,7 +75,7 @@ export const STUDY_PROGRAM_CONFIG = {
         exams: {
           eMC2: {
             label: "eMC2",
-            blocks: ["j2-block4", "j2-block5", "j2-block6"]
+            blocks: semesterFour.map((block) => block.blockId)
           }
         },
         defaultExamGroup: ["eMC2"]

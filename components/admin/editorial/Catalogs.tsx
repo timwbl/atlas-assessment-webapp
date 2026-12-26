@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { QuizEngine } from "@/components/QuizEngine";
 import { AdminAltfragenCatalogImport } from "@/components/AdminMc1CatalogImport";
+import { mc2Catalog, semesterFour } from "@/lib/semesterFour";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { effective, type Data, type Detail, type ListResult, type Evidence } from "@/lib/editorial/model";
 import type { Assessment } from "@/lib/types";
@@ -17,6 +18,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
     [upload, stage] = useState<Assessment>(),
     [proof, setProof] = useState<Record<string, Evidence>>(),
     [reason, explain] = useState("");
+  const past = type === "altfragen";
   const result = useRead<{ data: Data }>({ op: "coverage", filters: { view: "all" } }),
     sets = result.data?.data.sets;
   const list = sets?.filter(
@@ -88,65 +90,79 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
     <div className={s.root}>
       <Status value={result} />
       <Warnings items={result.data?.data.warnings} />
-      {type === "altfragen" ? (
+      {past && (
         <details className={s.surface}>
           <summary>Erstimport für geschützte Kataloge</summary>
           <AdminAltfragenCatalogImport onImported={result.refresh} />
         </details>
-      ) : (
-        <details className={s.surface}>
-          <summary>Neue Übung als Entwurf importieren</summary>
-          <p>
-            Hinterlege zu jeder Frage die Fundstelle und den Abgleich mit den Anki-Karten. Fehlt der passende
-            Stapel, halte das im Nachweis fest. Bis zur Freigabe bleibt der Entwurf privat.
-          </p>
-          <input
-            aria-label="Neue Übung importieren"
-            type="file"
-            accept=".json,application/json"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
-              stage(undefined);
-              setProof(undefined);
-              say("");
-              if (!file) return;
-              try {
-                if (file.size > 4800000) throw Error("Datei zu gross. Bilder zuerst verkleinern.");
-                const raw = JSON.parse(await file.text());
-                const r = validateAssessment(raw);
-                if (!r.ok) throw Error(r.errors.slice(0, 8).join(" · "));
-                if (!raw.id || raw.questions.some((q: { id?: string }) => !q.id))
-                  throw Error("Stabile IDs für Set und Fragen sind erforderlich.");
-                if (sets?.some((a) => a.id === r.value.id))
-                  throw Error(
-                    "Set besteht bereits. Unter Freigabe → Import und Export die Fassungen vergleichen.",
-                  );
-                setProof(raw.editorialEvidence);
-                stage(r.value);
-              } catch (error) {
-                say(error instanceof SyntaxError ? "Keine gültige JSON-Datei." : (error as Error).message);
-              }
-            }}
-          />
-          {upload && (
-            <>
-              <p>
-                {upload.lectureCode} · {upload.title} · {upload.questions.length} Fragen · {upload.block}
-                {proof && " · " + Object.keys(proof).length + " interne Nachweise"}
-              </p>
-              <input
-                aria-label="Importgrund"
-                value={reason}
-                placeholder="Grund für den Import"
-                onChange={(e) => explain(e.target.value)}
-              />
-              <button className={s.primary} disabled={busy || !reason.trim()} onClick={() => void create()}>
-                Entwurf anlegen und prüfen
-              </button>
-            </>
-          )}
-        </details>
       )}
+      <details className={s.surface}>
+        <summary>{past ? "eMC2-Altfragen als Entwurf importieren" : "Neue Übung als Entwurf importieren"}</summary>
+        {past ? (
+          <>
+            <p>Pro Block eine JSON-Datei mit der passenden Kennung und Blockbezeichnung importieren. Der Entwurf bleibt bis zur Freigabe privat.</p>
+            {semesterFour.map(slot => (
+              <div className={s.rule} key={slot.catalogId}>
+                <strong>Block {slot.number} · {slot.subtitle}</strong>
+                <small>{!sets ? "Wird geprüft" : sets.some(a => a.id === slot.catalogId) ? "Bereits angelegt" : "Noch leer"}</small>
+                <span className="break-words"><code>{slot.catalogId}</code> · {slot.catalogBlock}</span>
+              </div>
+            ))}
+          </>
+        ) : <p>
+          Hinterlege zu jeder Frage die Fundstelle und den Abgleich mit den Anki-Karten. Fehlt der passende
+          Stapel, halte das im Nachweis fest. Bis zur Freigabe bleibt der Entwurf privat.
+        </p>}
+        <input
+          aria-label={past ? "eMC2-Altfragen importieren" : "Neue Übung importieren"}
+          type="file"
+          accept=".json,application/json"
+          onChange={async (e) => {
+            const file = e.target.files?.[0];
+            stage(undefined);
+            setProof(undefined);
+            say("");
+            if (!file) return;
+            try {
+              if (file.size > 4800000) throw Error("Datei zu gross. Bilder zuerst verkleinern.");
+              const raw = JSON.parse(await file.text());
+              const r = validateAssessment(raw);
+              if (!r.ok) throw Error(r.errors.slice(0, 8).join(" · "));
+              if (!raw.id || raw.questions.some((q: { id?: string }) => !q.id))
+                throw Error("Stabile IDs für Set und Fragen sind erforderlich.");
+              const slot = mc2Catalog(r.value.id);
+              if (past && (!slot || r.value.block !== slot.catalogBlock))
+                throw Error("Kennung und Block müssen zum selben eMC2-Katalog gehören.");
+              if (!past && slot) throw Error("eMC2-Altfragen unter «Altfragen» importieren.");
+              if (sets?.some((a) => a.id === r.value.id))
+                throw Error(
+                  "Set besteht bereits. Unter Freigabe → Import und Export die Fassungen vergleichen.",
+                );
+              setProof(raw.editorialEvidence);
+              stage(r.value);
+            } catch (error) {
+              say(error instanceof SyntaxError ? "Keine gültige JSON-Datei." : (error as Error).message);
+            }
+          }}
+        />
+        {upload && (
+          <>
+            <p>
+              {upload.lectureCode} · {upload.title} · {upload.questions.length} Fragen · {upload.block}
+              {proof && " · " + Object.keys(proof).length + " interne Nachweise"}
+            </p>
+            <input
+              aria-label="Importgrund"
+              value={reason}
+              placeholder="Grund für den Import"
+              onChange={(e) => explain(e.target.value)}
+            />
+            <button className={s.primary} disabled={busy || !reason.trim()} onClick={() => void create()}>
+              Entwurf anlegen und prüfen
+            </button>
+          </>
+        )}
+      </details>
       {message && (
         <p role="alert" className={s.warning}>
           {message}

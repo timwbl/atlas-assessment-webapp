@@ -3,7 +3,7 @@
 import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
-import type { AtlasIconName } from "./AtlasIcon";
+import { blockIcons } from "./blockIcons";
 import { DownloadCard } from "./DownloadCard";
 import { DownloadSections } from "./DownloadSections";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -116,40 +116,11 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
               {downloadBlocksForSemester(period.id).flatMap(block=>items.filter(f=>f.blockId===block.id)
                 .sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate))
                 .map(file=><DownloadCard key={file.id} file={file} block={block} showCopyright={!anki}
-                  icon={anki?"layers":summaryBlockIcon(block.title,block.subtitle)}/>))}
+                  icon={anki?"layers":blockIcons[block.canonicalBlockId || normalizedBlockId(block.title) || ""] || "book"}/>))}
             </div>
           </section>;
         })}
         {anki&&<details><summary>Anki-Stapel importieren</summary><p>Öffne die geladene APKG-Datei mit Anki und bestätige dort den Import.</p></details>}
       </>}
   </>;
-}
-function summaryBlockIcon(title: string, subtitle?: string): AtlasIconName {
-  const normalized = normalizeText(`${title} ${subtitle || ""}`);
-  const number = title.match(/\d+/)?.[0] || "";
-  if (normalized.includes("herz") || normalized.includes("atmung") || normalized.includes("gasaustausch")) return "cardio";
-  if (normalized.includes("verdauung") || normalized.includes("metabolismus")) return "metabolism";
-  if (normalized.includes("niere") || normalized.includes("elektrolyt") || normalized.includes("saure")) return "kidney";
-  if (normalized.includes("blut") || normalized.includes("abwehr") || normalized.includes("immun")) return "blood";
-  if (normalized.includes("endokrinologie") || normalized.includes("endokrin") || normalized.includes("reproduktion")) return "endocrine";
-  if (normalized.includes("zns") || normalized.includes("sinnesorgane") || normalized.includes("verhalten")) return "neuro";
-  const fallback: Record<string, AtlasIconName> = {
-    "1": "heart",
-    "2": "cells",
-    "3": "atom",
-    "4": "pulse",
-    "5": "ethics",
-    "6": "planetary",
-    "7": "psychosocial",
-    "8": "movement",
-    "9": "development"
-  };
-  return fallback[number] || "book";
-}
-
-function normalizeText(value: string): string {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
 }

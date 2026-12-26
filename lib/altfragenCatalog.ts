@@ -1,4 +1,5 @@
 import { EKP_CATALOG, ekpCatalog } from "./ekpAltfragen";
+import { mc2Catalog } from "./semesterFour";
 import { blockColor } from "./blockColors";
 import { isYearOneCatalog, mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
 import { examForBlock, examsForSemester, type StudyYear, type ExamId } from "./studyProgram";
@@ -20,13 +21,15 @@ function legacyBlock(value: string): string | null {
 }
 
 export function isProtectedAltfragenCatalog(id: string): boolean {
-  return isYearOneCatalog(id) || !!ekpCatalog(id) || !!mc1Catalog(id) || !!examPool(id);
+  return isYearOneCatalog(id) || !!ekpCatalog(id) || !!mc1Catalog(id) || !!mc2Catalog(id) || !!examPool(id);
 }
 
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
   if (!!ekpCatalog(assessment.id)) return [];
   const known = mc1Catalog(assessment.id);
   if (known) return known.blocks;
+  const spring = mc2Catalog(assessment.id);
+  if (spring) return [spring.blockId];
 
   const labels = [assessment.block, assessment.title, assessment.lectureCode];
   const mixed = labels.some((value) => {

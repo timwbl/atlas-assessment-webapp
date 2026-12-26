@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.0.0`
+Aktuelle sichtbare WebApp-Version: `6.1.0`
+
+6.1.0 zeigt die Blöcke 4–6 im 4. Fachsemester mit den Notability-Farben an. Die drei geschützten eMC2-Kataloge können einzeln als Entwurf importiert und nach Prüfung freigegeben werden. Leere Bereiche zählen weder als Übung noch für die Readiness. Der Verdauungsblock erhält ein Magen-Icon. Im 1. Studienjahr trägt Block 3 die Pulskurve und Block 4 das Atom.
 
 Am 26.12.2026 wurde die Versionsnummer von 6.3.0 auf 6.0.0 zurückgesetzt. Die bisherigen Funktionen und Inhalte bleiben erhalten. Diese Fassung enthält die überarbeiteten Ladeansichten. Weihnachtsmütze und Lichterkette enden mit dem 25. Dezember (Schweizer Zeit).
 

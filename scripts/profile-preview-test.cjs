@@ -76,6 +76,7 @@ async function run(loadModule) {
   const overview = loadModule("lib/readinessPreview.ts", {
     "./examInsights": {}, "./readinessScore": {}, "./supabaseClient": {}
   });
+  let semester = "hs", springReads = 0;
   const source = { index: 5, total: 2, seen: 1, private: "TEST-PRIVATE" };
   const server = loadModule("lib/serverProfilePreview.ts", {
     "server-only": {}, "node:crypto": { randomUUID: () => "test-" + events.length },
@@ -89,7 +90,7 @@ async function run(loadModule) {
         check(id === personId, "metadata target");
         events.push("metadata");
         return { data: { user: { id: metadataId, user_metadata: {
-          atlas_study_settings: { studyYear: "year2", semester: "hs" }, private: "TEST-PRIVATE"
+          atlas_study_settings: { studyYear: "year2", semester }, private: "TEST-PRIVATE"
         } } } };
       } } } };
     } },
@@ -99,13 +100,14 @@ async function run(loadModule) {
     "./ekpAltfragen": { EKP_CATALOGS: [] },
     "./examInsights": { examInsights: () => ({ ...source, totals: source, self: source, split: false,
       sources: { past: source, practice: source }, points: { first: 0, latest: 0, coverage: 5 }, options: ["TEST-PRIVATE"] }) },
-    "./examSemester": { profileExams: () => ["eMC1"], profileTerm: () => ({ year: "year2", semester: "hs" }) },
+    "./examSemester": { profileExams: () => [semester === "fs" ? "eMC2" : "eMC1"], profileTerm: () => ({ id: "year2-" + semester, year: "year2", semester }) },
     "./heartProfile": { isHeartProfile: () => false },
     "./mc1Altfragen": { isLegacyMc1Series: () => false, isYearOneCatalog: () => false },
     "./profilePreview": contract, "./readinessPreview": overview,
     "./semesterBilling": { academicSemester: () => ({ acceptedIds: ["current"] }), plusActive: () => paidMode },
     "./serverAssessments": { loadAssessmentSummaries: async () => [{ assessment: catalog }] },
     "./serverAuth": serverAuth, "./serverEkpAltfragen": {},
+    "./serverMc2Altfragen": { loadMc2Catalogs: async () => { springReads++; return []; } },
     "./serverMc1Altfragen": { loadStudyCatalogs: async () => [{ id: "past", block: "Altfragen" }] },
     "./studyProgram": {
       examLabel: x => x, isAltfragenValue: x => x === "Altfragen", isThreeDContent: () => false,
@@ -162,8 +164,12 @@ async function run(loadModule) {
   check(deleted.length > 0 && deleted.every(key => key === aged), "30-day retention");
   check(audit.length === 4 && audit.every(x => x.actorId === adminId && x.targetId === personId &&
     Object.keys(x).length === 3 && x.openedAt >= now), "minimal audit");
+  semester = "fs";
+  check((await call(200)).learning.exams[0].name === "eMC2" && springReads === 1, "empty spring catalogue");
   paidMode = true;
   check(!(await call(200)).pastAccess, "free tier");
+  check(springReads === 1, "no protected spring read without access");
+  semester = "hs";
   target = { ...person, semesterOrders: [{ status: "paid", semester: "current" }] };
   check((await call(200)).variant === "plus", "paid tier");
   target = { ...person, freePlus: true, altfragenStatus: "denied" };

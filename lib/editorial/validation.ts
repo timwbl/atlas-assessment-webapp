@@ -2,6 +2,7 @@ import { explanationErrors, validateAssessment } from "../assessmentValidator";
 import { family, changedFields, type Evidence } from "./model";
 import type { Assessment, AssessmentQuestion } from "../types";
 import { ekpCatalog, isEkpPractice } from "../ekpAltfragen";
+import { mc2Catalog } from "../semesterFour";
 import { isAltfragenBlock } from "../altfragenBlock";
 
 export function checkSet(
@@ -25,7 +26,8 @@ export function checkSet(
       else errors.push(message);
     }
   const kind = family(base.id),
-    ekp = ekpCatalog(base.id);
+    ekp = ekpCatalog(base.id),
+    spring = mc2Catalog(base.id);
   if (
     a.id !== base.id ||
     isAltfragenBlock(a.block) !== isAltfragenBlock(base.block) ||
@@ -53,6 +55,8 @@ export function checkSet(
     seen.add(q.id);
     const prev = original.get(q.id),
       fields = changedFields(prev, q);
+    if (spring && (a.block !== spring.catalogBlock || (q.blockId && q.blockId !== spring.blockId)))
+      add(q.id, "Blockzuordnung stimmt nicht mit dem eMC2-Katalog überein");
     if (isEkpPractice(a.id) && (!q.tags.includes("Übungsfrage") || q.tags.includes("Altfrage") || q.tags.includes("Selbsttest")))
       add(q.id, "EKP-Übung braucht eine eigenständige Kennzeichnung");
     if (q.sourceAssessmentId || q.sourceQuestionId || q.sourceVersion)

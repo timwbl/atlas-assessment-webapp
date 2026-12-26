@@ -2,6 +2,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const ts = require("typescript");
 const vm = require("node:vm");
+require("./ux/ts-loader.cjs");
 
 async function run() {
   const module = { exports: {} };
@@ -28,10 +29,17 @@ async function run() {
   };
   vm.runInNewContext(code, {
     module, exports: module.exports, document, Blob, URL, crypto: globalThis.crypto,
-    require: name => name === "./supabaseClient" ? client : {},
+    require: name => name === "./supabaseClient" ? client : name === "./semesterFour" ? require("../lib/semesterFour") : {},
     fetch: (...args) => fetchFile(...args), process: { env: {} },
     window: { setTimeout: fn => fn() }
   });
+  const spring = module.exports.altfragenDocumentBlocksForSemester("FS2027");
+  assert.deepEqual(Array.from(spring, b=>b.canonicalBlockId), ["j2-block4","j2-block5","j2-block6"]);
+  for (const block of spring) {
+    const assignment = module.exports.createAltfragenBlockAssignment([block.id]);
+    assert.equal(assignment.blockId, "altfragen-FS2027-block-" + block.canonicalBlockId.slice(-1));
+    assert.equal(module.exports.altfragenDocumentBlocks(assignment)[0].canonicalBlockId, block.canonicalBlockId);
+  }
   const send = module.exports.triggerSummaryDownload;
   const tick = () => new Promise(resolve => setImmediate(resolve));
   const file = { id: "example", filePath: "test.pdf", updatedAt: "2026-12-16T00:00:00Z", fileName: "test.pdf", fileSize: 7 };

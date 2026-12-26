@@ -63,13 +63,26 @@ import {
   User,
   Users,
   UsersRound,
-  Workflow,
   X,
   ZoomIn,
   ZoomOut,
+  createLucideIcon,
   type LucideIcon,
   type LucideProps,
 } from "lucide-react";
+
+const Stomach = createLucideIcon({
+  name: "stomach",
+  size: 24,
+  node: [
+    ["path", { d: "M7 2v2c0 4 4 4.5 4 7.5A2.5 2.5 0 0 1 8.5 14H7a5 5 0 0 0-5 5v3", key: "inner" }],
+    ["path", {
+      d: "M11 2v2a3 3 0 0 0 1.5 2.6C15 2 22 3.5 22 9c0 6-4 11-9 11-3 0-4.5-2-6-2a1 1 0 0 0-1 1v3",
+      key: "outer",
+    }],
+    ["path", { d: "M18 11a6 6 0 0 1-4 5", key: "fold" }],
+  ],
+});
 
 const icons = {
   dashboard: LayoutDashboard,
@@ -116,7 +129,7 @@ const icons = {
   movement: PersonStanding,
   development: Sprout,
   cardio: HeartPulse,
-  metabolism: Workflow,
+  metabolism: Stomach,
   kidney: Bean,
   blood: Droplet,
   endocrine: FlaskConical,

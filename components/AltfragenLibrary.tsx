@@ -9,7 +9,8 @@ import { TrainingChoices } from "./TrainingChoices";
 import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
-import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { AtlasIcon } from "./AtlasIcon";
+import { blockIcons } from "./blockIcons";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 import {
@@ -46,7 +47,7 @@ import { useUserStudyContext } from "./study/UserStudyProvider";
 import { readTab, type Term } from "@/lib/learningLocation";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { mc1Catalog } from "@/lib/mc1Altfragen";
+import { semesterFour } from "@/lib/semesterFour";
 import type {
   AssessmentProgress,
   AssessmentSummary,
@@ -86,7 +87,8 @@ export function AltfragenLibrary() {
     }
   }, [hydrated,settings.studyYear]);
 
-  const family = year === "year1" ? "year1" : year === "year2" ? "mc1" : year === "year4" ? "ekp" : null;
+  const spring = year === "year2" && scope === "eMC2";
+  const family = year === "year1" ? "year1" : year === "year2" ? (spring ? "mc2" : "mc1") : year === "year4" ? "ekp" : null;
   const selectedFamily=scope ? family : null;
   const [loadedFamily, setLoadedFamily] = useState("");
   const [catalogError, setCatalogError] = useState("");
@@ -198,9 +200,10 @@ export function AltfragenLibrary() {
   const exams = year ? altfragenExams(year) : [];
   const blockOptions = useMemo(() => {
     if (!year || !scope || scope === "EKP") return [];
+    if (spring) return semesterFour.map(slot => slot.blockId);
     return [...new Set([...assessments.flatMap(altfragenCatalogBlocks), ...documents.flatMap(documentBlockIds)])]
       .filter((id) => blockMatchesExam(id, year, scope)).sort(compareBlockIds);
-  }, [assessments, documents, scope, year]);
+  }, [assessments, documents, scope, spring, year]);
 
   const examCatalogs = useMemo(() => year && scope
     ? assessments.filter((item) => catalogMatchesExam(item, year, scope)) : [], [assessments, year, scope]);
@@ -216,6 +219,14 @@ export function AltfragenLibrary() {
       && [assessment.title, assessment.lectureCode, assessment.subject || "", ...assessment.tags.filter(learningTag)]
         .join(" ").toLocaleLowerCase("de-CH").includes(needle));
   }, [examCatalogs, blockId, query, scope, year]);
+
+  const springCards = spring ? semesterFour.flatMap(slot => {
+    if (blockId && slot.blockId !== blockId) return [];
+    const item = examCatalogs.find(a => a.id === slot.catalogId);
+    const label = `Block ${slot.number} ${slot.subtitle}`.toLocaleLowerCase("de-CH");
+    if (!label.includes(query.trim().toLocaleLowerCase("de-CH")) && !(item && filtered.includes(item))) return [];
+    return [{ slot, item }];
+  }) : [];
 
   const filteredDocuments = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("de-CH");
@@ -336,9 +347,10 @@ export function AltfragenLibrary() {
                 <p className="eyebrow">{STUDY_YEARS.find(({ id }) => id === year)?.label}</p>
                 <h2 className="text-3xl font-black">{examLabel(scope)}</h2>
               </div>
-              <span className="pill">{filtered.length} {scope === "EKP"
+              {spring ? <span className="pill">{examCatalogs.length} von {semesterFour.length} Katalogen verfügbar</span>
+                : <span className="pill">{filtered.length} {scope === "EKP"
                 ? filtered.length === 1 ? "Katalog" : "Kataloge"
-                : filtered.length === 1 ? "Übung" : "Übungen"}</span>
+                : filtered.length === 1 ? "Übung" : "Übungen"}</span>}
             </div>
             {roundId && !query.trim() && !blockId && (
               <div className="mb-4">
@@ -346,9 +358,21 @@ export function AltfragenLibrary() {
                   title={`Gesamte Prüfung · ${examLabel(scope)}`} altfragen />
               </div>
             )}
-            {filtered.length ? (
+            {(spring ? springCards.length : filtered.length) ? (
               <div className={scope === "EKP" ? "ekp-catalog-grid" : "catalog-card-grid"}>
-                {filtered.map((assessment) => (
+                {spring ? springCards.map(({ slot, item }) => item ? (
+                  <AltfragenAssessmentCard key={item.id} assessment={item} progress={progress[item.id]} />
+                ) : (
+                  <article className="catalog-card" data-semester="FS2027" data-empty key={slot.catalogId}
+                    style={{ "--catalog-accent": slot.color } as CSSProperties}>
+                    <CatalogCardHeader
+                      icon={blockIcons[slot.blockId]}
+                      label={`Altfragen · Block ${slot.number}`}
+                      title={slot.subtitle}
+                      badge="Noch keine Fragen"
+                    />
+                  </article>
+                )) : filtered.map((assessment) => (
                   <AltfragenAssessmentCard
                     assessment={assessment}
                     key={assessment.id}
@@ -474,12 +498,10 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
   const href = `/assessment/${assessment.id}?origin=altfragen`;
   const blocks = altfragenCatalogBlocks(assessment);
   const accent = altfragenBlockAccent(blocks);
-  const mc1 = mc1Catalog(assessment.id);
+  const yearTwo = blocks[0]?.startsWith("j2-");
   const blockLabel = altfragenCatalogBlockLabel(assessment);
   const exam = altfragenCatalogExam(assessment);
-  const icon = mc1?.blocks.length === 3
-    ? "archive"
-    : blocks.length === 1 ? blockIcon(mc1 ? assessment.title : blocks[0]) : "archive";
+  const icon = blocks.length === 1 ? blockIcons[blocks[0]] || "archive" : "archive";
   const title = cleanAltfragenTitle(assessment.title, blockLabel || "Altfragen");
   const j1Semester = blocks.length === 1 && /^block[1-9]$/.test(blocks[0])
     ? `${blockNumberFromId(blocks[0]) <= 4 ? 1 : 2}. Fachsemester`
@@ -488,13 +510,14 @@ function AltfragenAssessmentCard({ assessment, progress }: { assessment: Assessm
   return (
     <Link
       className="catalog-card"
+      data-semester={yearTwo && exam === "eMC2" ? "FS2027" : undefined}
       href={href}
       prefetch={false}
       style={{ "--catalog-accent": accent } as CSSProperties}
     >
       <CatalogCardHeader
         badge={`${percent}%`}
-        description={mc1 ? "3. Fachsemester"
+        description={yearTwo ? (exam === "eMC2" ? "4. Fachsemester" : "3. Fachsemester")
           : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
         icon={icon}
         label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}
@@ -522,39 +545,6 @@ function cleanAltfragenTitle(title: string, blockLabel: string): string {
     .replace(/^Block\s*(\d+)/i, "Block $1")
     .trim();
   return cleaned || blockLabel;
-}
-
-function blockIcon(title: string): AtlasIconName {
-  const normalized = normalizeText(title);
-  const number = title.match(/\d+/)?.[0] || "";
-  if (normalized.includes("prufungssimulation") || normalized.includes("pruefungssimulation")) return "target";
-  if (normalized.includes("herz") || normalized.includes("atmung") || normalized.includes("gasaustausch")) return "cardio";
-  if (normalized.includes("verdauung") || normalized.includes("metabolismus")) return "metabolism";
-  if (normalized.includes("niere") || normalized.includes("elektrolyt") || normalized.includes("saure")) return "kidney";
-  if (normalized.includes("blut") || normalized.includes("abwehr") || normalized.includes("immun")) return "blood";
-  if (normalized.includes("endokrinologie") || normalized.includes("endokrin") || normalized.includes("reproduktion")) return "endocrine";
-  if (normalized.includes("zns") || normalized.includes("sinnesorgane") || normalized.includes("verhalten")) return "neuro";
-
-  const icons: Record<string, AtlasIconName> = {
-    "1": "heart",
-    "2": "cells",
-    "3": "atom",
-    "4": "pulse",
-    "5": "ethics",
-    "6": "planetary",
-    "7": "psychosocial",
-    "8": "movement",
-    "9": "development"
-  };
-
-  return icons[number] || "archive";
-}
-
-function normalizeText(value: string): string {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
 }
 
 function compareBlockIds(a: string, b: string): number {

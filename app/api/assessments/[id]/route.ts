@@ -10,6 +10,8 @@ import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { authenticateAltfragen, authenticateWithRead } from "@/lib/serverAuth";
+import { mc2Catalog } from "@/lib/semesterFour";
+import { loadMc2Assessment } from "@/lib/serverMc2Altfragen";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
@@ -48,7 +50,7 @@ export async function GET(
     try {
       const assessment = examPool(id) ? await loadExamPool(id,sourceHeader(request.headers))
         : ekpCatalog(id) ? await loadEkpAssessment(id, auth.profile.role === "admin")
-          : await loadMc1Assessment(id);
+          : mc2Catalog(id) ? await loadMc2Assessment(id) : await loadMc1Assessment(id);
       // Count only questions retained by the same deduplication as the quiz, without sending solutions.
       if (assessment && examPool(id) && new URL(request.url).searchParams.get("view") === "round") {
         const sources = new Map<string, string[]>();

@@ -18,7 +18,7 @@ type Props = {
   progress: Record<string, AssessmentProgress>;
   free: boolean;
   selected?: Block;
-  onSelect: (id: string, keyboard: boolean) => void;
+  onSelect?: (id: string, keyboard: boolean) => void;
 };
 
 // Some early semesters have no editorial block titles. Show actual subjects
@@ -42,11 +42,11 @@ export function ExerciseBlocks({ groups, blocks, progress, free, selected, onSel
     () =>
       (selected ? [selected] : groups).map(([id, items]) => {
         const block = blocks.find((b) => (b.canonicalBlockId || b.title.toLowerCase().replace(" ", "")) === id);
-        const score = free ? undefined : catalogInsights(items, progress);
+        const score = free || !items.length ? undefined : catalogInsights(items, progress);
         const total = items.reduce((n, item) => n + item.questionCount, 0);
         return {
           id,
-          label: formatBlockLabel(items[0].block),
+          label: block?.title || formatBlockLabel(items[0]?.block || id),
           topic: blockTopics(block, items),
           count: items.length,
           total,
@@ -60,15 +60,18 @@ export function ExerciseBlocks({ groups, blocks, progress, free, selected, onSel
   return (
     <div
       role="group"
-      aria-label={selected ? "Gewählter Block" : "Nach Block filtern"}
+      aria-label={selected ? "Gewählter Block" : entries.some(e => e.count) ? "Nach Block filtern" : "Semesterblöcke"}
       className={styles.blocks}
+      data-semester={blocks[0]?.semester}
       data-selected={!!selected}
       data-count={entries.length}
     >
       {entries.map(({ id, label, topic, count, total, readiness, started }) => {
         const exercises = count + (count === 1 ? " Übung" : " Übungen");
         const level =
-          readiness === undefined ? (
+          !count ? (
+            <span className={styles.blockStatus}>Noch keine Übungen</span>
+          ) : readiness === undefined ? (
             <span className={styles.blockStatus}>
               {total.toLocaleString("de-CH")} {total === 1 ? "Frage" : "Fragen"}
             </span>
@@ -112,12 +115,20 @@ export function ExerciseBlocks({ groups, blocks, progress, free, selected, onSel
               {level}
             </div>
           );
+        if (!count) return (
+          <div key={id} className={styles.blockChoice} style={style} data-block={id} data-empty>
+            {icon}
+            <strong className={styles.blockName}>{label}</strong>
+            <span className={styles.blockTopic}>{topic}</span>
+            {level}
+          </div>
+        );
         return (
           <button
             key={id}
             type="button"
             className={styles.blockChoice}
-            onClick={(event) => onSelect(id, event.detail === 0)}
+            onClick={(event) => onSelect?.(id, event.detail === 0)}
             style={style}
             data-block={id}
           >

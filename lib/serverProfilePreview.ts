@@ -17,6 +17,7 @@ import { academicSemester, plusActive } from "./semesterBilling";
 import { loadAssessmentSummaries } from "./serverAssessments";
 import { supabaseConfig, supabaseServerRestRequest, type AuthenticatedRequest } from "./serverAuth";
 import { loadEkpAssessment } from "./serverEkpAltfragen";
+import { loadMc2Catalogs } from "./serverMc2Altfragen";
 import { loadStudyCatalogs } from "./serverMc1Altfragen";
 import {
   examLabel, isAltfragenValue, isThreeDContent, matchesStudyProfile, normalizeStudySettings,
@@ -79,7 +80,7 @@ async function catalogsFor(settings: UserStudySettings, pastAccess: boolean) {
   const family = term?.year === "year1" ? "year1" : term?.year === "year2" && term.semester === "hs" ? "mc1" : null;
   const [base, extra, ekp] = await Promise.all([
     loadAssessmentSummaries(),
-    pastAccess && family ? loadStudyCatalogs(family) : [],
+    !pastAccess ? [] : family ? loadStudyCatalogs(family) : term?.id === "year2-fs" ? loadMc2Catalogs() : [],
     term?.year === "year4"
       ? Promise.all(EKP_CATALOGS.filter(c => pastAccess || isEkpSelfTest(c.id)).map(c => loadEkpAssessment(c.id)))
       : []

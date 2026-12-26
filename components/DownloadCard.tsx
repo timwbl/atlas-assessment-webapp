@@ -47,7 +47,7 @@ export function DownloadCard({ file, block, icon, showCopyright = false }: Props
   }
 
   return (
-    <article className="catalog-card catalog-card--download" style={{ "--catalog-accent": accent } as CSSProperties}>
+    <article className="catalog-card catalog-card--download" data-semester={block.semester} style={{ "--catalog-accent": accent } as CSSProperties}>
       <CatalogCardHeader
         badge={fileType}
         description={file.description || block.subtitle}

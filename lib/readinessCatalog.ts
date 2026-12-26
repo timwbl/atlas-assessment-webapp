@@ -3,6 +3,7 @@ import { isStale, loadAssessmentSummaries, loadEkpSelfTestSummary, StudyLoadErro
 import { completeQuestionIndex, normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
 import { currentPlan, PLAN_CHANGED_EVENT } from "./plusClient";
 import { AUTH_SESSION_CHANGED_EVENT, ensureSession, getStoredSession } from "./supabaseClient";
+import { mc2Catalog } from "./semesterFour";
 import { isYearOneCatalog, mc1Catalog } from "./mc1Altfragen";
 import { blockMatchesExam, catalogMatchesExam, examPool, type AltfragenExamId } from "./altfragenCatalog";
 import { ekpCatalog, isEkpPractice } from "./ekpAltfragen";
@@ -19,8 +20,8 @@ export function examFamily(term: ExamTerm) {
     ? "year1"
     : term.year === "year4"
       ? "ekp"
-      : term.year === "year2" && term.semester === "hs"
-        ? "mc1"
+      : term.year === "year2"
+        ? term.semester === "fs" ? "mc2" : "mc1"
         : undefined;
 }
 
@@ -101,6 +102,7 @@ async function readFamily(family: Family, token: string): Promise<Supplement> {
       !isAltfragenValue(a.block) ||
       !(family === "mc1"
         ? mc1Catalog(a.id)
+        : family === "mc2" ? mc2Catalog(a.id)
         : family === "year1"
           ? isYearOneCatalog(a.id)
           : ekpCatalog(a.id)?.tag === "Altfrage")
