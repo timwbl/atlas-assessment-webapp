@@ -1,0 +1,81 @@
+.root {
+  position: fixed;
+  z-index: 39;
+  top: 0;
+  left: 0;
+  width: 108px;
+  height: 82px;
+  visibility: hidden;
+  pointer-events: none;
+  box-sizing: border-box;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px);
+  font-family: var(--atlas-font-ui);
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .root { width: 84px; height: 64px; }
+}
+.root button {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+  cursor: pointer;
+  color: inherit;
+  border-radius: 16px;
+  -webkit-tap-highlight-color: transparent;
+}
+.root .fox {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  touch-action: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+  pointer-events: none;
+}
+.fox::before { content: ""; position: absolute; inset: 3% 14% 1%; border-radius: 20%; pointer-events: auto; }
+.fox svg { pointer-events: none; width: 100%; height: 100%; overflow: visible; }
+.root[data-pose="walk"] .fox::before, .root[data-drag] .fox::before { inset: 0; }
+.root[data-pose="sleep"] .fox::before { inset: 30% 14% 1%; }
+.root[data-drag] .fox { cursor: grabbing; }
+.root button:focus-visible { outline: 3px solid var(--atlas-focus); outline-offset: -3px; }
+.bar {
+  position: absolute;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  width: max-content;
+  max-width: calc(100vw - 12px);
+  padding: 3px;
+  border: 1px solid var(--atlas-hairline);
+  background: var(--atlas-panel-strong);
+  color: var(--atlas-active-text);
+  border-radius: 20px;
+  box-shadow: 0 4px 15px #17233e21, 0 1px 3px #17233e0b;
+  opacity: 0;
+  transform: scale(.95);
+  pointer-events: none;
+}
+.bar[aria-hidden="false"] { opacity: 1; transform: scale(1); pointer-events: auto; }
+.bar svg { width: 20px; height: 20px; stroke-width: 2; }
+@media (hover: hover) and (pointer: fine) {
+  .bar button:hover { background: var(--atlas-press); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .root[data-reduced="false"][data-keyboard="false"] .bar {
+    transition: opacity 155ms var(--atlas-press-ease), transform 155ms var(--atlas-press-ease);
+  }
+  .root[data-reduced="false"][data-keyboard="false"] button {
+    transition: transform 120ms var(--atlas-press-ease);
+  }
+  .root[data-reduced="false"][data-keyboard="false"]:not([data-drag]) button:active:not(:focus-visible) {
+    transform: scale(.978);
+  }
+}

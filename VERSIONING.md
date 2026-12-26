@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.1.0`
+Aktuelle sichtbare WebApp-Version: `6.2.0`
+
+6.2.0 ergänzt den Lernbegleiter ARI für zwei verifizierte Pilotkonten. Alle anderen Konten behalten ihre bisherige Ansicht. Im Prüfungsmodus bleibt ARI ausgeblendet.
 
 6.1.0 zeigt die Blöcke 4–6 im 4. Fachsemester mit den Notability-Farben an. Die drei geschützten eMC2-Kataloge können einzeln als Entwurf importiert und nach Prüfung freigegeben werden. Leere Bereiche zählen weder als Übung noch für die Readiness. Der Verdauungsblock erhält ein Magen-Icon. Im 1. Studienjahr trägt Block 3 die Pulskurve und Block 4 das Atom.
 

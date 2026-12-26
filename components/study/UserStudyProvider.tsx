@@ -36,6 +36,9 @@ import { writeTab } from "@/lib/learningLocation";
 import { APP_VERSION } from "@/lib/appVersion";
 import { dismissRelease, noticeStorageKey, pendingRelease } from "@/lib/releaseNotice";
 
+import { parseChoice } from "../companion/companionStorage";
+import type { AriChoice } from "../companion/companion.types";
+
 const SETTINGS_KEY = "atlas:user-study-settings:v1";
 const ONBOARDING_DISMISSED_KEY = "atlas:user-study-onboarding-dismissed:v1";
 const SEMESTER_PROMPT_KEY = "atlas:semester-prompt:v1";
@@ -46,6 +49,7 @@ type SemesterPromptState = {
 };
 
 type StudyContextValue = {
+  ariChoice?: AriChoice;
   settings: UserStudySettings;
   contentSettings: UserStudySettings;
   isAdmin: boolean;
@@ -71,6 +75,7 @@ type StudyContextValue = {
 const UserStudyContext = createContext<StudyContextValue | null>(null);
 
 export function UserStudyProvider({ children }: { children: ReactNode }) {
+  const [ariChoice, setAriChoice] = useState<AriChoice>();
   const [settings, setSettings] = useState(() => defaultStudySettings(false));
   const [hydrated, setHydrated] = useState(false);
   const [onboardingOpen, setOnboardingOpen] = useState(false);
@@ -138,6 +143,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
 
     if (generation !== loadGeneration.current) return;
     setSettings(next);
+    setAriChoice(parseChoice(noticeUser?.user_metadata?.atlas_ari));
     setProfile(loadedProfile);
     setAuthenticated(!!userId);
     setCurrentUserId(userId);
@@ -253,6 +259,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
 
   const contentSettings = useMemo(() => studySettingsForContent(settings, isAdmin), [settings, isAdmin]);
   const value = useMemo<StudyContextValue>(() => ({
+    ariChoice,
     settings,
     contentSettings,
     isAdmin,
@@ -279,6 +286,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     authenticated,
     profile,
     saveStudyProfile,
+    ariChoice,
     contentSettings,
     hydrated,
     isAdmin,

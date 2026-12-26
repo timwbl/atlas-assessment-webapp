@@ -1,0 +1,35 @@
+#demo {
+  display: flex; position: fixed; inset: 0 0 auto; z-index: 100; align-items: center; gap: 6px;
+  padding: 7px 12px; background: var(--atlas-panel-strong); border-bottom: 1px solid var(--atlas-hairline);
+  font: 550 14px/1.3 var(--atlas-font-ui); color: var(--atlas-text); overflow: auto;
+}
+#demo b { padding: 0 14px 0 4px; font-weight: 730; white-space: nowrap; }
+#demo button, #demo select { flex: none; border-radius: 13px; padding: 0 14px; height: 44px; cursor: pointer; background: var(--atlas-panel-tint); }
+#demo button[aria-pressed=true], #demo button:first-of-type { color:white; background: var(--atlas-action); }
+#demo button:focus-visible { outline: 2px solid var(--atlas-focus); }
+#root .main-nav { top: 60px !important; }
+#root .shell { padding-top: 92px !important; }
+#root .atlas-quiz-session { top: 66px; }
+
+#root .ari-companion svg { max-width: none; }
+#root .atlas-quiz-shell { padding-bottom: 145px !important; }
+#root .demo-note { display: block; margin-top: 18px; font-size: .91rem; color: var(--atlas-secondary-text); }
+#root .demo-note button { color: var(--atlas-active-text); font-weight: 620; padding: 12px 5px; }
+#root .demo-instructions { position: fixed; left: 50%; bottom: 9px; transform: translateX(-50%);
+ background: var(--atlas-panel-strong); color: var(--atlas-text); border: 1px solid var(--atlas-hairline); box-shadow: 0 5px 18px #15234b0e;
+ padding: 10px 16px; font: 550 14px/1.4 var(--atlas-font-ui); border-radius: 20px; z-index: 38; text-align: center; max-width: 80vw; width:max-content; }
+#root .demo-instructions:empty { display:none; }
+@media (max-width: 900px) { #root .demo-instructions { bottom: 83px; } #demo b { display: none; } }
+@media (prefers-color-scheme: dark) { #demo select { color-scheme: dark; } }
+#demo button { white-space: nowrap; }
+#root .flight-world {
+  position: fixed; inset: 59px 0 0; display: grid; place-items: center;
+  background-color: #e1f3fa; background-size: max(100%, 117dvh) 100%; background-position: center bottom;
+}
+.flight-world > div { position: absolute; bottom: 0; width: min(24vw, max(0px, 50vw - 138px)); height: 26%; }
+.flight-world > div:first-child { left: 0; }
+.flight-world > div:nth-child(2) { right: 0; }
+.flight-world > button { padding: 12px 18px; border-radius: 18px; background: var(--atlas-panel-strong); }
+@media (min-height: 620px) and (min-width: 600px) {
+  #root:has(.flight-world) .ari-companion { width: 168px; height: 127px; }
+}

@@ -1,3 +1,4 @@
+import { ariAccess } from "@/lib/ariAccess";
 import { isHeartProfile } from "@/lib/heartProfile";
 import { billingMode, canUseSemesterCheckout, semesterAccessRequired } from "@/lib/semesterBilling";
 import { NextResponse } from "next/server";
@@ -7,6 +8,7 @@ import { hasPriorityAccess, MEMBER_SESSION_COOKIE } from "@/lib/memberAccess";
 export async function POST(request: Request) {
   const auth = await authenticateRequest(request).catch(() => null);
   const response = NextResponse.json(auth ? {
+    ari: ariAccess(auth.user.id),
     role: auth.profile.role,
     closeCircle: auth.profile.close_circle,
     freePlus: auth.profile.atlas_plus_free === true,

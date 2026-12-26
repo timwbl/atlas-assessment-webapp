@@ -106,7 +106,7 @@ function load(path, mocks = {}, globals = {}) {
   const billingEnv = {};
   const legal = load('lib/legal.ts', {}, { process: { env: billingEnv } });
   const billing = load('lib/semesterBilling.ts', { './legal': legal }, { process: { env: billingEnv } });
-  const route = load('app/api/maintenance/member/route.ts', { '@/lib/heartProfile': load('lib/heartProfile.ts'), '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': billing });
+  const route = load('app/api/maintenance/member/route.ts', { '@/lib/ariAccess': load('lib/ariAccess.ts'), '@/lib/heartProfile': load('lib/heartProfile.ts'), '@/lib/serverAuth': server, '@/lib/memberAccess': access, '@/lib/semesterBilling': billing });
   const post = () => route.POST(new Request('https://atlas.test/api/maintenance/member', { method: 'POST', headers: { Authorization: 'Bearer valid' } }));
   assert.equal((await post()).status, 401);
   auth = { token: 'valid', user: { id: 'student' }, profile: { role: 'student', close_circle: false } };

@@ -200,6 +200,21 @@ export async function updateCurrentProfileName(displayName: string): Promise<Clo
   return data[0];
 }
 
+// A separate versioned field lets Supabase merge the preference without
+// replacing a semester or re-running the session gate during a live question.
+export async function saveAriPreference(owner: string, ariEnabled: boolean) {
+  const session = await ensureSession();
+  if (!session || session.user.id !== owner || getStoredSession()?.access_token !== session.access_token)
+    throw new Error("Konto gewechselt");
+  const saved = await authRequest<CloudUser>("user", {
+    method: "PUT", signal: lookupTimeout(),
+    body: JSON.stringify({ data: { atlas_ari: { version: 1, ariEnabled } } })
+  }, session.access_token);
+  const choice = saved.user_metadata?.atlas_ari as { version?: number; ariEnabled?: boolean } | undefined;
+  if (saved.id !== owner || getStoredSession()?.user.id !== owner ||
+      choice?.version !== 1 || choice.ariEnabled !== ariEnabled) throw new Error("Abgleich ausstehend");
+}
+
 export async function updateCurrentUserStudySettings(settings: UserStudySettings): Promise<CloudUser | null> {
   const session = await ensureSession();
   if (!session) return null;

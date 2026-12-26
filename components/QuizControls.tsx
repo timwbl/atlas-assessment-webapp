@@ -19,7 +19,7 @@ export function QuizKeyboard({ question, answer, locked, change, advance }: Keyb
       if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.altKey
         || event.metaKey || document.querySelector('dialog[open],[role="dialog"][aria-modal="true"],[role="alertdialog"]')) return;
       const target = event.target;
-      if (target instanceof Element && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"]')) return;
+      if (target instanceof Element && target.closest('.ari-companion,input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"]')) return;
       if (event.key === "Enter") {
         if (target instanceof Element && target.closest("button,a,summary,[role=button]")) return;
         event.preventDefault();

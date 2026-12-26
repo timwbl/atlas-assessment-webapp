@@ -1,5 +1,6 @@
 "use client";
 
+import { AriSurface } from "./companion/CompanionProvider";
 import { AccountMenu } from "./AccountMenu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -103,7 +104,9 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
         <AtlasTabIntro variant={variant} ready={introReady} dismiss={intro.dismiss} />
       )}
       {!intro.active && <StudyPrompts />}
-      <AccessContent plan={plan}>{children}</AccessContent>
+      <AriSurface member={member} path={pathname} waiting={intro.active || !introReady || plan.mode === "error"}>
+        <AccessContent plan={plan}>{children}</AccessContent>
+      </AriSurface>
       {!isQuiz && (
         <footer className="atlas-footer">
           <span>ATLAS {APP_VERSION}</span>

@@ -145,7 +145,6 @@ export function PreviewPanel({ snapshot: p, remaining, onEnd }: {
           <div><dt>Zugang</dt><dd>{variant === "heart" || variant === "circle" ? "Close Circle" : p.access === "plus" ? "ATLAS+" : p.access === "free" ? "Gratiszugang" : "ATLAS"}</dd></div>
           <div><dt>Altfragen</dt><dd>{p.pastAccess ? "Freigeschaltet" : "Gesperrt"}</dd></div>
           <div><dt>Supporter*in</dt><dd>{p.supporter ? "Ja" : "Nein"}</dd></div>
-          {settings && <div><dt>ARI</dt><dd>{settings.ariEnabled ? "Aktiv" : "Inaktiv"}</dd></div>}
         </dl> : !learning ? <p>Die synchronisierte Studienauswahl und der Lernstand sind nicht verfügbar.</p> : <>
           <h3>{label}</h3>
           {tab === "Übersicht" && <dl className={styles.stats}>

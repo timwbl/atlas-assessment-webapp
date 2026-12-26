@@ -1,32 +1,12 @@
-export type AriMood =
-  | "idle"
-  | "success"
-  | "thinking"
-  | "encourage"
-  | "focus"
-  | "comeback_sleepy";
-
-export type AriEventType =
-  | "assessment_completed"
-  | "daily_quest_completed"
-  | "review_item_corrected"
-  | "assessment_analyzing"
-  | "wrong_answer"
-  | "low_confidence"
-  | "many_errors_in_row"
-  | "new_focus_area"
-  | "wrong_confident_answer"
-  | "return_after_inactivity";
-
-export type AriReaction = {
-  mood: AriMood;
-  title: string;
-  subtitle?: string;
-  autoReturnMs?: number;
+export type Reaction = "correct" | "partial" | "encourage" | "paw" | "review" | "wave";
+export type Pose = Reaction | "idle" | "blink" | "ear" | "walk" | "jump" | "balloon" | "lie" | "sleep" | "wake" | "pet" | "look";
+export type Point = { x: number; y: number };
+export type QuizScene = {
+  owner?: string;
+  path: string;
+  state: "blocked" | "training" | "result";
+  reaction?: Reaction;
+  at: number;
 };
-
-export type CompanionPreferences = {
-  companionEnabled: boolean;
-  hideInExamMode: boolean;
-  reducedMotion: boolean;
-};
+export type AriChoice = { version: 1; ariEnabled: boolean };
+export type Anchor = Point | null;

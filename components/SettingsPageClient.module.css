@@ -244,3 +244,9 @@
   .identity .avatar { width: 2.4rem; font-size: .95rem; }
   .save button { font-size: .81rem; padding-inline: .4rem; }
 }
+
+.page .row[role="switch"] { width: 100%; text-align: start; color: inherit; cursor: pointer; }
+.toggle { flex: none; border-radius: 22px; background: var(--atlas-secondary-text); padding: 3px; width: 46px; }
+.toggle::before { display: block; content: ""; width: 22px; height: 22px; background: white; border-radius: 50%; }
+.row[aria-checked="true"] .toggle { background: var(--atlas-action); }
+.row[aria-checked="true"] .toggle::before { transform: translateX(18px); }

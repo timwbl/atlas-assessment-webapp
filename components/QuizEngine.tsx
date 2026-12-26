@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { canRestore } from "@/lib/roundStart";
 import { reportTarget, roundVersions } from "@/lib/roundContent";
@@ -14,6 +15,8 @@ import { ResultsPage } from "./ResultsPage";
 import { AtlasIcon } from "./AtlasIcon";
 import { SummaryLinkButton } from "./SummaryLinkPanel";
 import { AtlasDialog } from "./ui/AtlasDialog";
+import { feedback as ariFeedback } from "./companion/feedback";
+import type { Reaction } from "./companion/companion.types";
 import { useCompanion } from "./companion/CompanionProvider";
 import { getStoredSession } from "@/lib/supabaseClient";
 import { studyEvent, type Action } from "@/lib/activity/tracker";
@@ -27,6 +30,7 @@ import {
   buildResultRows,
   correctAnswerLabel,
   evaluateQuestion,
+  isAnswered,
   optionKey,
   questionState,
   reviewState,
@@ -156,11 +160,9 @@ function QuizSession({
   const pendingSession = useRef<{ assessmentId: string; session: ActiveQuizSession } | null>(null);
   const localSaveTimer = useRef<number | null>(null);
   const cloudSyncTimer = useRef<number | null>(null);
-  const {
-    setCompanionAssessmentActive,
-    setCompanionExamMode,
-    triggerAriEvent
-  } = useCompanion();
+  const reportScene = useCompanion();
+  const routePath = usePathname();
+  const pendingReaction = useRef<Reaction | undefined>(undefined);
   const [mode, setMode] = useState<QuizMode>(initial.current.mode);
   const [questions, setQuestions] = useState<AssessmentQuestion[]>(initial.current.questions);
   const [index, setIndex] = useState(initial.current.index);
@@ -242,19 +244,17 @@ function QuizSession({
     } catch { /* Instrumentation is optional even during a storage or network outage. */ }
   }, [assessment, owner, mode, round, result, preview, quick, questions.length]);
 
-  useEffect(() => {
-    setCompanionExamMode(mode === "exam" && !result);
-    return () => setCompanionExamMode(false);
-  }, [mode, result, setCompanionExamMode]);
+  useLayoutEffect(() => {
+    consecutiveErrors.current = 0;
+    pendingReaction.current = undefined;
+  }, [round.id]);
 
   useLayoutEffect(() => {
-    setCompanionAssessmentActive(!result);
     document.body.classList.toggle("is-assessment-active", !result);
     return () => {
-      setCompanionAssessmentActive(false);
       document.body.classList.remove("is-assessment-active");
     };
-  }, [result, setCompanionAssessmentActive]);
+  }, [result]);
 
   const questionHeading = useRef<HTMLHeadingElement>(null);
   const focusNextQuestion = useRef(false);
@@ -426,6 +426,19 @@ function QuizSession({
   }
   const question = questions[index];
   const questionId = question?.id;
+  const usesImmediateFeedback = mode !== "exam" && (mode === "review" || feedbackTiming !== "Abgabe");
+  const isRevealed = usesImmediateFeedback && !!revealed[questionId];
+
+  // Publish only after the corresponding question/feedback/result is mounted.
+  // Revisiting an already revealed question has no pending event.
+  useLayoutEffect(() => {
+    if (preview) return;
+    const state = result ? "result" : mode === "exam" || !questionId ? "blocked" : "training";
+    reportScene({ path: routePath, owner, state, at: performance.now(),
+      reaction: result ? "wave" : isRevealed && feedback.current ? pendingReaction.current : undefined });
+    pendingReaction.current = undefined;
+    return () => reportScene(null);
+  }, [reportScene, routePath, preview, owner, round.id, mode, questionId, result, isRevealed]);
   const setAnswer = useCallback((answer: UserAnswer) => {
     if (!questionId) return;
     advancing.current = 0;
@@ -479,8 +492,6 @@ function QuizSession({
   }
 
   const currentAnswer = answers[question.id] || {};
-  const usesImmediateFeedback = mode !== "exam" && (mode === "review" || feedbackTiming !== "Abgabe");
-  const isRevealed = usesImmediateFeedback && revealed[question.id];
   const evaluation = evaluateQuestion(question, currentAnswer);
   const currentCorrect = evaluation.status === "correct";
   const resultLabel = !currentAnswer.selected && !Object.keys(currentAnswer.kprim || {}).length
@@ -517,13 +528,9 @@ function QuizSession({
     if (usesImmediateFeedback && !revealed[question.id]) {
       revealPending.current=true;
       setRevealed((current) => ({ ...current, [question.id]: true }));
-      if (currentCorrect) {
-        consecutiveErrors.current = 0;
-        if (mode === "review") triggerAriEvent("review_item_corrected");
-      } else {
-        consecutiveErrors.current += 1;
-        triggerAriEvent(consecutiveErrors.current >= 3 ? "many_errors_in_row" : "wrong_answer");
-      }
+      const next = ariFeedback(isAnswered(question, currentAnswer), evaluation.status, mode, consecutiveErrors.current);
+      consecutiveErrors.current = next.errors;
+      pendingReaction.current = next.reaction;
       return;
     }
     if (index >= questions.length - 1) requestFinish(animateArrival);
@@ -609,7 +616,6 @@ function QuizSession({
       retrySave.current = () => { void sync(revision, sources); };
       retrySave.current();
       onDailyFinish?.();
-      triggerAriEvent("assessment_completed");
     }
     if (preview) setResult({ rows, attempt, animateArrival });
     else {

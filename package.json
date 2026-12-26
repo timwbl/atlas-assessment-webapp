@@ -1,6 +1,6 @@
 {
   "name": "atlas-assessment-webapp",
-  "version": "6.1.0",
+  "version": "6.2.0",
   "private": true,
   "engines": {
     "node": ">=20 <23"
@@ -15,6 +15,10 @@
     "build": "node scripts/check-answer-feedback.cjs && node scripts/profile-preview-test.cjs && next build",
     "activity:test": "node scripts/activity/tracker-test.cjs && node scripts/activity/sql-test.cjs",
     "activity:browser": "node scripts/activity/shortcut-browser.cjs && node scripts/activity/quiz-browser.cjs && node scripts/activity/browser.cjs --axe",
+    "ari:test": "node --test scripts/ari/test.cjs",
+    "ari:browser": "node scripts/ari/preview.cjs && node scripts/ari/browser.cjs",
+    "ari:preview": "node scripts/ari/preview.cjs",
+    "ari:dom": "node scripts/ari/preview.cjs && node scripts/ari/dom.cjs --exam && node scripts/ari/dom.cjs --flight && node scripts/ari/dom.cjs && node scripts/ari/dom.cjs --tour",
     "loading:test": "node --test scripts/ux/loading-test.cjs",
     "preview:test": "node scripts/profile-preview-test.cjs",
     "feedback:test": "node scripts/check-answer-feedback.cjs && node scripts/mc1-altfragen-test.cjs",

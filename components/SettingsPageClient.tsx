@@ -4,13 +4,14 @@ import { Pending, ActionLabel } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import {
-  Activity, Archive, CalendarDays, Check, ChevronRight, Circle, Cloud, CreditCard,
+  PawPrint, Feather, Activity, Archive, CalendarDays, Check, ChevronRight, Circle, Cloud, CreditCard,
   GraduationCap, Heart, Pencil, RefreshCw, Target, X, type LucideIcon
 } from "lucide-react";
 import { ChristmasReceipt } from "./ChristmasReceipt";
 import { SupporterThanks } from "./SupporterThanks";
 import { SupporterBadge } from "./SupporterBadge";
 import { BrandContext } from "./BrandContext";
+import { useAriSettings } from "./companion/CompanionProvider";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { syncAllProgress, updateCurrentProfileName, type CloudProfile } from "@/lib/cloudProgress";
 import { getStoredSession } from "@/lib/supabaseClient";
@@ -46,6 +47,7 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
             <Identity profile={profile} email={owner?.email} />
             {profile && owner?.id === profile.id && !introActive && <SupporterThanks key={profile.id} account={profile.id} />}
             <StudySettings />
+            <CompanionSettings />
             {(profile || showSemesterAccess) && <section aria-labelledby="account-heading">
               <h2 id="account-heading">Konto</h2>
               <div className={styles.panel}>
@@ -63,6 +65,28 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
       </div>
     </main>
   );
+}
+
+export function CompanionSettings() {
+  const controls = useAriSettings();
+  if (!controls) return null;
+  return <section className="companion-settings" aria-labelledby="ari-heading">
+    <h2 id="ari-heading">Lernbegleiter</h2>
+    <div className={styles.panel}>
+      <button type="button" className={styles.row} role="switch" aria-checked={controls.enabled}
+        onClick={() => controls.setEnabled(!controls.enabled)}>
+        <Label icon={PawPrint}>ARI anzeigen</Label><span aria-hidden className={styles.toggle}/>
+      </button>
+      {controls.enabled && <button type="button" className={styles.row} role="switch" aria-checked={controls.reduced}
+        onClick={() => controls.setReduced(!controls.reduced)}>
+        <Label icon={Feather}>Bewegung reduzieren</Label><span aria-hidden className={styles.toggle}/>
+      </button>}
+      {controls.failed && <div role="status" className={styles.row}>
+        <span>Nur lokal gespeichert. Abgleich ausstehend.</span>
+        <button type="button" className={styles.action} onClick={() => controls.setEnabled(controls.enabled)}>Erneut versuchen</button>
+      </div>}
+    </div>
+  </section>;
 }
 
 function Identity({ profile, email }: { profile: CloudProfile | null; email?: string }) {

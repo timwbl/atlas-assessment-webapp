@@ -1,67 +1,38 @@
-import type { CompanionPreferences } from "./companion.types";
+import type { Anchor, AriChoice } from "./companion.types";
 
-export const COMPANION_ENABLED_KEY = "atlas:companion:enabled";
-export const COMPANION_HIDE_EXAM_KEY = "atlas:companion:hide-in-exam-mode";
-export const COMPANION_REDUCED_MOTION_KEY = "atlas:companion:reduced-motion";
-export const COMPANION_LAST_SEEN_KEY = "atlas:companion:last-seen";
-
-const INACTIVITY_THRESHOLD_MS = 12 * 60 * 60 * 1000;
-
-export function getDefaultCompanionPreferences(): CompanionPreferences {
-  return {
-    companionEnabled: false,
-    hideInExamMode: true,
-    reducedMotion: prefersReducedMotion()
-  };
+export function parseChoice(raw: unknown): AriChoice | undefined {
+  const value = raw as Partial<AriChoice> | null;
+  if (value?.version === 1 && typeof value.ariEnabled === "boolean")
+    return { version: 1, ariEnabled: value.ariEnabled };
 }
 
-export function loadCompanionPreferences(): CompanionPreferences {
-  const defaults = getDefaultCompanionPreferences();
-  return {
-    companionEnabled: readBoolean(COMPANION_ENABLED_KEY, defaults.companionEnabled),
-    hideInExamMode: readBoolean(COMPANION_HIDE_EXAM_KEY, defaults.hideInExamMode),
-    reducedMotion: readBoolean(COMPANION_REDUCED_MOTION_KEY, defaults.reducedMotion)
-  };
+type Key = "choice" | "pending" | "anchor" | "reduce";
+function read(id: string, key: Key) {
+  try { return JSON.parse(localStorage.getItem(`atlas:ari:v1:${id}:${key}`) || "null"); }
+  catch { return null; }
 }
-
-export function saveCompanionPreference(
-  key: typeof COMPANION_ENABLED_KEY | typeof COMPANION_HIDE_EXAM_KEY | typeof COMPANION_REDUCED_MOTION_KEY,
-  value: boolean
-): void {
-  if (typeof window === "undefined") return;
+export function store(id: string, key: Key, value: Anchor | boolean | AriChoice) {
   try {
-    window.localStorage.setItem(key, String(value));
-  } catch {
-    // Companion preferences are optional and must never interrupt ATLAS.
-  }
+    const name = `atlas:ari:v1:${id}:${key}`;
+    if (value === null) localStorage.removeItem(name);
+    else localStorage.setItem(name, JSON.stringify(value));
+  } catch { /* Session state still works. */ }
+}
+export const savedChoice = (id: string) => parseChoice(read(id, "choice"));
+export const pendingChoice = (id: string) => parseChoice(read(id, "pending"));
+export function readAnchor(id: string): Anchor {
+  const point = read(id, "anchor");
+  const valid = (n: unknown) => typeof n === "number" && n >= 0 && n <= 1;
+  return valid(point?.x) && valid(point?.y) ? { x: point.x, y: point.y } : null;
+}
+export function readReduction(id: string) {
+  const preference = read(id, "reduce");
+  if (typeof preference === "boolean") return preference;
+  // Respect the former device-wide accessibility setting, never legacy visibility.
+  try { return localStorage.getItem("atlas:companion:reduced-motion") === "true"; }
+  catch { return false; }
 }
 
-export function recordCompanionVisit(now = Date.now()): boolean {
-  if (typeof window === "undefined") return false;
-  try {
-    const previous = Number(window.localStorage.getItem(COMPANION_LAST_SEEN_KEY));
-    window.localStorage.setItem(COMPANION_LAST_SEEN_KEY, String(now));
-    return Number.isFinite(previous)
-      && previous > 0
-      && now - previous > INACTIVITY_THRESHOLD_MS;
-  } catch {
-    return false;
-  }
-}
-
-function readBoolean(key: string, fallback: boolean): boolean {
-  if (typeof window === "undefined") return fallback;
-  try {
-    const value = window.localStorage.getItem(key);
-    if (value === "true") return true;
-    if (value === "false") return false;
-    return fallback;
-  } catch {
-    return fallback;
-  }
-}
-
-function prefersReducedMotion(): boolean {
-  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+export function initialVisibility(defaultOn: boolean, legacy: boolean, remote?: AriChoice, local?: AriChoice) {
+  return local?.ariEnabled ?? remote?.ariEnabled ?? (legacy || defaultOn);
 }
