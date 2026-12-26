@@ -1,6 +1,6 @@
 "use client";
 
-import { ActionLabel } from "@/components/ui/Pending";
+import { ActionLabel, Pending } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AtlasLogo } from "./ChristmasDecorations";
@@ -130,6 +130,7 @@ export function PasswordRecoveryClient() {
           {phase === "sent" && <p>Falls die Adresse bei ATLAS registriert ist, erhältst du einen Link. Prüfe auch den Spam-Ordner.</p>}
           {phase === "success" && <p>Du kannst dich mit deinem neuen Passwort anmelden.</p>}
         </div>
+        {phase === "loading" && <Pending shape="list" layout="compact" label="Kontozugang prüfen" />}
         {phase === "request" && (
           <form className="auth-form account-gate-form" onSubmit={requestLink}>
             <label><span>E-Mail</span><input className="input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>

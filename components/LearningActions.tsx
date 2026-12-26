@@ -156,7 +156,7 @@ export function NextRound({ data, actions, training = false }: Props) {
           </div>
           <Pending shape="line" label="Vorlesung laden"/>
           <RoundPosition session={saved}/>
-        </> : <Pending shape="list" label="Lernstand laden"/>}
+        </> : <Pending shape="list" layout="feature" label="Lernstand laden"/>}
       </section>
     );
   }

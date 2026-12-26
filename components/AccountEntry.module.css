@@ -1,6 +1,6 @@
 /* Keep the pre-hydration frame identical to the intro surface. The status
    remains available if the client bundle itself is slow or unavailable. */
-.boot:global(.account-gate--loading) { background: var(--atlas-bg); }
+.boot:global(.account-gate--loading) { min-height: 100svh; place-items: center; align-content: center; background: var(--atlas-bg); }
 .introduction { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 .page.page { padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
 .page :global(.account-gate-card) { padding: clamp(20px, 4vw, 32px); width: min(100%, 465px); }

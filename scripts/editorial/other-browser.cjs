@@ -1,4 +1,4 @@
-const { chromium, webkit } = require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const assert = require("node:assert/strict"),
   path = require("node:path"),
   fs = require("node:fs");
@@ -8,7 +8,7 @@ const origin = "http://127.0.0.1:47960",
 const useWebkit = process.argv.includes("--webkit"),
   checkAxe = process.argv.includes("--axe");
 async function run() {
-  const browser = await (useWebkit ? webkit : chromium).launch();
+  const browser = await launchBrowser(useWebkit ? "webkit" : "chromium");
   const errors = [],
     checks = [];
   const context = await browser.newContext({

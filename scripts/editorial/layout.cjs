@@ -1,4 +1,4 @@
-const { chromium, webkit } = require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const assert = require("node:assert/strict"),
   path = require("node:path"),
   fs = require("node:fs");
@@ -9,7 +9,7 @@ const useWebkit = process.argv.includes("--webkit"),
   quick = process.argv.includes("--quick");
 async function run() {
   assert.ok((await fetch(api + "/reset", { method: "POST" })).ok);
-  const browser = await (useWebkit ? webkit : chromium).launch();
+  const browser = await launchBrowser(useWebkit ? "webkit" : "chromium");
   const errors = [],
     results = [];
   const context = await browser.newContext({

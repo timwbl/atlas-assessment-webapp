@@ -1,5 +1,5 @@
 require("./load.cjs");
-const { chromium } = require("playwright"),
+const { launchBrowser } = require("../test-browser.cjs"),
   fs = require("node:fs"),
   path = require("node:path");
 const { loadAssessmentFiles } = require("../../lib/serverAssessments");
@@ -9,7 +9,7 @@ const app = before && process.argv.includes("--separate") ? "http://127.0.0.1:47
 const repeat = process.argv.includes("--repeat") ? 5 : 1;
 fs.mkdirSync(path.join(out, "Messwerte"), { recursive: true });
 async function run() {
-  const browser = await chromium.launch();
+  const browser = await launchBrowser("chromium");
   try {
     const data = before ? await loadAssessmentFiles() : [];
     for (const multiplier of [1, 3]) {

@@ -33,7 +33,7 @@
 }
 .heading { justify-content: space-between; gap: .6rem; }
 .heading span { gap: .28rem; font-size: .83rem; font-weight: 550; color: var(--link); }
-.identity, .panel, .offline, .skeleton {
+.identity, .panel, .offline {
   border-radius: 1.3rem;
   background: var(--atlas-panel-strong);
   border: var(--line);
@@ -188,7 +188,8 @@
 .save { padding: .82rem var(--pad); flex-wrap: wrap; justify-content: flex-end; gap: .65rem; }
 .save p, .nameForm p { color: var(--atlas-text); font-size: .85rem; width: 100%; }
 .nameForm p { margin-top: .5rem; }
-.skeleton { background: var(--atlas-panel-tint); height: 6.8rem; }
+.identity:has(> [data-shape]) .avatar { background: var(--atlas-hairline); box-shadow: none; }
+.page .identity > [data-shape] { padding-block: 0; }
 @media (hover: hover) and (pointer: fine) {
   .segment label:hover input:not(:checked, :disabled) + span { color: var(--atlas-text); background: #8881; }
   .action:hover:not(:disabled), .panel a:hover { background: var(--atlas-panel-tint); }

@@ -251,7 +251,7 @@ export default function Case({ caseKey, tab, close, next, refresh }: Props) {
             {error} <button onClick={() => void load(true)}>Erneut laden</button>
           </p>
         ) : (
-          <Pending shape="list" label="Frage laden"/>
+          <Pending shape="list" layout="feature" label="Frage laden"/>
         )}
       </section>
     );

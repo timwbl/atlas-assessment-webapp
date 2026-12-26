@@ -38,6 +38,37 @@ function gate() {
   return { open, pending };
 }
 suite("ladezustaende", async (run) => {
+  // The header and the first pending line must share the inset, including
+  // when the header link wraps or a wide desktop uses the maximum inset.
+  for (const width of [320, 390, 820, 1440, 3440]) {
+    await run("verlauf-" + width, { ...options, width, size: 0, open: false }, async (p) => {
+      const pause = gate();
+      await p.route("**/api/assessments/summaries*", async (r) => {
+        if (r.request().method() === "GET") await pause.pending;
+        return r.fallback();
+      });
+      try {
+        await p.goto(url.progress, { waitUntil: "domcontentloaded" });
+        const marker = p.locator('section[aria-labelledby="history-title"] [data-layout="table"]');
+        await marker.waitFor();
+        const bounds = await marker.evaluate((el) => {
+          const card = el.closest("section");
+          const { left, right } = card.getBoundingClientRect();
+          const x = card.querySelector("h2").getBoundingClientRect().left;
+          const header = card.querySelector("header").getBoundingClientRect();
+          const first = el.querySelector("i").getBoundingClientRect();
+          const end = el.querySelector("svg").getBoundingClientRect();
+          return { inset: first.left - left, delta: first.left - x, top: first.top - header.bottom, right: right - end.right };
+        });
+        assert.ok(Math.abs(bounds.delta) < 1);
+        assert.ok(bounds.inset >= 16 && bounds.right >= 16);
+        assert.ok(bounds.top >= 8);
+        return bounds;
+      } finally {
+        pause.open();
+      }
+    });
+  }
   await run("bestaetigung", guest, async (p) => {
     const seed = await getSeed({ size: 0, open: false });
     const pause = gate();

@@ -97,7 +97,7 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
     {error ? <div className={styles.status} role="alert">
       <p>Die {title} konnten nicht geladen werden. Prüfe die Verbindung.</p>
       <button className={styles.action} type="button" onClick={reload}>Erneut laden</button>
-    </div> : !downloads || (!hydrated && !semester && !publicList) ? <Pending shape="list" label={title+" laden"}/> :
+    </div> : !downloads || (!hydrated && !semester && !publicList) ? <Pending shape="list" layout="cards" label={title+" laden"}/> :
       !downloads.length ? <p className={styles.status} role="status">Es wurden noch keine {title} veröffentlicht.</p> :
       !semester && !publicList ? <p role="status" className={styles.status}>
         {term.year?"Für dieses Studienjahr sind keine Unterlagen verfügbar. ":""}Wähle oben ein Fachsemester.</p> :

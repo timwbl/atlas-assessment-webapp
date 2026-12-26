@@ -52,7 +52,9 @@ export function LibraryClient() {
         </Link>
       </div>
       {!hydrated && !term.semester ? (
-        <Pending shape="list" label="Fachsemester laden"/>
+        <div className={styles.series}>
+          <Pending shape="list" layout="table" label="Fachsemester laden"/>
+        </div>
       ) : term.year === "year3" ? (
         <p className={styles.notice} role="status">
           Für das 3. Studienjahr gibt es noch keine Übungen. Wähle oben ein anderes Studienjahr.
@@ -365,7 +367,9 @@ function Catalog({ term }: { term: Term }) {
         </p>
       )}
       {data.loading ? (
-        <Pending shape="list" label="Übungen laden"/>
+        <div className={styles.series}>
+          <Pending shape="list" layout="table" label="Übungen laden"/>
+        </div>
       ) : (data.error || data.ekpFailed) && (!ekp || !list.length) ? (
         <div className={styles.notice} role="alert">
           {ekp ? "Die EKP-Kataloge sind gerade nicht erreichbar." : "Der Katalog konnte nicht geladen werden."}{" "}

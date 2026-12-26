@@ -1,5 +1,5 @@
 const {install,origins,target}=require("./fixture.cjs");
-const {chromium,webkit}=require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const path=require("node:path"),fs=require("node:fs");
 const after=process.argv.includes("--after");
 const phase=after?"nachher":"vorher";
@@ -12,7 +12,7 @@ const result='main a[href*="/assessment/'+target.id+'"]',search='main input[type
 const selectors={home:'main a[href*="resume=1"]',library:search,detail:'main a[href*="/quiz/"]',quiz:'.question-option,.kprim-toggle-group button',resume:'.question-option,.kprim-toggle-group button'};
 const log=(name,value)=>fs.writeFileSync(path.join(out,"messungen",phase+"-"+name+".json"),JSON.stringify(value,null,2));
 async function launch(wk=process.argv.includes("--webkit")){
-  return wk?webkit.launch():chromium.launch({channel:"chrome",args:["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]});
+  return wk ? launchBrowser("webkit") : launchBrowser("chromium", {channel:"chrome",args:["--host-resolver-rules=MAP * ~NOTFOUND, EXCLUDE 127.0.0.1"]});
 }
 async function getSeed(options={}){
   const res=await fetch(origins[1]+"/seed",{method:"POST",body:JSON.stringify(options)});

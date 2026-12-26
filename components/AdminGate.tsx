@@ -120,7 +120,7 @@ export function AdminGate() {
               </button>
             </div>
           ) : (
-            <Pending shape="list" label="Adminzugang prüfen" />
+            <Pending shape="list" layout="compact" label="Adminzugang prüfen" />
           )
         ) : (
           <>

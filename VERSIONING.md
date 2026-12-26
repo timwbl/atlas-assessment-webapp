@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.3.0`
+Aktuelle sichtbare WebApp-Version: `6.0.0`
+
+Am 26.12.2026 wurde die Versionsnummer von 6.3.0 auf 6.0.0 zurückgesetzt. Die bisherigen Funktionen und Inhalte bleiben erhalten. Diese Fassung enthält die überarbeiteten Ladeansichten. Weihnachtsmütze und Lichterkette enden mit dem 25. Dezember (Schweizer Zeit).
 
 6.3.0 ergänzt im 4. Studienjahr den öffentlichen EKP-Übungskatalog mit eigenen Lernverläufen und übernimmt private Nachweise beim Import neuer Übungen.
 

@@ -1,5 +1,5 @@
 // Use with a local build compiled against http://127.0.0.1:47961 and dummy keys.
-const {chromium,webkit}=require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const fs=require("node:fs");
 const path=require("node:path");
 const assert=require("node:assert/strict");
@@ -17,7 +17,7 @@ async function main(){
  fs.mkdirSync(out,{recursive:true});
  console.log(size);
  const useWebkit=commands.includes("--webkit");
- browser=await (useWebkit?webkit:chromium).launch({headless:true});
+ browser=await launchBrowser(useWebkit ? "webkit" : "chromium", { headless: true });
  const context=await browser.newContext({viewport:{width:1512,height:1241},deviceScaleFactor:1,locale:"de-CH",
    timezoneId:"Europe/Zurich",colorScheme:"light",reducedMotion:"reduce",serviceWorkers:"block"});
  const page=await context.newPage();

@@ -25,7 +25,7 @@ export function AtlasPageLoading({ title }: { title?: string }) {
                     ? "Altfragen"
                     : "ATLAS";
   return (
-    <main id="top" className={"shell " + styles.loading} aria-busy="true" data-area={area}>
+    <main id="top" className={area === "Runde" ? styles.loading : "shell " + styles.loading} aria-busy="true" data-area={area}>
       <Pending shape="panel" label={title || area + " laden"} />
     </main>
   );

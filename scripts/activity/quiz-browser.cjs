@@ -1,5 +1,5 @@
 // Full browser -> QuizEngine -> sync and activity -> PostgreSQL. Only loopback traffic.
-const {chromium,webkit}=require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const assert=require("node:assert/strict");
 const {database,id}=require("./db.cjs");
 const origin="http://127.0.0.1:47960";
@@ -21,7 +21,7 @@ async function main(){
  let failAnalytics=false,rejected=0,daily=false,writes=0;
  const dailyId="atlas_day_e35d816f-0123-4567-8800-123456780012";
  const fast="block-readiness:j2-block1";
- browser=await (process.argv.includes("--webkit")?webkit:chromium).launch({headless:true});
+ browser=await launchBrowser(process.argv.includes("--webkit") ? "webkit" : "chromium", { headless: true });
  async function learner(){
   const context=await browser.newContext({viewport:{width:1380,height:912},timezoneId:"Europe/Zurich",locale:"de-CH",
     reducedMotion:"reduce",serviceWorkers:"block"});

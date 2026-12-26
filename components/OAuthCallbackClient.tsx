@@ -48,7 +48,7 @@ export function OAuthCallbackClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" && <Pending label="Anmeldung prüfen"/>}
+          {state === "verifying" && <Pending label="" />}
           {state === "success" && <AtlasIcon name="check" size={24} />}
           {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>

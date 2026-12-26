@@ -327,7 +327,7 @@ export function AltfragenLibrary() {
             <div className="mt-6">
               {catalogError ? <><p role="alert">{catalogError}</p>
                 <button type="button" className="btn-secondary mt-3" onClick={() => setRetry(r=>r+1)}>Erneut laden</button>
-              </> : <Pending shape="list" label="Altfragen laden"/>}
+              </> : <Pending shape="list" layout="cards" label="Altfragen laden"/>}
             </div>
           )}
           {year && scope && loadedFamily === family && <section className="mt-6">
@@ -381,7 +381,7 @@ export function AltfragenLibrary() {
 
             {documentsError ? <p role="alert">Die Dokumente konnten nicht geladen werden.{" "}
               <button type="button" className="learn-link" onClick={()=>setDocumentRetry(r=>r+1)}>Erneut versuchen</button></p> : documentsLoading ? (
-              <Pending shape="list" label="Dokumente laden"/>
+              <Pending shape="list" layout="cards" label="Dokumente laden"/>
             ) : filteredDocuments.length === 0 ? (
               <div className="card altfragen-documents-empty">
                 <h3>Noch keine passenden Dokumente</h3>

@@ -3,7 +3,7 @@
   padding:clamp(1rem,2vw,1.55rem);display:flex;align-items:flex-start;flex-direction:column;gap:1rem;min-width:0}
 .next h2 {font-size:1.45rem;line-height:1.23;letter-spacing:-.028em;font-weight:670;text-wrap:pretty}
 .next p,.alternatives p {color:var(--atlas-secondary-text);font-size:.96rem;line-height:1.48;margin-top:.5rem}
-.next[aria-busy] {min-height:12rem}
+.next[aria-busy] {min-height:12rem;justify-content:center}
 .next[aria-busy][data-more] {min-height:16rem}
 @media (max-width: 31rem) {
   .next[aria-busy] {min-height:13rem}

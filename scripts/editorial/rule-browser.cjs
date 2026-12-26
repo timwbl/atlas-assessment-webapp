@@ -1,5 +1,5 @@
 const assert = require("node:assert/strict");
-const { chromium } = require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const app = "http://127.0.0.1:47960",
   db = "http://127.0.0.1:47961",
   scope = "set/test-j2-kv16";
@@ -28,7 +28,7 @@ async function run() {
     const { token: stamp } = await action({ op: "rulePreview", ...cmd });
     await action({ op: "ruleSave", ...cmd, stamp });
   };
-  const browser = await chromium.launch();
+  const browser = await launchBrowser("chromium");
   let writes = 0;
   async function quiz(mode, n, reveal) {
     const c = await browser.newContext({

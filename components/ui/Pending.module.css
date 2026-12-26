@@ -1,4 +1,6 @@
 .pending {
+  --placeholder: color-mix(in srgb, var(--atlas-text) 11%, transparent);
+  --placeholder-quiet: color-mix(in srgb, var(--atlas-text) 7%, transparent);
   position: relative;
   display: inline-grid;
   vertical-align: middle;
@@ -35,48 +37,122 @@
 }
 .pending[data-shape="list"],
 .pending[data-shape="panel"] {
-  display: grid;
-  gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
   width: 100%;
-  align-content: start;
-  padding-block: 1.15rem;
+  min-width: 0;
+  padding-block: 1.25rem;
+  container: pending / inline-size;
 }
 .pending[data-shape="panel"] {
-  max-width: 46rem;
-  margin-inline: auto;
+  padding-block: .625rem 1.5rem;
 }
-.pending[data-shape="line"] {
-  width: min(100%, 9rem);
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-width: 0;
+}
+.row + .row {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--atlas-hairline);
 }
 .lines {
-  display: grid;
-  width: 100%;
-  gap: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .625rem;
+  flex: 1;
+  min-width: 0;
 }
-.lines i {
-  height: 0.72rem;
-  border-radius: 4px;
-  background: var(--atlas-hairline);
-  width: 68%;
+.pending i {
+  display: block;
+  height: .5625rem;
+  background: var(--placeholder-quiet);
+  border-radius: .3125rem;
 }
-.lines i:nth-child(2) {
-  width: 51%;
+.pending .title {
+  height: .8125rem;
+  width: 76%;
+  max-width: 27rem;
+  background: var(--placeholder);
 }
-.lines i:nth-child(3) {
-  width: 59%;
+.subtitle { width: 48%; max-width: 16rem; }
+.row + .row .title { width: 61%; max-width: 22rem; }
+.row + .row .subtitle { width: 37%; max-width: 13rem; }
+.row + .row:last-child .title { width: 69%; max-width: 25rem; }
+.row + .row:last-child .subtitle { width: 44%; max-width: 15rem; }
+.end {
+  display: flex;
+  flex: none;
+  width: 1.25rem;
+  justify-content: center;
 }
-.pending[data-shape="panel"] i:first-child {
-  height: 1.6rem;
-  width: 42%;
-  margin-bottom: 0.8rem;
+.metrics { display: none; }
+@container pending (min-width: 44rem) {
+  .metrics {
+    display: flex;
+    flex: none;
+    width: 38%;
+    max-width: 26rem;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .metrics i { width: 20%; }
+  .metrics i:first-child { width: 26%; }
+  .metrics i:last-child { width: 15%; }
 }
-.pending[data-shape="line"] i {
-  width: 100%;
+
+.pending[data-layout="feature"] .lines { gap: .875rem; max-width: 35rem; }
+.pending[data-layout="compact"] .lines { max-width: 21rem; }
+.eyebrow { width: 28%; max-width: 8rem; }
+.pending[data-layout="feature"] .title { height: 1.25rem; max-width: 32rem; }
+.pending[data-layout="feature"] .subtitle { width: 58%; max-width: 22rem; }
+.pending[data-shape="panel"] .title { height: 1.625rem; }
+.pending[data-layout="compact"] .title { max-width: 15rem; }
+.pending[data-layout="compact"] .subtitle { max-width: 10rem; }
+
+.pending[data-layout="cards"] {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: .875rem;
+  padding-block: .75rem 1rem;
 }
+.pending[data-layout="cards"] .row {
+  flex: 1 1 100%;
+  align-items: flex-start;
+  margin: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--atlas-hairline);
+  border-radius: var(--atlas-radius-lg);
+  background: var(--atlas-panel-strong);
+}
+.pending[data-layout="cards"] .lines::before {
+  content: "";
+  width: 1.75rem;
+  height: 2rem;
+  border-radius: .4375rem;
+  background: var(--placeholder-quiet);
+  margin-bottom: .5rem;
+}
+@container pending (min-width: 39rem) {
+  .pending[data-layout="cards"] .row { flex-basis: 0; }
+}
+@container pending (39rem <= width < 58rem) {
+  .pending[data-layout="cards"] .row:last-child { display: none; }
+}
+.pending[data-shape="line"] { width: min(100%, 9rem); min-width: 0; }
+.pending[data-shape="line"] .title { width: 100%; height: var(--pending-line-height, .6875rem); }
 .activity {
   display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
   animation: reveal 120ms ease-out 480ms backwards;
 }
+.activity svg { flex: none; }
 @keyframes reveal {
   from {
     opacity: 0;
@@ -103,8 +179,15 @@
     width: 6.25rem;
   }
 }
+@media (prefers-contrast: more) {
+  .pending {
+    --placeholder: color-mix(in srgb, var(--atlas-text) 24%, transparent);
+    --placeholder-quiet: color-mix(in srgb, var(--atlas-text) 16%, transparent);
+  }
+}
 @media (forced-colors: active) {
-  .lines i {
+  .pending i,
+  .pending[data-layout="cards"] .lines::before {
     background: GrayText;
     forced-color-adjust: none;
   }
@@ -113,6 +196,7 @@
   }
 }
 .action {
+  position: relative;
   display: inline-grid;
   place-items: center;
   min-width: 0;
@@ -123,11 +207,18 @@
 .action > span:first-child {
   animation: hide 100ms ease-in 470ms forwards;
 }
+/* The original text or icon alone determines the button's dimensions. */
 .action > span:last-child {
-  display: inline-flex;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   line-height: 1;
 }
 .action .pending {
+  min-width: 0;
+  min-height: 0;
   color: inherit;
 }
 @keyframes hide {

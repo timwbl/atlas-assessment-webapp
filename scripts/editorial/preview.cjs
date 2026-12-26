@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   os = require("node:os");
 const { spawn } = require("node:child_process"),
   { once } = require("node:events");
-const { chromium } = require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const { createServer } = require("node:net");
 const isolated = fs.mkdtempSync(path.join(os.tmpdir(), "atlas-editorial-"));
 const root = process.cwd(),
@@ -112,7 +112,7 @@ async function main() {
   await ready(data, db + "/auth/v1/user");
   const site = start([next, "start", "--hostname", "127.0.0.1", "--port", "47960"]);
   await ready(site, app + "/api/admin/access");
-  browser = await chromium.launch({ headless: check });
+  browser = await launchBrowser("chromium", { headless: check });
   const context = await browser.newContext({
     viewport: check ? { width: 1440, height: 1000 } : null,
     locale: "de-CH",

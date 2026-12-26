@@ -36,6 +36,8 @@
    arrive. Without an open round only the shorter suggestion needs space. */
 .current[aria-busy] > [data-shape="line"] {
   min-height: 3rem;
+  width: min(78%, 25rem);
+  --pending-line-height: 1.25rem;
 }
 .current[aria-busy]:has(.context)::after {
   content: "";
@@ -228,8 +230,26 @@
 .jump:nth-child(even) {
   border-left: 1px solid var(--atlas-hairline);
 }
-.quick[aria-busy="true"] .jump { align-items:center; justify-content:center; }
-.quick[aria-busy="true"] .jump > span { width:72%; }
+.quick[aria-busy="true"] .jump::before {
+  content: "";
+  flex: none;
+  width: 1.35rem;
+  aspect-ratio: 1;
+  border-radius: .4rem;
+  background: var(--atlas-hairline);
+}
+.quick[aria-busy="true"] .jump > span {
+  width: min(64%, 8rem);
+  justify-items: start;
+  gap: .5rem;
+}
+.quick[aria-busy="true"] .jump > span::after {
+  content: "";
+  height: .5rem;
+  width: 68%;
+  border-radius: .25rem;
+  background: var(--atlas-hairline);
+}
 .jump:nth-child(n + 3) {
   border-top: 1px solid var(--atlas-hairline);
 }

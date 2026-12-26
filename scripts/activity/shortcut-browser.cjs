@@ -1,6 +1,6 @@
 // The navigation uses the member status already fetched by the app. The menu
 // must still obtain a separate admin session from the established gate.
-const {chromium,webkit}=require("playwright");
+const { launchBrowser } = require("../test-browser.cjs");
 const assert=require("node:assert/strict");
 const path=require("node:path");
 const fs=require("node:fs");
@@ -18,7 +18,7 @@ const list=["Herzmetabolismus","Verdauung","Säure-Basen-Haushalt","Glomeruläre
 let browser,page;
 async function main(){
  fs.mkdirSync(output,{recursive:true});
- browser=await (web?webkit:chromium).launch({headless:true});
+ browser=await launchBrowser(web ? "webkit" : "chromium", { headless: true });
  const context=await browser.newContext({locale:"de-CH",timezoneId:"Europe/Zurich",reducedMotion:"reduce",
     serviceWorkers:"block",colorScheme:"light",viewport:{width:1440,height:950}});
  page=await context.newPage();page.setDefaultTimeout(12000);

@@ -69,7 +69,7 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
         onClick={() => setLimit(limit < visible.length ? limit + pageSize : pageSize)}>
         {limit < visible.length ? `Weitere anzeigen · ${visible.length - limit}` : "Weniger anzeigen"}
       </button>}
-    </> : data.loading ? <Pending shape="list" label="Fortschritt laden"/> :
+    </> : data.loading ? <Pending shape="list" layout="table" label="Fortschritt laden"/> :
       <div className={styles.empty} role="status">{empty[view]}</div>}
   </section>;
 }

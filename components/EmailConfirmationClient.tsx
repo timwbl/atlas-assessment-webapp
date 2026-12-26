@@ -100,7 +100,7 @@ export function EmailConfirmationClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" && <Pending label="E-Mail bestätigen"/>}
+          {state === "verifying" && <Pending label="" />}
           {state === "success" && <AtlasIcon className={styles.successMark} name="check" size={24} />}
           {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>

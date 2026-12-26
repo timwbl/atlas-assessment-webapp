@@ -11,7 +11,7 @@ import { useEkpSelfTest } from "./useEkpSelfTest";
 
 export function EkpExercises({progress, mobile=false}:{progress:Record<string,AssessmentProgress>; mobile?:boolean}) {
   const {self,loading,retry}=useEkpSelfTest(true);
-  if (loading) return <Pending shape="list" label="Selbsttestfragen laden"/>;
+  if (loading) return <Pending shape="list" layout="feature" label="Selbsttestfragen laden"/>;
   if (!self) return <div role="alert">Die Selbsttestfragen sind gerade nicht verfügbar.{" "}
     <button type="button" className="learn-link" onClick={retry}>Erneut versuchen</button>
   </div>;

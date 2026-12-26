@@ -80,7 +80,7 @@ export function AltfragenAccessPanel({onUnlocked,approvalOnly,embedded,initialRe
     <p>{approvalOnly?"ATLAS+ ist aktiv. Für Altfragen brauchst du zusätzlich die persönliche Freigabe.":
       hasPassword?"Du kannst eine Freigabe anfragen oder dein Altfragen-Passwort verwenden.":
       "Für Altfragen muss dein Konto freigegeben werden."}</p>
-    {check==="loading"? <Pending shape="list" label="Freigabe prüfen"/> :
+    {check==="loading"? <Pending shape="list" layout="compact" label="Freigabe prüfen"/> :
       check==="failed"? <div role="alert"><p>Der Status ist gerade nicht abrufbar. Prüfe die Verbindung.</p>
         <button type="button" className="learn-link" onClick={refresh}>Erneut versuchen</button></div> :
       !cloudSyncAvailable()? <p>Freigabeanfragen sind zurzeit nicht verfügbar.</p> :

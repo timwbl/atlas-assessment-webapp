@@ -1,6 +1,7 @@
 .panel {max-width:35rem;display:grid;gap:1rem;margin-block:1.25rem;color:var(--atlas-text)}
 .panel :is(h1,h2){font-size:1.32rem;line-height:1.25;font-weight:640;letter-spacing:-.02em}
 .panel p {font-weight:440;line-height:1.52;color:var(--atlas-secondary-text)}
+.panel > [data-shape="list"] { padding-block: .25rem; }
 .panel form {display:grid;gap:1rem}
 .panel form>label,.panel form>div {font-weight:540;display:grid;gap:.4rem}
 .panel input,.panel :global(.atlas-dropdown-trigger){font-weight:440;font-size:1rem;min-height:46px}

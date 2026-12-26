@@ -35,7 +35,10 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
     <main id="top" className="shell settings-page-shell">
       <div className={styles.page} key={owner?.id || "guest"}>
         <h1>Mein Profil</h1>
-        {!hydrated ? <Pending shape="list" label="Profil laden"/> :
+        {!hydrated ? <div className={styles.identity}>
+          <span className={styles.avatar} aria-hidden="true"/>
+          <Pending shape="list" layout="compact" label="Profil laden"/>
+        </div> :
           unavailable ? <div className={styles.offline} role="alert">
             <p>Dein Profil ist gerade nicht erreichbar. Prüfe deine Verbindung.</p>
             <button className={styles.action} onClick={() => window.location.reload()}>Erneut laden</button>

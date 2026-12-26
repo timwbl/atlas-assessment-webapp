@@ -1,2 +1,18 @@
-.loading { display:block; min-height:0; padding-top:clamp(1.25rem,4vw,3rem); }
-.loading[data-area=Runde] { max-width:54rem; }
+/* Regular pages share the shell's offset below the fixed app bar. */
+.loading {
+  display: block;
+  min-height: 0;
+}
+.loading[data-area="Runde"] {
+  width: min(67.5rem, 100% - 4.5rem);
+  margin-inline: auto;
+  padding-top: calc(4.75rem + env(safe-area-inset-top));
+}
+@media (max-width: 900px) {
+  .loading {
+    padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+  }
+  .loading[data-area="Runde"] {
+    width: 100%;
+  }
+}

@@ -244,7 +244,7 @@ export function DashboardShortcuts({ data, actions }: { data: MobileLearningData
           )}
         </div>
       ) : (
-        <div className={styles.quick} aria-busy={loading} data-count={choices.length}>
+        <div className={styles.quick} aria-busy={loading} data-count={loading ? 4 : choices.length}>
           {loading && [0,1,2,3].map(n=><div key={n} className={styles.jump} aria-hidden="true">
             <Pending shape="line" label=""/>
           </div>)}
