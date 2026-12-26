@@ -10,9 +10,11 @@ import { useEffect, useMemo, useState } from "react";
 import type { CSSProperties } from "react";
 import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
 import { AtlasIcon } from "./AtlasIcon";
-import { blockIcons } from "./blockIcons";
+import { blockHref } from "@/lib/blockNavigation";
+import { animateBlockGroup, BlockBrowser } from "./BlockBrowser";
+import { examBlocks, registeredBlock, blockTitle } from "@/lib/blockRegistry";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
-import { CatalogCardHeader } from "./ui/CatalogCardHeader";
+import styles from "./BlockBrowser.module.css";
 import {
   ALTFRAGEN_ACCESS_CHANGED_EVENT,
   canAccessAltfragen, type AltfragenAccessRequest
@@ -20,7 +22,7 @@ import {
 import { loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
 import {
   examPoolId, ROUND_SIZE,
-  altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
+  altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
 } from "@/lib/altfragenCatalog";
 import { getProgressSnapshot, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
 import {
@@ -46,7 +48,7 @@ import { PLAN_CHANGED_EVENT } from "@/lib/plusClient";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { readTab, type Term } from "@/lib/learningLocation";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
-import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { semesterFour } from "@/lib/semesterFour";
 import type {
   AssessmentProgress,
@@ -69,6 +71,7 @@ export function AltfragenLibrary() {
   const [checkingAccess, setCheckingAccess] = useState(true);
   const [scope, setScope] = useState<AltfragenExamId | null>(null);
   const [blockId, setBlockId] = useState("");
+  const [focus, setFocus] = useState("");
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [documentsLoading, setDocumentsLoading] = useState(true);
@@ -83,6 +86,7 @@ export function AltfragenLibrary() {
     const initialYear = STUDY_YEARS.find(({ id }) => id === params.get("year"))?.id || last?.year || settings.studyYear;
     if (initialYear) {
       setYear(initialYear);
+      setFocus(registeredBlock(params.get("focus"))?.atlasId || "");
       setScope(altfragenExams(initialYear).find((exam) => exam === params.get("exam")) || null);
     }
   }, [hydrated,settings.studyYear]);
@@ -198,12 +202,7 @@ export function AltfragenLibrary() {
   );
 
   const exams = year ? altfragenExams(year) : [];
-  const blockOptions = useMemo(() => {
-    if (!year || !scope || scope === "EKP") return [];
-    if (spring) return semesterFour.map(slot => slot.blockId);
-    return [...new Set([...assessments.flatMap(altfragenCatalogBlocks), ...documents.flatMap(documentBlockIds)])]
-      .filter((id) => blockMatchesExam(id, year, scope)).sort(compareBlockIds);
-  }, [assessments, documents, scope, spring, year]);
+  const blockOptions = year && scope ? examBlocks(year,scope).map(block => block.atlasId) : [];
 
   const examCatalogs = useMemo(() => year && scope
     ? assessments.filter((item) => catalogMatchesExam(item, year, scope)) : [], [assessments, year, scope]);
@@ -216,28 +215,47 @@ export function AltfragenLibrary() {
     const needle = query.trim().toLocaleLowerCase("de-CH");
     if (!year || !scope) return [];
     return examCatalogs.filter((assessment) => (!blockId || altfragenCatalogBlocks(assessment).includes(blockId))
-      && [assessment.title, assessment.lectureCode, assessment.subject || "", ...assessment.tags.filter(learningTag)]
+      && [assessment.title, assessment.lectureCode, assessment.subject || "", ...assessment.tags.filter(learningTag), ...altfragenCatalogBlocks(assessment).map(blockTitle)]
         .join(" ").toLocaleLowerCase("de-CH").includes(needle));
   }, [examCatalogs, blockId, query, scope, year]);
 
-  const springCards = spring ? semesterFour.flatMap(slot => {
-    if (blockId && slot.blockId !== blockId) return [];
-    const item = examCatalogs.find(a => a.id === slot.catalogId);
-    const label = `Block ${slot.number} ${slot.subtitle}`.toLocaleLowerCase("de-CH");
-    if (!label.includes(query.trim().toLocaleLowerCase("de-CH")) && !(item && filtered.includes(item))) return [];
-    return [{ slot, item }];
+  const entries = year && scope ? examBlocks(year,scope).flatMap(block => {
+    if (blockId && block.atlasId !== blockId) return [];
+    const items = filtered.filter(item => {
+      const ids = altfragenCatalogBlocks(item);
+      return ids.length===1 && ids[0]===block.atlasId;
+    });
+    if (!items.length && query.trim() && !blockTitle(block.id).toLowerCase().includes(query.trim().toLowerCase())) return [];
+    const count = items.reduce((total,item)=>total+item.questionCount,0);
+    return [{block, items, status:count ? count+(count===1?" Frage":" Fragen")+" · "+scope : "Noch keine Fragen"}];
   }) : [];
+  const mixed = filtered.filter(item=>altfragenCatalogBlocks(item).length>1);
+
+  function chooseBlock(key: string) {
+    setFocus(key);
+    if (!year || !scope) return;
+    const params = new URLSearchParams({year,exam:scope});
+    const block = registeredBlock(key);
+    if (block) params.set("focus",block.id);
+    window.history.replaceState(null,"","/altfragen?"+params);
+  }
 
   const filteredDocuments = useMemo(() => {
     const needle = query.trim().toLocaleLowerCase("de-CH");
     if (!year || !scope || scope === "EKP") return [];
     return documents.filter((document) => documentBlockIds(document).some((id) =>
       blockMatchesExam(id, year, scope) && (!blockId || id === blockId))
-      && [document.title, document.description, document.fileName, document.blockTitle, semesterTitle(document.semester)]
+      && [document.title, document.description, document.fileName, document.blockTitle, ...documentBlockIds(document).map(blockTitle), semesterTitle(document.semester)]
         .join(" ").toLocaleLowerCase("de-CH").includes(needle));
   }, [blockId, documents, query, scope, year]);
 
-  function selectExam(exam: AltfragenExamId | null) {
+  function selectExam(exam: AltfragenExamId | null, nextYear=year) {
+    if (exam && exam!=="EKP" && exam!==scope) animateBlockGroup("past");
+    setFocus("");
+    const params=new URLSearchParams();
+    if(nextYear) params.set("year",nextYear);
+    if(exam) params.set("exam",exam);
+    window.history.replaceState(null,"","/altfragen?"+params);
     setScope(exam);
     setBlockId("");
     setQuery("");
@@ -260,10 +278,10 @@ export function AltfragenLibrary() {
   return (
     <main className="shell altfragen-library-shell" data-study-past id="top">
       <h1 className="sr-only">Altfragen</h1>
-      <nav className="mobile-library-tabs mobile-only" aria-label="Fragenbereiche">
+      {(!access || !entries.length) && <nav className="mobile-library-tabs mobile-only" aria-label="Fragenbereiche">
         <Link prefetch={false} href="/assessments">Übungen</Link>
         <Link prefetch={false} aria-current="page" className="is-active" href="/altfragen">Altfragen</Link>
-      </nav>
+      </nav>}
 
       {checkingAccess ? (
         <Pending shape="panel" label="Freigabe für Altfragen prüfen"/>
@@ -280,7 +298,7 @@ export function AltfragenLibrary() {
               <div className="study-filter-chips altfragen-scope-tabs max-sm:!flex-wrap max-sm:[&>button]:!flex-[1_0_45%]" role="group" aria-labelledby="altfragen-year">
                 {STUDY_YEARS.map(({ id, label }) => (
                   <button key={id} type="button" className={year === id ? "is-active" : ""}
-                    aria-pressed={year === id} onClick={() => { if (year !== id) { setYear(id); selectExam(null); } }}>
+                    aria-pressed={year === id} onClick={() => { if (year !== id) { setYear(id); selectExam(null,id); } }}>
                     {label}
                   </button>
                 ))}
@@ -320,12 +338,12 @@ export function AltfragenLibrary() {
               {blockOptions.length > 0 && <AtlasDropdown
                 ariaLabel="Block filtern"
                 value={blockId}
-                onChange={setBlockId}
+                onChange={key=>{setBlockId(key);chooseBlock(key);}}
                 options={[
                   { value: "", label: "Alle Blöcke" },
                   ...blockOptions.map((value) => ({
                     value,
-                    label: formatBlockOptionLabel(value, blockOptions)
+                    label: blockTitle(value)
                   }))
                 ]}
               />}
@@ -353,33 +371,41 @@ export function AltfragenLibrary() {
                 : filtered.length === 1 ? "Übung" : "Übungen"}</span>}
             </div>
             {roundId && !query.trim() && !blockId && (
-              <div className="mb-4">
+              <details className={styles.training}>
+                <summary>Kurztraining · Gesamte Prüfung · {examLabel(scope)}</summary>
                 <TrainingChoices key={roundId} id={roundId} progress={progress} sources={examCatalogs}
                   title={`Gesamte Prüfung · ${examLabel(scope)}`} altfragen />
-              </div>
+              </details>
             )}
-            {(spring ? springCards.length : filtered.length) ? (
-              <div className={scope === "EKP" ? "ekp-catalog-grid" : "catalog-card-grid"}>
-                {spring ? springCards.map(({ slot, item }) => item ? (
-                  <AltfragenAssessmentCard key={item.id} assessment={item} progress={progress[item.id]} />
-                ) : (
-                  <article className="catalog-card" data-semester="FS2027" data-empty key={slot.catalogId}
-                    style={{ "--catalog-accent": slot.color } as CSSProperties}>
-                    <CatalogCardHeader
-                      icon={blockIcons[slot.blockId]}
-                      label={`Altfragen · Block ${slot.number}`}
-                      title={slot.subtitle}
-                      badge="Noch keine Fragen"
-                    />
-                  </article>
-                )) : filtered.map((assessment) => (
-                  <AltfragenAssessmentCard
-                    assessment={assessment}
-                    key={assessment.id}
-                    progress={progress[assessment.id]}
-                  />
-                ))}
+            {scope==="EKP" && filtered.length ? (
+              <div className="ekp-catalog-grid">
+                {filtered.map(item=><EkpCatalogCard key={item.id} assessment={item} progress={progress[item.id]}/>)}
               </div>
+            ) : entries.length || mixed.length ? (
+              <>
+                <BlockBrowser area="past" selected={focus} entries={entries} onSelect={key=>{
+                  if (!key && blockId) setBlockId("");
+                  chooseBlock(key);
+                }} onLocate={block=>{
+                  setYear(block.studyYear);
+                  setScope(block.exam);
+                  setQuery("");
+                  setBlockId("");
+                  setFocus(block.atlasId);
+                  window.history.replaceState(null,"",blockHref("past",block));
+                }}>
+                  {block=>{
+                    const items=entries.find(e=>e.block===block)!.items;
+                    return items.length ? items.map(item=><AltfragenAssessmentCard
+                      key={item.id} assessment={item} progress={progress[item.id]}/>)
+                      : <p role="status" className={styles.empty}>Für diesen Block sind noch keine Altfragen freigegeben.</p>;
+                  }}
+                </BlockBrowser>
+                {!!mixed.length && <section className={styles.mixed}>
+                  <h3>Blockübergreifende Altfragen</h3>
+                  {mixed.map(item=><AltfragenAssessmentCard key={item.id} assessment={item} progress={progress[item.id]} mixed/>)}
+                </section>}
+              </>
             ) : (
               <div className="card p-8 text-center">
                 <h3 className="text-2xl font-black">Keine passenden Altfragen</h3>
@@ -441,7 +467,7 @@ export function AltfragenLibrary() {
                               <div className="altfragen-document-tags">
                                 <span className="download-accent-dot" />
                                 {altfragenDocumentBlocks(document).map((block) => (
-                                  <span className="pill" key={block.id}>{block.title}</span>
+                                  <span key={block.id}>{blockTitle(block.canonicalBlockId || block.title)}</span>
                                 ))}
                                 {document.version && <span className="pill">{document.version}</span>}
                               </div>
@@ -491,80 +517,19 @@ function documentBlockIds(document: AltfragenDocument): string[] {
     .filter((id): id is string => !!id);
 }
 
-function AltfragenAssessmentCard({ assessment, progress }: { assessment: AssessmentSummary; progress?: AssessmentProgress }) {
-  if (ekpCatalog(assessment.id)) return <EkpCatalogCard assessment={assessment} progress={progress}/>;
-  const seen = currentQuestionStats(assessment.questionIds, progress).filter((stat) => stat.seen > 0).length;
-  const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
-  const href = `/assessment/${assessment.id}?origin=altfragen`;
-  const blocks = altfragenCatalogBlocks(assessment);
-  const accent = altfragenBlockAccent(blocks);
-  const yearTwo = blocks[0]?.startsWith("j2-");
-  const blockLabel = altfragenCatalogBlockLabel(assessment);
-  const exam = altfragenCatalogExam(assessment);
-  const icon = blocks.length === 1 ? blockIcons[blocks[0]] || "archive" : "archive";
-  const title = cleanAltfragenTitle(assessment.title, blockLabel || "Altfragen");
-  const j1Semester = blocks.length === 1 && /^block[1-9]$/.test(blocks[0])
-    ? `${blockNumberFromId(blocks[0]) <= 4 ? 1 : 2}. Fachsemester`
-    : null;
-
-  return (
-    <Link
-      className="catalog-card"
-      data-semester={yearTwo && exam === "eMC2" ? "FS2027" : undefined}
-      href={href}
-      prefetch={false}
-      style={{ "--catalog-accent": accent } as CSSProperties}
-    >
-      <CatalogCardHeader
-        badge={`${percent}%`}
-        description={yearTwo ? (exam === "eMC2" ? "4. Fachsemester" : "3. Fachsemester")
-          : j1Semester || assessment.subject || "Prüfungsnahe Wiederholung"}
-        icon={icon}
-        label={blockLabel ? `Altfragen · ${blockLabel}` : "Altfragen"}
-        title={title}
-      />
-
-      <div className="altfragen-practice-progress" aria-label={`${percent}% gesehen`}>
-        <span style={{ width: `${Math.min(percent, 100)}%` }} />
-      </div>
-
-      <div className="catalog-card-footer">
-        <span>{assessment.questionCount} Fragen</span>
-        {exam ? <span>{examLabel(exam)}</span> : null}
-        <strong className="catalog-card-action">
-          Öffnen <AtlasIcon name="arrowRight" size={14} />
-        </strong>
-      </div>
-    </Link>
-  );
-}
-
-function cleanAltfragenTitle(title: string, blockLabel: string): string {
-  const cleaned = title
-    .replace(/^Altfragen\s*/i, "")
-    .replace(/^Block\s*(\d+)/i, "Block $1")
-    .trim();
-  return cleaned || blockLabel;
-}
-
-function compareBlockIds(a: string, b: string): number {
-  const aYear = a.startsWith("j2-") ? 2 : 1;
-  const bYear = b.startsWith("j2-") ? 2 : 1;
-  if (aYear !== bYear) return aYear - bYear;
-  return blockNumberFromId(a) - blockNumberFromId(b);
-}
-
-function formatBlockOptionLabel(value: string, options: readonly string[]): string {
-  const number = blockNumberFromId(value);
-  if (!number) return "Block";
-  const duplicateNumber = options.some((id) => id !== value && blockNumberFromId(id) === number);
-  const label = `Block ${number}`;
-  return duplicateNumber ? `${value.startsWith("j2-") ? "J2" : "J1"} · ${label}` : label;
-}
-
-function blockNumberFromId(value: string): number {
-  const match = value.match(/^j2-block(\d+)$/)
-    || value.match(/^block(\d+)$/)
-    || value.match(/(?:^|-)block-?(\d+)$/);
-  return match ? Number(match[1]) : 0;
+function AltfragenAssessmentCard({ assessment, progress, mixed=false }: {
+  assessment: AssessmentSummary; progress?: AssessmentProgress; mixed?:boolean;
+}) {
+  const seen = currentQuestionStats(assessment.questionIds, progress).filter(stat=>stat.seen>0).length;
+  const total = assessment.questionCount;
+  const percent = total ? Math.round(seen/total*100) : 0;
+  return <Link href={`/assessment/${assessment.id}?origin=altfragen`} prefetch={false} className={styles.catalog}>
+    <AtlasIcon name="archive" />
+    <span>
+      <strong>{mixed ? assessment.title : altfragenCatalogExam(assessment)+" · Altfragen"}</strong>
+      <span>{seen} von {total} Fragen gesehen · {percent} %</span>
+      <span className={styles.track}><i style={{width:percent+"%"}}/></span>
+    </span>
+    <span>Öffnen <AtlasIcon name="arrowRight" size={16}/></span>
+  </Link>;
 }

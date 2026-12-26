@@ -20,10 +20,10 @@ suite("bedienung", async (run) => {
     const device = { width, height, theme: width === 820 || width === 1920 ? "dark" : "light", open: false };
     await run("blättern-" + width, device, async (p) => {
       await visit(p, "library");
-      await btn(p, /^Block 1\b/).click();
-      await btn(p, "Weiter").click();
-      await checkText(p, /Seite 2/);
-      assert.ok(await isFocused(p.locator("#exercise-count")), "page heading takes focus before reading");
+      await p.locator("[data-block-id=j2-block1]").click();
+      await btn(p, /Alle 29 Übungen anzeigen/).click();
+      await btn(p, "Weniger anzeigen").waitFor();
+      assert.equal(await main(p).locator("[data-exercise]").count(),29);
       const hit = main(p).locator("[data-exercise]").nth(7);
       const id = await hit.getAttribute("data-exercise");
       const before = await hit.evaluate((node) => {

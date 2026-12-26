@@ -882,6 +882,16 @@ body {
     background-color var(--atlas-motion-fast) var(--atlas-ease-out);
 }
 
+/* Keep headings aligned even when a neighbouring title wraps. */
+.altfragen-library-shell .catalog-card {
+  grid-template-rows: auto 1fr;
+}
+
+.altfragen-library-shell .catalog-card-copy {
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+
 .catalog-card:not([data-empty]):hover {
   transform: translateY(-2px);
   border-color: color-mix(in srgb, var(--catalog-accent, var(--atlas-blue)) 24%, var(--atlas-hairline));

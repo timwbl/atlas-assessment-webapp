@@ -33,6 +33,26 @@ async function run(){
             await action(corner).click();
             const box=await fox.boundingBox();
             assert(box&&box.x>=0&&box.y>=0&&box.x+box.width<=width+1&&box.y+box.height<=height+1);
+            if(corner==="Oben rechts"){
+              const heightRule=await page.addStyleTag({content:"body{min-height:250vh!important}"});
+              const result=await fox.evaluate(async button=>{
+                const frame=()=>new Promise(resolve=>requestAnimationFrame(resolve));
+                await frame();await frame();
+                const origin=button.getBoundingClientRect();
+                let moved=false,stable=true;
+                for(let i=0;i<36;i++){
+                  if(i<16)window.scrollTo(0,Math.min(i,15-i)*32);
+                  await frame();
+                  moved ||= window.scrollY>0;
+                  const r=button.getBoundingClientRect();
+                  stable &&= button.isConnected&&getComputedStyle(button).visibility==="visible"&&
+                    Math.abs(origin.x-r.x)<.5&&Math.abs(origin.y-r.y)<.5;
+                }
+                return {moved,stable};
+              });
+              assert.deepEqual(result,{moved:true,stable:true});
+              await heightRule.evaluate(el=>el.remove());
+            }
             if(touch)await fox.tap();else await fox.click();
             const header=await page.locator("#demo").boundingBox();
             for(const view of ["actions","places"]){

@@ -142,10 +142,7 @@
   scroll-margin-top: 4rem;
 }
 .results h2 span,
-.topic > .meta,
-.code span,
-.subject,
-.seen {
+.topic > .meta {
   font-size: 0.88rem;
   font-weight: 450;
   letter-spacing: 0;
@@ -155,7 +152,6 @@
   background: var(--atlas-panel-strong);
   border: 1px solid var(--atlas-hairline);
   border-radius: var(--atlas-radius-lg);
-  --lecture-columns: 7.25rem minmax(0, 1fr) minmax(7.5rem, 17%) 10.5rem 1.125rem;
   --inset: 1.125rem;
 }
 .series:has(> [data-shape="list"]) {
@@ -164,41 +160,11 @@
 .series > [data-shape="list"] {
   padding-inline: var(--inset);
 }
-.series + .series {
-  margin-top: 1.25rem;
-}
-.columns,
 .row {
   display: grid;
   gap: 0.8rem;
   align-items: center;
   padding-inline: var(--inset);
-}
-.columns {
-  grid-template-columns: var(--lecture-columns);
-  font-size: 0.875rem;
-  color: var(--atlas-secondary-text);
-  font-weight: 500;
-  padding-block: 0.7rem;
-  border-bottom: 1px solid var(--atlas-hairline);
-}
-.columns h3 {
-  font-size: 0.94rem;
-  font-weight: 610;
-  color: var(--atlas-text);
-  display: flex;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 0;
-}
-.columns h3 i {
-  width: 0.58rem;
-  height: 0.58rem;
-  flex: none;
-  border-radius: 50%;
-}
-.columns span:last-child {
-  text-align: right;
 }
 .results ul {
   list-style: none;
@@ -206,7 +172,7 @@
   padding: 0;
   border-radius: inherit;
 }
-.series[data-series="false"] li:first-child .row {
+.series li:first-child .row {
   border-top-left-radius: inherit;
   border-top-right-radius: inherit;
 }
@@ -248,10 +214,6 @@
   overflow-wrap: anywhere;
   min-width: 0;
 }
-.code span {
-  width: 100%;
-  margin-left: 1.1rem;
-}
 .topic {
   overflow-wrap: anywhere;
   grid-area: topic;
@@ -264,79 +226,26 @@
   letter-spacing: -0.01em;
   font-size: 1rem;
 }
-.resume,
-.seen {
+.resume {
   grid-area: seen;
   font-variant-numeric: tabular-nums;
   text-align: right;
-}
-.resume {
   color: var(--atlas-active-text);
   font-size: 0.89rem;
   font-weight: 580;
 }
-.subject {
-  grid-area: subject;
-  overflow-wrap: anywhere;
-}
-.series[data-series="true"] .row {
-  grid-template-columns: var(--lecture-columns);
-  grid-template-areas: "code topic subject seen arrow";
-}
-.series[data-series="true"] .meta {
-  display: none;
-}
-.inlineBlock {
-  display: none;
-}
-@container exercises (min-width:52.01rem) and (max-width:63rem) {
-  .series[data-series="true"] {
-    --lecture-columns: 5.6rem minmax(0, 1fr) minmax(6.5rem, 15%) 8.5rem 1rem;
-    --inset: 1rem;
-  }
-  .series[data-series="true"] .row {
-    padding-block: 0.72rem;
-    gap: 0.6rem;
-  }
-  .columns {
-    gap: 0.6rem;
-    padding-block: 0.56rem;
-  }
-}
 @container exercises (max-width:52rem) {
-  .columns,
-  .subject,
-  .seen {
-    display: none;
-  }
-  .code .inlineBlock {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.375rem;
-  }
-  .inlineBlock i {
-    width: 0.5rem;
-    height: 0.5rem;
-  }
   .series {
     --inset: 0.95rem;
   }
-  .series .row,
-  .series[data-series="true"] .row {
+  .series .row {
     grid-template-columns: minmax(0, 1fr) auto 1rem;
     grid-template-areas: "code seen arrow" "topic topic arrow";
     gap: 0.25rem 0.5rem;
     padding-block: 0.8rem;
   }
-  .series[data-series="true"] .meta {
-    display: block;
-  }
   .code {
     font-size: 0.91rem;
-  }
-  .code span {
-    margin-left: 0;
-    width: auto;
   }
   .topic {
     gap: 0.22rem;
@@ -346,8 +255,7 @@
     font-weight: 540;
   }
   .resume,
-  .topic > .meta,
-  .code span {
+  .topic > .meta {
     font-size: 0.835rem;
   }
   .series li:first-child .row {
@@ -356,8 +264,7 @@
   }
 }
 @container exercises (max-width:21rem) {
-  .series .row,
-  .series[data-series="true"] .row {
+  .series .row {
     grid-template-columns: minmax(0, 1fr) 1rem;
     grid-template-areas: "code arrow" "topic arrow" "seen arrow";
   }
@@ -450,8 +357,7 @@
   }
 }
 
-.blockBar,
-.blockHeading {
+.blockBar {
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -477,287 +383,27 @@
 .blockBar button[aria-expanded="true"] svg:last-child {
   transform: rotate(180deg);
 }
-/* Keep the block switcher together. Only the subject icons and the
-   measured part of each track use the colours of the study programme. */
-.blocks {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--atlas-hairline);
-  border: 1px solid transparent;
-  border-radius: var(--atlas-radius-lg);
-  overflow: hidden;
+
+/* The split detail is already a surface. Keep the lecture list edge to edge. */
+.results[data-inside=true] {margin-top:0}
+.results[data-inside=true] .series {border:none;background:none;border-radius:0;--inset:0}
+.results[data-inside=true] .series .row {
+  grid-template-columns:5.25rem minmax(0,1fr) auto 1rem;
+  grid-template-areas:"code topic seen arrow";gap:12px;min-height:56px;padding:12px 0;
 }
-.blocks[data-selected="true"],
-.blocks[data-count="1"] {
-  grid-template-columns: minmax(0, 1fr);
+.results[data-inside=true] .series .topic strong {font-size:15px}
+.results[data-inside=true] .series .code {font-size:13px;font-weight:570}
+.results[data-inside=true] .series .meta {display:block;font-size:13px}
+.more {
+  min-height:44px;display:inline-flex;align-items:center;gap:6px;
+  margin-top:8px;color:var(--atlas-active-text);font-size:14px;font-weight:550;
+  border:0;background:none;cursor:pointer;padding:0;
 }
-.blocks[data-count="2"],
-.blocks[data-count="4"] {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+.more[aria-expanded=true] svg {transform:rotate(180deg)}
+@container exercises (max-width:610px) {
+  .results[data-inside=true] .series .row {grid-template-columns:4.75rem minmax(0,1fr) 1rem;grid-template-areas:"code topic arrow" ". seen arrow";gap:4px 8px}
+  .results[data-inside=true] .resume {text-align:left}
 }
-.blocks[data-count="5"] {
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.blockChoice,
-.blockHeading {
-  min-width: 0;
-  background: var(--atlas-panel-strong);
-  padding: 1.125rem 1rem;
-  color: var(--atlas-text);
-}
-.blockChoice {
-  border: 0;
-  border-radius: 0;
-  cursor: pointer;
-  text-align: left;
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) 1rem;
-  grid-template-rows: auto 1fr auto;
-  grid-template-areas: "icon name arrow" "icon topic arrow" "icon status arrow";
-  gap: 0.27rem 0.75rem;
-  align-items: center;
-  line-height: 1.36;
-}
-.blockChoice[data-empty] {
-  cursor: default;
-}
-@media (hover: hover) {
-  button.blockChoice:hover {
-    background: color-mix(in srgb, var(--atlas-text) 4%, var(--atlas-panel-strong));
-  }
-  .blockChoice:hover .blockArrow {
-    color: var(--atlas-active-text);
-  }
-}
-button.blockChoice:active {
-  background: color-mix(in srgb, var(--atlas-text) 8%, var(--atlas-panel-strong));
-}
-.blocks .blockChoice:focus-visible {
-  outline: 2px solid var(--atlas-focus) !important;
-  outline-offset: -4px !important;
-  border-radius: 12px;
-}
-.blockChoice strong,
-.blockHeading h2 {
-  font-size: 1.07rem;
-  letter-spacing: -0.012em;
-  font-weight: 635;
-  grid-area: name;
-}
-.blockIcon {
-  display: grid;
-  place-items: center;
-  grid-area: icon;
-  flex: none;
-  width: 3.25rem;
-  height: 3.25rem;
-  color: color-mix(in srgb, var(--course) 81%, var(--atlas-text));
-}
-[data-semester="FS2027"] .blockIcon {
-  color: var(--course);
-}
-@media (prefers-color-scheme: dark) {
-  [data-semester="FS2027"] .blockIcon {
-    color: color-mix(in srgb, var(--course) 62%, white);
-  }
-}
-:global(.dark) [data-semester="FS2027"] .blockIcon {
-  color: color-mix(in srgb, var(--course) 62%, white);
-}
-.blockIcon > svg {
-  grid-area: 1/1;
-}
-.blockIcon > svg:first-child:not(:only-child) {
-  width: 100%;
-  height: auto;
-}
-.blockChoice .blockIcon {
-  align-self: start;
-}
-.blockArrow {
-  color: var(--atlas-secondary-text);
-  grid-area: arrow;
-}
-.blockTopic,
-.blockHeading div span {
-  grid-area: topic;
-  align-self: start;
-  font-size: 0.94rem;
-  display: block;
-  overflow-wrap: anywhere;
-  line-height: 1.36;
-}
-.blockName {
-  grid-area: name;
-  display: flex;
-  gap: 0.16rem 0.6rem;
-  align-items: baseline;
-  flex-wrap: wrap;
-}
-.blockName > span {
-  color: var(--atlas-secondary-text);
-  font-size: 0.86rem;
-  font-variant-numeric: tabular-nums;
-}
-.blockStatus {
-  grid-area: status;
-  font-size: 0.875rem;
-  color: var(--atlas-secondary-text);
-  font-variant-numeric: tabular-nums;
-  min-width: 0;
-  padding-top: 0.28rem;
-}
-.blockStatus b {
-  white-space: nowrap;
-  font-weight: 590;
-  color: var(--atlas-text);
-}
-.blockHeading .blockStatus {
-  padding-top: 0;
-}
-.blockHeading h2 {
-  margin: 0 0 0.15rem;
-}
-.blockHeading div {
-  flex: 1;
-}
-.blocks + .results {
-  margin-top: 1.45rem;
-}
-@container exercises (min-width:72rem) {
-  .blocks[data-count="4"] {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-@container exercises (max-width:92rem) {
-  .blocks[data-count="5"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .blocks[data-count="5"] .blockChoice:last-child {
-    grid-column: 2/-1;
-  }
-}
-@container exercises (max-width:58rem) {
-  .blockBar {
-    margin-top: 0.58rem;
-    margin-bottom: 0.1rem;
-  }
-  .blockBar h2 {
-    font-size: 1rem;
-  }
-  .blockBar button {
-    font-size: 0.89rem;
-  }
-  .blocks[data-count] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .blocks[data-count="5"] .blockChoice:last-child {
-    grid-column: auto;
-  }
-  .blockChoice {
-    grid-template-columns: 2.75rem minmax(0, 1fr) 1rem;
-    padding: 0.7rem 0.75rem;
-    gap: 0.21rem 0.55rem;
-  }
-  .blockChoice .blockIcon,
-  .blockIcon {
-    align-self: center;
-    width: 2.75rem;
-    height: 2.75rem;
-  }
-  .blockIcon > svg:last-child {
-    width: 22px;
-    height: 22px;
-  }
-  .blockTopic,
-  .blockHeading div span {
-    font-size: 0.89rem;
-  }
-  .blockChoice strong,
-  .blockHeading h2 {
-    font-size: 1rem;
-  }
-  .blockStatus,
-  .blockName > span {
-    font-size: 0.82rem;
-  }
-  .blockStatus {
-    padding-top: 0.16rem;
-  }
-  .blockHeading {
-    padding: 0.75rem 0.9rem;
-    display: grid;
-    gap: 0.35rem 0.75rem;
-    grid-template-columns: 2.75rem minmax(0, 1fr);
-    grid-template-areas: "icon name" "icon status";
-  }
-  .blockHeading div {
-    grid-area: name;
-  }
-  .blocks + .results {
-    margin-top: 1.15rem;
-  }
-}
-/* In the intermediate range, line up the numeric values on the right. */
-@container exercises (min-width:36rem) and (max-width:58rem) {
-  .blockChoice {
-    grid-template-columns: 2.75rem minmax(0, 1fr) auto 1rem;
-    grid-template-rows: auto auto;
-    grid-template-areas: "icon name status arrow" "icon topic status arrow";
-  }
-  .blockChoice .blockStatus {
-    padding-top: 0;
-    font-size: 0.875rem;
-  }
-}
-/* In landscape, the three blocks of the second year fit in one row. */
-@container exercises (min-width:50rem) and (max-width:63rem) {
-  .blocks[data-count="3"] {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .blocks[data-count="3"] .blockChoice {
-    grid-template-columns: 2.625rem minmax(0, 1fr) 0.875rem;
-    grid-template-rows: auto 1fr auto;
-    grid-template-areas: "icon name arrow" "icon topic arrow" "icon status arrow";
-    padding: 0.87rem 0.75rem;
-    gap: 0.24rem 0.5rem;
-  }
-  .blocks[data-count="3"] .blockIcon {
-    align-self: start;
-    width: 2.625rem;
-    height: 2.625rem;
-  }
-  .blocks[data-count="3"] .blockStatus {
-    font-size: 0.82rem;
-    padding-top: 0.18rem;
-  }
-}
-@container exercises (max-width:22rem) {
-  .blockChoice {
-    padding: 0.72rem;
-    column-gap: 0.5rem;
-  }
-  .blockChoice {
-    grid-template-columns: 2.5rem minmax(0, 1fr) 1rem;
-  }
-  .blockHeading {
-    grid-template-columns: 2.5rem minmax(0, 1fr);
-  }
-  .blockChoice .blockIcon,
-  .blockIcon {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-  .blockIcon > svg:last-child {
-    width: 20px;
-    height: 20px;
-  }
-  .blockChoice .blockStatus {
-    grid-column: 2 / -1;
-    gap: 0.35rem;
-  }
-  .blockName {
-    column-gap: 0.45rem;
-  }
+@container exercises (max-width:370px) {
+  .results[data-inside=true] .series .row {grid-template-columns:minmax(0,1fr) 1rem;grid-template-areas:"code arrow" "topic arrow" "seen arrow"}
 }

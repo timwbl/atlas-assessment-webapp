@@ -29,7 +29,7 @@ async function run() {
   };
   vm.runInNewContext(code, {
     module, exports: module.exports, document, Blob, URL, crypto: globalThis.crypto,
-    require: name => name === "./supabaseClient" ? client : name === "./semesterFour" ? require("../lib/semesterFour") : {},
+    require: name => name === "./supabaseClient" ? client : name === "./blockRegistry" ? require("../lib/blockRegistry") : {},
     fetch: (...args) => fetchFile(...args), process: { env: {} },
     window: { setTimeout: fn => fn() }
   });

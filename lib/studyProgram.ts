@@ -1,4 +1,4 @@
-import { semesterFour } from "./semesterFour";
+import { examBlocks, registeredBlock } from "./blockRegistry";
 import { isEkpExercise } from "./ekpAltfragen";
 import type { AssessmentSummary } from "./types";
 
@@ -38,8 +38,8 @@ export const STUDY_PROGRAM_CONFIG = {
         label: "1. Semester",
         shortLabel: "HS · eMC1/eMC2",
         exams: {
-          eMC1: { label: "eMC1", blocks: ["block1"] },
-          eMC2: { label: "eMC2", blocks: ["block2", "block3", "block4"] }
+          eMC1: { label: "eMC1", blocks: examBlocks("year1", "eMC1").map(b => b.atlasId) },
+          eMC2: { label: "eMC2", blocks: examBlocks("year1", "eMC2").map(b => b.atlasId) }
         },
         defaultExamGroup: ["eMC1", "eMC2"]
       },
@@ -47,8 +47,8 @@ export const STUDY_PROGRAM_CONFIG = {
         label: "2. Semester",
         shortLabel: "FS · eMC3/eMC4",
         exams: {
-          eMC3: { label: "eMC3", blocks: ["block5", "block7", "block8"] },
-          eMC4: { label: "eMC4", blocks: ["block6", "block9"] }
+          eMC3: { label: "eMC3", blocks: examBlocks("year1", "eMC3").map(b => b.atlasId) },
+          eMC4: { label: "eMC4", blocks: examBlocks("year1", "eMC4").map(b => b.atlasId) }
         },
         defaultExamGroup: ["eMC3", "eMC4"]
       }
@@ -64,7 +64,7 @@ export const STUDY_PROGRAM_CONFIG = {
         exams: {
           eMC1: {
             label: "eMC1",
-            blocks: ["j2-block1", "j2-block2", "j2-block3"]
+            blocks: examBlocks("year2", "eMC1").map(b => b.atlasId)
           }
         },
         defaultExamGroup: ["eMC1"]
@@ -75,7 +75,7 @@ export const STUDY_PROGRAM_CONFIG = {
         exams: {
           eMC2: {
             label: "eMC2",
-            blocks: semesterFour.map((block) => block.blockId)
+            blocks: examBlocks("year2", "eMC2").map(b => b.atlasId)
           }
         },
         defaultExamGroup: ["eMC2"]
@@ -208,18 +208,7 @@ export function selectedBlockIds(settings: UserStudySettings): string[] {
 
 export function examForBlock(block: string): ExamId | null {
   const id = normalizedBlockId(block);
-  if (!id) return null;
-  for (const year of STUDY_YEARS) {
-    if (!year.available) continue;
-    for (const semester of semestersForStudyYear(year.id)) {
-      const config = semesterConfig(semester, year.id);
-      if (!config) continue;
-      for (const exam of config.defaultExamGroup) {
-        if (config.exams[exam]?.blocks.includes(id)) return exam;
-      }
-    }
-  }
-  return null;
+  return registeredBlock(id)?.exam ?? null;
 }
 
 export function blockIdForContent(
@@ -244,13 +233,17 @@ export function examForContent(
 }
 
 export function normalizedBlockId(value: string): string | null {
+  const known = registeredBlock(value);
+  if (known) return known.atlasId;
   const normalized = normalizeText(value);
+  if (/^(?:hs|fs)\d{4} block /.test(normalized)) return null;
   const j2Match = normalized.match(/\bj2[\s-]*block\s*([1-6])\b/)
     || normalized.match(/\byear\s*2[\s-]*block\s*([1-6])\b/)
-    || normalized.match(/\b2\.\s*studienjahr[\s\S]*?\bblock\s*([1-6])\b/);
+    || normalized.match(/\b2\.\s*(?:studien)?jahr[\s\S]*?\bblock\s*([1-6])\b/);
   if (j2Match) return `j2-block${j2Match[1]}`;
+  if (/\b(?:j[2-9]|year\s*[2-9]|[2-9]\.\s*(?:studien)?jahr)\b/.test(normalized)) return null;
 
-  const match = normalized.match(/\bblock\s*([1-9])\b/) || normalized.match(/\b([1-9])\b/);
+  const match = normalized.match(/\bblock\s*([1-9])\b/) || normalized.match(/^([1-9])$/);
   return match ? `block${match[1]}` : null;
 }
 

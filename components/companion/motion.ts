@@ -42,12 +42,14 @@ export function director(stage: Stage) {
   let automatic = false, reduced = false, locked = false, visible = false;
   let nextPlay = Infinity, nap = Infinity, blink = Infinity, ear = Infinity, wake = Infinity;
   let frame = 0, timer = 0, walkingTo = 0;
+  let heldAt: number | null = null;
   function cancel() {
     cancelAnimationFrame(frame);
     clearTimeout(timer);
     frame = timer = 0;
   }
   function enter(next: Pose, now: number) {
+    heldAt = null;
     if (next !== "walk" && next !== "jump" && next !== "balloon") trip = null;
     pose = next;
     since = now;
@@ -150,6 +152,11 @@ export function director(stage: Stage) {
   }
   return {
     pause() { visible = false; cancel(); },
+    holdTravel() {
+      if (heldAt !== null || (pose !== "walk" && !trip)) return;
+      heldAt = performance.now();
+      cancel();
+    },
     resume(canWalk: boolean, still: boolean) {
       const changed = automatic !== canWalk || reduced !== still;
       automatic = canWalk;
@@ -158,6 +165,11 @@ export function director(stage: Stage) {
         visible = true;
         schedule(performance.now());
         enter(locked ? "look" : "idle", performance.now());
+        tick();
+      } else if (heldAt !== null) {
+        // Resume the same stride or flight without skipping the time spent scrolling.
+        since += performance.now() - heldAt;
+        heldAt = null;
         tick();
       }
     },

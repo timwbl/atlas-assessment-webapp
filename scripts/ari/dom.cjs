@@ -15,6 +15,9 @@ const dom=new JSDOM(html,{url:"https://demo.invalid/",runScripts:"dangerously",p
     }).observe(w.document,{childList:true,subtree:true});
   }
   w.innerWidth=1440;w.innerHeight=960;
+  if(process.argv.includes("--scroll")) {
+    w.visualViewport=Object.assign(new w.EventTarget(),{width:1440,height:960,offsetLeft:0,offsetTop:0});
+  }
   w.matchMedia=query=>Object.assign(new w.EventTarget(),{matches:false,media:query});
   w.ResizeObserver=w.IntersectionObserver=class {observe(){}disconnect(){}unobserve(){}};
   const proto=w.HTMLElement.prototype;
@@ -48,6 +51,39 @@ async function tests() {
   assert(fox(),"initial mount");
   console.log("Dashboard",pose(),fox().style.transform);
   assert.equal(fox().style.visibility,"visible");
+  if(process.argv.includes("--scroll")){
+    const root=fox(),same=()=>{assert.equal(fox(),root);assert.equal(root.style.visibility,"visible")};
+    const before=root.style.transform;
+    const hidden=[];
+    const observer=new w.MutationObserver(changes=>{
+      for(const c of changes)if(c.oldValue?.includes("visibility: hidden"))hidden.push(c.oldValue);
+    });
+    observer.observe(root,{attributes:true,attributeFilter:["style"],attributeOldValue:true});
+    const scroll=target=>target.dispatchEvent(new w.Event("scroll"));
+    scroll(w);same();
+    const content=one(".demo-instructions"),original=content.getBoundingClientRect;
+    content.getBoundingClientRect=()=>new w.DOMRect(1190,810,245,138);
+    for(const target of [w,d,one("main"),w.visualViewport,w,d]){
+      scroll(target);await wait(40);same();assert.equal(root.style.transform,before);
+    }
+    await wait(260);same();assert.equal(root.style.transform,before,"no snap after scroll");
+    content.classList.add("updated");await wait(50);same();assert.equal(root.style.transform,before);
+    content.getBoundingClientRect=original;
+    scroll(w);await wait(230);same();
+    await press('.ari-companion button');await press('[aria-label="Platz wählen"]');
+    await press('[aria-label="Oben rechts"]');await press('.ari-companion button');
+    const fixed=root.style.transform,bar=one("#ari-actions");
+    for(const target of [w,d,w.visualViewport]){
+      scroll(target);await wait(65);same();
+      assert.equal(root.style.transform,fixed);assert.equal(bar.getAttribute("aria-hidden"),"false");
+    }
+    await wait(250);same();assert.equal(root.style.transform,fixed);
+    assert.equal(bar.getAttribute("aria-hidden"),"false");
+    observer.disconnect();assert.deepEqual(hidden,[]);
+    scroll(w);tab("Prüfung");await wait(250);assert(!fox());
+    console.log("Window, nested and visual viewport scroll: same element, position and menu, no hidden frame or stale exam timer.");
+    return;
+  }
   if(process.argv.includes("--flight")){
     const parts=name=>one('.ari-companion [data-part="'+name+'"]');
     const position=()=>fox().style.transform.match(/translate3d\(([\d.]+)px,\s*([\d.]+)px/).slice(1).map(Number);
@@ -61,7 +97,15 @@ async function tests() {
       const origin=name=>parts(name).getAttribute("transform").split(")")[0];
       assert.equal(origin("line"),origin("grip"));
     }
+    const held=position();
+    for(let i=0;i<6;i++){
+      w.dispatchEvent(new w.Event("scroll"));await wait(48);
+      assert.equal(fox().style.visibility,"visible");assert.equal(pose(),"balloon");
+      assert.deepEqual(position(),held);assert.equal(parts("line").getAttribute("opacity"),"1");
+    }
+    await wait(270);
     const [x,y]=position();
+    assert(y<held[1] && held[1]-y<100,"ascent continues without catch-up");
     assert(y<820);
     pointer("pointerdown",x+54,y+41);pointer("pointerup",x+54,y+41);await wait(100);
     assert.deepEqual(position(),[x,y]);assert.equal(pose(),"look");

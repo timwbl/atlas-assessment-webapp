@@ -72,7 +72,7 @@
   .track { display:none; }
 }
 .practice { margin-top:1rem; }
-.page { max-width:880px; align-content:start; }
+.page { max-width:1184px; align-content:start; }
 .failure { display:flex; gap:.35rem .9rem; flex-wrap:wrap; align-items:center; color:var(--atlas-secondary-text); font-size:.93rem; }
 .failure button { min-height:44px; }
 .stack { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; }
@@ -159,4 +159,16 @@
   .answers .track {display:block;margin:.48rem 0 0}
   .answers>div:first-child .track i {background:var(--atlas-violet)}
   .answers>div:last-child .track i {background:var(--atlas-green)}
+}
+
+.byBlock {min-width:0;margin-top:8px}
+.page .byBlock h2 {font-size:1.2rem;font-weight:620;letter-spacing:-.025em}
+.byBlock p {font-size:15px;margin-top:8px;line-height:1.5;color:var(--atlas-secondary-text)}
+.blockData {display:grid;gap:20px;min-width:0;padding-top:16px}
+.blockScore {display:grid;gap:16px;align-items:center;grid-template-columns:auto minmax(0,1fr);--point-color:var(--atlas-active-text)}
+.blockScore strong {font-size:22px;font-weight:620;letter-spacing:-.025em}
+.blockScore .pointTrack {height:6px}
+.blockData a {justify-self:start;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+@container exercises (max-width:410px) {
+  .blockData .breakdown {grid-template-columns:minmax(0,1fr);gap:12px}
 }

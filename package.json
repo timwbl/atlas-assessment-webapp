@@ -1,6 +1,6 @@
 {
   "name": "atlas-assessment-webapp",
-  "version": "6.2.0",
+  "version": "6.3.0",
   "private": true,
   "engines": {
     "node": ">=20 <23"
@@ -18,7 +18,7 @@
     "ari:test": "node --test scripts/ari/test.cjs",
     "ari:browser": "node scripts/ari/preview.cjs && node scripts/ari/browser.cjs",
     "ari:preview": "node scripts/ari/preview.cjs",
-    "ari:dom": "node scripts/ari/preview.cjs && node scripts/ari/dom.cjs --exam && node scripts/ari/dom.cjs --flight && node scripts/ari/dom.cjs && node scripts/ari/dom.cjs --tour",
+    "ari:dom": "node scripts/ari/preview.cjs && node scripts/ari/dom.cjs --exam && node scripts/ari/dom.cjs --scroll && node scripts/ari/dom.cjs --flight && node scripts/ari/dom.cjs && node scripts/ari/dom.cjs --tour",
     "loading:test": "node --test scripts/ux/loading-test.cjs",
     "preview:test": "node scripts/profile-preview-test.cjs",
     "feedback:test": "node scripts/check-answer-feedback.cjs && node scripts/mc1-altfragen-test.cjs",
@@ -28,6 +28,7 @@
     "quality:report": "node scripts/question-quality-report.mjs",
     "quality:test": "rm -rf .quality-test && tsc lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .quality-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/question-quality-test.cjs .quality-test && rm -rf .quality-test",
     "readiness:test": "rm -rf .readiness-test && tsc lib/blockReadiness.ts lib/questionQuality.ts lib/questionDesignRules.ts lib/studyProgram.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .readiness-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/block-readiness-test.cjs .readiness-test && rm -rf .readiness-test && node scripts/practice-round-test.cjs && node scripts/readiness-review-test.cjs",
+    "blocks:test": "node scripts/ux/block-registry-test.cjs",
     "catalog:test": "rm -rf .catalog-test && tsc lib/assessmentCatalog.ts lib/types.ts --module commonjs --moduleResolution node --target es2020 --outDir .catalog-test --esModuleInterop --skipLibCheck --noEmit false && node scripts/assessment-catalog-test.cjs ./.catalog-test/assessmentCatalog.js && rm -rf .catalog-test",
     "downloads:test": "node scripts/download-history-test.cjs",
     "progress:test": "node scripts/progress-sync-test.cjs",

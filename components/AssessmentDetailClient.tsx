@@ -18,7 +18,7 @@ import { toStudyMenu, type StudyMenu } from "@/lib/studyMenu";
 import { EkpHistoryList } from "./EkpHistory";
 import { EKP_CATALOG, ekpCatalog, isEkpSelfTest, isEkpPractice } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
-import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection } from "@/lib/altfragenCatalog";
+import { altfragenCatalogBlocks, altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
 import { returnToLibrary } from "@/lib/learningLocation";
@@ -75,7 +75,9 @@ function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
     : returnToLibrary(getStoredSession()?.user.id || "", id, exerciseLibraryHref(assessment));
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
-  const blockLabel = isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
+  const blocks = isAltfragen ? altfragenCatalogBlocks(assessment) : [];
+  const blockLabel = blocks.length === 1 ? formatBlockLabel(blocks[0])
+    : isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
 
   return (
     <main id="top" className={"shell " + styles.page}>

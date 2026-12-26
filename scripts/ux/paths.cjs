@@ -1,5 +1,12 @@
 const {assert,origins,visit,search,result,main,body,btn,byText,checkText,historyKey,history,save,target,dataPath,hasOverflow,status,suite,local}=require("./browser.cjs");
 
+async function filterBlockOne(p){
+  await btn(p,"Filter").click();
+  await p.getByRole("combobox",{name:"Block auswählen"}).click();
+  await p.getByRole("option",{name:/2\. Jahr · Block 1/}).click();
+  await btn(p,"Filter").click();
+}
+
 suite("lernwege",async run=>{
  for(const [w,h] of [[390,844],[1440,900]]){
   await run("KV16-"+w,{width:w,height:h},async p=>{
@@ -20,7 +27,7 @@ suite("lernwege",async run=>{
     await input.fill("kv14/15");await checkText(p,/KV14\/15/);
     await input.fill("KV0012345");await checkText(p,/Keine Übung passt/);
     await btn(p,"Suche löschen").click();
-    await btn(p,/^Block 1\b/).click();
+    await filterBlockOne(p);
     await input.fill("KV 16");await p.locator(result).waitFor();assert.equal(await p.locator("[data-exercise]").count(),1);
     await input.fill("Membrantransport II");
     await btn(p,"In allen Blöcken suchen").click();
@@ -49,7 +56,7 @@ suite("lernwege",async run=>{
  }
  await run("rotation-tastatur",{width:759,height:840},async p=>{
     await visit(p,"library");
-    await btn(p,/^Block 1\b/).tap();
+    await filterBlockOne(p);
     await p.locator(search).tap();
     await p.locator(search).fill("KV 16");
     const boxes=[];
@@ -73,18 +80,18 @@ suite("lernwege",async run=>{
  });
  await run("seite-und-fokus",{},async p=>{
     await visit(p,"library");
-    await btn(p,/^Block 1\b/).click();
-    await btn(p,"Weiter").click();await checkText(p,/Seite 2/);
+    await p.locator("[data-block-id=j2-block1]").click();
+    await btn(p,/Alle 29 Übungen anzeigen/).click();await btn(p,"Weniger anzeigen").waitFor();
     const hit=p.locator("[data-exercise]").nth(7);const id=await hit.getAttribute("data-exercise");
     await hit.evaluate(e=>e.scrollIntoView({block:"center",behavior:"instant"}));
     await p.waitForTimeout(150);const before=await p.evaluate(()=>scrollY);
     await hit.click();await p.locator("[data-lecture]").waitFor();
     await p.getByRole("link",{name:"Zu den Übungen"}).first().click();
-    await checkText(p,/Seite 2/);await p.waitForTimeout(420);
+    await btn(p,"Weniger anzeigen").waitFor();await p.waitForTimeout(420);
     const after=await p.evaluate(()=>scrollY);
     assert.equal(await p.evaluate(()=>document.activeElement?.dataset.exercise),id);
     assert.ok(Math.abs(before-after)<6,"scroll "+before+" / "+after);
-    await btn(p,/Blockfilter entfernen/).waitFor();return {id,before,after};
+    assert.equal(await p.locator("[data-exercise]").count(),29);return {id,before,after};
  });
  await run("neu",{role:"new",size:0},async p=>{
    await visit(p,"/","[role=dialog],dialog");
@@ -107,7 +114,7 @@ suite("lernwege",async run=>{
     await main(p).getByRole("link",{name:"Anki-Stapel"}).click();
     await p.locator("main input[name=atlas-anki-search]").waitFor();await checkText(p,/2\. Semester/);
     await p.locator('nav a[href^="/assessments"]:visible').first().click();
-    await p.locator("[data-exercise]").first().waitFor();await checkText(p,/2\. Semester/);
+    await p.locator("[data-block-id=j1-block5]").first().waitFor();await checkText(p,/2\. Semester/);
     assert.equal(writes.length,0);
     await visit(p,"/assessments?year=year2&semester=HS2026",search);await checkText(p,/3\. Semester/);
     await p.locator(search).fill("KV 16");await p.locator(result).waitFor();

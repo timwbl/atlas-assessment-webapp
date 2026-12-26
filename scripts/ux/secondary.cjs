@@ -75,6 +75,9 @@ suite("nebenwege", async (run) => {
         return r.fulfill({ status: 200, body: buffer, contentType: "application/octet-stream" });
       });
       await visit(p, route, search);
+      const block = p.locator("[data-block-id=j2-block1]");
+      await block.waitFor();
+      await block.click();
       const link = btn(p, document.title + " herunterladen");
       await link.waitFor();
       assert.equal(await p.locator(login).count(), 0);
@@ -83,6 +86,7 @@ suite("nebenwege", async (run) => {
       await p.locator(search).fill("ungültig");
       await checkText(p, /Keine passenden/);
       await btn(p, "Alle Filter löschen").click();
+      if (await block.isVisible()) await block.click();
       await link.click();
       await checkText(p, /Datei konnte nicht geladen/);
       version = 1;

@@ -1,9 +1,12 @@
-const J2_MC1_BLOCKS = ["j2-block1", "j2-block2", "j2-block3"] as const;
+import { blockRegistry, examBlocks } from "./blockRegistry";
+
+const winter = examBlocks("year2", "eMC1");
+const J2_MC1_BLOCKS = winter.map(b => b.atlasId);
 
 export const MC1_CATALOGS = [
-  { id: "altfragen_j2_mc1_block_1", count: 39, blocks: [J2_MC1_BLOCKS[0]] },
-  { id: "altfragen_j2_mc1_block_2", count: 47, blocks: [J2_MC1_BLOCKS[1]] },
-  { id: "altfragen_j2_mc1_block_3", count: 21, blocks: [J2_MC1_BLOCKS[2]] },
+  { id: winter[0].catalogId, count: 39, blocks: [J2_MC1_BLOCKS[0]] },
+  { id: winter[1].catalogId, count: 47, blocks: [J2_MC1_BLOCKS[1]] },
+  { id: winter[2].catalogId, count: 21, blocks: [J2_MC1_BLOCKS[2]] },
   { id: "altfragen_j2_mc1_querschnitt", count: 8, blocks: J2_MC1_BLOCKS },
   { id: "altfragen_j2_mc1_mischserie_a", count: 35, blocks: J2_MC1_BLOCKS },
   { id: "altfragen_j2_mc1_mischserie_b", count: 35, blocks: J2_MC1_BLOCKS },
@@ -19,8 +22,7 @@ export function mc1CatalogBlockLabel(id: string): string | undefined {
 }
 
 // Stable source IDs: the two legacy lists still exist in storage and in past attempts.
-export const yearOneCatalogIds = Array.from({length:9}, (_,i) =>
-  `altfragen_block_${i+1}${i<4 ? "_hs" : ""}_v1`);
+export const yearOneCatalogIds: string[] = blockRegistry.filter(b => b.year === 1).map(b => b.catalogId);
 export function isYearOneCatalog(id: string) { return yearOneCatalogIds.includes(id); }
 
 export function isLegacyMc1Series(id: string) {

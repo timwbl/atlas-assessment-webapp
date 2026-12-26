@@ -15,7 +15,7 @@ const refresh=()=>window.dispatchEvent(new Event(quotasChanged));
 function blockName(id:string,block:string) {
   if(isEkpSelfTest(id))return "4. Studienjahr · EKP · Selbsttest";
   if(isEkpPractice(id))return "4. Studienjahr · EKP · Übungsfragen";
-  return `${id.startsWith("j2-")?"2.":"1."} Studienjahr · ${formatBlockLabel(block)}`;
+  return formatBlockLabel(block);
 }
 
 export function FreeTraining({plan,selectedId,PlusCard}:{

@@ -10,12 +10,15 @@ import { useExamSupplement } from "./useExamSupplement";
 import { getStoredSession } from "@/lib/supabaseClient";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { AtlasIcon } from "./AtlasIcon";
-import { BlockReadinessCard } from "./BlockReadinessCard";
+import { ReadinessCaption } from "./BlockReadinessCard";
+import { blockHref, blockTermId } from "@/lib/blockNavigation";
+import { animateBlockGroup, BlockBrowser } from "./BlockBrowser";
+import { examBlocks, registeredBlock } from "@/lib/blockRegistry";
 import { TrainingChoices } from "./TrainingChoices";
 import { blockPoolId, practiceBlock, practiceExamId, practiceHref } from "@/lib/practicePool";
 import { blockMatchesExam, catalogMatchesExam } from "@/lib/altfragenCatalog";
 import { isAltfragenValue, practiceCatalogId, examLabel } from "@/lib/studyProgram";
-import { examInsights } from "@/lib/examInsights";
+import { examInsights, catalogInsights } from "@/lib/examInsights";
 import { activeExam, examTerms, profileTerm, termSettings } from "@/lib/examSemester";
 import { ScoreFailure, ExamScore, ReadinessBreakdown, ReadinessGuide, ReadinessSources, sourceLabels, readinessTitle, readinessStatus } from "./ExamProgress";
 import styles from "./ExamProgress.module.css";
@@ -27,10 +30,11 @@ function Detail({label,n,d}:{label:string;n:number;d:number}) {
   return <div className={styles.detail}><span>{label}</span><b>{d ? `${Math.round(n/d*100)} % · ${n}/${d}` : "–"}</b></div>;
 }
 
-export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;initialExam?:string}) {
+export function ExamDashboard({initialTerm,initialExam,initialFocus}:{initialTerm?:string;initialExam?:string;initialFocus?:string}) {
   const {settings,hydrated,updateSettings}=useUserStudyContext();
   const owner=getStoredSession()?.user.id || "";
   const saved=profileTerm(settings);
+  const [focus,setFocus]=useState(registeredBlock(initialFocus)?.atlasId || "");
   const [choice,setChoice]=useState<{id:string;exam?:string;owner:string}>();
   const chosen=choice?.owner===owner ? choice : undefined;
   const term=examTerms.find(t=>t.id===(chosen?.id ?? initialTerm)) || saved;
@@ -55,12 +59,63 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         blocks.set(id,list);
       } else if (isAltfragenValue(item.block) && catalogMatchesExam(item,term.year,exam)) past.push(item);
     }
-    return {blocks:[...blocks].sort(([a],[b])=>a.localeCompare(b,"de",{numeric:true})),past};
+    return {blocks,past};
   },[catalogs,term,exam]);
+  const entries=useMemo(()=>!term || !exam || pending ? [] : examBlocks(term.year,exam).map(block=>{
+    const items=groups.blocks.get(block.atlasId);
+    const score=items?.length ? catalogInsights(items,progress) : null;
+    const status=score?.totals.total
+      ? `Readiness ${score.index}/100${score.totals.seen ? "" : " · Startwert"}` : "Noch keine Übungen";
+    return {block,score,status};
+  }),[term,exam,pending,groups,progress]);
+  const perBlock=entries.length>0 && term && exam && !failure && <section className={styles.byBlock}>
+    <h2>Readiness pro Block</h2>
+    <p>Für die einzelnen Blöcke zählen nur deine Übungsfragen.</p>
+    <BlockBrowser area="progress" entries={entries} selected={focus} onSelect={key=>{
+      setFocus(key);
+      const params = new URLSearchParams({term:term.id,exam:exam});
+      const block=registeredBlock(key);
+      if(block)params.set("focus",block.id);
+      window.history.replaceState(null,"","/progress/exams?"+params);
+    }} onLocate={block=>{
+      const href=blockHref("progress",block);
+      setFocus(block.atlasId);
+      setChoice({id:blockTermId(block),exam:block.exam,owner});
+      window.history.replaceState(null,"",href);
+    }}>
+      {block=>{
+        const score=entries.find(e=>e.block===block)?.score;
+        if (!score?.totals.total) return <p role="status">Sobald Übungen vorliegen, erscheint hier deine Readiness.</p>;
+        const id=blockPoolId(block.atlasId);
+        const running=!!progress[id]?.activeSession?.questionOrder.length;
+        return <div className={styles.blockData}>
+          <div>
+            <div className={styles.blockScore} aria-label={`Readiness ${score.index} von 100`}>
+              <strong>{score.index}/100</strong>
+              <span className={styles.pointTrack} aria-hidden="true"><i style={{width:score.index+"%"}}/></span>
+            </div>
+            <p><ReadinessCaption data={score}/></p>
+          </div>
+          <ReadinessBreakdown data={score}/>
+          <Link className="learn-link" prefetch={false} href={practiceHref(id)+(running?"?resume=1":"")}>
+            {running?"Fortsetzen":"Kurztraining"} <AtlasIcon name="chevronRight" size={17}/>
+          </Link>
+        </div>;
+      }}
+    </BlockBrowser>
+  </section>;
   const mix=term && exam ? practiceExamId(term.year,exam) : "";
   const today=data?.today;
   const resume=today && progress[today.id]?.activeSession;
   const running=!!progress[mix]?.activeSession?.questionOrder.length;
+  function selectTerm(id:string, selectedExam?:string) {
+    if ((id!==term?.id || selectedExam!==exam) && /^year[12]-/.test(id)) animateBlockGroup("progress");
+    setChoice({id,exam:selectedExam,owner});
+    setFocus("");
+    const params = new URLSearchParams({term:id});
+    if (selectedExam) params.set("exam",selectedExam);
+    window.history.replaceState(null,"","/progress/exams?"+params);
+  }
   const edited=term && term.id!==saved?.id;
   return <main id="top" className={`shell atlas-subpage-shell learning-page ${styles.page}`}>
     <Link prefetch={false} className="learn-link" href="/progress"><AtlasIcon name="chevronLeft" size={16}/>Lernfortschritt</Link>
@@ -70,13 +125,13 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         <div className={styles.picker}>
           <span>Semester</span>
           <AtlasDropdown ariaLabel="Semester" value={term?.id || ""} options={terms} placeholder="Semester wählen"
-            onChange={id=>setChoice({id,owner})}/>
+            onChange={id=>selectTerm(id)}/>
         </div>
         {term && term.exams.length>1 && <div className={styles.picker}>
           <span>Prüfung</span>
           <div className={styles.segment} role="group" aria-label="Prüfung">
             {term.exams.map(value=><button key={value} type="button" aria-pressed={exam===value}
-              onClick={()=>setChoice({id:term.id,exam:value,owner})}>{examLabel(value)}</button>)}
+              onClick={()=>selectTerm(term.id,value)}>{examLabel(value)}</button>)}
           </div>
         </div>}
       </div>
@@ -84,7 +139,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         <button type="button" className="learn-link" onClick={()=>updateSettings(termSettings(settings,term))}>
           {term.semester ? "Als mein Semester speichern" : "Als Studienjahr speichern"}
         </button>
-        {saved && <button type="button" className="learn-link" onClick={()=>setChoice({id:saved.id,owner})}>Zurück zur Profilwahl</button>}
+        {saved && <button type="button" className="learn-link" onClick={()=>{setFocus("");setChoice({id:saved.id,owner})}}>Zurück zur Profilwahl</button>}
       </div>}
     </div>}
     {failure && <ScoreFailure message={failure} retry={retry}/>}
@@ -96,11 +151,11 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
     </section>) : !term ?
       <section className={styles.surface}><h2>Für welches Semester lernst du?</h2>
         <p>Wähle oben dein Semester. Wenn du die Auswahl speicherst, öffnet ATLAS künftig direkt die passenden Prüfungen.</p></section> :
-      !exam || !visible?.totals.total ? <section className={styles.surface}>
+      !exam || !visible?.totals.total ? <><section className={styles.surface}>
         <h2>{!exam ? "Inhalte folgen" : `${examLabel(exam)} · Noch keine verfügbaren Fragen`}</h2>
         <p>{!exam ? "Für dieses Studienjahr sind noch keine Prüfungen hinterlegt." : "Hier erscheinen deine Ergebnisse, sobald für dich Fragen zu dieser Prüfung verfügbar sind."}</p>
         {exam && <Link prefetch={false} className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>Altfragen öffnen →</Link>}
-      </section> :
+      </section>{perBlock}</> :
       <div className={styles.stack} key={term.id+exam}>
         <section className={styles.surface} aria-label="Prüfungsfortschritt" data-score-state={cached ? "saved" : "current"}>
           <div className={styles.overview}>
@@ -127,12 +182,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
           </div>}
           </>}
         </section>
-        {data && <>{!!groups.blocks.length && <section className={styles.surface}>
-          <h2>Readiness pro Block</h2>
-          <p>Für die einzelnen Blöcke zählen nur deine Übungsfragen.</p>
-          {groups.blocks.map(([block,items])=><BlockReadinessCard key={block} id={blockPoolId(block)}
-            catalogs={items} progress={progress}/>)}
-        </section>}
+        {data && <>{perBlock}
         {!!groups.past.length && <section className={styles.surface}>
           <h2>{exam==="EKP" ? "Altprüfungsfragen" : "Altfragen"}</h2>
           {exam==="EKP" ? groups.past.map(item=><details key={item.id} className={styles.fold}>

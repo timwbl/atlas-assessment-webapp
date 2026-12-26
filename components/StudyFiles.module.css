@@ -3,7 +3,7 @@
 .page nav a {display:inline-flex;align-items:center;min-height:44px;font-weight:560;font-size:1rem;color:var(--atlas-secondary-text);
   border-bottom:2px solid transparent; text-decoration:none}
 .page nav a[aria-current] {color:var(--atlas-active-text);border-color:currentColor}
-.controls {display:grid;grid-template-columns:minmax(12rem,1fr) minmax(14rem,2fr) minmax(10rem,1fr);
+.controls {display:grid;grid-template-columns:minmax(12rem,1fr) minmax(14rem,2fr);
   gap:.75rem; align-items:center;margin-bottom:1rem}
 .controls > * {min-width:0}
 .controls :global(.atlas-dropdown-trigger) {min-height:46px}
@@ -24,7 +24,7 @@
 .page details summary {cursor:pointer;font-weight:570;min-height:44px;}
 @media(max-width:840px) {
   .page{padding-inline:1rem}
-  .controls{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem}
+  .controls{grid-template-columns:minmax(0,1fr);gap:.6rem}
   .search {grid-row:2;grid-column:1/-1}
   .controls :global(.atlas-dropdown-trigger){padding-inline:.65rem;font-size:.88rem}
   .page nav {gap:1rem}
@@ -35,4 +35,16 @@
   .controls{grid-template-columns:minmax(0,1fr)}
   .page nav {gap:.82rem}
   .page nav a{font-size:.88rem}
+}
+
+.file {display:grid;grid-template-columns:20px minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 0;overflow-wrap:anywhere}
+.file + .file {border-top:1px solid var(--atlas-hairline)}
+.file>svg,.file small,.file p {color:var(--atlas-secondary-text)}
+.file strong {font-size:16px;font-weight:600}
+.file small {display:block;font-size:13px;margin-top:4px}
+.file .action {gap:6px}
+.file>progress,.file>p {grid-column:1/-1}
+@container exercises (max-width:440px) {
+  .file {grid-template-columns:20px minmax(0,1fr);gap:8px;align-items:start}
+  .file .action {grid-column:2;justify-self:start}
 }

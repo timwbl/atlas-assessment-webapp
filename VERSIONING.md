@@ -1,6 +1,10 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.2.0`
+Aktuelle sichtbare WebApp-Version: `6.3.0`
+
+6.3.0 vereinheitlicht Übungen, Altfragen, Unterlagen und Prüfungsfortschritt. Das durchsuchbare Register trennt alle 15 Blöcke nach Studienjahr und Semester. Die Blockauswahl bleibt beim Wechsel zwischen den vier Bereichen erhalten. Bisherige Katalog-, Download- und Trainingskennungen bleiben gültig.
+
+ARI bleibt beim Scrollen an derselben Bildschirmposition. Ein geöffnetes Menü bleibt sichtbar. Spaziergänge, Sprünge und Ballonflüge setzen nach dem Scrollen fort, wenn der Weg frei bleibt.
 
 6.2.0 ergänzt den Lernbegleiter ARI für zwei verifizierte Pilotkonten. Alle anderen Konten behalten ihre bisherige Ansicht. Im Prüfungsmodus bleibt ARI ausgeblendet.
 

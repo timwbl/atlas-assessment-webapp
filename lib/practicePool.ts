@@ -1,3 +1,4 @@
+import { blockTitle } from "./blockRegistry";
 import { blockMatchesExam, examPool, isProtectedAltfragenCatalog, type AltfragenExamId } from "./altfragenCatalog";
 import {
   examForBlock, examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
@@ -28,7 +29,7 @@ export function practiceScope(segment:string):PracticeScope | null {
 }
 
 export function practiceTitle(scope:PracticeScope) {
-  return scope.block ? `Block ${scope.block.slice(-1)}` : scope.exam;
+  return scope.block ? blockTitle(scope.block) : scope.exam;
 }
 
 export function isMixedRound(id:string) {
@@ -118,7 +119,7 @@ export function buildPracticeRound(scope:PracticeScope,items:Assessment[],ids:st
     }
   }
   if (questions.size!==ids.length) return null;
-  return {id:scope.id,block:scope.block ? practiceTitle(scope) : scope.exam,lectureCode:scope.exam,
+  return {id:scope.id,block:scope.block ? `Block ${scope.block.slice(-1)}` : scope.exam,lectureCode:scope.exam,
     title:`${practiceTitle(scope)} · Kurztraining`,sourceSummary:"Übungsfragen aus dem gewählten Bereich",
     questions:ids.map(id=>questions.get(id)!),learningObjectives:[...labels].map(([id,text])=>({id,text}))};
 }

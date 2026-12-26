@@ -8,6 +8,7 @@ import { studyProfileForLegacyId, type StudyYear } from "@/lib/studyProgram";
 import { readTab, resolveTerm, termQuery, writeTab, type Term } from "@/lib/learningLocation";
 import { getStoredSession } from "@/lib/supabaseClient";
 import { useUserStudyContext } from "./study/UserStudyProvider";
+import { animateBlockGroup } from "./BlockBrowser";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 
 export function useExerciseTerm() {
@@ -20,6 +21,7 @@ export function useExerciseTerm() {
     if (hydrated && year && (params.has("year")||params.has("semester"))) writeTab(owner,"term",{year,semester});
   },[owner,params,year,semester,hydrated]);
   function select(value:StudyYear, term?:SemesterId) {
+    if (term && term!==semester) animateBlockGroup(path.startsWith("/downloads") ? "files" : "exercises");
     const next={year:value,semester:term || ""} as Term;
     writeTab(owner,"term",next);
     window.history.replaceState(null,"",path+"?"+termQuery(next));

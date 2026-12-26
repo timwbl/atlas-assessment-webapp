@@ -1,5 +1,5 @@
 import { compareAssessmentsByNumber, getAssessmentSubject } from "./assessmentCatalog";
-import { formatBlockLabel } from "./blockLabels";
+import { blockTitle } from "./blockRegistry";
 import type { AssessmentSummary } from "./types";
 
 // Treat a lecture identifier as a structured field. "KV1" must never match KV16,
@@ -38,7 +38,7 @@ function index(a:AssessmentSummary) {
   const cached=fields.get(a);
   if (cached) return cached;
   const title=searchWords(a.title);
-  const keywords=[a.title,getAssessmentSubject(a),formatBlockLabel(a.block),...a.tags.filter(learningTag)];
+  const keywords=[a.title,getAssessmentSubject(a),blockTitle(a.block),...a.tags.filter(learningTag)];
   const row={code:lectureParts(a.lectureCode), title, terms:searchWords(keywords.join(" "))};
   fields.set(a,row);
   return row;

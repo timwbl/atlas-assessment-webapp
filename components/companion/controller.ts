@@ -19,10 +19,11 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
   let options: Options, space: Space | null = null, grip: Grip | null = null;
   let menu: Menu = "closed", pendingFocus = false;
   let dirty = 0, wait = 0, notify = 0, active = false;
+  let keepSpot = false;
   let receipt: QuizScene | null = null, lastScene: QuizScene | null = null;
   const reduced = () => options.reduced || media.matches;
   const roam = () => !anchor && /^\/(?:assessments|downloads|altfragen)?(?:\/.*)?$/.test(options.path) && !options.scene;
-  const free = () => !grip && menu === "closed" && !trigger.matches(":focus-visible");
+  const free = () => !wait && !grip && menu === "closed" && !trigger.matches(":focus-visible");
 
   function move(point: Point) {
     place = point;
@@ -36,7 +37,7 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
     point: () => place, width: () => space!.width,
     walkTo: preferred => space && free() ? excursion(space, place, Math.random(), preferred) : null,
     trip: (kind, facing) => space && free() ? planTrip(space, place, kind, facing) : null,
-    move(p) { move(p); position.current = toAnchor(p, space!); }
+    move(p) { keepSpot = false; move(p); position.current = toAnchor(p, space!); }
   });
 
   function bar() {
@@ -67,7 +68,13 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
     delete root.dataset.drag;
     if (id !== undefined && trigger.hasPointerCapture(id)) trigger.releasePointerCapture(id);
   }
+  function resetScroll() {
+    clearTimeout(wait);
+    wait = 0;
+    keepSpot = false;
+  }
   function suspend() {
+    resetScroll();
     if (!active) return;
     active = false;
     release();
@@ -87,7 +94,13 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
       home.x = space.bounds.right;
       home.y = space.header;
     }
-    const next = nearest(space, home, roam() && !position.current);
+    // A scroll changes the page behind the fixed layer, not the fox's anchor.
+    // Keep that exact pixel position through delayed layout and image updates.
+    const b = space.bounds;
+    if (previousSpace?.width !== space.width || previousSpace.bounds.right !== b.right ||
+        place.x < b.left || place.x > b.right ||
+        place.y < b.top || place.y > b.bottom) keepSpot = false;
+    const next = keepSpot ? place : nearest(space, home, roam() && !position.current);
     if (!next) { suspend(); return; }
     const shifted = Math.hypot(place.x - next.x, place.y - next.y) > 1;
     if (motion.trip && (shifted || previousSpace?.width !== space.width || !clearTrip(space, motion.trip)))
@@ -95,7 +108,7 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
     if (motion.pose === "walk" && (shifted ||
       !lanes(space, place.y).some(([a,b]) => place.x >= a && place.x <= b && motion.destination >= a && motion.destination <= b)))
       motion.stopTravel();
-    move(next);
+    if (next !== place) move(next);
     if (!anchor && !position.current && !options.scene) position.current = toAnchor(next, space);
     active = true;
     root.style.visibility = "visible";
@@ -118,12 +131,20 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
   }
   function scroll() {
     if (grip) return;
-    suspend();
+    if (active) {
+      keepSpot = true;
+      motion.holdTravel();
+    }
     clearTimeout(wait);
-    wait = window.setTimeout(() => { wait = 0; invalidate(); }, 140);
+    wait = window.setTimeout(() => {
+      wait = 0;
+      if (dirty) cancelAnimationFrame(dirty);
+      layout();
+    }, 140);
   }
   function choose(point: Point | null, keyboard = false) {
     if (!space) return;
+    resetScroll();
     if (point) {
       const safe = nearest(space, point);
       if (!safe) { suspend(); return; }
@@ -230,6 +251,7 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
   document.fonts?.ready.then(() => { if (!signal.aborted) invalidate(); });
   return {
     update(next: Options) {
+      if (options && (options.path !== next.path || options.scene !== next.scene)) resetScroll();
       if (options && options.path !== next.path) { abort(); setMenu("closed"); motion.stopTravel(); }
       options = next;
       lastScene = next.scene;
@@ -243,7 +265,7 @@ export function connect(root: HTMLElement, owner: string, position: { current: P
     place(point: Point | null, keyboard: boolean) { if (space) choose(point && fromAnchor(point, space), keyboard); },
     dispose() {
       events.abort(); mutations.disconnect(); resize.disconnect();
-      cancelAnimationFrame(dirty); cancelAnimationFrame(notify); clearTimeout(wait); release(); motion.pause();
+      cancelAnimationFrame(dirty); cancelAnimationFrame(notify); resetScroll(); release(); motion.pause();
     }
   };
 }

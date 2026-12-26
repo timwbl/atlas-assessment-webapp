@@ -218,9 +218,9 @@ suite("uebersicht", async (run) => {
   await run("einstieg-block", { size: 0 }, async (p) => {
     await visit(p, "home", start);
     await p.locator(choices).filter({ hasText: "Block 2" }).first().tap();
-    await btn(p, /Blockfilter entfernen/).waitFor();
+    await btn(p, /Alle 35 Übungen anzeigen/).waitFor();
     await checkText(p, /Verdauung/);
-    assert.equal(await p.locator("[data-exercise]").count(), 12);
+    assert.equal(await p.locator("[data-exercise]").count(), 4);
     await p.locator(search).fill("KV16");
     await checkText(p, /Membrantransport II/);
     assert.equal(await p.locator("[data-exercise]").count(), 1);

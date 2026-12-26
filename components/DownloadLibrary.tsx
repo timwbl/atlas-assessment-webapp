@@ -3,15 +3,16 @@
 import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import { Search } from "lucide-react";
-import { blockIcons } from "./blockIcons";
+import { blockHref } from "@/lib/blockNavigation";
+import { BlockBrowser } from "./BlockBrowser";
+import { registeredBlock, blockTitle } from "@/lib/blockRegistry";
 import { DownloadCard } from "./DownloadCard";
 import { DownloadSections } from "./DownloadSections";
-import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { downloadBlocksForSemester, DOWNLOAD_SEMESTERS, loadAnkiDownloads, loadSummaryDownloads,
-  SUMMARY_DOWNLOADS_CHANGED_EVENT, type SummaryDownload } from "@/lib/summaryDownloads";
-import { examLabel, normalizedBlockId, semesterConfig, studyProfileForLegacyId, type ExamId } from "@/lib/studyProgram";
+  formatFileSize, SUMMARY_DOWNLOADS_CHANGED_EVENT, type SummaryDownload } from "@/lib/summaryDownloads";
+import { examLabel, semesterConfig, studyProfileForLegacyId, type ExamId } from "@/lib/studyProgram";
 import { searchWords } from "@/lib/lectureSearch";
 import { exerciseExamFilter } from "@/lib/practicePool";
 import styles from "./StudyFiles.module.css";
@@ -50,29 +51,46 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
   hydrated:boolean;error:boolean;reload:()=>void;title:string;anki:boolean;
 }) {
   const [query,setQuery]=useState("");
-  const [blockId,setBlock]=useState("");
-  const [exam,setExam]=useState<ExamId|null>();
+  const selected=studyProfileForLegacyId(term.semester);
+  const config=selected&&semesterConfig(selected.semester,selected.studyYear);
+  const options=config?.defaultExamGroup||[];
+  const [exam,setExam]=useState<ExamId|null|undefined>(() => {
+    const value=term.params.get("exam");
+    return value==="all" ? null : options.find(id=>id===value);
+  });
   const [all,setAll]=useState(false);
   const {semester}=term;
-  const selected=studyProfileForLegacyId(semester);
-  const config=selected&&semesterConfig(selected.semester,selected.studyYear);
+  const [focused, selectBlock]=useState(()=>registeredBlock(term.params.get("focus")));
+  function setFocus(key:string, nextExam = exam) {
+    const params=new URLSearchParams(window.location.search);
+    const block=registeredBlock(key);
+    selectBlock(block);
+    if (nextExam!==undefined) params.set("exam",nextExam || "all");
+    if (block) {
+      params.set("focus",block.id);
+      if (!publicList) {
+        params.set("year",block.studyYear);
+        params.set("semester",block.term);
+      }
+    }
+    else params.delete("focus");
+    window.history.replaceState(null,"",window.location.pathname+"?"+params);
+  }
   const scope=exerciseExamFilter(semester,settings,exam);
   const allowed=scope&&config?.exams[scope]?.blocks;
   const blocks=semester ? downloadBlocksForSemester(semester).filter(b=>{
-    const id=b.canonicalBlockId||normalizedBlockId(b.title);
+    const id=b.canonicalBlockId;
     return !allowed|| (!!id&&allowed.includes(id));
   }) : [];
   const publicList=anki && (!semester || all);
-  const active=blocks.find(b=>b.id===blockId);
   const words=searchWords(query).split(" ").filter(Boolean);
   const matches=(downloads||[]).filter(item=>{
-    if(!publicList && (item.semester!==semester||!blocks.some(b=>b.id===item.blockId)||active&&active.id!==item.blockId))return false;
-    const text=searchWords([item.title,item.blockTitle,item.description,item.version].join(" "));
+    if(!publicList && (item.semester!==semester||!blocks.some(b=>b.id===item.blockId)))return false;
+    const text=searchWords([item.title,item.blockTitle,blockTitle(item.blockId),item.description,item.version].join(" "));
     return words.every(word=>text.includes(word));
   });
-  const filter=!!(query||blockId||scope);
-  const options=config?.defaultExamGroup||[];
-  function chooseExam(value:ExamId|null){setExam(value);setBlock("");}
+  const filter=!!(query||scope);
+  function chooseExam(value:ExamId|null){setExam(value);setFocus("",value);}
   return <>
     <div className={styles.controls}>
       <ExerciseTerm term={term} compact/>
@@ -82,9 +100,6 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
           autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} inputMode="search"
           value={query} onChange={e=>setQuery(e.target.value)} placeholder={title+" suchen"}/>
       </label>
-      {!publicList && semester && <AtlasDropdown ariaLabel={"Block auswählen, "+(active?.title||"alle Blöcke")}
-        value={active?.id||""} onChange={setBlock}
-        options={[{value:"",label:"Alle Blöcke"},...blocks.map(b=>({value:b.id,label:b.title}))]}/>}
     </div>
     {anki&&semester&&<div className={styles.choices} role="group" aria-label="Stapelauswahl">
       <button type="button" aria-pressed={!all} onClick={()=>setAll(false)}>Dieses Semester</button>
@@ -98,26 +113,47 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
       <p>Die {title} konnten nicht geladen werden. Prüfe die Verbindung.</p>
       <button className={styles.action} type="button" onClick={reload}>Erneut laden</button>
     </div> : !downloads || (!hydrated && !semester && !publicList) ? <Pending shape="list" layout="cards" label={title+" laden"}/> :
-      !downloads.length ? <p className={styles.status} role="status">Es wurden noch keine {title} veröffentlicht.</p> :
+      !downloads.length && publicList ? <p className={styles.status} role="status">Es wurden noch keine {title} veröffentlicht.</p> :
       !semester && !publicList ? <p role="status" className={styles.status}>
         {term.year?"Für dieses Studienjahr sind keine Unterlagen verfügbar. ":""}Wähle oben ein Fachsemester.</p> :
-      !matches.length ? <div className={styles.status}>
+      !matches.length && (publicList || !!query.trim()) ? <div className={styles.status}>
         <p role="status">{filter?"Keine passenden "+title+".":"Für dieses Semester gibt es noch keine "+title+"."}</p>
         {filter&&<button className={styles.action} type="button" onClick={()=>{setQuery("");chooseExam(null)}}>Alle Filter löschen</button>}
         {!filter&&!anki&&<p>Wähle oben ein anderes Semester.</p>}
       </div> : <>
         <p role="status" className={styles.count}>{matches.length} {matches.length===1?"Datei":"Dateien"}</p>
         {DOWNLOAD_SEMESTERS.map(period=>{
+          if (!publicList && period.id!==semester) return null;
           const items=matches.filter(d=>d.semester===period.id);
-          if(!items.length)return null;
+          const entries=(publicList ? downloadBlocksForSemester(period.id) : blocks).flatMap(config=>{
+            const block=registeredBlock(config.id);
+            if(!block)return [];
+            const files=items.filter(item=>item.blockId===config.id).sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate));
+            if (!files.length && (publicList || query.trim())) return [];
+            const status=!files.length ? "Noch keine Dateien" : files.length===1
+              ? [files[0].fileName.split(".").pop()?.toUpperCase(),formatFileSize(files[0].fileSize)].filter(Boolean).join(" · ")
+              : files.length+" Dateien";
+            return [{block,config,files,status}];
+          });
+          if(!entries.length)return null;
           return <section key={period.id} aria-label={period.title}>
             {publicList&&<h2 className={styles.count}>{period.title}</h2>}
-            <div className="catalog-card-grid">
-              {downloadBlocksForSemester(period.id).flatMap(block=>items.filter(f=>f.blockId===block.id)
-                .sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate))
-                .map(file=><DownloadCard key={file.id} file={file} block={block} showCopyright={!anki}
-                  icon={anki?"layers":blockIcons[block.canonicalBlockId || normalizedBlockId(block.title) || ""] || "book"}/>))}
-            </div>
+            <BlockBrowser area="files" entries={entries} selected={focused?.atlasId || ""} onSelect={setFocus}
+              onLocate={block=>{
+                setQuery(""); setAll(false); setExam(null);
+                if(block.term===semester) setFocus(block.atlasId,null);
+                else {
+                  const href=blockHref("files",block);
+                  window.history.replaceState(null,"",anki?href.replace("/downloads?","/downloads/anki?"):href);
+                }
+              }}>
+              {block=>{
+                const entry=entries.find(e=>e.block===block)!;
+                return entry.files.length ? entry.files.map(file=>
+                  <DownloadCard key={file.id} file={file} block={entry.config} showCopyright={!anki} anki={anki}/>)
+                  : <p role="status" className={styles.status}>Für diesen Block gibt es noch keine {title}.</p>;
+              }}
+            </BlockBrowser>
           </section>;
         })}
         {anki&&<details><summary>Anki-Stapel importieren</summary><p>Öffne die geladene APKG-Datei mit Anki und bestätige dort den Import.</p></details>}

@@ -28,7 +28,7 @@ async function main(){
         await p.locator(search).first().fill("KV 16");
         await p.waitForTimeout(190);await capture(p,label+"-alle-kv-16");
         await p.locator(search).first().fill("");
-        await p.getByRole("button",{name:/^Block 1\b/}).first().click();
+        await p.locator("[data-block-id=j2-block1]").click();
         await p.waitForTimeout(100);await capture(p,label+"-block1");
       }
       for(const [term,key] of [["KV 16","kv-16"],["KV16","kv16"],["Herzmetabolismus","thema"]]){

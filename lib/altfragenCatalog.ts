@@ -1,4 +1,6 @@
 import { EKP_CATALOG, ekpCatalog } from "./ekpAltfragen";
+import { blockHref } from "./blockNavigation";
+import { registeredBlock } from "./blockRegistry";
 import { mc2Catalog } from "./semesterFour";
 import { blockColor } from "./blockColors";
 import { isYearOneCatalog, mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
@@ -26,6 +28,7 @@ export function isProtectedAltfragenCatalog(id: string): boolean {
 
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
   if (!!ekpCatalog(assessment.id)) return [];
+  if (isYearOneCatalog(assessment.id)) return [registeredBlock(assessment.id)!.atlasId];
   const known = mc1Catalog(assessment.id);
   if (known) return known.blocks;
   const spring = mc2Catalog(assessment.id);
@@ -72,8 +75,8 @@ export function altfragenExams(year: StudyYear): AltfragenExamId[] {
 }
 
 export function blockMatchesExam(id: string, year: StudyYear, exam: AltfragenExamId): boolean {
-  return (year === "year1" ? /^block[1-9]$/.test(id) : year === "year2" && /^j2-block[1-6]$/.test(id))
-    && examForBlock(id) === exam;
+  const block = registeredBlock(id);
+  return block?.studyYear === year && block.exam === exam;
 }
 
 export function catalogMatchesExam(item: Catalog, year: StudyYear, exam: AltfragenExamId): boolean {
@@ -102,8 +105,10 @@ export function randomRoundUrl(id: string) {
 
 export function examSelection(item: Catalog) {
   const pool = examPool(item.id);
+  const blocks = altfragenCatalogBlocks(item);
+  const block = registeredBlock(blocks[0]);
+  if (!pool && blocks.length === 1 && block) return blockHref("past",block);
   const exam = pool?.exam || altfragenCatalogExam(item);
-  const year = pool?.year || (ekpCatalog(item.id) ? "year4"
-    : altfragenCatalogBlocks(item)[0]?.startsWith("j2-") ? "year2" : "year1");
-  return exam ? `/altfragen?year=${year}&exam=${exam}` : "/altfragen";
+  const year = pool?.year || (ekpCatalog(item.id) ? "year4" : block?.studyYear);
+  return exam && year ? `/altfragen?year=${year}&exam=${exam}` : "/altfragen";
 }

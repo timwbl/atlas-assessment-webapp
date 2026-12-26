@@ -8,9 +8,7 @@ const {
   btn,
   save,
   hasOverflow,
-  target,
   result,
-  body,
 } = require("./browser.cjs");
 suite("bloecke", async (run) => {
   for (const [name, width, height, extra] of [
@@ -31,7 +29,7 @@ suite("bloecke", async (run) => {
       const blocks = main(p).locator("[data-block]");
       const size = await blocks.count();
       const box = await p.locator(search).boundingBox();
-      const first = await p.locator("[data-title]").first().boundingBox();
+      const first = await blocks.first().boundingBox();
       const text = await blocks.allInnerTexts();
       await save(p, "bloecke-" + name);
       assert.ok(box.y < 210, JSON.stringify(box));
@@ -52,28 +50,34 @@ suite("bloecke", async (run) => {
           .evaluateAll((list) => list.map((e) => e.dataset.readiness));
         if (extra.size === 0) assert.ok(text.every((t) => t.includes("Startwert")));
         if (!extra.size && extra.size !== 0) assert.deepEqual(scores, ["57", "1", "1"]);
-        const segments = await blocks
-          .locator("circle[pathLength]")
-          .evaluateAll((list) => list.map((c) => c.getAttribute("stroke-dasharray").split(" ")[0]));
-        assert.deepEqual(segments, scores);
-        const headings = main(p).locator("[data-series=true] h3");
-        assert.deepEqual(await headings.allTextContents(), ["Block 1"]);
-        assert.equal(await main(p).locator("[data-exercise] i:visible").count(), width <= 860 ? 1 : 0);
-        assert.equal(await main(p).locator("[data-exercise]").count(), 12);
-        if (width === 1440 || width === 390) {
-          await btn(p, "Weiter").click();
-          await checkText(p, "Seite 2 von 7");
-          assert.deepEqual(await headings.allTextContents(), ["Block 1"]);
-          await btn(p, "Weiter").click();
-          await checkText(p, "Seite 3 von 7");
-          assert.deepEqual(await headings.allTextContents(), ["Block 1", "Block 2"]);
-          assert.deepEqual(
-            await main(p)
-              .locator("[data-series=true] ul")
-              .evaluateAll((groups) => groups.map((list) => list.children.length)),
-            [5, 7],
-          );
-          await save(p, "blockwechsel-" + name);
+        const rail = main(p).locator('[data-block-area="exercises"]');
+        const mobile = await rail.evaluate(node => node.clientWidth <= 740);
+        const rows = rail.locator("[data-exercise]:visible");
+        const back = btn(p, "Alle Blöcke");
+        assert.equal(await rows.count(), mobile ? 0 : 4);
+        assert.deepEqual(await blocks.evaluateAll(nodes => nodes.map(n=>n.dataset.blockId)),
+          ["j2-block1","j2-block2","j2-block3"]);
+        await blocks.first().click();
+        assert.equal(await rows.count(),4);
+        await btn(p,/Alle 29 Übungen anzeigen/).click();
+        assert.equal(await rows.count(),29);
+        await btn(p,"Weniger anzeigen").click();
+        assert.equal(await rows.count(),4);
+        if (mobile) await back.click();
+        await blocks.nth(1).press("Enter");
+        await rail.locator("section[aria-label*='Verdauung']:visible").first().waitFor();
+        assert.equal(await rows.count(),4);
+        for (const href of await rail.locator("[role=navigation] a").evaluateAll(links=>links.map(a=>a.href)))
+          assert.equal(new URL(href).searchParams.get("focus"),"j2-block2");
+        await hasOverflow(p);
+        await save(p, "blockwechsel-" + name);
+        if (mobile) {
+          assert.ok(await back.evaluate(b=>document.activeElement===b));
+          await p.keyboard.press("Escape");
+          assert.ok(await blocks.nth(1).evaluate(b=>document.activeElement===b));
+        } else {
+          await blocks.nth(1).press("ArrowDown");
+          assert.equal(await blocks.nth(2).getAttribute("aria-pressed"),"true");
         }
         const input = p.locator(search);
         await btn(p, "Kurztraining").click();
@@ -85,26 +89,15 @@ suite("bloecke", async (run) => {
         assert.equal(await main(p).locator("[data-exercise] i").count(), 2);
         assert.equal(await p.getByText("Kurztraining nach Prüfung").count(), 0);
         await input.clear();
-        await blocks.nth(0).click();
-        await btn(p, /Blockfilter entfernen/).waitFor();
+        if (await back.isVisible()) await back.click();
+        await btn(p,"Blockregister").click();
+        const register=p.getByRole("dialog",{name:"Blockregister"});
+        await register.getByRole("searchbox").fill("Signalentstehung");
+        await register.getByRole("button",{name:/Signalentstehung/}).click();
+        await rail.locator("section[aria-label*='Signalentstehung']:visible").waitFor();
+        assert.equal(new URL(p.url()).searchParams.get("focus"),"j1-block3");
         await hasOverflow(p);
-        await save(p, "blockeins-" + name);
-        assert.equal(await main(p).locator("circle[pathLength][stroke-dasharray]").count(), 1);
-        const back = btn(p, /Blockfilter entfernen/);
-        await back.click();
-        await blocks.nth(1).waitFor();
-        assert.equal(await main(p).locator("[data-block]:focus-visible").count(), 0);
-        if (width === 1440) {
-          await input.focus();
-          await p.keyboard.press("Tab");
-          await blocks.nth(1).focus();
-          await p.keyboard.press("Enter");
-          await p.waitForSelector("button#exercise-blocks:focus-visible");
-          await p.keyboard.press("Enter");
-          await p.waitForSelector("[data-block]:focus-visible");
-          assert.equal(await blocks.nth(1).evaluate((el) => el.matches(":focus-visible")), true);
-          await save(p, "blockfokus-" + name);
-        }
+        await save(p,"blockregister-" + name);
       }
       return { width, height, search: box.y, first: first.y, size, text };
     });

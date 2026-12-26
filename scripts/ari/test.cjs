@@ -209,6 +209,11 @@ test("one clock, interruptible travel, sleep, interaction priority and teardown"
     const d=director({paint:p=>pose=p,move:p=>point=p,width:()=>108,walkTo:()=>5,trip:()=>null,point:()=>point});
     d.resume(true,false);advance(timing.first[0]+1500);
     assert.equal(pose,"walk");assert(point.x<105&&point.x>5);
+    const strideStart=point.x;
+    d.holdTravel();advance(1000);d.holdTravel();advance(4000);
+    assert.equal(point.x,strideStart);assert.equal(pose,"walk");assert.equal(pending.size,0);
+    d.resume(true,false);advance(48);
+    assert(point.x<strideStart&&point.x>strideStart-5,"walk continues from the frozen stride");
     const caught=point.x;d.interact(true);advance(2000);assert.equal(point.x,caught);
     d.pet(false);d.pet(false);d.react("paw");assert.equal(pose,"pet");
     advance(1100);assert.equal(pose,"look");d.interact(false);
@@ -230,7 +235,7 @@ test("one clock, interruptible travel, sleep, interaction priority and teardown"
     for(let i=0;pose!=="balloon"&&i<900;i++)advance(100);
     assert.equal(pose,"balloon");advance(2100);
     const midair=point.y;assert(midair<600);
-    free.interact(true);advance(9000);
+    free.holdTravel();advance(1500);free.interact(true);free.resume(true,false);advance(9000);
     assert.equal(pose,"look");assert.equal(point.y,midair);assert.equal(free.trip,null);
     free.pause();assert.equal(pending.size,0);
   }finally{
