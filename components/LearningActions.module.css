@@ -1,0 +1,44 @@
+.page {min-width:0; color:var(--atlas-text)}
+.next {background:var(--atlas-panel-strong);border:1px solid var(--atlas-hairline);border-radius:var(--atlas-radius-lg);
+  padding:clamp(1rem,2vw,1.55rem);display:flex;align-items:flex-start;flex-direction:column;gap:1rem;min-width:0}
+.next h2 {font-size:1.45rem;line-height:1.23;letter-spacing:-.028em;font-weight:670;text-wrap:pretty}
+.next p,.alternatives p {color:var(--atlas-secondary-text);font-size:.96rem;line-height:1.48;margin-top:.5rem}
+.next[aria-busy] {min-height:12rem}
+.next[aria-busy][data-more] {min-height:16rem}
+@media (max-width: 31rem) {
+  .next[aria-busy] {min-height:13rem}
+  .next[aria-busy][data-more] {min-height:15.75rem}
+}
+.next>a {display:inline-flex;gap:.5rem;align-items:center;justify-content:center;min-height:46px;padding-inline:1.1rem}
+.next details {width:100%;border-top:1px solid var(--atlas-hairline);margin-bottom:-.55rem;padding-top:.25rem}
+.next summary,.next details a {cursor:pointer;min-height:44px;font-size:.93rem;color:var(--atlas-active-text);padding-block:.65rem;font-weight:540}
+.next details a {display:block;line-height:1.36;color:var(--atlas-text)}
+.next details a span {display:block;font-size:.86rem;color:var(--atlas-secondary-text)}
+.alternatives {min-width:0}
+.next+.alternatives {margin-top:1.5rem}
+.alternatives h2 {font-size:1.2rem;letter-spacing:-.022em;font-weight:640;margin:.1rem 0 .65rem}
+.list {background:var(--atlas-panel-strong);border:1px solid var(--atlas-hairline);border-radius:var(--atlas-radius-lg);
+  margin:0;list-style:none;padding:0}
+.list li+li {border-top:1px solid var(--atlas-hairline)}
+.list a {min-height:3.5rem;display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;gap:.65rem;
+  font-weight:560;font-size:1rem;line-height:1.35;letter-spacing:-.012em;padding:.92rem 1rem;color:var(--atlas-text);text-decoration:none}
+.list a:hover {background:var(--atlas-press)}
+.list a>svg {color:var(--atlas-active-text);width:1.2rem;height:1.2rem}
+.list a>svg:last-child {grid-column:4;color:var(--atlas-secondary-text);width:1.05rem}
+.list a small {display:block;margin-top:.25rem;font-size:.87rem;letter-spacing:0;font-weight:440;color:var(--atlas-secondary-text)}
+.list a strong {font-size:.9rem;color:var(--atlas-active-text);font-weight:560}
+.page .alternatives {container-type:inline-size}
+@container(max-width:31rem){
+  .list a {grid-template-columns:1.2rem 1fr 1rem;gap:.25rem .66rem}
+  .list a span {grid-column:2}
+  .list a strong {grid-column:2;grid-row:2}
+  .list a>svg:last-child {grid-area:1/3/3/4}
+}
+@media(max-width:760px){
+  .page {padding-inline:1rem}
+  .next {gap:.85rem}
+  .next h2 {font-size:1.25rem}
+  .list a {padding:.85rem}
+}
+
+.list li[id] {scroll-margin-top:5rem}

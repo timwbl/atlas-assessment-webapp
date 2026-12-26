@@ -6,14 +6,13 @@ const KPRIM_LABELS = ["A", "B", "C", "D"];
 export function createSessionQuestions(questions: AssessmentQuestion[]): AssessmentQuestion[] {
   return questions.map((question) => {
     const labels = question.type === "KPRIM" ? KPRIM_LABELS : TYPE_A_LABELS;
-    const shuffle = question.shuffleOptions === false ? (items: QuestionOption[])=>items : fisherYatesShuffle;
-    const shuffledOptions = shuffle(
-      question.options.map((option, optionIndex) => ({
+    const indexed = question.options.map((option, optionIndex) => ({
         ...option,
         originalId: option.originalId || option.id,
         sessionOptionId: createSessionOptionId(question.id, option, optionIndex)
-      }))
-    ).map((option, shuffledIndex) => ({
+      }));
+    const shuffledOptions = (question.shuffleOptions===false ? indexed : fisherYatesShuffle(indexed))
+      .map((option, shuffledIndex) => ({
       ...option,
       displayId: labels[shuffledIndex] || String(shuffledIndex + 1)
     }));

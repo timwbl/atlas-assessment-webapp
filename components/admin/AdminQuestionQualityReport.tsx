@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState, useRef, useCallback } from "react";
 import dynamic from "next/dynamic";
 import {
@@ -414,7 +415,7 @@ export function AdminQuestionQualityReport({ view }: { view: string }) {
             {data?.reportsAvailable ? number(result?.reports) : "–"} Meldungen · {number(result?.findings)}{" "}
             Hinweise
           </small>
-          {pending && <small>Wird geladen …</small>}
+          {pending && <Pending label="Fragen prüfen" withinStatus/>}
         </div>
         <div className={s.line}>
           <button className={s.link} onClick={() => configure(!prefs)}>

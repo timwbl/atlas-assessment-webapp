@@ -12,7 +12,7 @@ export function ChristmasReceipt({account}:{account:string}) {
     let active=true,timer=0,tries=0;
     const params=new URLSearchParams(window.location.search);
     const checking=params.get("fs27")==="pruefen", cancel=params.get("fs27")==="abbruch";
-    if (checking) setMessage("ATLAS prüft deine Zahlung …");
+    if (checking) setMessage("ATLAS prüft deine Zahlung.");
     async function check() {
       try {
         const result=await dealRequest(account,cancel && !tries ? {action:"cancel",attempt:params.get("attempt")} : undefined);

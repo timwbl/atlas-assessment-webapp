@@ -1,5 +1,8 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
+import { versionHeaders } from "@/lib/roundContent";
+
 import { useEffect, useState } from "react";
 import {
   AUTH_SESSION_CHANGED_EVENT,
@@ -19,6 +22,7 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
   const [loggedIn, setLoggedIn] = useState(false);
   const [busy, setBusy] = useState<ExportKind | null>(null);
   const [error, setError] = useState("");
+  const [started, setStarted] = useState(false);
 
   useEffect(() => {
     function update() {
@@ -34,32 +38,48 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
   }, []);
 
   async function download(kind: ExportKind) {
+    if (busy) return;
+    const owner = getStoredSession()?.user.id;
+    setStarted(false);
     setBusy(kind);
     setError("");
     try {
       const session = await ensureSession();
-      if (!session?.access_token) throw new Error("Bitte melde dich erneut an.");
+      if (!session?.access_token || session.user.id !== owner) {
+        setError("Bitte melde dich erneut an und öffne die Auswertung nochmals.");
+        return;
+      }
 
       const endpoint = kind === "review"
         ? `/api/assessments/${encodeURIComponent(assessment.id)}/export/review-pdf`
         : `/api/assessments/${encodeURIComponent(assessment.id)}/export/solutions-pdf`;
       const response = await fetch(endpoint, {
         method: kind === "review" ? "POST" : "GET",
+        signal: AbortSignal.timeout(60_000),
         headers: {
           Authorization: `Bearer ${session.access_token}`,
-          ...(attempt.sourceVersions?{"X-Atlas-Sources":encodeURIComponent(JSON.stringify(attempt.sourceVersions))}:{}),
-          ...(attempt.contentVersion?{"X-Atlas-Version":attempt.contentVersion}:{}),
+          ...versionHeaders(attempt),
           ...(kind === "review" ? { "Content-Type": "application/json" } : {})
         },
         ...(kind === "review" ? { body: JSON.stringify({ attempt }) } : {})
       });
 
       if (!response.ok) {
-        const payload = await response.json().catch(() => null) as { error?: string } | null;
-        throw new Error(payload?.error || `PDF-Export fehlgeschlagen (${response.status}).`);
+        setError(response.status === 401 ? "Bitte melde dich erneut an." :
+          response.status === 403 ? "Für diesen PDF-Export fehlt dir die Freigabe." :
+          response.status === 404 ? "Diese Übung ist nicht mehr verfügbar." :
+          "Das PDF konnte nicht erstellt werden. Versuche es erneut.");
+        return;
       }
 
       const blob = await response.blob();
+      const valid = blob.type.split(";")[0] === "application/pdf" &&
+        await blob.slice(0, 5).text() === "%PDF-" && (await blob.slice(-128).text()).trimEnd().endsWith("%%EOF");
+      if (!valid) {
+        setError("Das PDF ist unvollständig. Starte den Download erneut.");
+        return;
+      }
+      if (getStoredSession()?.user.id !== owner) return;
       const url = URL.createObjectURL(blob);
       const link = document.createElement("a");
       link.href = url;
@@ -69,9 +89,10 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
       document.body.appendChild(link);
       link.click();
       link.remove();
-      URL.revokeObjectURL(url);
-    } catch (downloadError) {
-      setError(downloadError instanceof Error ? downloadError.message : "PDF konnte nicht erstellt werden.");
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
+      setStarted(true);
+    } catch {
+      setError("Der Download wurde unterbrochen. Prüfe die Verbindung und versuche es erneut.");
     } finally {
       setBusy(null);
     }
@@ -80,21 +101,24 @@ export function CompletedAssessmentPdfExport({ assessment, attempt }: Props) {
   if (!loggedIn) {
     return (
       <div className="review-export-locked">
-        PDF-Export ist nur mit Account verfügbar.
+        Melde dich an, um die Auswertung als PDF zu laden.
       </div>
     );
   }
 
   return (
     <div className="review-export-actions">
-      <button className="btn-primary" disabled={!!busy} onClick={() => void download("review")}>
-        {busy === "review" ? "PDF wird erstellt …" : "Auswertung als PDF"}
+      <button aria-busy={busy === "review"} className="btn-primary" disabled={!!busy} onClick={() => void download("review")}>
+        <ActionLabel busy={busy === "review"}>Auswertung als PDF</ActionLabel>
       </button>
-      <button className="btn-secondary" disabled={!!busy} onClick={() => void download("solutions")}>
-        {busy === "solutions" ? "PDF wird erstellt …" : attempt.total < assessment.questions.length
-          ? "Alle Kataloglösungen als PDF" : "Lösungen als PDF"}
+      <button aria-busy={busy === "solutions"} className="btn-secondary" disabled={!!busy} onClick={() => void download("solutions")}>
+        <ActionLabel busy={busy === "solutions"}>{attempt.total < assessment.questions.length
+          ? "Alle Kataloglösungen als PDF" : "Lösungen als PDF"}</ActionLabel>
       </button>
-      {error && <p className="review-export-error">{error}</p>}
+      <div className="w-full text-sm" aria-live="polite" aria-atomic="true" style={{minHeight: "1.5em"}}>
+        {error ? <p role="alert" className="review-export-error">{error}</p> :
+          started ? "PDF-Download gestartet." : null}
+      </div>
     </div>
   );
 }

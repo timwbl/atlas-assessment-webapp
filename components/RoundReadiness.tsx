@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import type { ReadinessImpact } from "@/lib/readinessImpact";
 import { examLabel } from "@/lib/studyProgram";
 import { ReadinessRing } from "./ReadinessRing";
@@ -13,9 +14,11 @@ function progressLine({firstSeen,before,after}:ReadinessImpact) {
 }
 
 export function RoundReadiness({value}:{value:ReadinessImpact | "loading" | null}) {
-  if (!value || value==="loading") return <div role="status" className={styles.status}>
-    {value ? "Prüfungsfortschritt wird berechnet …" : "Der Prüfungsfortschritt konnte gerade nicht verglichen werden."}
-  </div>;
+  if (value==="loading") return <section className={styles.review} aria-busy="true">
+    <Pending shape="review" label="Readiness vor und nach der Runde vergleichen"/>
+    <div className={styles.copy}><h2>Prüfungsfortschritt</h2></div>
+  </section>;
+  if (!value) return <div role="status" className={styles.status}>Der Prüfungsfortschritt konnte gerade nicht verglichen werden.</div>;
   const {before,after,exam,split,pastOnly}=value;
   const delta=after-before;
   const change=delta===0 ? "Unverändert" :

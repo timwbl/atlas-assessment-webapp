@@ -49,7 +49,7 @@ function mount({mobile=false,study=normal,plan="off",path="/",ready=true,welcome
     "@/lib/supabaseClient":{getStoredSession:()=>({user}),AUTH_SESSION_CHANGED_EVENT:"auth"},
     "./study/ChristmasGreeting":{greetingVisit:new Map(welcome?[[user.id,date()]]:[])},
     "./study/UserStudyProvider":{useUserStudyContext:()=>study},"./ChristmasDeal.module.css":{default:{}},
-    "./ui/AtlasDialog":{AtlasDialog:"dialog"},"./AtlasPlusMark":{AtlasPlusMark:"mark"},
+    "./ui/AtlasDialog":{AtlasDialog:"dialog"},"./ui/Pending":{ActionLabel:"span"},"./AtlasPlusMark":{AtlasPlusMark:"mark"},
     "./BrandContext":{},"@/lib/legal":{},"lucide-react":{Gift:"gift",X:"x",Snowflake:"snow"}
   };
   const out={};

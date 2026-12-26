@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { useEffect } from "react";
 import { optionKey, toggleStatement } from "@/lib/score";
 import type { AssessmentQuestion, UserAnswer } from "@/lib/types";
@@ -16,11 +17,11 @@ export function QuizKeyboard({ question, answer, locked, change, advance }: Keyb
   useEffect(() => {
     function keydown(event: KeyboardEvent) {
       if (event.defaultPrevented || event.isComposing || event.repeat || event.ctrlKey || event.altKey
-        || event.metaKey || document.querySelector("dialog[open]")) return;
+        || event.metaKey || document.querySelector('dialog[open],[role="dialog"][aria-modal="true"],[role="alertdialog"]')) return;
       const target = event.target;
-      if (target instanceof HTMLElement && target.closest('input,textarea,select,[contenteditable="true"],[role="textbox"]')) return;
+      if (target instanceof Element && target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),[role="textbox"],[role="combobox"]')) return;
       if (event.key === "Enter") {
-        if (target instanceof HTMLElement && target.closest("button,a,summary,[role=button]")) return;
+        if (target instanceof Element && target.closest("button,a,summary,[role=button]")) return;
         event.preventDefault();
         advance();
         return;
@@ -44,14 +45,15 @@ export function QuizKeyboard({ question, answer, locked, change, advance }: Keyb
   return null;
 }
 
-export type SyncState = "pending" | "local" | "syncing" | "synced" | "offline" | "failed";
+export type SyncState = "pending" | "local" | "syncing" | "synced" | "offline" | "failed" | "conflict";
 const labels = {
-  pending: "Speichert …", local: "Lokal gespeichert", syncing: "Synchronisiert …",
-  synced: "Synchronisiert", offline: "Lokal gespeichert · Abgleich ausstehend", failed: "Speichern fehlgeschlagen"
+  pending: "Speichern", local: "Lokal gespeichert", syncing: "Abgleich läuft",
+  synced: "Synchronisiert", offline: "Lokal gespeichert · Abgleich ausstehend", failed: "Speichern fehlgeschlagen",
+  conflict: "Ein neuerer Stand liegt vor. Diese Änderung wurde nicht gespeichert."
 };
 export function SyncIndicator({ status, retry }: { status: SyncState; retry: () => void }) {
   return <span className="learn-sync" data-state={status}>
-    <span role="status">{labels[status]}</span>
+    {status==="pending" || status==="syncing" ? <Pending key="sync" label={labels[status]}/> : <span role="status">{labels[status]}</span>}
     {(status === "offline" || status === "failed") && <button type="button" onClick={retry}>Erneut versuchen</button>}
   </span>;
 }

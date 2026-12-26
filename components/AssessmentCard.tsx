@@ -10,7 +10,8 @@ import { blockColor } from "@/lib/blockColors";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { getAssessmentSubject } from "@/lib/assessmentCatalog";
 import { blockIdForContent } from "@/lib/studyProgram";
-import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { AtlasIcon } from "./AtlasIcon";
+import { blockIcons } from "./blockIcons";
 import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 
 type Props = {
@@ -23,13 +24,7 @@ export function AssessmentCard({ assessment, progress }: Props) {
   const seen = currentQuestionStats(assessment.questionIds, progress).filter(stat => stat.seen > 0).length;
   const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
   const masteredInExam = progress?.attempts.some((attempt) => attempt.mode === "exam" && attempt.score > 90) ?? false;
-  const icons: Record<string, AtlasIconName> = {
-    block1: "heart", block2: "cells", block3: "atom", block4: "pulse",
-    block5: "ethics", block6: "planetary", block7: "psychosocial",
-    block8: "movement", block9: "development", "j2-block1": "cardio",
-    "j2-block2": "metabolism", "j2-block3": "kidney", "j2-block4": "blood",
-    "j2-block5": "endocrine", "j2-block6": "neuro"
-  };
+
 
   return (
     <Link
@@ -42,7 +37,7 @@ export function AssessmentCard({ assessment, progress }: Props) {
       <CatalogCardHeader
         badge={`${percent}% gesehen`}
         description={selfTest ? undefined : getAssessmentSubject(assessment)}
-        icon={selfTest ? "clipboard" : icons[blockIdForContent(assessment) || ""] || "book"}
+        icon={selfTest ? "clipboard" : blockIcons[blockIdForContent(assessment) || ""] || "book"}
         label={selfTest ? `${EKP_CATALOG.yearLabel} · ${EKP_CATALOG.title}` : `${assessment.lectureCode} · ${formatBlockLabel(assessment.block)}`}
         title={selfTest ? "Selbsttestfragen" : assessment.title}
       />

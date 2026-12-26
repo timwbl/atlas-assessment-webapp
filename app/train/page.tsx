@@ -1,5 +1,5 @@
-import { ResponsiveLearningRoute } from "@/components/responsive/ResponsiveLearningRoute";
+import { DesktopTrain } from "@/components/DesktopTrain";
 
 export default function TrainPage() {
-  return <ResponsiveLearningRoute mobileView="train" />;
+  return <DesktopTrain />;
 }

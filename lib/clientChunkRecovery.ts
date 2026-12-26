@@ -16,6 +16,11 @@ export function isChunkLoadError(error: unknown): boolean {
 export async function recoverFromChunkLoadError(error: unknown): Promise<boolean> {
   if (typeof window === "undefined" || !isChunkLoadError(error)) return false;
 
+  // A missing optional chunk must never cause a new document mid-round.
+  if (window.location.pathname.startsWith("/quiz/") || document.body.classList.contains("is-assessment-active")) {
+    window.dispatchEvent(new Event("atlas-quiz-update"));
+    return false;
+  }
   const previous = Number(window.sessionStorage.getItem(RECOVERY_KEY) || 0);
   if (Number.isFinite(previous) && Date.now() - previous < RECOVERY_WINDOW_MS) return false;
   window.sessionStorage.setItem(RECOVERY_KEY, String(Date.now()));
@@ -32,7 +37,8 @@ export async function recoverFromChunkLoadError(error: unknown): Promise<boolean
   } finally {
     const url = new URL(window.location.href);
     url.searchParams.set("atlas-refresh", APP_VERSION);
-    window.location.replace(url.toString());
+    if(!window.location.pathname.startsWith("/quiz/") && !document.body.classList.contains("is-assessment-active"))
+      window.location.replace(url.toString());
   }
   return true;
 }

@@ -1,6 +1,8 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
+import { learningTag } from "@/lib/lectureSearch";
 import Link from "next/link";
 import { EkpCatalogCard } from "./EkpCatalog";
 import { TrainingChoices } from "./TrainingChoices";
@@ -12,14 +14,14 @@ import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { CatalogCardHeader } from "./ui/CatalogCardHeader";
 import {
   ALTFRAGEN_ACCESS_CHANGED_EVENT,
-  canAccessAltfragen
+  canAccessAltfragen, type AltfragenAccessRequest
 } from "@/lib/altfragenAccess";
-import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
+import { loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
 import {
   examPoolId, ROUND_SIZE,
   altfragenExams, blockMatchesExam, catalogMatchesExam, altfragenBlockAccent, altfragenCatalogBlockLabel, altfragenCatalogBlocks, altfragenCatalogExam, type AltfragenExamId
 } from "@/lib/altfragenCatalog";
-import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
+import { getProgressSnapshot, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
 import {
   altfragenDocumentBlocks,
   DOWNLOAD_SEMESTERS,
@@ -39,7 +41,10 @@ import {
   isThreeDContent,
   type StudyYear
 } from "@/lib/studyProgram";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { PLAN_CHANGED_EVENT } from "@/lib/plusClient";
+import { useUserStudyContext } from "./study/UserStudyProvider";
+import { readTab, type Term } from "@/lib/learningLocation";
+import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { mc1Catalog } from "@/lib/mc1Altfragen";
 import type {
@@ -49,8 +54,13 @@ import type {
 } from "@/lib/types";
 
 export function AltfragenLibrary() {
+  const {settings,hydrated,profile}=useUserStudyContext();
+  const [accessError,setAccessError]=useState(false);
+  const [accessRetry,setAccessRetry]=useState(0);
+  const [downloaded,setDownloaded]=useState("");
+  const [documentsError,setDocumentsError]=useState(false);
   const [year, setYear] = useState<StudyYear | null>(null);
-  const [loaded, setLoaded] = useState<LoadedAssessmentSummary[]>([]);
+  const [checkedRequest,setCheckedRequest]=useState<AltfragenAccessRequest|null>();
   const [protectedCatalogs, setProtectedCatalogs] = useState<LoadedAssessmentSummary[]>([]);
   const [documents, setDocuments] = useState<AltfragenDocument[]>([]);
   const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
@@ -61,18 +71,23 @@ export function AltfragenLibrary() {
   const [query, setQuery] = useState("");
   const [error, setError] = useState("");
   const [documentsLoading, setDocumentsLoading] = useState(true);
+  const [documentRetry,setDocumentRetry]=useState(0);
+  const needsDocuments=!!scope && scope!=="EKP";
   const [downloadingId, setDownloadingId] = useState("");
 
   useEffect(() => {
+    if(!hydrated)return;
     const params = new URLSearchParams(window.location.search);
-    const initialYear = STUDY_YEARS.find(({ id }) => id === params.get("year"))?.id;
+    const last=readTab<Term>(getStoredSession()?.user.id||"","term");
+    const initialYear = STUDY_YEARS.find(({ id }) => id === params.get("year"))?.id || last?.year || settings.studyYear;
     if (initialYear) {
       setYear(initialYear);
       setScope(altfragenExams(initialYear).find((exam) => exam === params.get("exam")) || null);
     }
-  }, []);
+  }, [hydrated,settings.studyYear]);
 
   const family = year === "year1" ? "year1" : year === "year2" ? "mc1" : year === "year4" ? "ekp" : null;
+  const selectedFamily=scope ? family : null;
   const [loadedFamily, setLoadedFamily] = useState("");
   const [catalogError, setCatalogError] = useState("");
   const [retry, setRetry] = useState(0);
@@ -80,33 +95,28 @@ export function AltfragenLibrary() {
     setLoadedFamily("");
     setCatalogError("");
     setProtectedCatalogs([]);
-    if (!access || !family) return;
+    if (!access || !selectedFamily) return;
     let active = true;
     // A missing catalogue in another year must never hide this year's questions.
-    void loadProtectedAltfragenSummaries(family)
+    void loadProtectedAltfragenSummaries(selectedFamily,true)
       .then(items => {
         if (!active) return;
-        if (!items.some(item => item.assessment))
+        if (items.length && !items.some(item => item.assessment))
           throw new Error("Die Altfragen konnten nicht abgerufen werden. Bitte prüfe deine Anmeldung.");
         setProtectedCatalogs(items);
-        setLoadedFamily(family);
+        setLoadedFamily(selectedFamily);
       })
       .catch((cause: unknown) => {
         if (active) setCatalogError(cause instanceof Error ? cause.message : "Die geschützten Kataloge konnten nicht geladen werden.");
       });
     return () => { active = false; };
-  }, [access, family, retry]);
+  }, [access, selectedFamily, retry]);
 
   useEffect(() => {
-    void loadAssessmentSummaries()
-      .then(setLoaded)
-      .catch((loadError: unknown) => setError(
-        loadError instanceof Error ? loadError.message : "Altfragen konnten nicht geladen werden."
-      ));
-    setProgress(getAllProgress());
+    setProgress(getProgressSnapshot());
 
     function updateProgress() {
-      setProgress(getAllProgress());
+      setProgress(getProgressSnapshot());
     }
 
     window.addEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
@@ -114,48 +124,67 @@ export function AltfragenLibrary() {
   }, []);
 
   useEffect(() => {
-    if (!access) {
+    if (!access || !needsDocuments) {
       setDocuments([]);
-      setDocumentsLoading(false);
+      setDocumentsLoading(true);
       return;
     }
 
+    let active=true;
     async function refreshDocuments() {
+      setDocumentsError(false);
       setDocumentsLoading(true);
       try {
-        setDocuments(await loadAltfragenDocuments());
-      } catch (loadError) {
-        setError(loadError instanceof Error ? loadError.message : "Altfragen-Dokumente konnten nicht geladen werden.");
+        const docs=await loadAltfragenDocuments({strict:true});
+        if(active)setDocuments(docs);
+      } catch {
+        if(active)setDocumentsError(true);
       } finally {
-        setDocumentsLoading(false);
+        if(active)setDocumentsLoading(false);
       }
     }
 
     void refreshDocuments();
     window.addEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, refreshDocuments);
-    return () => window.removeEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, refreshDocuments);
-  }, [access]);
+    return () => {active=false;window.removeEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, refreshDocuments)};
+  }, [access,needsDocuments,documentRetry]);
 
   useEffect(() => {
-    async function refreshAccess() {
+    if (!hydrated) return;
+    let serial=0;
+    async function refreshAccess(){
+      const now=++serial;
       setCheckingAccess(true);
-      setAccess(await canAccessAltfragen().catch(() => false));
-      setCheckingAccess(false);
+      setCheckedRequest(undefined);
+      setAccessError(false);
+      setAccess(false);
+      setDownloaded("");
+      setDocuments([]);
+      setProtectedCatalogs([]);
+      try {
+        const allowed=await canAccessAltfragen({strict:true,student:profile, onRequest:request=>{
+          if (serial===now && profile?.id===getStoredSession()?.user.id) setCheckedRequest(request);
+        }});
+        if(now===serial)setAccess(allowed);
+      } catch {if(now===serial)setAccessError(true)}
+      finally {if(now===serial)setCheckingAccess(false)}
     }
-
+    function storage(e:StorageEvent){
+      if(!e.key||e.key.includes("altfragen-password")||e.key==="atlas-supabase-session-v1")void refreshAccess();
+    }
     void refreshAccess();
-    window.addEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refreshAccess);
-    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refreshAccess);
-    window.addEventListener("storage", refreshAccess);
-    return () => {
-      window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refreshAccess);
-      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refreshAccess);
-      window.removeEventListener("storage", refreshAccess);
+    const events=[ALTFRAGEN_ACCESS_CHANGED_EVENT,AUTH_SESSION_CHANGED_EVENT,PLAN_CHANGED_EVENT];
+    for(const event of events)window.addEventListener(event,refreshAccess);
+    window.addEventListener("storage",storage);
+    return ()=>{
+      serial++;
+      for(const event of events)window.removeEventListener(event,refreshAccess);
+      window.removeEventListener("storage",storage);
     };
-  }, []);
+  },[accessRetry,profile,hydrated]);
 
   const assessments = useMemo(
-    () => [...loaded, ...protectedCatalogs]
+    () => protectedCatalogs
       .map((item) => item.assessment)
       .filter((assessment): assessment is AssessmentSummary => (
         !!assessment
@@ -163,7 +192,7 @@ export function AltfragenLibrary() {
         && !isEkpSelfTest(assessment.id) && isAltfragenValue(assessment.block)
         && !isThreeDContent(assessment)
       )),
-    [loaded, protectedCatalogs]
+    [protectedCatalogs]
   );
 
   const exams = year ? altfragenExams(year) : [];
@@ -184,7 +213,7 @@ export function AltfragenLibrary() {
     const needle = query.trim().toLocaleLowerCase("de-CH");
     if (!year || !scope) return [];
     return examCatalogs.filter((assessment) => (!blockId || altfragenCatalogBlocks(assessment).includes(blockId))
-      && [assessment.title, assessment.lectureCode, assessment.sourceSummary, ...assessment.tags]
+      && [assessment.title, assessment.lectureCode, assessment.subject || "", ...assessment.tags.filter(learningTag)]
         .join(" ").toLocaleLowerCase("de-CH").includes(needle));
   }, [examCatalogs, blockId, query, scope, year]);
 
@@ -205,9 +234,11 @@ export function AltfragenLibrary() {
 
   async function downloadDocument(document: AltfragenDocument) {
     setDownloadingId(document.id);
+    setDownloaded("");
     setError("");
     try {
       await triggerSummaryDownload(document);
+      setDownloaded(document.id);
     } catch (downloadError) {
       setError(downloadError instanceof Error ? downloadError.message : "Download nicht verfügbar.");
     } finally {
@@ -216,26 +247,20 @@ export function AltfragenLibrary() {
   }
 
   return (
-    <main className="shell atlas-subpage-shell altfragen-library-shell" id="top">
-      <header className="glass library-hero atlas-subpage-hero altfragen-page-head rounded-[28px] p-6 md:p-8">
-        <h1 className="library-title mt-2 max-w-3xl text-4xl font-black leading-[1.02] md:text-6xl">
-          Altfragen
-        </h1>
-        <p className="mt-3 max-w-2xl text-[var(--muted)]">
-          Prüfungsfragen nach Studienjahr, Prüfung und Block.
-        </p>
-      </header>
+    <main className="shell altfragen-library-shell" data-study-past id="top">
+      <h1 className="sr-only">Altfragen</h1>
       <nav className="mobile-library-tabs mobile-only" aria-label="Fragenbereiche">
-        <Link href="/assessments">Übungen</Link>
-        <Link aria-current="page" className="is-active" href="/altfragen">Altfragen</Link>
+        <Link prefetch={false} href="/assessments">Übungen</Link>
+        <Link prefetch={false} aria-current="page" className="is-active" href="/altfragen">Altfragen</Link>
       </nav>
 
       {checkingAccess ? (
-        <section className="card mt-5 p-5 text-[var(--muted)]" role="status">Zugriff wird geprüft …</section>
+        <Pending shape="panel" label="Freigabe für Altfragen prüfen"/>
+      ) : accessError ? (
+        <div role="alert">Die Freigabe konnte nicht geprüft werden. Prüfe deine Verbindung.{" "}
+        <button className="learn-link" type="button" onClick={()=>setAccessRetry(n=>n+1)}>Erneut versuchen</button></div>
       ) : !access ? (
-        <div className="mt-5">
-          <AltfragenAccessPanel onUnlocked={() => setAccess(true)} />
-        </div>
+        <AltfragenAccessPanel embedded initialRequest={checkedRequest} onUnlocked={()=>setAccessRetry(n=>n+1)}/>
       ) : (
         <>
           <section className="card mt-5 grid grid-cols-1 gap-5 p-4 md:gap-6 md:p-5">
@@ -262,7 +287,7 @@ export function AltfragenLibrary() {
                   ))}
                 </div>
               </div>
-            ) : <p className="text-[var(--muted)]">Inhalte folgen.</p>)}
+            ) : <p className="text-[var(--muted)]">Für dieses Studienjahr gibt es noch keine Altfragen. Wähle ein anderes Jahr.</p>)}
             <p className="max-w-[85ch] text-[0.8125rem] leading-relaxed text-[var(--muted)]">
               Altfragen wurden mithilfe von Algorithmen aus studentischen Gedächtnisprotokollen und Probeprüfungen zusammengestellt. ATLAS kann ihre fachliche Richtigkeit nicht garantieren.
             </p>
@@ -274,6 +299,7 @@ export function AltfragenLibrary() {
                 className="input"
                 inputMode="search"
                 name="atlas-altfragen-search"
+                aria-label="Altfragen suchen"
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Altfragen suchen"
                 spellCheck={false}
@@ -295,13 +321,13 @@ export function AltfragenLibrary() {
             </div>}
           </section>
 
-          {error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
+          {error && <div role="alert" className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
 
           {year && scope && loadedFamily !== family && (
-            <div className="card mt-6 p-5" role="status">
-              {catalogError ? <><p>{catalogError}</p>
+            <div className="mt-6">
+              {catalogError ? <><p role="alert">{catalogError}</p>
                 <button type="button" className="btn-secondary mt-3" onClick={() => setRetry(r=>r+1)}>Erneut laden</button>
-              </> : <p>Altfragen werden geladen …</p>}
+              </> : <Pending shape="list" label="Altfragen laden"/>}
             </div>
           )}
           {year && scope && loadedFamily === family && <section className="mt-6">
@@ -314,7 +340,7 @@ export function AltfragenLibrary() {
                 ? filtered.length === 1 ? "Katalog" : "Kataloge"
                 : filtered.length === 1 ? "Übung" : "Übungen"}</span>
             </div>
-            {roundId && (
+            {roundId && !query.trim() && !blockId && (
               <div className="mb-4">
                 <TrainingChoices key={roundId} id={roundId} progress={progress} sources={examCatalogs}
                   title={`Gesamte Prüfung · ${examLabel(scope)}`} altfragen />
@@ -334,7 +360,8 @@ export function AltfragenLibrary() {
               <div className="card p-8 text-center">
                 <h3 className="text-2xl font-black">Keine passenden Altfragen</h3>
                 <p className="mt-2 text-[var(--muted)]">
-                  Für diese Auswahl sind aktuell keine korrekt zugeordneten Altfragen vorhanden.
+                  {query||blockId ? <button type="button" className="learn-link" onClick={()=>{setQuery("");setBlockId("")}}>Alle Filter löschen</button>
+                    : "Für diese Prüfung gibt es noch keine interaktiven Altfragen."}
                 </p>
               </div>
             )}
@@ -349,11 +376,12 @@ export function AltfragenLibrary() {
                   Originaldokumente und zusätzliche Altfragen, die noch nicht als interaktive Übung vorliegen.
                 </p>
               </div>
-              <span className="pill">{filteredDocuments.length} Dokumente</span>
+              {!documentsLoading && !documentsError && <span className="pill">{filteredDocuments.length} Dokumente</span>}
             </div>
 
-            {documentsLoading ? (
-              <div className="card altfragen-documents-loading">Dokumente werden geladen…</div>
+            {documentsError ? <p role="alert">Die Dokumente konnten nicht geladen werden.{" "}
+              <button type="button" className="learn-link" onClick={()=>setDocumentRetry(r=>r+1)}>Erneut versuchen</button></p> : documentsLoading ? (
+              <Pending shape="list" label="Dokumente laden"/>
             ) : filteredDocuments.length === 0 ? (
               <div className="card altfragen-documents-empty">
                 <h3>Noch keine passenden Dokumente</h3>
@@ -403,14 +431,17 @@ export function AltfragenLibrary() {
                             </div>
                             <button
                               className="altfragen-document-download"
-                              disabled={downloadingId === document.id}
+                              aria-busy={downloadingId===document.id}
+                              disabled={!!downloadingId}
+                              aria-label={document.title+" herunterladen"}
                               onClick={() => void downloadDocument(document)}
                               title={downloadingId === document.id ? "Download läuft" : "Herunterladen"}
                               type="button"
                             >
                               <AtlasIcon name="download" />
-                              <span>{downloadingId === document.id ? "Lädt" : "Laden"}</span>
+                              <span>{downloadingId===document.id ? <Pending label="Dokument herunterladen"/> : "Laden"}</span>
                             </button>
+                            {downloaded===document.id&&<p role="status">Download an den Browser übergeben.</p>}
                           </article>
                         ))}
                       </div>

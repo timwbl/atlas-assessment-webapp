@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { currentPlan } from "@/lib/plusClient";
 import { EKP_CATALOG } from "@/lib/ekpAltfragen";
 import type { AssessmentProgress } from "@/lib/types";
@@ -10,7 +11,7 @@ import { useEkpSelfTest } from "./useEkpSelfTest";
 
 export function EkpExercises({progress, mobile=false}:{progress:Record<string,AssessmentProgress>; mobile?:boolean}) {
   const {self,loading,retry}=useEkpSelfTest(true);
-  if (loading) return <p role="status">Selbsttestfragen werden geladen …</p>;
+  if (loading) return <Pending shape="list" label="Selbsttestfragen laden"/>;
   if (!self) return <div role="alert">Die Selbsttestfragen sind gerade nicht verfügbar.{" "}
     <button type="button" className="learn-link" onClick={retry}>Erneut versuchen</button>
   </div>;

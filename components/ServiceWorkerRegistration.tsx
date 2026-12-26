@@ -9,7 +9,6 @@ export function ServiceWorkerRegistration() {
     function register() {
       void navigator.serviceWorker
         .register("/sw.js", { updateViaCache: "none" })
-        .then((registration) => registration.update())
         .catch((error) => {
           if (process.env.NODE_ENV === "development") {
             console.warn("ATLAS service worker could not be registered.", error);

@@ -1,3 +1,4 @@
+import { isEkpPractice } from "./ekpAltfragen";
 import { blockIdForContent } from "./studyProgram";
 import { blockQuestionDesignRule } from "./questionDesignRules";
 import type {
@@ -120,7 +121,7 @@ export function analyzeQuestionQuality(
     flags.add("missing_wrong_answer_explanations");
   }
   if (!question.learningObjectiveId) flags.add("missing_learning_objective");
-  if (!blockId) flags.add("missing_block_mapping");
+  if (!blockId && !(isEkpPractice(assessment.id) && assessment.block === "EKP")) flags.add("missing_block_mapping");
   if (question.stem.trim().length < 24 || /^(welche aussage|was ist richtig|zur .+:?)$/i.test(question.stem.trim())) {
     flags.add("unclear_stem");
   }

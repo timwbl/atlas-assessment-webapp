@@ -3,6 +3,7 @@ import { createHash } from "node:crypto";
 import type { Assessment } from "../types";
 import type { Manifest, SetState } from "./model";
 import { effective, identity } from "./model";
+import { isEkpPractice } from "../ekpAltfragen";
 // Only this server module accesses the private revision store. No browser key or public file writes.
 export const fixture = () =>
   !process.env.NETLIFY &&
@@ -38,6 +39,7 @@ export function store(name = "atlas-editorial") {
       async fetch(input, init) {
         // Drain control responses before the SDK cancels a missing-key body in Next.
         const response = await fetch(input, { ...init, cache: "no-store", signal: AbortSignal.timeout(8000) });
+        if (response.status === 304) return response;
         if (response.body && (response.status !== 200 || init?.method?.toUpperCase() === "PUT")) {
           return new Response(await response.arrayBuffer(), {
             status: response.status,
@@ -109,6 +111,33 @@ export function liveKey(state?: SetState, now = Date.now()) {
   const plan = state?.pending;
   return plan && Date.parse(plan.start) <= now && Date.parse(plan.end) > now ? plan.version : state?.published;
 }
+
+// The public EKP exercise is a large, immutable, digest-checked revision.
+// Reuse only that revision on a warm server. The manifest, publication window,
+// pauses, hidden state and quiz rules are always resolved for this request.
+let publicEkp: {key: string; until: number; value: Promise<Assessment>} | undefined;
+async function releasedVersion(key: string, id: string) {
+  if (!isEkpPractice(id) || fixture() || process.env.NODE_ENV !== "production") return version(key, id);
+  const now = Date.now();
+  if (!publicEkp || publicEkp.key !== key || publicEkp.until <= now) {
+    const value = version(key, id);
+    publicEkp = { key, value, until: now + 60_000 };
+    void value.catch(() => { if (publicEkp?.value === value) publicEkp = undefined; });
+  }
+  // Isolate callers, including nested option and explanation arrays.
+  return structuredClone(await publicEkp.value);
+}
+
+// A created set has no local base file. Reading its original upload before
+// fetching its current publication would transfer the entire set twice.
+export async function activeCreated(id: string, m: Manifest, now = Date.now()): Promise<Assessment | null> {
+  const state = m.sets[id];
+  if (!state?.created || state.hidden) return null;
+  const key = liveKey(state, now);
+  if (!key) return null;
+  return applyRules(await releasedVersion(key, id), m, key, false);
+}
+
 export async function active(
   base: Assessment,
   m: Manifest,
@@ -118,7 +147,11 @@ export async function active(
   const state = m.sets[base.id],
     key = liveKey(state, now);
   if (state?.hidden && !includeHidden) return null;
-  const a = key ? await version(key, base.id) : base;
+  return applyRules(key ? await version(key, base.id) : base, m, key, includeHidden);
+}
+
+function applyRules(a: Assessment, m: Manifest, key: string | undefined, includeHidden: boolean): Assessment {
+  const state = m.sets[a.id];
   const paused = new Set(includeHidden ? [] : state?.paused);
   const quiz = effective(m.rules, a).values;
   const contentVersion = key || digest(a);

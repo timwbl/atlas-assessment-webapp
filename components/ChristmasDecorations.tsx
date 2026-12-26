@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- These fixed-size SVGs are served as-is. */
 import { useContext, useState, useSyncExternalStore } from "react";
 import { ATLAS_LOGO_SRC } from "@/lib/brandAssets";
 import { isChristmasSeason } from "@/lib/christmasSeason";
@@ -32,8 +32,8 @@ export function AtlasLogo({ size, alt = "", priority = false, className }: LogoP
   const { variant } = useContext(BrandContext);
   return (
     <span className={styles.mark} data-christmas={christmas || undefined}>
-      <Image src={variant === "heart" ? "/atlas-logo-pink.svg" : ATLAS_LOGO_SRC} alt={alt} width={size} height={size}
-        unoptimized priority={priority} className={className} />
+      <img src={variant === "heart" ? "/atlas-logo-pink.svg" : ATLAS_LOGO_SRC} alt={alt} width={size} height={size}
+        decoding="async" fetchPriority={priority ? "high" : undefined} loading={priority ? "eager" : "lazy"} className={className} />
     </span>
   );
 }
@@ -45,10 +45,11 @@ export function ChristmasGarland({ accent, preview = false }: { accent: "gold" |
   if (!visible) return null;
 
   return (
-    <Image
+    <img
       alt=""
       className={lightUp ? `${styles.garland} ${styles.lightUp}` : styles.garland}
       height={74}
+      decoding="async"
       loading="eager"
       onLoad={() => {
         if (preview) return;
@@ -62,7 +63,6 @@ export function ChristmasGarland({ accent, preview = false }: { accent: "gold" |
         }
       }}
       src={accent === "pink" ? "/assets/christmas/garland-pink.svg" : "/assets/christmas/garland.svg"}
-      unoptimized
       width={420}
     />
   );

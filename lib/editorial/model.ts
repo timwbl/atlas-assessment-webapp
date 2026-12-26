@@ -5,7 +5,7 @@ import {
   semestersForStudyYear,
   STUDY_YEARS,
 } from "../studyProgram";
-import { ekpCatalog, isEkpSelfTest } from "../ekpAltfragen";
+import { ekpCatalog, isEkpSelfTest, isEkpPractice } from "../ekpAltfragen";
 import { mc1Catalog, yearOneCatalogIds } from "../mc1Altfragen";
 import type { Assessment, AssessmentQuestion, QuestionReviewStatus } from "../types";
 import type { QuestionReport } from "../questionReports";
@@ -28,6 +28,7 @@ export function identity(id: string, q: string) {
   return JSON.stringify([family(id), id, q]);
 }
 export function study(a: Pick<Assessment, "id" | "title" | "block" | "lectureCode">) {
+  if (isEkpPractice(a.id) && a.block === "EKP") return { year: "J4", term: "EKP", exam: "EKP", block: "", scope: "EKP" };
   if (ekpCatalog(a.id)) return { year: "J4", term: "EKP", exam: "EKP", block: "", scope: "EKP" };
   const blocks = mc1Catalog(a.id)?.blocks;
   const yearOne = yearOneCatalogIds.indexOf(a.id);
@@ -120,6 +121,7 @@ export function lockedSettings(a: Assessment): (keyof Settings)[] {
 }
 export function effective(rules: Rules, a: Assessment, q?: string) {
   const values = { ...defaults };
+  if (isEkpPractice(a.id)) { values.order = "zufällig"; values.limit = 20; }
   const origins: Record<string, string> = {};
   if (family(a.id) !== "Übung") {
     values.profile = "Originaltreue";

@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { AtlasLogo } from "./ChristmasDecorations";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -12,14 +13,14 @@ import {
   type AuthSessionResponse,
   type CloudUser
 } from "@/lib/supabaseClient";
-import { syncAllProgress, upsertCurrentProfile } from "@/lib/cloudProgress";
+import { refreshCloudProgress, upsertCurrentProfile } from "@/lib/cloudProgress";
 import styles from "./EmailConfirmationClient.module.css";
 
 type ConfirmationState = "verifying" | "success" | "error";
 
 export function EmailConfirmationClient() {
   const [state, setState] = useState<ConfirmationState>("verifying");
-  const [message, setMessage] = useState("Deine E-Mail-Adresse wird sicher bestätigt.");
+  const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
 
   useEffect(() => {
@@ -71,7 +72,7 @@ export function EmailConfirmationClient() {
 
         saveSession(toCloudSession(session));
         await upsertCurrentProfile(session.user);
-        await syncAllProgress().catch(() => undefined);
+        void refreshCloudProgress().catch(() => undefined);
         window.history.replaceState({}, document.title, "/auth/confirm");
 
         if (!active) return;
@@ -99,7 +100,7 @@ export function EmailConfirmationClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" && <AtlasIcon className="confirmation-spinner" name="loaderCircle" size={22} />}
+          {state === "verifying" && <Pending label="E-Mail bestätigen"/>}
           {state === "success" && <AtlasIcon className={styles.successMark} name="check" size={24} />}
           {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>
@@ -112,7 +113,7 @@ export function EmailConfirmationClient() {
               ? "Adresse bestätigt"
               : "Bestätigung fehlgeschlagen"}
         </h1>
-        <p>{message}</p>
+        {message && <p>{message}</p>}
         {state === "success" && email && <div className="confirmation-email">{email}</div>}
 
         {state === "success" && (

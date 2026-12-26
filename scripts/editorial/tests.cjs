@@ -10,7 +10,28 @@ const { liveKey } = require("../../lib/editorial/storage");
 const { checkSet } = require("../../lib/editorial/validation");
 const { analyzeAssessmentQuality } = require("../../lib/questionQuality");
 const { readFileSync } = require("node:fs");
+function checkEkpPractice() {
+  const { EKP_PRACTICE_ID, ekpCatalog, isEkpSelfTest } = require("../../lib/ekpAltfragen");
+  const { family, study, effective } = require("../../lib/editorial/model");
+  const a = { ...example(EKP_PRACTICE_ID, 24, "Übungsfrage"), block: "EKP", lectureCode: "EKP" };
+  assert.equal(ekpCatalog(a.id), undefined);
+  assert.equal(isEkpSelfTest(a.id), false);
+  assert.equal(family(a.id), "Übung");
+  assert.deepEqual(study(a), { year: "J4", term: "EKP", exam: "EKP", block: "", scope: "EKP" });
+  const { limit, order, template } = effective({}, a).values;
+  assert.deepEqual([limit, order, template], [20, "zufällig", "Sonderserie"]);
+  assert.equal(effective({ ["set/" + a.id]: { limit: 12 } }, a).values.limit, 12);
+  assert.deepEqual(checkSet(a).errors, []);
+  assert.ok(checkSet(a, a, {}, true, true).errors.some((m) => m.includes("Interner Nachweis")));
+  assert.ok(checkSet({ ...a, block: "J2 Block 1" }, a).errors.some((m) => m.includes("EKP")));
+  for (const tag of ["Selbsttest", "Altfrage"]) {
+    const b = structuredClone(a);
+    b.questions[0].tags.push(tag);
+    assert.ok(checkSet(b, a).errors.some((m) => m.includes("Kennzeichnung")));
+  }
+}
 async function run() {
+  checkEkpPractice();
   for (const a of [
     example(),
     example("altfragen_j4_ekp_selbsttest", 6, "Selbsttest"),

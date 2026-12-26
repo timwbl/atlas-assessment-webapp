@@ -1,26 +1,32 @@
 "use client";
 
-export function AtlasPageLoading({ title = "ATLAS lädt" }: { title?: string }) {
+import { Pending } from "@/components/ui/Pending";
+import { usePathname } from "next/navigation";
+import styles from "./AtlasPageLoading.module.css";
+
+export function AtlasPageLoading({ title }: { title?: string }) {
+  const pathname = usePathname();
+  const area =
+    pathname === "/"
+      ? "Übersicht"
+      : pathname.startsWith("/quiz/")
+        ? "Runde"
+        : pathname === "/assessments"
+          ? "Übungen"
+          : pathname.startsWith("/assessment/")
+            ? "Vorlesung"
+            : pathname.startsWith("/downloads")
+              ? "Unterlagen"
+              : pathname === "/train"
+                ? "Training"
+                : pathname.startsWith("/progress")
+                  ? "Fortschritt"
+                  : pathname === "/altfragen"
+                    ? "Altfragen"
+                    : "ATLAS";
   return (
-    <main className="shell atlas-page-loading" aria-label={title} role="status">
-      <section className="atlas-shimmer-hero">
-        <span />
-        <span />
-        <span />
-      </section>
-      <section className="atlas-shimmer-grid">
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-        <span />
-      </section>
-      <section className="atlas-shimmer-wide">
-        <span />
-        <span />
-        <span />
-      </section>
+    <main id="top" className={"shell " + styles.loading} aria-busy="true" data-area={area}>
+      <Pending shape="panel" label={title || area + " laden"} />
     </main>
   );
 }

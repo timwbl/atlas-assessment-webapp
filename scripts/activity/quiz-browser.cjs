@@ -52,7 +52,7 @@ async function main(){
      });
      return respond({assessment:{...assessment,id:fast,title:"Block 1 · Kurztraining",questions}});
    }
-   if(path==="/api/admin/access")return respond({ok:true});
+   if(path==="/api/admin/access")return respond({authenticated:true,editorial:false});
    if(path==="/api/admin/editorial"&&req.postDataJSON()?.op==="system")return respond({enabled:false});
    if(path==="/api/assessments/full")return respond({assessments:[{file:"fixture.json",assessment}]});
    if(path==="/api/assessments/"+assessment.id)return respond({assessment});

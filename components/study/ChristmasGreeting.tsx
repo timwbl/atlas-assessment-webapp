@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+/* eslint-disable @next/next/no-img-element -- The seasonal WebP is already compressed and served as-is. */
 import { useContext, useEffect, useState } from "react";
 import { AtlasIcon } from "../AtlasIcon";
 import { BrandContext } from "../BrandContext";
@@ -57,7 +57,7 @@ export function ChristmasGreeting({ account }: { account: string }) {
       {dismiss => (
         <>
           <div className={styles.scene}>
-            <Image src="/assets/christmas/bern-2026.webp" alt="" width={1408} height={640} unoptimized loading="eager" />
+            <img src="/assets/christmas/bern-2026.webp" alt="" width={1408} height={640} loading="eager" decoding="async" />
           </div>
           <div className={styles.letter}>
             <h2>Frohe Weihnachten!</h2>

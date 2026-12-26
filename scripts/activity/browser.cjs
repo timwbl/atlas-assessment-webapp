@@ -35,7 +35,7 @@ async function main(){
     console.log("blocked remote host",url.hostname);return route.abort();
   }
   if(req.method()==="OPTIONS")return respond({});
-  if(p==="/api/admin/access")return respond({ok:true});
+  if(p==="/api/admin/access")return respond({authenticated:true,editorial:false});
   if(p==="/api/maintenance/member")return respond({role:"admin",priority:true,closeCircle:false});
   if(p==="/api/admin/profile-preview"){
     const time=Date.now();

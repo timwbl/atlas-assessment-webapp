@@ -1,8 +1,10 @@
+import { learningTag } from "./lectureSearch";
 import { reviewState } from "./score";
 import type {
   AnalysisPriority,
   Assessment,
   AssessmentAnalysis,
+  AssessmentQuestion,
   QuizResultRow
 } from "./types";
 
@@ -27,6 +29,7 @@ export function analyzeAssessmentResults(
   const weaknesses = [...topics.values()]
     .filter((topic) => topic.errors > 0 || topic.partial > 0)
     .sort((a, b) => weightedErrors(b) - weightedErrors(a) || b.total - a.total)
+    .filter((topic,index,all)=>index===all.findIndex(other=>other.questions.join()===topic.questions.join()))
     .slice(0, 6)
     .map((topic) => ({
       topic: topic.label,
@@ -58,6 +61,24 @@ export function analyzeAssessmentResults(
   };
 }
 
+// Administrative tags are identifiers, not evidence of learning difficulties.
+export function questionTopics(question:AssessmentQuestion,objective?:string) {
+  const labels=new Map<string,string>();
+  for (const raw of question.tags || []) {
+    const text=raw.trim();
+    if (!learningTag(text)||/^(?:ekp|selbsttests?|selbsttestfragen?|fragen?|typ-?a|[0-9]+)$/i.test(text)) continue;
+    const key=normalizeTopic(text);
+    if (!labels.has(key))labels.set(key,text);
+  }
+  if(!labels.size && objective && learningTag(objective))return [objective.trim()];
+  return [...labels.values()];
+}
+
+export function questionsAction(numbers:number[]) {
+  return numbers.length===1 ? "Frage "+numbers[0]+" ansehen" :
+    numbers.length===2 ? "Beide Fragen ansehen" : numbers.length+" Fragen ansehen";
+}
+
 function collectTopics(assessment: Assessment, rows: QuizResultRow[]): Map<string, TopicBucket> {
   const objectives = new Map(
     (assessment.learningObjectives || []).map((objective) => [objective.id, objective.text])
@@ -66,10 +87,7 @@ function collectTopics(assessment: Assessment, rows: QuizResultRow[]): Map<strin
 
   rows.forEach((row, index) => {
     if (reviewState(row) === "open") return;
-    const labels = [...new Set(row.question.tags?.length
-      ? row.question.tags : [objectives.get(row.question.learningObjectiveId) || ""])]
-      .filter((label) => label.trim() && !/^(altfragen?|selbsttests?|selbsttestfragen?|ekp|typ a|k-?prim)$/i.test(label.trim()));
-
+    const labels=questionTopics(row.question,objectives.get(row.question.learningObjectiveId));
     labels.forEach((label) => {
       const key = normalizeTopic(label);
       const bucket = buckets.get(key) || {
@@ -97,7 +115,7 @@ function buildErrorPatterns(rows: QuizResultRow[]): AssessmentAnalysis["errorPat
   const patterns: AssessmentAnalysis["errorPatterns"] = [];
   const kprimRows = rows
     .map((row, index) => ({ row, number: index + 1 }))
-    .filter(({ row }) => row.question.type === "KPRIM" && row.status !== "correct");
+    .filter(({ row }) => row.question.type === "KPRIM" && reviewState(row)!=="open" && row.status !== "correct");
   const falsePositiveQuestions = kprimRows
     .filter(({ row }) => (row.falsePositives || 0) > 0)
     .map(({ number }) => number);
@@ -109,7 +127,7 @@ function buildErrorPatterns(rows: QuizResultRow[]): AssessmentAnalysis["errorPat
     patterns.push({
       pattern: "Bei K-prim wurden falsche Aussagen wiederholt als richtig bewertet.",
       exampleQuestionNumbers: falsePositiveQuestions,
-      correctionStrategy: "Prüfe jede Aussage einzeln auf absolute Formulierungen, vertauschte Mechanismen und unzulässige Verallgemeinerungen."
+      correctionStrategy: "Vergleiche deine Auswahl «richtig» mit der Lösung der einzelnen Aussagen."
     });
   }
 
@@ -117,7 +135,7 @@ function buildErrorPatterns(rows: QuizResultRow[]): AssessmentAnalysis["errorPat
     patterns.push({
       pattern: "Bei K-prim wurden korrekte Aussagen als falsch verworfen.",
       exampleQuestionNumbers: falseNegativeQuestions,
-      correctionStrategy: "Trainiere das aktive Bestätigen korrekter Teilkonzepte und begründe vor der Auswahl kurz, weshalb eine Aussage stimmen muss."
+      correctionStrategy: "Sieh dir die Aussagen an, die du als falsch markiert hast."
     });
   }
 
@@ -129,7 +147,7 @@ function buildErrorPatterns(rows: QuizResultRow[]): AssessmentAnalysis["errorPat
     patterns.push({
       pattern: "Einzelne Fragen oder Aussagen blieben unbeantwortet.",
       exampleQuestionNumbers: unanswered,
-      correctionStrategy: "Plane am Ende eines Prüfungsdurchgangs eine kurze Kontrollrunde für offene Antworten ein."
+      correctionStrategy: "Prüfe die noch offenen Antworten."
     });
   }
 
@@ -148,20 +166,12 @@ function priorityFor(topic: TopicBucket): AnalysisPriority {
 }
 
 function topicReason(topic: TopicBucket): string {
-  const parts: string[] = [];
-  if (topic.errors) parts.push(`${topic.errors} falsche`);
-  if (topic.partial) parts.push(`${topic.partial} teilrichtige`);
-  return `${parts.join(" und ")} Antwort${topic.errors + topic.partial === 1 ? "" : "en"} bei ${topic.total} zugeordneten Frage${topic.total === 1 ? "" : "n"}.`;
+  if (!topic.errors) return topic.partial+" von "+topic.total+" teilrichtig";
+  return topic.errors+" von "+topic.total+" falsch"+(topic.partial?", "+topic.partial+" teilrichtig":"");
 }
 
 function recommendationFor(topic: TopicBucket): string {
-  if (priorityFor(topic) === "high") {
-    return `Wiederhole ${topic.label} zuerst anhand der Lernziele und löse danach die zugehörigen Fragen ${topic.questions.join(", ")} erneut.`;
-  }
-  if (priorityFor(topic) === "medium") {
-    return `Erstelle eine kurze Gegenüberstellung der Kernbegriffe zu ${topic.label} und kontrolliere sie mit den Erklärungen der betroffenen Fragen.`;
-  }
-  return `Nimm ${topic.label} in die nächste kurze Wiederholungsrunde auf.`;
+  return questionsAction(topic.questions);
 }
 
 function summaryText(score: number, correct: number, partial: number, incorrect: number, open: number): string {
@@ -177,10 +187,10 @@ function buildNextSteps(
   openCount: number
 ): string[] {
   if (!openCount) {
-    return ["Assessment in einigen Tagen im Reviewmodus wiederholen, um den Lernerhalt zu prüfen."];
+    return ["Alle Fragen richtig."];
   }
 
-  const steps = weaknesses.slice(0, 3).map((item) => item.recommendedAction);
+  const steps = weaknesses.slice(0, 3).map((item) => item.topic+" · "+item.reason+" · "+item.recommendedAction);
   if (patterns[0]) steps.push(patterns[0].correctionStrategy);
   steps.push("Wiederhole die Fragen, bei denen noch Punkte fehlen.");
   return [...new Set(steps)].slice(0, 5);

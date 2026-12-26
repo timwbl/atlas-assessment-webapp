@@ -1,5 +1,5 @@
 import { loadBaseFiles } from "../serverAssessments";
-import { loadYearOneCatalogs, loadMc1Catalogs } from "../serverMc1Altfragen";
+import { loadYearOneCatalogs, loadMc1Catalogs, readEdition } from "../serverMc1Altfragen";
 import { loadEkpAssessment } from "../serverEkpAltfragen";
 import { EKP_CATALOGS } from "../ekpAltfragen";
 import { mc1Destination } from "../mc1Altfragen";
@@ -68,10 +68,11 @@ export async function reports(m: Manifest) {
 export async function sources(refresh = false, scale = 0) {
   const sources: Source[] = [],
     warnings: string[] = [];
+  const edition=readEdition();
   const result = await Promise.allSettled([
     loadBaseFiles(refresh),
-    loadYearOneCatalogs(undefined, true),
-    loadMc1Catalogs(undefined, true),
+    loadYearOneCatalogs(edition, true),
+    loadMc1Catalogs(edition, true),
     ...EKP_CATALOGS.map((c) => loadEkpAssessment(c.id, true, true)),
   ] as const);
   const [files, ...privateFiles] = result;
@@ -169,11 +170,34 @@ export async function buildIndex(m: Manifest, token: string, refresh = false, sc
   ]);
   if (!reportsAvailable) warnings.push("Fragenmeldungen nicht geladen");
   if (!statsAvailable) warnings.push("Antwortstatistik nicht verfügbar");
-  if (!scale)
-    for (const [id, state] of Object.entries(m.sets)) {
-      if (state.created)
-        raw.push({ a: await version(state.created, id), file: "Redaktionsspeicher", legacy: false });
+  // Read each immutable version once per index, with bounded concurrency.
+  // Neither role checks nor the current publication state are reused.
+  const versions = new Map<string, Assessment>();
+  async function readVersions(keys:[string,string][]) {
+    const unique = [...new Map(keys.map(([id,key])=>[id+":"+key,[id,key] as const])).values()];
+    for (let i=0;i<unique.length;i+=8) {
+      await Promise.all(unique.slice(i,i+8).map(async ([id,key])=>{
+        const name=id+":"+key;
+        if (!versions.has(name)) versions.set(name,await version(key,id));
+      }));
     }
+  }
+  const created = scale ? [] : Object.entries(m.sets).flatMap(([id,s])=>s.created ? [[id,s.created] as [string,string]] : []);
+  await readVersions(created);
+  for (const [id,key] of created)
+    raw.push({a:versions.get(id+":"+key)!,file:"Redaktionsspeicher",legacy:false});
+  const revisions=new Map<string,{key?:string;hash:string;previousKey?:string}>();
+  const reads:[string,string][]=[];
+  for (const {a} of raw) {
+    if (revisions.has(a.id)) continue;
+    const state=m.sets[a.id], key=liveKey(state,now), hash=key || digest(a);
+    const previousKey=state?.history.find(h=>h.version && h.version!==hash &&
+      ["publish","restore","schedule"].includes(h.action) && (!h.start || Date.parse(h.start)<=now))?.version || state?.original;
+    if (key) reads.push([a.id,key]);
+    if (previousKey && previousKey!==hash) reads.push([a.id,previousKey]);
+    revisions.set(a.id,{key,hash,previousKey});
+  }
+  await readVersions(reads);
   const byKey = new Map<string, QuestionReport[]>();
   for (const r of notes) {
     const k = identity(r.assessmentId, r.questionId);
@@ -190,14 +214,13 @@ export async function buildIndex(m: Manifest, token: string, refresh = false, sc
   for (const s of raw) {
     const id = s.a.id,
       state = m.sets[id],
-      key = liveKey(state, now);
+      {key,hash,previousKey} = revisions.get(id)!;
     if (base.has(id)) {
       warnings.push("Doppelte Set-ID · " + id);
       continue;
     }
     base.set(id, s.a);
-    const a = key ? await version(key, id) : s.a;
-    const hash = key || digest(a);
+    const a = key ? versions.get(id+":"+key)! : s.a;
     const heritage = s.legacy && !key;
     const on = !state?.hidden && a.active !== false && (!state?.created || !!key);
     items.set(id, { a, file: s.file, legacy: heritage });
@@ -207,15 +230,7 @@ export async function buildIndex(m: Manifest, token: string, refresh = false, sc
     const { quality, check, digests } = info;
     const kind = family(id);
     const defaults = effective(m.rules, a).values;
-    const previousKey =
-      state?.history.find(
-        (h) =>
-          h.version &&
-          h.version !== hash &&
-          ["publish", "restore", "schedule"].includes(h.action) &&
-          (!h.start || Date.parse(h.start) <= now),
-      )?.version || state?.original;
-    const previous = previousKey && previousKey !== hash ? await version(previousKey, id) : null;
+    const previous = previousKey && previousKey !== hash ? versions.get(id+":"+previousKey) : null;
     const before = new Map((previous?.questions || []).map((q) => [q.id, digest(q)]));
     const blocked = state?.draft ? (state.draftErrors ?? 0) : check.errors.length;
     sets.push({

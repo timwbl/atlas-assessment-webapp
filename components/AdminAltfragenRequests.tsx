@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useMemo, useState } from "react";
 import {api,go,remember,useRead,Status,stamp} from "./admin/editorial/client";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -130,8 +131,8 @@ export function AdminAltfragenRequests() {
             <h2>Altfragen-Anfragen</h2>
             <p>Freigaben prüfen, Kontaktangaben kopieren und Status direkt verwalten.</p>
           </div>
-          <button className="btn-secondary" disabled={loading} onClick={() => void refresh()} type="button">
-            {loading ? "Lädt…" : "Aktualisieren"}
+          <button className="btn-secondary" aria-busy={loading} disabled={loading} onClick={() => void refresh()} type="button">
+            Aktualisieren
           </button>
         </div>
 
@@ -206,7 +207,7 @@ export function AdminAltfragenRequests() {
       )}
 
       {loading ? (
-        <div className="admin-loading card" aria-label="Anfragen werden geladen"><span /><span /><span /></div>
+        <Pending label="Anfragen laden" shape="list"/>
       ) : (
         <div className="admin-request-layout">
           <section className="card admin-request-list" aria-label="Altfragen-Anfragen">

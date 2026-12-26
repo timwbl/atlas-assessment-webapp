@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { useEffect, useRef, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT, ensureSession, getStoredSession } from "@/lib/supabaseClient";
 import type { Assessment, AssessmentSummary } from "@/lib/types";
@@ -98,11 +99,11 @@ export function AssessmentPdfExport({ assessment }: Props) {
 
       {open && (
         <div className="assessment-pdf-menu" onClick={(event) => event.stopPropagation()}>
-          <button type="button" disabled={!!busy} onClick={() => void exportPdf("questions")}>
-            {busy === "questions" ? "Erstelle..." : "Fragen-PDF herunterladen"}
+          <button aria-busy={busy === "questions"} type="button" disabled={!!busy} onClick={() => void exportPdf("questions")}>
+            <ActionLabel busy={busy === "questions"}>Fragen-PDF herunterladen</ActionLabel>
           </button>
-          <button type="button" disabled={!!busy} onClick={() => void exportPdf("solutions")}>
-            {busy === "solutions" ? "Erstelle..." : "Lösungen-PDF herunterladen"}
+          <button aria-busy={busy === "solutions"} type="button" disabled={!!busy} onClick={() => void exportPdf("solutions")}>
+            <ActionLabel busy={busy === "solutions"}>Lösungen-PDF herunterladen</ActionLabel>
           </button>
           {error && <p>{error}</p>}
         </div>

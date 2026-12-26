@@ -1,21 +1,23 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { useReadinessPreview } from "./useReadinessPreview";
-import { useLearningCatalog } from "./useLearningCatalog";
+import { useLearningSources } from "./mobile/useMobileLearningData";
+import { useExamSupplement } from "./useExamSupplement";
+import { getStoredSession } from "@/lib/supabaseClient";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { AtlasIcon } from "./AtlasIcon";
 import { BlockReadinessCard } from "./BlockReadinessCard";
 import { TrainingChoices } from "./TrainingChoices";
 import { blockPoolId, practiceBlock, practiceExamId, practiceHref } from "@/lib/practicePool";
 import { blockMatchesExam, catalogMatchesExam } from "@/lib/altfragenCatalog";
-import { isAltfragenValue } from "@/lib/studyProgram";
+import { isAltfragenValue, practiceCatalogId, examLabel } from "@/lib/studyProgram";
 import { examInsights } from "@/lib/examInsights";
 import { activeExam, examTerms, profileTerm, termSettings } from "@/lib/examSemester";
-import { examLabel } from "@/lib/studyProgram";
-import { ExamScore, ReadinessBreakdown, ReadinessGuide, ReadinessSources, sourceLabels, readinessTitle, readinessStatus } from "./ExamProgress";
+import { ScoreFailure, ExamScore, ReadinessBreakdown, ReadinessGuide, ReadinessSources, sourceLabels, readinessTitle, readinessStatus } from "./ExamProgress";
 import styles from "./ExamProgress.module.css";
 
 const terms = examTerms.map(term=>({value:term.id,label:term.label}));
@@ -27,18 +29,20 @@ function Detail({label,n,d}:{label:string;n:number;d:number}) {
 
 export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;initialExam?:string}) {
   const {settings,hydrated,updateSettings}=useUserStudyContext();
-  const {catalogs,progress,loading,owner,error,ekpLoading,ekpFailed}=useLearningCatalog();
+  const owner=getStoredSession()?.user.id || "";
   const saved=profileTerm(settings);
   const [choice,setChoice]=useState<{id:string;exam?:string;owner:string}>();
   const chosen=choice?.owner===owner ? choice : undefined;
   const term=examTerms.find(t=>t.id===(chosen?.id ?? initialTerm)) || saved;
   const exam=term && activeExam(term,settings,chosen ? chosen.exam : initialExam);
-  const data=useMemo(()=>term && exam ? examInsights(catalogs,progress,term.year,exam) : null,
-    [catalogs,progress,term,exam]);
-  const failure=error || (term?.year==="year4" && ekpFailed ? "Selbsttestfragen konnten nicht aktualisiert werden." : "");
-  const pending=!hydrated || loading || (term?.year==="year4" && ekpLoading) || !!failure;
+  const semester = term ? practiceCatalogId(term.semester, term.year) : "";
+  const learning=useLearningSources({semester,includeBase:!!semester,includeEkp:term?.year==="year4"});
+  const {progress}=learning;
+  const {catalogs,pending,access,failure,retry}=useExamSupplement(term,learning);
+  const data=useMemo(()=>!pending && term && exam ? examInsights(catalogs,progress,term.year,exam) : null,
+    [catalogs,progress,term,exam,pending]);
   const scope=term && exam ? term.id+":"+exam : "";
-  const cached=useReadinessPreview(owner,scope,data,pending);
+  const cached=useReadinessPreview(owner,scope,data,pending,access);
   const visible=pending ? cached : data;
   const groups=useMemo(()=>{
     const blocks=new Map<string,typeof catalogs>();
@@ -59,7 +63,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
   const running=!!progress[mix]?.activeSession?.questionOrder.length;
   const edited=term && term.id!==saved?.id;
   return <main id="top" className={`shell atlas-subpage-shell learning-page ${styles.page}`}>
-    <Link className="learn-link" href="/progress"><AtlasIcon name="chevronLeft" size={16}/>Lernfortschritt</Link>
+    <Link prefetch={false} className="learn-link" href="/progress"><AtlasIcon name="chevronLeft" size={16}/>Lernfortschritt</Link>
     <h1>Prüfungsübersicht</h1>
     {hydrated && <div className={styles.controls}>
       <div className={styles.form}>
@@ -83,34 +87,39 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
         {saved && <button type="button" className="learn-link" onClick={()=>setChoice({id:saved.id,owner})}>Zurück zur Profilwahl</button>}
       </div>}
     </div>}
-    {failure && <p role="alert">{failure}</p>}
-    {pending && !cached ? (!failure && <p role="status">Prüfungsstand laden …</p>) : !term ?
+    {failure && <ScoreFailure message={failure} retry={retry}/>}
+    {pending && !cached ? (!failure && <section className={styles.surface} data-score-state="pending" aria-busy="true">
+      <div className={styles.overview}>
+        <Pending shape="detail" label="Prüfungsfortschritt berechnen"/>
+        <div><h2>{exam ? examLabel(exam)+" · Readiness" : "Readiness"}</h2></div>
+      </div>
+    </section>) : !term ?
       <section className={styles.surface}><h2>Für welches Semester lernst du?</h2>
         <p>Wähle oben dein Semester. Wenn du die Auswahl speicherst, öffnet ATLAS künftig direkt die passenden Prüfungen.</p></section> :
-      !exam || !data || !visible?.totals.total ? <section className={styles.surface}>
+      !exam || !visible?.totals.total ? <section className={styles.surface}>
         <h2>{!exam ? "Inhalte folgen" : `${examLabel(exam)} · Noch keine verfügbaren Fragen`}</h2>
         <p>{!exam ? "Für dieses Studienjahr sind noch keine Prüfungen hinterlegt." : "Hier erscheinen deine Ergebnisse, sobald für dich Fragen zu dieser Prüfung verfügbar sind."}</p>
-        {exam && <Link className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>Altfragen öffnen →</Link>}
+        {exam && <Link prefetch={false} className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>Altfragen öffnen →</Link>}
       </section> :
       <div className={styles.stack} key={term.id+exam}>
-        <section className={styles.surface} aria-label="Prüfungsfortschritt">
+        <section className={styles.surface} aria-label="Prüfungsfortschritt" data-score-state={cached ? "saved" : "current"}>
           <div className={styles.overview}>
             <ExamScore entryKey={scope} data={visible} detail/>
             <div><h2>{examLabel(exam)} · {visible.split ? "Gesamt-Readiness" : "Readiness"}</h2>
-              <p>{cached ? failure ? "Letzter Stand" : "Letzter Stand · Aktualisiere …" :
-                <>{!data.split && `Nur ${readinessTitle(data)} · `}{readinessStatus(data)}</>}</p></div>
+              <p>{!data ? "Letzter Stand" :
+                <>{!data.split && `${readinessTitle(data)} · `}{readinessStatus(data)}</>}</p></div>
           </div>
           <ReadinessSources data={visible}/>
           <div className={styles.contributions}>
             <h3>Deine Readiness-Punkte</h3>
             <ReadinessBreakdown data={visible}/>
           </div>
-          {!pending && <><ReadinessGuide data={data}/>
-          {data.self.total>0 && <div className={styles.next}>
-            <div><small>4. Studienjahr · EKP</small><h3>Selbsttestfragen</h3></div>
-            <Link className="btn-primary" href="/assessments?year=year4">Zu den Übungen</Link>
+          {data && <><ReadinessGuide data={data}/>
+          {exam==="EKP" && data.sources.practice.total>0 && <div className={styles.next}>
+            <div><small>4. Studienjahr · EKP</small><h3>{data.practice.total>0 ? data.self.total>0 ? "Übungsfragen und Selbsttest" : "Übungsfragen" : "Selbsttestfragen"}</h3></div>
+            <Link prefetch={false} className="btn-primary" href="/assessments?year=year4">Zu den Übungen</Link>
           </div>}
-          {data.practice.total>0 && <div className={styles.next}>
+          {exam!=="EKP" && data.practice.total>0 && <div className={styles.next}>
             <div><small>Übungsfragen · alle Blöcke</small><h3>{data.practice.total} Fragen{running ? "" : " · Prüftiefe wählen"}</h3></div>
             <Link className="btn-primary" prefetch={false} href={practiceHref(mix)+(running?"?resume=1":"")}>
               {running ? "Runde fortsetzen" : "Kurztraining öffnen"}
@@ -118,7 +127,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
           </div>}
           </>}
         </section>
-        {!pending && <>{!!groups.blocks.length && <section className={styles.surface}>
+        {data && <>{!!groups.blocks.length && <section className={styles.surface}>
           <h2>Readiness pro Block</h2>
           <p>Für die einzelnen Blöcke zählen nur deine Übungsfragen.</p>
           {groups.blocks.map(([block,items])=><BlockReadinessCard key={block} id={blockPoolId(block)}
@@ -129,7 +138,7 @@ export function ExamDashboard({initialTerm,initialExam}:{initialTerm?:string;ini
           {exam==="EKP" ? groups.past.map(item=><details key={item.id} className={styles.fold}>
             <summary>{item.title}</summary>
             <TrainingChoices id={item.id} sources={[item]} progress={progress} title={item.title} altfragen/>
-          </details>) : <Link className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>
+          </details>) : <Link prefetch={false} className="learn-link" href={`/altfragen?year=${term.year}&exam=${exam}`}>
             Kurztraining · {examLabel(exam)} <AtlasIcon name="chevronRight" size={16}/></Link>}
         </section>}
         {today && <details className={styles.surface}>
@@ -173,6 +182,6 @@ function ExamBreakdown({data,ekp}:{data:Data;ekp:boolean}) {
         {!!data.self.total && <Detail label="Selbsttestfragen" n={data.self.seen} d={data.self.total}/>}
       </details>
     </section>
-    <Link className="learn-link" href="/progress/journal"><AtlasIcon name="book" size={17}/> Fehlerjournal öffnen</Link>
+    <Link prefetch={false} className="learn-link" href="/progress/journal"><AtlasIcon name="book" size={17}/> Fehlerjournal öffnen</Link>
   </>;
 }

@@ -1,254 +1,129 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { Pending } from "@/components/ui/Pending";
+import { useEffect, useState } from "react";
+import { Search } from "lucide-react";
 import type { AtlasIconName } from "./AtlasIcon";
 import { DownloadCard } from "./DownloadCard";
 import { DownloadSections } from "./DownloadSections";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
+import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
 import { useUserStudyContext } from "./study/UserStudyProvider";
-import {
-  downloadBlocksForSemester,
-  DOWNLOAD_SEMESTERS,
-  loadSummaryDownloads,
-  semesterTitle,
-  SUMMARY_DOWNLOADS_CHANGED_EVENT,
-  type SemesterId,
-  type SummaryDownload
-} from "@/lib/summaryDownloads";
-import {
-  examLabel,
-  legacySemesterId,
-  normalizedBlockId,
-  selectedBlockIds,
-  semesterConfig,
-  studyProfileForLegacyId,
-  studySemesterForLegacyId,
-  type ExamId
-} from "@/lib/studyProgram";
+import { downloadBlocksForSemester, DOWNLOAD_SEMESTERS, loadAnkiDownloads, loadSummaryDownloads,
+  SUMMARY_DOWNLOADS_CHANGED_EVENT, type SummaryDownload } from "@/lib/summaryDownloads";
+import { examLabel, normalizedBlockId, semesterConfig, studyProfileForLegacyId, type ExamId } from "@/lib/studyProgram";
+import { searchWords } from "@/lib/lectureSearch";
+import { exerciseExamFilter } from "@/lib/practicePool";
+import styles from "./StudyFiles.module.css";
 
-export function DownloadLibrary() {
-  const { hydrated, contentSettings: settings } = useUserStudyContext();
-  const [downloads, setDownloads] = useState<SummaryDownload[]>([]);
-  const [query, setQuery] = useState("");
-  const [semester, setSemester] = useState<SemesterId | "">("");
-  const [blockId, setBlockId] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+export function DownloadLibrary({anki=false}:{anki?:boolean}) {
+  const term=useExerciseTerm();
+  const {hydrated,settings}=useUserStudyContext();
+  const key=JSON.stringify([anki,term.owner]);
+  const [loaded,setLoaded]=useState<{key:string;items:SummaryDownload[]}>();
+  const downloads=loaded?.key===key ? loaded.items : undefined;
+  const [error,setError]=useState(false);
+  const [retry,setRetry]=useState(0);
+  const title=anki?"Anki-Stapel":"Zusammenfassungen";
+  const reload=()=>setRetry(n=>n+1);
 
-  useEffect(() => {
-    void refresh();
+  useEffect(()=>{
+    let active=true;
+    setError(false);
+    // Guest access to public decks is independent of study or membership checks.
+    const request=anki ? loadAnkiDownloads() : loadSummaryDownloads({strict:true});
+    request.then(items=>{if(active)setLoaded({key,items})}).catch(()=>{if(active)setError(true)});
+    window.addEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT,reload);
+    return ()=>{active=false;window.removeEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT,reload)};
+  },[anki,retry,key]);
 
-    function onChange() {
-      void refresh();
-    }
-
-    window.addEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, onChange);
-    return () => window.removeEventListener(SUMMARY_DOWNLOADS_CHANGED_EVENT, onChange);
-  }, []);
-
-  useEffect(() => {
-    if (!hydrated || !settings.studyYear || !settings.semester) return;
-    const preferredSemester = legacySemesterId(settings.semester, settings.studyYear);
-    if (!preferredSemester) return;
-    setSemester(preferredSemester);
-    setBlockId((current) => current.startsWith(`${preferredSemester}-`) ? current : "");
-  }, [hydrated, settings.semester, settings.studyYear]);
-
-  async function refresh() {
-    setLoading(true);
-    setError("");
-    try {
-      setDownloads(await loadSummaryDownloads());
-    } catch (loadError) {
-      setError(loadError instanceof Error ? loadError.message : "Zusammenfassungen konnten nicht geladen werden.");
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  const studySemester = studySemesterForLegacyId(semester);
-  const studyProfile = studyProfileForLegacyId(semester);
-  const examConfig = semesterConfig(studySemester, studyProfile?.studyYear || settings.studyYear);
-  const [localExam, setLocalExam] = useState<ExamId | null>(null);
-  const selectedExam = localExam;
-  const profileSemesterId = settings.studyYear && settings.semester
-    ? legacySemesterId(settings.semester, settings.studyYear)
-    : null;
-  const localExamBlockIds = useMemo(
-    () => selectedExam && examConfig
-      ? new Set(examConfig.exams[selectedExam]?.blocks || [])
-      : null,
-    [examConfig, selectedExam]
-  );
-  const blockOptions = useMemo(() => {
-    const profileBlockIds = selectedBlockIds(settings);
-    return semester
-      ? downloadBlocksForSemester(semester).filter((block) => {
-        const profileBlockId = block.canonicalBlockId || normalizedBlockId(block.title);
-        if (localExamBlockIds && profileBlockId) return localExamBlockIds.has(profileBlockId);
-        if (!settings.studyYear || !settings.semester || semester !== profileSemesterId) return true;
-        return !!profileBlockId && profileBlockIds.includes(profileBlockId);
-      })
-      : [];
-  }, [localExamBlockIds, profileSemesterId, semester, settings]);
-  const filtered = useMemo(() => {
-    if (!semester) return [];
-
-    const needle = query.trim().toLowerCase();
-    const allowedBlockIds = new Set(blockOptions.map((block) => block.id));
-    return downloads.filter((item) => {
-      const haystack = [
-        item.title,
-        item.semester,
-        item.blockTitle,
-        item.description,
-        item.version,
-        item.fileName
-      ].join(" ").toLowerCase();
-
-      return item.semester === semester
-        && allowedBlockIds.has(item.blockId)
-        && (!needle || haystack.includes(needle))
-        && (!blockId || item.blockId === blockId);
-    });
-  }, [blockId, blockOptions, downloads, query, semester]);
-
-  useEffect(() => {
-    if (blockId && !blockOptions.some((block) => block.id === blockId)) setBlockId("");
-  }, [blockId, blockOptions]);
-
-  function setExamFilter(exam: ExamId | null) {
-    setLocalExam(exam);
-    setBlockId("");
-  }
-
-  useEffect(() => {
-    setLocalExam(null);
-  }, [semester]);
-
-  return (
-    <main id="top" className="shell library-shell summary-library-shell">
-      <header className="summary-page-head">
-        <div>
-          <h1>Zusammenfassungen</h1>
-          <p>Lernunterlagen nach Fachsemester, Prüfung und Block.</p>
-        </div>
-      </header>
-
-      <DownloadSections active="summaries" />
-      <section className="summary-control-card" aria-label="Zusammenfassungen filtern">
-        <div className="summary-control-head">
-          <div>
-            <strong>Auswahl</strong>
-            <span>{semester ? semesterTitle(semester) : "Noch kein Fachsemester gewählt"}</span>
-          </div>
-          {examConfig && (
-            <div className="study-filter-chips study-filter-chips--library" aria-label="Prüfungsfilter">
-              <button className={!selectedExam ? "is-active" : ""} onClick={() => setExamFilter(null)} type="button">
-                Alle
-              </button>
-              {examConfig.defaultExamGroup.map((exam) => (
-                <button
-                  className={selectedExam === exam ? "is-active" : ""}
-                  key={exam}
-                  onClick={() => setExamFilter(exam)}
-                  type="button"
-                >
-                  {examLabel(exam)}
-                </button>
-              ))}
-            </div>
-          )}
-        </div>
-        <div className="summary-control-grid">
-          <label className="summary-control-field">
-            <span>Fachsemester</span>
-            <AtlasDropdown
-              ariaLabel="Fachsemester auswählen"
-              value={semester}
-              onChange={(nextSemester) => {
-                setSemester(nextSemester);
-                setBlockId("");
-              }}
-              options={[
-                { value: "", label: "Bitte auswählen" },
-                ...DOWNLOAD_SEMESTERS.map((item) => ({ value: item.id, label: item.title }))
-              ]}
-            />
-          </label>
-          <label className="summary-control-field summary-control-field--wide">
-            <span>Suche</span>
-            <input
-              className="input"
-              type="search"
-              name="atlas-summary-download-search"
-              autoComplete="off"
-              autoCorrect="off"
-              autoCapitalize="none"
-              spellCheck={false}
-              inputMode="search"
-              value={query}
-              onChange={(event) => setQuery(event.target.value)}
-              placeholder="Zusammenfassung suchen"
-            />
-          </label>
-          <label className="summary-control-field">
-            <span>Block</span>
-            <AtlasDropdown
-              ariaLabel="Block auswählen"
-              value={blockId}
-              disabled={!semester}
-              onChange={setBlockId}
-              options={[
-                { value: "", label: "Alle Blöcke" },
-                ...blockOptions.map((block) => ({ value: block.id, label: block.title }))
-              ]}
-            />
-          </label>
-        </div>
-      </section>
-
-      {error && <div className="card mt-5 border-red-300 p-4 text-red-600" role="alert">{error}</div>}
-      {loading && <div className="card library-empty-card mt-5 p-5 text-[var(--muted)]" role="status">Zusammenfassungen werden geladen…</div>}
-
-      {!loading && !error && downloads.length === 0 && (
-        <p className="card library-empty-card summary-empty-card mt-5 p-5">Es sind noch keine Zusammenfassungen verfügbar.</p>
-      )}
-
-      {!loading && downloads.length > 0 && !semester && (
-        <p className="card library-empty-card summary-empty-card mt-5 p-5">Bitte wähle ein Fachsemester.</p>
-      )}
-
-      {!loading && downloads.length > 0 && semester && (
-        <section className="library-results-section mt-6" aria-labelledby="summary-results-heading">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-3xl font-black" id="summary-results-heading">{semesterTitle(semester)}</h2>
-            <span className="pill">{filtered.length} {filtered.length === 1 ? "Datei" : "Dateien"}</span>
-          </div>
-          {filtered.length > 0 ? (
-            <div className="catalog-card-grid">
-              {blockOptions.flatMap((block) => filtered
-                .filter((item) => item.blockId === block.id)
-                .sort((a, b) => b.uploadDate.localeCompare(a.uploadDate))
-                .map((item) => (
-                  <DownloadCard
-                    block={block}
-                    file={item}
-                    icon={summaryBlockIcon(block.title, block.subtitle)}
-                    key={item.id}
-                    showCopyright
-                  />
-                )))}
-            </div>
-          ) : (
-            <p className="card library-empty-card summary-empty-card p-5">Keine passenden Zusammenfassungen.</p>
-          )}
-        </section>
-      )}
-    </main>
-  );
+  return <main id="top" className={"shell "+styles.page}>
+    <h1 className="sr-only">{title}</h1>
+    <DownloadSections active={anki?"anki":"summaries"} term={term}/>
+    <Files key={[term.year,term.semester,term.owner,anki].join(":")}
+      {...{term,downloads,hydrated,settings,error,reload,title,anki}}/>
+  </main>;
 }
 
+function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
+  term:ReturnType<typeof useExerciseTerm>;downloads?:SummaryDownload[];settings:ReturnType<typeof useUserStudyContext>["settings"];
+  hydrated:boolean;error:boolean;reload:()=>void;title:string;anki:boolean;
+}) {
+  const [query,setQuery]=useState("");
+  const [blockId,setBlock]=useState("");
+  const [exam,setExam]=useState<ExamId|null>();
+  const [all,setAll]=useState(false);
+  const {semester}=term;
+  const selected=studyProfileForLegacyId(semester);
+  const config=selected&&semesterConfig(selected.semester,selected.studyYear);
+  const scope=exerciseExamFilter(semester,settings,exam);
+  const allowed=scope&&config?.exams[scope]?.blocks;
+  const blocks=semester ? downloadBlocksForSemester(semester).filter(b=>{
+    const id=b.canonicalBlockId||normalizedBlockId(b.title);
+    return !allowed|| (!!id&&allowed.includes(id));
+  }) : [];
+  const publicList=anki && (!semester || all);
+  const active=blocks.find(b=>b.id===blockId);
+  const words=searchWords(query).split(" ").filter(Boolean);
+  const matches=(downloads||[]).filter(item=>{
+    if(!publicList && (item.semester!==semester||!blocks.some(b=>b.id===item.blockId)||active&&active.id!==item.blockId))return false;
+    const text=searchWords([item.title,item.blockTitle,item.description,item.version].join(" "));
+    return words.every(word=>text.includes(word));
+  });
+  const filter=!!(query||blockId||scope);
+  const options=config?.defaultExamGroup||[];
+  function chooseExam(value:ExamId|null){setExam(value);setBlock("");}
+  return <>
+    <div className={styles.controls}>
+      <ExerciseTerm term={term} compact/>
+      <label className={styles.search}>
+        <Search aria-hidden size={20}/>
+        <input type="search" aria-label={title+" suchen"} name={anki?"atlas-anki-search":"atlas-summary-download-search"}
+          autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} inputMode="search"
+          value={query} onChange={e=>setQuery(e.target.value)} placeholder={title+" suchen"}/>
+      </label>
+      {!publicList && semester && <AtlasDropdown ariaLabel={"Block auswählen, "+(active?.title||"alle Blöcke")}
+        value={active?.id||""} onChange={setBlock}
+        options={[{value:"",label:"Alle Blöcke"},...blocks.map(b=>({value:b.id,label:b.title}))]}/>}
+    </div>
+    {anki&&semester&&<div className={styles.choices} role="group" aria-label="Stapelauswahl">
+      <button type="button" aria-pressed={!all} onClick={()=>setAll(false)}>Dieses Semester</button>
+      <button type="button" aria-pressed={all} onClick={()=>setAll(true)}>Alle Stapel</button>
+    </div>}
+    {!publicList&&options.length>1&&<div className={styles.choices} role="group" aria-label="Prüfung filtern">
+      <button type="button" aria-pressed={!scope} onClick={()=>chooseExam(null)}>Alle Prüfungen</button>
+      {options.map(id=><button key={id} type="button" aria-pressed={scope===id} onClick={()=>chooseExam(id)}>{examLabel(id)}</button>)}
+    </div>}
+    {error ? <div className={styles.status} role="alert">
+      <p>Die {title} konnten nicht geladen werden. Prüfe die Verbindung.</p>
+      <button className={styles.action} type="button" onClick={reload}>Erneut laden</button>
+    </div> : !downloads || (!hydrated && !semester && !publicList) ? <Pending shape="list" label={title+" laden"}/> :
+      !downloads.length ? <p className={styles.status} role="status">Es wurden noch keine {title} veröffentlicht.</p> :
+      !semester && !publicList ? <p role="status" className={styles.status}>
+        {term.year?"Für dieses Studienjahr sind keine Unterlagen verfügbar. ":""}Wähle oben ein Fachsemester.</p> :
+      !matches.length ? <div className={styles.status}>
+        <p role="status">{filter?"Keine passenden "+title+".":"Für dieses Semester gibt es noch keine "+title+"."}</p>
+        {filter&&<button className={styles.action} type="button" onClick={()=>{setQuery("");chooseExam(null)}}>Alle Filter löschen</button>}
+        {!filter&&!anki&&<p>Wähle oben ein anderes Semester.</p>}
+      </div> : <>
+        <p role="status" className={styles.count}>{matches.length} {matches.length===1?"Datei":"Dateien"}</p>
+        {DOWNLOAD_SEMESTERS.map(period=>{
+          const items=matches.filter(d=>d.semester===period.id);
+          if(!items.length)return null;
+          return <section key={period.id} aria-label={period.title}>
+            {publicList&&<h2 className={styles.count}>{period.title}</h2>}
+            <div className="catalog-card-grid">
+              {downloadBlocksForSemester(period.id).flatMap(block=>items.filter(f=>f.blockId===block.id)
+                .sort((a,b)=>b.uploadDate.localeCompare(a.uploadDate))
+                .map(file=><DownloadCard key={file.id} file={file} block={block} showCopyright={!anki}
+                  icon={anki?"layers":summaryBlockIcon(block.title,block.subtitle)}/>))}
+            </div>
+          </section>;
+        })}
+        {anki&&<details><summary>Anki-Stapel importieren</summary><p>Öffne die geladene APKG-Datei mit Anki und bestätige dort den Import.</p></details>}
+      </>}
+  </>;
+}
 function summaryBlockIcon(title: string, subtitle?: string): AtlasIconName {
   const normalized = normalizeText(`${title} ${subtitle || ""}`);
   const number = title.match(/\d+/)?.[0] || "";

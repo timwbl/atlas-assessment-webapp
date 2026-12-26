@@ -1,3 +1,5 @@
+import { pdfFigures, type Figures } from "./assessmentPdfFigures";
+import { learningDescription, sourceDetails, printableExplanation } from "./learningSources";
 import fs from "fs";
 import path from "path";
 import PDFDocument from "pdfkit/js/pdfkit.standalone";
@@ -15,6 +17,7 @@ import type {
 
 type ExportPdfKind = "questions" | "solutions";
 type PdfKind = ExportPdfKind | "review";
+const preparedFigures = new WeakMap<PDFKit.PDFDocument, Figures>();
 type FontFace = "regular" | "bold";
 
 const colors = {
@@ -48,6 +51,7 @@ const fonts: Record<FontFace, string> = {
 };
 
 export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPdfKind): Promise<Buffer> {
+  const figures = await pdfFigures(assessment.questions);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
@@ -56,8 +60,8 @@ export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPd
       autoFirstPage: true,
       info: {
         Title: kind === "questions" ? assessment.title : `Lösungen - ${assessment.title}`,
-        Author: "ATLAS Assessment",
-        Subject: "ATLAS Assessment PDF"
+        Author: "ATLAS",
+        Subject: kind === "questions" ? "Fragen" : "Lösungen"
       }
     });
     const chunks: Buffer[] = [];
@@ -66,6 +70,7 @@ export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPd
     doc.on("error", reject);
     doc.on("end", () => resolve(Buffer.concat(chunks)));
 
+    preparedFigures.set(doc, figures);
     registerFonts(doc);
     doc.y = page.contentTop;
 
@@ -84,6 +89,7 @@ export async function renderAssessmentReviewPdf(
   assessment: Assessment,
   attempt: QuizAttempt
 ): Promise<Buffer> {
+  const figures = await pdfFigures(assessment.questions);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
@@ -91,9 +97,9 @@ export async function renderAssessmentReviewPdf(
       bufferPages: true,
       autoFirstPage: true,
       info: {
-        Title: `ATLAS Assessment Review - ${assessment.title}`,
-        Author: "ATLAS Assessment",
-        Subject: "Abgeschlossenes Assessment mit Antworten und Lernanalyse"
+        Title: `ATLAS · Auswertung - ${assessment.title}`,
+        Author: "ATLAS",
+        Subject: "Abgeschlossene Runde mit Antworten und Lernanalyse"
       }
     });
     const chunks: Buffer[] = [];
@@ -102,6 +108,7 @@ export async function renderAssessmentReviewPdf(
     doc.on("error", reject);
     doc.on("end", () => resolve(Buffer.concat(chunks)));
 
+    preparedFigures.set(doc, figures);
     registerFonts(doc);
     doc.y = page.contentTop;
 
@@ -114,7 +121,7 @@ export async function renderAssessmentReviewPdf(
 }
 
 function renderQuestionDocument(doc: PDFKit.PDFDocument, assessment: Assessment): void {
-  drawCoverTitle(doc, assessment, assessment.title);
+  drawCoverTitle(doc, assessment, assessment.title, true);
 
   assessment.questions.forEach((question, index) => {
     const height = estimateQuestionBlockHeight(doc, question, "questions");
@@ -162,7 +169,7 @@ function drawReviewCover(
   rows: QuizResultRow[]
 ): void {
   setFont(doc, "bold", 8.8);
-  doc.fillColor(colors.accent).text("ATLAS ASSESSMENT REVIEW", page.marginX, doc.y, {
+  doc.fillColor(colors.accent).text("AUSWERTUNG", page.marginX, doc.y, {
     width: contentWidth()
   });
   doc.y += 9;
@@ -189,9 +196,10 @@ function drawReviewCover(
   doc.y += 17;
   drawReviewScoreBox(doc, rows);
 
-  if (assessment.sourceSummary?.trim()) {
+  const source = [learningDescription(assessment), ...sourceDetails(assessment)].filter(Boolean).join("\n");
+  if (source) {
     doc.y += 13;
-    drawInfoBox(doc, assessment.sourceSummary);
+    drawInfoBox(doc, source);
   }
 
   doc.y += 18;
@@ -208,7 +216,7 @@ function drawReviewScoreBox(doc: PDFKit.PDFDocument, rows: QuizResultRow[]): voi
   const points = rows.reduce((sum, row) => sum + row.points, 0);
   const maxPoints = rows.reduce((sum, row) => sum + row.maxPoints, 0);
   const labels = [
-    ["Score", `${score} %`],
+    ["Ergebnis", `${score} %`],
     ["Punkte", `${formatPoints(points)} / ${formatPoints(maxPoints)}`],
     ["Richtig", String(correct)],
     ["Teilrichtig", String(partial)],
@@ -275,6 +283,7 @@ function drawReviewQuestionBlock(
     lineGap: 3
   });
   doc.y += 11;
+  drawFigures(doc, row.question, false);
 
   row.question.options.forEach((option, optionIndex) => {
     const optionId = stableOptionId(option);
@@ -300,9 +309,9 @@ function drawReviewQuestionBlock(
   const objective = assessment.learningObjectives.find(
     (item) => item.id === row.question.learningObjectiveId
   )?.text;
-  if (row.question.explanation?.trim() || row.question.trap?.trim() || objective) {
+  if (printableExplanation(row.question) || row.question.trap?.trim() || objective) {
     doc.y += 5;
-    drawReviewExplanation(doc, row.question.explanation, row.question.trap, objective);
+    drawReviewExplanation(doc, printableExplanation(row.question), row.question.trap, objective);
   }
 
   doc.y += 16;
@@ -420,7 +429,8 @@ function drawReviewConclusion(
   doc.y += 16;
 
   analysis.weaknesses.slice(0, 5).forEach((weakness) => {
-    const value = `${priorityLabel(weakness.priority)}: ${weakness.topic}\n${weakness.reason}\nEmpfehlung: ${weakness.recommendedAction}`;
+    const numbers = weakness.relatedQuestions;
+    const value = `${weakness.topic} · ${weakness.reason}\n${numbers.length === 1 ? "Frage" : "Fragen"} ${numbers.join(", ")}`;
     setFont(doc, "regular", 9);
     const height = doc.heightOfString(cleanText(value), {
       width: contentWidth() - 22,
@@ -478,7 +488,7 @@ function drawReviewConclusion(
     });
   }
 
-  if (analysis.nextStudySteps.length) {
+  if (!analysis.weaknesses.length && analysis.nextStudySteps.length) {
     ensurePageSpace(doc, 60);
     doc.y += 5;
     setFont(doc, "bold", 11);
@@ -500,7 +510,7 @@ function drawReviewConclusion(
   }
 }
 
-function drawCoverTitle(doc: PDFKit.PDFDocument, assessment: Assessment, title: string): void {
+function drawCoverTitle(doc: PDFKit.PDFDocument, assessment: Assessment, title: string, questionsOnly=false): void {
   setFont(doc, "bold", 21);
   doc
     .fillColor(colors.text)
@@ -523,9 +533,12 @@ function drawCoverTitle(doc: PDFKit.PDFDocument, assessment: Assessment, title: 
       lineGap: 2
     });
 
-  if (assessment.sourceSummary?.trim()) {
+  // An editorial scope note may include worked examples or solution hints.
+  const source = questionsOnly ? assessment.sourceCitation :
+    [learningDescription(assessment), ...sourceDetails(assessment)].filter(Boolean).join("\n");
+  if (source) {
     doc.y += 14;
-    drawInfoBox(doc, assessment.sourceSummary);
+    drawInfoBox(doc, source);
   }
 
   doc.y += 18;
@@ -565,6 +578,7 @@ function drawQuestionBlock(
   kind: PdfKind
 ): void {
   drawQuestionIntro(doc, question, index);
+  drawFigures(doc, question, kind==="questions");
 
   if (kind === "questions") {
     question.options.forEach((option, optionIndex) => {
@@ -577,6 +591,28 @@ function drawQuestionBlock(
   doc.y += 18;
   drawRule(doc, colors.line, 0.7);
   doc.y += 18;
+}
+
+function drawFigures(doc: PDFKit.PDFDocument, question: AssessmentQuestion, questionsOnly: boolean) {
+  for (const image of question.images ?? []) {
+    const figure = preparedFigures.get(doc)?.get(image.src);
+    const description = !figure ? "Abbildung nur in ATLAS verfügbar. " + image.alt :
+      questionsOnly ? "" : image.caption || "";
+    const text = cleanText(description);
+    setFont(doc, "regular", 8.5);
+    const caption = text ? doc.heightOfString(text, { width: contentWidth(), lineGap: 2 }) + 7 : 0;
+    ensurePageSpace(doc, (figure?.height || 0) + caption + 18);
+    if (figure) {
+      const top = doc.y;
+      doc.image(figure.bytes, page.marginX + (contentWidth() - figure.width) / 2, top,
+        { width: figure.width, height: figure.height });
+      doc.y = top + figure.height + 7;
+    }
+    if (text) {
+      doc.fillColor(colors.muted).text(text, page.marginX, doc.y, { width: contentWidth(), lineGap: 2 });
+    }
+    doc.y += 10;
+  }
 }
 
 function drawQuestionIntro(doc: PDFKit.PDFDocument, question: AssessmentQuestion, index: number): void {
@@ -621,8 +657,8 @@ function drawSolutionContent(doc: PDFKit.PDFDocument, question: AssessmentQuesti
     });
   }
 
-  if (question.explanation?.trim()) {
-    const explanation = cleanText(question.explanation);
+  if (printableExplanation(question)) {
+    const explanation = cleanText(printableExplanation(question));
     setFont(doc, "regular", 9.5);
     const height = doc.heightOfString(explanation, { width: contentWidth(), lineGap: 2 });
     ensurePageSpace(doc, height + 10);
@@ -673,7 +709,7 @@ function drawOption(doc: PDFKit.PDFDocument, label: string, value: string, empha
 function renderPageChrome(doc: PDFKit.PDFDocument, assessment: Assessment, kind: PdfKind): void {
   const range = doc.bufferedPageRange();
   const totalPages = range.count;
-  const productLabel = kind === "review" ? "ATLAS Assessment Review" : "ATLAS Assessment";
+  const productLabel = "ATLAS";
   const metaLabel = truncateText(
     [productLabel, formatBlockLabel(assessment.block), assessment.lectureCode].filter(Boolean).join(" · "),
     68
@@ -681,7 +717,7 @@ function renderPageChrome(doc: PDFKit.PDFDocument, assessment: Assessment, kind:
   const headerRight = truncateText(
     [
       assessment.lectureCode,
-      kind === "solutions" ? "Lösungen" : kind === "review" ? "Review" : assessment.title
+      kind === "solutions" ? "Lösungen" : kind === "review" ? "Auswertung" : assessment.title
     ].filter(Boolean).join(" · "),
     62
   );
@@ -726,7 +762,7 @@ function ensurePageSpace(doc: PDFKit.PDFDocument, needed: number): void {
 }
 
 function addContentPage(doc: PDFKit.PDFDocument): void {
-  doc.addPage({ margins: { top: 0, right: 0, bottom: 0, left: 0 } });
+  doc.addPage({ size: "A4", margins: { top: 0, right: 0, bottom: 0, left: 0 } });
   doc.y = page.contentTop;
 }
 
@@ -744,9 +780,9 @@ function estimateQuestionBlockHeight(doc: PDFKit.PDFDocument, question: Assessme
     ), 0);
   }
 
-  if (kind === "solutions" && question.explanation?.trim()) {
+  if (kind === "solutions" && printableExplanation(question)) {
     setFont(doc, "regular", 9.5);
-    height += doc.heightOfString(cleanText(question.explanation), { width: contentWidth(), lineGap: 2 }) + 15;
+    height += doc.heightOfString(cleanText(printableExplanation(question)), { width: contentWidth(), lineGap: 2 }) + 15;
   }
 
   return height + 38;
@@ -764,9 +800,9 @@ function estimateReviewQuestionHeight(doc: PDFKit.PDFDocument, row: QuizResultRo
       : `Dein Entscheid: ${typeof selected === "boolean" ? decisionLabel(selected) : "offen"} · Lösung: ${decisionLabel(option.correct)}`;
     height += reviewOptionHeight(doc, option.text, marker);
   });
-  if (row.question.explanation?.trim()) {
+  if (printableExplanation(row.question)) {
     setFont(doc, "regular", 8.9);
-    height += doc.heightOfString(cleanText(row.question.explanation), {
+    height += doc.heightOfString(cleanText(printableExplanation(row.question)), {
       width: contentWidth() - 22,
       lineGap: 2
     }) + 28;
@@ -776,7 +812,10 @@ function estimateReviewQuestionHeight(doc: PDFKit.PDFDocument, row: QuizResultRo
 
 function introHeight(doc: PDFKit.PDFDocument, question: AssessmentQuestion): number {
   setFont(doc, "bold", 11.6);
-  return 30 + doc.heightOfString(cleanText(question.stem), { width: contentWidth(), lineGap: 3 });
+  const title = doc.heightOfString(cleanText(question.stem), { width: contentWidth(), lineGap: 3 });
+  const first = question.images?.[0];
+  const figure = first && preparedFigures.get(doc)?.get(first.src);
+  return 30 + title + (figure ? figure.height + 42 : 0);
 }
 
 function firstOptionsHeight(doc: PDFKit.PDFDocument, question: AssessmentQuestion, count: number): number {
@@ -955,12 +994,6 @@ function reviewStatus(row: QuizResultRow): { label: string; color: string } {
     color: colors.warning
   };
   return { label: "Falsch", color: colors.danger };
-}
-
-function priorityLabel(priority: "high" | "medium" | "low"): string {
-  if (priority === "high") return "Hohe Priorität";
-  if (priority === "medium") return "Mittlere Priorität";
-  return "Niedrige Priorität";
 }
 
 function formatPoints(value: number): string {

@@ -2,9 +2,13 @@
 
 import { RoundReadiness } from "./RoundReadiness";
 import type { ReadinessImpact } from "@/lib/readinessImpact";
+import { reportTarget } from "@/lib/roundContent";
 import { ReportQuestion } from "./QuestionReports";
 import { AtlasIcon } from "./AtlasIcon";
 import { isMixedRound, practiceScope, practiceHref } from "@/lib/practicePool";
+import { questionsAction } from "@/lib/assessmentAnalysis";
+import { getStoredSession } from "@/lib/supabaseClient";
+import { returnToLibrary } from "@/lib/learningLocation";
 import { exerciseLibraryHref } from "@/lib/librarySelection";
 import { examPool, examSelection } from "@/lib/altfragenCatalog";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
@@ -38,6 +42,7 @@ type Props = {
   rows: QuizResultRow[];
   attempt: QuizAttempt;
   onRepeatWrong: () => void;
+  onRepeatUnsure: (ids:ReadonlySet<string>)=>void;
   daily?: boolean;
   practiceSummary?: React.ReactNode;
   onRestart: () => void;
@@ -45,11 +50,11 @@ type Props = {
 
 const statusNames = { incorrect: "Falsch", partial: "Teilrichtig", open: "Offen", correct: "Richtig" };
 type ReviewStatus = keyof typeof statusNames;
-type ReviewFilter = ReviewStatus | "all" | "practice";
+type ReviewFilter = ReviewStatus | "all" | "practice" | "unsure" | "topic";
 const states = Object.keys(statusNames) as ReviewStatus[];
 const pageSize = 20;
 
-export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRestart }: Props) {
+export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, syncIndicator, history, random, assessment, animateArrival, rows, attempt, onRepeatWrong, onRepeatUnsure, onRestart }: Props) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLHeadingElement>(null);
   useLayoutEffect(() => {
@@ -68,8 +73,13 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
   const practiceCount = entries.length - counts.correct;
   const [filter, setFilter] = useState<ReviewFilter>(practiceCount && counts.correct ? "practice" : "all");
   const [page, setPage] = useState(0);
-  const filtered = entries.filter(({ status }) => filter === "all"
-    || (filter === "practice" ? status !== "correct" : filter === status));
+  const unsure=useMemo(()=>new Set((attempt.questionResults||[]).filter(r=>r.confidence==="unsure"||r.confidence==="guess")
+    .map(r=>r.questionId)),[attempt]);
+  const [topic,setTopic]=useState<{label:string;numbers:number[]}>();
+  const filtered = entries.filter(({status,number,row}) => filter === "all"
+    || (filter === "practice" ? status !== "correct" :
+        filter==="topic" ? topic?.numbers.includes(number) :
+        filter==="unsure" ? unsure.has(row.question.id) : filter === status));
   const totalPages = Math.ceil(filtered.length / pageSize);
   const points = attempt.points ?? rows.reduce((sum, row) => sum + row.points, 0);
   const maxPoints = attempt.maxPoints ?? rows.length;
@@ -81,6 +91,14 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
   function selectFilter(value: ReviewFilter) {
     setFilter(value);
     setPage(0);
+  }
+  function showTopic(label:string,numbers:number[]){
+    setTopic({label,numbers});
+    selectFilter("topic");
+    requestAnimationFrame(()=>{
+      listRef.current?.focus({preventScroll:true});
+      listRef.current?.scrollIntoView({block:"start",behavior:"instant"});
+    });
   }
   function changePage(next: number) {
     setPage(next);
@@ -124,10 +142,12 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
               {practiceCount} {practiceCount === 1 ? "Frage" : "Fragen"} wiederholen
             </button>
           )}
-          {daily ? <Link className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
+          {!daily && unsure.size>0 && <button className={practiceCount?"btn-secondary":"btn-primary"} type="button"
+            onClick={()=>onRepeatUnsure(unsure)}>{unsure.size} {unsure.size===1?"unsichere Frage":"unsichere Fragen"} üben</button>}
+          {daily ? <Link prefetch={false} className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount||unsure.size ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
             {practice ? "Neue Runde" : random ? "Neue Zufallsrunde" : "Erneut starten"}
           </button>}
-          <Link className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : exerciseLibraryHref(assessment)}>
+          <Link prefetch={false} className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : returnToLibrary(getStoredSession()?.user.id||"",assessment.id,exerciseLibraryHref(assessment))}>
             {practice ? "Zur Readiness" : altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
           </Link>
         </div>
@@ -148,15 +168,17 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
           <div className="result-insights">
             {analysis.weaknesses.map((item) => (
               <div key={item.topic}>
-                <strong>{item.topic}</strong>
-                <p>{item.reason} {item.recommendedAction}</p>
+                <strong>{item.topic} · {item.reason}</strong>
+                <button type="button" className="learn-link" onClick={()=>showTopic(item.topic,item.relatedQuestions)}
+                  aria-label={item.topic+" · "+item.recommendedAction}>{item.recommendedAction}</button>
               </div>
             ))}
             {analysis.errorPatterns.map((pattern) => (
               <div key={pattern.pattern}>
                 <strong>{pattern.pattern}</strong>
                 <p>{pattern.correctionStrategy}</p>
-                <small>Fragen {pattern.exampleQuestionNumbers.join(", ")}</small>
+                <button type="button" className="learn-link" onClick={()=>showTopic(pattern.pattern,pattern.exampleQuestionNumbers)}>
+                  {questionsAction(pattern.exampleQuestionNumbers)}</button>
               </div>
             ))}
           </div>
@@ -165,7 +187,7 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
 
       <section className="mt-6" aria-labelledby="review-questions">
         <div className="result-list-heading">
-          <h2 className="text-2xl font-black" id="review-questions" ref={listRef} tabIndex={-1}>Fragen und Lösungen</h2>
+          <h2 className="text-2xl font-black" id="review-questions" ref={listRef} tabIndex={-1}>{filter==="topic"?topic?.label:"Fragen und Lösungen"}</h2>
           <span role="status">{page * pageSize + 1}–{Math.min(filtered.length, (page + 1) * pageSize)} von {filtered.length}</span>
         </div>
         <div className="result-filters" role="group" aria-label="Fragen nach Ergebnis filtern">
@@ -175,6 +197,8 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
               Zum Üben {practiceCount}
             </button>
           )}
+          {unsure.size>0 && <button type="button" aria-pressed={filter==="unsure"} onClick={()=>selectFilter("unsure")}>
+            Unsicher oder geraten {unsure.size}</button>}
           {states.filter((status) => counts[status] > 0 && counts[status] < entries.length).map((status) => (
             <button key={status} type="button" aria-pressed={filter === status} onClick={() => selectFilter(status)}>
               {statusNames[status]} {counts[status]}
@@ -232,8 +256,7 @@ function ReviewQuestion({ visits, assessment, number, row, status }: {
               ? <KPrimReviewOption answer={row.answer} key={optionKey(option)} option={option} />
               : <TypeAReviewOption answer={row.answer} key={optionKey(option)} option={option} />)}
           </div>
-          <div className="px-5"><ReportQuestion sourceVersion={question.sourceVersion||assessment.contentVersion} options={question.options} assessmentId={isMixedRound(assessment.id) ? question.sourceAssessmentId! : assessment.id}
-            questionId={isMixedRound(assessment.id) ? question.sourceQuestionId! : question.id} /></div>
+          <div className="px-5"><ReportQuestion {...reportTarget(assessment, question, isMixedRound(assessment.id))} /></div>
           <EkpHistory question={question} visits={visits} />
           <QuestionExplanationPanel answer={row.answer}
             objective={assessment.learningObjectives.find((item) => item.id === question.learningObjectiveId)?.text}

@@ -25,7 +25,7 @@ export function useBrandMember(enabled: boolean) {
       // Clear the previous account's appearance while the new status is pending.
       if (id !== owner) setMember(undefined);
       owner = id;
-      const status = await syncMemberSession().catch(() => null);
+      const status = !id && window.location.pathname==="/downloads/anki" ? null : await syncMemberSession().catch(() => null);
       if (active && current === generation && id === getStoredSession()?.user.id) setMember(status);
     }
     function onStorage() {
@@ -54,7 +54,7 @@ export function AtlasBrand({ inline = false, variant }: { inline?: boolean; vari
   const brand = variant ?? brandVariant(ownMember, false);
   const name = brand === "plus" ? "ATLAS+" : brand === "circle" ? "ATLAS Close-Circle" : "ATLAS";
   return (
-    <Link
+    <Link prefetch={false}
       aria-label={`${name} Startseite`}
       className={`atlas-brand${inline ? " atlas-brand--inline" : ""}`}
       href="/"

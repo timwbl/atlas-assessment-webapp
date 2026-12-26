@@ -2,9 +2,15 @@
    independent of display density. No video download or autoplay permission. */
 .screen {
   --reveal: var(--atlas-ease-out);
-  /* Hold every complete mark for 420ms, regardless of its stroke count. */
-  --drawn: 1860ms;
-  --exit: calc(var(--drawn) + 420ms);
+  /* Clear the mark completely before revealing the first live frame. */
+  --mark-exit: 1460ms;
+  --page-entry: 1640ms;
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  z-index: 2000;
   position: fixed;
   inset: 0;
   width: 100%;
@@ -17,23 +23,44 @@
   overflow: hidden;
   color: var(--atlas-text);
   background: var(--atlas-bg);
-  overscroll-behavior: contain;
-  touch-action: manipulation;
   user-select: none;
 }
-.screen[data-variant="plus"], .screen[data-variant="heart"], .screen[data-variant="circle"], .screen[data-variant="admin"] { --drawn: 2500ms; }
-.screen[open] { display: grid; place-items: center; }
-.screen::backdrop { background: transparent; }
-:global(html):has(.screen[open]) { overflow: hidden; }
+.screen * {
+  pointer-events: none;
+}
+/* The same opaque surface covers account lookup and playback. Only the
+   final 160 ms can expose the page, even on a slow account response. */
 @supports (animation-timing-function: linear(0, 1)) {
   .screen {
     /* Smoothstep 6t⁵ − 15t⁴ + 10t³, sampled from the motion master. */
-    --reveal: linear(0,.001158,.00856,.026612,.05792,.103516,.16308,.235169,.31744,.406873,.5,.593127,.68256,.764831,.83692,.896484,.94208,.973388,.99144,.998842,1);
+    --reveal: linear(
+      0,
+      0.001158,
+      0.00856,
+      0.026612,
+      0.05792,
+      0.103516,
+      0.16308,
+      0.235169,
+      0.31744,
+      0.406873,
+      0.5,
+      0.593127,
+      0.68256,
+      0.764831,
+      0.83692,
+      0.896484,
+      0.94208,
+      0.973388,
+      0.99144,
+      0.998842,
+      1
+    );
   }
 }
 
-.screen[open][data-ready="true"] {
-  animation: dissolve 360ms var(--reveal) calc(var(--exit) + 440ms) both;
+.screen[data-ready="true"] {
+  animation: dissolve 160ms var(--reveal) var(--page-entry) both;
 }
 
 .stage {
@@ -41,62 +68,88 @@
   container-type: inline-size;
   width: min(53.464vw, 130vh);
   aspect-ratio: 2053 / 560;
-  animation: dissolve 360ms var(--reveal) var(--exit) both;
+  animation: dissolve 180ms var(--reveal) var(--mark-exit) both;
 }
 .stage[data-decorated="false"] {
   width: min(46.38vw, 112.77vh);
   aspect-ratio: 1781 / 560;
 }
 @media (max-aspect-ratio: 5/4) {
-  .stage { width: 80vw; }
-  .stage[data-decorated="false"] { width: 69.4vw; }
+  .stage {
+    width: 80vw;
+  }
+  .stage[data-decorated="false"] {
+    width: 69.4vw;
+  }
 }
 
 @media (max-width: 760px) and (orientation: portrait) {
-  .stage { transform: translateY(clamp(-56px, -6dvh, -28px)); }
+  .stage {
+    transform: translateY(clamp(-56px, -6dvh, -28px));
+  }
 }
 
-.symbol, .letters, .plus, .plus span {
+.symbol,
+.letters,
+.plus,
+.plus span {
   position: absolute;
   inset-block: 0;
   margin-block: auto;
 }
-.symbol img, .letters, .plus span {
+.symbol img,
+.letters,
+.plus span {
   mask-size: 300% 100%;
   mask-repeat: no-repeat;
   animation: reveal var(--duration) var(--reveal) var(--delay) both;
 }
 .symbol {
-  --duration: 960ms;
-  --delay: 40ms;
+  --duration: 460ms;
+  --delay: 0ms;
   --start: 82.83%;
   left: 0;
   height: 100%;
   aspect-ratio: 1;
 }
 /* Wipe only the tile so the hat can sit above the top left corner. */
-.symbol > span, .symbol img { width: 100%; height: 100%; display: block; }
-.symbol img { mask-image: linear-gradient(76deg, black 49.01%, transparent 50.99%); }
+.symbol > span,
+.symbol img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.symbol img {
+  mask-image: linear-gradient(76deg, black 49.01%, transparent 50.99%);
+}
 @media (prefers-reduced-motion: no-preference) {
   .symbol [data-christmas]::after {
     transform-origin: 54% 65%;
-    animation: settle-cap 420ms var(--atlas-ease-out) 495ms backwards;
+    animation: settle-cap 230ms var(--atlas-ease-out) 210ms backwards;
   }
 }
 @keyframes settle-cap {
-  from { opacity: 0; transform: translateY(-12%) rotate(-7deg); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(-12%) rotate(-7deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 .letters {
-  --duration: 1240ms;
-  --delay: 620ms;
+  --duration: 600ms;
+  --delay: 240ms;
   --start: 76.66%;
   mask-image: linear-gradient(76deg, black 49.817%, transparent 50.183%);
   left: 34.34%;
   height: 42.68%;
   aspect-ratio: 1076 / 239;
 }
-.stage[data-decorated="false"] .letters { left: 39.58%; }
+.stage[data-decorated="false"] .letters {
+  left: 39.58%;
+}
 .letters span {
   display: block;
   width: 100%;
@@ -110,8 +163,8 @@
   aspect-ratio: 1;
 }
 .plus span {
-  --duration: 600ms;
-  --delay: 1620ms;
+  --duration: 280ms;
+  --delay: 670ms;
   --start: 75.534%;
   left: 0;
   width: 100%;
@@ -121,8 +174,8 @@
   mask-image: linear-gradient(90deg, black 49.644%, transparent 50.356%);
 }
 .plus span + span {
-  --duration: 640ms;
-  --delay: 1860ms;
+  --duration: 310ms;
+  --delay: 780ms;
   transform: rotate(90deg);
 }
 
@@ -131,38 +184,50 @@
   top: 78%;
   left: 34.34%;
   color: #a87913;
-  letter-spacing: .06em;
+  letter-spacing: 0.06em;
   font: 800 5.15cqw/1.2 var(--atlas-font-ui);
-  animation: appear 640ms var(--reveal) 1860ms both;
+  animation: appear 310ms var(--reveal) 780ms both;
 }
 @media (prefers-color-scheme: dark) {
-  .caption { color: #efc76d; }
+  .caption {
+    color: #efc76d;
+  }
 }
-.waiting, .shimmer { position: absolute; inset: 0; overflow: hidden; }
-.waiting { animation: appear var(--atlas-motion-medium) 450ms backwards; }
-.shimmer { animation: appear 320ms var(--reveal) calc(var(--exit) + 80ms) both; }
-/* Over the plain launch background, the default exercise tint is nearly
-   identical to the page. Keep its sweep and raise the base contrast here. */
-.shimmer :global(.atlas-page-loading) span {
-  background: color-mix(in srgb, var(--atlas-text) 7%, var(--atlas-bg));
-}
-.shimmer :global(.atlas-page-loading) span::after {
-  animation-delay: calc(var(--exit) + 150ms);
-  animation-duration: 760ms;
-  animation-iteration-count: 1;
+/* Reuse the account marks and the original SVG paths for the reveal. */
+.stage [data-sign] path {
+  animation-duration: 420ms;
+  animation-delay: 670ms;
 }
 
 @keyframes reveal {
-  from { mask-position: var(--start) 50%; }
-  to { mask-position: calc(100% - var(--start)) 50%; }
+  from {
+    mask-position: var(--start) 50%;
+  }
+  to {
+    mask-position: calc(100% - var(--start)) 50%;
+  }
 }
-@keyframes dissolve { from { opacity: 1; } to { opacity: 0; } }
-@keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dissolve {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .screen[open][data-ready="true"] { animation: dissolve var(--atlas-motion-fast) both; }
-  .stage, .symbol img, .letters, .plus span, .shimmer { animation: none; }
-  .shimmer { display: none; }
+  .screen {
+    display: none;
+  }
 }
 
 /* The admin caption spans the wordmark, leaving the icon and word centred together. */
@@ -171,26 +236,36 @@
   right: 0;
   display: flex;
   align-items: center;
-  gap: .7em;
+  gap: 0.7em;
   color: #dc353f;
   font-size: 5.94cqw;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   animation: none;
 }
 .admin svg {
   flex: 1;
   min-width: 0;
-  opacity: .8;
+  opacity: 0.8;
 }
 @media (prefers-color-scheme: dark) {
-  .caption.admin { color: #ff737a; }
+  .caption.admin {
+    color: #ff737a;
+  }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .caption.admin { animation: appear 360ms var(--reveal) 1620ms both; }
+  .caption.admin {
+    animation: appear 280ms var(--reveal) 670ms both;
+  }
   /* Constant horizontal speed keeps the single beat even through the steep segments. */
-  .admin svg { animation: draw-pulse 640ms linear 1860ms both; }
+  .admin svg {
+    animation: draw-pulse 310ms linear 780ms both;
+  }
 }
 @keyframes draw-pulse {
-  from { clip-path: inset(0 100% 0 0); }
-  to { clip-path: inset(0); }
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
 }

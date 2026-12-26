@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState, type ReactNode } from "react";
 import { ChevronLeft, ChevronRight, RotateCw } from "lucide-react";
 import { AdminAccessError, readActivity } from "@/lib/adminInsights";
@@ -49,7 +50,7 @@ export function useReport<K extends keyof Views>(view:K, params:Parameters, inte
 export function ReadState({ state, children, title="Auswertung" }: {
   state:{data?:Report;error?:string;refresh:()=>void}; children:ReactNode; title?:string;
 }) {
-  if (!state.data && !state.error) return <div className={s.empty} role="status">{title} wird geladen …</div>;
+  if (!state.data && !state.error) return <Pending shape="list" label={title+" laden"}/>;
   if (state.data && !state.data.coverage) return <div className={s.empty} role="status">
     <strong>Die Aktivitätsmessung ist ausgeschaltet.</strong><p>Es liegen keine Messwerte vor. Die Nutzerverwaltung bleibt verfügbar.</p>
   </div>;

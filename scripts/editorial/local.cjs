@@ -40,6 +40,8 @@ async function start() {
     if (req.headers.origin && req.headers.origin !== origin) return done({}, 403);
     if (req.method === "OPTIONS") return done({});
     let body = "";
+    // Large imports can split a multi-byte character across network chunks.
+    req.setEncoding("utf8");
     for await (const chunk of req) body += chunk;
     const token = req.headers.authorization?.slice(7),
       person = user[token],
@@ -142,12 +144,16 @@ async function start() {
         const table = p.split("/").pop();
         const result = await state.db.query("select *,updated_at::text as updated_at from public." + table);
         return done(
-          result.rows.filter(
-            (x) =>
-              table !== "summary_downloads" ||
-              !url.searchParams.has("file_name") ||
-              x.file_name.endsWith(".apkg"),
-          ),
+          result.rows.filter((x) => {
+            if (table !== "summary_downloads") return true;
+            const name=url.searchParams.get("file_name"), block=url.searchParams.get("block_id");
+            const deck=/\.apkg$/i.test(x.file_name);
+            if (name==="ilike.*.apkg" && !deck) return false;
+            if (name==="not.ilike.*.apkg" && deck) return false;
+            if (block==="not.like.altfragen-*" && x.block_id.startsWith("altfragen-")) return false;
+            if (block==="like.*altfragen-*" && !x.block_id.includes("altfragen-")) return false;
+            return true;
+          }),
         );
       }
       if (p === "/rest/v1/altfragen_access_requests")

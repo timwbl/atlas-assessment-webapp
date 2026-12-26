@@ -136,6 +136,13 @@ async function selfTestRequests() {
    global.fetch=async()=>Response.json({},{status:503});
    await assert.rejects(api.loadEkpSelfTestSummary());
    await assert.rejects(api.loadStudyAssessment(id));
+   for (const invalid of [null, {...index,id:"other"}, {...index,block:"Altfragen"}, {...index,questionIds:[]}]) {
+     global.fetch=async()=>Response.json({assessment:invalid});
+     await assert.rejects(api.loadEkpSelfTestSummary(),/unvollständig/);
+     assert.equal(api.previewEkpSelfTestSummary(),undefined);
+   }
+   global.fetch=async()=>Response.json({},{status:404});
+   assert.equal(await api.loadEkpSelfTestSummary(),null);
    global.fetch=async()=>Response.json({assessment:self});
    assert.equal((await api.loadStudyAssessment(id)).id,id);
    login(null);
@@ -169,7 +176,11 @@ async function main(){
   cache.readCachedAssessmentSummaries=async()=>[];
   global.fetch=async()=>({ok:true,json:async()=>({assessments:[{assessment:{id:'broken'}}]})});
   const retry=client();
-  await assert.rejects(retry.loadAssessmentSummaries(),/keine gültigen Übersichten/);
+  await assert.rejects(retry.loadAssessmentSummaries(),/unvollständig/);
+  for (const invalid of [summary, {assessment:null}, {assessment:{...summary.assessment,id:"abc",questionIds:[]}}]) {
+    global.fetch=async()=>Response.json({assessments:[summary,invalid]});
+    await assert.rejects(retry.loadAssessmentSummaries(),/unvollständig/);
+  }
   global.fetch=async()=>({ok:true,json:async()=>({assessments:[summary]})});
   assert.deepEqual(await retry.loadAssessmentSummaries(),[summary]);
   await selfTestRequests();

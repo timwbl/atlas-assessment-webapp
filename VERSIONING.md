@@ -1,6 +1,12 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `7.0.0`
+Aktuelle sichtbare WebApp-Version: `6.3.0`
+
+6.3.0 ergänzt im 4. Studienjahr den öffentlichen EKP-Übungskatalog mit eigenen Lernverläufen und übernimmt private Nachweise beim Import neuer Übungen.
+
+6.2.0 baut auf der UX-Fassung 6.0.0 auf. Das Update beschleunigt den Prüfungsfortschritt, den Katalog und den Start einer Runde. Die Berechnung der Readiness bleibt gleich.
+
+Die UX-Fassung trägt auf ausdrücklichen Wunsch die Nummer 6.0.0. Sie baut auf dem veröffentlichten Stand 7.0.0 auf. Die Administration, die Redaktionsfunktionen und die Inhalte von 6.0.1 bleiben erhalten. Der Git-Stand und die Netlify-Deployment-ID unterscheiden diese Fassung von der älteren 6.0.0.
 
 Die sichtbare Nummer wurde nach 5.7.3 auf 5.1.0 zurückgesetzt. Für die Reihenfolge von Deployments und Datenmigrationen gilt der Git-Stand.
 

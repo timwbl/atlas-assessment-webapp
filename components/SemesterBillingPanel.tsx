@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -44,7 +45,7 @@ export function SemesterBillingPanel() {
   const [billing, setBilling] = useState<BillingStatus | null>(null);
   const [accepted, setAccepted] = useState(false);
   const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(true);
   const [nextPath, setNextPath] = useState("/");
 
   useEffect(() => {
@@ -62,9 +63,13 @@ export function SemesterBillingPanel() {
     if (!awaitingPayment) setMessage("");
     setBusy(true);
     try {
-      await syncMemberSession();
+      // The status endpoint verifies the bearer session independently
+      // of the membership cookie. Wait for both before offering checkout.
       for (let attempt = 0; attempt < (awaitingPayment ? 5 : 1); attempt += 1) {
-        const status = await billingRequest("status") as BillingStatus;
+        const [status] = await Promise.all([
+          billingRequest("status") as Promise<BillingStatus>,
+          attempt === 0 ? syncMemberSession() : null
+        ]);
         setBilling(status);
         if (status.access !== "payment_required") {
           if (status.access === "paid" || status.access === "granted") window.dispatchEvent(new Event(quotasChanged));
@@ -136,8 +141,8 @@ export function SemesterBillingPanel() {
                 <span>Ich akzeptiere die <a href="/nutzungsbedingungen#semesterzugang" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a> für diesen Semesterzugang.</span>
               </label>
             </div>
-            <button className={`btn-primary ${styles.primary}`} type="button" disabled={busy || !accepted || !billing.receiptEmail} onClick={() => void checkout()}>
-              <span>{busy ? "Bitte warten …" : "Weiter zu Stripe"}</span>
+            <button className={`btn-primary ${styles.primary}`} type="button" aria-busy={busy} disabled={busy || !accepted || !billing.receiptEmail} onClick={() => void checkout()}>
+              <span><ActionLabel busy={busy}>Weiter zu Stripe</ActionLabel></span>
               <AtlasIcon name="arrowRight" size={18} aria-hidden />
             </button>
             <p className={styles.stripe}><AtlasIcon name="shield" size={15} aria-hidden /> Karte oder Apple Pay, falls verfügbar</p>
@@ -157,7 +162,7 @@ export function SemesterBillingPanel() {
             </Link>
           </>
         )}
-        <p className={styles.message} role="status">{message || (!billing && busy ? "Zugang wird geprüft …" : "")}</p>
+        <p className={styles.message} role="status">{message || (!billing && busy ? <Pending label="Zugang prüfen" withinStatus/> : "")}</p>
         {!hasAccess && (!billing || message) && !busy && (
           <button className={`btn-secondary ${styles.retry}`} type="button" onClick={() => void refresh()}>
             Status aktualisieren

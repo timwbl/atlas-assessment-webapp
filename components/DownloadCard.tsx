@@ -21,6 +21,7 @@ type Props = {
 
 export function DownloadCard({ file, block, icon, showCopyright = false }: Props) {
   const [progress, setProgress] = useState<number | null>(null);
+  const [delivered,setDelivered]=useState(false);
   const [error, setError] = useState("");
   const accent = blockColor(block.canonicalBlockId || block.title);
   const fileType = file.fileName.match(/\.([^.]+)$/)?.[1].toUpperCase() || "Datei";
@@ -31,12 +32,15 @@ export function DownloadCard({ file, block, icon, showCopyright = false }: Props
   ].filter(Boolean).join(" · ");
 
   async function download() {
+    if (progress!==null) return;
+    setDelivered(false);
     setError("");
     setProgress(0);
     try {
       await triggerSummaryDownload(file, (fraction) => setProgress(Math.round(fraction * 100)), "library");
+      setDelivered(true);
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Download nicht verfügbar.");
+      setError(cause instanceof TypeError ? "Verbindung unterbrochen. Prüfe das Netz und lade die Datei erneut." : cause instanceof Error ? cause.message : "Download nicht verfügbar. Bitte versuche es erneut.");
     } finally {
       setProgress(null);
     }
@@ -59,15 +63,18 @@ export function DownloadCard({ file, block, icon, showCopyright = false }: Props
         <button
           aria-label={`${file.title} herunterladen`}
           className="catalog-card-action catalog-card-download"
+          aria-busy={progress !== null}
           disabled={progress !== null}
           onClick={() => void download()}
           title={file.fileName}
           type="button"
         >
-          {progress === null ? "Laden" : `Lädt … ${progress} %`}
+          {progress === null ? error?"Erneut laden":"Laden" : `${progress} %`}
           <AtlasIcon name="download" size={14} />
         </button>
       </div>
+      {progress!==null && <progress className="w-full" value={progress} max={100} aria-label={file.title+" herunterladen"}/>}
+      {delivered&&<p role="status" className="text-sm">Datei vollständig geladen und an den Browser übergeben.</p>}
       {error && <p className="text-sm text-red-600 dark:text-red-400" role="alert">{error}</p>}
     </article>
   );

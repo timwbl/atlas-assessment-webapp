@@ -1,447 +1,592 @@
 "use client";
 
-import { ExerciseCatalogSection, ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
-import { EkpExercises } from "./EkpExercises";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
-import type { CSSProperties } from "react";
-import { AssessmentCard } from "./AssessmentCard";
-import { AtlasPageLoading } from "./AtlasPageLoading";
-import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
+import { Pending } from "@/components/ui/Pending";
+import Link from "./LearningLink";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { availableAssessmentSubjects, getAssessmentSubject } from "@/lib/assessmentCatalog";
+import { searchLectures } from "@/lib/lectureSearch";
+import { blockColor } from "@/lib/blockColors";
+import { formatBlockLabel } from "@/lib/blockLabels";
+import { currentPlan } from "@/lib/plusClient";
+import { currentQuestionStats } from "@/lib/currentQuestionStats";
+import { readTab, termQuery, writeTab } from "@/lib/learningLocation";
+import {
+  blockIdForContent,
+  examLabel,
+  matchesStudyProfile,
+  semesterConfig,
+  settingsForSemester,
+  studyProfileForLegacyId,
+  type ExamId,
+} from "@/lib/studyProgram";
+import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
+import { blocksForSemester } from "@/lib/summaryDownloads";
+import type { AssessmentSummary } from "@/lib/types";
+import { AtlasIcon } from "./AtlasIcon";
+import { AtlasDropdown } from "./ui/AtlasDropdown";
+import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
+import { ExerciseBlocks } from "./ExerciseBlocks";
 import { ExerciseExamTraining } from "./ExerciseExamTraining";
 import { BlockReadinessCard } from "./BlockReadinessCard";
-import { PrivacyNotice } from "./PrivacyNotice";
-import { AtlasDropdown } from "./ui/AtlasDropdown";
-import { CatalogCardHeader } from "./ui/CatalogCardHeader";
-import { loadAssessmentSummaries } from "@/lib/assessmentClient";
-import { blockColor } from "@/lib/blockColors";
-import {
-  assessmentMatchesLibraryBlock,
-  availableAssessmentSubjects,
-  compareAssessmentsByNumber,
-  getAssessmentSubject,
-} from "@/lib/assessmentCatalog";
-import {
-  blocksForSemester,
-  semesterTitle
-} from "@/lib/summaryDownloads";
-import {
-  clearAssessmentLibrarySelection,
-  loadAssessmentLibrarySelection,
-  saveAssessmentLibrarySelection
-} from "@/lib/librarySelection";
-import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
-import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
-import { currentPlan } from "@/lib/plusClient";
-import { catalogInsights } from "@/lib/examInsights";
-import {
-  examLabel,
-  isAltfragenValue,
-  isThreeDContent,
-  normalizedBlockId,
-  semesterConfig,
-  studyProfileForLegacyId,
-  studySemesterForLegacyId,
-  type ExamId
-} from "@/lib/studyProgram";
-import type {
-  AssessmentProgress,
-  AssessmentSummary,
-  LoadedAssessmentSummary
-} from "@/lib/types";
+import { useMobileLearningData } from "./mobile/useMobileLearningData";
 import { useUserStudyContext } from "./study/UserStudyProvider";
+import styles from "./Library.module.css";
 
-const EXERCISES_PER_PAGE = 8;
+const PAGE_SIZE = 12;
+type Filter = { q: string; block: string; subject: string; exam?: ExamId | null; page: number };
+type Position = { id: string; query: string; scroll: number; from?: "dashboard" };
+type Term = ReturnType<typeof useExerciseTerm>;
 
 export function LibraryClient() {
-  const { hydrated, settings: profile } = useUserStudyContext();
-  const term=useExerciseTerm();
-  const {semester,year}=term;
-  const needsCatalog=!!semester;
-  const [loaded, setLoaded] = useState<LoadedAssessmentSummary[]>([]);
-  const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
-  const [query, setQuery] = useState("");
-  const [blockId, setBlockId] = useState("");
-  const [tag, setTag] = useState("");
-  const [subject, setSubject] = useState("");
-  const [page, setPage] = useState(1);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    if (!needsCatalog) return;
-    void loadAssessmentSummaries()
-      .then(setLoaded)
-      .catch((loadError: unknown) => setError(loadError instanceof Error ? loadError.message : "Laden fehlgeschlagen."));
-  }, [needsCatalog]);
-
-  useEffect(() => {
-    const saved = loadAssessmentLibrarySelection();
-    setBlockId(saved?.semester===semester ? saved.blockId : "");
-    setTag("");
-    setSubject("");
-    setQuery("");
-    setPage(1);
-  }, [semester,year]);
-
-  useEffect(() => {
-    function updateProgress() {
-      setProgress({...getAllProgress()});
-    }
-    updateProgress();
-    window.addEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
-    return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, updateProgress);
-  }, []);
-
-  const deferredQuery = useDeferredValue(query);
-  const assessments = useMemo(
-    () => loaded
-      .map((item) => item.assessment)
-      .filter((assessment): assessment is AssessmentSummary => (
-        !!assessment
-        && !isAltfragenValue(assessment.block)
-        && !isThreeDContent(assessment)
-      )),
-    [loaded]
-  );
-  const invalid = useMemo(
-    () => loaded.filter((item) => !item.assessment && item.errors.length),
-    [loaded]
-  );
-  const studySemester = studySemesterForLegacyId(semester);
-  const studyProfile = studyProfileForLegacyId(semester);
-  const examConfig = semesterConfig(studySemester, studyProfile?.studyYear);
-  const [localExam, setLocalExam] = useState<ExamId | null>();
-  const selectedExam = exerciseExamFilter(semester, profile, localExam);
-
-  const blockOptions = useMemo(() => {
-    if (!semester) return [];
-    const examBlocks = selectedExam && examConfig?.exams[selectedExam]?.blocks;
-    return blocksForSemester(semester).filter((block) => {
-      if (isAltfragenValue(block.title) || isThreeDContent(block.title)) return false;
-      if (!examBlocks) return true;
-      const id = block.canonicalBlockId || normalizedBlockId(block.title);
-      return !!id && examBlocks.includes(id);
-    });
-  }, [examConfig, selectedExam, semester]);
-  const selectedBlock = blockOptions.find(item=>item.id===blockId);
-  const free=currentPlan().mode==="free";
-  const blockCards = useMemo(() => {
-    return blockOptions.map((block) => {
-      const matching = assessments.filter((assessment) => assessmentMatchesLibraryBlock(assessment, block));
-      const questionCount = matching.reduce((sum, assessment) => sum + assessment.questionCount, 0);
-      return {
-        block,
-        accent: blockColor(block.canonicalBlockId || block.title),
-        readiness: !free && matching.length && (block.canonicalBlockId || normalizedBlockId(block.title))
-          ? catalogInsights(matching,progress) : null,
-        exerciseCount: matching.length,
-        icon: blockIcon([block.title, block.subtitle].filter(Boolean).join(" ")),
-        questionCount
-      };
-    });
-  }, [assessments, blockOptions, progress, free]);
-
-  useEffect(() => {
-    if (blockId && !blockOptions.some((block) => block.id === blockId)) {
-      setBlockId("");
-      setTag("");
-      setSubject("");
-      setPage(1);
-    }
-  }, [blockId, blockOptions]);
-
-  const blockAssessments = useMemo(() => {
-    if (!selectedBlock) return [];
-    return assessments.filter((assessment) => assessmentMatchesLibraryBlock(assessment, selectedBlock));
-  }, [assessments, selectedBlock]);
-
-  function setExamFilter(exam: ExamId | null) {
-    setLocalExam(exam);
-    setBlockId("");
-    setTag("");
-    setSubject("");
-    setPage(1);
-    clearAssessmentLibrarySelection();
-  }
-
-  useEffect(() => {
-    setLocalExam(undefined);
-  }, [semester]);
-
-  const subjects = availableAssessmentSubjects(blockAssessments);
-
-  const filtered = useMemo(() => {
-    if (!selectedBlock) return [];
-    const needle = deferredQuery.trim().toLowerCase();
-    return blockAssessments.filter((assessment) => {
-      const haystack = [
-        assessment.title,
-        assessment.lectureCode,
-        assessment.block,
-        getAssessmentSubject(assessment),
-        assessment.sourceSummary,
-        ...assessment.tags
-      ].join(" ").toLowerCase();
-      return (!needle || haystack.includes(needle))
-        && (!tag || assessment.tags.includes(tag))
-        && (!subject || getAssessmentSubject(assessment) === subject);
-    });
-  }, [blockAssessments, deferredQuery, selectedBlock, subject, tag]);
-  const sortedAssessments = useMemo(
-    () => [...filtered].sort(compareAssessmentsByNumber),
-    [filtered]
-  );
-  const pageCount = Math.max(1, Math.ceil(sortedAssessments.length / EXERCISES_PER_PAGE));
-  const activePage = Math.min(page, pageCount);
-  const pageStart = (activePage - 1) * EXERCISES_PER_PAGE;
-  const pageEnd = Math.min(pageStart + EXERCISES_PER_PAGE, sortedAssessments.length);
-  const visibleAssessments = sortedAssessments.slice(pageStart, pageEnd);
-  const selectedBlockKey = selectedBlock ? selectedBlock.canonicalBlockId || normalizedBlockId(selectedBlock.title) : null;
-  const blockQuestionCount = blockAssessments.reduce((sum, assessment) => sum + assessment.questionCount, 0);
-  const loadingCatalog = !hydrated || (!!semester && loaded.length === 0 && !error);
-
-  useEffect(() => {
-    setPage(1);
-  }, [blockId, deferredQuery, subject, tag]);
-
-  if (loadingCatalog) return <AtlasPageLoading title="Übungen werden geladen" />;
-
+  const term = useExerciseTerm();
+  const { hydrated } = useUserStudyContext();
   return (
-    <main id="top" className="shell library-shell exercise-library-shell">
-      <header className="glass library-hero atlas-library-hero rounded-[28px] p-6 md:p-8">
-        <div className="library-hero-inner">
-          <div>
-            <h1 className="library-title mt-2 max-w-3xl text-4xl font-black leading-[1.02] md:text-6xl">
-              Übungen
-            </h1>
-            <p className="mt-3 max-w-2xl text-[var(--muted)]">
-              Wähle dein Studienjahr und das passende Fachsemester.
-            </p>
-          </div>
-        </div>
-      </header>
-
-      <div className="library-privacy-row mt-5">
-        <PrivacyNotice />
+    <main className={"shell " + styles.page} id="top">
+      <div className={styles.bar}>
+        <h1 className="sr-only">Übungen</h1>
+        <ExerciseTerm term={term} />
+        <Link prefetch={false} className={styles.past} href={"/altfragen" + (term.year ? "?year=" + term.year : "")}>
+          <AtlasIcon name="archive" size={18} /> Altfragen
+        </Link>
       </div>
-
-      <ExerciseTerm term={term}>
-          {examConfig && examConfig.defaultExamGroup.length > 1 && (
-            <div className="study-filter-chips study-filter-chips--library" role="group" aria-label="Prüfungsfilter">
-              <button aria-pressed={!selectedExam} className={!selectedExam ? "is-active" : ""} onClick={() => setExamFilter(null)} type="button">
-                Alle
-              </button>
-              {examConfig.defaultExamGroup.map((exam) => (
-                <button
-                  aria-pressed={selectedExam === exam}
-                  className={selectedExam === exam ? "is-active" : ""}
-                  key={exam}
-                  onClick={() => setExamFilter(exam)}
-                  type="button"
-                >
-                  {examLabel(exam)}
-                </button>
-              ))}
-            </div>
-          )}
-      </ExerciseTerm>
-      {year==="year4" && <EkpExercises progress={progress}/>}
-
-      {semester && !free && (
-        <ExerciseExamTraining semester={semester} exam={selectedExam} catalogs={assessments} progress={progress}/>
-      )}
-
-      {semester && (
-        <ExerciseCatalogSection semester={semesterTitle(semester)} title="Block öffnen"
-          count={`${blockCards.length} ${blockCards.length===1 ? "Block" : "Blöcke"}`}>
-            {blockCards.map((item) => (
-              <button
-                aria-pressed={blockId === item.block.id}
-                className={`catalog-card catalog-card--selection${blockId === item.block.id ? " is-active" : ""}`}
-                key={item.block.id}
-                style={{ "--catalog-accent": item.accent } as CSSProperties}
-                onClick={() => {
-                  setBlockId(item.block.id);
-                  setTag("");
-                  setSubject("");
-                  setPage(1);
-                  saveAssessmentLibrarySelection(item.block.semester, item.block.id);
-                }}
-                type="button"
-              >
-                <CatalogCardHeader
-                  badge={`${item.exerciseCount} Übungen`}
-                  description={item.block.subtitle}
-                  icon={item.icon}
-                  label={semesterTitle(item.block.semester)}
-                  title={item.block.title}
-                />
-                <div className="catalog-card-footer">
-                  <span>{item.readiness ? `Readiness ${item.readiness.index}/100` : `${item.questionCount} Fragen`}</span>
-                  <strong className="catalog-card-action">Öffnen <AtlasIcon name="arrowRight" size={14} /></strong>
-                </div>
-              </button>
-            ))}
-        </ExerciseCatalogSection>
-      )}
-
-      {selectedBlock && (
-        <section className="exercise-filter-panel">
-          <div className="exercise-filter-grid">
-            <label>
-              <span>Suche</span>
-              <input
-                className="input"
-                type="search"
-                name="atlas-assessment-library-search"
-                autoComplete="off"
-                autoCorrect="off"
-                autoCapitalize="none"
-                spellCheck={false}
-                inputMode="search"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Übung suchen"
-              />
-            </label>
-            <label>
-              <span>Fach</span>
-              <AtlasDropdown
-                ariaLabel="Fach filtern"
-                value={subject}
-                onChange={setSubject}
-                options={[
-                  { value: "", label: "Alle Fächer" },
-                  ...subjects.map((item) => ({ value: item, label: item }))
-                ]}
-              />
-            </label>
-            {(query || tag || subject) && (
-              <button className="exercise-reset-button" type="button" onClick={() => {
-                setQuery("");
-                setTag("");
-                setSubject("");
-                setPage(1);
-              }}>
-                Filter löschen
-              </button>
-            )}
-          </div>
-        </section>
-      )}
-
-      {semester && error && <div className="card mt-5 border-red-300 p-4 text-red-600">{error}</div>}
-
-      {semester && invalid.length > 0 && (
-        <section className="card library-panel mt-5 p-4">
-          <h2 className="font-black">Validierungsfehler</h2>
-          <div className="mt-3 grid gap-2">
-            {invalid.map((item) => (
-              <div className="rounded-2xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950/20" key={item.file}>
-                <strong>{item.file}</strong>: {item.errors.join(" ")}
-              </div>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {selectedBlock && (
-        <section className="library-results-section mt-6 grid gap-5">
-          <div>
-            <div className="library-section-head">
-              <div>
-                <div className="eyebrow">{semester ? semesterTitle(semester) : ""}</div>
-                <h2>{selectedBlock.title}</h2>
-              </div>
-              <span className="pill">{filtered.length} Übungen</span>
-            </div>
-
-            {!free && selectedBlockKey && blockQuestionCount > 0 && (
-              <BlockReadinessCard
-                id={blockPoolId(selectedBlockKey)}
-                progress={progress}
-                catalogs={blockAssessments}
-              />
-            )}
-
-            {filtered.length === 0 ? (
-              <div className="card mt-4 p-8 text-center">
-                <div className="eyebrow">{selectedBlock.title}</div>
-                <h3 className="mt-2 text-2xl font-black">Keine passenden Fragen gefunden</h3>
-                <p className="mt-2 text-[var(--muted)]">Für diesen Block sind aktuell keine MC-Übungen hinterlegt oder deine Filter sind zu eng.</p>
-              </div>
-            ) : (
-              <>
-                <div className="catalog-card-grid mt-4">
-                  {visibleAssessments.map((assessment) => (
-                    <AssessmentCard
-                      key={assessment.id}
-                      assessment={assessment}
-                      progress={progress[assessment.id]}
-                    />
-                  ))}
-                </div>
-                {pageCount > 1 && (
-                  <nav className="atlas-pagination" aria-label="Übungen Seiten">
-                    <span>
-                      {pageStart + 1}-{pageEnd} von {sortedAssessments.length} Übungen
-                    </span>
-                    <div>
-                      <button
-                        disabled={activePage <= 1}
-                        onClick={() => setPage((current) => Math.max(1, current - 1))}
-                        type="button"
-                      >
-                        Zurück
-                      </button>
-                      <strong>{activePage} / {pageCount}</strong>
-                      <button
-                        disabled={activePage >= pageCount}
-                        onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
-                        type="button"
-                      >
-                        Weiter
-                      </button>
-                    </div>
-                  </nav>
-                )}
-              </>
-            )}
-          </div>
-        </section>
+      {!hydrated && !term.semester ? (
+        <Pending shape="list" label="Fachsemester laden"/>
+      ) : term.year === "year3" ? (
+        <p className={styles.notice} role="status">
+          Für das 3. Studienjahr gibt es noch keine Übungen. Wähle oben ein anderes Studienjahr.
+        </p>
+      ) : !term.semester && term.year !== "year4" ? (
+        <p className={styles.notice}>Wähle oben dein Fachsemester, um eine Vorlesung zu finden.</p>
+      ) : (
+        <Catalog term={term} key={[term.owner, term.year, term.semester].join(":")} />
       )}
     </main>
   );
 }
 
-function normalizeText(value: string): string {
-  return String(value || "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "");
+function Catalog({ term }: { term: Term }) {
+  const { owner, semester, year, params } = term;
+  const { settings } = useUserStudyContext();
+  const ekp = year === "year4";
+  const data = useMobileLearningData({ includeBase: !!semester || ekp, includeEkp: ekp, semester: ekp ? "EKP" : semester, publicList: true });
+  const profile = studyProfileForLegacyId(semester);
+  const config = profile && semesterConfig(profile.semester, profile.studyYear);
+  const [filters, setFilters] = useState<Filter>(() => {
+    const saved = !params.toString() && readTab<Filter>(owner, "library-" + (semester || year));
+    if (saved) return saved;
+    const exam = params.get("exam");
+    const key = params.get("block") || "";
+    const match = semester && blocksForSemester(semester).find((b) => b.id === key);
+    const block = match ? match.canonicalBlockId || match.title.toLowerCase().replace(" ", "") : key;
+    return {
+      q: params.get("q") || "",
+      block,
+      subject: params.get("subject") || "",
+      exam: exam === "all" ? null : config?.defaultExamGroup.find((x) => x === exam),
+      page: Math.max(1, Number.parseInt(params.get("page") || "1") || 1),
+    };
+  });
+  const [expanded, setExpanded] = useState(false);
+  const [training, setTraining] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const filterToggle = useRef<HTMLButtonElement>(null);
+  const trainingToggle = useRef<HTMLButtonElement>(null);
+  const restored = useRef(false);
+  const focusPage = useRef<number | null>(null);
+  const exam = exerciseExamFilter(semester, settings, filters.exam);
+  const blocks = useMemo(() => (semester ? blocksForSemester(semester) : []), [semester]);
+  const list = useMemo(() => {
+    const p = studyProfileForLegacyId(semester);
+    const selected = p ? settingsForSemester(settings, p.semester, p.studyYear) : { ...settings, studyYear: year };
+    return data.allAssessments.filter((item) => matchesStudyProfile(item, selected));
+  }, [semester, year, settings, data.allAssessments]);
+  const groups = useMemo(() => {
+    const ids = exam && config ? config.exams[exam]?.blocks : null;
+    const map = new Map<string, AssessmentSummary[]>();
+    for (const item of list) {
+      const id = blockIdForContent(item) || "EKP";
+      if (ids && !ids.includes(id)) continue;
+      if (!map.has(id)) map.set(id, []);
+      map.get(id)!.push(item);
+    }
+    return [...map].sort(([a], [b]) => a.localeCompare(b, "de", { numeric: true }));
+  }, [list, exam, config]);
+  const subjects = useMemo(() => availableAssessmentSubjects(list), [list]);
+  const candidates = useMemo(() => searchLectures(list, filters.q), [list, filters.q]);
+  const permitted = useMemo(
+    () => new Set(groups.flatMap(([id, items]) => (!filters.block || filters.block === id ? items : []))),
+    [groups, filters.block],
+  );
+  const filtered = candidates.filter(
+    (item) => permitted.has(item) && (!filters.subject || filters.subject === getAssessmentSubject(item)),
+  );
+  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const page = Math.min(pageCount, filters.page);
+  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const searching = !!filters.q.trim();
+  // Only the unsorted reading view groups consecutive lectures. Search
+  // preserves global ranking and names the block on every matching link.
+  const sections: { label: string; items: AssessmentSummary[] }[] = [];
+  for (const item of rows) {
+    const label = searching || ekp || !!filters.block ? "" : formatBlockLabel(item.block);
+    const last = sections.at(-1);
+    if (last && last.label === label) last.items.push(item);
+    else sections.push({ label, items: [item] });
+  }
+  const activeBlock = groups.find(([id]) => id === filters.block);
+  const free = currentPlan().mode === "free";
+  const currentExam = exam && config && config.defaultExamGroup.length > 1 ? exam : null;
+  const locked = !!(filters.block || filters.subject || currentExam);
+  const showBlocks =
+    !searching && !ekp && !filters.subject && groups.length > 0 && (!filters.block || !!activeBlock);
+  const showActive = !!(currentExam || filters.subject || (filters.block && !showBlocks));
+  const change = (patch: Partial<Filter>) => {
+    setTraining(false);
+    const next = { ...filters, page: 1, ...patch };
+    setFilters(next);
+    const query = termQuery(term);
+    if (next.q) query.set("q", next.q);
+    if (next.block) query.set("block", next.block);
+    if (next.subject) query.set("subject", next.subject);
+    if (next.exam !== undefined) query.set("exam", next.exam || "all");
+    if (next.page > 1) query.set("page", String(next.page));
+    window.history.replaceState(null, "", "/assessments?" + query);
+    writeTab(owner, "library-" + (semester || year), next);
+  };
+  function remember(id: string) {
+    writeTab(owner, "return", { id, query: window.location.search, scroll: window.scrollY });
+    writeTab(owner, "library-" + (semester || year), filters);
+  }
+  useLayoutEffect(() => {
+    if (data.loading || restored.current) return;
+    const position = readTab<Position>(owner, "return");
+    if (!position) return;
+    if (position.from === "dashboard" && !window.location.search) return;
+    if (window.location.search && position.query !== window.location.search) return;
+    const link = Array.from(document.querySelectorAll<HTMLElement>("[data-exercise]")).find(
+      (e) => e.dataset.exercise === position.id,
+    );
+    if (position.id && !link) return;
+    restored.current = true;
+    const frame = requestAnimationFrame(() => {
+      link?.focus({ preventScroll: true });
+      window.scrollTo({ top: position.scroll, behavior: "instant" });
+      if (link) {
+        const r = link.getBoundingClientRect();
+        if (r.bottom < 60 || r.top > innerHeight - 70) link.scrollIntoView({ block: "center" });
+      }
+      writeTab(owner, "return", null);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      restored.current = false;
+    };
+  }, [data.loading, owner, semester, year, filtered.length]);
+  useEffect(() => {
+    const save = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || event.target.closest("[data-exercise]")) return;
+      if (!event.target.closest("a[href]")) return;
+      writeTab(owner, "library-" + (semester || year), filters);
+      writeTab(owner, "return", { id: "", query: window.location.search, scroll: window.scrollY });
+    };
+    document.addEventListener("click", save, true);
+    return () => document.removeEventListener("click", save, true);
+  }, [filters, owner, semester, year]);
+  useEffect(() => {
+    if (!expanded && !training) return;
+    function key(event: KeyboardEvent) {
+      if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open], [role=dialog], [role=listbox]")) return;
+      if (expanded) {
+        setExpanded(false);
+        filterToggle.current?.focus({preventScroll:true});
+      } else if (trainingToggle.current) {
+        setTraining(false);
+        trainingToggle.current.focus({preventScroll:true});
+      }
+    }
+    document.addEventListener("keydown", key);
+    return () => document.removeEventListener("keydown", key);
+  }, [expanded, training]);
+  // Apply a page change before paint. A queued frame could otherwise
+  // override a scroll or focus change the reader made on the new page.
+  useLayoutEffect(() => {
+    if (focusPage.current !== page) return;
+    focusPage.current = null;
+    const result = document.getElementById("exercise-count");
+    result?.focus({ preventScroll: true });
+    result?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [page]);
+  function go(n: number) {
+    focusPage.current = n;
+    change({ page: n });
+  }
+  function submit() {
+    if (rows.length === 1) document.querySelector<HTMLAnchorElement>("[data-exercise]")?.click();
+    else {
+      input.current?.blur();
+      document.querySelector<HTMLAnchorElement>("[data-exercise]")?.focus();
+    }
+  }
+  const practice = (
+    <>
+      {activeBlock && (
+        <BlockReadinessCard id={blockPoolId(activeBlock[0])} catalogs={activeBlock[1]} progress={data.progress} />
+      )}
+      {(semester || ekp) && (
+        <ExerciseExamTraining semester={semester || "EKP"} exam={exam} catalogs={list} progress={data.progress} />
+      )}
+    </>
+  );
+  return (
+    <>
+      {data.stale && (
+        <p role="status">
+          Gespeicherter Katalog. Die Liste ist möglicherweise veraltet.{" "}
+          <button type="button" className="learn-link" onClick={data.retry}>
+            Erneut laden
+          </button>
+        </p>
+      )}
+      <div className={styles.toolbar} role="search" aria-label="Übungen">
+        <div className={styles.search}>
+          <Search size={21} aria-hidden />
+          <input
+            ref={input}
+            type="search"
+            aria-label="Übungen suchen"
+            placeholder={ekp ? "EKP-Katalog suchen" : "Titel, Fach oder Code"}
+            autoComplete="off"
+            autoCapitalize="none"
+            autoCorrect="off"
+            spellCheck={false}
+            inputMode="search"
+            enterKeyHint="search"
+            value={filters.q}
+            onKeyDown={(event) => {
+              if (event.nativeEvent.isComposing) return;
+              if (event.key === "Escape" && filters.q) {
+                event.preventDefault();
+                change({q:""});
+              } else if (event.key === "Enter") {
+                event.preventDefault();
+                submit();
+              }
+            }}
+            onChange={(event) => {
+              setExpanded(false);
+              change({ q: event.target.value });
+            }}
+          />
+          {filters.q && (
+            <button type="button" className={styles.clear} aria-label="Suche löschen"
+              onMouseDown={event=>event.preventDefault()}
+              onClick={()=>{ change({q:""}); input.current?.focus({preventScroll:true}); }}>
+              <X aria-hidden size={18} />
+            </button>
+          )}
+        </div>
+        {!ekp && (
+          <button
+            type="button"
+            ref={filterToggle}
+            className={styles.filter}
+            aria-expanded={expanded}
+            aria-controls="exercise-filter"
+            onClick={() => { setTraining(false); setExpanded(!expanded); }}
+          >
+            <SlidersHorizontal size={18} aria-hidden />
+            Filter
+          </button>
+        )}
+      </div>
+      {!ekp && (
+        <div id="exercise-filter" className={styles.filters} hidden={!expanded}>
+          {config && config.defaultExamGroup.length > 1 && (
+            <AtlasDropdown
+              ariaLabel="Prüfung filtern"
+              value={exam || ""}
+              options={[
+                { value: "", label: "Alle Prüfungen" },
+                ...config.defaultExamGroup.map((id) => ({ value: id, label: examLabel(id) })),
+              ]}
+              onChange={(id: string) =>
+                change({ exam: config.defaultExamGroup.find((x) => x === id) || null, block: "" })
+              }
+            />
+          )}
+          <AtlasDropdown
+            ariaLabel="Block auswählen"
+            value={filters.block}
+            options={[
+              { value: "", label: "Alle Blöcke" },
+              ...groups.map(([id, a]) => ({ value: id, label: formatBlockLabel(a[0].block) })),
+            ]}
+            onChange={(block) => change({ block })}
+          />
+          <AtlasDropdown
+            ariaLabel="Fach filtern"
+            value={filters.subject}
+            options={[{ value: "", label: "Alle Fächer" }, ...subjects.map((s) => ({ value: s, label: s }))]}
+            onChange={(subject) => change({ subject })}
+          />
+        </div>
+      )}
+      {showActive && (
+        <div className={styles.active} aria-label="Aktive Filter">
+          {currentExam && (
+            <button type="button" onClick={() => change({ exam: null, block: "" })}>
+              {examLabel(currentExam)} entfernen <X size={15} />
+            </button>
+          )}
+          {filters.block && !showBlocks && (
+            <button type="button" onClick={() => change({ block: "" })} aria-label="Blockfilter entfernen">
+              {activeBlock ? formatBlockLabel(activeBlock[1][0].block) : "Blockfilter"}
+              <X size={15} />
+            </button>
+          )}
+          {filters.subject && (
+            <button
+              type="button"
+              onClick={() => change({ subject: "" })}
+              aria-label={filters.subject + " entfernen"}
+            >
+              {filters.subject}
+              <X size={15} />
+            </button>
+          )}
+        </div>
+      )}
+      {ekp && list.length > 0 && (data.error || data.ekpFailed) && (
+        <p className={styles.notice} role="status">
+          {data.ekpFailed ? "Der Selbsttest ist gerade nicht erreichbar." : "Die Übungsfragen sind gerade nicht erreichbar."}{" "}
+          <button className="learn-link" type="button" onClick={data.retry}>Erneut versuchen</button>
+        </p>
+      )}
+      {data.loading ? (
+        <Pending shape="list" label="Übungen laden"/>
+      ) : (data.error || data.ekpFailed) && (!ekp || !list.length) ? (
+        <div className={styles.notice} role="alert">
+          {ekp ? "Die EKP-Kataloge sind gerade nicht erreichbar." : "Der Katalog konnte nicht geladen werden."}{" "}
+          <button className="learn-link" type="button" onClick={data.retry}>
+            Erneut versuchen
+          </button>
+        </div>
+      ) : (
+        <>
+          {showBlocks && (
+            <>
+              <div className={styles.blockBar}>
+                {activeBlock ? (
+                  <button
+                    id="exercise-blocks"
+                    type="button"
+                    aria-label="Alle Blöcke, Blockfilter entfernen"
+                    onClick={(event) => {
+                      change({ block: "" });
+                      if (event.detail === 0)
+                        requestAnimationFrame(() =>
+                          document
+                            .querySelector<HTMLElement>('[data-block="' + activeBlock[0] + '"]')
+                            ?.focus({ preventScroll: true }),
+                        );
+                    }}
+                  >
+                    <AtlasIcon name="chevronLeft" size={17} /> Alle Blöcke
+                  </button>
+                ) : (
+                  <h2 id="exercise-blocks" tabIndex={-1}>
+                    Blöcke
+                  </h2>
+                )}
+                {!free && (
+                  <button
+                    type="button"
+                    ref={trainingToggle}
+                    aria-expanded={training}
+                    aria-controls="exercise-training"
+                    onClick={() => {setExpanded(false); setTraining((value) => !value);}}
+                  >
+                    <AtlasIcon name="play" size={17} /> Kurztraining <AtlasIcon name="chevronDown" size={16} />
+                  </button>
+                )}
+              </div>
+              {!free && (
+                <div id="exercise-training" hidden={!training}>
+                  {training && practice}
+                </div>
+              )}
+              <ExerciseBlocks
+                groups={groups}
+                blocks={blocks}
+                progress={data.progress}
+                free={free}
+                selected={activeBlock}
+                onSelect={(id, keyboard) => {
+                  change({ block: id });
+                  if (keyboard)
+                    requestAnimationFrame(() =>
+                      document.getElementById("exercise-blocks")?.focus({ preventScroll: true }),
+                    );
+                }}
+              />
+            </>
+          )}
+          <section aria-label="Suchergebnisse" className={styles.results}>
+            <h2 id="exercise-count" tabIndex={-1} aria-live="polite" aria-atomic="true">
+              {filtered.length} {filtered.length === 1 ? "Übung" : "Übungen"}
+              {pageCount > 1 && (
+                <span>
+                  Seite {page} von {pageCount}
+                </span>
+              )}
+            </h2>
+            {sections.map(({ label, items }, index) => {
+              const heading = "exercise-block-" + index;
+              const compact = !searching && !ekp;
+              return (
+                <div key={label + index} className={styles.series} data-series={compact}>
+                  {compact && (
+                    <div className={styles.columns}>
+                      {label ? (
+                        <h3 id={heading}>
+                          <i style={{ backgroundColor: blockColor(items[0].block) }} />
+                          {label}
+                        </h3>
+                      ) : (
+                        <span aria-hidden>Code</span>
+                      )}
+                      <span aria-hidden>Vorlesung</span>
+                      <span aria-hidden>Fach</span>
+                      <span aria-hidden>Stand</span>
+                    </div>
+                  )}
+                  <ul aria-labelledby={label ? heading : undefined}>
+                    {items.map((a, rowIndex) => {
+                      const count = currentQuestionStats(a.questionIds, data.progress[a.id]).filter(
+                        (s) => s.seen > 0,
+                      ).length;
+                      const active = data.progress[a.id]?.activeSession;
+                      const subject = getAssessmentSubject(a);
+                      const topic = !ekp && subject !== "Sonstiges" ? subject : "";
+                      const n = a.questionCount;
+                      const amount = n + (n === 1 ? " Frage" : " Fragen");
+                      const seen = !count
+                        ? amount
+                        : count === n
+                          ? (n > 1 ? "Alle " : "") + amount + " gesehen"
+                          : count + " von " + amount + " gesehen";
+                      const position = active?.questionOrder.length
+                        ? "Frage " + (active.currentQuestionIndex + 1) + " von " + active.questionOrder.length
+                        : "";
+                      return (
+                        <li key={a.id}>
+                          <ExerciseLink item={a} onOpen={() => remember(a.id)}>
+                            <span className={styles.code}>
+                              {!ekp && searching && <i style={{ backgroundColor: blockColor(a.block) }} />}
+                              {ekp ? "EKP" : a.lectureCode}
+                              {!ekp && searching && <span>{formatBlockLabel(a.block)}</span>}
+                              {!!label && rowIndex === 0 && (
+                                <span className={styles.inlineBlock} aria-hidden="true">
+                                  <i style={{ backgroundColor: blockColor(a.block) }} /> {label}
+                                </span>
+                              )}
+                            </span>
+                            <span className={styles.topic}>
+                              <strong data-title>{ekp && isEkpSelfTest(a.id) ? "Selbsttestfragen" : a.title}</strong>
+                              <span className={styles.meta}>
+                                {topic && topic + " · "}
+                                {position ? amount : seen}
+                              </span>
+                            </span>
+                            {compact && <span className={styles.subject}>{topic}</span>}
+                            {position ? (
+                              <span className={styles.resume}>{position}</span>
+                            ) : (
+                              compact && (
+                                <span className={styles.seen}>
+                                  {count === n ? (n === 1 ? "1 Frage gesehen" : "Alle " + n + " gesehen") : seen}
+                                </span>
+                              )
+                            )}
+                            <AtlasIcon name="chevronRight" size={18} />
+                          </ExerciseLink>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              );
+            })}
+            {!rows.length && (
+              <div className={styles.notice}>
+                <p>
+                  {searching
+                    ? "Keine Übung passt zu «" + filters.q + "»."
+                    : "Für diese Auswahl sind noch keine Übungen verfügbar."}
+                </p>
+                {locked && (
+                  <button
+                    type="button"
+                    className="learn-link"
+                    onClick={() => change({ block: "", exam: null, subject: "" })}
+                  >
+                    {filters.block || currentExam ? "In allen Blöcken suchen" : "Fachfilter entfernen"}
+                  </button>
+                )}
+              </div>
+            )}
+            {pageCount > 1 && (
+              <nav className={styles.paging} aria-label="Weitere Übungen">
+                <button type="button" disabled={page <= 1} onClick={() => go(page - 1)}>
+                  Zurück
+                </button>
+                <button type="button" disabled={page >= pageCount} onClick={() => go(page + 1)}>
+                  Weiter
+                </button>
+              </nav>
+            )}
+          </section>
+          {!showBlocks && !free && list.length > 0 && (
+            <details
+              className={styles.practice}
+              key={String(searching)}
+              open={training}
+              onToggle={(event) => setTraining(event.currentTarget.open)}
+            >
+              <summary>
+                <AtlasIcon name="play" size={19} /> Kurztraining {ekp ? "EKP" : "zur Prüfung"}
+                <AtlasIcon name="chevronDown" size={17} />
+              </summary>
+              {training && practice}
+            </details>
+          )}
+        </>
+      )}
+    </>
+  );
 }
 
-function blockIcon(title: string): AtlasIconName {
-  const normalized = normalizeText(title);
-  const number = title.match(/\d+/)?.[0] || "";
-  if (normalized.includes("prufungssimulation") || normalized.includes("pruefungssimulation")) return "target";
-  if (normalized.includes("herz") || normalized.includes("atmung") || normalized.includes("gasaustausch")) return "cardio";
-  if (normalized.includes("verdauung") || normalized.includes("metabolismus")) return "metabolism";
-  if (normalized.includes("niere") || normalized.includes("elektrolyt") || normalized.includes("saure")) return "kidney";
-  if (normalized.includes("blut") || normalized.includes("abwehr") || normalized.includes("immun")) return "blood";
-  if (normalized.includes("endokrinologie") || normalized.includes("endokrin") || normalized.includes("reproduktion")) return "endocrine";
-  if (normalized.includes("zns") || normalized.includes("sinnesorgane") || normalized.includes("verhalten")) return "neuro";
-
-  const icons: Record<string, AtlasIconName> = {
-    "1": "heart",
-    "2": "cells",
-    "3": "atom",
-    "4": "pulse",
-    "5": "ethics",
-    "6": "planetary",
-    "7": "psychosocial",
-    "8": "movement",
-    "9": "development"
-  };
-
-  return icons[number] || "book";
+function ExerciseLink({
+  item,
+  children,
+  onOpen,
+}: {
+  item: AssessmentSummary;
+  children: React.ReactNode;
+  onOpen: () => void;
+}) {
+  const href = "/assessment/" + encodeURIComponent(item.id);
+  return (
+    <Link
+      href={href}
+      data-exercise={item.id}
+      prefetch={false}
+      className={styles.row}
+      onClick={onOpen}
+    >
+      {children}
+    </Link>
+  );
 }

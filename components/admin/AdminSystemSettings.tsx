@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { ServiceOverview } from "./editorial/Operations";
 import { useEffect, useState } from "react";
 import { getStoredSession } from "@/lib/supabaseClient";
@@ -74,7 +75,7 @@ export function AdminSystemSettings() {
             <h2>ATLAS Umbau-Modus</h2>
           </div>
           <span className={`admin-status-badge ${enabled ? "admin-status-badge--denied" : "admin-status-badge--success"}`}>
-            {loading ? "Prüft …" : !status?"–":enabled ? "Aktiv" : "Inaktiv"}
+            {loading ? <Pending label="Verfügbarkeit prüfen"/> : !status?"–":enabled ? "Aktiv" : "Inaktiv"}
           </span>
         </div>
 

@@ -1,7 +1,7 @@
 import "server-only";
 import {pinSources} from "./editorial/storage";
 import { catalogMatchesExam, examPool } from "./altfragenCatalog";
-import { loadAssessmentFiles } from "./serverAssessments";
+import { loadRoundCandidates } from "./serverAssessments";
 import { loadMc1Catalogs, loadYearOneCatalogs } from "./serverMc1Altfragen";
 import { examLabel, isAltfragenValue, isThreeDContent, STUDY_PROGRAM_CONFIG } from "./studyProgram";
 import type { Assessment } from "./types";
@@ -12,10 +12,10 @@ export async function loadExamPool(id: string,versions?:Record<string,string>): 
   if (!pool) return null;
   const { year, exam } = pool;
   const [files, protectedCatalogs] = await Promise.all([
-    loadAssessmentFiles(),
+    loadRoundCandidates(),
     year === "year1" ? loadYearOneCatalogs() : year === "year2" && exam === "eMC1" ? loadMc1Catalogs() : []
   ]);
-  const current = [...files.flatMap(({ assessment }) => assessment ? [assessment] : []), ...protectedCatalogs]
+  const current = [...files, ...protectedCatalogs]
     .filter((item) => item.active !== false && isAltfragenValue(item.block) && !isThreeDContent(item)
       && catalogMatchesExam(item, year, exam));
   const sources=await pinSources(current,versions);

@@ -166,6 +166,7 @@ export function publicStorageUrl(bucket: string, path: string): string {
   return `${config.url}/storage/v1/object/public/${bucket}/${encodedPath}`;
 }
 
+const refreshing = new Map<string, Promise<CloudSession | null>>();
 export async function ensureSession(): Promise<CloudSession | null> {
   const session = getStoredSession();
   if (!session) return null;
@@ -173,10 +174,19 @@ export async function ensureSession(): Promise<CloudSession | null> {
   const expiresAtMs = session.expires_at ? session.expires_at * 1000 : 0;
   if (!expiresAtMs || expiresAtMs > Date.now() + 60_000) return session;
   if (!session.refresh_token) return session;
+  const key=session.refresh_token;
+  const pending=refreshing.get(key);
+  if (pending) return pending;
+  const task=refreshSession(session).finally(()=>refreshing.delete(key));
+  refreshing.set(key,task);
+  return task;
+}
 
+async function refreshSession(session:CloudSession) {
   try {
     const refreshed = await authRequest<AuthSessionResponse>("token?grant_type=refresh_token", {
       method: "POST",
+      signal: typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(20_000) : undefined,
       body: JSON.stringify({ refresh_token: session.refresh_token })
     });
     const current = getStoredSession();

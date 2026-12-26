@@ -1,12 +1,14 @@
 "use client";
 
+import { ActionLabel, Pending } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { AdminWorkspace } from "./admin/AdminWorkspace";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession, ensureSession } from "@/lib/supabaseClient";
 
 export function AdminGate() {
-  const [editorial, setEditorial] = useState(false);
+  const [editorial, setEditorial] = useState<boolean>();
+  const [retry, setRetry] = useState(0);
   const [account, setAccount] = useState("");
   const [password, setPassword] = useState("");
   const [unlocked, setUnlocked] = useState(false);
@@ -27,24 +29,22 @@ export function AdminGate() {
     };
     async function checkAdminAccount() {
       const current = ++generation;
+      setEditorial(undefined);
+      setError("");
       setCheckingAccount(true);
       try {
         const session = await ensureSession().catch(() => null);
         const existing = await fetch("/api/admin/access", {
           cache: "no-store",
+          signal: AbortSignal.timeout(20_000),
           headers: session ? { Authorization: "Bearer " + session.access_token } : {},
         });
-        setAccount(session?.user.id || "");
+        const state = await existing.json();
         if (current !== generation) return;
-        setEditorial(
-          (
-            await existing
-              .clone()
-              .json()
-              .catch(() => null)
-          )?.editorial === true,
-        );
-        if (existing.ok) {
+        if ((!existing.ok && existing.status !== 401) || typeof state.authenticated !== "boolean")
+          throw new Error("Adminstatus fehlt");
+        setAccount(session?.user.id || "");
+        if (existing.ok && state.authenticated) {
           setUnlocked(true);
           setError("");
           return;
@@ -53,14 +53,17 @@ export function AdminGate() {
         if (session) {
           const response = await fetch("/api/admin/access", {
             method: "POST",
+            signal: AbortSignal.timeout(20_000),
             headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
             body: "{}",
           });
           if (response.ok && current === generation) {
             setUnlocked(true);
             setError("");
+            return;
           }
         }
+        if (current === generation) setEditorial(state.editorial === true);
       } catch {
         if (current === generation) setError("Der Adminstatus konnte gerade nicht geprüft werden.");
       } finally {
@@ -76,7 +79,7 @@ export function AdminGate() {
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, changed);
       window.removeEventListener("storage", changed);
     };
-  }, []);
+  }, [retry]);
 
   async function login() {
     setCheckingAccount(true);
@@ -84,6 +87,7 @@ export function AdminGate() {
     try {
       const response = await fetch("/api/admin/access", {
         method: "POST",
+        signal: AbortSignal.timeout(20_000),
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password }),
       });
@@ -107,43 +111,63 @@ export function AdminGate() {
       </Link>
       <section className="glass admin-login-card mx-auto mt-8 max-w-xl">
         <h1>ATLAS Admin</h1>
-        <p className="mt-3 text-[var(--muted)]">
-          {editorial
-            ? "Melde dich in ATLAS mit einem Admin-Konto an, um die Redaktion zu öffnen."
-            : "Mit einem Admin-Konto öffnet sich die Verwaltung automatisch. Alternativ kannst du das Admin-Passwort eingeben."}
-        </p>
-        {editorial ? (
-          <Link className="btn-primary inline-flex mt-5" href="/">
-            Zur Anmeldung
-          </Link>
+        {editorial === undefined ? (
+          error ? (
+            <div role="alert">
+              <p>{error}</p>
+              <button type="button" className="learn-link" onClick={() => setRetry((n) => n + 1)}>
+                Erneut versuchen
+              </button>
+            </div>
+          ) : (
+            <Pending shape="list" label="Adminzugang prüfen" />
+          )
         ) : (
-          <form
-            className="mt-5 grid gap-3"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void login();
-            }}
-          >
-            <label className="grid gap-1">
-              Admin-Passwort
-              <input
-                autoComplete="current-password"
-                className="input"
-                onChange={(event) => setPassword(event.target.value)}
-                required
-                type="password"
-                value={password}
-              />
-            </label>
-            {error && (
-              <p className="text-sm text-red-600" role="alert">
-                {error}
-              </p>
+          <>
+            <p className="mt-3 text-[var(--muted)]">
+              {editorial
+                ? "Melde dich in ATLAS mit einem Admin-Konto an, um die Redaktion zu öffnen."
+                : "Mit einem Admin-Konto öffnet sich die Verwaltung automatisch. Alternativ kannst du das Admin-Passwort eingeben."}
+            </p>
+            {editorial ? (
+              <Link className="btn-primary inline-flex mt-5" href="/">
+                Zur Anmeldung
+              </Link>
+            ) : (
+              <form
+                className="mt-5 grid gap-3"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  void login();
+                }}
+              >
+                <label className="grid gap-1">
+                  Admin-Passwort
+                  <input
+                    autoComplete="current-password"
+                    className="input"
+                    onChange={(event) => setPassword(event.target.value)}
+                    required
+                    type="password"
+                    value={password}
+                  />
+                </label>
+                {error && (
+                  <p className="text-sm text-red-600" role="alert">
+                    {error}
+                  </p>
+                )}
+                <button
+                  aria-busy={checkingAccount}
+                  className="btn-primary"
+                  disabled={checkingAccount || !password}
+                  type="submit"
+                >
+                  <ActionLabel busy={checkingAccount}>Verwaltung öffnen</ActionLabel>
+                </button>
+              </form>
             )}
-            <button className="btn-primary" disabled={checkingAccount || !password} type="submit">
-              {checkingAccount ? "Adminstatus wird geprüft …" : "Verwaltung öffnen"}
-            </button>
-          </form>
+          </>
         )}
       </section>
     </main>

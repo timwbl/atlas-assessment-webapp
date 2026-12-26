@@ -148,8 +148,23 @@ function synchronize(scope: Scope): Promise<boolean> {
   });
 }
 
+// Share the foreground revision check across the shell and the round entry.
+// A direct start must not write a fresh session while the old one is arriving.
+let foreground:{owner:string;task:Promise<boolean>}|undefined;
 export function refreshCloudProgress(pendingOnly = false) {
-  return synchronize(pendingOnly ? "pending" : "all");
+  if(pendingOnly) return synchronize("pending");
+  const owner=getStoredSession()?.user.id || "";
+  if(foreground?.owner===owner)return foreground.task;
+  const task=synchronize("all").finally(()=>{
+    if(foreground?.task===task)foreground=undefined;
+  });
+  foreground={owner,task};
+  return task;
+}
+
+export async function waitForInitialProgress() {
+  if(foreground?.owner && foreground.owner===getStoredSession()?.user.id)
+    await foreground.task.catch(()=>false);
 }
 
 export async function syncAllProgress() {
@@ -165,8 +180,11 @@ export function syncAssessmentProgress(assessmentId: string, sourceIds: string[]
 // Never initialise a fresh session over an as-yet-unloaded saved round.
 export async function findSavedRound(assessmentId: string) {
   const owner = getStoredSession()?.user.id;
-  if (!getProgress(assessmentId).activeSession && owner && navigator.onLine) {
-    await syncAssessmentProgress(assessmentId);
+  if (owner && navigator.onLine) {
+    // A locally saved round can be older than the same round on another
+    // device. Opening it now would timestamp the old answers as the newest.
+    await waitForInitialProgress();
+    if (!getProgress(assessmentId).activeSession && owner===getStoredSession()?.user.id) await syncAssessmentProgress(assessmentId);
   }
   if (getStoredSession()?.user.id !== owner) return;
   return getProgress(assessmentId).activeSession;

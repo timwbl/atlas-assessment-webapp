@@ -3,17 +3,24 @@ import { normalizeAssessmentSubject } from "./assessmentCatalog";
 import { validateAssessment } from "./assessmentValidator";
 import type { Assessment, AssessmentSummary, LoadedAssessmentSummary } from "./types";
 
+// Counting an incomplete index would change the score denominator. Never
+// "repair" it by dropping a question or by accepting the advertised count.
+export function completeQuestionIndex(item?: AssessmentSummary | null): item is AssessmentSummary {
+  return !!item && item.questionCount > 0 && item.questionIds.length === item.questionCount &&
+    new Set(item.questionIds).size === item.questionCount;
+}
+
 export function summarizeAssessment(assessment: Assessment): AssessmentSummary {
-  const reviewQuestionIds = assessment.questions.filter(q => q.structuredExplanation?.reviewNote||q.structuredExplanation?.needsReview).map(q => q.id);
+  const reviewQuestionIds = assessment.questions.filter(q => q.structuredExplanation?.reviewNote || q.structuredExplanation?.needsReview).map(q => q.id);
   return {
     ...(reviewQuestionIds.length ? {reviewQuestionIds} : {}),
-    ...(assessment.contentVersion?{contentVersion:assessment.contentVersion}:{}),
+    ...(assessment.contentVersion ? {contentVersion:assessment.contentVersion} : {}),
     id: assessment.id,
     lectureCode: assessment.lectureCode,
     title: assessment.title,
     block: assessment.block,
     subject: assessment.subject,
-    sourceSummary: assessment.sourceSummary,
+    sourceSummary: "",
     questionCount: assessment.questions.length,
     questionIds: assessment.questions.map((question) => question.id),
     tags: [...new Set(assessment.questions.flatMap((question) => question.tags))]
@@ -69,13 +76,13 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
     return {
       file,
       assessment: {
-        ...(text(raw.contentVersion)?{contentVersion:text(raw.contentVersion)}:{}),
         id,
+        ...(text(raw.contentVersion) ? {contentVersion:text(raw.contentVersion)} : {}),
         lectureCode,
         title,
         block,
         subject: normalizeAssessmentSubject(raw.subject, { lectureCode, title, block, sourceSummary }),
-        sourceSummary,
+        sourceSummary: "",
         questionCount,
         questionIds,
         ...(Array.isArray(raw.reviewQuestionIds) ? {reviewQuestionIds: stringList(raw.reviewQuestionIds)} : {}),

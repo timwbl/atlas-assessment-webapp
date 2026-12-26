@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import { ChevronRight, ArrowRight, RotateCw, Clock3 } from "lucide-react";
 import { ensureSession } from "@/lib/supabaseClient";
@@ -269,7 +270,7 @@ export function AdminDashboard({ onNavigate }: { onNavigate: (view: AdminView) =
                 drill={setDrill}
               />
             ) : (
-              <p>{usage.pending ? "Wird geladen …" : "Keine Messung verfügbar"}</p>
+              usage.pending ? <Pending label="Nutzung laden"/> : <p>Keine Messung verfügbar</p>
             )}
           </div>
         </section>

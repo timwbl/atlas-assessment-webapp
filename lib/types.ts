@@ -31,9 +31,9 @@ export type AssessmentSubject =
   | "Sonstiges";
 
 export type StructuredQuestionExplanation = {
+  needsReview?: boolean;
   sourceNote?: string;
   reviewNote?: string;
-  needsReview?:boolean;
   references?: { title: string; url: string }[];
   coreIdea: string;
   correctReasoning: string;
@@ -63,7 +63,7 @@ export type AssessmentQuestionImage = {
 };
 
 export type AssessmentQuestion = {
-  sourceVersion?:string;
+  sourceVersion?: string;
   contentVersion?: string;
   shuffleOptions?: boolean;
   id: string;
@@ -96,22 +96,39 @@ export type AssessmentQuestion = {
   sourceQuestionId?: string;
 };
 
+// Optional in the current catalogue. Published sets may carry these defaults.
+// They affect the next regular round only. A saved order always wins.
+export type QuizDefaults = {
+  mode: string;
+  order: string;
+  limit: number;
+  feedback: string;
+  shuffle: boolean;
+};
+
+export type ContentVersions = {
+  contentVersion?: string;
+  sourceVersions?: Record<string,string>;
+};
+
 export type Assessment = {
   contentVersion?: string;
-  quiz?: {mode:string; order:string; limit:number; feedback:string; shuffle:boolean};
+  quiz?: QuizDefaults;
   id: string;
   lectureCode: string;
   title: string;
   block: string;
   subject?: AssessmentSubject;
   sourceSummary: string;
+  sourceCitation?: string;
+  scopeNote?: string;
   learningObjectives: LearningObjective[];
   questions: AssessmentQuestion[];
   active?: boolean;
 };
 
 export type AssessmentSummary = {
-  contentVersion?:string;
+  contentVersion?: string;
   id: string;
   lectureCode: string;
   title: string;
@@ -145,7 +162,9 @@ export type AnswerStatus = "correct" | "partial" | "incorrect";
 export type AnalysisPriority = "high" | "medium" | "low";
 
 export type StoredQuestionResult = {
-  sourceAssessmentId?: string; sourceQuestionId?: string; contentVersion?: string;
+  contentVersion?: string;
+  sourceAssessmentId?: string;
+  sourceQuestionId?: string;
   confidence?: QuestionConfidence;
   questionId: string;
   answer: UserAnswer;
@@ -198,9 +217,7 @@ export type QuestionStat = {
   mistakeType?: QuestionMistakeType;
 };
 
-export type QuizAttempt = {
-  sourceVersions?:Record<string,string>;
-  contentVersion?: string;
+export type QuizAttempt = ContentVersions & {
   id: string;
   assessmentId: string;
   mode: QuizMode;
@@ -280,10 +297,8 @@ export type AssessmentProgress = {
   activeSessionClearedAt?: string;
 };
 
-export type ActiveQuizSession = {
-  sourceVersions?:Record<string,string>;
+export type ActiveQuizSession = ContentVersions & {
   feedback?: string;
-  contentVersion?: string;
   roundId?: string;
   assessmentId: string;
   blockId: string;

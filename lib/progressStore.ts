@@ -141,7 +141,7 @@ export function confirmProgress(owner: string, saved: Map<string, { progress: As
 function writeAll(value: Record<string, AssessmentProgress>, changed?: string[]): void {
   if (typeof window === "undefined") return;
   const owner = accountKey();
-  const entries = Object.entries(value);
+
   // Keep every signed-in history in the same account-scoped cache. Unscoped
   // legacy attempts stay intact on this device. Restore account data from sync.
   if (owner) {
@@ -153,7 +153,7 @@ function writeAll(value: Record<string, AssessmentProgress>, changed?: string[])
     }
     window.localStorage.setItem(owner, JSON.stringify(value));
   }
-  const general = Object.fromEntries(entries.filter(([id]) => !personal(id)));
+  const general = owner ? value : Object.fromEntries(Object.entries(value).filter(([id]) => !personal(id)));
   if (!owner && (!changed || changed.some((id) => !personal(id)))) {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...legacyAltfragen, ...general }));
   }
@@ -165,6 +165,12 @@ function writeAll(value: Record<string, AssessmentProgress>, changed?: string[])
 
 export function getProgress(assessmentId: string): AssessmentProgress {
   return cloneProgress(readAll()[assessmentId] || emptyProgress(assessmentId));
+}
+
+// Rendering and selection may share this snapshot. Writes replace the affected records.
+// Keep getAllProgress() as a defensive deep copy for exports and mutable consumers.
+export function getProgressSnapshot(): Readonly<Record<string, AssessmentProgress>> {
+  return readAll();
 }
 
 export function getAllProgress(): Record<string, AssessmentProgress> {
@@ -295,7 +301,7 @@ function newestTimestamp(left?: string, right?: string): string | undefined {
 }
 
 export function resetProgress(assessmentId: string): void {
-  const all = readAll();
+  const all = { ...readAll() };
   delete all[assessmentId];
   writeAll(all, [assessmentId]);
   clearReadiness();
@@ -423,16 +429,17 @@ export function recordCrossAssessmentQuestionStats(
     mistakeType?: QuestionStat["mistakeType"];
   }>
 ): string[] {
-  const all = readAll();
+  const all = { ...readAll() };
   const changed = new Set<string>();
 
   rows.forEach((row) => {
     const observation = telemetry[row.question.id];
     if (!observation?.sourceAssessmentId || !observation.sourceQuestionId) return;
-    const assessmentProgress = all[observation.sourceAssessmentId]
-      || emptyProgress(observation.sourceAssessmentId);
-    const stat = assessmentProgress.questionStats[observation.sourceQuestionId]
-      || defaultQuestionStat();
+    const previous = all[observation.sourceAssessmentId];
+    const assessmentProgress = previous
+      ? { ...previous, questionStats: { ...previous.questionStats }, errorTags: { ...previous.errorTags } }
+      : emptyProgress(observation.sourceAssessmentId);
+    const stat = { ...(assessmentProgress.questionStats[observation.sourceQuestionId] || defaultQuestionStat()) };
     const previousSeen = stat.seen;
     if (!isAnswered(row.question,row.answer)) return;
     if (!previousSeen) stat.firstCorrect = row.correct;

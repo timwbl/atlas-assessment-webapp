@@ -1,0 +1,28 @@
+.pending {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+:global(a[data-learning-link]):has(> .pending) {
+  cursor: progress;
+  opacity: 0.68;
+  transition: opacity 100ms ease 100ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :global(a[data-learning-link]):has(> .pending) {
+    transition: none;
+  }
+}
+
+/* Prevent body text showing through the fixed controls while scrolling,
+   including browsers which don't composite the background blur. */
+:global(.app-topbar).bar,
+:global(.atlas-account-chrome).bar,
+:global(.mobile-nav).dock {
+  background: var(--atlas-panel-strong) !important;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none !important;
+}

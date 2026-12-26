@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { useState } from "react";
 import { ensureSession } from "@/lib/supabaseClient";
 import { clearEkpSelfTest } from "@/lib/assessmentClient";
@@ -51,8 +52,8 @@ export function AdminAltfragenCatalogImport({ onImported }: { onImported: () => 
           <input type="file" accept=".json,application/json" className="input mt-1"
             onChange={(event) => setFile(event.target.files?.[0] || null)} />
         </label>
-        <button className="btn-primary" type="button" disabled={!file || saving} onClick={() => void upload()}>
-          {saving ? "Importiert …" : "Kataloge importieren"}
+        <button aria-busy={saving} className="btn-primary" type="button" disabled={!file || saving} onClick={() => void upload()}>
+          <ActionLabel busy={saving}>Kataloge importieren</ActionLabel>
         </button>
       </div>
       {message && <p className="mt-2" role="status">{message}</p>}

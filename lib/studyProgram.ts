@@ -1,4 +1,4 @@
-import { isEkpSelfTest } from "./ekpAltfragen";
+import { isEkpExercise } from "./ekpAltfragen";
 import type { AssessmentSummary } from "./types";
 
 export type StudyYear = "year1" | "year2" | "year3" | "year4";
@@ -232,7 +232,7 @@ export function blockIdForContent(
 
 // The fourth year has one EKP semester and no teaching blocks.
 export function dailyTrainingScope(item:Pick<AssessmentSummary,"id"|"title"|"block"|"lectureCode">) {
-  return isEkpSelfTest(item.id) ? item.id : blockIdForContent(item);
+  return isEkpExercise(item.id) ? item.id : blockIdForContent(item);
 }
 
 export function examForContent(
@@ -276,6 +276,12 @@ export function legacySemesterId(
   return null;
 }
 
+// EKP has one public exercise set across the entire year. Keep this scope
+// distinct from the dated semesters used for downloads and study settings.
+export function practiceCatalogId(value: StudySemester | null, year: StudyYear | null) {
+  return year === "year4" ? "EKP" : legacySemesterId(value, year) || "";
+}
+
 export function matchesStudyProfile(
   assessment: Pick<AssessmentSummary, "block" | "title" | "lectureCode"> & {id?:string},
   settings: UserStudySettings,
@@ -284,8 +290,8 @@ export function matchesStudyProfile(
   if (isThreeDContent(assessment)) return false;
   const altfragen = isAltfragenValue(assessment.block);
   if (options.altfragen ? !altfragen : altfragen) return false;
-  if (!options.altfragen && settings.studyYear==="year4") return isEkpSelfTest(assessment.id);
-  if (!options.altfragen && isEkpSelfTest(assessment.id)) return !settings.studyYear;
+  if (!options.altfragen && settings.studyYear==="year4") return isEkpExercise(assessment.id);
+  if (!options.altfragen && isEkpExercise(assessment.id)) return !settings.studyYear;
   if (!settings.studyYear || !settings.semester) return true;
 
   const blockId = blockIdForContent(assessment);

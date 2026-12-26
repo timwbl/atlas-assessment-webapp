@@ -1,24 +1,25 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import styles from "./StudyDetail.module.css";
 import { AtlasIcon } from "./AtlasIcon";
-import { openSummaryDownload, loadSummaryDownloads, semesterTitle, type SummaryDownload } from "@/lib/summaryDownloads";
+import { openSummaryDownload, semesterTitle, type SummaryDownload } from "@/lib/summaryDownloads";
 import {
-  canEditSummaryLinks,
+  canEditSummaryLinks, downloadsForLecture,
   createDraftSummaryLink,
   findCandidateSummaries,
   pageRangeLabel,
   resolveSummaryLink,
   saveSummaryLink,
-  summaryLinkLabel,
   type ResolvedSummaryLink,
   type SummaryLink
 } from "@/lib/summaryLinks";
+import { useUserStudyContext } from "./study/UserStudyProvider";
 import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
-import type { Assessment } from "@/lib/types";
+import type { LectureIdentity } from "@/lib/studyMenu";
 
 type Props = {
-  assessment: Assessment;
+  assessment: LectureIdentity;
 };
 
 export function SummaryLinkPanel({ assessment }: Props) {
@@ -32,10 +33,12 @@ export function SummaryLinkPanel({ assessment }: Props) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [canEdit, setCanEdit] = useState(false);
+  const { profile, hydrated } = useUserStudyContext();
 
   useEffect(() => {
     let active = true;
-    void Promise.all([resolveSummaryLink(assessment), loadSummaryDownloads()])
+    const available = downloadsForLecture(assessment);
+    void Promise.all([resolveSummaryLink(assessment, available), available])
       .then(([nextResolved, nextDownloads]) => {
         if (!active) return;
         setResolved(nextResolved);
@@ -50,6 +53,11 @@ export function SummaryLinkPanel({ assessment }: Props) {
   useEffect(() => {
     let active = true;
     function refreshPermission() {
+      if (!hydrated || profile?.role !== "admin") {
+        setCanEdit(false);
+        setEditing(false);
+        return;
+      }
       void canEditSummaryLinks()
         .then((allowed) => {
           if (!active) return;
@@ -69,7 +77,7 @@ export function SummaryLinkPanel({ assessment }: Props) {
       active = false;
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refreshPermission);
     };
-  }, []);
+  }, [profile, hydrated]);
 
   const candidates = useMemo(() => {
     return findCandidateSummaries(assessment, downloads);
@@ -138,33 +146,23 @@ export function SummaryLinkPanel({ assessment }: Props) {
   if (!resolved && !candidates.length) return null;
 
   return (
-    <section className="summary-link-panel" aria-label="Zusammenfassung zur Vorlesung">
-      <div className="summary-link-panel-main">
-        <span className="summary-link-panel-icon" aria-hidden="true">
-          <AtlasIcon name="book" />
-        </span>
-        <div>
-          <span className="summary-link-panel-label">Zusammenfassung</span>
-          <strong>{resolved ? summaryLinkLabel(resolved) : "Seite verknüpfen"}</strong>
-          <p>
-            {resolved?.exact
-              ? `${resolved.summary.title} · ${pageRangeLabel(resolved)}`
-              : canEdit
-                ? "Block-Zusammenfassung gefunden. Hinterlege eine Seite, damit ATLAS direkt dorthin springt."
-                : "Passende Block-Zusammenfassung für diese Übung."}
-          </p>
-        </div>
-      </div>
-
-      <div className="summary-link-panel-actions">
+    <section className={styles.summary} aria-label="Zusammenfassung zur Vorlesung">
+      <div className={styles.document}>
         {resolved && (
-          <button type="button" className="summary-link-button" onClick={openLinkedSummary} disabled={busy}>
-            Öffnen
+          <button type="button" className={styles.open} onClick={openLinkedSummary} disabled={busy}>
+            <AtlasIcon name="book" size={20} />
+            <span>
+              {resolved.exact ? "Zusammenfassung · " + pageRangeLabel(resolved) : "Zusammenfassung öffnen"}
+              {resolved.exact && resolved.sectionTitle && resolved.sectionTitle !== assessment.title && (
+                <small>{resolved.sectionTitle}</small>
+              )}
+            </span>
           </button>
         )}
         {canEdit && (
-          <button type="button" className="summary-link-ghost" onClick={() => setEditing((value) => !value)}>
-            {editing ? "Schliessen" : resolved?.exact ? "Bearbeiten" : "Seite setzen"}
+          <button type="button" aria-expanded={editing} className={styles.edit}
+            onClick={() => setEditing((value) => !value)}>
+            {editing ? "Schliessen" : resolved?.exact ? "Bearbeiten" : "Seite festlegen"}
           </button>
         )}
       </div>
@@ -231,7 +229,7 @@ export function SummaryLinkPanel({ assessment }: Props) {
         </div>
       )}
 
-      {message && <p className="summary-link-message">{message}</p>}
+      {message && <p role="status" className="summary-link-message">{message}</p>}
     </section>
   );
 }

@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "./ui/Pending";
 
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import {memory,remember} from "./admin/editorial/client";
@@ -139,7 +140,7 @@ export function AdminAssessmentReviews() {
       {error && <p className="mt-4 rounded-2xl border border-red-300 bg-red-500/10 p-3 text-sm text-red-600">{error}</p>}
 
       {loading && reviews.length === 0 ? (
-        <div className="admin-loading" aria-label="Bewertungen werden geladen"><span /><span /><span /></div>
+        <Pending shape="list" label="Bewertungen laden"/>
       ) : <div className="mt-5 grid gap-3">
         {filtered.map((review) => (
           <article className="admin-review-row" key={review.id}>

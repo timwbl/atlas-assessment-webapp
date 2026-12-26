@@ -32,6 +32,7 @@ import {
   type SemesterAnnouncement
 } from "@/lib/semesterAnnouncement";
 
+import { writeTab } from "@/lib/learningLocation";
 import { APP_VERSION } from "@/lib/appVersion";
 import { dismissRelease, noticeStorageKey, pendingRelease } from "@/lib/releaseNotice";
 
@@ -92,8 +93,11 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     setSuggestedSemester(null);
 
     const guestLocal = readLocalSettings();
-    const cachedId = getStoredSession()?.user.id;
-    let next = cachedId ? readLocalSettings(cachedId) : guestLocal;
+    const cached = getStoredSession()?.user;
+    const cachedId = cached?.id;
+    const previous = cached?.user_metadata?.atlas_study_settings;
+    let next = cachedId && isRecord(previous) ? normalizeStudySettings(previous, false)
+      : cachedId ? readLocalSettings(cachedId) : guestLocal;
     // Use the current account's semester for the preview while its profile loads.
     // Prompts and permissions still wait for the authenticated profile.
     if (generation === 1 && cachedId) setSettings(next);
@@ -102,7 +106,9 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     let announcement: SemesterAnnouncement | null = null;
     let noticeUser: CloudUser | null = null;
     try {
-      const user = await getCurrentUser();
+      const identity = getCurrentUser();
+      const profileRead = cached ? getCurrentProfile(cached,identity).catch(()=>null) : undefined;
+      const user = await identity;
       userId = user?.id || null;
       if (user) {
         noticeUser = user;
@@ -122,7 +128,7 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
         } else {
           next = defaultStudySettings(false);
         }
-        const profile = await getCurrentProfile(user).catch(() => null);
+        const profile = await (profileRead || getCurrentProfile(user).catch(() => null));
         loadedProfile = profile;
         if (profile) announcement = getSemesterAnnouncement(user, profile.close_circle, profile.atlas_plus_free);
       }
@@ -186,6 +192,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     if (owner) {
       const saved = await updateCurrentUserStudySettings(next);
       if (saved?.id !== owner || getStoredSession()?.user.id !== owner) throw new Error("Konto gewechselt");
+      // An explicit profile save supersedes the term picked in this tab.
+      writeTab(owner, "term", null);
       if (!next.studyYear) safeSet(onboardingDismissedKey(owner), "true");
       const period = semesterPeriod();
       if (period && next.semester) {

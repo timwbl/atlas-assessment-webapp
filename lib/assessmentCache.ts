@@ -1,3 +1,4 @@
+import type { StudyMenu } from "./studyMenu";
 import type {
   Assessment,
   LoadedAssessment,
@@ -14,8 +15,16 @@ export async function readCachedAssessments(): Promise<LoadedAssessment[]> {
   return readCacheEntry<LoadedAssessment[]>(FULL_LIST_KEY, []);
 }
 
-export async function readCachedAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
-  return readCacheEntry<LoadedAssessmentSummary[]>(SUMMARY_LIST_KEY, []);
+export async function readCachedAssessmentSummaries(semester = ""): Promise<LoadedAssessmentSummary[]> {
+  return readCacheEntry<LoadedAssessmentSummary[]>(semester ? SUMMARY_LIST_KEY+":"+semester : SUMMARY_LIST_KEY, []);
+}
+
+export function readCachedMenu(id: string) {
+  return readCacheEntry<StudyMenu | null>("menu:"+id, null);
+}
+
+export function writeCachedMenu(menu: StudyMenu) {
+  return writeCacheEntry("menu:"+menu.id, menu);
 }
 
 export async function readCachedAssessment(id: string): Promise<Assessment | null> {
@@ -32,8 +41,8 @@ export async function writeCachedAssessments(assessments: LoadedAssessment[]): P
   );
 }
 
-export async function writeCachedAssessmentSummaries(assessments: LoadedAssessmentSummary[]): Promise<void> {
-  await writeCacheEntry(SUMMARY_LIST_KEY, assessments);
+export async function writeCachedAssessmentSummaries(assessments: LoadedAssessmentSummary[], semester = ""): Promise<void> {
+  await writeCacheEntry(semester ? SUMMARY_LIST_KEY+":"+semester : SUMMARY_LIST_KEY, assessments);
 }
 
 export async function writeCachedAssessment(assessment: Assessment): Promise<void> {
@@ -49,6 +58,7 @@ async function readCacheEntry<T>(id: string, fallback: T): Promise<T> {
       const request = db.transaction(STORE_NAME, "readonly").objectStore(STORE_NAME).get(id);
       request.onsuccess = () => resolve((request.result?.value as T | undefined) ?? fallback);
       request.onerror = () => resolve(fallback);
+      db.close();
     });
   } catch {
     return fallback;
@@ -68,6 +78,7 @@ async function writeCacheEntry(id: string, value: unknown): Promise<void> {
       });
       request.onsuccess = () => resolve();
       request.onerror = () => resolve();
+      db.close();
     });
   } catch {
     // Offline caching is opportunistic and must never block learning.
@@ -87,7 +98,9 @@ function openDatabase(): Promise<IDBDatabase> {
         db.createObjectStore(STORE_NAME, { keyPath: "id" });
       }
     };
-    request.onsuccess = () => resolve(request.result);
+    let blocked = false;
+    request.onblocked = () => { blocked = true; reject(new Error("Cache belegt")); };
+    request.onsuccess = () => blocked ? request.result.close() : resolve(request.result);
     request.onerror = () => reject(request.error);
   });
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import {
   currentReviewProfile,
@@ -85,8 +86,8 @@ export function AssessmentReviewPrompt({ assessment }: Props) {
           />
           {error && <p className="rounded-2xl border border-red-300 bg-red-500/10 p-3 text-sm text-red-600">{error}</p>}
           {message && <p className="rounded-2xl border border-green-300 bg-green-500/10 p-3 text-sm text-green-700">{message}</p>}
-          <button className="btn-primary" disabled={saving} onClick={() => void submit()}>
-            {saving ? "Speichert…" : "Bewertung senden"}
+          <button aria-busy={saving} className="btn-primary" disabled={saving} onClick={() => void submit()}>
+            <ActionLabel busy={saving}>Bewertung senden</ActionLabel>
           </button>
         </div>
       )}

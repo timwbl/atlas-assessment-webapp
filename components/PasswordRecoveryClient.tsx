@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { AtlasLogo } from "./ChristmasDecorations";
@@ -132,14 +133,14 @@ export function PasswordRecoveryClient() {
         {phase === "request" && (
           <form className="auth-form account-gate-form" onSubmit={requestLink}>
             <label><span>E-Mail</span><input className="input" type="email" autoComplete="email" value={email} onChange={(event) => setEmail(event.target.value)} required /></label>
-            <button className="btn-primary" disabled={busy} type="submit">{busy ? "Wird angefordert …" : "Link anfordern"}</button>
+            <button aria-busy={busy} className="btn-primary" disabled={busy} type="submit"><ActionLabel busy={busy}>Link anfordern</ActionLabel></button>
           </form>
         )}
         {phase === "password" && (
           <form className="auth-form account-gate-form" onSubmit={updatePassword}>
             <label><span>Neues Passwort</span><input className="input" type="password" autoComplete="new-password" minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} required /></label>
             <label><span>Passwort wiederholen</span><input className="input" type="password" autoComplete="new-password" minLength={8} value={confirmation} onChange={(event) => setConfirmation(event.target.value)} required /></label>
-            <button className="btn-primary" disabled={busy} type="submit">{busy ? "Wird gespeichert …" : "Passwort speichern"}</button>
+            <button aria-busy={busy} className="btn-primary" disabled={busy} type="submit"><ActionLabel busy={busy}>Passwort speichern</ActionLabel></button>
           </form>
         )}
         {status && <p className="account-status" role="status">{status}</p>}

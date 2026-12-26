@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -212,8 +213,8 @@ export function AdminWorkspace() {
           >
             Zur App
           </Link>
-          <button className="btn-secondary" disabled={locking} onClick={() => void lockAdmin()} type="button">
-            {locking ? "Sperrt…" : "Admin sperren"}
+          <button aria-busy={locking} className="btn-secondary" disabled={locking} onClick={() => void lockAdmin()} type="button">
+            <ActionLabel busy={locking}>Admin sperren</ActionLabel>
           </button>
         </div>
       </header>
@@ -279,11 +280,5 @@ export function AdminWorkspace() {
 }
 
 function AdminLoading() {
-  return (
-    <div className="admin-loading card" aria-label="Admin-Bereich wird geladen">
-      <span />
-      <span />
-      <span />
-    </div>
-  );
+  return <Pending shape="list" label="Adminbereich öffnen"/>;
 }

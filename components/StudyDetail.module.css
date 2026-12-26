@@ -1,0 +1,362 @@
+.page {
+  min-width: 0;
+  color: var(--atlas-text);
+  container: exercise / inline-size;
+}
+.intro,
+.body {
+  max-width: 100%;
+  min-width: 0;
+}
+.intro {
+  padding-bottom: clamp(1.25rem, 3cqi, 2rem);
+}
+.trail {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.85rem;
+  font-size: 0.94rem;
+  font-weight: 570;
+  margin-bottom: 0.7rem;
+}
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  min-height: 44px;
+  color: var(--atlas-active-text);
+  text-decoration: none;
+  padding-right: 0.15rem;
+}
+.back svg {
+  margin-left: -0.25rem;
+}
+.context {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  color: var(--atlas-secondary-text);
+}
+.context::before {
+  content: "";
+  background: var(--atlas-hairline);
+  width: 1px;
+  height: 1.05em;
+}
+.intro h1 {
+  font-size: clamp(1.65rem, 3.55cqi, 2.3rem);
+  line-height: 1.16;
+  font-weight: 720;
+  letter-spacing: -0.034em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+  hyphens: auto;
+}
+.intro > p,
+.body p,
+.body li {
+  max-width: 65ch;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  line-height: 1.5;
+}
+.intro > p {
+  margin-top: 0.7rem;
+}
+.counts {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  overflow: hidden;
+}
+.counts span {
+  position: relative;
+}
+.counts span + span::before {
+  position: absolute;
+  content: "·";
+  left: -0.6rem;
+  color: var(--atlas-secondary-text);
+}
+.intro .counts,
+.body p {
+  color: var(--atlas-secondary-text);
+  font-size: 0.95rem;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.5rem;
+}
+.body > * {
+  min-width: 0;
+}
+.launch {
+  display: grid;
+  gap: 0.3rem;
+}
+.launch > div {
+  min-width: 0;
+}
+.launch :global(.atlas-disclosure-summary) {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  align-items: center;
+}
+.launch :global(.atlas-disclosure-summary)::-webkit-details-marker {
+  display: none;
+}
+.launch details {
+  margin: 0;
+}
+.launch details > summary:focus-visible {
+  border-radius: 0.4rem;
+}
+.launch a {
+  overflow-wrap: anywhere;
+}
+.launch a[class*="btn-"] {
+  border-radius: var(--atlas-radius-md);
+  min-height: 4.65rem;
+  line-height: 1.35;
+}
+.launch a[class*="btn-"] small {
+  margin-top: 0.12rem;
+}
+.summary {
+  margin: 0;
+  padding-block: 0.35rem;
+  border-top: 1px solid var(--atlas-hairline);
+}
+.document {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 0.5rem;
+}
+.document button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 46px;
+  text-align: left;
+  color: var(--atlas-active-text);
+  line-height: 1.3;
+  font-weight: 590;
+}
+.document svg {
+  flex: none;
+}
+.open {
+  flex: 1 0 auto;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.open small {
+  display: block;
+  color: var(--atlas-secondary-text);
+  font-weight: 460;
+  margin-top: 0.2rem;
+}
+.document .edit {
+  color: var(--atlas-secondary-text);
+  font-size: 0.91rem;
+  font-weight: 500;
+}
+.score {
+  padding-block: 1.2rem 0.2rem;
+  border-top: 1px solid var(--atlas-hairline);
+}
+.score h2 {
+  font-size: 1.15rem;
+  font-weight: 670;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.8rem;
+}
+.station {
+  display: grid;
+  gap: 0.55rem;
+  line-height: 1.4;
+  font-weight: 510;
+  font-size: 0.96rem;
+  margin-bottom: 1.15rem;
+}
+.station progress {
+  display: block;
+  width: 100%;
+  height: 0.35rem;
+  background: var(--atlas-hairline);
+  border: 0;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  accent-color: var(--atlas-blue);
+  appearance: none;
+  -webkit-appearance: none;
+}
+.station progress::-webkit-progress-bar {
+  background: var(--atlas-hairline);
+}
+.station progress::-webkit-progress-value {
+  background: var(--atlas-blue);
+  border-radius: 0.5rem;
+}
+.score dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.6rem;
+  line-height: 1.4;
+  margin-bottom: 0.55rem;
+}
+.score dt {
+  color: var(--atlas-secondary-text);
+}
+.score dd {
+  font-weight: 610;
+  font-variant-numeric: tabular-nums;
+}
+.score :is(dl, p) {
+  margin-bottom: 0.75rem;
+}
+.body :is(button, summary) {
+  min-height: 44px;
+}
+.body :is(button, summary):focus-visible,
+.back:focus-visible {
+  outline: 3px solid var(--atlas-blue);
+  outline-offset: 2px;
+}
+.score summary,
+.material summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  list-style: none;
+  cursor: pointer;
+  line-height: 1.4;
+}
+.score summary::-webkit-details-marker,
+.material summary::-webkit-details-marker {
+  display: none;
+}
+.score summary {
+  color: var(--atlas-secondary-text);
+  font-size: 0.92rem;
+  font-weight: 540;
+}
+.score details {
+  border-top: 1px solid var(--atlas-hairline);
+  padding-top: 0.25rem;
+}
+.score button {
+  display: block;
+  text-align: left;
+}
+.material:empty {
+  display: none;
+}
+.material summary {
+  font-weight: 630;
+  font-size: 1.04rem;
+  padding: 0.85rem 0;
+}
+.material li {
+  list-style: disc;
+  margin: 0 0 0.6rem 1.15rem;
+}
+.material :is(p, ul) {
+  margin-bottom: 0.9rem;
+}
+.material details {
+  border-top: 1px solid var(--atlas-hairline);
+}
+.material summary svg,
+.score summary svg {
+  flex: none;
+  transition: transform var(--atlas-motion-fast) var(--atlas-ease-out);
+}
+:is(.material, .score) details[open] > summary svg {
+  transform: rotate(180deg);
+}
+@media (hover: hover) {
+  .document button:hover,
+  .back:hover,
+  .body summary:hover {
+    color: var(--atlas-active-text);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .material summary svg,
+  .score summary svg {
+    transition: none;
+  }
+}
+@container exercise (min-width:45rem) {
+  .body {
+    grid-template-columns: minmax(0, 1.72fr) minmax(15rem, 1fr);
+    grid-template-rows: auto 1fr;
+    gap: 0.3rem clamp(1.5rem, 5cqi, 4rem);
+  }
+  .score {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    border-top: none;
+    border-left: 1px solid var(--atlas-hairline);
+    padding: 0 0 0 clamp(1.5rem, 4cqi, 3rem);
+  }
+  .material {
+    grid-column: 1;
+  }
+}
+@container exercise (max-width:44.99rem) {
+  .trail {
+    margin-bottom: 0.5rem;
+  }
+  .body {
+    gap: 0.8rem;
+  }
+  .score dl {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
+  }
+  .score dl > div {
+    flex-direction: column;
+    gap: 0.2rem;
+    margin: 0;
+    align-items: start;
+  }
+  .score dt {
+    font-size: 0.84rem;
+    overflow-wrap: anywhere;
+  }
+  .score dd {
+    font-size: 1.07rem;
+  }
+}
+@container exercise (max-width:23rem) {
+  .score dl {
+    display: block;
+  }
+  .score dl > div {
+    flex-direction: row;
+    align-items: baseline;
+    margin-bottom: 0.45rem;
+  }
+  .score dt,
+  .score dd {
+    font-size: 0.96rem;
+  }
+  .trail {
+    gap: 0.25rem 0.55rem;
+  }
+  .context {
+    gap: 0.55rem;
+  }
+}

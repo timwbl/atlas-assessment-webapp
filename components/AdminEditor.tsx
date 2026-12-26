@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "./ui/Pending";
 
 import Link from "next/link";
 import {useRead,Status} from "./admin/editorial/client";
@@ -186,7 +187,7 @@ function LegacyEditor({contentType}:{contentType:"assessment"|"altfragen"}){
       <div>
         {catalogImport}
         {loading ? (
-          <div className="admin-loading card" aria-label="Kataloge werden geladen"><span /><span /><span /></div>
+          <Pending shape="list" label="Kataloge laden"/>
         ) : error ? (
           <div className="admin-alert admin-alert--error" role="alert">{error}</div>
         ) : (

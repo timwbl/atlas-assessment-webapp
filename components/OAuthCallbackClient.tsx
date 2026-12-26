@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { AtlasLogo } from "./ChristmasDecorations";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -10,7 +11,7 @@ type OAuthCallbackState = "verifying" | "success" | "error";
 
 export function OAuthCallbackClient() {
   const [state, setState] = useState<OAuthCallbackState>("verifying");
-  const [message, setMessage] = useState("Deine Anmeldung wird sicher abgeschlossen.");
+  const [message, setMessage] = useState("");
   const [email, setEmail] = useState("");
   const [returnTo, setReturnTo] = useState("/");
 
@@ -25,9 +26,7 @@ export function OAuthCallbackClient() {
         setReturnTo(result.returnTo);
         setState("success");
         setMessage("Du bist jetzt mit ATLAS angemeldet.");
-        window.setTimeout(() => {
-          window.location.assign(result.returnTo);
-        }, 900);
+        window.location.replace(result.returnTo);
       } catch (error) {
         if (!active) return;
         setState("error");
@@ -49,7 +48,7 @@ export function OAuthCallbackClient() {
         </div>
 
         <div className={`confirmation-state-icon is-${state}`} aria-hidden="true">
-          {state === "verifying" && <AtlasIcon className="confirmation-spinner" name="loaderCircle" size={22} />}
+          {state === "verifying" && <Pending label="Anmeldung prüfen"/>}
           {state === "success" && <AtlasIcon name="check" size={24} />}
           {state === "error" && <AtlasIcon name="circleAlert" size={24} />}
         </div>
@@ -62,7 +61,7 @@ export function OAuthCallbackClient() {
               ? "Angemeldet"
               : "Anmeldung fehlgeschlagen"}
         </h1>
-        <p>{message}</p>
+        {message && <p>{message}</p>}
         {state === "success" && email && <div className="confirmation-email">{email}</div>}
 
         {state === "success" && (

@@ -1,6 +1,7 @@
-.introduction { max-width: 28rem; text-align: center; font-weight: 450; text-wrap: balance; }
-.introduction h1 { margin: 0 0 .5rem; color: var(--atlas-text); }
-.introduction p { margin: 0; }
+/* Keep the pre-hydration frame identical to the intro surface. The status
+   remains available if the client bundle itself is slow or unavailable. */
+.boot:global(.account-gate--loading) { background: var(--atlas-bg); }
+.introduction { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden; }
 .page.page { padding: max(20px, env(safe-area-inset-top)) 16px max(20px, env(safe-area-inset-bottom)); }
 .page :global(.account-gate-card) { padding: clamp(20px, 4vw, 32px); width: min(100%, 465px); }
 .page :global(.account-gate-brand) { margin-bottom: 18px; gap: 10px; }
@@ -8,6 +9,9 @@
 .heading h1, .confirm h1 { margin: 0; font-size: clamp(1.5rem, 5.8vw, 1.85rem); line-height: 1.15; letter-spacing: -.035em; }
 .heading p, .confirm p { margin: 8px 0 17px; color: var(--atlas-secondary-text); line-height: 1.45; font-size: .94rem; }
 .page :global(.auth-tabs) { margin: 0; }
+.page :global(.auth-tabs) button[aria-pressed="false"] {
+  color: color-mix(in srgb, var(--atlas-secondary-text) 84%, var(--atlas-text));
+}
 .page :global(.auth-provider-grid) { margin-top: 14px; }
 .page :global(.auth-provider-button) { min-height: 44px; }
 .page :global(.auth-divider) { margin: 14px 0; }

@@ -5,6 +5,10 @@ export const confidenceLabels = { guess: "Geraten", unsure: "Unsicher", sure: "S
 export function isWeak(stat?: QuestionStat) {
   return !!stat?.seen && (stat.lastCorrect === false || stat.confidence === "guess" || stat.confidence === "unsure");
 }
+export function matchesReview(stat:QuestionStat|undefined,kind:QuickTrainingType,unsureOnly=false) {
+  if (unsureOnly) return !!stat?.seen && (stat.confidence==="unsure" || stat.confidence==="guess");
+  return kind==="marked" ? !!stat?.markedForReview : kind==="wrong" && stat?.lastCorrect===false;
+}
 export function roundCounts(sources: {id: string; questionIds: string[]}[],
   progress: Record<string, AssessmentProgress | null | undefined>, limit = 20) {
   let total = 0, unseen = 0, weak = 0;

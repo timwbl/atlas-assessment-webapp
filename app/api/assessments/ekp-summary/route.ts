@@ -10,9 +10,11 @@ const headers = { "Cache-Control": "private, no-store", Vary: "Authorization" };
 // The catalogue index is also available to daily-round accounts. Never serve
 // solutions, drafts or a caller-supplied catalogue ID from this endpoint.
 export async function GET(request: Request) {
-  const result = await authenticateWithRead(request, () => loadEkpAssessment(EKP_SELF_TEST_ID));
+  const result = await authenticateWithRead(request, () => loadEkpAssessment(EKP_SELF_TEST_ID, false, false, true))
+    .catch(() => undefined);
+  if (result === undefined) return NextResponse.json({}, { status:503, headers });
   if (!result) return NextResponse.json({}, { status:401, headers });
   const assessment = result.data;
-  if (!assessment) return NextResponse.json({}, { status:404, headers });
+  if (!assessment?.questions.length) return NextResponse.json({}, { status:404, headers });
   return NextResponse.json({ assessment:summarizeAssessment(assessment) }, { headers });
 }

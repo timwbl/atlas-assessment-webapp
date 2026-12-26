@@ -1,5 +1,5 @@
-import { ResponsiveLearningRoute } from "@/components/responsive/ResponsiveLearningRoute";
+import { DesktopProgress } from "@/components/DesktopProgress";
 
 export default function ProgressPage() {
-  return <ResponsiveLearningRoute mobileView="progress" />;
+  return <DesktopProgress />;
 }

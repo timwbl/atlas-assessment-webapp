@@ -1,3 +1,5 @@
+import { AtlasPageLoading } from "../AtlasPageLoading";
+
 type PageStateProps = {
   eyebrow?: string;
   title: string;
@@ -15,16 +17,10 @@ export function PageState({
   actionLabel,
   onAction
 }: PageStateProps) {
+  if (loading) return <AtlasPageLoading title={title}/>;
   return (
-    <main className="shell page-state-shell" aria-busy={loading}>
-      <section className="card page-state-card" role={loading ? "status" : "alert"}>
-        {loading && (
-          <div className="page-state-skeleton" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-          </div>
-        )}
+    <main className="shell page-state-shell">
+      <section className="card page-state-card" role="alert">
         {eyebrow && <p className="eyebrow">{eyebrow}</p>}
         <h1>{title}</h1>
         <p>{message}</p>

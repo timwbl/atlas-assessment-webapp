@@ -15,7 +15,7 @@
 .action,.links,.links a { display:flex; align-items:center; gap:.3rem; }
 .action { color:var(--atlas-active-text); font-weight:590; font-size:.91rem; cursor:pointer; }
 .links { justify-content:space-between; flex-wrap:wrap; }
-.depth { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.55rem; }
+.depth { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,6.5rem),1fr)); gap:.55rem; }
 .depth button { color:var(--atlas-text); display:grid; align-content:center; gap:.14rem; padding:.85rem .25rem;
   background:var(--atlas-panel-tint); border-radius:15px; border:1px solid var(--atlas-hairline); }
 .depth strong { font-size:.98rem; font-weight:650; margin-bottom:.25rem; }

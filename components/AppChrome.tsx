@@ -1,6 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { AccountMenu } from "./AccountMenu";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent } from "react";
@@ -9,10 +9,11 @@ import { SupportAtlas } from "./SupportAtlas";
 import { AdminShortcut } from "./AdminShortcut";
 import { brandVariant } from "@/lib/brandAssets";
 import { AtlasBrand, useBrandMember } from "./AtlasBrand";
-import { BrandContext } from "./BrandContext";
 import { AtlasTabIntro, useTabIntro } from "./AtlasTabIntro";
+import { BrandContext } from "./BrandContext";
 import { MainNav } from "./MainNav";
 import { MobileNav } from "./MobileNav";
+import navigation from "./LearningLink.module.css";
 import { ServiceWorkerRegistration } from "./ServiceWorkerRegistration";
 import { APP_VERSION } from "@/lib/appVersion";
 import { StudyPrompts } from "./study/StudyPrompts";
@@ -23,13 +24,6 @@ import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT, type AssessmentRouteContext } f
 
 const SIDEBAR_COLLAPSED_KEY = "atlas:sidebar-collapsed:v1";
 const APP_VERSION_KEY = "atlas:last-app-version";
-const APP_REFRESH_KEY = `atlas:version-refresh:${APP_VERSION}`;
-
-const AccountMenu = dynamic(
-  () => import("./AccountMenu").then((module) => module.AccountMenu),
-  { ssr: false }
-);
-
 export function AppChrome({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   // A fresh browser document owns one set of entrance animations. Neither
@@ -40,11 +34,11 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean | null>(null);
   const isAltfragenContext = useAltfragenRouteContext(pathname);
   const plan = useAccessPlan(pathname);
-  const [versionReady, setVersionReady] = useState(false);
   const isAuth = pathname.startsWith("/auth/");
-  const intro = useTabIntro(pathname, versionReady);
   const member = useBrandMember(!/^\/(admin|auth|datenschutz|nutzungsbedingungen|maintenance)(\/|$)/.test(pathname));
   const variant = brandVariant(member, plan.mode === "plus");
+  const introReady = member !== undefined && plan.mode !== "loading";
+  const intro = useTabIntro(pathname, introReady);
 
   // Root tokens also reach dialogs and menus rendered through portals.
   useLayoutEffect(() => {
@@ -54,59 +48,24 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
     return () => { delete root.dataset.atlasAccent; };
   }, [variant]);
 
-  useEffect(() => {
-    const stored = window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY);
-    setSidebarCollapsed(stored === "true");
+  useLayoutEffect(() => {
+    try { setSidebarCollapsed(window.localStorage.getItem(SIDEBAR_COLLAPSED_KEY)==="true"); }
+    catch { setSidebarCollapsed(false); }
   }, []);
 
-  useLayoutEffect(() => {
-    // Never reload a confirmation or recovery link while it is being consumed.
-    if (isAuth) return;
+  useEffect(() => {
+    // Updating the worker is non-blocking. Never navigate away from unsaved answers.
+    if (isAuth || pathname.startsWith("/admin")) return;
     try {
-      const storedVersion = window.localStorage.getItem(APP_VERSION_KEY);
-      if (storedVersion !== APP_VERSION) window.localStorage.setItem(APP_VERSION_KEY, APP_VERSION);
-      if (!storedVersion || storedVersion === APP_VERSION || window.sessionStorage.getItem(APP_REFRESH_KEY) === "true") {
-        setVersionReady(true);
-        return;
-      }
-      window.sessionStorage.setItem(APP_REFRESH_KEY, "true");
-    } catch {
-      setVersionReady(true);
-      return;
-    }
-    const cleanup = async () => {
-      if ("caches" in window) {
-        const keys = await window.caches.keys();
-        await Promise.all(keys.filter((key) => key.startsWith("atlas-")).map((key) => window.caches.delete(key)));
-      }
-      if ("serviceWorker" in navigator) {
-        const registrations = await navigator.serviceWorker.getRegistrations();
-        await Promise.all(registrations.map((registration) => registration.unregister().catch(() => false)));
-      }
-    };
-    // Keep a stalled cache or worker operation from blocking the launch screen.
-    const reload = () => {
-      const url = new URL(window.location.href);
-      url.searchParams.set("atlas-refresh", APP_VERSION);
-      window.location.replace(url.toString());
-    };
-    const fallback = window.setTimeout(reload, 2500);
-    let cancelled = false;
-    const finish = () => {
-      window.clearTimeout(fallback);
-      if (!cancelled) reload();
-    };
-    void cleanup().then(finish, finish);
-    return () => {
-      cancelled = true;
-      window.clearTimeout(fallback);
-    };
-  }, [isAuth]);
+      if(window.localStorage.getItem(APP_VERSION_KEY)!==APP_VERSION)
+        window.localStorage.setItem(APP_VERSION_KEY,APP_VERSION);
+    } catch { /* Storage is optional. */ }
+  }, [pathname,isAuth]);
 
   useEffect(() => {
     if (sidebarCollapsed === null) return;
     document.body.classList.toggle("atlas-sidebar-collapsed", sidebarCollapsed);
-    window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sidebarCollapsed));
+    try { window.localStorage.setItem(SIDEBAR_COLLAPSED_KEY, String(sidebarCollapsed)); } catch { /* Session only. */ }
     return () => document.body.classList.remove("atlas-sidebar-collapsed");
   }, [sidebarCollapsed]);
 
@@ -114,9 +73,6 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   if (pathname.startsWith("/admin") || isAuth) {
     return <><ServiceWorkerRegistration />{children}</>;
   }
-  // A version refresh can span several frames. Mount the dashboard only
-  // once the tab has decided whether to open the full-screen intro.
-  if (!versionReady || !intro.resolved) return <div className="atlas-launch-surface" role="status" aria-label="ATLAS lädt" />;
   const isQuiz = pathname.startsWith("/quiz/");
 
   return (
@@ -137,20 +93,22 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
           <MobileNav isAltfragenContext={isAltfragenContext} pathname={pathname} />
         </>
       )}
-      <div className="atlas-account-chrome">
+      <div className={"atlas-account-chrome " + navigation.bar} role="region" aria-label="ATLAS und Konto">
         <AtlasBrand variant={variant} />
         {!isQuiz && pathname !== "/abo" && <SupportAtlas showTrigger={member?.role === "student"} />}
         {!isQuiz && <AdminShortcut admin={member?.role === "admin"} />}
         <AccountMenu />
       </div>
-      {intro.active && <AtlasTabIntro variant={variant} loading={member === undefined || plan.mode === "loading"} dismiss={intro.dismiss} />}
-      {versionReady && !intro.active && <StudyPrompts />}
+      {intro.active && (
+        <AtlasTabIntro variant={variant} ready={introReady} dismiss={intro.dismiss} />
+      )}
+      {!intro.active && <StudyPrompts />}
       <AccessContent plan={plan}>{children}</AccessContent>
       {!isQuiz && (
         <footer className="atlas-footer">
           <span>ATLAS {APP_VERSION}</span>
-          <Link href="/datenschutz">Datenschutz</Link>
-          <Link href="/nutzungsbedingungen">Nutzungsbedingungen</Link>
+          <Link prefetch={false} href="/datenschutz">Datenschutz</Link>
+          <Link prefetch={false} href="/nutzungsbedingungen">Nutzungsbedingungen</Link>
           <span>© Tim Weibel</span>
         </footer>
       )}
@@ -195,7 +153,7 @@ function AppTopbar({
 }) {
   const label = topbarLabel(pathname, isAltfragenContext);
   return (
-    <header className="app-topbar" aria-label="Aktueller Bereich">
+    <header className={"app-topbar " + navigation.bar} aria-label="Aktueller Bereich">
       <div className="app-topbar-title">
         <button
           aria-label={collapsed ? "Sidebar einblenden" : "Sidebar ausblenden"}
@@ -219,10 +177,10 @@ function topbarLabel(pathname: string, isAltfragenContext: boolean): string {
   if (pathname.startsWith("/assessments") || pathname.startsWith("/assessment/") || pathname.startsWith("/blocks/")) {
     return "Übungen";
   }
-  if (pathname.startsWith("/train")) return "Trainieren";
-  if (pathname.startsWith("/progress")) return "Lernfortschritt";
+  if (pathname.startsWith("/train")) return "Training";
+  if (pathname.startsWith("/progress")) return "Fortschritt";
   if (pathname === "/downloads/anki") return "Anki-Stapel";
-  if (pathname.startsWith("/downloads")) return "Zusammenfassungen";
+  if (pathname.startsWith("/downloads")) return "Unterlagen";
   if (pathname.startsWith("/altfragen")) return "Altfragen";
   if (pathname.startsWith("/settings")) return "Einstellungen";
   if (pathname.startsWith("/datenschutz")) return "Datenschutz";

@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { AtlasLogo } from "./ChristmasDecorations";
 import { FormEvent, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -62,8 +63,8 @@ export function MaintenanceAccess() {
             autoFocus
           />
           {error && <p className="maintenance-error">{error}</p>}
-          <button className="btn-primary" disabled={busy || !password.trim()} type="submit">
-            {busy ? "Zugang wird geprüft..." : "Beta öffnen"}
+          <button aria-busy={busy} className="btn-primary" disabled={busy || !password.trim()} type="submit">
+            <ActionLabel busy={busy}>Beta öffnen</ActionLabel>
           </button>
         </form>
       </section>

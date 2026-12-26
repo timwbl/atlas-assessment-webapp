@@ -1,3 +1,5 @@
+import { AtlasPageLoading } from "@/components/AtlasPageLoading";
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { AnkiDownloads } from "@/components/AnkiDownloads";
 
@@ -7,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function AnkiDownloadsPage() {
-  return <AnkiDownloads />;
+  return <Suspense fallback={<AtlasPageLoading title="Anki-Stapel laden"/>}><AnkiDownloads /></Suspense>;
 }

@@ -1,25 +1,98 @@
-import {enabled, fixture, store, serve,readManifest,active,liveKey,version} from "./editorial/storage";
+import { assessmentIndex, indexedBase } from "./assessmentIndex";
+import {enabled, fixture, store, readManifest, active, activeCreated, liveKey} from "./editorial/storage";
+import { isEkpPractice } from "./ekpAltfragen";
 import { promises as fs } from "fs";
 import path from "path";
+import sourceIndex from "./lectureSources.json";
+import { learningDescription } from "./learningSources";
 import { validateAssessment } from "./assessmentValidator";
 import { summarizeAssessment } from "./assessmentSummary";
+import { dailyTrainingScope, isAltfragenValue } from "./studyProgram";
 import type {
   Assessment,
+  AssessmentSummary,
   LoadedAssessment,
   LoadedAssessmentSummary
 } from "./types";
 
+const sources: Record<string,Pick<Assessment,"sourceCitation"|"scopeNote">> = sourceIndex;
+export function publicAssessment(assessment:Assessment):Assessment {
+  const credit="Basierend auf der Vorlesung Public Health Ethik von Caroline Brall.";
+  if (assessment.id==="assessment_block5_kv05_public_health_ethik_v1" && !assessment.sourceCitation &&
+      assessment.sourceSummary?.trim().endsWith(credit)) {
+    return {...assessment,sourceSummary:assessment.sourceSummary.trim().slice(0,-credit.length).trim(),
+      sourceCitation:"Caroline Brall · Vorlesung Public Health Ethik"};
+  }
+  const note=Object.hasOwn(sources,assessment.id) ? sources[assessment.id] : undefined;
+  // Legacy reports are bound to the original ID. Validated subjects have already
+  // been derived. An explicitly maintained citation supersedes the legacy index.
+  return {...assessment,...(assessment.sourceCitation ? {} : note),
+    sourceSummary: note && !assessment.sourceCitation ? "" : learningDescription(assessment)};
+}
+
 let assessmentFilesPromise: Promise<LoadedAssessment[]> | null = null;
 
-export async function loadAssessmentFiles(): Promise<LoadedAssessment[]> {
-  const files=await loadBaseFiles();
-  if (!enabled()) return files;
+export async function loadAssessmentFiles(acceptId: (id: string) => boolean = () => true): Promise<LoadedAssessment[]> {
+  const files = (await loadBaseFiles()).filter(row => !row.assessment || acceptId(row.assessment.id));
+  // Keep original metadata intact for editor digests and pinned round identities.
+  if (!enabled()) return files.map(row => row.assessment ? {...row,assessment:publicAssessment(row.assessment)} : row);
   const {data:m}=await readManifest();
-  const added=await Promise.all(Object.entries(m.sets).flatMap(([id,state])=>state.created&&liveKey(state)&&!state.hidden?[version(state.created,id)]:[]));
-  const bases=[...files,...added.filter(x=>!files.some(r=>r.assessment?.id===x.id)).map(assessment=>({assessment,file:assessment.id+".json",errors:[],warnings:[]}))];
-  const sets=(await Promise.all(bases.flatMap(r=>r.assessment?[active(r.assessment,m)]:[]))).filter((a):a is Assessment=>!!a);
-  const byId=new Map(sets.map(a=>[a.id,a]));
-  return bases.filter(r=>!r.assessment||byId.has(r.assessment.id)).map(r=>r.assessment?{...r,assessment:byId.get(r.assessment.id)!}:r);
+  const now = Date.now();
+  const known = new Set(files.map(row => row.assessment?.id));
+  const rows = await Promise.all([
+    ...files.map(async row => {
+      if (!row.assessment) return row;
+      const current = await active(row.assessment, m, false, now);
+      return current && { ...row, assessment: publicAssessment(current) };
+    }),
+    ...Object.keys(m.sets).map(async id => {
+      if (known.has(id) || !acceptId(id)) return null;
+      const current = await activeCreated(id, m, now);
+      return current && {file:id+".json", assessment:publicAssessment(current), errors:[], warnings:[]};
+    }),
+  ]);
+  return rows.filter((row): row is LoadedAssessment => row !== null);
+}
+
+// The build index is trusted, incoming composite question IDs are only a
+// filter. Preserve file order and still validate scope, version, pauses and
+// the complete selection in buildPracticeRound. An exam pool can also contain
+// an edited or newly published set whose block changed since the build.
+export function loadRoundCandidates(ids?:string[]): Promise<Assessment[]> {
+  return ids
+    ? candidateFiles({byId:id=>ids.some(q=>q.startsWith(id+"::"))})
+    : candidateFiles({inPool:row=>isAltfragenValue(row.block)});
+}
+
+export function loadDailyCandidates(target: {block:string} | {sources:string[]}) {
+  if ("block" in target) return candidateFiles({inPool:row=>dailyTrainingScope(row)===target.block});
+  const sources = new Set(target.sources);
+  return candidateFiles({byId:id=>sources.has(id)});
+}
+
+type Selection = { byId:(id:string)=>boolean } | { inPool:(row:AssessmentSummary)=>boolean };
+async function candidateFiles(selection:Selection):Promise<Assessment[]> {
+  const selected = (id:string) => !("byId" in selection) || selection.byId(id);
+  const index = !fixture() && await assessmentIndex();
+  if (!index) return (await loadAssessmentFiles(selected)).flatMap(row=>row.assessment ? [row.assessment] : []);
+  const m = enabled() ? (await readManifest()).data : null;
+  const now = Date.now();
+  const tasks:Promise<Assessment | null>[]=[];
+  const known = new Set<string>();
+  for (const row of index) {
+    if (!row.assessment) continue;
+    const {id}=row.assessment;
+    known.add(id);
+    const state=m?.sets[id];
+    if (!selected(id) || state?.hidden) continue;
+    if ("inPool" in selection && !selection.inPool(row.assessment) && !liveKey(state,now)) continue;
+    tasks.push(indexedBase(row).then(base=>m ? active(base,m,false,now) : base));
+  }
+  if (m) for (const [id,state] of Object.entries(m.sets)) {
+    if (!state.created || known.has(id) || state.hidden || !liveKey(state,now) || !selected(id)) continue;
+    tasks.push(activeCreated(id,m,now));
+  }
+  return (await Promise.all(tasks)).flatMap(item=>item ? [publicAssessment(item)] : []);
 }
 
 export async function loadBaseFiles(refresh=false): Promise<LoadedAssessment[]> {
@@ -34,7 +107,6 @@ export async function loadBaseFiles(refresh=false): Promise<LoadedAssessment[]> 
 
 async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
   const directory = path.join(process.cwd(), "public", "assessments");
-  const loaded: LoadedAssessment[] = [];
 
   let files: string[] = [];
   try {
@@ -45,32 +117,23 @@ async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
     return [];
   }
 
-  for (const file of files) {
-    const fullPath = path.join(directory, file);
-
+  async function read(file:string):Promise<LoadedAssessment> {
     try {
-      const raw = JSON.parse(await fs.readFile(fullPath, "utf8")) as unknown;
+      const raw = JSON.parse(await fs.readFile(path.join(directory,file),"utf8")) as unknown;
       const result = validateAssessment(raw);
-
-      if (result.ok) {
-        loaded.push({
-          file,
-          assessment: result.value.active === false ? null : result.value,
-          errors: result.value.active === false ? ["Assessment ist deaktiviert."] : [],
-          warnings: result.warnings
-        });
-      } else {
-        loaded.push({ file, assessment: null, errors: result.errors, warnings: [] });
-      }
+      if (!result.ok) return {file,assessment:null,errors:result.errors,warnings:[]};
+      const inactive = result.value.active===false;
+      return { file, assessment: inactive ? null : result.value,
+        errors: inactive ? ["Assessment ist deaktiviert."] : [], warnings: result.warnings };
     } catch (error) {
-      loaded.push({
-        file,
-        assessment: null,
-        errors: [error instanceof Error ? error.message : "JSON konnte nicht gelesen werden."],
-        warnings: []
-      });
+      return {file, assessment:null, errors:[error instanceof Error ? error.message : "JSON konnte nicht gelesen werden."], warnings:[]};
     }
   }
+  // Keep file order deterministic and avoid hundreds of simultaneous reads
+  // when the editorial index is cold or explicitly refreshed.
+  const loaded:LoadedAssessment[]=[];
+  for (let start=0; start<files.length; start+=12)
+    loaded.push(...await Promise.all(files.slice(start,start+12).map(read)));
 
   if(fixture()){
     const extra=await store().get("fixture",{type:"json"}) as Assessment[];
@@ -79,22 +142,56 @@ async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
   return loaded;
 }
 
-export async function loadAssessmentSummaries(): Promise<LoadedAssessmentSummary[]> {
-  const loaded = await loadAssessmentFiles();
-  return loaded.map((item) => ({
-    file: item.file,
-    assessment: item.assessment ? summarizeAssessment(item.assessment) : null,
-    errors: item.errors,
-    warnings: item.warnings
+function summarizeFiles(loaded: LoadedAssessment[]): LoadedAssessmentSummary[] {
+  return loaded.map(item => ({...item, assessment: item.assessment ? summarizeAssessment(item.assessment) : null}));
+}
+
+export async function loadAssessmentSummaries(scope: "all" | "semester" | "ekp" = "all"): Promise<LoadedAssessmentSummary[]> {
+  // Only the immutable EKP ID can be filtered before resolving a revision.
+  // Other sets can change block or term in the editor.
+  const acceptId = (id: string) => scope === "all" || (scope === "ekp" ? isEkpPractice(id) : !isEkpPractice(id));
+  // Test databases can inject additional base sets between requests.
+  if (fixture() || process.env.NODE_ENV !== "production") return summarizeFiles(await loadAssessmentFiles(acceptId));
+  const [index, manifest] = await Promise.all([assessmentIndex(), enabled() ? readManifest() : null]);
+  if (!index) return summarizeFiles(await loadAssessmentFiles(acceptId));
+  const selected = index.filter(row => !row.assessment || acceptId(row.assessment.id));
+  if (!manifest) return selected.map(({file, assessment, errors, warnings}) => ({file, assessment, errors, warnings}));
+  const m = manifest.data;
+  const now = Date.now();
+  const ids = new Set(index.map(row => row.assessment?.id));
+  // Do not cache the manifest, access decisions, or scheduled activation times.
+  // Only changed/paused sets need question processing. The summary has no quiz
+  // rules, answers, internal notes or per-question version hashes.
+  const rows = await Promise.all(selected.map(async indexed => {
+    const {revision, ...row} = indexed;
+    if (!row.assessment) return row;
+    const state = m.sets[row.assessment.id];
+    if (state?.hidden) return null;
+    if (!liveKey(state, now) && !state?.paused?.length) {
+      return {...row, assessment: {...row.assessment, contentVersion:revision}};
+    }
+    const current = await active(await indexedBase(indexed), m, false, now);
+    return current && {...row, assessment: summarizeAssessment(current)};
   }));
+  const added = await Promise.all(Object.entries(m.sets).map(async ([id,state]) => {
+    if (ids.has(id) || !acceptId(id) || !state.created || state.hidden || !liveKey(state, now)) return null;
+    const current = await activeCreated(id, m, now);
+    return current && { file:id + ".json", assessment:summarizeAssessment(current), errors:[], warnings:[] };
+  }));
+  return [...rows, ...added].filter((row): row is LoadedAssessmentSummary => row !== null);
+}
+
+async function findBase(id: string) {
+  const index = !fixture() && await assessmentIndex();
+  if (!index) return (await loadBaseFiles()).find(r=>r.assessment?.id===id)?.assessment;
+  const row = index.find(r=>r.assessment?.id===id);
+  return row && indexedBase(row);
 }
 
 export async function loadServerAssessmentById(id: string): Promise<Assessment | null> {
-  const loaded = await loadBaseFiles();
-  const a=loaded.find(item=>item.assessment?.id===id)?.assessment;
-  if(a)return (await serve([a]))[0]||null;
-  if(!enabled())return null;
-  const {data:m}=await readManifest();
-  const state=m.sets[id],key=liveKey(state);
-  return state?.created&&key&&!state.hidden?active(await version(key,id),m):null;
+  const [base, manifest] = await Promise.all([findBase(id), enabled() ? readManifest() : null]);
+  if (!manifest) return base ? publicAssessment(base) : null;
+  const m = manifest.data;
+  const visible = base ? await active(base, m) : await activeCreated(id, m);
+  return visible ? publicAssessment(visible) : null;
 }

@@ -1,64 +1,90 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { useEkpSelfTest } from "./useEkpSelfTest";
-import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen } from "@/lib/altfragenAccess";
-import { isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
-import { loadAssessmentSummaries, loadProtectedAltfragenSummaries } from "@/lib/assessmentClient";
-import { getAllProgress, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
-import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
-import type { AssessmentSummary, AssessmentProgress } from "@/lib/types";
+import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useLearningSources } from "./mobile/useMobileLearningData";
+import { getProgressSnapshot, PROGRESS_CHANGED_EVENT } from "@/lib/progressStore";
+import { accessGeneration, readinessSupplement, subscribeToAccess } from "@/lib/readinessCatalog";
+import { isThreeDContent } from "@/lib/studyProgram";
+import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { isYearOneCatalog, mc1Catalog } from "@/lib/mc1Altfragen";
+import { isMixedRound } from "@/lib/practicePool";
+import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
 
+type Family = NonNullable<Parameters<typeof readinessSupplement>[0]>;
+type PrivateRows = { key: string; rows: AssessmentSummary[]; failed: boolean };
+
+function subscribe(update: () => void) {
+  window.addEventListener(PROGRESS_CHANGED_EVENT, update);
+  return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, update);
+}
+const empty: Record<string, AssessmentProgress> = {};
+
+// The journal only needs question IDs with an error (open or archived).
+// A later cloud merge can introduce a family not present on this device.
 export function useLearningCatalog() {
-  const [catalogs,setCatalogs] = useState<AssessmentSummary[]>([]);
-  const [progress,setProgress] = useState<Record<string,AssessmentProgress>>({});
-  const [loading,setLoading] = useState(true);
-  const [owner,setOwner] = useState("");
-  const [error,setError] = useState("");
-  useEffect(() => {
-    let version = 0;
-    const update = () => {
-      setOwner(getStoredSession()?.user.id || "");
-      setProgress(getAllProgress());
-    };
-    async function refresh() {
-      const current = ++version;
-      const account=getStoredSession()?.user.id || "";
-      setCatalogs([]);
-      update();
-      setLoading(true);
-      setError("");
-      try {
-        const [available,access] = await Promise.all([loadAssessmentSummaries(),canAccessAltfragen({strict:true}).catch(()=>{
-          if (version===current) setError("Die Altfragen-Freigabe konnte nicht geprüft werden.");
-          return false;
-        })]);
-        const extra = access ? await loadProtectedAltfragenSummaries().catch(() => {
-          if (version === current) setError("Geschützte Kataloge konnten nicht geladen werden.");
-          return [];
-        }) : [];
-        if (current !== version || account!==(getStoredSession()?.user.id || "")) return;
-        const unique = new Map<string,AssessmentSummary>();
-        for (const {assessment:a} of [...available,...extra]) {
-          if (a && a.active !== false && !isThreeDContent(a) && (access || !isAltfragenValue(a.block))) unique.set(a.id,a);
-        }
-        setCatalogs([...unique.values()]);
-      } catch {
-        if (current === version) setError("Katalog nicht verfügbar. Versuche es erneut.");
-      } finally { if (current === version) setLoading(false); }
+  const progress = useSyncExternalStore(subscribe, getProgressSnapshot, () => empty);
+  const revision = useSyncExternalStore(subscribeToAccess, accessGeneration, () => 0);
+  const { includeBase, includeEkp, filter } = useMemo(() => {
+    let includeBase = false,
+      includeEkp = false;
+    const families = new Set<Family>();
+    for (const { assessmentId: id, questionStats } of Object.values(progress)) {
+      if (!id || isMixedRound(id) || !Object.values(questionStats || {}).some((q) => q.wrong > 0)) continue;
+      if (isEkpSelfTest(id)) includeEkp = true;
+      else if (ekpCatalog(id)) families.add("ekp");
+      else if (mc1Catalog(id)) families.add("mc1");
+      else if (isYearOneCatalog(id)) families.add("year1");
+      else includeBase = true;
     }
-    void refresh();
-    window.addEventListener(PROGRESS_CHANGED_EVENT, update);
-    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
-    window.addEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
+    return { includeBase, includeEkp, filter: [...families].sort().join(",") };
+  }, [progress]);
+  const learning = useLearningSources({ includeBase, includeEkp });
+  const { owner, ekpFailed } = learning;
+  const key = JSON.stringify([owner, revision, filter]);
+  const [result, setResult] = useState<PrivateRows>();
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!filter || !owner) {
+      setResult(undefined);
+      return;
+    }
+    let active = true;
+    const reads = filter.split(",").map((family) => readinessSupplement(family as Family));
+    void Promise.allSettled(reads).then((replies) => {
+      if (!active) return;
+      setResult({
+        key,
+        rows: replies.flatMap((r) => (r.status === "fulfilled" ? r.value.extra : [])),
+        failed: replies.some((r) => r.status === "rejected"),
+      });
+    });
     return () => {
-      version++;
-      window.removeEventListener(PROGRESS_CHANGED_EVENT, update);
-      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
-      window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, refresh);
+      active = false;
     };
-  },[]);
-  const ekp=useEkpSelfTest(true);
-  const combined=useMemo(()=>ekp.self ? [...catalogs,ekp.self] : catalogs,[catalogs,ekp.self]);
-  return {catalogs:combined,progress,loading,owner,error,ekpLoading:ekp.loading,ekpFailed:ekp.failed};
+  }, [filter, key, owner, retry]);
+  const extra = result?.key === key ? result : undefined;
+  const catalogs = useMemo(
+    () =>
+      [...learning.allAssessments, ...(extra?.rows || [])].filter(
+        (a) => a.active !== false && !isThreeDContent(a),
+      ),
+    [learning.allAssessments, extra],
+  );
+  const error = learning.error || (extra?.failed ? "Geschützte Kataloge konnten nicht geladen werden." : "");
+  const loading = learning.loading || (!!filter && !!owner && !extra);
+  return {
+    catalogs,
+    progress,
+    loading,
+    owner,
+    error,
+    ekpFailed,
+    retry: () => {
+      learning.retry();
+      if (extra?.failed) {
+        setResult(undefined);
+        setRetry((n) => n + 1);
+      }
+    },
+  };
 }

@@ -2,9 +2,15 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
-  // Netlify's production context sets this non-secret build switch. Compile it
-  // into the server handlers and the middleware together, including rollbacks.
   env: { ATLAS_EDITORIAL: process.env.ATLAS_EDITORIAL === "1" ? "1" : "0" },
+  // Resolve direct JSON URLs through the same source projection as the API.
+  // beforeFiles matters: the historic byte-identical inputs live in public/.
+  async rewrites() {
+    return {
+      beforeFiles: [{source:"/assessments/:file.json",destination:"/api/assessments/files/:file"}],
+      afterFiles: [],fallback: []
+    };
+  },
   async headers() {
     return [
       {
@@ -22,6 +28,10 @@ const nextConfig: NextConfig = {
         ]
       })),
       {
+        source: "/atlas-logo.svg",
+        headers: [{ key: "Cache-Control", value: "public, max-age=3600" }]
+      },
+      {
         source: "/sw.js",
         headers: [
           { key: "Cache-Control", value: "no-cache, no-store, must-revalidate" },
@@ -37,16 +47,23 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
+    "/api/assessments/**": ["./.atlas-build/assessments.json", "./public/assessments/*.json"],
     "/api/admin/profile-preview": ["./public/assessments/*.json"],
     "/api/assessments/[id]/export/questions-pdf": [
+      "./public/question-images/*",
+      "./public/images/assessments/*",
       "./assets/fonts/**/*",
       "./node_modules/pdfkit/js/data/**/*"
     ],
     "/api/assessments/[id]/export/solutions-pdf": [
+      "./public/question-images/*",
+      "./public/images/assessments/*",
       "./assets/fonts/**/*",
       "./node_modules/pdfkit/js/data/**/*"
     ],
     "/api/assessments/[id]/export/review-pdf": [
+      "./public/question-images/*",
+      "./public/images/assessments/*",
       "./assets/fonts/**/*",
       "./node_modules/pdfkit/js/data/**/*"
     ]

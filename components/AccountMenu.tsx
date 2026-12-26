@@ -1,8 +1,9 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { SupporterBadge } from "./SupporterBadge";
 
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { CONTACT_EMAIL } from "@/lib/legal";
 import { AtlasLogo } from "./ChristmasDecorations";
@@ -20,7 +21,7 @@ import {
   updateCurrentProfileName,
   type CloudProfile
 } from "@/lib/cloudProgress";
-import { getAllProgress } from "@/lib/progressStore";
+import { getProgressSnapshot } from "@/lib/progressStore";
 import {
   clearOAuthClientSession,
   OAUTH_PROVIDERS,
@@ -28,6 +29,7 @@ import {
   type AtlasOAuthProvider
 } from "@/lib/supabaseOAuth";
 import {
+  getStoredSession,
   AUTH_SESSION_CHANGED_EVENT,
   shouldRememberSession,
   type CloudUser
@@ -38,13 +40,15 @@ import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
 
 import { AtlasDialog } from "./ui/AtlasDialog";
 
+const GoogleMark = dynamic(() => import("next/image"));
+
 const NAME_KEY = "atlas-user-display-name";
 const PROFILE_NAME_CHANGED_EVENT = "atlas-profile-name-changed";
 
 type AuthMode = "signin" | "signup" | "name" | "check-email";
 
 export function AccountMenu() {
-  const { contentSettings: studySettings, isAdmin } = useUserStudyContext();
+  const { contentSettings: studySettings, isAdmin, profile: studyProfile, hydrated } = useUserStudyContext();
   const router = useRouter();
   const menuRef = useRef<HTMLDivElement | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -69,15 +73,30 @@ export function AccountMenu() {
   const [status, setStatus] = useState("");
   const [pendingEmail, setPendingEmail] = useState("");
   const [busy, setBusy] = useState(false);
+  useEffect(()=>{
+    if(!hydrated)return;
+    const active=getStoredSession()?.user || null;
+    setUser(active);
+    if (active && active.id===studyProfile?.id) {
+      setProfile(studyProfile);
+      setName(studyProfile.display_name || "");
+      setProfileChecked(true);
+    } else {
+      setProfile(null);
+      setProfileChecked(!active);
+    }
+  },[hydrated,studyProfile]);
 
   useEffect(() => {
-    setName(window.localStorage.getItem(NAME_KEY) || "");
+    setName("");
     setRememberMe(shouldRememberSession());
-    if (cloudSyncAvailable()) void refreshUser();
-    else setProfileChecked(true);
+    if (!cloudSyncAvailable()) setProfileChecked(true);
 
     function handleSessionChange() {
-      if (cloudSyncAvailable()) void refreshUser();
+      setProfileChecked(false);
+      setName("");
+      setUser(getStoredSession()?.user || null);
+      setProfile(null);
     }
     function handleProfileNameChange(event: Event) {
       const nextName = event instanceof CustomEvent && typeof event.detail === "string"
@@ -139,7 +158,7 @@ export function AccountMenu() {
     : user?.email?.[0]?.toUpperCase() || "A";
   const supporter = !compact && profile?.id === user?.id && profile?.atlas_supporter === true;
   const requiresName = !!user && profileChecked && !profile?.display_name?.trim();
-  const localProgressCount = Object.keys(getAllProgress()).length;
+  const localProgressCount = open ? Object.keys(getProgressSnapshot()).length : 0;
   const accountEmail = user?.email || "Fortschritt lokal gespeichert";
 
   async function refreshUser() {
@@ -349,7 +368,7 @@ export function AccountMenu() {
             {localProgressCount} lokale Übungen · Rolle: {profile?.role === "admin" ? "Administrator:in" : "Teilnehmer:in"}
           </p>
           <AccountMenuItem
-            detail={busy ? "Synchronisiert …" : "Automatisch jede Minute"}
+            detail={busy ? "Abgleich läuft" : "Automatisch jede Minute"}
             disabled={busy}
             icon="sync"
             label="Jetzt synchronisieren"
@@ -409,7 +428,10 @@ export function AccountMenu() {
           </span>
           <span className="account-avatar-copy">
             <strong>{displayName || "Gastprofil"}</strong>
-            <small>{isAdmin ? "ADMIN · Alle Studienjahre" : semesterHeading(studySettings)}</small>
+            <small title={isAdmin ? "Alle Studienjahre" : semesterHeading(studySettings)}>
+              {isAdmin ? "Alle Studienjahre" : semesterHeading(studySettings)
+                .replace("Studienjahr", "Jahr").replace("Fachsemester", "Sem.").replace("Semester", "Sem.")}
+            </small>
           </span>
           <AtlasIcon className="account-avatar-chevron" name="chevronRight" />
         </button>
@@ -513,8 +535,8 @@ export function AccountMenu() {
                   <p>
                     Nach der Bestätigung wirst du auf eine sichere ATLAS-Seite weitergeleitet und automatisch angemeldet.
                   </p>
-                  <button className="btn-primary auth-submit" disabled={busy} type="button" onClick={() => void resendConfirmation()}>
-                    {busy ? "Wird gesendet..." : "Bestätigungsmail erneut senden"}
+                  <button aria-busy={busy} className="btn-primary auth-submit" disabled={busy} type="button" onClick={() => void resendConfirmation()}>
+                    <ActionLabel busy={busy}>Bestätigungsmail erneut senden</ActionLabel>
                   </button>
                   <button className="btn-secondary auth-submit" type="button" onClick={() => {
                     setAuthMode("signin");
@@ -537,7 +559,7 @@ export function AccountMenu() {
                           onClick={() => void startOAuth(item.provider)}
                           type="button"
                         >
-                          <span><Image alt="" src="/google-sign-in-mark.png" width={20} height={20} /></span>
+                          <span><GoogleMark alt="" src="/google-sign-in-mark.png" width={20} height={20} /></span>
                           <strong>Mit {item.label} fortfahren</strong>
                         </button>
                       ))}
@@ -610,19 +632,19 @@ export function AccountMenu() {
                 )}
 
                 {authMode === "name" ? (
-                  <button className="btn-primary auth-submit" disabled={busy || !authName.trim()} type="button" onClick={() => void saveName()}>
-                    {busy ? "Speichert..." : "Name speichern"}
+                  <button aria-busy={busy} className="btn-primary auth-submit" disabled={busy || !authName.trim()} type="button" onClick={() => void saveName()}>
+                    <ActionLabel busy={busy}>Name speichern</ActionLabel>
                   </button>
                 ) : authMode === "signup" ? (
-                  <button className="btn-primary auth-submit" disabled={busy || !authName.trim() || !email || !password} type="button" onClick={() => void createAccount()}>
-                    {busy ? "Erstellt..." : "Registrieren"}
+                  <button aria-busy={busy} className="btn-primary auth-submit" disabled={busy || !authName.trim() || !email || !password} type="button" onClick={() => void createAccount()}>
+                    <ActionLabel busy={busy}>Registrieren</ActionLabel>
                   </button>
                 ) : (
                   <>
-                    <button className="btn-primary auth-submit" disabled={busy || !email || !password} type="button" onClick={() => void login()}>
-                      {busy ? "Meldet an..." : "Anmelden"}
+                    <button aria-busy={busy} className="btn-primary auth-submit" disabled={busy || !email || !password} type="button" onClick={() => void login()}>
+                      <ActionLabel busy={busy}>Anmelden</ActionLabel>
                     </button>
-                    <Link className="auth-text-button" href="/auth/reset-password" onClick={closeAuth}>Passwort vergessen?</Link>
+                    <Link prefetch={false} className="auth-text-button" href="/auth/reset-password" onClick={closeAuth}>Passwort vergessen?</Link>
                     <button className="auth-text-button" disabled={busy || !email.trim()} type="button" onClick={() => void resendConfirmation()}>
                       Bestätigungsmail erneut senden
                     </button>

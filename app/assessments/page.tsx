@@ -1,5 +1,5 @@
-import { ResponsiveLearningRoute } from "@/components/responsive/ResponsiveLearningRoute";
+import { LibraryClient } from "@/components/LibraryClient";
 
 export default function AssessmentsPage() {
-  return <ResponsiveLearningRoute mobileView="assessments" />;
+  return <LibraryClient />;
 }

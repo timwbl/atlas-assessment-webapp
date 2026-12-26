@@ -306,9 +306,13 @@ export function fileToDataUrl(file: File): Promise<string> {
   });
 }
 
-export async function loadSummaryDownloads(strict=false): Promise<SummaryDownload[]> {
-  const downloads = strict?await loadCloudDownloads():await loadAllDownloads();
-  return downloads.filter((item) => !isAltfragenDocument(item) && !isAnkiPackage(item));
+export async function loadSummaryDownloads(options?:boolean | {strict:boolean; blocks?:string[]}): Promise<SummaryDownload[]> {
+  const ids = typeof options === "object" ? options.blocks : undefined;
+  const blocks = ids && SUMMARY_BLOCKS.filter(block => ids.includes(block.id)).map(block=>block.id);
+  if (blocks && !blocks.length) return [];
+  const downloads = await loadAllDownloads(typeof options === "boolean" ? options : options?.strict,
+    blocks ? "&block_id=in.("+blocks.map(encodeURIComponent).join(",")+")" : "&block_id=not.like.altfragen-*&file_name=not.ilike.*.apkg");
+  return downloads.filter(item => !isAltfragenDocument(item) && !isAnkiPackage(item) && (!blocks || blocks.includes(item.blockId)));
 }
 
 function isAnkiPackage(download: Pick<SummaryDownload, "fileName">): boolean {
@@ -320,23 +324,26 @@ export async function loadAnkiDownloads(): Promise<SummaryDownload[]> {
   return downloads.filter((item) => !isAltfragenDocument(item) && isAnkiPackage(item));
 }
 
-export async function loadAltfragenDocuments(strict=false): Promise<AltfragenDocument[]> {
-  const downloads = strict?await loadCloudDownloads():await loadAllDownloads();
+export async function loadAltfragenDocuments(options?:boolean | {strict:boolean}): Promise<AltfragenDocument[]> {
+  const downloads = await loadAllDownloads(typeof options === "boolean" ? options : options?.strict,"&block_id=like.*altfragen-*");
   return downloads.filter(isAltfragenDocument);
 }
 
 async function loadCloudDownloads(filter = ""): Promise<SummaryDownload[]> {
   const rows = await restRequest<SummaryDownloadRow[]>(
-    "summary_downloads?select=id,title,semester,block_id,block_title,description,version,file_name,file_type,file_size,upload_date,copyright_owner,file_path,download_url,created_at,updated_at&order=semester.asc,block_id.asc,created_at.desc" + filter
+    "summary_downloads?select=id,title,semester,block_id,block_title,description,version,file_name,file_type,file_size,upload_date,copyright_owner,file_path,download_url,created_at,updated_at&order=semester.asc,block_id.asc,created_at.desc" + filter, {signal:AbortSignal.timeout(20_000)}
   );
   return sortSummaryDownloads(rows.map(fromRow));
 }
 
-async function loadAllDownloads(): Promise<SummaryDownload[]> {
+async function loadAllDownloads(strict=false, filter=""): Promise<SummaryDownload[]> {
   if (isSupabaseConfigured()) {
     try {
-      return await loadCloudDownloads();
-    } catch {
+      return await loadCloudDownloads(filter);
+    } catch (error) {
+      // A failed access check must not look like an empty student library.
+      // Existing editor callers retain the local fallback.
+      if (strict) throw error;
       return readLocalDownloads();
     }
   }

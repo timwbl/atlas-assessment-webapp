@@ -15,13 +15,11 @@
 .gold { opacity:0; }
 .ring[data-gold="true"] .gold { opacity:1; }
 .ring[data-gold="true"] .arc { opacity:0; }
-.ring[data-gold="true"] svg { filter:drop-shadow(0 1px 4px #df9d223d); }
 .ring[data-gold="true"] strong { color:#925b05; }
 @media(prefers-color-scheme:dark) {
   .ring[data-gold="true"] strong { color:#ffda7e; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .ring svg { transition:filter var(--atlas-motion-medium) ease; }
   .ring strong { transition:color var(--atlas-motion-medium) ease; }
   .ring stop { transition:stop-color var(--atlas-motion-medium) ease; }
   .ring[data-drawing="true"] stop { transition:none; }

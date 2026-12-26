@@ -1,16 +1,24 @@
+import { toStudyMenu } from "@/lib/studyMenu";
 import {historical,pinSources,sourceHeader} from "@/lib/editorial/storage";
 import { isAltfragenBlock } from "@/lib/altfragenBlock";
+import { catalogResponse } from "@/lib/catalogResponse";
 import { NextResponse } from "next/server";
 import { buildPracticeRound, practiceScope } from "@/lib/practicePool";
-import { loadAssessmentFiles, loadServerAssessmentById } from "@/lib/serverAssessments";
+import { loadRoundCandidates, loadServerAssessmentById, publicAssessment } from "@/lib/serverAssessments";
 import { loadExamPool } from "@/lib/serverExamPool";
 import { examPool, isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
-import { authenticateRequest, authenticateWithRead, canAccessAltfragen } from "@/lib/serverAuth";
+import { authenticateAltfragen, authenticateWithRead } from "@/lib/serverAuth";
 import { loadMc1Assessment } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
+
+async function privateResponse(request:Request, value:unknown) {
+  const response = await catalogResponse(request,value,"private, no-store");
+  response.headers.append("Vary","Authorization");
+  return response;
+}
 
 export async function GET(
   request: Request,
@@ -28,11 +36,13 @@ export async function GET(
       const { auth, data: assessment } = result;
       if (!assessment || (!assessment.active && auth.profile.role !== "admin")) return missing();
       const current=await historical(assessment,requested);
-      return current?NextResponse.json({ assessment:current }, { headers }):missing();
+      return current?privateResponse(request,{assessment:current}):missing();
     }
-    const auth = await authenticateRequest(request);
-    if (!auth) return unauthorized();
-    if (!await canAccessAltfragen(auth)) {
+    const status = await authenticateAltfragen(request).catch(()=>undefined);
+    if (status===undefined) return NextResponse.json({error:"Freigabe nicht verfügbar."},{status:503,headers});
+    if (!status) return unauthorized();
+    const {auth,access} = status;
+    if (!access) {
       return NextResponse.json({ error: "Die Altfragen-Freigabe fehlt." }, { status: 403, headers });
     }
     try {
@@ -47,10 +57,10 @@ export async function GET(
           if (!sources.has(sourceAssessmentId)) sources.set(sourceAssessmentId, []);
           sources.get(sourceAssessmentId)!.push(sourceQuestionId);
         }
-        return NextResponse.json({ sources: Array.from(sources, ([id, questionIds]) => ({ id, questionIds })) }, { headers });
+        return privateResponse(request,{ sources: Array.from(sources, ([id, questionIds]) => ({ id, questionIds })) });
       }
       const current=assessment&&await historical(assessment,requested);
-      return current ? NextResponse.json({ assessment:current }, { headers }) : missing();
+      return current ? privateResponse(request,{assessment:current}) : missing();
     } catch {
       return NextResponse.json({ error: "Der Fragenkatalog ist zurzeit nicht verfügbar." }, { status: 503, headers });
     }
@@ -70,14 +80,11 @@ export async function GET(
     );
   }
 
-  return NextResponse.json(
-    { assessment },
-    {
-      headers: {
-        "Cache-Control": "private, no-store"
-      }
-    }
-  );
+  if (new URL(request.url).searchParams.get("view") === "menu" && !isAltfragenBlock(assessment.block)) {
+    return catalogResponse(request, { menu: toStudyMenu(publicAssessment(assessment)) },
+      assessment.contentVersion ? "private, no-store" : "private, max-age=0, must-revalidate");
+  }
+  return catalogResponse(request, { assessment: publicAssessment(assessment) }, "private, no-store");
 }
 
 // The client selects IDs from lightweight summaries. Validate the entire scope
@@ -91,13 +98,12 @@ export async function POST(request:Request,context:{params:Promise<{id:string}>}
       !ids.every(id=>typeof id==="string" && id.length<=500)) {
     return NextResponse.json({error:"Ungültige Auswahl."},{status:400,headers});
   }
-  const files = await loadAssessmentFiles();
-  const current=files.flatMap(row=>row.assessment?[row.assessment]:[]);
+  const current=await loadRoundCandidates(ids);
   let bank;
   try{bank=await pinSources(current,sourceHeader(request.headers))}catch{
     return NextResponse.json({error:"Eine frühere Fassung fehlt."},{status:409,headers})
   }
   const assessment = buildPracticeRound(scope,bank,ids);
-  return assessment ? NextResponse.json({assessment},{headers})
+  return assessment ? privateResponse(request,{assessment})
     : NextResponse.json({error:"Der Fragenkatalog hat sich geändert."},{status:409,headers});
 }

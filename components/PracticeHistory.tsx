@@ -1,6 +1,7 @@
 "use client";
 
-import Link from "next/link";
+import { Pending } from "@/components/ui/Pending";
+import Link from "./LearningLink";
 import { useMemo, useState } from "react";
 import { Bookmark, ChevronRight, ArrowUpRight } from "lucide-react";
 import { practiceHistory, practiceView, views, type PracticeView } from "@/lib/practiceHistory";
@@ -20,6 +21,8 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
   const [limit, setLimit] = useState(pageSize);
   const rows = useMemo(() => practiceHistory(data.assessments, data.progress), [data.assessments, data.progress]);
   const visible = useMemo(() => practiceView(rows, view), [rows, view]);
+  // The parent already offers one retry for both the history and the score.
+  if (!rows.length && (data.error || data.ekpFailed)) return null;
   return <section className={styles.panel} aria-labelledby="history-title">
     <header className={styles.head}>
       <h2 id="history-title">Übungsverlauf</h2>
@@ -30,7 +33,9 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
         <button type="button" key={tab} aria-pressed={tab === view}
           onClick={() => { setView(tab); setLimit(pageSize); }}>{views[tab]}</button>)}
     </div>}
-    <div aria-live="polite" className={styles.sr}>{visible.length} Übungen · {views[view]}</div>
+    <div aria-live="polite" className={styles.sr}>
+      {!data.loading && !data.error && !data.ekpFailed && `${visible.length} Übungen · ${views[view]}`}
+    </div>
     {visible.length ? <>
       <div className={styles.columns} aria-hidden>
         <span>Übung</span><span>Bearbeitet</span><span>Offene Fehler</span><span>Letzte Runde</span>
@@ -64,6 +69,7 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
         onClick={() => setLimit(limit < visible.length ? limit + pageSize : pageSize)}>
         {limit < visible.length ? `Weitere anzeigen · ${visible.length - limit}` : "Weniger anzeigen"}
       </button>}
-    </> : <div className={styles.empty} role="status">{data.loading ? "Fortschritt wird geladen …" : data.error || empty[view]}</div>}
+    </> : data.loading ? <Pending shape="list" label="Fortschritt laden"/> :
+      <div className={styles.empty} role="status">{empty[view]}</div>}
   </section>;
 }

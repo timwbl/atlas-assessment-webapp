@@ -1,14 +1,18 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { semesterConfig } from "@/lib/studyProgram";
 import { AtlasDialog } from "../ui/AtlasDialog";
-import { ChristmasGreeting } from "./ChristmasGreeting";
-import { ReleaseNotice } from "./ReleaseNotice";
-import { SemesterAnnouncementDialog } from "./SemesterAnnouncementDialog";
+import { ChristmasGreeting, greetingVisit } from "./ChristmasGreeting";
+import dynamic from "next/dynamic";
 import { FirstStudySetup } from "./FirstStudySetup";
 import { useUserStudyContext } from "./UserStudyProvider";
+
+// Occasional notices do not have to block every exercise. The required
+// semester setup stays in the initial bundle for a first visit.
+const ReleaseNotice=dynamic(()=>import("./ReleaseNotice").then(module=>module.ReleaseNotice));
+const SemesterAnnouncementDialog=dynamic(()=>import("./SemesterAnnouncementDialog").then(module=>module.SemesterAnnouncementDialog));
 
 export function StudyPrompts() {
   const {
@@ -30,6 +34,15 @@ export function StudyPrompts() {
   } = useUserStudyContext();
   const pathname = usePathname();
   const router = useRouter();
+  const [postponed,setPostponed]=useState(false);
+  const interrupted=onboardingOpen || semesterPromptOpen || !!semesterAnnouncement || !!releaseUser;
+  useEffect(()=>{
+    if (!interrupted) return;
+    // Defer lower-priority announcements without recording them as acknowledged.
+    if(profile?.id)greetingVisit.set(profile.id,Date.now());
+    if(onboardingOpen || semesterPromptOpen || semesterAnnouncement)setPostponed(true);
+  },[interrupted,profile?.id,onboardingOpen,semesterPromptOpen,semesterAnnouncement]);
+  const studyRoute=["/","/progress","/progress/journal","/progress/exams","/assessments","/altfragen","/train","/downloads"].includes(pathname);
 
   useEffect(() => {
     if (!profileEditorOpen) return;
@@ -37,17 +50,16 @@ export function StudyPrompts() {
     if (!pathname.startsWith("/settings")) router.push("/settings");
   }, [pathname, profileEditorOpen, router, setProfileEditorOpen]);
 
-  if (!hydrated) return null;
-  const readyForNotice = authenticated && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen;
+  if (!hydrated || pathname==="/downloads/anki") return null;
+  const readyForNotice = studyRoute && authenticated && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen;
 
   return (
     <>
-      {readyForNotice && profile && pathname === "/" && !releaseUser && !semesterAnnouncement && (
+      {readyForNotice && !postponed && profile && pathname === "/" && !releaseUser && !semesterAnnouncement && (
         <ChristmasGreeting key={profile.id} account={profile.id} />
       )}
-      {readyForNotice && releaseUser && !semesterAnnouncement &&
-        ["/","/progress","/progress/journal","/progress/exams","/assessments","/altfragen","/train","/downloads"].includes(pathname) && (
-        <ReleaseNotice key={releaseUser} onDismiss={dismissReleaseNotice} />
+      {readyForNotice && !postponed && releaseUser && !semesterAnnouncement && (
+        <ReleaseNotice key={releaseUser} onDismiss={()=>{setPostponed(true);dismissReleaseNotice();}} />
       )}
       {readyForNotice && semesterAnnouncement && (
         <SemesterAnnouncementDialog
@@ -60,7 +72,7 @@ export function StudyPrompts() {
 
       {authenticated && onboardingOpen && <FirstStudySetup />}
 
-      {authenticated && semesterPromptOpen && suggestedSemester && !onboardingOpen && !profileEditorOpen && (
+      {studyRoute && authenticated && semesterPromptOpen && suggestedSemester && !onboardingOpen && !profileEditorOpen && (
         <AtlasDialog className="study-modal semester-change-modal" label="Semester wechseln" onDismiss={keepCurrentSemester}>
           {(dismiss) => (
             <>

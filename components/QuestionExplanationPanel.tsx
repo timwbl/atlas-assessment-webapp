@@ -22,7 +22,7 @@ export function QuestionExplanationPanel({
   const optionExplanations = question.options
     .map((option) => ({
       option,
-      explanation: explanationForOption(option.id, option.originalId, option.displayId)
+      explanation: explanationForOption(option.id, option.originalId)
     }))
     .filter(({ option, explanation: text }) => (
       !!text && (question.type === "KPRIM" || !option.correct)
@@ -33,7 +33,7 @@ export function QuestionExplanationPanel({
       {explanation?.reviewNote && <p className="text-sm leading-relaxed">
         <strong>Einordnung · </strong>{explanation.reviewNote}
       </p>}
-      {explanation?.coreIdea && (
+      {explanation?.coreIdea && !explanation.correctReasoning?.startsWith(explanation.coreIdea) && (
         <div className="question-core-idea">
           <span>Grundidee</span>
           <strong>{explanation.coreIdea}</strong>
@@ -41,7 +41,7 @@ export function QuestionExplanationPanel({
       )}
 
       {explanation?.correctReasoning && (
-        <details open={!compact}>
+        <details open>
           <summary className="atlas-disclosure-summary">
             Begründung der richtigen Antwort
             <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
@@ -53,7 +53,7 @@ export function QuestionExplanationPanel({
       {!!optionExplanations.length && (
         <details>
           <summary className="atlas-disclosure-summary">
-            {question.type === "KPRIM" ? "Begründung pro Aussage" : "Warum die anderen Antworten falsch sind"}
+            {question.type === "KPRIM" ? "Begründung pro Aussage" : "Weitere Antworten"}
             <AtlasIcon className="atlas-disclosure-chevron" name="chevronDown" size={16} />
           </summary>
           <div className="question-option-rationales">
@@ -126,10 +126,9 @@ export function QuestionExplanationPanel({
 
   function explanationForOption(
     id: string,
-    originalId?: string,
-    displayId?: string
+    originalId?: string
   ): string {
     const map = explanation?.wrongAnswerExplanations || {};
-    return map[originalId || ""] || map[id] || map[displayId || ""] || "";
+    return map[originalId || ""] || map[id] || "";
   }
 }

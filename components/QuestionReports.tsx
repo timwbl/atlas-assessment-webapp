@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import { ensureSession } from "@/lib/supabaseClient";
 import { reportReasons, type QuestionReport } from "@/lib/questionReports";
@@ -63,7 +64,7 @@ export function ReportQuestion({ assessmentId, questionId,options,sourceVersion 
           <p className="text-sm text-[var(--muted)]">Nur die Redaktion sieht diese Meldung. Eine neue Meldung zur selben Frage ersetzt deine bisherige.</p>
           {error && <p role="alert">{error}</p>}
           <div className="flex flex-wrap gap-2">
-            <button className="btn-primary" type="submit" disabled={busy}>{busy ? "Sendet …" : "Meldung senden"}</button>
+            <button aria-busy={busy} className="btn-primary" type="submit" disabled={busy}><ActionLabel busy={busy}>Meldung senden</ActionLabel></button>
             <button className="btn-secondary" type="button" onClick={dismiss}>Abbrechen</button>
           </div>
         </form>}
@@ -111,7 +112,7 @@ export function AdminReports() {
         <button className="btn-secondary" onClick={refresh} disabled={busy}>Aktualisieren</button>
       </div>
       {error && <p role="alert">{error}</p>}
-      {!error && !filtered.length && <p>{busy ? "Lädt …" : "Keine Meldungen in dieser Ansicht."}</p>}
+      {!error && !filtered.length && (busy ? <Pending shape="list" label="Meldungen laden"/> : <p>Keine Meldungen in dieser Ansicht.</p>)}
       {filtered.map((item) => <article key={item.id} className="card grid gap-3 p-5">
         <small>{item.title} · {item.questionId} · {new Date(item.updatedAt).toLocaleString("de-CH")}</small>
         <h3 className="font-bold">{item.reason}</h3>

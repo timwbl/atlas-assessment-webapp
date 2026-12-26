@@ -9,6 +9,9 @@ const editorial = process.env.ATLAS_EDITORIAL === "1";
 let withAdminSession = false;
 if (editorial) process.env.ADMIN_SESSION_SECRET = require("node:crypto").randomUUID();
 let stored = null;
+let testManifest = null, failAccess = false, failCatalog = false, offlinePath = "";
+const protectedReads = [];
+const testVersions = new Map();
 const ekpStorage = new Map();
 const selfTestReads = { full:0, unchanged:0 };
 const reports = new Map();
@@ -47,19 +50,23 @@ function load(file) {
     })};
     if (name === "@netlify/blobs") return {
       getStore: ({ name }) => name === "atlas-editorial" ? {
-        getWithMetadata: async (key,opts) => { assert.equal(key,"active");assert.equal(opts.type,"json");return null; }
+        getWithMetadata: async (key,opts) => { assert.equal(key,"active");assert.equal(opts.type,"json");return testManifest; },
+        get: async key => testVersions.get(key)
       } : name === "atlas-daily-rounds" ? dailyStore : name === "atlas-question-reports" ? reportStore : ({
         get: async (key) => key === "hs2026-mc1" ? stored : ekpStorage.get(key) ?? null,
         getWithMetadata: async (key, options) => {
+          protectedReads.push(key);
+          if (failCatalog) throw new Error("test read failed");
           assert.equal(options.type, "text");
-          if (!ekpStorage.has(key)) return null;
-          const data = JSON.stringify(ekpStorage.get(key));
+          const value = key === "hs2026-mc1" ? stored : ekpStorage.get(key);
+          if (value == null) return null;
+          const data = JSON.stringify(value);
           const etag = require("node:crypto").createHash("sha256").update(data).digest("hex");
           if (options.etag === etag) {
-            selfTestReads.unchanged++;
+            if (key === "altfragen_j4_ekp_selbsttest") selfTestReads.unchanged++;
             return {data:null, etag};
           }
-          selfTestReads.full++;
+          if (key === "altfragen_j4_ekp_selbsttest") selfTestReads.full++;
           return {data, etag};
         },
         setJSON: async (_key, value, options) => {
@@ -108,6 +115,7 @@ async function main() {
     const url = new URL(input);
     const role = options.headers.Authorization.slice(7);
     assert.equal(url.hostname, "auth.fixture.invalid");
+    if (url.pathname === offlinePath) return Response.json({}, {status:503});
     if (!["admin", "approved", "pending", "circle", "no-profile"].includes(role)) {
       return Response.json({}, { status: 401 });
     }
@@ -119,6 +127,7 @@ async function main() {
     }
     if (url.pathname === "/rest/v1/atlas_semester_orders")return Response.json(isPaid?[{status:"paid"}]:[]);
     assert.equal(url.pathname, "/rest/v1/altfragen_access_requests");
+    if (failAccess) return Response.json({}, {status:503});
     return Response.json([{ status: role === "approved" ? "approved" : "pending" }]);
   };
 
@@ -333,13 +342,63 @@ async function main() {
   const { assessments } = await catalog.json();
   assert.equal(assessments.length, 13);
   assert.ok(assessments.every(({ assessment }) => !("questions" in assessment)));
+  const score = (token,family="mc1")=>list.GET(new Request(
+    "https://atlas.fixture.invalid/?view=readiness&family="+family,{headers:request(token).headers}));
+  protectedReads.length=0;
+  assert.equal((await score()).status,401);
+  assert.equal((await score("no-profile")).status,401);
+  assert.equal((await score("invalid")).status,401);
+  for (offlinePath of ["/auth/v1/user","/rest/v1/profiles"]) {
+    assert.equal((await score("approved")).status,503);
+  }
+  offlinePath="";
+  assert.equal((await score("approved","all")).status,400);
+  assert.deepEqual(await (await score("pending")).json(),{access:false,assessments:[]});
+  failAccess=true;
+  assert.equal((await score("approved")).status,503);
+  assert.equal(protectedReads.length,0);
+  assert.equal((await score("admin")).status,200);
+  failAccess=false;
+  assert.deepEqual(protectedReads,["hs2026-mc1"],"no solution edition for MC1 Readiness");
+  failCatalog=true;
+  assert.equal((await score("approved")).status,503,"no stale IDs on failed revalidation");
+  failCatalog=false;
   for (const [family, expected] of [["mc1",4], ["year1",9], ["ekp",0]]) {
     const filtered = token => new Request(`https://atlas.fixture.invalid?family=${family}`, { headers:request(token).headers });
     assert.equal((await list.GET(filtered("pending"))).status,403);
     const response = await list.GET(filtered("approved"));
     assert.equal(response.status,200);
     assert.match(response.headers.get("cache-control"),/private, no-store/);
-    assert.equal((await response.json()).assessments.length,expected);
+    const full=(await response.json()).assessments;
+    assert.equal(full.length,expected);
+    const compact=await score("approved",family);
+    assert.equal(compact.status,200);
+    assert.match(compact.headers.get("cache-control"),/private, no-store/);
+    assert.match(compact.headers.get("vary"),/Authorization/);
+    const body=await compact.json();
+    assert.equal(body.access,true);
+    const identities=rows=>rows.map(({assessment:a})=>[a.id,a.questionCount,...a.questionIds]);
+    assert.deepEqual(identities(body.assessments),identities(full));
+    assert.doesNotMatch(JSON.stringify(body),/"(questions|tags|options|contentVersion|stem|correct|sourceSummary|explanation|reviewQuestionIds)":/);
+  }
+  if (editorial) {
+    const {empty,digest}=load("lib/editorial/storage.ts");
+    const data=empty();
+    testManifest={etag:"test",data};
+    const [a,b,c]=assessments.map(row=>row.assessment);
+    data.sets[a.id]={hidden:true};
+    data.sets[b.id]={paused:[b.questionIds[0]]};
+    const published={...catalogs[2],title:"Publizierte Fassung",questions:catalogs[2].questions.slice(0,2)};
+    const key=digest(published);
+    data.sets[c.id]={published:key};
+    testVersions.set("v/"+key,published);
+    const rows=(await (await score("approved")).json()).assessments.map(row=>row.assessment);
+    assert.ok(!rows.some(row=>row.id===a.id));
+    assert.deepEqual(rows.find(row=>row.id===b.id).questionIds,b.questionIds.slice(1));
+    assert.deepEqual(rows.find(row=>row.id===c.id).questionIds,published.questions.map(q=>q.id));
+    testVersions.clear();
+    assert.equal((await score("approved")).status,503);
+    testManifest=null;
   }
   const authorized = await detail.GET(request("approved"), params);
   assert.equal(authorized.status, 200);

@@ -1,9 +1,11 @@
 "use client";
+import { Pending } from "@/components/ui/Pending";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ArrowRight, ChevronDown, Shuffle, X } from "lucide-react";
 import { QuestionEditor } from "@/components/QuestionEditor";
 import { QuestionRenderer } from "@/components/QuestionRenderer";
 import { QuestionExplanationPanel } from "@/components/QuestionExplanationPanel";
+import { isEkpPractice } from "@/lib/ekpAltfragen";
 import { QuestionImages } from "@/components/QuestionImages";
 import { analyzeAssessmentQuality, qualityFlagLabel } from "@/lib/questionQuality";
 import { createSessionQuestions } from "@/lib/sessionQuestions";
@@ -83,7 +85,7 @@ function Preview({
     change({});
   }
   return (
-    <div className={s.quiz}>
+    <div className={s.quiz} data-ekp-chart={isEkpPractice(a.id) || undefined}>
       <div className={s.bar}>
         <small>{original ? "Originalreihenfolge" : "Lernvorschau · ohne Speicherung"}</small>
         {!original && (
@@ -249,7 +251,7 @@ export default function Case({ caseKey, tab, close, next, refresh }: Props) {
             {error} <button onClick={() => void load(true)}>Erneut laden</button>
           </p>
         ) : (
-          "Frage wird geladen …"
+          <Pending shape="list" label="Frage laden"/>
         )}
       </section>
     );
@@ -327,7 +329,7 @@ export default function Case({ caseKey, tab, close, next, refresh }: Props) {
     }
     fail("");
     wait(true);
-    say("Speichert …");
+    say("Entwurf wird gespeichert");
     try {
       const out = await api<{ version: string }>({
         op,

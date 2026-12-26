@@ -1,5 +1,6 @@
-import Link from "next/link";
+import Link from "./LearningLink";
 import { AtlasIcon } from "./AtlasIcon";
+import styles from "./LearningLink.module.css";
 import { mainNavLocation } from "./MainNav";
 
 const items = [
@@ -15,7 +16,7 @@ export function MobileNav(props: Parameters<typeof mainNavLocation>[0]) {
   const activeHref = location === "/altfragen" ? "/assessments" : location;
 
   return (
-    <nav className="mobile-nav" aria-label="Mobile Hauptnavigation">
+    <nav className={"mobile-nav " + styles.dock} aria-label="Mobile Hauptnavigation">
       {items.map((item) => {
         const active = activeHref === item.href;
         return (

@@ -1,12 +1,12 @@
-import Link from "next/link";
+import Link from "./LearningLink";
 import { LockKeyhole } from "lucide-react";
 import { AtlasIcon } from "./AtlasIcon";
 
 const items = [
   { href: "/", icon: "dashboard", label: "Übersicht" },
   { href: "/assessments", icon: "book", label: "Übungen" },
-  { href: "/train", icon: "play", label: "Trainieren" },
-  { href: "/progress", icon: "chart", label: "Lernfortschritt" },
+  { href: "/train", icon: "play", label: "Training" },
+  { href: "/progress", icon: "chart", label: "Fortschritt" },
   { href: "/downloads", icon: "folder", label: "Unterlagen" },
   { href: "/altfragen", icon: "archive", label: "Altfragen" }
 ] as const;
@@ -33,7 +33,7 @@ export function MainNav(props: NavProps) {
       {items.map((item) => {
         const active = location === item.href;
         return (
-          <Link
+          <Link prefetch={false}
             aria-current={active ? (props.pathname === item.href ? "page" : "location") : undefined}
             className={active ? "main-nav-item is-active" : "main-nav-item"}
             href={item.href}
@@ -46,7 +46,7 @@ export function MainNav(props: NavProps) {
           </Link>
         );
       })}
-      {props.free && <Link href="/abo" className="main-nav-item" title="ATLAS+">
+      {props.free && <Link prefetch={false} href="/abo" className="main-nav-item" title="ATLAS+">
         <AtlasIcon name="spark"/><span className="main-nav-label">ATLAS+</span>
       </Link>}
     </nav>

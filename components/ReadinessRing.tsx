@@ -21,8 +21,7 @@ export function ReadinessRing({score,label,entryKey,before,size="small"}:Props) 
   const target=useRef(score);
   const drawing=useRef(false);
   const start=useRef<number | null>(null);
-  // Keep the initial sweep continuous. If the fresh score arrives during
-  // it, the CSS transition takes over from the end of the cached sweep.
+  // Follow a fresh score from the currently drawn arc, even mid-sweep.
   useLayoutEffect(()=>{
     target.current=score;
     if (!drawing.current) setPosition(score);
@@ -37,7 +36,6 @@ export function ReadinessRing({score,label,entryKey,before,size="small"}:Props) 
       start.current=before ?? 0;
     }
     const from=start.current;
-    const to=target.current;
     const motion=window.matchMedia("(prefers-reduced-motion: reduce)");
     if (motion.matches || from===target.current) {
       setPosition(target.current);
@@ -45,8 +43,9 @@ export function ReadinessRing({score,label,entryKey,before,size="small"}:Props) 
     }
     drawing.current=true;
     setPosition(from);
-    const duration=review ? 960 : 760;
+    const duration=review ? 560 : 360;
     let frame=0;
+    let previous=0, drawn=from;
     let began:number | undefined;
     const finish=()=>{
       cancelAnimationFrame(frame);
@@ -56,11 +55,13 @@ export function ReadinessRing({score,label,entryKey,before,size="small"}:Props) 
     };
     function step(time:number) {
       began ??= time;
-      const t=Math.max(0,(time-began-(review ? 160 : 0))/duration);
+      const t=Math.max(0,(time-began)/duration);
       if (t>=1) { finish(); return; }
       // Gentle acceleration into a longer, decelerating finish.
       const eased=1-Math.pow(1-t,3)*(1+3*t);
-      setPosition(from+(to-from)*eased);
+      drawn+=(target.current-drawn)*(eased-previous)/Math.max(Number.EPSILON,1-previous);
+      previous=eased;
+      setPosition(drawn);
       frame=requestAnimationFrame(step);
     }
     frame=requestAnimationFrame(step);

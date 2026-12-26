@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ResponsiveLearningRoute } from "@/components/responsive/ResponsiveLearningRoute";
+import { DashboardClient } from "@/components/DashboardClient";
 import { HOME_SUMMARY, HOME_URL } from "@/lib/publicHome";
 
 const title = "ATLAS";
@@ -17,5 +17,5 @@ export const metadata: Metadata = {
 };
 
 export default function Home() {
-  return <ResponsiveLearningRoute mobileView="home" />;
+  return <DashboardClient />;
 }

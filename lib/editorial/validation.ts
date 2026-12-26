@@ -1,7 +1,7 @@
 import { explanationErrors, validateAssessment } from "../assessmentValidator";
 import { family, changedFields, type Evidence } from "./model";
 import type { Assessment, AssessmentQuestion } from "../types";
-import { ekpCatalog } from "../ekpAltfragen";
+import { ekpCatalog, isEkpPractice } from "../ekpAltfragen";
 import { isAltfragenBlock } from "../altfragenBlock";
 
 export function checkSet(
@@ -35,6 +35,8 @@ export function checkSet(
     errors.push("Zugriffsgruppe, Aktivierung und Katalogkennung sind geschützt.");
   if (ekp && (a.title !== base.title || a.lectureCode !== base.lectureCode))
     errors.push("Titel und Kennung des EKP-Katalogs sind festgelegt.");
+  if (isEkpPractice(a.id) && (a.block !== "EKP" || a.lectureCode !== "EKP"))
+    errors.push("Die EKP-Übungsfragen gehören zur Prüfung EKP im 4. Studienjahr.");
   const goals = new Set(a.learningObjectives.map((o) => o.id));
   if (
     goals.size !== a.learningObjectives.length ||
@@ -51,6 +53,8 @@ export function checkSet(
     seen.add(q.id);
     const prev = original.get(q.id),
       fields = changedFields(prev, q);
+    if (isEkpPractice(a.id) && (!q.tags.includes("Übungsfrage") || q.tags.includes("Altfrage") || q.tags.includes("Selbsttest")))
+      add(q.id, "EKP-Übung braucht eine eigenständige Kennzeichnung");
     if (q.sourceAssessmentId || q.sourceQuestionId || q.sourceVersion)
       add(q.id, "Mischrunde statt Originalfrage");
     if (!["A", "KPRIM"].includes(q.type)) add(q.id, "Ungültiger Typ");

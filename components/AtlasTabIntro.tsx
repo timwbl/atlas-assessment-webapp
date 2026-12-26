@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 import { AtlasLogo } from "./ChristmasDecorations";
 import type { BrandVariant } from "@/lib/brandAssets";
 import { MembershipSign } from "./MembershipSign";
-import { AtlasPageLoading } from "./AtlasPageLoading";
 import styles from "./AtlasTabIntro.module.css";
 
 // Do not key this by account, build or semester. Reloads and sign-ins in the
@@ -18,99 +17,112 @@ function claimTab() {
   try {
     if (sessionStorage.getItem(KEY)) return false;
     sessionStorage.setItem(KEY, "1");
-  } catch { /* In-memory fallback for this document. */ }
+  } catch {
+    /* In-memory fallback for this document. */
+  }
   return !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
-export function useTabIntro(pathname: string, ready = true) {
+// Keep the dashboard mounted. Consume the invitation on a direct quiz link
+// too, so going back to the library never inserts a splash halfway through.
+export function useTabIntro(pathname: string, ready: boolean) {
   const [page, setPage] = useState<string | null>(null);
-  const [resolved, setResolved] = useState(false);
+  const claimed = useRef(false);
+  const dismiss = useCallback(() => setPage(null), []);
   useLayoutEffect(() => {
-    // Browser navigation during the intro must also dismiss it on return.
-    setPage(current => current === pathname ? current : null);
-    if (!ready) return;
-    setResolved(true);
+    if (claimed.current) return;
     if (/^\/(admin|auth|maintenance|datenschutz|nutzungsbedingungen|downloads\/anki)(\/|$)/.test(pathname)) return;
-    const firstVisit = claimTab();
-    // Never delay a running quiz or a return from a payment provider.
-    if (firstVisit && !pathname.startsWith("/quiz/") && pathname !== "/abo" &&
-        !location.hash.startsWith("#atlas-support=")) setPage(pathname);
-  }, [pathname, ready]);
-  return { resolved, active: page === pathname, dismiss: () => setPage(null) };
-}
-
-type Props = { variant?: BrandVariant; loading?: boolean; dismiss: () => void };
-
-export function AtlasTabIntro({ variant = "standard", loading = false, dismiss }: Props) {
-  const plus = variant === "plus";
-  const decorated = plus || variant === "heart" || variant === "circle";
-  const dialog = useRef<HTMLDialogElement>(null);
-  const finish = useRef(dismiss);
-  useLayoutEffect(() => { finish.current = dismiss; });
+    claimed.current = true;
+    if (
+      !claimTab() ||
+      pathname.startsWith("/quiz/") ||
+      pathname === "/abo" ||
+      location.hash.startsWith("#atlas-support=") ||
+      document.hidden
+    )
+      return;
+    setPage(pathname);
+  }, [pathname]);
 
   useLayoutEffect(() => {
-    const element = dialog.current;
-    if (!element?.showModal) { finish.current(); return; }
-    element.showModal();
-    return () => element.close();
-  }, []);
-
-  useEffect(() => {
-    // A missing animation event, an unavailable account API or a changed
-    // accessibility setting can never leave the app behind a permanent overlay.
+    if (!page) return;
+    if (page !== pathname) {
+      dismiss();
+      return;
+    }
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const done = () => finish.current();
-    const safety = window.setTimeout(done, loading ? 4000 : 7000);
-    motion.addEventListener("change", done);
-    window.addEventListener("pagehide", done);
+    // Never replay after a delayed response, stalled request or restored tab.
+    const safety = window.setTimeout(dismiss, ready ? 2100 : 900);
+    // A tap belongs to the cover until the click completes. Removing it on
+    // touchstart can activate an as-yet unseen link in mobile Safari.
+    const events = ["wheel", "keydown", "pagehide", "blur", "visibilitychange"];
+    for (const name of events) window.addEventListener(name, dismiss, { capture: true, passive: true });
+    motion.addEventListener("change", dismiss);
     return () => {
       window.clearTimeout(safety);
-      motion.removeEventListener("change", done);
-      window.removeEventListener("pagehide", done);
+      for (const name of events) window.removeEventListener(name, dismiss, true);
+      motion.removeEventListener("change", dismiss);
     };
-  }, [loading]);
+  }, [page, pathname, ready, dismiss]);
 
+  return { active: page === pathname, dismiss };
+}
+
+export function AtlasTabIntro({
+  variant,
+  ready,
+  dismiss,
+}: {
+  variant: BrandVariant;
+  ready: boolean;
+  dismiss: () => void;
+}) {
+  const plus = variant === "plus";
+  const decorated = plus || variant === "heart" || variant === "circle";
   return (
-    <dialog ref={dialog} className={styles.screen} aria-label={plus ? "ATLAS+" : variant === "circle" ? "ATLAS Close-Circle" : "ATLAS"}
-      aria-describedby="atlas-intro-description"
+    <div
+      className={styles.screen}
+      data-atlas-intro=""
+      data-ready={ready}
+      data-variant={ready ? variant : undefined}
+      aria-hidden="true"
       onClick={dismiss}
-      onKeyDown={event => {
-        // Let the browser handle shortcuts and the dialog's native Escape action.
-        if (event.key === "Escape" || event.metaKey || event.ctrlKey || event.altKey ||
-            event.key === "Shift" || event.repeat || event.nativeEvent.isComposing) return;
-        event.preventDefault();
-        event.stopPropagation();
-        dismiss();
+      onAnimationEnd={(event) => {
+        if (event.target === event.currentTarget && ready) dismiss();
       }}
-      onCancel={dismiss} onAnimationEnd={event => {
-        if (event.target === event.currentTarget && !loading) dismiss();
-      }} data-ready={!loading} data-variant={variant}>
-      <span id="atlas-intro-description" hidden>Zum Überspringen der Startanimation tippen oder eine Taste drücken.</span>
-      {loading ? <div className={styles.waiting}><AtlasPageLoading /></div> : (
-        <>
-          <div className={styles.stage} data-decorated={decorated} aria-hidden="true">
-            <div className={styles.symbol}>
-              <AtlasLogo size={560} priority />
-            </div>
-            <div className={styles.letters}><span /></div>
-            {plus && <div className={styles.plus}><span /><span /></div>}
-            <MembershipSign variant={variant} intro />
-            {variant === "circle" && <span className={styles.caption}>Close-Circle</span>}
-            {variant === "admin" && (
-              <span className={`${styles.caption} ${styles.admin}`}>
-                ADMIN
-                <svg aria-hidden="true" viewBox="0 0 160 32" fill="none">
-                  <path
-                    d="M1.5 17H25C30 17 30 13 35 13S40 17 45 17H55L59 20L65 2L71 29L76 17H91C99 17 101 9 109 9S119 17 127 17H158.5"
-                    stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
-            )}
+    >
+      {ready && (
+        <div className={styles.stage} data-decorated={decorated} aria-hidden="true">
+          <div className={styles.symbol}>
+            <AtlasLogo size={560} priority />
           </div>
-          <div className={styles.shimmer} aria-hidden="true"><AtlasPageLoading /></div>
-        </>
+          <div className={styles.letters}>
+            <span />
+          </div>
+          {plus && (
+            <div className={styles.plus}>
+              <span />
+              <span />
+            </div>
+          )}
+          <MembershipSign variant={variant} intro />
+          {variant === "circle" && <span className={styles.caption}>Close-Circle</span>}
+          {variant === "admin" && (
+            <span className={`${styles.caption} ${styles.admin}`}>
+              ADMIN
+              <svg aria-hidden="true" viewBox="0 0 160 32" fill="none">
+                <path
+                  d="M1.5 17H25C30 17 30 13 35 13S40 17 45 17H55L59 20L65 2L71 29L76 17H91C99 17 101 9 109 9S119 17 127 17H158.5"
+                  stroke="currentColor"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          )}
+        </div>
       )}
-    </dialog>
+    </div>
   );
 }

@@ -2,8 +2,6 @@
 
 import { useMemo, useState } from "react";
 import { catalogInsights } from "@/lib/examInsights";
-import { isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { prepareEkpSelfTest } from "@/lib/assessmentClient";
 import { exerciseExamPools } from "@/lib/practicePool";
 import { examLabel, type ExamId } from "@/lib/studyProgram";
 import type { SemesterId } from "@/lib/summaryDownloads";
@@ -30,7 +28,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
   return <section className={styles.examTraining} aria-label="Kurztraining nach Prüfung">
     <h2>Kurztraining nach Prüfung</h2>
     {rows.map(({id,exam,sources,blocks,data})=>{
-      const title=examLabel(exam);
+      const title=exam==="EKP" && sources.length===1 ? sources[0].title.replace(/^EKP · /,"") : examLabel(exam);
       const open=expanded===id;
       const session=progress[id]?.activeSession;
       const panelId="practice-"+id;
@@ -38,7 +36,6 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
       return <div key={id} className={styles.examItem}>
         <button type="button" className={styles.examToggle} aria-expanded={open}
           aria-controls={panelId} onClick={()=>{
-            if (!open && isEkpSelfTest(id)) prepareEkpSelfTest();
             setExpanded(open ? "" : id);
           }}>
           <span className={styles.examIcon}><AtlasIcon name="target" size={22}/></span>
@@ -50,15 +47,18 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
           <span className={styles.examAction}>
             {open ? "Schliessen" : session?.questionOrder.length
               ? `Laufende Runde · ${session.currentQuestionIndex+1}/${session.questionOrder.length}`
-              : "Prüftiefe wählen"}
+              : "Runde wählen"}
           </span>
           <AtlasIcon name="chevronDown" size={18} className={styles.examChevron}/>
         </button>
         <div id={panelId} hidden={!open} className={styles.examBody}>
           {open && <>
-            <ReadinessBreakdown data={data}/>
-            <ReadinessGuide data={data}/>
             <PracticeOptions id={id} title={title} catalogs={sources} progress={progress}/>
+            <details>
+              <summary className="atlas-disclosure-summary">Übungs-Readiness im Detail</summary>
+              <ReadinessBreakdown data={data}/>
+              <ReadinessGuide data={data}/>
+            </details>
           </>}
         </div>
       </div>;

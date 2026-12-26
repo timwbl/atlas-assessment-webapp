@@ -1,0 +1,38 @@
+.page {color:var(--atlas-text); min-width:0;}
+.page nav {display:flex; align-items:center; gap:1.45rem; margin:0 0 1rem; border-bottom:1px solid var(--atlas-hairline)}
+.page nav a {display:inline-flex;align-items:center;min-height:44px;font-weight:560;font-size:1rem;color:var(--atlas-secondary-text);
+  border-bottom:2px solid transparent; text-decoration:none}
+.page nav a[aria-current] {color:var(--atlas-active-text);border-color:currentColor}
+.controls {display:grid;grid-template-columns:minmax(12rem,1fr) minmax(14rem,2fr) minmax(10rem,1fr);
+  gap:.75rem; align-items:center;margin-bottom:1rem}
+.controls > * {min-width:0}
+.controls :global(.atlas-dropdown-trigger) {min-height:46px}
+.search {display:flex; align-items:center; gap:.52rem; border-radius:var(--atlas-radius-md); border:1px solid var(--atlas-hairline-strong);
+  padding-inline:.8rem; background:var(--atlas-panel-strong); color:var(--atlas-secondary-text)}
+.search svg {flex-shrink:0}
+.search input {background:none;border:0;min-height:44px;min-width:0;width:100%;color:var(--atlas-text);font-size:1rem}
+.search input::placeholder {opacity:1;color:var(--atlas-secondary-text)}
+.search:focus-within {outline:2px solid var(--atlas-focus); outline-offset:2px}
+.search input:focus-visible {outline:none !important}
+.choices {display:flex;align-items:center;gap:1rem;flex-wrap:wrap}
+.choices button,.page .action {display:inline-flex;align-items:center;min-height:44px;font-weight:580;color:var(--atlas-active-text)}
+.choices button[aria-pressed=true] {text-decoration:underline;text-underline-offset:.35em;color:var(--atlas-text)}
+.page p {line-height:1.5}
+.page .count {font-size:1.06rem; font-weight:620; margin:1.15rem 0 .8rem}
+.status {margin-block:1rem;max-width:62ch}
+.page details {margin-top:1.25rem;font-size:.95rem}
+.page details summary {cursor:pointer;font-weight:570;min-height:44px;}
+@media(max-width:840px) {
+  .page{padding-inline:1rem}
+  .controls{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:.6rem}
+  .search {grid-row:2;grid-column:1/-1}
+  .controls :global(.atlas-dropdown-trigger){padding-inline:.65rem;font-size:.88rem}
+  .page nav {gap:1rem}
+  .page nav a{font-size:.94rem}
+}
+@media(max-width:365px) {
+  .page{padding-inline:.75rem}
+  .controls{grid-template-columns:minmax(0,1fr)}
+  .page nav {gap:.82rem}
+  .page nav a{font-size:.88rem}
+}

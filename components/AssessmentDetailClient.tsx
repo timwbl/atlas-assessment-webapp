@@ -1,60 +1,44 @@
 "use client";
 
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
-import Link from "next/link";
+import Link from "./LearningLink";
+import { AtlasIcon } from "./AtlasIcon";
+import { useVisibleSection } from "./useVisibleSection";
 import { TrainingChoices } from "./TrainingChoices";
-import type { CSSProperties } from "react";
 import { useEffect, useMemo, useState } from "react";
-import { AltfragenAccessPanel } from "./AltfragenAccessPanel";
+import { StudyAssessment } from "./StudyAssessment";
+import { learningTag } from "@/lib/lectureSearch";
+import { learningDescription, sourceDetails } from "@/lib/learningSources";
+import styles from "./StudyDetail.module.css";
 import { AssessmentPublicReviews } from "./AssessmentPublicReviews";
-import { PageState } from "./ui/PageState";
 import { SummaryLinkPanel } from "./SummaryLinkPanel";
-import { ALTFRAGEN_ACCESS_CHANGED_EVENT, canAccessAltfragen, isAltfragenAssessment } from "@/lib/altfragenAccess";
-import { loadStudyAssessment } from "@/lib/assessmentClient";
+import { isAltfragenBlock } from "@/lib/altfragenBlock";
 import { ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT } from "@/lib/assessmentRouteContext";
-import { collectAssessmentTags } from "@/lib/assessmentValidator";
+import { toStudyMenu, type StudyMenu } from "@/lib/studyMenu";
 import { EkpHistoryList } from "./EkpHistory";
-import { EKP_CATALOG, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
+import { EKP_CATALOG, ekpCatalog, isEkpSelfTest, isEkpPractice } from "@/lib/ekpAltfragen";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { altfragenCatalogBlockLabel, altfragenCatalogExam, examSelection } from "@/lib/altfragenCatalog";
 import { examLabel } from "@/lib/studyProgram";
 import { cloudSyncAvailable, resetCloudProgress, syncAssessmentProgress } from "@/lib/cloudProgress";
-import { exerciseLibraryHref, rememberAssessmentLibrarySelectionFromAssessment } from "@/lib/librarySelection";
-import { getProgress, PROGRESS_CHANGED_EVENT, resetProgress, reviewQuestionIds } from "@/lib/progressStore";
-import { AUTH_SESSION_CHANGED_EVENT } from "@/lib/supabaseClient";
+import { returnToLibrary } from "@/lib/learningLocation";
+import { exerciseLibraryHref } from "@/lib/librarySelection";
+import { getProgress, PROGRESS_CHANGED_EVENT, resetProgress, countReviewQuestions } from "@/lib/progressStore";
+import { getStoredSession } from "@/lib/supabaseClient";
 import type { Assessment, AssessmentProgress } from "@/lib/types";
 
 export function AssessmentDetailClient({ id }: { id: string }) {
-  const [assessment, setAssessment] = useState<Assessment | null>(null);
-  const [progress, setProgress] = useState<AssessmentProgress | null>(null);
-  const [altfragenAccess, setAltfragenAccess] = useState(false);
-  const [error, setError] = useState("");
-  const [loadVersion, setLoadVersion] = useState(0);
+  return <StudyAssessment id={id}>{(assessment) => <Detail key={id} assessment={assessment} />}</StudyAssessment>;
+}
 
+function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
+  const menu = useMemo(() => ("questions" in assessment ? toStudyMenu(assessment) : assessment), [assessment]);
+  const id = assessment.id;
+  const [reviewRef, showReviews] = useVisibleSection<HTMLDivElement>();
+  const [progress, setProgress] = useState<AssessmentProgress>(() => getProgress(id));
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
   useEffect(() => {
-    let active = true;
-    setAssessment(null);
-    setError("");
-    void loadStudyAssessment(id)
-      .then((value) => {
-        if (!active) return;
-        setAssessment(value);
-        if (value) {
-          rememberAssessmentLibrarySelectionFromAssessment(value);
-          setProgress(getProgress(value.id));
-        }
-      })
-      .catch(() => {
-        if (active) setError("Die Übung konnte gerade nicht geladen werden. Prüfe deine Verbindung und versuche es erneut.");
-      });
-    if (!isEkpSelfTest(id)) void refreshAltfragenAccess();
-    return () => {
-      active = false;
-    };
-  }, [id, loadVersion]);
-
-  useEffect(() => {
-    if (!assessment) return;
     const assessmentId = assessment.id;
     const updateProgress = () => setProgress(getProgress(assessmentId));
     updateProgress();
@@ -64,224 +48,227 @@ export function AssessmentDetailClient({ id }: { id: string }) {
 
   useEffect(() => {
     if (!assessment) return;
-    window.dispatchEvent(new CustomEvent(ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT, {
-      detail: { area: isAltfragenAssessment(assessment) ? "altfragen" : "assessments" }
-    }));
+    window.dispatchEvent(
+      new CustomEvent(ASSESSMENT_ROUTE_CONTEXT_CHANGED_EVENT, {
+        detail: { area: isAltfragenBlock(assessment.block) ? "altfragen" : "assessments" },
+      }),
+    );
   }, [assessment]);
 
-  useEffect(() => {
-    if (isEkpSelfTest(id)) return;
-    function updateAltfragenAccess() {
-      void refreshAltfragenAccess();
-    }
-
-    window.addEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, updateAltfragenAccess);
-    window.addEventListener(AUTH_SESSION_CHANGED_EVENT, updateAltfragenAccess);
-    return () => {
-      window.removeEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, updateAltfragenAccess);
-      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, updateAltfragenAccess);
-    };
-  }, [id]);
-
-  async function refreshAltfragenAccess() {
-    setAltfragenAccess(await canAccessAltfragen().catch(() => false));
-  }
-
-  const counts = useMemo(() => {
-    if (!assessment) return { a: 0, kprim: 0, seen: 0, review: 0 };
-    return {
-      a: assessment.questions.filter((question) => question.type === "A").length,
-      kprim: assessment.questions.filter((question) => question.type === "KPRIM").length,
-      seen: currentQuestionStats(assessment.questions.map(q => q.id), progress).filter((stat) => stat.seen > 0).length,
-      review: reviewQuestionIds(assessment).length
-    };
-  }, [assessment, progress]);
-
-  if (error) {
-    return (
-      <PageState
-        actionLabel="Erneut versuchen"
-        eyebrow="Verbindung"
-        message={error}
-        onAction={() => setLoadVersion((value) => value + 1)}
-        title="Übung nicht verfügbar"
-      />
-    );
-  }
-
-  if (!assessment) {
-    return (
-      <PageState
-        eyebrow="Übung"
-        loading
-        message="Übersicht und Fortschritt werden vorbereitet."
-        title="Übung wird geladen"
-      />
-    );
-  }
-
-  const tags = collectAssessmentTags(assessment);
-  const progressPercent = assessment.questions.length
-    ? Math.round((counts.seen / assessment.questions.length) * 100)
-    : 0;
-  const primaryDescription = assessment.sourceSummary || "Keine Beschreibung hinterlegt.";
+  const counts = useMemo(
+    () => ({
+      a: menu.typeA,
+      kprim: menu.kprim,
+      seen: currentQuestionStats(menu.questionIds, progress).filter((stat) => stat.seen > 0).length,
+      review: countReviewQuestions(menu.questionIds, progress),
+    }),
+    [menu, progress],
+  );
+  const tags = menu.tags.filter(learningTag);
+  const progressPercent = menu.questionIds.length ? Math.round((counts.seen / menu.questionIds.length) * 100) : 0;
+  const description = learningDescription(assessment);
+  const sources = sourceDetails(assessment);
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
-  const isAltfragen = isAltfragenAssessment(assessment);
-  const backHref = isAltfragen ? examSelection(assessment) : exerciseLibraryHref(assessment);
+  const isAltfragen = isAltfragenBlock(assessment.block);
+  const backHref = isAltfragen
+    ? examSelection(assessment)
+    : returnToLibrary(getStoredSession()?.user.id || "", id, exerciseLibraryHref(assessment));
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
   const blockLabel = isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
 
-  if (isAltfragen && !altfragenAccess) {
-    return (
-      <main id="top" className="shell atlas-subpage-shell assessment-detail-shell">
-        <Link className="assessment-detail-back" href={backHref}>{backLabel}</Link>
-        <AltfragenAccessPanel onUnlocked={() => void refreshAltfragenAccess()} />
-      </main>
-    );
-  }
-
   return (
-    <main id="top" className="shell atlas-subpage-shell assessment-detail-shell">
-      <Link className="assessment-detail-back" href={backHref}>{backLabel}</Link>
-
-      <header className="assessment-detail-head">
-        <div className="assessment-detail-intro">
-          <div className="assessment-detail-kicker">
-            {!!ekpCatalog(assessment.id)
-              ? EKP_CATALOG.yearLabel
-              : [assessment.lectureCode, blockLabel, altfragenExam && examLabel(altfragenExam)].filter(Boolean).join(" · ")}
-          </div>
-          <h1 className="detail-title assessment-detail-title">{assessment.title}</h1>
-          <div className="assessment-detail-description-panel" aria-label="Beschreibung">
-            <span>Beschreibung</span>
-            <p>{primaryDescription}</p>
-          </div>
-
-          <div className="assessment-detail-meta" aria-label="Übungsdaten">
-            <span>{assessment.questions.length} Fragen</span>
-            <span>{counts.a} Typ A</span>
-            <span>{counts.kprim} KPRIM</span>
-            <span>{counts.review} Review</span>
-          </div>
+    <main id="top" className={"shell " + styles.page}>
+      <header className={styles.intro}>
+        <div className={styles.trail}>
+          <Link href={backHref} aria-label={backLabel} className={styles.back}>
+            <AtlasIcon name="chevronLeft" size={17} />
+            {isAltfragen ? "Altfragen" : "Übungen"}
+          </Link>
+          <p className={styles.context}>
+            {isEkpPractice(id)
+              ? EKP_CATALOG.yearLabel + " · EKP"
+              : ekpCatalog(id) ? EKP_CATALOG.yearLabel
+              : [blockLabel, assessment.lectureCode, altfragenExam && examLabel(altfragenExam)]
+                  .filter(Boolean)
+                  .join(" · ")}
+          </p>
         </div>
-
-        <aside className="assessment-launch-panel" aria-label="Übung starten">
-          <div className="assessment-launch-summary">
-            <div className="assessment-launch-progress" style={{ "--progress": `${progressPercent}%` } as CSSProperties}>
-              <strong>{progressPercent}%</strong>
-            </div>
-            <div>
-              <span>Übungsstand</span>
-              <strong>{counts.seen}/{assessment.questions.length} gesehen</strong>
-            </div>
-          </div>
-          <div className="assessment-launch-actions">
-            <TrainingChoices defaults={assessment.quiz} key={assessment.id} id={assessment.id} altfragen={isAltfragen}
-              sources={[{id:assessment.id, questionIds:assessment.questions.map(q=>q.id)}]}
-              progress={{[assessment.id]:progress}} reviewCount={counts.review} />
-          </div>
-        </aside>
+        <h1 data-lecture>{assessment.title}</h1>
+        <p className={styles.counts}>
+          {!!counts.a && (
+            <span>
+              {counts.a} Typ-A-{counts.a === 1 ? "Frage" : "Fragen"}
+            </span>
+          )}
+          {!!counts.kprim && (
+            <span>
+              {counts.kprim} K-prim-{counts.kprim === 1 ? "Frage" : "Fragen"}
+            </span>
+          )}
+          {!!counts.review && <span>{counts.review} zur Wiederholung</span>}
+        </p>
+        {description && <p>{description}</p>}
       </header>
 
-      <AssessmentPublicReviews assessmentId={assessment.id} />
-
-      <section className="assessment-detail-grid">
-        <article className="assessment-detail-card">
-          <div className="assessment-detail-card-head">
-            <div>
-              <span className="assessment-detail-label">Inhalt</span>
-              <h2>Lernziele</h2>
-            </div>
-            <span className="assessment-detail-count">{assessment.learningObjectives.length}</span>
+      <div
+        className={styles.body}
+        onKeyDown={(event) => {
+          if (event.key !== "Escape" || event.defaultPrevented || !(event.target instanceof Element)) return;
+          if (event.target.closest("dialog, [role=dialog], [role=listbox]")) return;
+          const group = event.target.closest<HTMLDetailsElement>("details[open]");
+          if (!group || !event.currentTarget.contains(group)) return;
+          event.preventDefault();
+          group.open = false;
+          group.querySelector("summary")?.focus();
+        }}
+      >
+        <aside className={styles.launch} aria-label="Übung starten">
+          <div>
+            <TrainingChoices
+              key={assessment.id}
+              id={assessment.id}
+              altfragen={isAltfragen}
+              defaults={assessment.quiz}
+              sources={[{ id: assessment.id, questionIds: menu.questionIds }]}
+              progress={{ [assessment.id]: progress }}
+              reviewCount={counts.review}
+            />
           </div>
-
-          <div className="detail-objective-list assessment-detail-objective-list">
-            {assessment.learningObjectives.length ? assessment.learningObjectives.map((objective) => (
-              <div className="detail-objective-item assessment-detail-objective" key={objective.id}>
-                <strong>{objective.id}</strong>
-                <p>{objective.text}</p>
-              </div>
-            )) : <p className="assessment-detail-empty">Keine Lernziele im JSON hinterlegt.</p>}
-          </div>
-
           <SummaryLinkPanel assessment={assessment} />
-        </article>
+        </aside>
 
-        <aside className="assessment-detail-card assessment-detail-side-card">
-          <div className="assessment-detail-card-head">
-            <div>
-              <span className="assessment-detail-label">Status</span>
-              <h2>Übungsstand</h2>
-            </div>
-            <span className="assessment-detail-count">{counts.seen}/{assessment.questions.length}</span>
+        <section className={styles.score} aria-label="Dein Lernstand">
+          <h2>Dein Lernstand</h2>
+          <div className={styles.station}>
+            <span>
+              {counts.seen} von {menu.questionIds.length} Fragen gesehen
+            </span>
+            <progress aria-label="Anteil gesehener Fragen" value={progressPercent} max={100} />
           </div>
-
-          <div className="assessment-detail-progress-list">
-            <div>
-              <span>Gesehen</span>
-              <strong>{progressPercent}%</strong>
-            </div>
-            <div>
-              <span>Bester Score</span>
-              <strong>{progress?.bestScore ?? 0}%</strong>
-            </div>
-            <div>
-              <span>Versuche</span>
-              <strong>{progress?.attempts.length ?? 0}</strong>
-            </div>
-          </div>
-
-          <section className="assessment-detail-history" aria-label="Verlauf">
-            <div>
-              <span>Verlauf</span>
-              <strong>{lastScoreLabel === "-" ? "Noch kein Versuch" : `Letzter Score ${lastScoreLabel}`}</strong>
-            </div>
-            <p>
-              {progress?.attempts.length
-                ? "Deine letzten Versuche werden im Lernfortschritt weiter ausgewertet."
-                : "Starte eine Runde, danach erscheint hier dein persönlicher Verlauf."}
-            </p>
-          </section>
-
-          {tags.length > 0 && (
-            <section className="assessment-detail-topics" aria-label="Themen">
-              <span>Themen</span>
-              <div className="assessment-detail-tags">
-                {tags.slice(0, 8).map((tag) => <span key={tag}>{tag}</span>)}
-                {tags.length > 8 && <span>+{tags.length - 8}</span>}
+          {!progress.attempts.length ? (
+            <p>Noch keine abgeschlossene Runde.</p>
+          ) : (
+            <dl>
+              <div>
+                <dt>Letzter Versuch</dt>
+                <dd>{lastScoreLabel}</dd>
               </div>
-            </section>
+              <div>
+                <dt>Bestes Ergebnis</dt>
+                <dd>{progress.bestScore}%</dd>
+              </div>
+              <div>
+                <dt>Versuche</dt>
+                <dd>{progress.attempts.length}</dd>
+              </div>
+            </dl>
           )}
-
-          {cloudSyncAvailable() && (
+          <details>
+            <summary>
+              Lernstand verwalten <AtlasIcon name="chevronDown" size={16} />
+            </summary>
+            {cloudSyncAvailable() && (
+              <button
+                type="button"
+                disabled={busy}
+                className="learn-link"
+                onClick={async () => {
+                  setBusy(true);
+                  setMessage("Abgleich läuft");
+                  try {
+                    const ok = await syncAssessmentProgress(id);
+                    setProgress(getProgress(id));
+                    setMessage(ok ? "Lernstand abgeglichen." : "Abgleich ausstehend. Prüfe die Anmeldung.");
+                  } catch {
+                    setMessage("Der Abgleich ist fehlgeschlagen. Prüfe die Verbindung und versuche es erneut.");
+                  } finally {
+                    setBusy(false);
+                  }
+                }}
+              >
+                Jetzt synchronisieren
+              </button>
+            )}
             <button
-              className="btn-secondary assessment-detail-wide-button"
-              onClick={() => {
-                void syncAssessmentProgress(assessment.id)
-                  .then(() => setProgress(getProgress(assessment.id)))
-                  .catch((syncError) => alert(syncError instanceof Error ? syncError.message : "Sync fehlgeschlagen."));
+              type="button"
+              className="assessment-detail-reset-button"
+              disabled={busy}
+              onClick={async () => {
+                if (
+                  !confirm(
+                    "Alle Versuche und die offene Runde für diese Übung auf diesem Gerät und im Konto löschen?",
+                  )
+                )
+                  return;
+                setBusy(true);
+                try {
+                  resetProgress(id);
+                  setProgress(getProgress(id));
+                  await resetCloudProgress(id);
+                  setMessage("Fortschritt zurückgesetzt.");
+                } catch {
+                  setMessage(
+                    "Der Fortschritt konnte nicht vollständig zurückgesetzt werden. Prüfe die Verbindung.",
+                  );
+                } finally {
+                  setBusy(false);
+                }
               }}
             >
-              Fortschritt jetzt synchronisieren
+              Fortschritt zurücksetzen
             </button>
+            {message && <p role="status">{message}</p>}
+          </details>
+        </section>
+
+        <section className={styles.material}>
+          {!!assessment.learningObjectives.length && (
+            <details open={!isEkpPractice(id)}>
+              <summary>
+                Lernziele{isEkpPractice(id) ? " (" + assessment.learningObjectives.length + ")" : ""} <AtlasIcon name="chevronDown" size={17} />
+              </summary>
+              <ul>
+                {assessment.learningObjectives.map((item) => (
+                  <li key={item.id}>{item.text}</li>
+                ))}
+              </ul>
+            </details>
           )}
-          <button
-            className="assessment-detail-reset-button"
-            onClick={() => {
-              if (confirm("Lokalen Fortschritt für diese Übung zurücksetzen?")) {
-                resetProgress(assessment.id);
-                void resetCloudProgress(assessment.id).catch(() => undefined);
-                setProgress(getProgress(assessment.id));
-              }
-            }}
-          >
-            Fortschritt zurücksetzen
-          </button>
-        </aside>
-      </section>
-      {(isAltfragen || isEkpSelfTest(assessment.id)) && progress?.questionHistory &&
-        <EkpHistoryList assessment={assessment} history={progress.questionHistory} />}
+          {!!sources.length && (
+            <details>
+              <summary>
+                Quellen und Umfang <AtlasIcon name="chevronDown" size={17} />
+              </summary>
+              {sources.map((text) => (
+                <p key={text}>
+                  {text.split(/(https?:\/\/[^\s]+)/g).map((part, i) =>
+                    part.startsWith("https://") ? (
+                      <a key={i} href={part} target="_blank" rel="noreferrer" className="underline">
+                        {part.split("/")[2] || part}
+                      </a>
+                    ) : (
+                      part
+                    ),
+                  )}
+                </p>
+              ))}
+            </details>
+          )}
+          {!!tags.length && (
+            <details>
+              <summary>
+                Themen <AtlasIcon name="chevronDown" size={17} />
+              </summary>
+              <p>{tags.join(" · ")}</p>
+            </details>
+          )}
+        </section>
+      </div>
+      <div ref={reviewRef}>{showReviews && <AssessmentPublicReviews assessmentId={id} />}</div>
+      {"questions" in assessment && (isAltfragen || isEkpSelfTest(assessment.id)) && progress?.questionHistory && (
+        <EkpHistoryList assessment={assessment} history={progress.questionHistory} />
+      )}
     </main>
   );
 }

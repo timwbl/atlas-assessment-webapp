@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { legacySemesterId } from "@/lib/studyProgram";
 import { Check } from "lucide-react";
 import { AtlasDialog } from "../ui/AtlasDialog";
 import { STUDY_YEARS, semesterConfig, semestersForStudyYear, settingsForSemester, semesterPeriod, type StudyYear, type StudySemester } from "@/lib/studyProgram";
@@ -9,6 +11,8 @@ import styles from "./FirstStudySetup.module.css";
 
 export function FirstStudySetup() {
   const { settings, updateSettings, semesterAnnouncement, dismissSemesterAnnouncement, dismissOnboarding } = useUserStudyContext();
+  const pathname=usePathname();
+  const router=useRouter();
   const [year, setYear] = useState<StudyYear | null>(null);
   const [term, setTerm] = useState<StudySemester | null>(null);
   const semesters = semestersForStudyYear(year);
@@ -26,6 +30,10 @@ export function FirstStudySetup() {
     updateSettings(available && term ? settingsForSemester(settings, term, year) : {
       ...settings, studyYear: year, semester: null, examPreparation: {mode: "semester", selectedExams: []}
     });
+    if (pathname==="/" && (available || year==="year4")) {
+      const semester=legacySemesterId(term,year);
+      router.push("/assessments?year="+year+(semester?"&semester="+semester:""));
+    }
   }
 
   return <AtlasDialog className={styles.setup} label="Dein Studienjahr" onDismiss={finish}>
@@ -64,7 +72,7 @@ export function FirstStudySetup() {
         </div>
       </fieldset>}
       {year && !available && <p role="status">
-        {year === "year4" ? "Die EKP-Selbsttestfragen findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe."
+        {year === "year4" ? "Die EKP-Übungsfragen und den Selbsttest findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe."
           : "Inhalte folgen. Du kannst schon jetzt die Übungen anderer Studienjahre öffnen."}
       </p>}
       {semesterAnnouncement && <aside>
@@ -73,7 +81,7 @@ export function FirstStudySetup() {
           "Ab 1. Februar 2027 bleiben täglich eine Übung und fünf Kurzrunden kostenlos. ATLAS+ kostet einmalig CHF 5.– pro Semester. Altfragen erfordern zusätzlich eine persönliche Freigabe."}
       </aside>}
       <div className={styles.actions}>
-        <button className="btn-primary" type="button" disabled={!year || (available && !term)} onClick={save}>Auswahl übernehmen</button>
+        <button className="btn-primary" type="button" disabled={!year || (available && !term)} onClick={save}>{pathname==="/"&&year&&(available||year==="year4")?"Zu den Übungen":"Auswahl übernehmen"}</button>
         <button className="auth-text-button" onClick={dismiss} type="button">Später einrichten</button>
       </div>
     </>}

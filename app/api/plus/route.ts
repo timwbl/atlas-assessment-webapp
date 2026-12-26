@@ -4,7 +4,7 @@ import { getSemesterAccess } from "@/lib/semesterAccess";
 import { PLUS_START, plusActive } from "@/lib/semesterBilling";
 import { loadEkpAssessment } from "@/lib/serverEkpAltfragen";
 import { EKP_SELF_TEST_ID, isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { loadAssessmentFiles } from "@/lib/serverAssessments";
+import { loadDailyCandidates } from "@/lib/serverAssessments";
 import {pinSources} from "@/lib/editorial/storage";
 import { DailyError, grantDay, publicDay, quota, renderGrant } from "@/lib/dailyRounds";
 
@@ -30,21 +30,22 @@ async function handle(request: Request, mutate=false) {
       return reply({mode:"free",...publicDay(day)});
     }
     if (typeof target!=="string" || !target || target.length>256) throw new DailyError("Ungültige Auswahl.");
-    async function practiceBank(source:string) {
+    async function practiceBank(source:string, sources?:string[]) {
       if (isEkpSelfTest(source)) {
         const self = await loadEkpAssessment(EKP_SELF_TEST_ID);
         return self ? [self] : [];
       }
-      return (await loadAssessmentFiles()).flatMap(row=>row.assessment ? [row.assessment] : []);
+      return loadDailyCandidates(sources ? {sources} : {block:source});
     }
     if(kind==="open"){
       const grant=(await quota(id)).grants.find(g=>g.id===target);
       if(!grant) throw new DailyError("Die Runde ist nicht mehr verfügbar.",404);
-      return reply({assessment:renderGrant(grant,await pinSources(await practiceBank(grant.target),grant.versions))});
+      const bank=await practiceBank(grant.target,grant.refs.map(([id])=>id));
+      return reply({assessment:renderGrant(grant,await pinSources(bank,grant.versions))});
     }
     if ((kind!=="practice" && kind!=="short") || typeof attempt!=="string" ||
         !/^[a-f0-9-]{36}$/i.test(attempt)) throw new DailyError("Ungültige Runde.");
-    const bank=await practiceBank(target);
+    const bank=await practiceBank(target,kind==="practice" ? [target] : undefined);
     const day=await quota(id,state=>grantDay(state,bank,kind,target,attempt));
     return reply({mode:"free",...publicDay(day),id:day.grants.find(row=>row.attempt===attempt)?.id});
   } catch(error) {

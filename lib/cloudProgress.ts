@@ -40,17 +40,27 @@ export function cloudSyncAvailable(): boolean {
   return isSupabaseConfigured();
 }
 
-export async function getCurrentUser(): Promise<CloudUser | null> {
-  const session = await ensureSession();
-  if (!session) return null;
+// Coalesce concurrent reads only. A settled role or user is never an authority
+// for a subsequent request, or for a replacement session of the same account.
+const lookupTimeout = () => typeof AbortSignal.timeout === "function" ? AbortSignal.timeout(20_000) : undefined;
+const users=new Map<string,Promise<CloudUser|null>>();
+const profiles=new Map<string,Promise<CloudProfile|null>>();
 
-  try {
-    const user = await authRequest<CloudUser>("user", { method: "GET" }, session.access_token);
-    return user;
-  } catch (error) {
-    if (isInvalidSessionError(error)) saveSession(null);
-    return null;
-  }
+export async function getCurrentUser(): Promise<CloudUser | null> {
+  const session=await ensureSession();
+  if (!session) return null;
+  const token=session.access_token;
+  const active=()=>getStoredSession()?.access_token===token;
+  const pending=users.get(token);
+  if(pending)return pending;
+  const request=authRequest<CloudUser>("user", { method:"GET", signal: lookupTimeout() },token)
+    .then(user=>active() && user.id===session.user.id ? user:null)
+    .catch(error=>{
+      if(active() && isInvalidSessionError(error))saveSession(null);
+      return null;
+    }).finally(()=>users.delete(token));
+  users.set(token,request);
+  return request;
 }
 
 export async function signInWithPassword(email: string, password: string, remember = true): Promise<CloudUser> {
@@ -203,13 +213,27 @@ export async function updateCurrentUserStudySettings(settings: UserStudySettings
   return updatedUser;
 }
 
-export async function getCurrentProfile(currentUser?: CloudUser): Promise<CloudProfile | null> {
+// A stored session can start the same authenticated GET while Auth validates it.
+// Do not use its role, return the record or create a missing profile until
+// the authenticated user and the exact token both match the request.
+export async function getCurrentProfile(currentUser?: CloudUser, confirmation?: Promise<CloudUser|null>): Promise<CloudProfile | null> {
   const user = currentUser || await getCurrentUser();
   if (!user) return null;
-  const rows = await restRequest<CloudProfile[]>(
-    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free,atlas_supporter&id=eq.${encodeURIComponent(user.id)}`
-  );
-  return rows[0] || upsertCurrentProfile(user);
+  const session=await ensureSession();
+  if(!session || user.id!==session.user.id)return null;
+  const token=session.access_token;
+  const prior=profiles.get(token);
+  if(prior)return prior;
+  const request=restRequest<CloudProfile[]>(
+    `profiles?select=id,email,display_name,role,created_at,last_seen_at,study_year,close_circle,atlas_plus_free,atlas_supporter&id=eq.${encodeURIComponent(user.id)}`,
+    {signal: lookupTimeout()},token
+  ).then(async rows=>{
+    const verified=confirmation ? await confirmation : user;
+    if(!verified || verified.id!==user.id || getStoredSession()?.access_token!==token)return null;
+    return rows.length ? (rows[0].id===verified.id?rows[0]:null) : upsertCurrentProfile(verified);
+  }).finally(()=>profiles.delete(token));
+  profiles.set(token,request);
+  return request;
 }
 
 export async function setProfileAccess(

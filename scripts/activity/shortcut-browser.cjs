@@ -106,11 +106,13 @@ async function main(){
  await page.emulateMedia({reducedMotion:"no-preference"});
  await page.goto(origin+"/assessments?intro",{waitUntil:"domcontentloaded"});
  const intro=page.getByRole("dialog",{name:"ATLAS",exact:true});
- await intro.waitFor();
- assert.equal(await intro.getAttribute("aria-describedby"),"atlas-intro-description");
- assert.match(await intro.locator("#atlas-intro-description").textContent(),/Taste drücken/);
- await page.keyboard.press("Space");
- await intro.waitFor({state:"detached"});
+ // With motion enabled a fresh tab must accept a search without dismissing an intro.
+ const search=page.getByRole("searchbox",{name:"Übungen suchen"});
+ await search.waitFor();
+ assert.equal(await intro.count(),0,"no blocking intro over the library");
+ await search.focus();await page.keyboard.type("KV 16");
+ await page.locator('main a[href="/assessment/example_0"]').waitFor();
+ assert.equal(await page.locator('main [data-exercise]').count(),1);
  await shortcut.waitFor();
  assert.equal(await support.count(),0);
  await page.emulateMedia({reducedMotion:"reduce"});

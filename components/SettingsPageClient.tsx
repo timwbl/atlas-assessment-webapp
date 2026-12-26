@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import Link from "next/link";
 import { useContext, useEffect, useId, useRef, useState } from "react";
 import {
@@ -34,7 +35,7 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
     <main id="top" className="shell settings-page-shell">
       <div className={styles.page} key={owner?.id || "guest"}>
         <h1>Mein Profil</h1>
-        {!hydrated ? <div className={styles.skeleton} role="status" aria-label="Profil laden" /> :
+        {!hydrated ? <Pending shape="list" label="Profil laden"/> :
           unavailable ? <div className={styles.offline} role="alert">
             <p>Dein Profil ist gerade nicht erreichbar. Prüfe deine Verbindung.</p>
             <button className={styles.action} onClick={() => window.location.reload()}>Erneut laden</button>
@@ -49,7 +50,7 @@ export function SettingsPageClient({ showSemesterAccess = false }: { showSemeste
                 {profile && <SyncRow />}
                 {profile && <AccessRow profile={profile} />}
                 {showSemesterAccess && variant !== "admin" && variant !== "circle" && variant !== "heart" &&
-                  <Link className={styles.row} href="/abo">
+                  <Link prefetch={false} className={styles.row} href="/abo">
                     <Label icon={CreditCard}>Semesterzugang</Label>
                     <span className={styles.trailing}>{plan.mode === "plus" || variant === "plus" ? "ATLAS+" : "Ansehen"}<ChevronRight /></span>
                   </Link>}
@@ -236,12 +237,12 @@ function StudySettings() {
         {state === "error" && <p role="alert">Speichern fehlgeschlagen. Deine Auswahl bleibt hier erhalten.</p>}
         <button type="button" disabled={busy} className={styles.action}
           onClick={() => { select(settings); heading.current?.focus({ preventScroll: true }); }}>Abbrechen</button>
-        <button type="button" disabled={busy} className={styles.primary}
-          onClick={() => void save()}>{busy ? "Speichert …" : "Auswahl speichern"}</button>
+        <button aria-busy={busy} type="button" disabled={busy} className={styles.primary}
+          onClick={() => void save()}><ActionLabel busy={busy}>Auswahl speichern</ActionLabel></button>
       </div>}
     </div>
     <p className={styles.hint}>
-      {studyYear === "year4" ? "EKP-Selbsttestfragen findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe." :
+      {studyYear === "year4" ? "EKP-Übungsfragen und den Selbsttest findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe." :
        studyYear === "year3" ? "Inhalte für das 3. Studienjahr folgen. Du kannst die Übungen anderer Studienjahre öffnen." :
        !studyYear ? "Wähle ein Studienjahr, um deine Prüfungsübersicht einzurichten." :
        !semester ? "Wähle dein Semester für die Prüfungsübersicht." :
@@ -278,7 +279,7 @@ function SyncRow() {
   return <div className={styles.row}>
     <div className={styles.sync}>
       <Label icon={Cloud}>Lernfortschritt</Label>
-      <span role="status">{!online ? "Offline · lokal gespeichert" : sync === "busy" ? "Wird synchronisiert …"
+      <span role="status">{!online ? (pending ? "Offline · Abgleich ausstehend" : "Offline") : sync === "busy" ? "Abgleich läuft"
         : sync === "failed" ? "Abgleich fehlgeschlagen" : pending ? "Abgleich ausstehend"
         : sync === "done" ? "Synchronisiert" : "Automatisch jede Minute"}</span>
     </div>
@@ -291,20 +292,22 @@ function SyncRow() {
 
 function AccessRow({ profile }: { profile: CloudProfile }) {
   const { plan } = useContext(BrandContext);
-  const [access, setAccess] = useState("Zugang prüfen");
+  const [access, setAccess] = useState("");
   useEffect(() => {
     let active = true;
     async function load() {
       if (plan.mode === "free") { setAccess("ATLAS+ erforderlich"); return; }
-      if (plan.mode === "loading" || plan.mode === "error") { setAccess("Zugang prüfen"); return; }
+      if (plan.mode === "loading") { setAccess(""); return; }
+      if (plan.mode === "error") { setAccess("Prüfung fehlgeschlagen"); return; }
       if (plan.mode === "plus" ? plan.approved : profile.role === "admin" || hasAltfragenPasswordAccess()) {
         setAccess("Freigeschaltet"); return;
       }
       try {
         const request = await loadOwnAltfragenRequest(profile);
-        if (active) setAccess(request?.status === "pending" ? "Angefragt" :
-          request?.status === "approved" && plan.mode !== "plus" ? "Freigeschaltet" : "Zugang prüfen");
-      } catch { if (active) setAccess("Zugang prüfen"); }
+        if (active) setAccess(request?.status === "pending" ? "Freigabe ausstehend" :
+          request?.status === "denied" ? "Freigabe abgelehnt" :
+          request?.status === "approved" ? (plan.mode === "plus" ? "Zugang prüfen" : "Freigeschaltet") : "Freigabe anfragen");
+      } catch { if (active) setAccess("Prüfung fehlgeschlagen"); }
     }
     void load();
     window.addEventListener(ALTFRAGEN_ACCESS_CHANGED_EVENT, load);
@@ -313,6 +316,6 @@ function AccessRow({ profile }: { profile: CloudProfile }) {
 
   return <Link className={styles.row} href="/altfragen" prefetch={false}>
     <Label icon={Archive}>Altfragen</Label>
-    <span className={styles.trailing}>{access}<ChevronRight /></span>
+    <span className={styles.trailing}>{access || <Pending label="Freigabe prüfen"/>}<ChevronRight /></span>
   </Link>;
 }

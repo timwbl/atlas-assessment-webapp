@@ -6,6 +6,7 @@ import { parseSupportAmount, supportAmountLabel } from "@/lib/supportAmount";
 import { CONTACT_EMAIL } from "@/lib/legal";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDialog } from "./ui/AtlasDialog";
+import { ActionLabel } from "./ui/Pending";
 import styles from "./SupportAtlas.module.css";
 
 type View = "input" | "checking" | "pending" | "paid" | "cancelled";
@@ -137,9 +138,9 @@ export function SupportAtlas({ showTrigger }: { showTrigger: boolean }) {
                 "Ab CHF 0.50 · Kein Abo · Keine zusätzlichen Zugangsrechte"}
             </small>
             {message && <p role="alert" className={styles.error}>{message}</p>}
-            <button type="submit" className={`btn-primary ${styles.cta}`} disabled={!amount || busy}>
-              {busy ? "Zahlung wird geöffnet …" : amount ? `${supportAmountLabel(amount)} · Weiter zur Zahlung` : "Weiter zur Zahlung"}
-              <AtlasIcon name="arrowRight" size={17}/>
+            <button type="submit" className={`btn-primary ${styles.cta}`} aria-busy={busy} disabled={!amount || busy}>
+              {amount ? `${supportAmountLabel(amount)} · Weiter zur Zahlung` : "Weiter zur Zahlung"}
+              <ActionLabel busy={busy}><AtlasIcon name="arrowRight" size={17}/></ActionLabel>
             </button>
           </form>
           <small>Du bestätigst die Zahlung erst bei Stripe.{" "}
@@ -147,7 +148,7 @@ export function SupportAtlas({ showTrigger }: { showTrigger: boolean }) {
             <a target="_blank" rel="noopener noreferrer" href="/nutzungsbedingungen#unterstuetzung">Bedingungen</a>
           </small>
         </> : <div role="status" className={styles.result}>
-          {view === "checking" && <h2>Zahlung wird geprüft …</h2>}
+          {view === "checking" && <h2>Zahlung wird geprüft</h2>}
           {view === "cancelled" && <><h2>Vorgang abgebrochen</h2><p>Du kannst jederzeit weiterlernen.</p></>}
           {view === "paid" && <><h2>Vielen Dank!</h2><p>Dein Beitrag von {supportAmountLabel(paid)} ist angekommen. Stripe sendet dir den Beleg per E-Mail.</p></>}
           {view === "pending" && <>

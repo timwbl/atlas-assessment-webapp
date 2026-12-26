@@ -3,7 +3,7 @@
 import { currentPlan } from "./plusClient";
 import { getCurrentProfile, type CloudProfile } from "./cloudProgress";
 import { isAltfragenBlock } from "./altfragenBlock";
-import { ensureSession, isSupabaseConfigured, restRequest } from "./supabaseClient";
+import { ensureSession, getStoredSession, isSupabaseConfigured, restRequest } from "./supabaseClient";
 import type { Assessment } from "./types";
 
 export { isAltfragenBlock } from "./altfragenBlock";
@@ -60,19 +60,25 @@ export function verifyAltfragenPassword(password: string): boolean {
   return ok;
 }
 
-export async function canAccessAltfragen({strict=false}:{strict?:boolean}={}): Promise<boolean> {
+export async function canAccessAltfragen({strict=false,student,onRequest}:{
+  strict?:boolean; student?:CloudProfile|null; onRequest?:(request:AltfragenAccessRequest|null)=>void;
+}={}): Promise<boolean> {
   const plan = currentPlan();
   if (plan.mode==="free") return false;
   if (plan.mode==="plus") return plan.approved;
   if (hasAltfragenPasswordAccess()) return true;
   if (!isSupabaseConfigured()) return false;
 
-  const profile = strict ? await getCurrentProfile() : await getCurrentProfile().catch(() => null);
+  // The provider just checked this student's identity. Only reuse it to
+  // select the account. Never reuse admin privileges or an earlier grant.
+  const profile = student?.role==="student" && student.id===getStoredSession()?.user.id ? student :
+    strict ? await getCurrentProfile() : await getCurrentProfile().catch(() => null);
   if (strict && !profile) throw new Error("Die Freigabe konnte nicht geprüft werden.");
   if (!profile) return false;
   if (profile.role === "admin") return true;
 
   const request = strict ? await loadOwnAltfragenRequest(profile) : await loadOwnAltfragenRequest(profile).catch(() => null);
+  onRequest?.(request);
   return request?.status === "approved";
 }
 
@@ -82,7 +88,8 @@ export async function loadOwnAltfragenRequest(profile?: CloudProfile | null): Pr
   if (!currentProfile) return null;
 
   const rows = await restRequest<AltfragenAccessRequestRow[]>(
-    `altfragen_access_requests?select=*&user_id=eq.${encodeURIComponent(currentProfile.id)}&limit=1`
+    `altfragen_access_requests?select=*&user_id=eq.${encodeURIComponent(currentProfile.id)}&limit=1`,
+    {cache:"no-store",signal:AbortSignal.timeout(15_000)}
   );
   return rows[0] ? fromRow(rows[0]) : null;
 }

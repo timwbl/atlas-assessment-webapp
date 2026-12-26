@@ -1,19 +1,9 @@
 import "server-only";
 import {serve,fixture,store as privateStore} from "./editorial/storage";
 import { createHash } from "node:crypto";
-import block1 from "../archive/assessments/Altfragen_Block_1_ATLAS_Assessment.json";
-import block2 from "../archive/assessments/Altfragen_Block_2_ATLAS_Assessment.json";
-import block3 from "../archive/assessments/Altfragen_Block_3_ATLAS_Assessment.json";
-import block4 from "../archive/assessments/Altfragen_Block_4_ATLAS_Assessment.json";
-import block5 from "../archive/assessments/Altfragen_Block_5_ATLAS_Assessment.json";
-import block6 from "../archive/assessments/Altfragen_Block_6_ATLAS_Assessment.json";
-import block7 from "../archive/assessments/Altfragen_Block_7_ATLAS_Assessment.json";
-import block8 from "../archive/assessments/Altfragen_Block_8_ATLAS_Assessment.json";
-import block9 from "../archive/assessments/Altfragen_Block_9_ATLAS_Assessment.json";
 import { isLegacyMc1Series, isYearOneCatalog, yearOneCatalogIds, mc1Destination } from "./mc1Altfragen";
 import { explanationErrors, normalizeStructuredExplanation } from "./assessmentValidator";
 import type { StructuredQuestionExplanation } from "./types";
-import { getStore } from "@netlify/blobs";
 import { validateAssessment } from "./assessmentValidator";
 import { MC1_CATALOGS, mc1Catalog } from "./mc1Altfragen";
 import type { Assessment } from "./types";
@@ -22,7 +12,7 @@ const STORE = "atlas-altfragen";
 const KEY = "hs2026-mc1";
 
 function store() {
-  return getStore({ name: STORE, consistency: "strong", region: "eu-central-1" });
+  return privateStore(STORE);
 }
 
 export function validateMc1Catalogs(raw: unknown): Assessment[] {
@@ -118,13 +108,27 @@ export function groupMc1Catalogs(base:Assessment[], solutions?:Edition["mc1"]) {
   return assigned;
 }
 
-async function originalMc1() {
-  const data=await store().get(KEY,{type:"json"});
-  return data===null ? [] : validateMc1Catalogs(data);
+// Private base files only. Every request revalidates against the strongly
+// consistent store. Never cache the manifest, permissions or a served edition.
+function conditionalFile<T>(key: string, parse: (raw: unknown) => T) {
+  let saved: {etag:string; value:T} | undefined;
+  return async () => {
+    const previous = saved;
+    const blob = await store().getWithMetadata(key, {type:"text", etag:previous?.etag});
+    if (!blob) { saved = undefined; return null; }
+    if (blob.data === null && previous) return previous.value;
+    if (typeof blob.data !== "string") throw new Error("Unvollständige Ausgabe");
+    const value = parse(JSON.parse(blob.data));
+    saved = blob.etag ? {etag:blob.etag, value} : undefined;
+    return value;
+  };
 }
-async function readEdition() {
+const readOriginal = conditionalFile(KEY, validateMc1Catalogs);
+const readPublishedEdition = conditionalFile(EDITION_KEY, raw => raw as Edition);
+async function originalMc1() { return (await readOriginal()) ?? []; }
+export async function readEdition() {
   if(fixture())return null;
-  return await store().get(EDITION_KEY,{type:"json"}) as Edition|null;
+  return readPublishedEdition();
 }
 
 export async function saveEdition(raw:unknown) {
@@ -144,7 +148,7 @@ export async function loadMc1Catalogs(edition=readEdition(),raw=false): Promise<
 async function baseMc1(edition:ReturnType<typeof readEdition>){
   if(fixture()) return await privateStore().get("mc1",{type:"json"}) as Assessment[]||[];
   const [base,extra]=await Promise.all([originalMc1(),edition]);
-  return groupMc1Catalogs(base,extra?.digest===mc1Digest(base) ? extra.mc1 : undefined);
+  return groupMc1Catalogs(base,extra && extra.digest===mc1Digest(base) ? extra.mc1 : undefined);
 }
 
 export async function loadYearOneCatalogs(edition=readEdition(),raw=false): Promise<Assessment[]> {
@@ -157,26 +161,31 @@ async function baseYearOne(edition:ReturnType<typeof readEdition>){
   if(saved) return saved.firstYear;
   // Bundle the historical fallback server-side. A deployed function need not
   // have the checkout's directory tree or run with the checkout as its cwd.
-  return [block1,block2,block3,block4,block5,block6,block7,block8,block9].map((item,i)=>{
+  const { archive } = await import("./yearOneArchive");
+  return archive.map((item,i)=>{
     const result=validateAssessment(item);
     if(!result.ok || result.value.id!==yearOneCatalogIds[i]) throw new Error("Das Archiv ist unvollständig.");
     return result.value;
   });
 }
-export async function loadStudyCatalogs(family:string|null) {
+export async function loadStudyCatalogs(family:string|null, raw=false, readiness=false) {
   if(family==="ekp") return [];
-  const edition=readEdition();
+  // The MC1 edition adds explanations only. Question IDs, grouping and
+  // pauses are independent of it. Year one still needs the published edition.
+  const edition=readiness && family==="mc1" ? Promise.resolve(null) : readEdition();
   const [yearOne,mc1]=await Promise.all([
-    family==="mc1" ? [] : loadYearOneCatalogs(edition),
-    family==="year1" ? [] : loadMc1Catalogs(edition)
+    family==="mc1" ? [] : loadYearOneCatalogs(edition,raw),
+    family==="year1" ? [] : loadMc1Catalogs(edition,raw)
   ]);
   return [...mc1,...yearOne];
 }
 
 export async function loadMc1Assessment(id: string): Promise<Assessment | null> {
-  if (isYearOneCatalog(id)) return (await loadYearOneCatalogs()).find(c=>c.id===id) || null;
-  if (!mc1Catalog(id)) return null;
-  return (await loadMc1Catalogs()).find((assessment) => assessment.id === id) || null;
+  if (!isYearOneCatalog(id) && !mc1Catalog(id)) return null;
+  const edition=readEdition();
+  const sources=await (isYearOneCatalog(id) ? baseYearOne(edition) : baseMc1(edition));
+  const item=sources.find(a=>a.id===id);
+  return item ? (await serve([item]))[0] ?? null : null;
 }
 
 export async function saveMc1Catalogs(catalogs: Assessment[]): Promise<boolean> {

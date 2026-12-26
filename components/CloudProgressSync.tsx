@@ -15,6 +15,7 @@ export function CloudProgressSync() {
 
     let saveTimer: number | undefined;
     let refreshing = false;
+    let leaving = false;
     let lastRefreshAt = 0;
     let lastUserId: string | undefined;
 
@@ -31,10 +32,15 @@ export function CloudProgressSync() {
       }, SAVE_DELAY_MS);
     }
 
+    // WebKit sends pagehide before visibilitychange on reload. A network
+    // request started by the dying document can no longer pass preflight.
+    // QuizEngine flushes synchronously and the next page resumes pending rows.
+    function pageHidden(){leaving=true;}
+    function pageShown(){leaving=false;void refresh();}
     function visibilityChanged() {
       if (document.visibilityState === "visible") {
         void refresh();
-      } else if (navigator.onLine && getStoredSession()) {
+      } else if (!leaving && navigator.onLine && getStoredSession()) {
         // Best effort before mobile browsers suspend the page. Pending rows remain on disk.
         void refreshCloudProgress(true).catch(() => undefined);
       }
@@ -64,7 +70,8 @@ export function CloudProgressSync() {
     window.addEventListener(LOCAL_PROGRESS_SAVED_EVENT, scheduleSave);
     document.addEventListener("visibilitychange", visibilityChanged);
     window.addEventListener("focus", refresh);
-    window.addEventListener("pageshow", refresh);
+    window.addEventListener("pageshow", pageShown);
+    window.addEventListener("pagehide",pageHidden);
     window.addEventListener("online", refresh);
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
     return () => {
@@ -73,7 +80,8 @@ export function CloudProgressSync() {
       window.removeEventListener(LOCAL_PROGRESS_SAVED_EVENT, scheduleSave);
       document.removeEventListener("visibilitychange", visibilityChanged);
       window.removeEventListener("focus", refresh);
-      window.removeEventListener("pageshow", refresh);
+      window.removeEventListener("pageshow", pageShown);
+      window.removeEventListener("pagehide",pageHidden);
       window.removeEventListener("online", refresh);
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, refresh);
     };

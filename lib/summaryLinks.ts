@@ -1,6 +1,6 @@
 "use client";
 
-import type { Assessment } from "./types";
+import type { LectureIdentity } from "./studyMenu";
 import { getCurrentProfile } from "./cloudProgress";
 import {
   SUMMARY_BLOCKS,
@@ -54,7 +54,7 @@ type SummaryLinkRow = {
 
 const STORAGE_KEY = "atlas-summary-links-v1";
 
-export function summaryLinkId(assessment: Assessment): string {
+export function summaryLinkId(assessment: LectureIdentity): string {
   return assessment.id;
 }
 
@@ -63,10 +63,20 @@ export async function canEditSummaryLinks(): Promise<boolean> {
   return profile?.role === "admin";
 }
 
-export async function resolveSummaryLink(assessment: Assessment): Promise<ResolvedSummaryLink | null> {
+export function downloadsForLecture(assessment: LectureIdentity) {
+  const blocks = Array.from(candidateBlockIds(assessment));
+  return blocks.length ? loadSummaryDownloads({strict:false, blocks}) : Promise.resolve([]);
+}
+
+export async function resolveSummaryLink(
+  assessment: LectureIdentity,
+  available = downloadsForLecture(assessment)
+): Promise<ResolvedSummaryLink | null> {
+  const blocks = Array.from(candidateBlockIds(assessment));
+  if (!blocks.length) return null;
   const [downloads, links] = await Promise.all([
-    loadSummaryDownloads(),
-    loadSummaryLinks()
+    available,
+    loadSummaryLinks(blocks)
   ]);
   const usableDownloads = findCandidateSummaries(assessment, downloads);
   const manual = findManualLink(assessment, links);
@@ -95,13 +105,14 @@ export async function resolveSummaryLink(assessment: Assessment): Promise<Resolv
   };
 }
 
-export async function loadSummaryLinks(): Promise<SummaryLink[]> {
+export async function loadSummaryLinks(blocks?: string[]): Promise<SummaryLink[]> {
   const localLinks = readLocalLinks();
   if (!isSupabaseConfigured()) return localLinks;
 
   try {
     const rows = await restRequest<SummaryLinkRow[]>(
-      "summary_links?select=*&order=updated_at.desc"
+      "summary_links?select=*&order=updated_at.desc" +
+        (blocks?.length ? "&block_id=in.("+blocks.map(encodeURIComponent).join(",")+")" : "")
     );
     return mergeLinks(rows.map(fromRow), localLinks);
   } catch {
@@ -151,7 +162,7 @@ export async function saveSummaryLink(link: SummaryLink): Promise<SummaryLink> {
   return normalized;
 }
 
-export function createDraftSummaryLink(assessment: Assessment, summary: SummaryDownload, existing?: SummaryLink): SummaryLink {
+export function createDraftSummaryLink(assessment: LectureIdentity, summary: SummaryDownload, existing?: SummaryLink): SummaryLink {
   if (!candidateBlockIds(assessment).has(summary.blockId)) {
     throw new Error("Die Zusammenfassung gehört zu einem anderen Fachsemester oder Block.");
   }
@@ -183,7 +194,7 @@ export function summaryLinkLabel(resolved: ResolvedSummaryLink): string {
   return resolved.exact ? `Zusammenfassung ${pageRangeLabel(resolved)}` : "Zusammenfassung";
 }
 
-export function findCandidateSummaries(assessment: Assessment, downloads: SummaryDownload[]): SummaryDownload[] {
+export function findCandidateSummaries(assessment: LectureIdentity, downloads: SummaryDownload[]): SummaryDownload[] {
   const candidates = candidateBlockIds(assessment);
   const scored = downloads
     .filter((download) => (
@@ -198,11 +209,11 @@ export function findCandidateSummaries(assessment: Assessment, downloads: Summar
   return scored.map((item) => item.download);
 }
 
-function findBestSummaryForAssessment(assessment: Assessment, downloads: SummaryDownload[]): SummaryDownload | null {
+function findBestSummaryForAssessment(assessment: LectureIdentity, downloads: SummaryDownload[]): SummaryDownload | null {
   return findCandidateSummaries(assessment, downloads)[0] || null;
 }
 
-function findManualLink(assessment: Assessment, links: SummaryLink[]): SummaryLink | null {
+function findManualLink(assessment: LectureIdentity, links: SummaryLink[]): SummaryLink | null {
   return links.find((link) => link.assessmentId === assessment.id)
     || links.find((link) => (
       normalizeToken(link.lectureCode) === normalizeToken(assessment.lectureCode)
@@ -211,19 +222,19 @@ function findManualLink(assessment: Assessment, links: SummaryLink[]): SummaryLi
     || null;
 }
 
-function scoreSummaryCandidate(download: SummaryDownload, assessment: Assessment, blockIds: Set<string>): number {
+function scoreSummaryCandidate(download: SummaryDownload, assessment: LectureIdentity, blockIds: Set<string>): number {
   let score = 0;
   if (blockIds.has(download.blockId)) score += 80;
   const block = getSummaryBlock(download.blockId);
   const blockNumber = extractBlockNumber(assessment.block) || extractBlockNumber(assessment.id);
   if (blockNumber && extractBlockNumber(download.blockId) === blockNumber) score += 20;
-  if (block?.subtitle && normalizeToken(assessment.sourceSummary).includes(normalizeToken(block.subtitle).slice(0, 16))) score += 6;
+  if (block?.subtitle && normalizeToken(assessment.title).includes(normalizeToken(block.subtitle).slice(0, 16))) score += 6;
   if (normalizeToken(download.title).includes(normalizeToken(assessment.title).slice(0, 10))) score += 12;
   if (normalizeToken(download.description).includes(normalizeToken(assessment.lectureCode))) score += 16;
   return score;
 }
 
-function candidateBlockIds(assessment: Assessment): Set<string> {
+function candidateBlockIds(assessment: LectureIdentity): Set<string> {
   // Block numbers repeat between study years. Determine the curriculum first;
   // title similarity or upload dates must never bridge those years.
   const explicitYear2 = [assessment.block, assessment.id]

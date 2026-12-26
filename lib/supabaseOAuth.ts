@@ -1,8 +1,8 @@
 "use client";
 
-import { createClient, type Provider, type Session } from "@supabase/supabase-js";
+import type { createClient, Provider, Session } from "@supabase/supabase-js";
 import { syncMemberSession } from "./memberSession";
-import { syncAllProgress, upsertCurrentProfile } from "./cloudProgress";
+import { upsertCurrentProfile } from "./cloudProgress";
 import {
   getPublicSiteUrl,
   getStoredSession,
@@ -39,7 +39,7 @@ export async function signInWithOAuthProvider(
   setSessionPersistence(remember);
   storeReturnTo();
 
-  const { data, error } = await getOAuthClient().auth.signInWithOAuth({
+  const { data, error } = await (await getOAuthClient()).auth.signInWithOAuth({
     provider,
     options: {
       redirectTo: getOAuthRedirectUrl(),
@@ -59,7 +59,7 @@ export async function linkOAuthProvider(provider: AtlasOAuthProvider): Promise<v
   }
 
   storeReturnTo();
-  const client = getOAuthClient();
+  const client = await getOAuthClient();
   const { error: sessionError } = await client.auth.setSession({
     access_token: session.access_token,
     refresh_token: session.refresh_token
@@ -87,7 +87,7 @@ export async function completeOAuthCallback(): Promise<{ email: string; returnTo
   const code = params.get("code");
   if (!code) throw new Error("Der Anmeldelink enthält keinen gültigen OAuth-Code.");
 
-  const { data, error } = await getOAuthClient().auth.exchangeCodeForSession(code);
+  const { data, error } = await (await getOAuthClient()).auth.exchangeCodeForSession(code);
   if (error) throw error;
   if (!data.session) throw new Error("Die Anmeldung konnte keine gültige Session erstellen.");
 
@@ -95,7 +95,7 @@ export async function completeOAuthCallback(): Promise<{ email: string; returnTo
   saveSession(cloudSession);
   await upsertCurrentProfile(cloudSession.user);
   await syncMemberSession().catch(() => null);
-  await syncAllProgress().catch(() => undefined);
+  // The authenticated destination starts the progress check once.
 
   const returnTo = consumeReturnTo();
   window.history.replaceState({}, document.title, "/auth/callback");
@@ -107,11 +107,15 @@ export async function clearOAuthClientSession(): Promise<void> {
   await oauthClient.auth.signOut().catch(() => undefined);
 }
 
-function getOAuthClient() {
+async function getOAuthClient() {
   if (oauthClient) return oauthClient;
   const config = getSupabaseConfig();
   if (!config) throw new Error("Supabase ist noch nicht konfiguriert.");
 
+  // Password sessions use the small REST adapter. Load the larger SDK only
+  // on an OAuth interaction or callback. Recheck in case two imports raced.
+  const { createClient } = await import("@supabase/supabase-js");
+  if (oauthClient) return oauthClient;
   oauthClient = createClient(config.url, config.anonKey, {
     auth: {
       autoRefreshToken: true,

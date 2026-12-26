@@ -34,21 +34,28 @@ export async function authenticateRequest(request: Request): Promise<Authenticat
   return identity && loadProfile(identity);
 }
 
-async function verifyIdentity(request: Request) {
+// Protected indexes must distinguish a rejected session from an outage.
+// Keep the existing fail-closed contract for other consumers.
+function rejected(error:unknown, strict:boolean) {
+  if (strict && (!isRecord(error) || (error.status !== 401 && error.status !== 403))) throw error;
+  return null;
+}
+
+async function verifyIdentity(request: Request, strict=false) {
   const token = bearerToken(request);
   if (!token) return null;
 
-  const user = await supabaseAuthRequest<CloudUser>("user", token).catch(() => null);
+  const user = await supabaseAuthRequest<CloudUser>("user", token).catch(error => rejected(error, strict));
   return user?.id ? { user, token } : null;
 }
 
-async function loadProfile({user,token}: Pick<AuthenticatedRequest,"user"|"token">) {
+async function loadProfile({user,token}: Pick<AuthenticatedRequest,"user"|"token">, strict=false) {
   const profiles = await supabaseServerRestRequest<CloudProfile[]>(
     `profiles?select=id,email,display_name,role,close_circle,atlas_plus_free&id=eq.${encodeURIComponent(user.id)}&limit=1`,
-    token
-  ).catch(() => []);
+    token, { signal: AbortSignal.timeout(8_000) }
+  ).catch(error => rejected(error, strict) ?? []);
   const profile = profiles[0];
-  if (!profile) return null;
+  if (!profile || profile.id !== user.id) return null;
 
   return { token, user, profile };
 }
@@ -70,13 +77,30 @@ export async function canExportAssessment(auth: AuthenticatedRequest, assessment
 
 export async function canAccessAltfragen(auth: AuthenticatedRequest): Promise<boolean> {
   if (auth.profile.role === "admin") return true;
+  return approved(auth).catch(() => false);
+}
 
+async function approved({user, token}: Pick<AuthenticatedRequest, "user" | "token">) {
   const rows = await supabaseServerRestRequest<AltfragenRequestRow[]>(
-    `altfragen_access_requests?select=status&user_id=eq.${encodeURIComponent(auth.user.id)}&limit=1`,
-    auth.token
-  ).catch(() => []);
-
+    `altfragen_access_requests?select=status&user_id=eq.${encodeURIComponent(user.id)}&limit=1`,
+    token, { signal: AbortSignal.timeout(8_000) }
+  );
+  if (!Array.isArray(rows) || (rows.length && !["approved", "pending", "denied"].includes(rows[0]?.status)))
+    throw new Error("Ungültige Freigabe");
   return rows[0]?.status === "approved";
+}
+
+// No protected storage access before both identity and permission are verified.
+// A failed lookup is different from a verified refusal for the score denominator.
+export async function authenticateAltfragen(request: Request) {
+  const identity = await verifyIdentity(request, true);
+  if (!identity) return null;
+  const permission = approved(identity).catch(() => null);
+  const auth = await loadProfile(identity, true);
+  if (!auth) return null;
+  const access = auth.profile.role === "admin" || await permission;
+  if (access === null) throw new Error("Freigabe nicht verfügbar");
+  return { auth, access };
 }
 
 function bearerToken(request: Request): string {
@@ -89,6 +113,7 @@ async function supabaseAuthRequest<T>(path: string, token: string): Promise<T> {
   const config = supabaseConfig();
   const response = await fetch(`${config.url}/auth/v1/${path}`, {
     cache: "no-store",
+    signal: AbortSignal.timeout(8_000),
     headers: {
       apikey: config.anonKey,
       Authorization: `Bearer ${token}`

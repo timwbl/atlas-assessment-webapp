@@ -128,6 +128,9 @@ function normalizeQuestionImages(value: unknown, path: string, errors: string[])
 function normalizeQuestion(raw: unknown, index: number, errors: string[]): AssessmentQuestion | null {
   if (!isRecord(raw)) {errors.push("questions["+index+"]: Kein Frageobjekt.");return null;}
 
+  if (raw.contentVersion && (!Array.isArray(raw.options) || raw.options.some(o=>!isRecord(o) || !stringValue(o.id)))) {
+    errors.push(`questions[${index}]: Der Antwortschlüssel der gespeicherten Fassung ist unvollständig.`);
+  }
   if (Array.isArray(raw.options)) raw.options.forEach((o,i)=>{
     if (!isRecord(o) || typeof o.correct !== "boolean") errors.push(`questions[${index}].options[${i}]: Wahrheitswert fehlt oder ist ungültig.`);
   });
@@ -247,6 +250,8 @@ export function validateAssessment(raw: unknown): ValidationResult<Assessment> {
       }
     ),
     sourceSummary: stringValue(raw.sourceSummary) || stringValue(raw.course) || stringValue(raw.source),
+    ...(stringValue(raw.sourceCitation) ? {sourceCitation:stringValue(raw.sourceCitation)} : {}),
+    ...(stringValue(raw.scopeNote) ? {scopeNote:stringValue(raw.scopeNote)} : {}),
     learningObjectives: Array.isArray(raw.learningObjectives)
       ? raw.learningObjectives.map((objective, index) => {
         const record = isRecord(objective) ? objective : {};

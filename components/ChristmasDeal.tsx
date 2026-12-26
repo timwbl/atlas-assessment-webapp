@@ -10,6 +10,7 @@ import { CONTACT_EMAIL, PROVIDER } from "@/lib/legal";
 import { greetingVisit } from "./study/ChristmasGreeting";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { AtlasDialog } from "./ui/AtlasDialog";
+import { ActionLabel } from "./ui/Pending";
 import { BrandContext } from "./BrandContext";
 import { AtlasPlusMark } from "./AtlasPlusMark";
 import styles from "./ChristmasDeal.module.css";
@@ -83,6 +84,9 @@ function Campaign({account,mobile}:{account:string;mobile:boolean}) {
     }
     function changed(){ hide();void refresh(); }
     function purchase(){ notified=true;changed(); }
+    // The first pageshow can arrive long after refresh() if an asset is slow.
+    // Only a page restored from the browser cache needs another status check.
+    function restored(event:PageTransitionEvent){ if (event.persisted) void refresh(); }
     function storage(e:StorageEvent) {
       if (e.key===channelName(account)) purchase();
       else if (getStoredSession()?.user.id!==account) changed();
@@ -91,7 +95,7 @@ function Campaign({account,mobile}:{account:string;mobile:boolean}) {
     try { channel=new BroadcastChannel(channelName(account));channel.onmessage=purchase; } catch {}
     void refresh();
     document.addEventListener("visibilitychange",refresh);
-    window.addEventListener("pageshow",refresh);
+    window.addEventListener("pageshow",restored);
     window.addEventListener("focus",refresh);
     window.addEventListener("storage",storage);
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT,changed);
@@ -99,7 +103,7 @@ function Campaign({account,mobile}:{account:string;mobile:boolean}) {
       active=false;channel?.close();document.removeEventListener("close",block,true);
       window.clearTimeout(poll);window.clearTimeout(cutoff);window.clearInterval(tick);
       document.removeEventListener("visibilitychange",refresh);
-      window.removeEventListener("pageshow",refresh);
+      window.removeEventListener("pageshow",restored);
       window.removeEventListener("focus",refresh);
       window.removeEventListener("storage",storage);
       window.removeEventListener(AUTH_SESSION_CHANGED_EVENT,changed);
@@ -228,7 +232,9 @@ function DealContent({account,status,close,heading}:{account:string;status:DealS
           <span>Ich akzeptiere die <a href="/nutzungsbedingungen" target="_blank" rel="noreferrer">Nutzungsbedingungen</a> und habe die <a href="/datenschutz" target="_blank" rel="noreferrer">Datenschutzerklärung</a> gelesen.</span></label>
       </div>
       {error && <p role="alert">{error}</p>}
-      <button type="button" className="btn-primary" disabled={!accepted || busy} onClick={go}>{busy?"Wird vorbereitet …":"Weiter zu Stripe · CHF 4.–"}</button>
+      <button type="button" className="btn-primary" aria-busy={busy} disabled={!accepted || busy} onClick={go}>
+        <ActionLabel busy={busy}>Weiter zu Stripe</ActionLabel> · CHF 4.–
+      </button>
       <small>Du bestätigst die Zahlung erst bei Stripe.</small>
     </>}
   </div>;

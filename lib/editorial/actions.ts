@@ -2,7 +2,7 @@ import type { Assessment } from "../types";
 import { isAltfragenBlock } from "../altfragenBlock";
 import { validateAssessment } from "../assessmentValidator";
 import { validateEkpCatalog } from "../serverEkpAltfragen";
-import { ekpCatalog, isEkpSelfTest } from "../ekpAltfragen";
+import { ekpCatalog, isEkpSelfTest, isEkpPractice } from "../ekpAltfragen";
 import { checkSet } from "./validation";
 import {
   family,
@@ -388,7 +388,7 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
       family(id) !== "Übung" ||
       isAltfragenBlock(a.block) ||
       /^(altfragen|practice|exam|daily|ekp|mixed|pool|review|simulation)[-_]/i.test(id) ||
-      !study(a).block ||
+      (isEkpPractice(id) ? a.block !== "EKP" || a.lectureCode !== "EKP" : !study(a).block || a.block === "EKP") ||
       a.questions.some((q) => q.sourceAssessmentId || q.sourceQuestionId)
     )
       throw new Failure("Nur reguläre Übungen mit eindeutiger Studienzuordnung können angelegt werden.");
@@ -397,10 +397,28 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
     a.active = true;
     delete a.quiz;
     delete a.contentVersion;
+    // Imported evidence belongs only to the private draft and its release log.
+    // Reject malformed imports before persisting a version.
+    const evidence: Record<string, Evidence> = Object.create(null);
+    if (c.evidence !== undefined) {
+      if (!c.evidence || typeof c.evidence !== "object" || Array.isArray(c.evidence))
+        throw new Failure("Ungültiges Format der internen Nachweise.", 422);
+      const ids = new Set(a.questions.map(q => q.id));
+      for (const [qid, entry] of Object.entries(c.evidence)) {
+        if (!ids.has(qid) || !entry || typeof entry !== "object" ||
+          ![entry.source, entry.anki, entry.comparison, entry.date].every(s => typeof s === "string") ||
+          (entry.options !== undefined && (!entry.options || typeof entry.options !== "object" ||
+            Array.isArray(entry.options) || !Object.values(entry.options).every(s => typeof s === "string"))))
+          throw new Failure("Ungültiger Nachweis für " + qid, 422);
+        evidence[qid] = { source: entry.source, anki: entry.anki, comparison: entry.comparison,
+          date: entry.date, ...(entry.options ? { options: entry.options } : {}) };
+      }
+    }
+    const check = checkSet(a, a, evidence, true, true);
     const original = await putVersion(a);
-    const check = checkSet(a, a, {}, true, true);
     m.sets[id] = {
       created: original,
+      ...(Object.keys(evidence).length ? { evidence } : {}),
       revision: 1,
       draft: original,
       draftErrors: check.errors.length,

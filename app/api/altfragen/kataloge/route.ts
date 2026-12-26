@@ -1,11 +1,12 @@
-import {enabled,fixture,readManifest} from "@/lib/editorial/storage";
+import {digest, enabled, fixture, liveKey, readManifest, version} from "@/lib/editorial/storage";
 import {cookies} from "next/headers";
 import {ADMIN_SESSION_COOKIE,verifyAdminSessionToken} from "@/lib/adminSession";
 import { EKP_CATALOGS } from "@/lib/ekpAltfragen";
 import { NextResponse } from "next/server";
 import { loadEkpAssessment, saveEkpAssessment, validateEkpCatalog } from "@/lib/serverEkpAltfragen";
 import { summarizeAssessment } from "@/lib/assessmentSummary";
-import { authenticateRequest, canAccessAltfragen } from "@/lib/serverAuth";
+import { authenticateAltfragen, authenticateRequest } from "@/lib/serverAuth";
+import { catalogResponse } from "@/lib/catalogResponse";
 import { loadStudyCatalogs, saveEdition, saveMc1Catalogs, validateMc1Catalogs } from "@/lib/serverMc1Altfragen";
 
 export const dynamic = "force-dynamic";
@@ -18,22 +19,48 @@ function error(message: string, status: number) {
 }
 
 export async function GET(request: Request) {
-  const auth = await authenticateRequest(request);
-  if (!auth) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
-  if (!await canAccessAltfragen(auth)) return error("Die Altfragen-Freigabe fehlt.", 403);
   try {
-    const family = new URL(request.url).searchParams.get("family");
-    const [catalogs, ...ekp] = await Promise.all([
-      loadStudyCatalogs(family),
-      ...(family === "mc1" || family === "year1" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage").map(({ id }) => loadEkpAssessment(id)))
+    const params = new URL(request.url).searchParams;
+    const family = params.get("family");
+    const readiness = params.get("view") === "readiness";
+    if ((family !== null || readiness) && !["mc1","year1","ekp"].includes(family || ""))
+      return error("Unbekannte Prüfung.",400);
+    const status = await authenticateAltfragen(request);
+    if (!status) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
+    if (!status.access) return readiness
+      ? NextResponse.json({access:false, assessments:[]}, {headers:HEADERS})
+      : error("Die Altfragen-Freigabe fehlt.", 403);
+
+    // One publication snapshot for this response. Summaries need neither
+    // per-question digests nor the quiz rules and answer explanations.
+    const [{data:manifest}, catalogs, ...ekp] = await Promise.all([
+      readManifest(), loadStudyCatalogs(family, true, readiness),
+      ...(family === "mc1" || family === "year1" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage")
+        .map(({ id }) => loadEkpAssessment(id, true, true, readiness)))
     ]);
-    const assessments = [...catalogs, ...ekp.filter((entry) => entry !== null)].map((assessment) => ({
-      file: `${assessment.id}.json`,
-      assessment: summarizeAssessment(assessment),
-      errors: [],
-      warnings: [],
+    const now = Date.now();
+    const rows = await Promise.all([...catalogs, ...ekp].map(async base => {
+      if (!base) return null;
+      const state = manifest.sets[base.id];
+      if (state?.hidden) return null;
+      const key = liveKey(state, now);
+      const current = key ? await version(key, base.id) : base;
+      if (current.active === false) return null;
+      const paused = new Set(state?.paused);
+      const questions = paused.size ? current.questions.filter(q => !paused.has(q.id)) : current.questions;
+      if (!questions.length) return null;
+      if (readiness) {
+        const {id, block, lectureCode, title, subject} = current;
+        return {assessment:{id, block, lectureCode, title, subject, active:true,
+          questionCount:questions.length, questionIds:questions.map(q => q.id)}};
+      }
+      const source = enabled() ? {...current, questions, contentVersion:key || digest(current)} : current;
+      return {file:current.id + ".json", assessment:summarizeAssessment(source), errors:[], warnings:[]};
     }));
-    return NextResponse.json({ assessments }, { headers: HEADERS });
+    const assessments = rows.filter(row => row !== null);
+    const response = await catalogResponse(request, readiness ? {access:true, assessments} : {assessments}, HEADERS["Cache-Control"]);
+    response.headers.append("Vary", HEADERS.Vary);
+    return response;
   } catch {
     return error("Die geschützten Kataloge sind zurzeit nicht verfügbar.", 503);
   }

@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import {AssetVersions,LinkAudit} from "./admin/editorial/Operations";
 import {memory,remember} from "./admin/editorial/client";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -325,8 +326,8 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
             {message && <p className="rounded-2xl border border-green-300 bg-green-500/10 p-3 text-sm text-green-700">{message}</p>}
 
             <div className="grid gap-2 md:grid-cols-2">
-              <button className="btn-primary" disabled={saving} onClick={() => void save()}>
-                {saving ? "Speichert…" : editing ? "Änderungen speichern" : "Datei speichern"}
+              <button aria-busy={saving} className="btn-primary" disabled={saving} onClick={() => void save()}>
+                <ActionLabel busy={saving}>{editing ? "Änderungen speichern" : "Datei speichern"}</ActionLabel>
               </button>
               <button className="btn-secondary" onClick={resetForm}>Reset</button>
             </div>
@@ -351,7 +352,7 @@ function SummaryDownloadsManager({ anki }: { anki: boolean }) {
            {focus&&<button className="learn-link" onClick={()=>choose("")}>Alle Dateien zeigen</button>}</div>
           <div className="mt-4 grid max-h-[620px] gap-3 overflow-y-auto pr-1">
             {loading ? (
-              <div className="admin-loading" aria-label="Downloads werden geladen"><span /><span /><span /></div>
+              <Pending label="Downloads laden" shape="list"/>
             ) : filteredDownloads.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-[var(--line)] p-4 text-sm text-[var(--muted)]">
                 {downloads.length ? "Keine passenden Dateien gefunden." : "Noch keine Dateien hochgeladen."}

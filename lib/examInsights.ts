@@ -1,5 +1,5 @@
 import { blockMatchesExam, catalogMatchesExam, examPoolId, type AltfragenExamId } from "./altfragenCatalog";
-import { isEkpSelfTest } from "./ekpAltfragen";
+import { isEkpSelfTest, isEkpExercise } from "./ekpAltfragen";
 import { practiceBlock } from "./practicePool";
 import { readinessScore } from "./readinessScore";
 import { isAltfragenValue, type StudyYear } from "./studyProgram";
@@ -72,7 +72,7 @@ export function examInsights(catalogs:AssessmentSummary[], all:Record<string,Ass
   year:StudyYear,exam:AltfragenExamId) {
   const matching=catalogs.filter(catalog=>{
     if(catalog.active===false) return false;
-    if(isEkpSelfTest(catalog.id)) return year==="year4" && exam==="EKP";
+    if(isEkpExercise(catalog.id)) return year==="year4" && exam==="EKP";
     if(isAltfragenValue(catalog.block)) return catalogMatchesExam(catalog,year,exam);
     const block=practiceBlock(catalog);
     return !!block && blockMatchesExam(block,year,exam);
@@ -97,7 +97,7 @@ export function catalogInsights(catalogs:AssessmentSummary[], all:Record<string,
     const category=isEkpSelfTest(catalog.id) ? self : alt ? past : practice;
     // EKP self-tests belong to the practice side.
     const {first,last}=category===past ? pastVisits : practiceVisits;
-    const label=alt || category===self ? catalog.title : [catalog.block,catalog.subject].filter(Boolean).join(" · ");
+    const label=alt || isEkpExercise(catalog.id) ? catalog.title : [catalog.block,catalog.subject].filter(Boolean).join(" · ");
     const group=groups.get(label) || empty();
     groups.set(label,group);
     let history:ReturnType<typeof observed> | undefined;

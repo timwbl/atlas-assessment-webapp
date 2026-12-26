@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import { AssetVersions } from "./admin/editorial/Operations";
 import { useEffect, useState } from "react";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
@@ -78,7 +79,7 @@ export function AdminBlockRecommendations() {
       {message && <p className="mt-4 rounded-2xl border border-green-300 bg-green-500/10 p-3 text-sm text-green-700">{message}</p>}
 
       {loading ? (
-        <div className="admin-loading" aria-label="Empfehlungen werden geladen"><span /><span /><span /></div>
+        <Pending label="Empfehlungen laden" shape="list"/>
       ) : <div className="mt-5 grid gap-3">
         {allRecommendationBlocks().map((block) => {
           const current = recommendations[`${block.semester}:${block.blockId}`]
@@ -122,8 +123,8 @@ export function AdminBlockRecommendations() {
                 />
               </label>
 
-              <button className="btn-primary" disabled={savingId === current.id} onClick={() => void save(current)}>
-                {savingId === current.id ? "Speichert…" : "Speichern"}
+              <button aria-busy={savingId === current.id} className="btn-primary" disabled={savingId === current.id} onClick={() => void save(current)}>
+                <ActionLabel busy={savingId === current.id}>Speichern</ActionLabel>
               </button>
             </article>
           );

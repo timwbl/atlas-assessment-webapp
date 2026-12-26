@@ -1,4 +1,5 @@
 "use client";
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState, useRef } from "react";
 import { ensureSession, getStoredSession } from "@/lib/supabaseClient";
 import type { Filters } from "@/lib/editorial/model";
@@ -29,7 +30,7 @@ export async function api<T>(cmd: object, signal?: AbortSignal): Promise<T> {
     cache: "no-store",
     headers: { "content-type": "application/json", Authorization: "Bearer " + session.access_token },
     body: JSON.stringify(cmd),
-    signal,
+    signal: signal ? AbortSignal.any([signal,AbortSignal.timeout(30_000)]) : undefined,
   });
   const result = await res.json().catch(() => null);
   if (
@@ -70,15 +71,13 @@ export function useRead<T>(cmd: object | null) {
     },
   };
 }
-export function Status({ value }: { value: { pending: boolean; error?: string; refresh: () => void } }) {
+export function Status({ value }: { value: { pending: boolean; error?: string; refresh: () => void; data?:unknown } }) {
   return value.error ? (
     <div role="alert" className={s.warning}>
       {value.error} <button onClick={value.refresh}>Erneut versuchen</button>
     </div>
-  ) : value.pending ? (
-    <p role="status" className={s.subtle}>
-      Wird geladen …
-    </p>
+  ) : value.pending && !value.data ? (
+    <Pending shape="list" label="Redaktionsdaten laden"/>
   ) : null;
 }
 export function memory<T>(key: string, initial: T, local = false): T {

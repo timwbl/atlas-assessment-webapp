@@ -22,7 +22,8 @@
 .options svg { position:absolute; top:12px; right:9px; }
 .options button[aria-pressed="true"] { color:var(--atlas-active-text); border-color:var(--atlas-blue); background:var(--atlas-blue-soft); }
 .actions { display:grid; gap:6px; }
-.actions button { min-height:40px; }
+.actions button { min-height:44px; }
+.actions :global(.auth-text-button) { color:var(--atlas-active-text); font-weight:550; }
 @media(max-width:430px){
   .setup.setup { padding:20px 16px; gap:16px; }
   .options button { padding:10px 21px 10px 9px; }

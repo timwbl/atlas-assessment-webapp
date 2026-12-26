@@ -1,10 +1,10 @@
 import Link from "next/link";
+import { termQuery, type Term } from "@/lib/learningLocation";
 
-export function DownloadSections({ active }: { active: "summaries" | "anki" }) {
-  return (
-    <nav aria-label="Downloadbereiche" className="download-sections">
-      <Link href="/downloads" aria-current={active === "summaries" ? "page" : undefined}>Zusammenfassungen</Link>
-      <Link href="/downloads/anki" aria-current={active === "anki" ? "page" : undefined}>Anki-Stapel</Link>
-    </nav>
-  );
+export function DownloadSections({active,term}:{active:"summaries"|"anki";term:Term}) {
+  const query=term.year?"?"+termQuery(term):"";
+  return <nav aria-label="Unterlagen">
+    <Link prefetch={false} href={"/downloads"+query} aria-current={active==="summaries"?"page":undefined}>Zusammenfassungen</Link>
+    <Link prefetch={false} href={"/downloads/anki"+query} aria-current={active==="anki"?"page":undefined}>Anki-Stapel</Link>
+  </nav>;
 }

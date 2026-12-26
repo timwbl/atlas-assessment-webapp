@@ -8,6 +8,8 @@ export type ReadinessOverview = Pick<Insights,"index"|"split"|"points"> & {
   totals: Pick<Insights["totals"],"total"|"seen">;
   sources: {past:Source; practice:Source};
   self: {total:number};
+  first?: Insights["first"];
+  last?: Insights["last"];
 };
 
 // Only display aggregates, never catalogues, answer IDs or recommendations.
@@ -20,11 +22,12 @@ function key(owner:string) { return "atlas:readiness:v5:"+owner; }
 function score(n:number) { return Number.isInteger(n) && n>=1 && n<=100; }
 function count(n:number) { return Number.isSafeInteger(n) && n>=0; }
 function source({index,seen,total}:Source):Source { return {index,seen,total}; }
-export function overview({index,split,totals,sources,self,points}:ReadinessOverview):ReadinessOverview {
+export function overview({index,split,totals,sources,self,points,first:initial,last}:ReadinessOverview):ReadinessOverview {
   const {total,seen}=totals;
   const {coverage,latest,first}=points;
   return {index,split,totals:{total,seen},self:{total:self.total},points:{coverage,latest,first},
-    sources:{past:source(sources.past),practice:source(sources.practice)}};
+    sources:{past:source(sources.past),practice:source(sources.practice)},
+    ...(initial && last ? {first:{known:initial.known,correct:initial.correct},last:{known:last.known,correct:last.correct}} : {})};
 }
 function valid(data: ReadinessOverview) {
   const {index,split,totals:t,sources:{past,practice},self,points}=data;
@@ -36,6 +39,7 @@ function valid(data: ReadinessOverview) {
     first>=0 && first<=READINESS_POINTS.first &&
     index===readinessScore(coverage+latest+first) &&
     count(self.total) && self.total<=practice.total &&
+    [data.first,data.last].every(s=>!s || (count(s.known) && count(s.correct) && s.correct<=s.known && s.known<=t.seen)) &&
     split===(past.total>0 && practice.total>0) &&
     [past,practice].every(s=>score(s.index) && count(s.seen) && count(s.total) && s.seen<=s.total) &&
     t.total===past.total+practice.total && t.seen===past.seen+practice.seen;

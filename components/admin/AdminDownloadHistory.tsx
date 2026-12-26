@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending } from "@/components/ui/Pending";
 import { useEffect, useState } from "react";
 import { readDownloadHistory, type DownloadHistory } from "@/lib/adminInsights";
 import { AtlasIcon } from "../AtlasIcon";
@@ -56,7 +57,7 @@ export function AdminDownloadHistory({ personId = null }: { personId?: string | 
         className="input" onChange={event => setQuery(event.target.value)}
         placeholder="Name, E-Mail, Titel oder Dateiname" aria-label="Downloads durchsuchen" />}
       {error ? <p role="alert" className={styles.detailStatus}>{error}</p> :
-        !history ? <p role="status" className={styles.detailStatus}>Downloadverlauf wird geladen …</p> :
+        !history ? <Pending shape="list" label="Downloadverlauf laden"/> :
         !history.events.length ? <p role="status" className={styles.detailStatus}>
           {filters.search ? "Keine passenden Downloads." : "Noch keine Downloads im Verlauf."}
         </p> : <>

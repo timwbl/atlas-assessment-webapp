@@ -11,13 +11,13 @@ export default async function QuizPage({
   searchParams
 }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ mode?: string; resume?: string; quick?: string; question?: string | string[]; limit?: string }>;
+  searchParams: Promise<{ focus?:string; mode?: string; resume?: string; quick?: string; question?: string | string[]; limit?: string }>;
 }) {
   const { id } = await params;
   const retired = retiredSimulationExam(id);
   if (retired) redirect(practiceHref(practiceExamId("year1", retired)));
   if (/^altfragen_j2_mc1_mischserie_[ab]$/.test(id)) redirect("/altfragen?year=year2&exam=eMC1");
-  const { mode, resume, quick, limit, question } = await searchParams;
+  const { mode, resume, quick, limit, question, focus } = await searchParams;
   const parsedMode: QuizMode = mode === "exam" || mode === "review" ? mode : "training";
   const parsedQuick: QuickTrainingType = quick === "wrong" || quick === "marked" || quick === "random" || quick === "adaptive" || quick === "unseen" || quick === "weak" || quick === "single"
     ? quick
@@ -26,12 +26,14 @@ export default async function QuizPage({
 
   const scope=practiceScope(id);
   if (scope) {
-    const kind=parsedQuick==="weak" || parsedQuick==="unseen" || parsedQuick==="random" || parsedQuick==="adaptive" ? parsedQuick : "";
-    return <FastQuizClient key={[id,kind,parsedLimit,parsedMode,resume].join("/")} scope={scope}
-      quick={kind} mode={parsedMode} limit={parsedLimit} resume={resume==="1"}/>;
+    const kind=parsedQuick==="wrong" || parsedQuick==="marked" || parsedQuick==="weak" || parsedQuick==="unseen" || parsedQuick==="random" || parsedQuick==="adaptive" ? parsedQuick : "";
+    return <FastQuizClient key={[id,kind,parsedLimit,parsedMode,resume,focus].join("/")} scope={scope}
+      unsureOnly={kind==="weak" && focus==="unsure"} quick={kind} mode={parsedMode} limit={parsedLimit} resume={resume==="1"}/>;
   }
   return (
     <QuizPageClient
+      key={JSON.stringify([id,parsedMode,parsedQuick,parsedLimit,resume,focus,question])}
+      unsureOnly={parsedQuick==="weak" && focus==="unsure"}
       id={id}
       limit={parsedLimit}
       mode={parsedMode}

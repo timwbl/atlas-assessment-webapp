@@ -1,0 +1,143 @@
+.pending {
+  position: relative;
+  display: inline-grid;
+  vertical-align: middle;
+  place-items: center;
+  color: var(--atlas-secondary-text);
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+}
+.pending .label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  padding: 0;
+  border: 0;
+}
+.pending[data-shape="ring"],
+.pending[data-shape="detail"],
+.pending[data-shape="review"] {
+  flex: none;
+  width: 4.75rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 5px solid var(--atlas-hairline);
+}
+.pending[data-shape="detail"] {
+  width: 5.625rem;
+}
+.pending[data-shape="review"] {
+  width: 7.75rem;
+}
+.pending[data-shape="list"],
+.pending[data-shape="panel"] {
+  display: grid;
+  gap: 1rem;
+  width: 100%;
+  align-content: start;
+  padding-block: 1.15rem;
+}
+.pending[data-shape="panel"] {
+  max-width: 46rem;
+  margin-inline: auto;
+}
+.pending[data-shape="line"] {
+  width: min(100%, 9rem);
+}
+.lines {
+  display: grid;
+  width: 100%;
+  gap: 1.1rem;
+}
+.lines i {
+  height: 0.72rem;
+  border-radius: 4px;
+  background: var(--atlas-hairline);
+  width: 68%;
+}
+.lines i:nth-child(2) {
+  width: 51%;
+}
+.lines i:nth-child(3) {
+  width: 59%;
+}
+.pending[data-shape="panel"] i:first-child {
+  height: 1.6rem;
+  width: 42%;
+  margin-bottom: 0.8rem;
+}
+.pending[data-shape="line"] i {
+  width: 100%;
+}
+.activity {
+  display: inline-flex;
+  animation: reveal 120ms ease-out 480ms backwards;
+}
+@keyframes reveal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .activity svg {
+    animation: rotate 0.85s steps(8) 480ms infinite;
+  }
+  @keyframes rotate {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+}
+@media (max-width: 760px) {
+  .pending[data-shape="detail"] {
+    width: 5rem;
+  }
+  .pending[data-shape="review"] {
+    width: 6.25rem;
+  }
+}
+@media (forced-colors: active) {
+  .lines i {
+    background: GrayText;
+    forced-color-adjust: none;
+  }
+  .activity {
+    color: CanvasText;
+  }
+}
+.action {
+  display: inline-grid;
+  place-items: center;
+  min-width: 0;
+}
+.action > span {
+  grid-area: 1/1;
+}
+.action > span:first-child {
+  animation: hide 100ms ease-in 470ms forwards;
+}
+.action > span:last-child {
+  display: inline-flex;
+  line-height: 1;
+}
+.action .pending {
+  color: inherit;
+}
+@keyframes hide {
+  to {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .activity,
+  .action > span:first-child {
+    animation-duration: 1ms;
+  }
+}

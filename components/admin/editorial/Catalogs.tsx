@@ -4,7 +4,7 @@ import { useState } from "react";
 import { QuizEngine } from "@/components/QuizEngine";
 import { AdminAltfragenCatalogImport } from "@/components/AdminMc1CatalogImport";
 import { validateAssessment } from "@/lib/assessmentValidator";
-import { effective, type Data, type Detail, type ListResult } from "@/lib/editorial/model";
+import { effective, type Data, type Detail, type ListResult, type Evidence } from "@/lib/editorial/model";
 import type { Assessment } from "@/lib/types";
 import { api, go, number, Status, useRead, Warnings } from "./client";
 import s from "./Desk.module.css";
@@ -15,6 +15,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
     [busy, wait] = useState(false),
     [preview, show] = useState<Assessment>(),
     [upload, stage] = useState<Assessment>(),
+    [proof, setProof] = useState<Record<string, Evidence>>(),
     [reason, explain] = useState("");
   const result = useRead<{ data: Data }>({ op: "coverage", filters: { view: "all" } }),
     sets = result.data?.data.sets;
@@ -59,7 +60,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
     wait(true);
     say("");
     try {
-      const r = await api<{ id: string; key: string }>({ op: "create", draft: upload, reason });
+      const r = await api<{ id: string; key: string }>({ op: "create", draft: upload, evidence: proof, reason });
       go("quality", { view: "all", id: r.id, sort: "index" }, r.key, "Freigabe");
     } catch (e) {
       say((e as Error).message);
@@ -96,8 +97,8 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
         <details className={s.surface}>
           <summary>Neue Übung als Entwurf importieren</summary>
           <p>
-            Die erste Veröffentlichung braucht für jede Frage einen internen Nachweis und den Abgleich mit den
-            Anki-Karten. Bis dahin bleibt der Entwurf privat.
+            Hinterlege zu jeder Frage die Fundstelle und den Abgleich mit den Anki-Karten. Fehlt der passende
+            Stapel, halte das im Nachweis fest. Bis zur Freigabe bleibt der Entwurf privat.
           </p>
           <input
             aria-label="Neue Übung importieren"
@@ -106,6 +107,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
             onChange={async (e) => {
               const file = e.target.files?.[0];
               stage(undefined);
+              setProof(undefined);
               say("");
               if (!file) return;
               try {
@@ -119,6 +121,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
                   throw Error(
                     "Set besteht bereits. Unter Freigabe → Import und Export die Fassungen vergleichen.",
                   );
+                setProof(raw.editorialEvidence);
                 stage(r.value);
               } catch (error) {
                 say(error instanceof SyntaxError ? "Keine gültige JSON-Datei." : (error as Error).message);
@@ -129,6 +132,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
             <>
               <p>
                 {upload.lectureCode} · {upload.title} · {upload.questions.length} Fragen · {upload.block}
+                {proof && " · " + Object.keys(proof).length + " interne Nachweise"}
               </p>
               <input
                 aria-label="Importgrund"

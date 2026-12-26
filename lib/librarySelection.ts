@@ -6,7 +6,7 @@ import {
   type SemesterId
 } from "./summaryDownloads";
 import type { Assessment } from "./types";
-import { isEkpSelfTest } from "./ekpAltfragen";
+import { isEkpExercise } from "./ekpAltfragen";
 import { studyProfileForLegacyId } from "./studyProgram";
 import { assessmentMatchesLibraryBlock } from "./assessmentCatalog";
 
@@ -51,19 +51,19 @@ export function clearAssessmentLibrarySelection(): void {
   window.localStorage.removeItem(STORAGE_KEY);
 }
 
-export function exerciseLibraryHref(assessment: Assessment) {
-  if (isEkpSelfTest(assessment.id)) return "/assessments?year=year4";
+export function exerciseLibraryHref(assessment: Pick<Assessment,"id"|"block"|"title"|"lectureCode">) {
+  if (isEkpExercise(assessment.id)) return "/assessments?year=year4";
   const match = findAssessmentLibraryBlock(assessment);
   const year = match && studyProfileForLegacyId(match.semester)?.studyYear;
   return match && year ? `/assessments?year=${year}&semester=${match.semester}` : "/assessments";
 }
 
-export function rememberAssessmentLibrarySelectionFromAssessment(assessment: Assessment): void {
+export function rememberAssessmentLibrarySelectionFromAssessment(assessment: Pick<Assessment,"id"|"block"|"title"|"lectureCode">): void {
   const match = findAssessmentLibraryBlock(assessment);
   if (match) saveAssessmentLibrarySelection(match.semester, match.blockId);
 }
 
-function findAssessmentLibraryBlock(assessment: Assessment): { semester: SemesterId; blockId: string } | null {
+function findAssessmentLibraryBlock(assessment: Pick<Assessment,"id"|"block"|"title"|"lectureCode">): { semester: SemesterId; blockId: string } | null {
   for (const semester of DOWNLOAD_SEMESTERS) {
     const block = blocksForSemester(semester.id).find((item) => assessmentMatchesLibraryBlock(assessment, item));
     if (block) return { semester: semester.id, blockId: block.id };

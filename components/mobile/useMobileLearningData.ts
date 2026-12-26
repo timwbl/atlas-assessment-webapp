@@ -3,9 +3,9 @@
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import { useEffect, useMemo, useState } from "react";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
-import { loadAssessmentSummaries, previewAssessmentSummaries } from "@/lib/assessmentClient";
+import { isStale, loadAssessmentSummaries, previewAssessmentSummaries } from "@/lib/assessmentClient";
 import {
-  getAllProgress,
+  getProgressSnapshot,
   PROGRESS_CHANGED_EVENT
 } from "@/lib/progressStore";
 import type {
@@ -14,12 +14,14 @@ import type {
   AssessmentSummary
 } from "@/lib/types";
 import { useEkpSelfTest } from "../useEkpSelfTest";
-import { matchesStudyProfile } from "@/lib/studyProgram";
+import { practiceCatalogId, matchesStudyProfile } from "@/lib/studyProgram";
 import { useUserStudyContext } from "@/components/study/UserStudyProvider";
 
 export type MobileLearningData = {
   owner: string;
   catalogsPending: boolean;
+  retry: () => void;
+  stale: boolean;
   ekpFailed: boolean;
   allAssessments: AssessmentSummary[];
   assessments: AssessmentSummary[];
@@ -38,22 +40,27 @@ export type MobileLearningData = {
   totalQuestions: number;
 };
 
-export function useMobileLearningData({includeEkp, includeBase=true}:{
-  includeEkp?:boolean; includeBase?:boolean;
-} = {}): MobileLearningData {
-  const { contentSettings: settings, settings:profile, hydrated } = useUserStudyContext();
+type Options = {includeEkp?:boolean; includeBase?:boolean; semester?:string; publicList?:boolean};
+type Catalog = {key:string; base:AssessmentSummary[]; pending?:boolean; stale?:boolean; error?:string};
+const empty:AssessmentSummary[]=[];
+
+export function useLearningSources({includeEkp, includeBase=true, semester="", publicList=false}:Options = {}) {
+  const { settings:profile, hydrated } = useUserStudyContext();
   const ekp = useEkpSelfTest(includeEkp ?? profile.studyYear==="year4");
-  const [base, setAssessments] = useState<AssessmentSummary[]>([]);
-  const [progress, setProgress] = useState<Record<string, AssessmentProgress>>({});
-  const [loading, setLoading] = useState(true);
-  const [owner, setOwner] = useState("");
-  const [catalogsPending, setCatalogsPending] = useState(true);
-  const [error, setError] = useState("");
+  const [catalog, setCatalog] = useState<Catalog>();
+  const [progress, setProgress] = useState(getProgressSnapshot);
+  const [owner, setOwner] = useState(()=>getStoredSession()?.user.id || "");
+  const [request, setRequest] = useState(0);
+  const key = JSON.stringify([semester, request]);
+  // A previous response must never populate a different term, even during
+  // the render before effects run. In particular, don't save that score.
+  const current = includeBase && catalog?.key===key ? catalog : undefined;
+  const base = current?.base ?? empty;
 
   useEffect(() => {
     function refreshProgress() {
       setOwner(getStoredSession()?.user.id || "");
-      setProgress(getAllProgress());
+      setProgress(getProgressSnapshot());
     }
     refreshProgress();
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, refreshProgress);
@@ -65,40 +72,53 @@ export function useMobileLearningData({includeEkp, includeBase=true}:{
   }, []);
 
   useEffect(() => {
-    if (!includeBase) return;
+    if (!includeBase) { setCatalog(undefined); return; }
+    setCatalog(previous => previous?.key === key ? previous : undefined);
     let active = true, fresh = false;
-    setCatalogsPending(true);
-    setError("");
-    void previewAssessmentSummaries().then(local => {
+    void previewAssessmentSummaries(semester).then(local => {
       if (!active || fresh) return;
       const available = local.flatMap(item => item.assessment ? [item.assessment] : []);
-      if (available.length) {
-        setAssessments(available);
-        setLoading(false);
-      }
+      if (available.length) setCatalog({key,base:available,pending:true});
     });
-    void loadAssessmentSummaries().then(loaded => {
+    void loadAssessmentSummaries(semester).then(loaded => {
       if (!active) return;
       fresh = true;
-      setAssessments(loaded.flatMap(item => item.assessment ? [item.assessment] : []));
+      setCatalog({key,stale:isStale(loaded),base:loaded.flatMap(item=>item.assessment ? [item.assessment] : [])});
     }).catch(cause => {
-      if (active) setError(cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden.");
-    }).finally(() => { if (active) {setLoading(false); setCatalogsPending(false);} });
-
+      fresh = true;
+      if (active) setCatalog({key,base:empty,error:cause instanceof Error ? cause.message : "Lerndaten konnten nicht geladen werden."});
+    });
     return () => { active = false; };
-  }, [includeBase]);
+  }, [includeBase,semester,key]);
 
-  const assessments = useMemo(()=>ekp.self ? [...base,ekp.self] : base,[base,ekp.self]);
-  const visibleAssessments = useMemo(
-    () => assessments.filter((assessment) => matchesStudyProfile(assessment, settings)),
-    [assessments, settings]
+  const allAssessments = useMemo(()=>ekp.self ? [...base,ekp.self] : base,[base,ekp.self]);
+  // A library with a resolved public semester is already usable while the
+  // remote profile loads. Personal recommendations wait for that profile.
+  const needsProfile = !publicList || !semester || !includeBase || !!includeEkp;
+  return { owner, stale:!!current?.stale, catalogsPending:includeBase && (!current || !!current.pending), ekpFailed:ekp.failed,
+    allAssessments, progress, loading: (includeBase && !current) || (needsProfile && !hydrated) || ekp.loading, error: current?.error || "",
+    retry:()=>{if (ekp.failed) ekp.retry(); if (current?.error || current?.stale) setRequest(n=>n+1);} };
+}
+
+export function useProfileLearningData() {
+  const {contentSettings, hydrated} = useUserStudyContext();
+  const semester = practiceCatalogId(contentSettings.semester, contentSettings.studyYear);
+  return useMobileLearningData({semester, includeBase:!!semester || hydrated});
+}
+
+export function useMobileLearningData(options:Options = {}): MobileLearningData {
+  const {contentSettings: settings} = useUserStudyContext();
+  const sources = useLearningSources(options);
+  const {allAssessments, progress} = sources;
+  const assessments = useMemo(
+    () => allAssessments.filter((assessment) => matchesStudyProfile(assessment, settings)),
+    [allAssessments, settings]
   );
   const derived = useMemo(
-    () => deriveLearningData(visibleAssessments, assessments, progress),
-    [assessments, progress, visibleAssessments]
+    () => deriveLearningData(assessments, allAssessments, progress),
+    [allAssessments, progress, assessments]
   );
-  return { owner, catalogsPending:includeBase && catalogsPending, ekpFailed:ekp.failed,
-    allAssessments: assessments, assessments: visibleAssessments, progress, loading: (includeBase && loading) || !hydrated || ekp.loading, error, ...derived };
+  return { ...sources, assessments, ...derived };
 }
 
 function deriveLearningData(
@@ -121,7 +141,6 @@ function deriveLearningData(
   const lastInScope = recentProgress.find(({ assessmentId }) => assessmentById.has(assessmentId));
   const recentAssessment = (validResume && assessmentById.get(validResume.assessmentId))
     || (lastInScope && assessmentById.get(lastInScope.assessmentId))
-    || assessments[0]
     || null;
 
   let wrongTarget: AssessmentSummary | null = null;

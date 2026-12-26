@@ -1,5 +1,6 @@
 "use client";
 
+import { ActionLabel } from "@/components/ui/Pending";
 import { useEffect, useState, type FormEvent } from "react";
 import { signInWithPassword } from "@/lib/cloudProgress";
 import { syncMemberSession } from "@/lib/memberSession";
@@ -41,16 +42,9 @@ export function MaintenanceScreen() {
         <div className="maintenance-logo">
           <AtlasLogo size={144} alt="ATLAS" priority />
         </div>
-        <p className="eyebrow">ATLAS Study OS</p>
-        <h1 id="maintenance-title">ATLAS befindet sich aktuell im Umbau.</h1>
-        <p className="maintenance-message">
-          Wir verbessern gerade die Plattform, damit dein Lernen noch strukturierter,
-          schneller und präziser wird.
-        </p>
-        <div className="maintenance-loader" aria-label="Umbau läuft" role="status">
-          <span />
-        </div>
-        <p className="maintenance-subtext">Bitte versuche es später nochmals.</p>
+        <h1 id="maintenance-title">ATLAS wird gerade gewartet</h1>
+        <p className="maintenance-message">Versuche in ein paar Minuten, deine Seite wieder zu öffnen.</p>
+        <button className="btn-primary" type="button" onClick={enter}>Erneut versuchen</button>
         <details className="maintenance-member-login">
           <summary className="atlas-disclosure-summary">
             Zugang für Close Circle & Admins
@@ -66,7 +60,7 @@ export function MaintenanceScreen() {
           <form onSubmit={login}>
             <label>E-Mail<input className="input" autoComplete="username" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required /></label>
             <label>Passwort<input className="input" autoComplete="current-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required /></label>
-            <button className="btn-primary" disabled={busy} type="submit">{busy ? "Prüft Zugang …" : "Anmelden"}</button>
+            <button aria-busy={busy} className="btn-primary" disabled={busy} type="submit"><ActionLabel busy={busy}>Anmelden</ActionLabel></button>
             {error && <p role="alert">{error}</p>}
           </form>
         </details>

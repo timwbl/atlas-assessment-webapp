@@ -1,5 +1,6 @@
 "use client";
 
+import { Pending, ActionLabel } from "@/components/ui/Pending";
 import { useCallback, useEffect, useState } from "react";
 import { AdminDownloadHistory } from "./admin/AdminDownloadHistory";
 import { PreviewPanel, useProfilePreview } from "./admin/ProfilePreview";
@@ -157,7 +158,7 @@ function Directory({windowFilters,externalRevision,setSelected}:{
         <section className={styles.directory} aria-label="Kontenliste" aria-busy={loading}>
           <div className={styles.directoryHead}>
             <h2>Konten</h2>
-            <span role="status">{loading ? "Konten werden geladen …" : `${number.format(total ?? 0)} Treffer`}</span>
+            <span role="status">{loading ? <Pending label="Konten laden" withinStatus/> : `${number.format(total ?? 0)} Treffer`}</span>
           </div>
           {people.length > 0 ? (
             <ul className={styles.peopleRows}>
@@ -290,17 +291,17 @@ function PersonDetails({ selection, onClose, onMembershipChange, activityFilters
           <span>{error}</span><button type="button" className="btn-secondary" onClick={() => setRevision((value) => value + 1)}>Erneut laden</button>
         </div>
       ) : !person ? (
-        <p role="status" className={styles.emptyState}>Kontodetails werden geladen …</p>
+        <Pending shape="list" label="Kontodetails laden"/>
       ) : activity ? (
         <PersonActivity id={person.id} filters={activityFilters} titles={titles}/>
       ) : (
         <div className={styles.detailSections}>
           {person.role === "student" && <div className={styles.previewLaunch}>
             <div>
-              <button type="button" className="btn-secondary" ref={preview.trigger}
+              <button aria-busy={preview.busy} type="button" className="btn-secondary" ref={preview.trigger}
                 disabled={saving || preview.busy} onClick={preview.open}>
                 <AtlasIcon name="user" size={17} />
-                {preview.busy ? "Vorschau wird geladen …" : "Als Nutzer:in ansehen"}
+                <ActionLabel busy={preview.busy}>Als Nutzer:in ansehen</ActionLabel>
               </button>
               <small>Nur lesen · 15 Minuten · Zugriff wird protokolliert</small>
             </div>
@@ -335,7 +336,7 @@ function PersonDetails({ selection, onClose, onMembershipChange, activityFilters
                 checked={person.closeCircle} disabled={saving || preview.busy} onToggle={() => void toggleMembership("closeCircle")} />
             </div>
             <PersonalThanksEditor key={person.id} person={person} />
-            {(saving || message) && <p className={styles.detailStatus} role="status">{saving ? "Speichert …" : message}</p>}
+            {(saving || message) && <p className={styles.detailStatus} role="status">{saving ? <Pending label="Änderung speichern" withinStatus/> : message}</p>}
             <dl className={styles.detailsGrid}>
               <Fact label="Rolle" value={person.role === "admin" ? "Admin" : "Nutzer:in"} />
               <Fact label="Altfragen" value={person.altfragenStatus ? accessLabels[person.altfragenStatus] : "Keine Anfrage"} />

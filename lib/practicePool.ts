@@ -3,8 +3,8 @@ import {
   examForBlock, examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
   studyProfileForLegacyId, type ExamId, type StudyYear, type UserStudySettings
 } from "./studyProgram";
-import { EKP_CATALOG, isEkpSelfTest } from "./ekpAltfragen";
-import { chooseRound } from "./training";
+import { EKP_CATALOG, isEkpExercise } from "./ekpAltfragen";
+import { chooseRound, matchesReview } from "./training";
 import type { Assessment, AssessmentProgress, AssessmentSummary, QuickTrainingType } from "./types";
 
 export type PracticeScope = { id:string; year:StudyYear; exam:AltfragenExamId; block?:string };
@@ -61,12 +61,11 @@ export function exerciseExamFilter(semester:string, profile:UserStudySettings, o
 // Exam rounds span the whole exam, independently of the lecture search or a
 // selected individual block. Do not combine identical exam names across years.
 export function exerciseExamPools(semester:string, exam:ExamId|null, catalogs:AssessmentSummary[]) {
-  // EKP has a single exercise catalogue, no teaching blocks. Reuse its
-  // original ID for every depth so current sessions and history stay intact.
+  // Keep the original IDs and independent learning histories of both EKP sets.
   if (semester===EKP_CATALOG.title && !exam) {
-    const self=catalogs.find(c=>isEkpSelfTest(c.id) && c.active===true &&
-      c.block===EKP_CATALOG.title && c.questionIds.length>0);
-    return self ? [{id:self.id,exam:EKP_CATALOG.title,sources:[self],blocks:[] as string[]}] : [];
+    return [...new Map(catalogs.filter(c=>isEkpExercise(c.id) && c.active===true &&
+      c.block===EKP_CATALOG.title && c.questionIds.length>0).map(c=>[c.id,c])).values()]
+      .map(c=>({id:c.id,exam:EKP_CATALOG.title,sources:[c],blocks:[] as string[]}));
   }
   const term=studyProfileForLegacyId(semester);
   if (!term) return [];
@@ -83,7 +82,7 @@ export function exerciseExamPools(semester:string, exam:ExamId|null, catalogs:As
 }
 
 export function practiceSelection(scope:PracticeScope,catalogs:AssessmentSummary[],
-  progress:Record<string,AssessmentProgress>,kind:QuickTrainingType,limit:number,now=Date.now()) {
+  progress:Record<string,AssessmentProgress>,kind:QuickTrainingType,limit:number,now=Date.now(),unsureOnly=false) {
   const pool = new Map<string,{id:string;catalog:string;question:string}>();
   for (const item of catalogs) {
     if (!matchesScope(item,scope)) continue;
@@ -92,7 +91,12 @@ export function practiceSelection(scope:PracticeScope,catalogs:AssessmentSummary
       pool.set(id,{id,catalog:item.id,question});
     }
   }
-  return chooseRound([...pool.values()],q=>progress[q.catalog]?.questionStats[q.question],kind,limit,now)
+  const items=[...pool.values()];
+  if (kind==="wrong" || kind==="marked" || unsureOnly) {
+    return items.filter(q=>matchesReview(progress[q.catalog]?.questionStats[q.question], kind, unsureOnly))
+      .slice(0,limit).map(q=>q.id);
+  }
+  return chooseRound(items,q=>progress[q.catalog]?.questionStats[q.question],kind,limit,now)
     .map(q=>q.id);
 }
 
@@ -109,7 +113,7 @@ export function buildPracticeRound(scope:PracticeScope,items:Assessment[],ids:st
       const objectives = [...new Set([question.learningObjectiveId,...(question.learningObjectiveIds||[])].filter(Boolean))];
       const keys = objectives.map(key=>source.id+"::"+key);
       objectives.forEach((key,i)=>labels.set(keys[i],source.learningObjectives.find(o=>o.id===key)?.text || source.title));
-      questions.set(id,{...question,id,...(source.contentVersion?{sourceVersion:source.contentVersion}:{}),sourceAssessmentId:source.id,sourceQuestionId:question.id,
+      questions.set(id,{...question,id,...(source.contentVersion ? {sourceVersion:source.contentVersion} : {}),sourceAssessmentId:source.id,sourceQuestionId:question.id,
         learningObjectiveId:keys[0]||"",learningObjectiveIds:keys,blockId:practiceBlock(source)!,lectureId:source.lectureCode});
     }
   }

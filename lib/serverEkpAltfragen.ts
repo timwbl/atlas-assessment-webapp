@@ -95,7 +95,7 @@ async function readCatalog(id: string) {
   return assessment;
 }
 
-export async function loadEkpAssessment(id: string, includeDraft = false,raw=false): Promise<Assessment | null> {
+export async function loadEkpAssessment(id: string, includeDraft = false,raw=false, strict=false): Promise<Assessment | null> {
   if (!ekpCatalog(id)) return null;
   // One unavailable EKP catalogue must not take the other exams offline.
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -109,7 +109,8 @@ export async function loadEkpAssessment(id: string, includeDraft = false,raw=fal
     if(!assessment)return null;
     const current=raw?assessment:(await serve([assessment]))[0];
     return current&&(current.active||includeDraft)?current:null;
-  } catch {
+  } catch (cause) {
+    if (strict) throw cause;
     console.warn("EKP catalogue unavailable", id);
     return null;
   } finally {
