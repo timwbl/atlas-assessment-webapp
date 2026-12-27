@@ -5,7 +5,7 @@
   "block": "Block 1",
   "subject": "Chemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVC14 - Kinetik. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Michaelis-Menten-Grenzen und Km/Kd sind getrennt. Die Methanolfrage erklärt ein Prinzip und enthält keine Behandlungsempfehlung oder Dosierung. Die Aufgaben prüfen chemische Aussagen und typische Verwechslungen; numerische Beispiele nennen ihre Modellannahmen. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVC14 · chemische und enzymatische Kinetik. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -28,67 +28,77 @@
     {
       "id": "j1_s1_b1_kvc14_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Bei Verdopplung von [A] bleibt die Anfangsgeschwindigkeit unter sonst gleichen Bedingungen gleich. Welche Ordnung bezüglich A passt zum untersuchten Bereich?",
+      "stem": "Eine Konzentration sinkt in drei aufeinanderfolgenden Minuten von 12 auf 9, dann auf 6 und schliesslich auf 3 mmol/L. Welches Modell passt im beobachteten Abschnitt?",
       "options": [
         {
           "id": "A",
-          "text": "Nullte Ordnung.",
+          "text": "Eine konstante Abnahmerate von 3 mmol/(L · min)",
           "correct": true
         },
         {
           "id": "B",
-          "text": "Zweite Ordnung.",
+          "text": "Eine Abnahmerate proportional zum Quadrat der Konzentration",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Eine negative zweite Ordnung.",
+          "text": "Eine Abnahmerate umgekehrt proportional zur Konzentration",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Erste Ordnung.",
+          "text": "Eine konstante Abnahme um 25 % des jeweiligen Werts pro Minute",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Dritte Ordnung.",
+          "text": "Eine konstante Halbwertszeit von zwei Minuten",
           "correct": false
         }
       ],
-      "explanation": "A: Für v=k[A]^n folgt aus unverändertem v bei doppeltem [A] n=0; dies ist eine empirische Aussage für den untersuchten Bereich. B: Zweite Ordnung ergäbe bei doppeltem [A] die vierfache Rate. C: Negative zweite Ordnung ergäbe eine Viertelung statt unveränderter Rate. D: Erste Ordnung ergäbe bei doppeltem [A] die doppelte Rate. E: Dritte Ordnung ergäbe die achtfache Rate. Quelle: Originalunterlagen, PDF-S. 4–8.",
+      "explanation": "Bei nullter Ordnung wird in gleichen Zeiten derselbe absolute Betrag umgesetzt. Jede Minute gehen 3 mmol/L verloren, obwohl die Ausgangskonzentration jedes Intervalls kleiner wird.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Reaktionsordnung"
+        "Nullte Ordnung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reaktionsordnung"
+        "Nullte Ordnung"
       ],
-      "questionGoal": "Reaktionsordnung",
+      "questionGoal": "Eine konstante absolute Abnahme in einer Zeitreihe erkennen",
       "structuredExplanation": {
-        "coreIdea": "Reaktionsordnung",
-        "correctReasoning": "Für v=k[A]^n folgt aus unverändertem v bei doppeltem [A] n=0; dies ist eine empirische Aussage für den untersuchten Bereich.",
+        "coreIdea": "Bei nullter Ordnung wird in gleichen Zeiten derselbe absolute Betrag umgesetzt.",
+        "correctReasoning": "Jede Minute gehen 3 mmol/L verloren, obwohl die Ausgangskonzentration jedes Intervalls kleiner wird.",
         "wrongAnswerExplanations": {
-          "B": "Zweite Ordnung ergäbe bei doppeltem [A] die vierfache Rate.",
-          "C": "Negative zweite Ordnung ergäbe eine Viertelung statt unveränderter Rate.",
-          "D": "Erste Ordnung ergäbe bei doppeltem [A] die doppelte Rate.",
-          "E": "Dritte Ordnung ergäbe die achtfache Rate."
-        }
+          "B": "Die Rate müsste bei fallender Konzentration deutlich kleiner werden.",
+          "C": "Die Rate müsste im Verlauf zunehmen. Die drei gemessenen Differenzen sind gleich.",
+          "D": "Von 12 auf 9 sind es 25 %, von 9 auf 6 bereits rund 33 %. Die relative Abnahme ist nicht konstant.",
+          "E": "Von 12 auf 6 dauert es zwei Minuten, von 6 auf 3 nur eine."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.4 · Reaktionsverläufe und Halbwertszeiten",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+          }
+        ]
       }
     },
     {
@@ -102,35 +112,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Eine Reaktion folgt v=k[A]. Welcher Effekt ergibt sich bei Verdopplung von [A]?",
+      "stem": "Ein Stoff zerfällt nach erster Ordnung. In den ersten 10 min sinkt seine Konzentration von 8,0 auf 6,0 mmol/L. Welcher Wert ist unter gleichen Bedingungen nach insgesamt 20 min zu erwarten?",
       "options": [
         {
           "id": "A",
-          "text": "Sie bleibt gleich.",
+          "text": "4,0 mmol/L",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Sie verachtfacht sich.",
+          "text": "3,0 mmol/L",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Sie halbiert sich.",
+          "text": "2,0 mmol/L",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Sie vervierfacht sich.",
+          "text": "6,0 mmol/L",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Die Geschwindigkeit verdoppelt sich.",
+          "text": "4,5 mmol/L",
           "correct": true
         }
       ],
-      "explanation": "A: Unveränderte Rate entspräche nullter Ordnung bezüglich A. B: Ein Faktor acht entspräche hier einer kubischen Konzentrationsabhängigkeit. C: Eine Halbierung würde eine inverse statt der vorgegebenen linearen Abhängigkeit bedeuten. D: Eine Vervierfachung wäre für v proportional zu [A]² zu erwarten. E: Die lineare Abhängigkeit führt zum Faktor zwei; k und übrige Bedingungen bleiben konstant. Quelle: Originalunterlagen, PDF-S. 6,8.",
+      "explanation": "Bei erster Ordnung bleibt in gleich langen Intervallen derselbe Anteil übrig. Der Restanteil beträgt 6/8 = 0,75. Im zweiten Intervall bleiben 6,0 × 0,75 = 4,5 mmol/L.",
       "trap": "",
       "tags": [
         "J1",
@@ -140,21 +150,31 @@
         "Erste Ordnung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Erste Ordnung"
       ],
-      "questionGoal": "Erste Ordnung",
+      "questionGoal": "Zwei aufeinanderfolgende relative Konzentrationsverluste berechnen",
       "structuredExplanation": {
-        "coreIdea": "Erste Ordnung",
-        "correctReasoning": "Die lineare Abhängigkeit führt zum Faktor zwei; k und übrige Bedingungen bleiben konstant.",
+        "coreIdea": "Bei erster Ordnung bleibt in gleich langen Intervallen derselbe Anteil übrig.",
+        "correctReasoning": "Der Restanteil beträgt 6/8 = 0,75. Im zweiten Intervall bleiben 6,0 × 0,75 = 4,5 mmol/L.",
         "wrongAnswerExplanations": {
-          "A": "Unveränderte Rate entspräche nullter Ordnung bezüglich A.",
-          "B": "Ein Faktor acht entspräche hier einer kubischen Konzentrationsabhängigkeit.",
-          "C": "Eine Halbierung würde eine inverse statt der vorgegebenen linearen Abhängigkeit bedeuten.",
-          "D": "Eine Vervierfachung wäre für v proportional zu [A]² zu erwarten."
-        }
+          "A": "Das entspricht erneut einem absoluten Verlust von 2,0 mmol/L. Bei kleinerem Ausgangswert wird der nächste Verlust kleiner.",
+          "B": "Das zweite Intervall ist keine Halbwertszeit. Im ersten blieben drei Viertel übrig.",
+          "C": "2,0 mmol/L gingen im ersten Intervall verloren. Dieser Betrag ist keine Vorhersage des Restbestands.",
+          "D": "Auch nach der ersten Messung ist noch Edukt vorhanden und der Abbau läuft weiter."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.4 · Reaktionsverläufe und Halbwertszeiten",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+          }
+        ]
       }
     },
     {
@@ -168,59 +188,65 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Für v=k[A]² wird [A] verdoppelt. Wie ändert sich v?",
+      "stem": "Für eine Reaktion gilt v = k[X][Y]. Bei gleicher Temperatur wird die Konzentration von X verdreifacht und die von Y halbiert. Welches Verhältnis v₂/v₁ folgt daraus?",
       "options": [
         {
           "id": "A",
-          "text": "Sie steigt auf das Achtfache.",
+          "text": "6",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Sie halbiert sich.",
+          "text": "0,5",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Sie verdoppelt sich.",
+          "text": "2,5",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Sie bleibt gleich.",
+          "text": "1",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Sie vervierfacht sich.",
+          "text": "1,5",
           "correct": true
         }
       ],
-      "explanation": "A: Faktor acht wäre die dritte Potenz statt des Quadrats von zwei. B: Eine Halbierung ist mit v=k[A]² bei höherem [A] nicht vereinbar. C: Verdopplung statt Vervierfachung entspricht nur einer linearen Abhängigkeit. D: Unveränderte Geschwindigkeit wäre nullte und nicht zweite Ordnung. E: Der Konzentrationsfaktor geht quadratisch ein: 2²=4. Quelle: Originalunterlagen, PDF-S. 7–8.",
+      "explanation": "Jede Konzentration geht hier mit ihrem eigenen Faktor in die Rate ein. Das Verhältnis der Produkte beträgt 3 × 0,5 = 1,5. Die Reaktion wird um 50 % schneller.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Zweite Ordnung"
+        "Teilordnungen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zweite Ordnung"
+        "Teilordnungen"
       ],
-      "questionGoal": "Zweite Ordnung",
+      "questionGoal": "Zwei verschiedene Konzentrationsänderungen in einem Geschwindigkeitsgesetz kombinieren",
       "structuredExplanation": {
-        "coreIdea": "Zweite Ordnung",
-        "correctReasoning": "Der Konzentrationsfaktor geht quadratisch ein: 2²=4.",
+        "coreIdea": "Jede Konzentration geht hier mit ihrem eigenen Faktor in die Rate ein.",
+        "correctReasoning": "Das Verhältnis der Produkte beträgt 3 × 0,5 = 1,5. Die Reaktion wird um 50 % schneller.",
         "wrongAnswerExplanations": {
-          "A": "Faktor acht wäre die dritte Potenz statt des Quadrats von zwei.",
-          "B": "Eine Halbierung ist mit v=k[A]² bei höherem [A] nicht vereinbar.",
-          "C": "Verdopplung statt Vervierfachung entspricht nur einer linearen Abhängigkeit.",
-          "D": "Unveränderte Geschwindigkeit wäre nullte und nicht zweite Ordnung."
-        }
+          "A": "Dieser Faktor ergäbe sich bei einer Verdopplung von Y. Die Konzentration von Y sinkt jedoch.",
+          "B": "Dieser Faktor beschreibt nur den Beitrag der geänderten Y-Konzentration.",
+          "C": "Die Faktoren dürfen nicht als Differenz 3 − 0,5 eingesetzt werden. Das Gesetz enthält ein Produkt.",
+          "D": "Eine Kompensation der Verdreifachung würde eine Verringerung von Y auf ein Drittel erfordern."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          }
+        ]
       }
     },
     {
@@ -234,35 +260,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Eine Reaktion erster Ordnung hat k=0.10 min⁻¹. Wie gross ist ihre Halbwertszeit ungefähr?",
+      "stem": "Ein Stoff wird nach erster Ordnung mit k = 0,10 min⁻¹ abgebaut. Nach welcher Zeit sind noch 25 % der Ausgangsmenge vorhanden? Es gilt t½ = ln(2)/k.",
       "options": [
         {
           "id": "A",
-          "text": "10.0 min.",
+          "text": "10,0 min",
           "correct": false
         },
         {
           "id": "B",
-          "text": "6.93 min.",
+          "text": "13,9 min",
           "correct": true
         },
         {
           "id": "C",
-          "text": "0.144 min.",
+          "text": "6,9 min",
           "correct": false
         },
         {
           "id": "D",
-          "text": "0.0693 min.",
+          "text": "20,0 min",
           "correct": false
         },
         {
           "id": "E",
-          "text": "69.3 min.",
+          "text": "27,7 min",
           "correct": false
         }
       ],
-      "explanation": "A: 10 min ist die Zeitkonstante 1/k, nicht die Halbwertszeit ln2/k. B: Für erste Ordnung gilt t½=ln2/k=0.693/0.10 min. C: 0.144 min ist ungefähr der Kehrwert des korrekten Zeitbetrags und ergibt sich nicht aus ln2/k. D: 0.0693 min entsteht durch Multiplikation mit k; für t½ muss durch k dividiert werden. E: 69.3 min würde zu k=0.01 min⁻¹ statt 0.10 min⁻¹ passen. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Jede Halbwertszeit halbiert die noch vorhandene Menge. Von 100 % auf 50 % und dann auf 25 % braucht es zwei Halbwertszeiten. 2 × 0,693 / 0,10 min⁻¹ ergeben rund 13,9 min.",
       "trap": "",
       "tags": [
         "J1",
@@ -277,16 +303,22 @@
       "concepts": [
         "Halbwertszeit"
       ],
-      "questionGoal": "Halbwertszeit",
+      "questionGoal": "Zwei Halbierungen von der Zeitkonstante unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Halbwertszeit",
-        "correctReasoning": "Für erste Ordnung gilt t½=ln2/k=0.693/0.10 min.",
+        "coreIdea": "Jede Halbwertszeit halbiert die noch vorhandene Menge.",
+        "correctReasoning": "Von 100 % auf 50 % und dann auf 25 % braucht es zwei Halbwertszeiten. 2 × 0,693 / 0,10 min⁻¹ ergeben rund 13,9 min.",
         "wrongAnswerExplanations": {
-          "A": "10 min ist die Zeitkonstante 1/k, nicht die Halbwertszeit ln2/k.",
-          "C": "0.144 min ist ungefähr der Kehrwert des korrekten Zeitbetrags und ergibt sich nicht aus ln2/k.",
-          "D": "0.0693 min entsteht durch Multiplikation mit k; für t½ muss durch k dividiert werden.",
-          "E": "69.3 min würde zu k=0.01 min⁻¹ statt 0.10 min⁻¹ passen."
-        }
+          "A": "1/k ist die Zeitkonstante. Zu diesem Zeitpunkt verbleiben etwa 37 % der Ausgangsmenge.",
+          "C": "Nach einer Halbwertszeit liegt der Restanteil noch bei 50 %.",
+          "D": "Zwei Zeitkonstanten ergeben einen Restanteil von etwa 14 %. Eine Halbwertszeit dauert nur ln(2)/k.",
+          "E": "Nach vier Halbwertszeiten bliebe ein Sechzehntel der Ausgangsmenge übrig."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.4 · Reaktionsverläufe und Halbwertszeiten",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+          }
+        ]
       }
     },
     {
@@ -300,389 +332,455 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Welche Änderung bewirkt ein Katalysator im selben thermodynamischen System unmittelbar?",
+      "stem": "Die reversible Umwandlung X ⇌ Y befindet sich im dynamischen Gleichgewicht. Ein Katalysator wird in vernachlässigbar kleiner Menge zugegeben. Temperatur und Volumen bleiben konstant. Was folgt für die Reaktion?",
       "options": [
         {
           "id": "A",
-          "text": "Er ändert zwingend das Vorzeichen von ΔG°.",
+          "text": "Der Hinfluss steigt und der Rückfluss bleibt gleich.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Er eröffnet einen Weg mit geringerer Aktivierungsbarriere.",
+          "text": "Hin- und Rückfluss steigen gleich stark, die Nettorate bleibt null.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Er erhöht die Gleichgewichtskonstante unabhängig von Temperatur.",
+          "text": "Beide Flüsse behalten ihren bisherigen Betrag, weil die Nettorate null ist.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Er senkt ausschliesslich die Energie der Produkte und nie die Barriere.",
+          "text": "Der Rückfluss überwiegt, bis ein neues Verhältnis von X zu Y erreicht ist.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Er macht eine endergone Nettoreaktion ohne Kopplung zwingend exergon.",
+          "text": "Beide Flüsse sinken, weil der Energieunterschied zwischen X und Y kleiner wird.",
           "correct": false
         }
       ],
-      "explanation": "A: Ein Katalysator ändert die thermodynamische Zustandsdifferenz ΔG° nicht. B: Katalyse ändert den kinetischen Weg; Anfangs-/Endzustände und thermodynamisches Gleichgewicht bleiben bei gleichen Bedingungen unverändert. C: Die Gleichgewichtslage bleibt bei gleichen Bedingungen unverändert. D: Die Wirkung ist ein anderer Reaktionsweg mit niedrigerer Barriere, nicht eine ausschliessliche Produktabsenkung. E: Ohne Kopplung ist eine endergone Reaktion trotz niedrigerer Barriere nicht automatisch exergon. Quelle: Originalunterlagen, PDF-S. 10–11.",
+      "explanation": "Die Lage des Gleichgewichts hängt von den Zuständen ab, die Geschwindigkeit von den zugänglichen Reaktionswegen. Der Katalysator senkt die Barriere für beide Richtungen. Im Gleichgewicht bleiben die Flüsse betragsgleich, sodass sich die Zusammensetzung nicht verschiebt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Katalyse"
+        "Katalyse im Gleichgewicht"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Katalyse"
+        "Katalyse im Gleichgewicht"
       ],
-      "questionGoal": "Katalyse",
+      "questionGoal": "Hin- und Rückfluss nach Zugabe eines Katalysators vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Katalyse",
-        "correctReasoning": "Katalyse ändert den kinetischen Weg; Anfangs-/Endzustände und thermodynamisches Gleichgewicht bleiben bei gleichen Bedingungen unverändert.",
+        "coreIdea": "Die Lage des Gleichgewichts hängt von den Zuständen ab, die Geschwindigkeit von den zugänglichen Reaktionswegen.",
+        "correctReasoning": "Der Katalysator senkt die Barriere für beide Richtungen. Im Gleichgewicht bleiben die Flüsse betragsgleich, sodass sich die Zusammensetzung nicht verschiebt.",
         "wrongAnswerExplanations": {
-          "A": "Ein Katalysator ändert die thermodynamische Zustandsdifferenz ΔG° nicht.",
-          "C": "Die Gleichgewichtslage bleibt bei gleichen Bedingungen unverändert.",
-          "D": "Die Wirkung ist ein anderer Reaktionsweg mit niedrigerer Barriere, nicht eine ausschliessliche Produktabsenkung.",
-          "E": "Ohne Kopplung ist eine endergone Reaktion trotz niedrigerer Barriere nicht automatisch exergon."
-        }
+          "A": "Ein niedrigerer Reaktionsweg steht auch der Rückreaktion offen. Ein einseitiger Anstieg würde einen Nettoumsatz erzeugen.",
+          "C": "Eine Nettorate von null bedeutet gleich grosse gegenläufige Flüsse. Über ihre absolute Grösse sagt sie nichts aus.",
+          "D": "Bei unveränderten Bedingungen verändert ein Katalysator die Gleichgewichtskonstante nicht.",
+          "E": "Der Katalysator senkt die Aktivierungsbarriere. Die Energiedifferenz der Endzustände bleibt erhalten."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.7 · Katalyse",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Ein Michaelis-Menten-Enzym arbeitet bei [S]=Km. Welche Anfangsgeschwindigkeit folgt?",
+      "stem": "Ein Enzym folgt der Michaelis-Menten-Kinetik. Bei 4 mmol/L Substrat beträgt die Anfangsrate 30 µmol/min. Die Grenzrate liegt bei 60 µmol/min. Welches Kₘ passt?",
       "options": [
         {
           "id": "A",
-          "text": "Km/2.",
+          "text": "2 mmol/L",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Vmax/2.",
+          "text": "4 mmol/L",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Vmax.",
+          "text": "8 mmol/L",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Vmax/4.",
+          "text": "30 mmol/L",
           "correct": false
         },
         {
           "id": "E",
-          "text": "2Vmax.",
+          "text": "60 mmol/L",
           "correct": false
         }
       ],
-      "explanation": "A: Km ist eine Konzentration und kann nicht als Geschwindigkeit mit Vmax/2 gleichgesetzt werden. B: Einsetzen in v=Vmax[S]/(Km+[S]) ergibt die Hälfte der maximalen Rate. C: Vmax wird erst bei sehr grossem Substrat näherungsweise erreicht. D: Vmax/4 ergäbe sich nicht bei [S]=Km; Zähler und Nenner geben den Faktor ein halb. E: 2Vmax verletzt die Sättigungsgrenze des einfachen Modells. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Kₘ ist die Substratkonzentration bei halbmaximaler Anfangsrate. 30 µmol/min sind die Hälfte von 60 µmol/min. Die zugehörige Substratkonzentration von 4 mmol/L ist damit Kₘ.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Halbmaximale Enzymrate"
+        "Halbmaximale Rate"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Halbmaximale Enzymrate"
+        "Halbmaximale Rate"
       ],
-      "questionGoal": "Halbmaximale Enzymrate",
+      "questionGoal": "Aus einer gemessenen Anfangsrate den Wert von Kₘ erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Halbmaximale Enzymrate",
-        "correctReasoning": "Einsetzen in v=Vmax[S]/(Km+[S]) ergibt die Hälfte der maximalen Rate.",
+        "coreIdea": "Kₘ ist die Substratkonzentration bei halbmaximaler Anfangsrate.",
+        "correctReasoning": "30 µmol/min sind die Hälfte von 60 µmol/min. Die zugehörige Substratkonzentration von 4 mmol/L ist damit Kₘ.",
         "wrongAnswerExplanations": {
-          "A": "Km ist eine Konzentration und kann nicht als Geschwindigkeit mit Vmax/2 gleichgesetzt werden.",
-          "C": "Vmax wird erst bei sehr grossem Substrat näherungsweise erreicht.",
-          "D": "Vmax/4 ergäbe sich nicht bei [S]=Km; Zähler und Nenner geben den Faktor ein halb.",
-          "E": "2Vmax verletzt die Sättigungsgrenze des einfachen Modells."
-        }
+          "A": "Die halbe Rate bedeutet nicht, dass auch die gemessene Substratkonzentration halbiert werden muss.",
+          "C": "Bei diesem Kₘ wäre die gemessene Substratkonzentration erst halb so gross wie Kₘ. Das ergäbe ein Drittel der Grenzrate.",
+          "D": "30 ist der Zahlenwert der gemessenen Rate. Kₘ wird auf der Konzentrationsachse abgelesen.",
+          "E": "60 ist der Zahlenwert der Grenzrate. Diese Grösse hat die Dimension eines Umsatzes pro Zeit."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Vmax=100 µmol/min und [S]=3Km. Welche Rate sagt das Michaelis-Menten-Modell voraus?",
+      "stem": "Bei welchem [S] erreicht ein Michaelis-Menten-Enzym mit Kₘ = 2 mmol/L eine Anfangsrate von 80 % seiner Grenzrate?",
       "options": [
         {
           "id": "A",
-          "text": "75 µmol/min.",
+          "text": "8 mmol/L",
           "correct": true
         },
         {
           "id": "B",
-          "text": "300 µmol/min.",
+          "text": "1,6 mmol/L",
           "correct": false
         },
         {
           "id": "C",
-          "text": "100 µmol/min.",
+          "text": "10 mmol/L",
           "correct": false
         },
         {
           "id": "D",
-          "text": "25 µmol/min.",
+          "text": "4 mmol/L",
           "correct": false
         },
         {
           "id": "E",
-          "text": "50 µmol/min.",
+          "text": "2 mmol/L",
           "correct": false
         }
       ],
-      "explanation": "A: v=100×3/(1+3)=75 µmol/min; die Rate nähert sich Vmax asymptotisch. B: 300 µmol/min ignoriert den Nenner und überschreitet Vmax. C: 100 µmol/min ist die Grenzrate, die bei endlichem 3Km noch nicht erreicht ist. D: 25 µmol/min würde zum Faktor ein Viertel statt 3/4 gehören. E: 50 µmol/min gehört zu [S]=Km und nicht 3Km. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Der Sättigungsgrad beträgt [S] / (Kₘ + [S]). Aus 0,8 · (Kₘ + [S]) = [S] folgt 0,8 Kₘ = 0,2 [S]. Damit ist [S] = 4 Kₘ = 8 mmol/L.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Sättigungsrechnung"
+        "Sättigungsgrad"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sättigungsrechnung"
+        "Sättigungsgrad"
       ],
-      "questionGoal": "Sättigungsrechnung",
+      "questionGoal": "Aus dem Verhältnis von v zu Vmax die nötige Substratkonzentration berechnen",
       "structuredExplanation": {
-        "coreIdea": "Sättigungsrechnung",
-        "correctReasoning": "v=100×3/(1+3)=75 µmol/min; die Rate nähert sich Vmax asymptotisch.",
+        "coreIdea": "Der Sättigungsgrad beträgt [S] / (Kₘ + [S]).",
+        "correctReasoning": "Aus 0,8 · (Kₘ + [S]) = [S] folgt 0,8 Kₘ = 0,2 [S]. Damit ist [S] = 4 Kₘ = 8 mmol/L.",
         "wrongAnswerExplanations": {
-          "B": "300 µmol/min ignoriert den Nenner und überschreitet Vmax.",
-          "C": "100 µmol/min ist die Grenzrate, die bei endlichem 3Km noch nicht erreicht ist.",
-          "D": "25 µmol/min würde zum Faktor ein Viertel statt 3/4 gehören.",
-          "E": "50 µmol/min gehört zu [S]=Km und nicht 3Km."
-        }
+          "B": "Der Faktor 0,8 bezieht sich auf die Geschwindigkeit. Bei [S] unter Kₘ liegt die Rate noch unter der Hälfte von Vmax.",
+          "C": "Bei fünffachem Kₘ ergibt sich der Anteil 5/6, also etwa 83 %. Der Nenner enthält zusätzlich Kₘ.",
+          "D": "Beim Doppelten von Kₘ beträgt der Anteil 2/3. Die geforderten 80 % werden noch nicht erreicht.",
+          "E": "Bei gleicher Substratkonzentration und Kₘ beträgt die Rate 50 % von Vmax."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Die Gesamtmenge eines einfachen Michaelis-Menten-Enzyms wird verdoppelt; Eigenschaften und Substratbedingungen bleiben gleich. Was gilt für Vmax und Km?",
+      "stem": "Eine Lösung enthält ein Michaelis-Menten-Enzym und Substrat bei [S] = 2 Kₘ. Im Vergleichsfall sind beide Konzentrationen halb so gross. Kₘ und kcat bleiben gleich. Wie gross ist die neue Anfangsrate pro Liter relativ zur ursprünglichen?",
       "options": [
         {
           "id": "A",
-          "text": "Vmax verdoppelt sich, Km bleibt gleich.",
+          "text": "37,5 %",
           "correct": true
         },
         {
           "id": "B",
-          "text": "Km verdoppelt sich, Vmax bleibt gleich.",
+          "text": "25 %",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Vmax halbiert sich, Km bleibt gleich.",
+          "text": "75 %",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Beide verdoppeln sich.",
+          "text": "50 %",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Beide halbieren sich.",
+          "text": "66,7 %",
           "correct": false
         }
       ],
-      "explanation": "A: Vmax=kcat[E]gesamt skaliert mit Enzymmenge; Km ist unter dem Modell keine Mengenangabe des Enzyms. B: Diese Kombination vertauscht den Mengenbezug von Vmax und Km. C: Mehr aktives Enzym erhöht und halbiert Vmax nicht. D: Km ist im einfachen Modell von der Gesamt-Enzymmenge unabhängig. E: Die katalytische Kapazität steigt; beide Parameter werden nicht halbiert. Quelle: Originalunterlagen, PDF-S. 13–15.",
+      "explanation": "Die Rate pro Volumen ist das Produkt aus kcat, Konzentration des aktiven Enzyms und Sättigungsgrad. Die Grenzrate halbiert sich. Der Sättigungsgrad sinkt von 2/3 auf 1/2. Das Verhältnis ist 1/2 × (1/2)/(2/3) = 3/8.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Enzymmenge"
+        "Enzymkonzentration und Umsatz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Enzymmenge"
+        "Enzymkonzentration und Umsatz"
       ],
-      "questionGoal": "Enzymmenge",
+      "questionGoal": "Die Wirkung einer gemeinsamen Verdünnung auf die volumetrische Anfangsrate bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Enzymmenge",
-        "correctReasoning": "Vmax=kcat[E]gesamt skaliert mit Enzymmenge; Km ist unter dem Modell keine Mengenangabe des Enzyms.",
+        "coreIdea": "Die Rate pro Volumen ist das Produkt aus kcat, Konzentration des aktiven Enzyms und Sättigungsgrad.",
+        "correctReasoning": "Die Grenzrate halbiert sich. Der Sättigungsgrad sinkt von 2/3 auf 1/2. Das Verhältnis ist 1/2 × (1/2)/(2/3) = 3/8.",
         "wrongAnswerExplanations": {
-          "B": "Diese Kombination vertauscht den Mengenbezug von Vmax und Km.",
-          "C": "Mehr aktives Enzym erhöht und halbiert Vmax nicht.",
-          "D": "Km ist im einfachen Modell von der Gesamt-Enzymmenge unabhängig.",
-          "E": "Die katalytische Kapazität steigt; beide Parameter werden nicht halbiert."
-        }
+          "B": "Das Produkt zweier Halbierungen würde eine lineare Substratabhängigkeit voraussetzen. Bei 2 Kₘ ist diese Näherung ungeeignet.",
+          "C": "Das ist allein das Verhältnis der Sättigungsgrade. Es gibt zusätzlich weniger Enzym pro Liter.",
+          "D": "Dieser Wert berücksichtigt nur die halbierte Enzymkonzentration. Die Sättigung nimmt ebenfalls ab.",
+          "E": "Zwei Drittel beschreiben den ursprünglichen Anteil an Vmax. Gefragt ist das Verhältnis der beiden Anfangsraten."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Welcher y-Achsenabschnitt ergibt sich bei Auftragung von 1/v gegen 1/[S]?",
+      "stem": "Die Gerade beschreibt ein Michaelis-Menten-Enzym. Der gestrichelte Teil ist extrapoliert. Welche Werte für Kₘ und Vmax folgen aus den beiden Achsenabschnitten?",
       "options": [
         {
           "id": "A",
-          "text": "Km.",
+          "text": "Kₘ = 0,5 mmol/L und Vmax = 0,02 µmol/min",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Km/Vmax.",
+          "text": "Kₘ = 0,5 mmol/L und Vmax = 50 µmol/min",
           "correct": false
         },
         {
           "id": "C",
-          "text": "1/Vmax.",
+          "text": "Kₘ = 2 mmol/L und Vmax = 50 µmol/min",
           "correct": true
         },
         {
           "id": "D",
-          "text": "−1/Km.",
+          "text": "Kₘ = 2 mmol/L und Vmax = 0,02 µmol/min",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Vmax.",
+          "text": "Kₘ = 50 mmol/L und Vmax = 2 µmol/min",
           "correct": false
         }
       ],
-      "explanation": "A: Km ist eine Konzentration und kein y-Achsenabschnitt in reziproken Rateneinheiten. B: Km/Vmax ist die Steigung der Geraden. C: Aus 1/v=(Km/Vmax)(1/[S])+1/Vmax folgt der y-Achsenabschnitt; −1/Km ist der x-Achsenabschnitt. D: −1/Km ist der x-Achsenabschnitt. E: Auf der 1/v-Achse erscheint der Kehrwert von Vmax, nicht Vmax. Quelle: Originalunterlagen, PDF-S. 15.",
+      "explanation": "Im Lineweaver-Burk-Diagramm liegt der horizontale Achsenabschnitt bei −1/Kₘ und der vertikale bei 1/Vmax. Aus −1/Kₘ = −0,5 L/mmol folgt Kₘ = 2 mmol/L. Aus 1/Vmax = 0,02 min/µmol folgt Vmax = 50 µmol/min.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Lineweaver-Burk"
+        "Lineweaver-Burk-Diagramm"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Lineweaver-Burk"
+        "Lineweaver-Burk-Diagramm"
       ],
-      "questionGoal": "Lineweaver-Burk",
+      "questionGoal": "Aus beiden Achsenabschnitten Kₘ und Vmax mit Einheiten bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Lineweaver-Burk",
-        "correctReasoning": "Aus 1/v=(Km/Vmax)(1/[S])+1/Vmax folgt der y-Achsenabschnitt; −1/Km ist der x-Achsenabschnitt.",
+        "coreIdea": "Im Lineweaver-Burk-Diagramm liegt der horizontale Achsenabschnitt bei −1/Kₘ und der vertikale bei 1/Vmax.",
+        "correctReasoning": "Aus −1/Kₘ = −0,5 L/mmol folgt Kₘ = 2 mmol/L. Aus 1/Vmax = 0,02 min/µmol folgt Vmax = 50 µmol/min.",
         "wrongAnswerExplanations": {
-          "A": "Km ist eine Konzentration und kein y-Achsenabschnitt in reziproken Rateneinheiten.",
-          "B": "Km/Vmax ist die Steigung der Geraden.",
-          "D": "−1/Km ist der x-Achsenabschnitt.",
-          "E": "Auf der 1/v-Achse erscheint der Kehrwert von Vmax, nicht Vmax."
+          "A": "Beide Achsen zeigen Kehrwerte. Die abgelesenen Beträge sind noch keine Konzentration und keine Rate.",
+          "B": "Der vertikale Abschnitt wurde korrekt umgerechnet. Beim horizontalen fehlt der Kehrwert des Betrags.",
+          "D": "Die vertikale Achse zeigt Minuten pro Mikromol. Für die Rate braucht es den Kehrwert.",
+          "E": "Die Kehrwerte wurden den falschen Grössen zugeordnet. Die Konzentration gehört zur horizontalen Achse."
+        },
+        "references": [
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "1/v in min/µmol gegen 1/[S] in L/mmol. Die ansteigende Gerade schneidet die horizontale Achse bei −0,5 und die vertikale bei 0,02."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b1_kvc14_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Welche Aussage zu Km ist für das einfache Michaelis-Menten-Schema korrekt?",
+      "stem": "Für E + S ⇌ ES → E + P gilt Kₘ = (k₋₁ + kcat)/k₁ und Kd = k₋₁/k₁. Nur kcat steigt von 1 auf 9 s⁻¹, k₋₁ bleibt bei 1 s⁻¹. Was ergibt sich?",
       "options": [
         {
           "id": "A",
-          "text": "Km ist unabhängig vom Enzymmechanismus stets eine Geschwindigkeitskonstante erster Ordnung.",
+          "text": "Kₘ steigt auf das Neunfache, Kd bleibt gleich.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Km hat dieselbe Einheit wie Vmax.",
+          "text": "Kₘ bleibt gleich, Kd sinkt auf ein Fünftel.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Km=(k−1+kcat)/k1 und entspricht nur unter zusätzlichen Bedingungen einer Dissoziationskonstante.",
+          "text": "Kₘ steigt auf das Fünffache, Kd bleibt gleich.",
           "correct": true
         },
         {
           "id": "D",
-          "text": "Km bezeichnet die gesamte eingesetzte Enzymstoffmenge.",
+          "text": "Kₘ sinkt auf ein Fünftel, Kd bleibt gleich.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Km ist immer exakt die Dissoziationskonstante k−1/k1.",
+          "text": "Kₘ und Kd steigen beide auf das Fünffache.",
           "correct": false
         }
       ],
-      "explanation": "A: Die zusammengesetzte Konstante ist keine reine Frequenzgrösse. B: Km hat Konzentrations-, Vmax dagegen Geschwindigkeits-/Raten-Einheiten. C: Km enthält Bindung und katalytischen Abfluss; nur bei kcat klein gegenüber k−1 nähert es sich Kd an. D: Km ist ein Modellparameter und nicht die eingesetzte Enzymstoffmenge. E: Die Näherung Km≈Kd benötigt kcat klein gegenüber k−1 und gilt nicht allgemein. Quelle: Originalunterlagen, PDF-S. 12–15.",
+      "explanation": "Der ES-Komplex kann durch Rückdissoziation oder durch Produktbildung abgebaut werden. Beide Wege tragen zu Kₘ bei. Der Zähler von Kₘ wächst von 2 auf 10 s⁻¹ bei gleichem k₁. Kd enthält kcat gar nicht. Die Bindungsaffinität ist hier unverändert.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Km und Affinität"
+        "Kₘ und Bindungsaffinität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Km und Affinität"
+        "Kₘ und Bindungsaffinität"
       ],
-      "questionGoal": "Km und Affinität",
+      "questionGoal": "Die Auswirkung einer selektiven Änderung von kcat auf Kₘ und Kd herleiten",
       "structuredExplanation": {
-        "coreIdea": "Km und Affinität",
-        "correctReasoning": "Km enthält Bindung und katalytischen Abfluss; nur bei kcat klein gegenüber k−1 nähert es sich Kd an.",
+        "coreIdea": "Der ES-Komplex kann durch Rückdissoziation oder durch Produktbildung abgebaut werden. Beide Wege tragen zu Kₘ bei.",
+        "correctReasoning": "Der Zähler von Kₘ wächst von 2 auf 10 s⁻¹ bei gleichem k₁. Kd enthält kcat gar nicht. Die Bindungsaffinität ist hier unverändert.",
         "wrongAnswerExplanations": {
-          "A": "Die zusammengesetzte Konstante ist keine reine Frequenzgrösse.",
-          "B": "Km hat Konzentrations-, Vmax dagegen Geschwindigkeits-/Raten-Einheiten.",
-          "D": "Km ist ein Modellparameter und nicht die eingesetzte Enzymstoffmenge.",
-          "E": "Die Näherung Km≈Kd benötigt kcat klein gegenüber k−1 und gilt nicht allgemein."
-        }
+          "A": "Der Zähler von Kₘ enthält neben kcat auch k₋₁. Nur der katalytische Anteil steigt auf das Neunfache.",
+          "B": "Die Konstanten der Bindung und Rückdissoziation bleiben gleich. Kd kann sich deshalb nicht ändern.",
+          "D": "Ein schnellerer Umsatz erhöht den Abfluss aus ES und damit den Zähler von Kₘ.",
+          "E": "Das grössere Kₘ entsteht hier durch raschere Produktbildung. Daraus folgt keine schnellere Dissoziation von ES in E und S."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          }
+        ]
       }
     },
     {
@@ -697,35 +795,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Welche Parameteränderung passt zur einfachen kompetitiven Hemmung bei konstanter Enzymmenge?",
+      "stem": "Bei unveränderter Enzymmenge verdoppelt ein Zusatz im Lineweaver-Burk-Plot die Steigung. Der Achsenabschnitt 1/Vmax bleibt gleich. Für die Steigung gilt Kₘ,app/Vmax. Welche Deutung passt zum einfachen Hemmmodell?",
       "options": [
         {
           "id": "A",
-          "text": "Scheinbares Km steigt, Vmax bleibt erreichbar.",
+          "text": "Das scheinbare Kₘ verdoppelt sich bei unverändertem Vmax.",
           "correct": true
         },
         {
           "id": "B",
-          "text": "Vmax steigt beliebig über den ungehemmten Wert.",
+          "text": "Das scheinbare Kₘ halbiert sich bei unverändertem Vmax.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Km sinkt, Vmax steigt.",
+          "text": "Beide Parameter verdoppeln sich im selben Verhältnis.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Km und Vmax sinken beide im selben Verhältnis.",
+          "text": "Beide Parameter halbieren sich im selben Verhältnis.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Km bleibt gleich, Vmax halbiert sich zwingend.",
+          "text": "Vmax halbiert sich bei unverändertem scheinbarem Kₘ.",
           "correct": false
         }
       ],
-      "explanation": "A: Substratüberschuss kann die Konkurrenz im einfachen Modell überwinden; die Sättigungsrate bleibt unverändert. B: Der Hemmer erzeugt keine höhere maximale katalytische Kapazität als die des ungehemmten Enzyms. C: Kompetitive Konkurrenz senkt die scheinbare Affinität, erhöht also Km statt es zu senken. D: Ein gleichzeitiger Abfall beider Parameter gehört nicht zur einfachen kompetitiven Hemmung. E: Das beschreibt nicht den klassischen kompetitiven Parameterverlauf; Vmax bleibt erreichbar. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Der vertikale Achsenabschnitt zeigt 1/Vmax, die Steigung entspricht Kₘ/Vmax. Der gemeinsame Achsenabschnitt belegt dasselbe Vmax. Die grössere Steigung erfordert daher ein doppelt so grosses scheinbares Kₘ, passend zu kompetitiver Hemmung.",
       "trap": "",
       "tags": [
         "J1",
@@ -735,21 +833,31 @@
         "Kompetitive Hemmung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "Kompetitive Hemmung"
       ],
-      "questionGoal": "Kompetitive Hemmung",
+      "questionGoal": "Eine Hemmung anhand zweier doppelt reziproker Geraden erkennen",
       "structuredExplanation": {
-        "coreIdea": "Kompetitive Hemmung",
-        "correctReasoning": "Substratüberschuss kann die Konkurrenz im einfachen Modell überwinden; die Sättigungsrate bleibt unverändert.",
+        "coreIdea": "Der vertikale Achsenabschnitt zeigt 1/Vmax, die Steigung entspricht Kₘ/Vmax.",
+        "correctReasoning": "Der gemeinsame Achsenabschnitt belegt dasselbe Vmax. Die grössere Steigung erfordert daher ein doppelt so grosses scheinbares Kₘ, passend zu kompetitiver Hemmung.",
         "wrongAnswerExplanations": {
-          "B": "Der Hemmer erzeugt keine höhere maximale katalytische Kapazität als die des ungehemmten Enzyms.",
-          "C": "Kompetitive Konkurrenz senkt die scheinbare Affinität, erhöht also Km statt es zu senken.",
-          "D": "Ein gleichzeitiger Abfall beider Parameter gehört nicht zur einfachen kompetitiven Hemmung.",
-          "E": "Das beschreibt nicht den klassischen kompetitiven Parameterverlauf; Vmax bleibt erreichbar."
-        }
+          "B": "Bei gleicher Grenzrate würde ein kleineres Kₘ eine flachere Gerade ergeben.",
+          "C": "Ihr Quotient bliebe gleich. Zudem müsste sich der vertikale Achsenabschnitt halbieren.",
+          "D": "Die Steigung bliebe gleich und der vertikale Achsenabschnitt würde sich verdoppeln.",
+          "E": "Das erklärt zwar die steilere Gerade, würde aber auch den Achsenabschnitt 1/Vmax verdoppeln."
+        },
+        "references": [
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          }
+        ]
       }
     },
     {
@@ -763,66 +871,76 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Warum kann Konkurrenz durch Ethanol den enzymatischen Abbau von Methanol verlangsamen?",
+      "stem": "Ethanol und Methanol konkurrieren im Modell um dieselbe Alkoholdehydrogenase (ADH). Die freie Methanolkonzentration und das Angebot an NAD⁺ bleiben konstant. Was geschieht mit dem Methanolumsatz, wenn die Ethanolkonzentration sinkt?",
       "options": [
         {
           "id": "A",
-          "text": "Beide Substrate müssen dazu bereits vollständig zu CO₂ umgesetzt sein.",
+          "text": "Er bleibt gleich, weil die Methanolkonzentration konstant ist.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Ethanol erhöht zwangsläufig die Enzymmenge auf das Hundertfache.",
+          "text": "Er sinkt, weil weniger Ethanol die ADH für Methanol aktiviert.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Ethanol entfernt die C-Atome des Methanols ohne Enzymreaktion.",
+          "text": "Er sinkt, weil mit Ethanol auch aktive ADH verbraucht wird.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Beide können um Alkoholdehydrogenase konkurrieren.",
+          "text": "Er steigt, weil mehr aktive Zentren für Methanol verfügbar werden.",
           "correct": true
         },
         {
           "id": "E",
-          "text": "Methanol wird durch Ethanol direkt zu Glucose verestert.",
+          "text": "Er bleibt gleich, weil die maximale ADH-Aktivität konstant ist.",
           "correct": false
         }
       ],
-      "explanation": "A: Die Konkurrenz betrifft gerade die Substrate vor ihrer weiteren Oxidation, nicht nur vollständige Endprodukte. B: Substratkonkurrenz benötigt keine hundertfache Enzymneubildung. C: Konkurrenz am Enzym entfernt keine Methanol-C-Atome ohne Umsetzung. D: Substratkonkurrenz beeinflusst den enzymatischen Umsatz; die Frage betrifft das Mechanismusprinzip, keine Behandlungsanleitung. E: Eine direkte Veresterung zu Glucose ist weder Struktur- noch Reaktionsbilanz dieses Mechanismus. Quelle: Originalunterlagen, PDF-S. 16–19.",
+      "explanation": "Bei konkurrierenden Substraten hängt die Belegung der aktiven Zentren von beiden Konzentrationen ab. Mit weniger Ethanol wird die ADH seltener durch das konkurrierende Substrat belegt. Der erste Oxidationsschritt des Methanols kann häufiger ablaufen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Substratkonkurrenz"
+        "Substratkonkurrenz an der ADH"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Substratkonkurrenz"
+        "Substratkonkurrenz an der ADH"
       ],
-      "questionGoal": "Substratkonkurrenz",
+      "questionGoal": "Den Methanolumsatz bei abnehmender Ethanolkonzentration vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Substratkonkurrenz",
-        "correctReasoning": "Substratkonkurrenz beeinflusst den enzymatischen Umsatz; die Frage betrifft das Mechanismusprinzip, keine Behandlungsanleitung.",
+        "coreIdea": "Bei konkurrierenden Substraten hängt die Belegung der aktiven Zentren von beiden Konzentrationen ab.",
+        "correctReasoning": "Mit weniger Ethanol wird die ADH seltener durch das konkurrierende Substrat belegt. Der erste Oxidationsschritt des Methanols kann häufiger ablaufen.",
         "wrongAnswerExplanations": {
-          "A": "Die Konkurrenz betrifft gerade die Substrate vor ihrer weiteren Oxidation, nicht nur vollständige Endprodukte.",
-          "B": "Substratkonkurrenz benötigt keine hundertfache Enzymneubildung.",
-          "C": "Konkurrenz am Enzym entfernt keine Methanol-C-Atome ohne Umsetzung.",
-          "E": "Eine direkte Veresterung zu Glucose ist weder Struktur- noch Reaktionsbilanz dieses Mechanismus."
-        }
+          "A": "Auch bei gleichem Methanolangebot ändert sich die Konkurrenz am Enzym.",
+          "B": "Ethanol wird selbst als Substrat umgesetzt. Für die angenommene Aktivierung gibt es im Konkurrenzmodell keinen Mechanismus.",
+          "C": "Die ADH wird im katalytischen Zyklus regeneriert und geht bei der Umsetzung von Ethanol nicht verloren.",
+          "E": "Die Grenzrate legt die Kapazität fest. Wie viel davon auf Methanol entfällt, hängt von der Konkurrenz ab."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Methanol Toxicity, Stoffwechsel",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482121/"
+          },
+          {
+            "title": "Biomedicines · Enzyme des Alkoholabbaus, 2020",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148483/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -830,124 +948,152 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Plotsteigung, Sättigung, Zweite Ordnung, Michaelis-Menten.",
+      "stem": "Für ein Michaelis-Menten-Enzym gelten Vmax = 8 mmol/(L · min) und Kₘ = 2 mmol/L. Vergleiche die Enzymreaktion auch mit einem zweiten Prozess, für den v = k[S]² gilt.",
       "options": [
         {
-          "text": "Bei sehr hohem [S] nähert sich ein Michaelis-Menten-Enzym Vmax.",
+          "text": "Eine Erhöhung von [S] von 100 auf 200 mmol/L verändert die Enzymrate um weniger als 2 % des Grenzwerts.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei einem Michaelis-Menten-Enzym gilt bei [S]=Km bereits v=Vmax.",
+          "text": "Bei 2 mmol/L Substrat erreicht die Enzymrate 6 mmol/(L · min).",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Steigung eines einfachen Lineweaver-Burk-Plots beträgt Km/Vmax.",
+          "text": "Die Steigung in der Darstellung 1/v gegen 1/[S] beträgt 0,25 min.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Für v = k[A]^2 verdoppelt sich v nur, wenn [A] verdoppelt wird.",
+          "text": "Verdoppelt sich beim zweiten Prozess k und halbiert sich zugleich [S], so bleibt die Rate unverändert.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Zahl aktiver Zentren begrenzt den Umsatz. B: Einsetzen in v=Vmax[S]/(Km+[S]) ergibt Vmax/2. C: Die reziproke Gleichung liefert das Verhältnis. D: Für v = k[A]^2 vervierfacht Verdopplung von [A] die Geschwindigkeit. Das Konzentrationsverhältnis wird quadriert. Quelle: Originalunterlagen, PDF-S. 7, 12–15.",
+      "explanation": "Die Enzymrate nähert sich einem Grenzwert. Ein quadratisches Geschwindigkeitsgesetz zeigt keine solche Sättigung. In der Nähe des Plateaus wirkt sich eine weitere Substratzugabe kaum aus. Die Steigung im doppelt reziproken Diagramm erhält man durch Division von Kₘ durch Vmax. Die relativen Raten sind 100/102 und 200/202. Sie unterscheiden sich um rund 0,0097, also um knapp 1 % von Vmax. Bei [S] = Kₘ ist die Hälfte von 8 erreicht, also 4 mmol/(L · min). Der Quotient Kₘ/Vmax ist 2/8 min. Die Konzentrationseinheiten kürzen sich heraus. In v = k[S]² ergeben die Änderungen zusammen den Faktor 2 · (1/2)² = 1/2. Die Rate halbiert sich.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Plotsteigung"
+        "Steigung der reziproken Geraden"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Plotsteigung"
+        "Steigung der reziproken Geraden"
       ],
-      "questionGoal": "Plotsteigung",
+      "questionGoal": "Sättigung, Steigung und Skalierung an Modellwerten prüfen",
       "structuredExplanation": {
-        "coreIdea": "Plotsteigung",
-        "correctReasoning": "Die Zahl aktiver Zentren begrenzt den Umsatz. Die reziproke Gleichung liefert das Verhältnis.",
+        "coreIdea": "Die Enzymrate nähert sich einem Grenzwert. Ein quadratisches Geschwindigkeitsgesetz zeigt keine solche Sättigung.",
+        "correctReasoning": "In der Nähe des Plateaus wirkt sich eine weitere Substratzugabe kaum aus. Die Steigung im doppelt reziproken Diagramm erhält man durch Division von Kₘ durch Vmax.",
         "wrongAnswerExplanations": {
-          "A": "Die Zahl aktiver Zentren begrenzt den Umsatz.",
-          "B": "Einsetzen in v=Vmax[S]/(Km+[S]) ergibt Vmax/2.",
-          "C": "Die reziproke Gleichung liefert das Verhältnis.",
-          "D": "Für v = k[A]^2 vervierfacht Verdopplung von [A] die Geschwindigkeit. Das Konzentrationsverhältnis wird quadriert."
-        }
+          "A": "Die relativen Raten sind 100/102 und 200/202. Sie unterscheiden sich um rund 0,0097, also um knapp 1 % von Vmax.",
+          "B": "Bei [S] = Kₘ ist die Hälfte von 8 erreicht, also 4 mmol/(L · min).",
+          "C": "Der Quotient Kₘ/Vmax ist 2/8 min. Die Konzentrationseinheiten kürzen sich heraus.",
+          "D": "In v = k[S]² ergeben die Änderungen zusammen den Faktor 2 · (1/2)² = 1/2. Die Rate halbiert sich."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
-        "lo4",
-        "lo1"
+        "lo1",
+        "lo4"
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Sättigung, Kompetitive Hemmung, Nullte Ordnung, Enzymmenge.",
+      "stem": "Bei 10, 20 und 40 mmol/L Substrat liegen die Anfangsraten bei 95, 98 und 99 µmol/min. Das Enzym folgt näherungsweise dem einfachen Michaelis-Menten-Modell. Beurteile die folgenden Schlüsse.",
       "options": [
         {
-          "text": "Bei sehr hohem [S] nähert sich ein Michaelis-Menten-Enzym Vmax.",
+          "text": "Die relativ kleinen Ratenänderungen passen zu einer hohen Belegung der aktiven Zentren.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei gleichen Bedingungen ist Vmax proportional zur Menge aktiven Enzyms.",
+          "text": "Bei gleicher Umsatzzahl lässt sich aus dem Verhältnis zweier Grenzraten auf das Verhältnis der Mengen aktiver Zentren schliessen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei einer idealen Reaktion nullter Ordnung ist die Geschwindigkeit im betrachteten Bereich konzentrationsunabhängig.",
+          "text": "Bei konstanter Abbaurate nullter Ordnung nimmt der pro Minute verbrauchte Anteil am jeweiligen Restbestand mit der Zeit zu.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Eine reine kompetitive Hemmung senkt im idealen Modell zwingend Vmax bei unverändertem Km.",
+          "text": "Die Rate von 95 µmol/min bei 10 mmol/L schliesst eine reversible kompetitive Hemmung aus.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Zahl aktiver Zentren begrenzt den Umsatz. B: Km ist im einfachen Modell mengenunabhängig. C: Konstante Rate ist nicht Rate null. D: Reversible Substratkonkurrenz kann apparentes Km erhöhen, während Vmax erhalten bleibt. Hohe Substratmenge kann die Konkurrenz überwinden. Quelle: Originalunterlagen, PDF-S. 5, 13–14, 18.",
+      "explanation": "Bei hoher Substratkonzentration begrenzt die verfügbare katalytische Kapazität die Rate. Die geringe Zunahme spricht für einen Bereich nahe der Sättigung. Ein geringerer Anteil aktiver Enzymmoleküle würde die Grenzrate senken. Steigt der Umsatz bei Vervierfachung des Substratangebots nur wenig, liegt die Messreihe nahe am Plateau der Hyperbel. Für die Menge umgesetzten Substrats pro Zeit gilt bei Sättigung Vmax = kcat · n, wobei n die Stoffmenge der aktiven Zentren ist. Im Verhältnis kürzt sich die gleiche Umsatzzahl heraus. Eine konstante Abnahmerate bedeutet gleichen absoluten Verlust pro Zeitintervall. Der relative Verlust kann dabei zunehmen. Ein kompetitiver Hemmer verschiebt die Halbsättigung zu höheren Substratkonzentrationen. Auch mit Hemmer kann die Rate bei 10 mmol/L schon nahe an der Grenzrate liegen. Es fehlt der Vergleich ohne Hemmer.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Sättigung"
+        "Enzymsättigung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sättigung"
+        "Enzymsättigung"
       ],
-      "questionGoal": "Sättigung",
+      "questionGoal": "Eine konstante Rate von einer unveränderlichen Enzymkapazität abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Sättigung",
-        "correctReasoning": "Die Zahl aktiver Zentren begrenzt den Umsatz. Km ist im einfachen Modell mengenunabhängig. Konstante Rate ist nicht Rate null.",
+        "coreIdea": "Bei hoher Substratkonzentration begrenzt die verfügbare katalytische Kapazität die Rate.",
+        "correctReasoning": "Die geringe Zunahme spricht für einen Bereich nahe der Sättigung. Ein geringerer Anteil aktiver Enzymmoleküle würde die Grenzrate senken.",
         "wrongAnswerExplanations": {
-          "A": "Die Zahl aktiver Zentren begrenzt den Umsatz.",
-          "B": "Km ist im einfachen Modell mengenunabhängig.",
-          "C": "Konstante Rate ist nicht Rate null.",
-          "D": "Reversible Substratkonkurrenz kann apparentes Km erhöhen, während Vmax erhalten bleibt. Hohe Substratmenge kann die Konkurrenz überwinden."
-        }
+          "A": "Steigt der Umsatz bei Vervierfachung des Substratangebots nur wenig, liegt die Messreihe nahe am Plateau der Hyperbel.",
+          "B": "Für die Menge umgesetzten Substrats pro Zeit gilt bei Sättigung Vmax = kcat · n, wobei n die Stoffmenge der aktiven Zentren ist. Im Verhältnis kürzt sich die gleiche Umsatzzahl heraus.",
+          "C": "Eine konstante Abnahmerate bedeutet gleichen absoluten Verlust pro Zeitintervall. Der relative Verlust kann dabei zunehmen.",
+          "D": "Ein kompetitiver Hemmer verschiebt die Halbsättigung zu höheren Substratkonzentrationen. Auch mit Hemmer kann die Rate bei 10 mmol/L schon nahe an der Grenzrate liegen. Es fehlt der Vergleich ohne Hemmer."
+        },
+        "references": [
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4",
@@ -956,61 +1102,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Kompetitive Hemmung, Alkoholabbau, Geschwindigkeitskonstante, Umsatzzahl.",
+      "stem": "Nach Abschluss der Aufnahme fällt die Ethanolkonzentration in einem Modell in gleich langen Intervallen von 12 auf 10, 8 und 6 mmol/L. Verteilung und Enzymangebot bleiben konstant. Was lässt sich dazu sagen?",
       "options": [
         {
-          "text": "k besitzt für jede Reaktionsordnung zwingend dieselbe Einheit s−1.",
+          "text": "Der Betrag der Steigung der Konzentrationskurve hat bei Zeitangabe in Stunden die Einheit h⁻¹.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sättigung der beteiligten Enzyme kann in einem Konzentrationsbereich näherungsweise konstante Eliminationsraten erklären.",
+          "text": "Eine annähernde Sättigung des abbauenden Enzyms erklärt gleich grosse Konzentrationsabnahmen je Zeitintervall.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Eine reine kompetitive Hemmung senkt im idealen Modell zwingend Vmax bei unverändertem Km.",
+          "text": "Eine Verdopplung des scheinbaren Kₘ durch einen kompetitiven Hemmstoff halbiert den Umsatz, wenn [S] dem ursprünglichen Kₘ entspricht.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "kcat hat definitionsgemäss die Einheit einer Substratkonzentration.",
+          "text": "Eine Umsatzzahl von 200 min⁻¹ bezeichnet einen Substratvorrat von 200 mmol pro Liter.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Einheit von k hängt vom jeweiligen Geschwindigkeitsgesetz ab. Die Dimension muss zur Rate passen. B: Die beobachtete Ordnung hängt vom Bereich ab. C: Reversible Substratkonkurrenz kann apparentes Km erhöhen, während Vmax erhalten bleibt. Hohe Substratmenge kann die Konkurrenz überwinden. D: kcat beschreibt den maximalen Umsatz pro aktivem Zentrum pro Zeit im betrachteten Modell. Es ist eine Frequenzgrösse. Quelle: Originalunterlagen, PDF-S. 8, 13, 16–18.",
+      "explanation": "Gleiche Differenzen in gleichen Zeiten sind mit einem annähernd gesättigten Abbausystem vereinbar. Im beobachteten Abschnitt kann man den Verlust näherungsweise als konstante Stoffmenge pro Volumen und Zeit beschreiben. Die Steigung ist eine Konzentrationsänderung pro Zeit und hat hier die Einheit mmol/(L · h). Bei Substratkonzentrationen deutlich über Kₘ wirkt eine Abnahme des Angebots nur schwach auf die Rate. Der Umsatz fällt von der Hälfte auf ein Drittel der Grenzrate. Bezogen auf den alten Umsatz bleiben zwei Drittel übrig. Die Umsatzzahl bezieht sich bei Sättigung auf die Zahl umgesetzter Substratmoleküle je aktivem Zentrum und Zeit. Sie ist keine Konzentration.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Kompetitive Hemmung"
+        "Sättigung beim Ethanolabbau"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kompetitive Hemmung"
+        "Sättigung beim Ethanolabbau"
       ],
-      "questionGoal": "Kompetitive Hemmung",
+      "questionGoal": "Aus einem linearen Konzentrationsabfall auf die lokale Abbaukinetik schliessen",
       "structuredExplanation": {
-        "coreIdea": "Kompetitive Hemmung",
-        "correctReasoning": "Die beobachtete Ordnung hängt vom Bereich ab.",
+        "coreIdea": "Gleiche Differenzen in gleichen Zeiten sind mit einem annähernd gesättigten Abbausystem vereinbar.",
+        "correctReasoning": "Im beobachteten Abschnitt kann man den Verlust näherungsweise als konstante Stoffmenge pro Volumen und Zeit beschreiben.",
         "wrongAnswerExplanations": {
-          "A": "Die Einheit von k hängt vom jeweiligen Geschwindigkeitsgesetz ab. Die Dimension muss zur Rate passen.",
-          "B": "Die beobachtete Ordnung hängt vom Bereich ab.",
-          "C": "Reversible Substratkonkurrenz kann apparentes Km erhöhen, während Vmax erhalten bleibt. Hohe Substratmenge kann die Konkurrenz überwinden.",
-          "D": "kcat beschreibt den maximalen Umsatz pro aktivem Zentrum pro Zeit im betrachteten Modell. Es ist eine Frequenzgrösse."
-        }
+          "A": "Die Steigung ist eine Konzentrationsänderung pro Zeit und hat hier die Einheit mmol/(L · h).",
+          "B": "Bei Substratkonzentrationen deutlich über Kₘ wirkt eine Abnahme des Angebots nur schwach auf die Rate.",
+          "C": "Der Umsatz fällt von der Hälfte auf ein Drittel der Grenzrate. Bezogen auf den alten Umsatz bleiben zwei Drittel übrig.",
+          "D": "Die Umsatzzahl bezieht sich bei Sättigung auf die Zahl umgesetzter Substratmoleküle je aktivem Zentrum und Zeit. Sie ist keine Konzentration."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          },
+          {
+            "title": "Biomedicines · Enzyme des Alkoholabbaus, 2020",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148483/"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4",
@@ -1019,61 +1179,79 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Alkoholabbau, Methanolkonkurrenz, Aktivierungsenergie, Km und Affinität.",
+      "stem": "Im Modell entsteht aus Ethanol über Alkoholdehydrogenase (ADH) Acetaldehyd. Aldehyddehydrogenase (ALDH) setzt ihn zu Acetat um. Beide Schritte laufen anfangs vorwärts. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Sättigung der beteiligten Enzyme kann in einem Konzentrationsbereich näherungsweise konstante Eliminationsraten erklären.",
+          "text": "Bei gesättigter ADH und langsamerem Verbrauch als Bildung nimmt die Acetaldehydkonzentration zu.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Km ist nicht bei jedem Mechanismus mit der Substratdissoziationskonstante identisch.",
+          "text": "Bei halbierter Umsatzzahl der ALDH bleibt Vmax erhalten, wenn sich die Konzentration aktiver Zentren verdoppelt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein Katalysator verändert zwingend die Gleichgewichtskonstante derselben Reaktion.",
+          "text": "Eine grössere Menge ALDH erhöht bei konstanter Temperatur die Gleichgewichtskonstante der zweiten Reaktion.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ethanol verlangsamt die Methanolumsetzung durch stöchiometrische Säure-Base-Neutralisation des Methanols.",
+          "text": "Methanol verzögert die Ethanoloxidation im Konkurrenzmodell, indem es die ADH irreversibel inaktiviert.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die beobachtete Ordnung hängt vom Bereich ab. B: Km kann mehrere Geschwindigkeitskonstanten enthalten. C: Ein Katalysator ermöglicht einen Reaktionsweg mit kleinerer Aktivierungsbarriere. Er beeinflusst den zeitlichen Ablauf. D: Der behandelte Mechanismus ist Konkurrenz um Alkoholdehydrogenase, keine Säure-Base-Neutralisation. Quelle: Originalunterlagen, PDF-S. 10–14, 16–17, 19.",
+      "explanation": "Die Konzentration eines Zwischenprodukts hängt von seiner Bildungs- und seiner Verbrauchsrate ab. Ein langsamerer zweiter Schritt lässt Acetaldehyd ansteigen. Die maximal erreichbare Rate hängt von der Zahl der aktiven Zentren und ihrer Umsatzzahl ab. Die ADH liefert mehr Acetaldehyd nach, als die ALDH in derselben Zeit entfernt. Die Differenz bleibt im Zwischenpool. Das Produkt aus Umsatzzahl und Konzentration aktiver Zentren bestimmt die maximale Umsatzrate pro Volumen. Die beiden Änderungen gleichen sich aus. Mehr Enzym beschleunigt die Einstellung des Gleichgewichts. Die Gleichgewichtskonstante der Reaktion ändert sich dadurch nicht. Beide Alkohole sind alternative Substrate der ADH. Die Belegung eines aktiven Zentrums kann vorübergehend die Umsetzung des anderen Substrats verzögern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Alkoholabbau"
+        "Folgereaktion beim Alkoholabbau"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Alkoholabbau"
+        "Folgereaktion beim Alkoholabbau"
       ],
-      "questionGoal": "Alkoholabbau",
+      "questionGoal": "Die Anreicherung eines Zwischenprodukts und die Wirkung zweier konkurrierender Substrate erklären",
       "structuredExplanation": {
-        "coreIdea": "Alkoholabbau",
-        "correctReasoning": "Die beobachtete Ordnung hängt vom Bereich ab. Km kann mehrere Geschwindigkeitskonstanten enthalten.",
+        "coreIdea": "Die Konzentration eines Zwischenprodukts hängt von seiner Bildungs- und seiner Verbrauchsrate ab.",
+        "correctReasoning": "Ein langsamerer zweiter Schritt lässt Acetaldehyd ansteigen. Die maximal erreichbare Rate hängt von der Zahl der aktiven Zentren und ihrer Umsatzzahl ab.",
         "wrongAnswerExplanations": {
-          "A": "Die beobachtete Ordnung hängt vom Bereich ab.",
-          "B": "Km kann mehrere Geschwindigkeitskonstanten enthalten.",
-          "C": "Ein Katalysator ermöglicht einen Reaktionsweg mit kleinerer Aktivierungsbarriere. Er beeinflusst den zeitlichen Ablauf.",
-          "D": "Der behandelte Mechanismus ist Konkurrenz um Alkoholdehydrogenase, keine Säure-Base-Neutralisation."
-        }
+          "A": "Die ADH liefert mehr Acetaldehyd nach, als die ALDH in derselben Zeit entfernt. Die Differenz bleibt im Zwischenpool.",
+          "B": "Das Produkt aus Umsatzzahl und Konzentration aktiver Zentren bestimmt die maximale Umsatzrate pro Volumen. Die beiden Änderungen gleichen sich aus.",
+          "C": "Mehr Enzym beschleunigt die Einstellung des Gleichgewichts. Die Gleichgewichtskonstante der Reaktion ändert sich dadurch nicht.",
+          "D": "Beide Alkohole sind alternative Substrate der ADH. Die Belegung eines aktiven Zentrums kann vorübergehend die Umsetzung des anderen Substrats verzögern."
+        },
+        "references": [
+          {
+            "title": "Biomedicines · Enzyme des Alkoholabbaus, 2020",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7148483/"
+          },
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.7 · Katalyse",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+          },
+          {
+            "title": "StatPearls · Methanol Toxicity, Stoffwechsel",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482121/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4",
@@ -1082,30 +1260,30 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Methanolkonkurrenz, Numerische Rate, Gleichgewicht, Lineweaver-Burk.",
+      "stem": "In einem vereinfachten Modell verdreifacht ein festes Ethanolangebot das scheinbare Kₘ für Methanol an der ADH. Vmax für Methanol bleibt bei 80 µmol/min. Die Methanolkonzentration beträgt das Dreifache des ursprünglichen Kₘ. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Im Lineweaver-Burk-Plot von 1/v gegen 1/[S] beträgt der y-Achsenabschnitt −1/Km.",
+          "text": "Im Diagramm 1/v gegen 1/[Methanol] verdreifacht sich der Abschnitt auf der vertikalen Achse.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ethanol kann mit Methanol um Alkoholdehydrogenase konkurrieren und dessen toxische Umsetzung verzögern.",
+          "text": "Bei diesem Methanolangebot entsteht pro Minute weniger Formaldehyd als ohne Ethanol.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein Enzym macht jede endergone Reaktion ohne Kopplung exergon.",
+          "text": "Die Katalyse durch ADH macht eine energetisch ungünstige Gesamtreaktion durch Senkung der Barriere energetisch günstig.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bei Vmax = 100 und [S] = 3Km beträgt v im einfachen Modell 75 in denselben Rateneinheiten.",
+          "text": "Bei einer Verdopplung der genannten Methanolkonzentration würde die Rate auf rund 53,3 µmol/min steigen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Der y-Achsenabschnitt ist 1/Vmax; −1/Km ist der x-Achsenabschnitt. B: Es ist eine Konkurrenz am Enzymsystem. C: Ein Katalysator beschleunigt die Einstellung des Gleichgewichts, ohne dessen Lage thermodynamisch zu verschieben. Kinetik ersetzt keine Energiequelle. D: 3/(1+3) ergibt drei Viertel. Quelle: Originalunterlagen, PDF-S. 11, 13–15, 19.",
+      "explanation": "Bei einer Konkurrenz ist für die aktuelle Sättigung das scheinbare Kₘ entscheidend. Das Methanolangebot liegt jetzt genau beim scheinbaren Kₘ. Die Konkurrenz verzögert daher die Bildung der Oxidationsprodukte bei diesem Angebot. Der vertikale Abschnitt ist 1/Vmax und bleibt gleich. Die Steigung verdreifacht sich. Ohne Konkurrenz werden bei dreifachem Kₘ drei Viertel der Grenzrate erreicht. Die konkurrierende Belegung der ADH vermindert den Methanolumsatz. Die Barriere bestimmt den zeitlichen Ablauf. Die freie Reaktionsenergie ergibt sich aus den Zuständen und den vorliegenden Konzentrationen. Nach Verdopplung beträgt das Angebot 2 Kₘ,app. Die Rate beträgt 80 × 2/3 µmol/min, also rund 53,3 µmol/min.",
       "trap": "",
       "tags": [
         "J1",
@@ -1115,21 +1293,39 @@
         "Methanolkonkurrenz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "Methanolkonkurrenz"
       ],
-      "questionGoal": "Methanolkonkurrenz",
+      "questionGoal": "Konkurrenz auf Rate, reziproke Gerade und Stofffluss übertragen",
       "structuredExplanation": {
-        "coreIdea": "Methanolkonkurrenz",
-        "correctReasoning": "Es ist eine Konkurrenz am Enzymsystem. 3/(1+3) ergibt drei Viertel.",
+        "coreIdea": "Bei einer Konkurrenz ist für die aktuelle Sättigung das scheinbare Kₘ entscheidend.",
+        "correctReasoning": "Das Methanolangebot liegt jetzt genau beim scheinbaren Kₘ. Die Konkurrenz verzögert daher die Bildung der Oxidationsprodukte bei diesem Angebot.",
         "wrongAnswerExplanations": {
-          "A": "Der y-Achsenabschnitt ist 1/Vmax; −1/Km ist der x-Achsenabschnitt.",
-          "B": "Es ist eine Konkurrenz am Enzymsystem.",
-          "C": "Ein Katalysator beschleunigt die Einstellung des Gleichgewichts, ohne dessen Lage thermodynamisch zu verschieben. Kinetik ersetzt keine Energiequelle.",
-          "D": "3/(1+3) ergibt drei Viertel."
-        }
+          "A": "Der vertikale Abschnitt ist 1/Vmax und bleibt gleich. Die Steigung verdreifacht sich.",
+          "B": "Ohne Konkurrenz werden bei dreifachem Kₘ drei Viertel der Grenzrate erreicht. Die konkurrierende Belegung der ADH vermindert den Methanolumsatz.",
+          "C": "Die Barriere bestimmt den zeitlichen Ablauf. Die freie Reaktionsenergie ergibt sich aus den Zuständen und den vorliegenden Konzentrationen.",
+          "D": "Nach Verdopplung beträgt das Angebot 2 Kₘ,app. Die Rate beträgt 80 × 2/3 µmol/min, also rund 53,3 µmol/min."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Methanol Toxicity, Stoffwechsel",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482121/"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.7 · Katalyse",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-7-catalysis"
+          }
+        ]
       }
     },
     {
@@ -1144,61 +1340,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Numerische Rate, Halbwertszeit, Michaelis-Menten, Geschwindigkeit.",
+      "stem": "Ein Enzym setzt X im Verhältnis 1 zu 1 zu Y um. Es gilt v = Vmax[X]/(Kₘ + [X]) mit Vmax = 12 mmol/(L · min) und Kₘ = 3 mmol/L. Das Volumen bleibt konstant. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Für v = Vmax[S]/(Km+[S]) gilt bei [S] = Km die halbe Grenzgeschwindigkeit.",
+          "text": "Bei 1 mmol/L X beträgt die anfängliche Produktbildung ein Viertel der Grenzrate.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei A→B ist die Abnahmerate von A mit negativem Vorzeichen als positive Reaktionsgeschwindigkeit definierbar.",
+          "text": "Eine anfängliche Steigung von −4 mmol/(L · min) in der X-Kurve entspricht einer Bildungsrate von +4 mmol/(L · min) für Y.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei Vmax = 100 und [S] = 3Km beträgt v im einfachen Modell 75 in denselben Rateneinheiten.",
+          "text": "Für 90 % der Grenzrate sind 27 mmol/L X nötig.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Halbwertszeit einer idealen Reaktion erster Ordnung verdoppelt sich zwingend mit jeder Startkonzentration.",
+          "text": "Im Grenzbereich [X] weit unter Kₘ verdoppelt eine doppelte Startkonzentration näherungsweise die Halbwertszeit.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Einsetzen ergibt den Faktor ein halb. B: v = −dc(A)/dt bei passender Stöchiometrie. C: 3/(1+3) ergibt drei Viertel. D: Bei idealer erster Ordnung ist die Halbwertszeit bei gleichem k konzentrationsunabhängig. t1/2 = ln2/k. Quelle: Originalunterlagen, PDF-S. 4, 6, 12–14.",
+      "explanation": "Bei einem Umsatz im Verhältnis 1 zu 1 stimmen die Beträge der Konzentrationsänderungen von Edukt und Produkt überein. Die Abnahme von X liefert die positive Umsatzrate. Im Sättigungsmodell hängt ihr Anteil an Vmax vom Verhältnis von [X] zu Kₘ ab. Das Verhältnis [X]/(Kₘ + [X]) beträgt 1/(3 + 1) = 1/4. Es entstehen anfangs 3 mmol/(L · min). Für jedes verbrauchte X entsteht ein Y. Deshalb wechseln die Vorzeichen, die Beträge bleiben gleich. Aus 0,9 = [X]/(3 mmol/L + [X]) folgt [X] = 9 × 3 mmol/L. Für [X] weit unter Kₘ gilt näherungsweise v = (Vmax/Kₘ)[X]. In diesem Bereich erster Ordnung bleibt die Halbwertszeit annähernd gleich.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Numerische Rate"
+        "Anfangsrate und Stoffbilanz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Numerische Rate"
+        "Anfangsrate und Stoffbilanz"
       ],
-      "questionGoal": "Numerische Rate",
+      "questionGoal": "Anfangssteigung, Sättigungsgrad und Halbwertszeit aus Modellvorgaben beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Numerische Rate",
-        "correctReasoning": "Einsetzen ergibt den Faktor ein halb. v = −dc(A)/dt bei passender Stöchiometrie. 3/(1+3) ergibt drei Viertel.",
+        "coreIdea": "Bei einem Umsatz im Verhältnis 1 zu 1 stimmen die Beträge der Konzentrationsänderungen von Edukt und Produkt überein.",
+        "correctReasoning": "Die Abnahme von X liefert die positive Umsatzrate. Im Sättigungsmodell hängt ihr Anteil an Vmax vom Verhältnis von [X] zu Kₘ ab.",
         "wrongAnswerExplanations": {
-          "A": "Einsetzen ergibt den Faktor ein halb.",
-          "B": "v = −dc(A)/dt bei passender Stöchiometrie.",
-          "C": "3/(1+3) ergibt drei Viertel.",
-          "D": "Bei idealer erster Ordnung ist die Halbwertszeit bei gleichem k konzentrationsunabhängig. t1/2 = ln2/k."
-        }
+          "A": "Das Verhältnis [X]/(Kₘ + [X]) beträgt 1/(3 + 1) = 1/4. Es entstehen anfangs 3 mmol/(L · min).",
+          "B": "Für jedes verbrauchte X entsteht ein Y. Deshalb wechseln die Vorzeichen, die Beträge bleiben gleich.",
+          "C": "Aus 0,9 = [X]/(3 mmol/L + [X]) folgt [X] = 9 × 3 mmol/L.",
+          "D": "Für [X] weit unter Kₘ gilt näherungsweise v = (Vmax/Kₘ)[X]. In diesem Bereich erster Ordnung bleibt die Halbwertszeit annähernd gleich."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.4 · Reaktionsverläufe und Halbwertszeiten",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1206,61 +1416,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Halbwertszeit, Grenzen des Modells, Enzymmenge, Erste Ordnung.",
+      "stem": "Ein Abbau folgt dem einfachen Michaelis-Menten-Modell. Zwei Versuchsreihen beginnen weit oberhalb bzw. weit unterhalb von Kₘ. In jeder Reihe bleibt die Konzentration bis zur ersten Halbierung im jeweiligen Grenzbereich. Was folgt daraus?",
       "options": [
         {
-          "text": "Verdoppeln der Enzymmenge muss Km im selben Mass verdoppeln.",
+          "text": "Weit oberhalb von Kₘ lässt eine Verdopplung der aktiven Enzymmenge die Abbauzeit bei gleichem Startwert unverändert.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Kooperative sigmoide Kinetik darf nicht pauschal als einfache Michaelis-Menten-Hyperbel behandelt werden.",
+          "text": "Ein ausgeprägt sigmoidaler Verlauf der Anfangsrate gegen die linear aufgetragene Substratkonzentration spricht gegen das einfache Modell.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei v = k[A] bleibt v bei jeder Verdopplung von [A] unverändert.",
+          "text": "Weit unter Kₘ nimmt die Rate während der ersten Halbierung der Substratkonzentration kaum ab.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Halbwertszeit einer idealen Reaktion erster Ordnung verdoppelt sich zwingend mit jeder Startkonzentration.",
+          "text": "Weit über Kₘ benötigt man für die erste Halbierung ungefähr dieselbe Zeit, wenn man die Startkonzentration verdoppelt.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Bei gleichen Bedingungen ist Vmax proportional zur Menge aktiven Enzyms. Km ist im einfachen Modell mengenunabhängig. B: Der zugrunde liegende Mechanismus muss passen. C: Für v = k[A] verdoppelt Verdopplung von [A] die Anfangsgeschwindigkeit. Der Zusammenhang ist linear. D: Bei idealer erster Ordnung ist die Halbwertszeit bei gleichem k konzentrationsunabhängig. t1/2 = ln2/k. Quelle: Originalunterlagen, PDF-S. 6, 12–14.",
+      "explanation": "Bei hoher Sättigung bleibt der absolute Umsatz näherungsweise konstant, bei niedriger Sättigung der pro Zeit umgesetzte Anteil. Eine S-förmige Kurve mit zunächst zunehmender Steigung wäre ein Grund, das vorausgesetzte Modell zu überprüfen. Bei gleichem Volumen verdoppelt sich Vmax. Damit wird für dieselbe Menge ungefähr die halbe Zeit benötigt. Die einfache Hyperbel flacht von Anfang an ab. Eine anfängliche Zunahme der Steigung kann auf kooperatives Verhalten hinweisen. In diesem Bereich ist die Rate annähernd proportional zur Konzentration. Sie fällt auf etwa die Hälfte des Anfangswerts. Bei annähernd konstantem absolutem Umsatz muss bei doppeltem Anfangswert die doppelte Menge umgesetzt werden. Das dauert etwa doppelt so lange.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Halbwertszeit"
+        "Halbwertszeiten bei Sättigung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Halbwertszeit"
+        "Halbwertszeiten bei Sättigung"
       ],
-      "questionGoal": "Halbwertszeit",
+      "questionGoal": "Die Grenzen einer konstanten Halbwertszeit bei einer Enzymreaktion erkennen",
       "structuredExplanation": {
-        "coreIdea": "Halbwertszeit",
-        "correctReasoning": "Der zugrunde liegende Mechanismus muss passen.",
+        "coreIdea": "Bei hoher Sättigung bleibt der absolute Umsatz näherungsweise konstant, bei niedriger Sättigung der pro Zeit umgesetzte Anteil.",
+        "correctReasoning": "Eine S-förmige Kurve mit zunächst zunehmender Steigung wäre ein Grund, das vorausgesetzte Modell zu überprüfen.",
         "wrongAnswerExplanations": {
-          "A": "Bei gleichen Bedingungen ist Vmax proportional zur Menge aktiven Enzyms. Km ist im einfachen Modell mengenunabhängig.",
-          "B": "Der zugrunde liegende Mechanismus muss passen.",
-          "C": "Für v = k[A] verdoppelt Verdopplung von [A] die Anfangsgeschwindigkeit. Der Zusammenhang ist linear.",
-          "D": "Bei idealer erster Ordnung ist die Halbwertszeit bei gleichem k konzentrationsunabhängig. t1/2 = ln2/k."
-        }
+          "A": "Bei gleichem Volumen verdoppelt sich Vmax. Damit wird für dieselbe Menge ungefähr die halbe Zeit benötigt.",
+          "B": "Die einfache Hyperbel flacht von Anfang an ab. Eine anfängliche Zunahme der Steigung kann auf kooperatives Verhalten hinweisen.",
+          "C": "In diesem Bereich ist die Rate annähernd proportional zur Konzentration. Sie fällt auf etwa die Hälfte des Anfangswerts.",
+          "D": "Bei annähernd konstantem absolutem Umsatz muss bei doppeltem Anfangswert die doppelte Menge umgesetzt werden. Das dauert etwa doppelt so lange."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.4 · Reaktionsverläufe und Halbwertszeiten",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-4-integrated-rate-laws"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc14_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1268,54 +1492,68 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC14",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Grenzen des Modells, Geschwindigkeit, Umsatzzahl, Zweite Ordnung.",
+      "stem": "Für ein Enzym mit 2 µmol/L aktiven Zentren wird Vmax = 12 µmol/(L · s) angegeben. In einer zweiten Messung ist nach einer Minute schon die Hälfte des Substrats verbraucht. Beurteile die Auswertung und den Vergleich mit einer nichtenzymatischen Reaktion.",
       "options": [
         {
-          "text": "kcat hat definitionsgemäss die Einheit einer Substratkonzentration.",
+          "text": "Die Umsatzzahl des Enzyms beträgt 24 s⁻¹.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Für v = k[A]^2 vervierfacht Verdopplung von [A] die Geschwindigkeit.",
+          "text": "Für einen Vergleichsprozess mit v = k[X]² sinkt die Rate bei einer Abnahme von 3 auf 1 mmol/L auf ein Neuntel.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Kooperative sigmoide Kinetik darf nicht pauschal als einfache Michaelis-Menten-Hyperbel behandelt werden.",
+          "text": "Nimmt der Umsatz pro Zeit in der ersten Minute stetig ab, liegt der Minutenmittelwert unter der Anfangsrate.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Eine positive Umsatzrate erfordert zwingend eine Zunahme der Eduktkonzentration.",
+          "text": "Für X → Y ergibt eine positive Produktbildungsrate bei konstantem Volumen eine positive Steigung der X-Kurve.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: kcat beschreibt den maximalen Umsatz pro aktivem Zentrum pro Zeit im betrachteten Modell. Es ist eine Frequenzgrösse. B: Das Konzentrationsverhältnis wird quadriert. C: Der zugrunde liegende Mechanismus muss passen. D: Bei A→B ist die Abnahmerate von A mit negativem Vorzeichen als positive Reaktionsgeschwindigkeit definierbar. v = −dc(A)/dt bei passender Stöchiometrie. Quelle: Originalunterlagen, PDF-S. 4, 7, 12–14.",
+      "explanation": "Für kcat zählt die Rate bei Sättigung pro aktivem Zentrum. Anfangsraten setzen eine Betrachtung nahe dem Reaktionsbeginn voraus. Ausgeprägter Substratverbrauch kann die mittlere Rate gegenüber der Anfangsrate verändern. Die Konzentrationsordnung ist getrennt aus der Abhängigkeit der Rate zu bestimmen. Die Grenzrate wird durch die Konzentration aktiver Zentren geteilt. 12/2 ergibt 6 s⁻¹. Die Konzentration fällt auf ein Drittel. Der quadratische Zusammenhang liefert (1/3)² = 1/9. Sinkt [S] während der Messung, kann auch der Sättigungsgrad sinken. Dann ist der mittlere Umsatz kleiner als die anfängliche Rate. X wird verbraucht. Im Verhältnis 1 zu 1 gilt d[X]/dt = −d[Y]/dt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC14",
-        "Grenzen des Modells"
+        "Grenzen der Geschwindigkeitsmessung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Grenzen des Modells"
+        "Grenzen der Geschwindigkeitsmessung"
       ],
-      "questionGoal": "Grenzen des Modells",
+      "questionGoal": "Eine Messreihe auf Dimensionen, Konzentrationsabhängigkeit und Gültigkeit prüfen",
       "structuredExplanation": {
-        "coreIdea": "Grenzen des Modells",
-        "correctReasoning": "Das Konzentrationsverhältnis wird quadriert. Der zugrunde liegende Mechanismus muss passen.",
+        "coreIdea": "Für kcat zählt die Rate bei Sättigung pro aktivem Zentrum. Anfangsraten setzen eine Betrachtung nahe dem Reaktionsbeginn voraus.",
+        "correctReasoning": "Ausgeprägter Substratverbrauch kann die mittlere Rate gegenüber der Anfangsrate verändern. Die Konzentrationsordnung ist getrennt aus der Abhängigkeit der Rate zu bestimmen.",
         "wrongAnswerExplanations": {
-          "A": "kcat beschreibt den maximalen Umsatz pro aktivem Zentrum pro Zeit im betrachteten Modell. Es ist eine Frequenzgrösse.",
-          "B": "Das Konzentrationsverhältnis wird quadriert.",
-          "C": "Der zugrunde liegende Mechanismus muss passen.",
-          "D": "Bei A→B ist die Abnahmerate von A mit negativem Vorzeichen als positive Reaktionsgeschwindigkeit definierbar. v = −dc(A)/dt bei passender Stöchiometrie."
-        }
+          "A": "Die Grenzrate wird durch die Konzentration aktiver Zentren geteilt. 12/2 ergibt 6 s⁻¹.",
+          "B": "Die Konzentration fällt auf ein Drittel. Der quadratische Zusammenhang liefert (1/3)² = 1/9.",
+          "C": "Sinkt [S] während der Messung, kann auch der Sättigungsgrad sinken. Dann ist der mittlere Umsatz kleiner als die anfängliche Rate.",
+          "D": "X wird verbraucht. Im Verhältnis 1 zu 1 gilt d[X]/dt = −d[Y]/dt."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Michaelis-Menten-Kinetik",
+            "url": "https://goldbook.iupac.org/terms/view/M03892"
+          },
+          {
+            "title": "Robinson · Enzymkinetik und Hemmung, Essays in Biochemistry 2015",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4692135/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 12.3 · Geschwindigkeitsgesetze",
+            "url": "https://openstax.org/books/chemistry-2e/pages/12-3-rate-laws"
+          }
+        ]
       }
     }
   ]

@@ -5,19 +5,19 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB29_Nucleotide2025WK. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Grafische Wege visuell nachgeprüft. Quelle sagt «Transphosphatidylierungen» statt Phosphoryltransfer und nennt «Orotat-Dehydrogenase» statt Dihydroorotat-Dehydrogenase; Fehler nicht übernommen. Salvage/De novo nicht als exklusiv ruhend/proliferierend dargestellt. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB29 · Nucleotidstoffwechsel. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
-      "text": "Bausteine und vielfältige Funktionen der Nucleotide erklären."
+      "text": "Bausteine und unterschiedliche Funktionen von Nukleotiden erklären."
     },
     {
       "id": "lo2",
-      "text": "Salvage und De-novo-Synthese sowie Purin-/Pyrimidinaufbau unterscheiden."
+      "text": "Wiederverwertung und De-novo-Synthese vergleichen und die Schritte des Purin- und Pyrimidinaufbaus unterscheiden."
     },
     {
       "id": "lo3",
-      "text": "Bildung von Desoxyribonucleotiden und dTMP mit Cofaktoren verknüpfen."
+      "text": "Die Bildung von Desoxyribonukleotiden und dTMP aus der Funktion der beteiligten Cofaktoren ableiten."
     },
     {
       "id": "lo4",
@@ -40,59 +40,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Kombination bildet ein Nucleotid?",
+      "stem": "Ein Enzym entfernt die einzige Phosphatgruppe von AMP. Die Bindung zwischen Adenin und Ribose bleibt intakt. Welches Molekül entsteht neben freiem Phosphat?",
       "options": [
         {
-          "text": "Base und Pentose ohne Phosphat.",
+          "text": "Adenin als freie Purinbase",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Base, Pentose und mindestens eine Phosphatgruppe.",
+          "text": "Adenosin als Nukleosid",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Base und Phosphat ohne Pentose.",
+          "text": "Desoxyadenosin als Nukleosid",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Pentose und Phosphat ohne Base.",
+          "text": "Ribose-5-phosphat als Zuckerphosphat",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Zwei Basen ohne Zucker-Phosphat-Rest.",
+          "text": "Zyklisches AMP als Botenstoff",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist ein Nucleosid. B: Ein Nucleosid enthält dagegen Base und Zucker ohne Phosphat. C: Ein Nucleotid benötigt zusätzlich Zucker. D: Der charakteristische Basenanteil fehlt. E: Ein Nucleotid enthält ein solches Rückgratsegment. Quelle: Originalunterlagen, PDF-S. 2.",
+      "explanation": "Eine Base mit gebundenem Zucker bildet ein Nukleosid. Mit einer oder mehreren Phosphatgruppen liegt ein Nukleotid vor. Das Monophosphat verliert seine einzige Phosphatgruppe. Die verbleibende Einheit aus Adenin und Ribose ist Adenosin.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Nucleotidaufbau"
+        "Nukleosid und Nukleotid"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Nucleotidaufbau"
+        "Nukleosid und Nukleotid"
       ],
-      "questionGoal": "Nucleotidaufbau",
+      "questionGoal": "Aus einer einzelnen Phosphatabspaltung auf die Struktur des Produkts schliessen",
       "structuredExplanation": {
-        "coreIdea": "Nucleotidaufbau",
-        "correctReasoning": "Ein Nucleosid enthält dagegen Base und Zucker ohne Phosphat.",
+        "coreIdea": "Eine Base mit gebundenem Zucker bildet ein Nukleosid. Mit einer oder mehreren Phosphatgruppen liegt ein Nukleotid vor.",
+        "correctReasoning": "Das Monophosphat verliert seine einzige Phosphatgruppe. Die verbleibende Einheit aus Adenin und Ribose ist Adenosin.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist ein Nucleosid.",
-          "C": "Ein Nucleotid benötigt zusätzlich Zucker.",
-          "D": "Der charakteristische Basenanteil fehlt.",
-          "E": "Ein Nucleotid enthält ein solches Rückgratsegment."
-        }
+          "A": "Dazu müsste zusätzlich die Bindung der Base an den Zucker gespalten werden. Sie bleibt im beschriebenen Fall erhalten.",
+          "C": "Die Phosphatabspaltung lässt die Ribose unverändert. Desoxyadenosin enthält am 2′-Kohlenstoff ein Wasserstoffatom anstelle der Hydroxygruppe.",
+          "D": "Dieses Produkt enthält noch das Phosphat, aber keine Base. Der Fall beschreibt die umgekehrte Aufteilung der beiden Bindungen.",
+          "E": "Im zyklischen AMP bleibt ein Phosphat erhalten und ist an zwei Stellen mit der Ribose verestert. Hier wird es abgespalten."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Nucleotide",
+            "url": "https://www.genome.gov/genetics-glossary/Nucleotide?id=143"
+          },
+          {
+            "title": "Cooper · The Cell · The Biosynthesis of Cell Constituents",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9956/"
+          }
+        ]
       }
     },
     {
@@ -106,125 +116,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welches Molekül dient als aktivierter Zuckerträger?",
+      "stem": "Bei der Verlängerung einer Glykogenkette kommt ein Glucoserest hinzu. Gleichzeitig wird UDP frei. Welche Verbindung hat den Glucoserest in dieser Reaktion unmittelbar geliefert?",
       "options": [
         {
-          "text": "UDP-Glucose.",
+          "text": "UDP-Glucose",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "cAMP.",
+          "text": "Glucose-1-phosphat",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "ATP.",
+          "text": "Uridintriphosphat",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "NAD+.",
+          "text": "UDP-Galactose",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Freie Glucose ohne Nucleotidbindung.",
+          "text": "Zyklisches AMP",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Nucleotidbindung erleichtert die Übertragung des Zuckerbausteins. B: Dies ist vor allem ein Signalmolekül. C: Es ist ein Energie-/Phosphatüberträger, kein entsprechender aktivierter Zucker. D: Es ist ein Redoxcoenzym. E: Ihr fehlt die beschriebene Aktivierung als UDP-Zucker. Quelle: Originalunterlagen, PDF-S. 3–5.",
+      "explanation": "Nukleotidzucker können einen aktivierten Zuckerrest auf einen Akzeptor übertragen. Der Nukleotidanteil verlässt dabei das Molekül. Die Kette nimmt den Glucoserest auf und UDP wird frei. Beide Produkte lassen sich auf die beiden Bestandteile von UDP-Glucose zurückführen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Aktivierte Bausteine"
+        "UDP-Glucose als Zuckerdonor"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Aktivierte Bausteine"
+        "UDP-Glucose als Zuckerdonor"
       ],
-      "questionGoal": "Aktivierte Bausteine",
+      "questionGoal": "Anhand der Produkte die übertragene Gruppe und ihren ursprünglichen Träger erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Aktivierte Bausteine",
-        "correctReasoning": "Die Nucleotidbindung erleichtert die Übertragung des Zuckerbausteins.",
+        "coreIdea": "Nukleotidzucker können einen aktivierten Zuckerrest auf einen Akzeptor übertragen. Der Nukleotidanteil verlässt dabei das Molekül.",
+        "correctReasoning": "Die Kette nimmt den Glucoserest auf und UDP wird frei. Beide Produkte lassen sich auf die beiden Bestandteile von UDP-Glucose zurückführen.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist vor allem ein Signalmolekül.",
-          "C": "Es ist ein Energie-/Phosphatüberträger, kein entsprechender aktivierter Zucker.",
-          "D": "Es ist ein Redoxcoenzym.",
-          "E": "Ihr fehlt die beschriebene Aktivierung als UDP-Zucker."
-        }
+          "B": "Es kann für die Bildung des aktivierten Zuckers verwendet werden. Als unmittelbarer Donor könnte es jedoch kein UDP freisetzen.",
+          "C": "UTP liefert den Nukleotidanteil bei der Bildung von UDP-Glucose. Das Molekül selbst enthält keinen übertragbaren Glucoserest.",
+          "D": "Der Nukleotidanteil passt. Der Zucker ist jedoch Galactose und müsste vor der beschriebenen Übertragung in die Glucoseform umgewandelt werden.",
+          "E": "cAMP kann den Glykogenstoffwechsel über Signalwege beeinflussen. Es enthält weder Glucose noch den frei werdenden Uridinanteil."
+        },
+        "references": [
+          {
+            "title": "Essentials of Glycobiology · Glycosylation Precursors · Aktivierung und Übertragung von Zuckerresten",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579932/"
+          },
+          {
+            "title": "Neuroscience · Second Messengers · Zyklische Nukleotide",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK10794/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Was ist der zentrale Vorteil eines Salvage-Weges?",
+      "stem": "Zwei Stoffwechselwege liefern IMP. Beim einen reagiert vorliegendes Hypoxanthin mit PRPP, beim anderen entsteht IMP aus PRPP, Aminosäuren und weiteren kleinen Vorstufen. Warum benötigt der erste Weg weniger Syntheseschritte?",
       "options": [
         {
-          "text": "Vollständiger Neuaufbau jedes Rings aus kleinen Vorstufen.",
+          "text": "Hypoxanthin enthält die Ribose des späteren Nukleotids.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Zwingend höherer Energiebedarf als bei jedem De-novo-Weg.",
+          "text": "Der erste Weg spart die Bildung von PRPP aus Ribose-5-phosphat ein.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Direkte Polymerisation freier Basen zu DNA ohne Zucker und Phosphat.",
+          "text": "Der erste Weg erzeugt ein Nukleotid mit einer Phosphatgruppe weniger.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bereits vorhandene Basen oder Nucleoside werden mit geringerem Syntheseaufwand wiederverwertet.",
+          "text": "Hypoxanthin enthält bereits das vollständige Ringsystem der Purine.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Vollständiger Verzicht auf regulierte Nucleotidpools.",
+          "text": "Der zweite Weg muss das IMP zunächst aus GMP und AMP zusammensetzen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist De-novo-Synthese. B: Wiederverwertung spart typischerweise Schritte. C: Dafür werden vollständige aktivierte Nucleotide benötigt. D: Der vollständige Ringaufbau muss nicht erneut erfolgen. E: Auch Salvage trägt zu diesen Pools bei. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Bei der Wiederverwertung einer freien Purinbase bleibt ihr Ringsystem erhalten. Die Zelle verbindet es mit dem Ribosephosphatanteil eines aktivierten Zuckers. Bei der De-novo-Synthese werden mehrere Ringatome schrittweise am Ribosegerüst zusammengefügt. Die freie Base bringt diese Struktur mit und erspart die entsprechenden Reaktionen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Salvage"
+        "Purinwiederverwertung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Salvage"
+        "Purinwiederverwertung"
       ],
-      "questionGoal": "Salvage",
+      "questionGoal": "Bei gleichem Produkt und gemeinsamer Ribosequelle die eingesparten Reaktionen ermitteln",
       "structuredExplanation": {
-        "coreIdea": "Salvage",
-        "correctReasoning": "Der vollständige Ringaufbau muss nicht erneut erfolgen.",
+        "coreIdea": "Bei der Wiederverwertung einer freien Purinbase bleibt ihr Ringsystem erhalten. Die Zelle verbindet es mit dem Ribosephosphatanteil eines aktivierten Zuckers.",
+        "correctReasoning": "Bei der De-novo-Synthese werden mehrere Ringatome schrittweise am Ribosegerüst zusammengefügt. Die freie Base bringt diese Struktur mit und erspart die entsprechenden Reaktionen.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist De-novo-Synthese.",
-          "B": "Wiederverwertung spart typischerweise Schritte.",
-          "C": "Dafür werden vollständige aktivierte Nucleotide benötigt.",
-          "E": "Auch Salvage trägt zu diesen Pools bei."
-        }
+          "A": "Hypoxanthin ist eine freie Base. Mit Ribose verbunden wäre es das Nukleosid Inosin.",
+          "B": "Beide Wege setzen PRPP voraus. Der Unterschied liegt in der Herkunft des Purinrings.",
+          "C": "Beide liefern IMP, also Inosinmonophosphat. Die Phosphatstufe ihres Produkts ist identisch.",
+          "E": "In der De-novo-Synthese liegt IMP vor der Aufteilung in die Wege zu AMP und GMP. Diese beiden Produkte werden nicht miteinander vereinigt."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          }
+        ]
       }
     },
     {
@@ -238,125 +268,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Rolle hat PRPP in der Nucleotidbiosynthese?",
+      "stem": "Eine Reaktion verbindet Orotat mit einem Teil von PRPP zu OMP. In einer anderen entsteht aus Guanin und PRPP das Nukleotid GMP. Welchen Bestandteil beider Produkte liefert PRPP?",
       "options": [
         {
-          "text": "Es liefert unmittelbar die Methylgruppe für dUMP.",
+          "text": "Die zusätzliche Methylgruppe am jeweiligen Basenring",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es ist das gemeinsame fertige Purinprodukt vor AMP und GMP.",
+          "text": "Das geschlossene Ringsystem der jeweiligen Base",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es ist der Haupt-C1-Donor der Purinringbildung.",
+          "text": "Das Stickstoffatom der Bindung zwischen Base und Zucker",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es ist das charakteristische Endprodukt des Purinabbaus.",
+          "text": "Die beiden endständigen Phosphate eines Triphosphats",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Es stellt eine aktivierte Ribosephosphat-Einheit bereit.",
+          "text": "Die Ribose mit ihrer Phosphatgruppe am fünften Kohlenstoff",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Diese stammt aus Methylen-THF. B: Das ist IMP. C: Formyl-THF erfüllt diese Funktion. D: Das ist Harnsäure beziehungsweise Urat. E: Sie wird bei Purin- und Pyrimidinwegen genutzt. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "5-Phosphoribosyl-1-pyrophosphat, kurz PRPP, stellt aktivierte Ribose bereit. Nach der Abspaltung von Pyrophosphat verbleibt der Ribosephosphatanteil im Nukleotid. Orotat und Guanin sind unterschiedliche Basen. PRPP liefert in beiden Reaktionen den gemeinsamen Ribose-5-phosphat-Anteil, an den sie gebunden werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "PRPP"
+        "Riboseübertragung durch PRPP"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "PRPP"
+        "Riboseübertragung durch PRPP"
       ],
-      "questionGoal": "PRPP",
+      "questionGoal": "Die gemeinsame Rolle von PRPP beim Aufbau verschiedener Nukleotidklassen bestimmen",
       "structuredExplanation": {
-        "coreIdea": "PRPP",
-        "correctReasoning": "Sie wird bei Purin- und Pyrimidinwegen genutzt.",
+        "coreIdea": "5-Phosphoribosyl-1-pyrophosphat, kurz PRPP, stellt aktivierte Ribose bereit. Nach der Abspaltung von Pyrophosphat verbleibt der Ribosephosphatanteil im Nukleotid.",
+        "correctReasoning": "Orotat und Guanin sind unterschiedliche Basen. PRPP liefert in beiden Reaktionen den gemeinsamen Ribose-5-phosphat-Anteil, an den sie gebunden werden.",
         "wrongAnswerExplanations": {
-          "A": "Diese stammt aus Methylen-THF.",
-          "B": "Das ist IMP.",
-          "C": "Formyl-THF erfüllt diese Funktion.",
-          "D": "Das ist Harnsäure beziehungsweise Urat."
-        }
+          "A": "Die beiden genannten Verknüpfungen führen keine solche Methylierung durch. Die Basen werden mit einer Zuckerkomponente verbunden.",
+          "B": "Orotat und Guanin besitzen jeweils bereits ein Ringsystem. PRPP ist ein aktiviertes Zuckerphosphat.",
+          "C": "Der Stickstoff gehört zur jeweiligen Base. Der an ihn gebundene Kohlenstoff stammt aus der Ribose von PRPP.",
+          "D": "OMP und GMP sind Monophosphate. Das Pyrophosphat wird bei der Verknüpfung freigesetzt und verbleibt nicht im Produkt."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welcher Unterschied zwischen Purin- und Pyrimidinsynthese trifft zu?",
+      "stem": "Im ersten De-novo-Weg ist eine Ribose bereits mit einer Aminogruppe verbunden, bevor das Ringsystem entsteht. Im zweiten liegt mit Orotat ein Ring ohne Ribose vor. Welche Zuordnung passt?",
       "options": [
         {
-          "text": "Beide Ringsysteme werden zuerst frei gebildet und dann an Ribose angehängt.",
+          "text": "Beide Wege gehören zur Purinsynthese, der zweite zum Aufbau von GMP.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Beide Ringsysteme entstehen vollständig direkt am Ribosegerüst.",
+          "text": "Beide Wege gehören zur Pyrimidinsynthese, der erste zum Aufbau von CTP.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der Purinring wird auf der Ribose aufgebaut; der Pyrimidinring wird zunächst separat gebildet.",
+          "text": "Der erste Weg bildet Purinnukleotide, der zweite Pyrimidinnukleotide.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Nur Purinsynthese benötigt überhaupt eine Riboseeinheit.",
+          "text": "Der erste Weg bildet Pyrimidinnukleotide, der zweite Purinnukleotide.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Beide Synthesewege laufen vollständig über IMP.",
+          "text": "Der erste Weg verwertet freie Purinbasen, der zweite bildet Pyrimidine neu.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Purine werden am Ribosegerüst aufgebaut. B: Pyrimidine werden zunächst separat aufgebaut. C: Erst später wird der Pyrimidinring mit PRPP verknüpft. D: Auch Pyrimidinnucleotide enthalten Ribose beziehungsweise Desoxyribose. E: IMP ist der Purinverzweigungspunkt. Quelle: Originalunterlagen, PDF-S. 9–13.",
+      "explanation": "Beim Purinaufbau entsteht der Ring schrittweise auf dem Ribosegerüst. Der Pyrimidinring liegt vor der Verbindung mit diesem Gerüst bereits vor. Die frühe Ribosylamin-Struktur passt zum schrittweisen Aufbau des Purinrings bis IMP. Orotat erhält den Ribosephosphatrest erst auf dem Weg zu OMP.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Ringaufbau"
+        "Zeitpunkt der Zuckerbindung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ringaufbau"
+        "Zeitpunkt der Zuckerbindung"
       ],
-      "questionGoal": "Ringaufbau",
+      "questionGoal": "Aus den Strukturen zweier Zwischenprodukte die Reihenfolge von Ringaufbau und Ribosebindung ableiten",
       "structuredExplanation": {
-        "coreIdea": "Ringaufbau",
-        "correctReasoning": "Erst später wird der Pyrimidinring mit PRPP verknüpft.",
+        "coreIdea": "Beim Purinaufbau entsteht der Ring schrittweise auf dem Ribosegerüst. Der Pyrimidinring liegt vor der Verbindung mit diesem Gerüst bereits vor.",
+        "correctReasoning": "Die frühe Ribosylamin-Struktur passt zum schrittweisen Aufbau des Purinrings bis IMP. Orotat erhält den Ribosephosphatrest erst auf dem Weg zu OMP.",
         "wrongAnswerExplanations": {
-          "A": "Purine werden am Ribosegerüst aufgebaut.",
-          "B": "Pyrimidine werden zunächst separat aufgebaut.",
-          "D": "Auch Pyrimidinnucleotide enthalten Ribose beziehungsweise Desoxyribose.",
-          "E": "IMP ist der Purinverzweigungspunkt."
-        }
+          "A": "Auch der GMP-Zweig geht bei der Neusynthese von IMP mit bereits gebundener Ribose aus. Orotat gehört zur Pyrimidinsynthese.",
+          "B": "CTP entsteht aus UTP. Der Aufbau des gemeinsamen Pyrimidinrings geht der Bindung an den Zucker voraus.",
+          "D": "Die Reihenfolge ist vertauscht. Im Purinweg liegt die Ribose früh vor, im Pyrimidinweg ist Orotat die freie Ringvorstufe.",
+          "E": "Die zweite Zuordnung stimmt. Beim Wiederverwerten einer freien Purinbase läge der Ring aber bereits zu Beginn vor."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          }
+        ]
       }
     },
     {
@@ -370,59 +420,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welches gemeinsame Zwischenprodukt führt bei der Purin-De-novo-Synthese zu AMP und GMP?",
+      "stem": "Die menschliche Purinsynthese verzweigt sich auf dem Weg zu AMP und GMP. Im ersten Schritt des GMP-Zweigs wird NAD⁺ zu NADH reduziert. Welches Nukleotid liegt unmittelbar vor der Verzweigung und was geschieht mit ihm in diesem Schritt?",
       "options": [
         {
-          "text": "IMP.",
+          "text": "IMP wird oxidiert.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Harnsäure.",
+          "text": "IMP wird reduziert.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "CTP.",
+          "text": "XMP wird reduziert.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "dTMP.",
+          "text": "XMP wird oxidiert.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "UMP.",
+          "text": "AMP wird oxidiert.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Von Inosinmonophosphat zweigen beide Wege ab. B: Sie ist ein Abbauprodukt und kein gemeinsamer Syntheseknoten. C: Cytidintriphosphat ist ein Pyrimidin-Endprodukt. D: Thymidinmonophosphat ist ein Desoxypyrimidinnucleotid. E: Uridinmonophosphat gehört zum Pyrimidinweg. Quelle: Originalunterlagen, PDF-S. 10–11.",
+      "explanation": "Inosinmonophosphat (IMP) ist die gemeinsame Vorstufe von AMP und GMP. Ein Redoxpartner gibt Elektronen ab, während der andere sie aufnimmt. Im GMP-Zweig entsteht aus IMP zunächst XMP. NAD⁺ nimmt Elektronen auf. Der Reaktionspartner IMP gibt sie ab und wird damit oxidiert.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Verzweigung"
+        "Verzweigung am IMP"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Verzweigung"
+        "Verzweigung am IMP"
       ],
-      "questionGoal": "Verzweigung",
+      "questionGoal": "Die letzte gemeinsame Vorstufe von AMP und GMP erkennen und die Richtung ihrer Redoxreaktion aus dem Cofaktor ableiten",
       "structuredExplanation": {
-        "coreIdea": "Verzweigung",
-        "correctReasoning": "Von Inosinmonophosphat zweigen beide Wege ab.",
+        "coreIdea": "Inosinmonophosphat (IMP) ist die gemeinsame Vorstufe von AMP und GMP. Ein Redoxpartner gibt Elektronen ab, während der andere sie aufnimmt.",
+        "correctReasoning": "Im GMP-Zweig entsteht aus IMP zunächst XMP. NAD⁺ nimmt Elektronen auf. Der Reaktionspartner IMP gibt sie ab und wird damit oxidiert.",
         "wrongAnswerExplanations": {
-          "B": "Sie ist ein Abbauprodukt und kein gemeinsamer Syntheseknoten.",
-          "C": "Cytidintriphosphat ist ein Pyrimidin-Endprodukt.",
-          "D": "Thymidinmonophosphat ist ein Desoxypyrimidinnucleotid.",
-          "E": "Uridinmonophosphat gehört zum Pyrimidinweg."
-        }
+          "B": "IMP ist die gemeinsame Vorstufe. Da NAD⁺ bereits Elektronen aufnimmt, muss IMP der Elektronendonator sein.",
+          "C": "XMP gehört bereits zum GMP-Zweig. Es entsteht aus IMP durch Oxidation.",
+          "D": "Die Oxidationsrichtung stimmt für das umgesetzte Nukleotid. XMP ist aber das Produkt dieses Schritts.",
+          "E": "AMP ist das Endprodukt des anderen Synthesezweigs. Die Verzweigung liegt vor seiner Bildung."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "SIB ExPASy · EC 1.1.1.205 · Oxidation von IMP zu XMP",
+            "url": "https://enzyme.expasy.org/EC/1.1.1.205"
+          }
+        ]
       }
     },
     {
@@ -436,125 +496,146 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Ausgangsstoffe liefern den Pyrimidinring im dargestellten Weg?",
+      "stem": "In der menschlichen Pyrimidinsynthese entsteht Dihydroorotat durch Ringschluss. Welche beiden Moleküle liefern in der Reaktion direkt davor den noch offenen Ringvorläufer?",
       "options": [
         {
-          "text": "Carbamoylphosphat und Aspartat.",
+          "text": "Carbamoylphosphat und Aspartat",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Glycin und zwei Formyl-THF-Einheiten als unmittelbare alleinige Ringvorstufen.",
+          "text": "Glutamin und Aspartat",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "IMP und Glutamin als vollständiger Pyrimidinstart.",
+          "text": "Glycin und Carbamoylphosphat",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Harnsäure und Ribose-5-phosphat.",
+          "text": "Hydrogencarbonat und Glutamin",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Adenin und Guanin.",
+          "text": "Orotat und Phosphoribosylpyrophosphat",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Ring entsteht vor seiner Anknüpfung an Ribosephosphat. B: Diese Kombination erinnert an Beiträge zur Purinsynthese. C: IMP gehört zum Purinweg. D: Dies ist kein Pyrimidin-De-novo-Ringaufbau. E: Dies sind fertige Purinbasen. Quelle: Originalunterlagen, PDF-S. 12–13.",
+      "explanation": "Carbamoylphosphat liefert die Carbamoylgruppe. Aspartat steuert den grösseren Teil des späteren Pyrimidinrings bei. Die Übertragung der Carbamoylgruppe auf Aspartat ergibt Carbamoylaspartat und freies Phosphat. Erst mit dem anschliessenden Ringschluss entsteht Dihydroorotat.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Pyrimidinvorstufen"
+        "Bausteine des Pyrimidinrings"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pyrimidinvorstufen"
+        "Bausteine des Pyrimidinrings"
       ],
-      "questionGoal": "Pyrimidinvorstufen",
+      "questionGoal": "Die beiden unmittelbaren Partner der Carbamoylaspartatbildung vom Ursprung des Stickstoffs unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Pyrimidinvorstufen",
-        "correctReasoning": "Der Ring entsteht vor seiner Anknüpfung an Ribosephosphat.",
+        "coreIdea": "Carbamoylphosphat liefert die Carbamoylgruppe. Aspartat steuert den grösseren Teil des späteren Pyrimidinrings bei.",
+        "correctReasoning": "Die Übertragung der Carbamoylgruppe auf Aspartat ergibt Carbamoylaspartat und freies Phosphat. Erst mit dem anschliessenden Ringschluss entsteht Dihydroorotat.",
         "wrongAnswerExplanations": {
-          "B": "Diese Kombination erinnert an Beiträge zur Purinsynthese.",
-          "C": "IMP gehört zum Purinweg.",
-          "D": "Dies ist kein Pyrimidin-De-novo-Ringaufbau.",
-          "E": "Dies sind fertige Purinbasen."
-        }
+          "B": "Glutamin liefert einen Stickstoff bereits bei der Bildung von Carbamoylphosphat. Für die direkte Reaktion mit Aspartat ist die aktivierte Carbamoylgruppe erforderlich.",
+          "C": "Glycin trägt mehrere Ringatome zur Purinsynthese bei. Für das Kohlenstoffgerüst des hier gefragten Pyrimidinvorläufers wird Aspartat eingesetzt.",
+          "D": "Beide liefern Atome für die vorgelagerte Herstellung von Carbamoylphosphat. Zum Carbamoylaspartat fehlt noch das Aspartatgerüst.",
+          "E": "Diese Verbindung erfolgt erst nach dem Ringschluss. Dabei entsteht Orotidinmonophosphat, ein Nukleotid mit Ribose."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "SIB ExPASy · EC 2.1.3.2 · Bildung von Carbamoylaspartat",
+            "url": "https://enzyme.expasy.org/EC/2.1.3.2"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welches Nucleotid wird im dargestellten Weg durch Aminierung zu CTP umgewandelt?",
+      "stem": "Bei der Bildung von CTP aus einem anderen Ribonukleosidtriphosphat bleibt dessen Ribose mit der Phosphatkette erhalten. Welche Zuordnung von Ausgangsmolekül, Stickstoffquelle und Energielieferant passt zur menschlichen Reaktion?",
       "options": [
         {
-          "text": "UTP.",
+          "text": "UTP liefert das Gerüst, Glutamin den Stickstoff und ATP die Energie.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "GTP.",
+          "text": "GTP liefert das Gerüst, Glutamin den Stickstoff und ATP die Energie.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "IMP.",
+          "text": "ATP liefert das Gerüst, Glutamin den Stickstoff und UTP die Energie.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "dTMP.",
+          "text": "UTP liefert das Gerüst, Aspartat den Stickstoff und ATP die Energie.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "ATP.",
+          "text": "UTP liefert das Gerüst, Glutamin den Stickstoff und GTP die Energie.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Glutamin liefert dabei den Stickstoff der neuen Aminogruppe. B: Dies ist ein Purinnucleotid. C: Dies ist der Purinverzweigungspunkt. D: Es besitzt zusätzlich einen anderen Zucker und Methylrest. E: Adenin wird nicht durch diese einfache Aminierung zu Cytosin. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "CTP-Synthetase aminiert UTP. Dabei stammt der Amidstickstoff aus Glutamin und die Reaktion verbraucht ATP. Uracil und Cytosin besitzen dasselbe Pyrimidin-Grundgerüst. Die Umwandlung der Carbonylgruppe an C4 zur Aminogruppe benötigt Stickstoff aus Glutamin und Energie aus ATP.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "CTP-Synthese"
+        "Aminierung von UTP"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "CTP-Synthese"
+        "Aminierung von UTP"
       ],
-      "questionGoal": "CTP-Synthese",
+      "questionGoal": "Kohlenstoffgerüst, Stickstoffquelle und Energielieferant bei der CTP-Bildung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "CTP-Synthese",
-        "correctReasoning": "Glutamin liefert dabei den Stickstoff der neuen Aminogruppe.",
+        "coreIdea": "CTP-Synthetase aminiert UTP. Dabei stammt der Amidstickstoff aus Glutamin und die Reaktion verbraucht ATP.",
+        "correctReasoning": "Uracil und Cytosin besitzen dasselbe Pyrimidin-Grundgerüst. Die Umwandlung der Carbonylgruppe an C4 zur Aminogruppe benötigt Stickstoff aus Glutamin und Energie aus ATP.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist ein Purinnucleotid.",
-          "C": "Dies ist der Purinverzweigungspunkt.",
-          "D": "Es besitzt zusätzlich einen anderen Zucker und Methylrest.",
-          "E": "Adenin wird nicht durch diese einfache Aminierung zu Cytosin."
-        }
+          "B": "GTP kann die CTP-Synthetase regulieren. Als Purinnukleotid besitzt es jedoch ein anderes Ringsystem als das Produkt.",
+          "C": "Die Aufgaben der beiden Triphosphate sind vertauscht. ATP wird zur Aktivierung verbraucht, während der Pyrimidinring aus UTP stammt.",
+          "D": "Aspartat liefert bereits bei der Bildung des Pyrimidinrings mehrere Atome. Die neue Aminogruppe bei der Umwandlung von UTP erhält ihren Stickstoff aus Glutamin.",
+          "E": "Die ersten Zuordnungen passen. Die regulatorische Beteiligung von GTP ersetzt den ATP-Verbrauch dieser Reaktion nicht."
+        },
+        "references": [
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          },
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          }
+        ]
       }
     },
     {
@@ -568,192 +649,229 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Umwandlung katalysiert die Ribonucleotidreductase im dargestellten Säugerweg?",
+      "stem": "CDP ist ein Substrat der menschlichen Ribonukleotidreduktase. Welches Produkt liegt nach der Reduktion und vor jeder weiteren Phosphorylierung vor?",
       "options": [
         {
-          "text": "Nucleosidmonophosphate werden ausschliesslich phosphoryliert.",
+          "text": "CMP mit Ribose und einer Phosphatgruppe",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "dUMP wird durch C1-Übertragung in dTMP umgewandelt.",
+          "text": "CTP mit Ribose und drei Phosphatgruppen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Freie Basen werden unter PRPP-Verbrauch wiederverwertet.",
+          "text": "dCTP mit Desoxyribose und drei Phosphatgruppen",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nucleosiddiphosphate werden ohne Zuckerreduktion zu Triphosphaten phosphoryliert.",
+          "text": "dUDP mit Desoxyribose und zwei Phosphatgruppen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Nucleosiddiphosphate werden zu Desoxynucleosiddiphosphaten reduziert.",
+          "text": "dCDP mit Desoxyribose und zwei Phosphatgruppen",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Die charakteristische Reaktion ist Zuckerreduktion an NDPs. B: Dies katalysiert Thymidylatsynthase. C: Dies beschreibt einen Salvage-Schritt. D: Dies ist ein Kinaseschritt. E: Die 2′-OH-Gruppe wird unter Reduktionsäquivalentverbrauch ersetzt. Quelle: Originalunterlagen, PDF-S. 15.",
+      "explanation": "Die Ribonukleotidreduktase ersetzt die 2′-Hydroxygruppe der Ribose durch Wasserstoff. Die Phosphatstufe und die Base bleiben dabei erhalten. CDP enthält Cytosin und zwei Phosphate. Die Änderung am 2′-Kohlenstoff ergibt aus dieser Verbindung unmittelbar Desoxycytidindiphosphat.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Ribonucleotidreductase"
+        "Reduktion am 2′-Kohlenstoff"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ribonucleotidreductase"
+        "Reduktion am 2′-Kohlenstoff"
       ],
-      "questionGoal": "Ribonucleotidreductase",
+      "questionGoal": "Die direkte Reaktion der menschlichen Ribonukleotidreduktase an der Produktstruktur erkennen",
       "structuredExplanation": {
-        "coreIdea": "Ribonucleotidreductase",
-        "correctReasoning": "Die 2′-OH-Gruppe wird unter Reduktionsäquivalentverbrauch ersetzt.",
+        "coreIdea": "Die Ribonukleotidreduktase ersetzt die 2′-Hydroxygruppe der Ribose durch Wasserstoff. Die Phosphatstufe und die Base bleiben dabei erhalten.",
+        "correctReasoning": "CDP enthält Cytosin und zwei Phosphate. Die Änderung am 2′-Kohlenstoff ergibt aus dieser Verbindung unmittelbar Desoxycytidindiphosphat.",
         "wrongAnswerExplanations": {
-          "A": "Die charakteristische Reaktion ist Zuckerreduktion an NDPs.",
-          "B": "Dies katalysiert Thymidylatsynthase.",
-          "C": "Dies beschreibt einen Salvage-Schritt.",
-          "D": "Dies ist ein Kinaseschritt."
-        }
+          "A": "CMP entstünde durch Abspaltung eines Phosphats. Die Reduktion verändert den Zucker und lässt beide Phosphatgruppen bestehen.",
+          "B": "Hier wäre ein weiteres Phosphat angefügt worden. Der Zucker trüge weiterhin die 2′-Hydroxygruppe.",
+          "C": "Der Zucker stimmt. Das dritte Phosphat wird aber erst in einem nachfolgenden Schritt auf das reduzierte Diphosphat übertragen.",
+          "D": "Zucker und Phosphatstufe stimmen. Eine Umwandlung von Cytosin in Uracil gehört jedoch nicht zur Reduktion des Zuckers."
+        },
+        "references": [
+          {
+            "title": "Pyridine Dinucleotides from Molecules to Man · Ribonukleotidreduktase und NADPH",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5737636/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Kombination wird zur Bildung von dTMP benötigt?",
+      "stem": "Eine menschliche Zelle bildet dTMP und dabei Dihydrofolat. Welche beiden Substrate erklären sowohl die neue Methylgruppe der Base als auch das entstehende Folatprodukt?",
       "options": [
         {
-          "text": "dUMP und N10-Formyl-THF.",
+          "text": "dUMP und N¹⁰-Formyl-Tetrahydrofolat",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "UMP und N5,N10-Methylen-THF.",
+          "text": "UMP und N⁵,N¹⁰-Methylen-Tetrahydrofolat",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "dCMP und SAM als unmittelbare Substrate.",
+          "text": "dCMP und S-Adenosylmethionin",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "dUMP und Methylcobalamin als unmittelbarer Donor.",
+          "text": "dUMP und Methylcobalamin",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "dUMP und N5,N10-Methylen-THF.",
+          "text": "dUMP und N⁵,N¹⁰-Methylen-Tetrahydrofolat",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Formyl-THF ist nicht der entsprechende Thymidylat-C1-Donor. B: UMP besitzt noch Ribose statt Desoxyribose. C: Dies ist nicht die direkte Thymidylatsynthasereaktion. D: Methylcobalamin gehört zur Methioninsynthasereaktion. E: Thymidylatsynthase überträgt die C1-Einheit auf dUMP. Quelle: Originalunterlagen, PDF-S. 16.",
+      "explanation": "Die Thymidylatsynthase überträgt eine C1-Einheit auf dUMP. Das beteiligte Methylen-Tetrahydrofolat wird dabei zu Dihydrofolat oxidiert. dUMP besitzt bereits Desoxyribose. Die C1-Einheit des Folats wird zur Methylgruppe am Uracilring reduziert. Es entstehen dTMP und Dihydrofolat.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "dTMP"
+        "C1-Übertragung auf dUMP"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "dTMP"
+        "C1-Übertragung auf dUMP"
       ],
-      "questionGoal": "dTMP",
+      "questionGoal": "Eine Reaktion anhand von Zucker, Base und Oxidationsstufe des beteiligten Folats identifizieren",
       "structuredExplanation": {
-        "coreIdea": "dTMP",
-        "correctReasoning": "Thymidylatsynthase überträgt die C1-Einheit auf dUMP.",
+        "coreIdea": "Die Thymidylatsynthase überträgt eine C1-Einheit auf dUMP. Das beteiligte Methylen-Tetrahydrofolat wird dabei zu Dihydrofolat oxidiert.",
+        "correctReasoning": "dUMP besitzt bereits Desoxyribose. Die C1-Einheit des Folats wird zur Methylgruppe am Uracilring reduziert. Es entstehen dTMP und Dihydrofolat.",
         "wrongAnswerExplanations": {
-          "A": "Formyl-THF ist nicht der entsprechende Thymidylat-C1-Donor.",
-          "B": "UMP besitzt noch Ribose statt Desoxyribose.",
-          "C": "Dies ist nicht die direkte Thymidylatsynthasereaktion.",
-          "D": "Methylcobalamin gehört zur Methioninsynthasereaktion."
-        }
+          "A": "Das Nukleotid stimmt. Die Formylverbindung liefert C1-Einheiten für den Purinring. Bei der Thymidylatsynthase ist die Methylenform erforderlich.",
+          "B": "Der Folatpartner stimmt, der Zucker trägt aber noch die 2′-Hydroxygruppe. Die Thymidylatsynthase verarbeitet ein Desoxyribonukleotid.",
+          "C": "Eine Methylierung von Cytosin allein ergäbe Methylcytosin. Sie würde weder den Uracilring als Ausgangsbasis noch die Entstehung von Dihydrofolat erklären.",
+          "D": "Methylcobalamin beteiligt sich an der Methioninbildung. Sein Methyltransfer erklärt das Auftreten von Dihydrofolat in dieser Reaktion nicht."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Warum hemmt ein hoher AMP-Spiegel den AMP-spezifischen Synthesezweig?",
+      "stem": "Die Abbildung zeigt die beiden Synthesezweige ab IMP. X und Y stehen für verbrauchte Nukleosidtriphosphate. Welche Zuordnung passt, und welchen dargestellten Schritt hemmt ein AMP-Überschuss durch direkte Rückkopplung?",
       "options": [
         {
-          "text": "Endprodukthemmung begrenzt eine weitere Überproduktion.",
+          "text": "X ist GTP, Y ist ATP. Gehemmt wird die Bildung von Adenylosuccinat aus IMP.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Endproduktaktivierung soll den eigenen AMP-Überschuss weiter verstärken.",
+          "text": "X ist ATP, Y ist GTP. Gehemmt wird die Bildung von Adenylosuccinat aus IMP.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "AMP muss dafür zuerst vollständig zu Harnsäure abgebaut sein.",
+          "text": "X ist ATP, Y ist GTP. Gehemmt wird die Bildung von GMP aus XMP.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Hemmung beweist einen Mangel an AMP.",
+          "text": "X ist GTP, Y ist ATP. Gehemmt wird die Bildung von XMP aus IMP.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Reaktion verhindert ausschliesslich Salvage und lässt den AMP-Neuaufbau unverändert.",
+          "text": "X ist GTP, Y ist ATP. Gehemmt wird die Bildung von AMP aus Adenylosuccinat.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die vorhandene Menge wirkt als negatives Rückkopplungssignal. B: Dies wäre positive statt negativer Rückkopplung. C: Der vorhandene Endproduktpool kann regulierend wirken. D: Im Stamm liegt gerade ein hoher Spiegel vor. E: Der Stamm betrifft den AMP-spezifischen Synthesezweig. Quelle: Originalunterlagen, PDF-S. 17.",
+      "explanation": "Bei der Bildung von AMP wird GTP eingesetzt, bei der Bildung von GMP ATP. Jedes Endprodukt bremst im eigenen Zweig den ersten Schritt nach IMP. Der AMP-Zweig nutzt GTP für die Bildung von Adenylosuccinat. Der GMP-Zweig braucht ATP bei der Umsetzung von XMP. Viel AMP hemmt die Adenylosuccinat-Synthetase und begrenzt damit die eigene Neubildung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Rückkopplung"
+        "Rückkopplung am Purinverzweigungspunkt"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Rückkopplung"
+        "Rückkopplung am Purinverzweigungspunkt"
       ],
-      "questionGoal": "Rückkopplung",
+      "questionGoal": "Die Energieträger beider Äste zuordnen und den direkt durch AMP gebremsten Reaktionsschritt erkennen",
       "structuredExplanation": {
-        "coreIdea": "Rückkopplung",
-        "correctReasoning": "Die vorhandene Menge wirkt als negatives Rückkopplungssignal.",
+        "coreIdea": "Bei der Bildung von AMP wird GTP eingesetzt, bei der Bildung von GMP ATP. Jedes Endprodukt bremst im eigenen Zweig den ersten Schritt nach IMP.",
+        "correctReasoning": "Der AMP-Zweig nutzt GTP für die Bildung von Adenylosuccinat. Der GMP-Zweig braucht ATP bei der Umsetzung von XMP. Viel AMP hemmt die Adenylosuccinat-Synthetase und begrenzt damit die eigene Neubildung.",
         "wrongAnswerExplanations": {
-          "B": "Dies wäre positive statt negativer Rückkopplung.",
-          "C": "Der vorhandene Endproduktpool kann regulierend wirken.",
-          "D": "Im Stamm liegt gerade ein hoher Spiegel vor.",
-          "E": "Der Stamm betrifft den AMP-spezifischen Synthesezweig."
+          "B": "Die Rückkopplung ist korrekt zugeordnet. Die Energie stammt in jedem dieser Äste jedoch aus dem Triphosphat der jeweils anderen Purinreihe.",
+          "C": "Die beiden Energieträger sind vertauscht. Der hier gefragte Rückkopplungsschritt des AMP liegt im Ast zur Bildung von Adenylosuccinat.",
+          "D": "Beide Energieträger stimmen. Der Weg zu XMP gehört jedoch zum GMP-Zweig, dessen erster Schritt durch GMP gebremst wird.",
+          "E": "Die Energiezuordnung stimmt, und der Schritt gehört zum AMP-Zweig. Die direkte Rückkopplung greift aber bereits bei der Bildung von Adenylosuccinat an."
+        },
+        "references": [
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          },
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Links führt der Weg von IMP unter Verbrauch von X über Adenylosuccinat zu AMP. Rechts führt er von IMP über XMP unter Verbrauch von Y zu GMP."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb29_q12",
@@ -766,59 +884,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welches schlecht lösliche Endprodukt des menschlichen Purinabbaus kann bei erhöhter Konzentration Kristallablagerungen begünstigen?",
+      "stem": "Bei einem Gichtanfall finden sich Kristalle im Gelenk. Welches Endprodukt des menschlichen Purinabbaus steht mit dieser Ablagerung in direktem Zusammenhang?",
       "options": [
         {
-          "text": "β-Alanin.",
+          "text": "β-Alanin aus der Öffnung eines Uracilrings",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Harnstoff als vollständiges Purinringskelett.",
+          "text": "Harnstoff aus dem Stoffwechsel des Aminostickstoffs",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Harnsäure beziehungsweise Urat.",
+          "text": "Harnsäure in Form ihres Salzes Mononatriumurat",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ribose-5-phosphat als einziges Endprodukt.",
+          "text": "Xanthin aus dem Abbau von Guanin",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Intaktes ATP als ausgeschiedenes Endprodukt.",
+          "text": "β-Aminoisobutyrat aus dem Abbau von Thymin",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies gehört zum Pyrimidinabbau. B: Harnstoff ist nicht das charakteristische Purin-Endprodukt. C: Erhöhte Pools können zur Gichtpathophysiologie beitragen. D: Der Purinring wird zu Harnsäure abgebaut. E: ATP wird vorher über mehrere Stufen abgebaut. Quelle: Originalunterlagen, PDF-S. 20.",
+      "explanation": "Beim Menschen endet der Purinabbau bei Harnsäure. Bei physiologischem pH liegt sie überwiegend als Urat vor. Eine Übersättigung kann die Ausfällung von Mononatriumurat begünstigen. Der Abbau mehrerer Purine führt über Xanthin zur Harnsäure. Übersättigung mit Urat kann die Bildung von Mononatriumuratkristallen und eine entzündliche Gelenkreaktion begünstigen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Purinabbau"
+        "Purinabbau und Uratkristalle"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Purinabbau"
+        "Purinabbau und Uratkristalle"
       ],
-      "questionGoal": "Purinabbau",
+      "questionGoal": "Vom Kristallbefund auf das charakteristische Stoffwechselendprodukt schliessen",
       "structuredExplanation": {
-        "coreIdea": "Purinabbau",
-        "correctReasoning": "Erhöhte Pools können zur Gichtpathophysiologie beitragen.",
+        "coreIdea": "Beim Menschen endet der Purinabbau bei Harnsäure. Bei physiologischem pH liegt sie überwiegend als Urat vor. Eine Übersättigung kann die Ausfällung von Mononatriumurat begünstigen.",
+        "correctReasoning": "Der Abbau mehrerer Purine führt über Xanthin zur Harnsäure. Übersättigung mit Urat kann die Bildung von Mononatriumuratkristallen und eine entzündliche Gelenkreaktion begünstigen.",
         "wrongAnswerExplanations": {
-          "A": "Dies gehört zum Pyrimidinabbau.",
-          "B": "Harnstoff ist nicht das charakteristische Purin-Endprodukt.",
-          "D": "Der Purinring wird zu Harnsäure abgebaut.",
-          "E": "ATP wird vorher über mehrere Stufen abgebaut."
-        }
+          "A": "β-Alanin gehört zum Abbau von Pyrimidinen. Uracil besitzt keinen Purindoppelring.",
+          "B": "Der ähnlich klingende Harnstoff dient der Stickstoffausscheidung. Die typischen Gichtkristalle enthalten das Salz der Harnsäure.",
+          "D": "Xanthin liegt tatsächlich auf dem Abbauweg. Beim Menschen folgt gewöhnlich noch die Oxidation zur Harnsäure. Xanthin ist kein typischer Gichtkristall.",
+          "E": "Thymin gehört zu den Pyrimidinen. Sein Abbau ergibt andere Produkte als der Abbau von Adenin- und Guaninverbindungen."
+        },
+        "references": [
+          {
+            "title": "AHRQ · Gout · Harnsäure, Urat und Kristallablagerungen",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK350130/"
+          },
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          }
+        ]
       }
     },
     {
@@ -832,54 +960,72 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Nucleotidfunktionen» treffen zu?",
+      "stem": "ATP, cAMP, NAD⁺ und UDP-Glucose enthalten jeweils einen Nukleotidanteil. Beurteile, welche Rolle dieser in den beschriebenen Reaktionen spielt.",
       "options": [
         {
-          "text": "cAMP und cGMP können intrazelluläre Signale vermitteln.",
+          "text": "Bei der Signalübertragung in der Zelle wirkt das aus ATP gebildete cAMP als sekundärer Botenstoff.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Nucleotide werden ausschliesslich für DNA benötigt.",
+          "text": "Bei der Reduktion von NAD⁺ nimmt der Adeninring das Hydrid auf.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "cAMP dient der RNA-Polymerase regulär als direktes Ersatzsubstrat für ATP.",
+          "text": "Die RNA-Polymerase kann cAMP anstelle von ATP als regulären Adenosinbaustein einbauen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "UDP-Glucose ist primär ein zyklischer Botenstoff wie cAMP.",
+          "text": "Beim Transfer eines Glucoserests aus UDP-Glucose wird der Uridinanteil Bestandteil der Glykogenkette.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Cyclisierung erzeugt Signalmoleküle. B: Sie dienen auch RNA, Energieübertragung und weiteren Funktionen. C: RNA-Synthese benötigt Nucleosidtriphosphate, nicht zyklisches AMP. D: Sie dient als aktivierter Zuckerträger. Quelle: Originalunterlagen, PDF-S. 2–5.",
+      "explanation": "Ein Nukleotid kann für sich als Botenstoff dienen oder als Teil eines grösseren Moleküls an einer Stoffwechselreaktion beteiligt sein. Zyklische Nukleotide vermitteln Signale. Im NAD⁺ nimmt der Nicotinamidring Reduktionsäquivalente auf. RNA-Synthese und Zuckerübertragung nutzen andere Eigenschaften von Nukleotiden. Eine Adenylylcyclase bildet aus ATP den zyklischen Botenstoff. Dessen Konzentration kann die Aktivität nachgeschalteter Proteine verändern. Obwohl das Coenzym Adenin enthält, reagiert bei der Bildung von NADH der Nicotinamidring mit dem Hydrid. Für den Einbau dient ATP mit seinem 5′-Triphosphat. Der zyklisch gebundene einzelne Phosphatrest des cAMP erfüllt diese Funktion nicht. Der Glucoserest verlängert die Kette. Der Uridinanteil bleibt im frei werdenden UDP.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Nucleotidfunktionen"
+        "Nukleotide in Botenstoffen und Coenzymen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Nucleotidfunktionen"
+        "Nukleotide in Botenstoffen und Coenzymen"
       ],
-      "questionGoal": "Nucleotidfunktionen",
+      "questionGoal": "Zyklische Signalmoleküle, Redoxcoenzyme und aktivierte Träger anhand ihres Aufbaus unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Nucleotidfunktionen",
-        "correctReasoning": "Cyclisierung erzeugt Signalmoleküle.",
+        "coreIdea": "Ein Nukleotid kann für sich als Botenstoff dienen oder als Teil eines grösseren Moleküls an einer Stoffwechselreaktion beteiligt sein.",
+        "correctReasoning": "Zyklische Nukleotide vermitteln Signale. Im NAD⁺ nimmt der Nicotinamidring Reduktionsäquivalente auf. RNA-Synthese und Zuckerübertragung nutzen andere Eigenschaften von Nukleotiden.",
         "wrongAnswerExplanations": {
-          "A": "Cyclisierung erzeugt Signalmoleküle.",
-          "B": "Sie dienen auch RNA, Energieübertragung und weiteren Funktionen.",
-          "C": "RNA-Synthese benötigt Nucleosidtriphosphate, nicht zyklisches AMP.",
-          "D": "Sie dient als aktivierter Zuckerträger."
-        }
+          "A": "Eine Adenylylcyclase bildet aus ATP den zyklischen Botenstoff. Dessen Konzentration kann die Aktivität nachgeschalteter Proteine verändern.",
+          "B": "Obwohl das Coenzym Adenin enthält, reagiert bei der Bildung von NADH der Nicotinamidring mit dem Hydrid.",
+          "C": "Für den Einbau dient ATP mit seinem 5′-Triphosphat. Der zyklisch gebundene einzelne Phosphatrest des cAMP erfüllt diese Funktion nicht.",
+          "D": "Der Glucoserest verlängert die Kette. Der Uridinanteil bleibt im frei werdenden UDP."
+        },
+        "references": [
+          {
+            "title": "Neuroscience · Second Messengers · Zyklische Nukleotide",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK10794/"
+          },
+          {
+            "title": "Essentials of Glycobiology · Glycosylation Precursors · Aktivierung und Übertragung von Zuckerresten",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579932/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "NAD⁺/NADH as the Electrochemical Currency · Redoxchemie des Nicotinamidrings",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13801652/"
+          }
+        ]
       }
     },
     {
@@ -893,298 +1039,369 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Salvage und De novo» treffen zu?",
+      "stem": "Eine Gruppe sich teilender menschlicher Zellen nutzt sowohl freie Purinbasen als auch kleine Vorstufen für die Versorgung mit Nukleotiden. Beurteile die beiden Stoffwechselwege.",
       "options": [
         {
-          "text": "Purinbasen können mit PRPP zu Nucleotiden wiederverwertet werden.",
+          "text": "Bei der direkten Wiederverwertung von freiem Adenin mit PRPP entsteht AMP.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die De-novo-Synthese benötigt kleine Vorstufen und Energie.",
+          "text": "Der Aufbau des Purinrings aus kleinen Vorstufen verbraucht Energie über die Bereitstellung von PRPP hinaus.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Salvage ist grundsätzlich auf sich teilende Zellen beschränkt.",
+          "text": "Die direkte Wiederverwertung von Guanin und Hypoxanthin erfordert beim Menschen zwei verschiedene Phosphoribosyltransferasen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Auch proliferierende Zellen können Salvage zur Nucleotidversorgung nutzen.",
+          "text": "Auch ruhende Zellen nutzen die Wiederverwertung zur Erhaltung ihres Nukleotidvorrats.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Phosphoribosyltransferasen katalysieren entsprechende Salvage-Reaktionen. B: Die Ringsysteme werden schrittweise aufgebaut. C: Wiederverwertung ist auch in ruhenden Zellen wichtig. D: De novo und Wiederverwertung können parallel beitragen. Quelle: Originalunterlagen, PDF-S. 6–9.",
+      "explanation": "Neusynthese und Wiederverwertung können in derselben Zelle zur Deckung des Bedarfs beitragen. Die Wege unterscheiden sich vor allem in der Herkunft des Rings. Aus Adenin kann mit PRPP unmittelbar AMP entstehen. Der Aufbau des Purinrings aus kleinen Molekülen erfordert weitere Schritte und Energie. Ein hoher Bedarf macht beide Wege vereinbar. Die Adenin-Phosphoribosyltransferase verbindet die vorhandene Base mit dem Ribosephosphatrest und setzt Pyrophosphat frei. Mehrere Schritte bis IMP sind ATP-abhängig. Der Energieaufwand endet deshalb nicht mit der Aktivierung der Ribose. Die Hypoxanthin-Guanin-Phosphoribosyltransferase kann beide Purinbasen umsetzen. Aus Guanin entsteht GMP und aus Hypoxanthin IMP. Ruhende Zellen benötigen beispielsweise weiterhin Nukleotide für RNA und den Energiestoffwechsel. Die Nutzung vorhandener Bausteine spart Syntheseaufwand.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Salvage und De novo"
+        "Parallele Nutzung der Wiederverwertung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Salvage und De novo"
+        "Parallele Nutzung der Wiederverwertung"
       ],
-      "questionGoal": "Salvage und De novo",
+      "questionGoal": "Zwei Quellen für denselben Nukleotidvorrat in einer proliferierenden Zelle einordnen",
       "structuredExplanation": {
-        "coreIdea": "Salvage und De novo",
-        "correctReasoning": "Phosphoribosyltransferasen katalysieren entsprechende Salvage-Reaktionen. Die Ringsysteme werden schrittweise aufgebaut. De novo und Wiederverwertung können parallel beitragen.",
+        "coreIdea": "Neusynthese und Wiederverwertung können in derselben Zelle zur Deckung des Bedarfs beitragen. Die Wege unterscheiden sich vor allem in der Herkunft des Rings.",
+        "correctReasoning": "Aus Adenin kann mit PRPP unmittelbar AMP entstehen. Der Aufbau des Purinrings aus kleinen Molekülen erfordert weitere Schritte und Energie. Ein hoher Bedarf macht beide Wege vereinbar.",
         "wrongAnswerExplanations": {
-          "A": "Phosphoribosyltransferasen katalysieren entsprechende Salvage-Reaktionen.",
-          "B": "Die Ringsysteme werden schrittweise aufgebaut.",
-          "C": "Wiederverwertung ist auch in ruhenden Zellen wichtig.",
-          "D": "De novo und Wiederverwertung können parallel beitragen."
-        }
+          "A": "Die Adenin-Phosphoribosyltransferase verbindet die vorhandene Base mit dem Ribosephosphatrest und setzt Pyrophosphat frei.",
+          "B": "Mehrere Schritte bis IMP sind ATP-abhängig. Der Energieaufwand endet deshalb nicht mit der Aktivierung der Ribose.",
+          "C": "Die Hypoxanthin-Guanin-Phosphoribosyltransferase kann beide Purinbasen umsetzen. Aus Guanin entsteht GMP und aus Hypoxanthin IMP.",
+          "D": "Ruhende Zellen benötigen beispielsweise weiterhin Nukleotide für RNA und den Energiestoffwechsel. Die Nutzung vorhandener Bausteine spart Syntheseaufwand."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "SIB ExPASy · EC 2.4.2.7 · Adenin-Phosphoribosyltransferase",
+            "url": "https://enzyme.expasy.org/EC/2.4.2.7"
+          },
+          {
+            "title": "MedlinePlus Genetics · HPRT1 · Purinwiederverwertung beim Menschen",
+            "url": "https://medlineplus.gov/genetics/gene/hprt1/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Purinsynthese» treffen zu?",
+      "stem": "Beim Aufbau des Purinrings von IMP werden neun Ringatome zusammengefügt. Beurteile die Herkunft dieser Atome sowie die weitere Verarbeitung des Nukleotids.",
       "options": [
         {
-          "text": "Glycin, Glutamin und Aspartat tragen zum Aufbau des Purinrings bei.",
+          "text": "Glycin, Glutamin und Aspartat liefern zusammen die vier Stickstoffatome des Rings.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Formyl-THF liefert C1-Bausteine.",
+          "text": "Zwei getrennte Übertragungen aus N¹⁰-Formyl-THF liefern jeweils ein Kohlenstoffatom.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "AMP und GMP entstehen im De-novo-Weg ohne gemeinsames Zwischenprodukt.",
+          "text": "Der Ringschluss zum Purin erfolgt erst nach der Trennung in den AMP- und den GMP-Zweig.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Purinring wird erst nach vollständiger Synthese an Ribose angehängt.",
+          "text": "Bei der De-novo-Synthese von Purinnukleotiden wird die fertig aufgebaute freie Base mit der Ribose von PRPP verbunden.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Mehrere Vorstufen liefern unterschiedliche Ringatome. B: Damit ist die Purinsynthese an den Folatstoffwechsel gekoppelt. C: Beide gehen von IMP aus. D: Er wird schrittweise am Ribosegerüst aufgebaut. Quelle: Originalunterlagen, PDF-S. 9–11.",
+      "explanation": "Der Purinring besteht aus fünf Kohlenstoff- und vier Stickstoffatomen. Mehrere Stoffwechselwege steuern einzelne Atome oder Gruppen von Atomen bei. Glycin liefert zwei C und ein N. Glutamin liefert zwei N, Aspartat ein N, Formyl-THF zwei C und Hydrogencarbonat ein C. Der fertige Ring gehört zum gemeinsamen Vorläufer IMP. Ein Stickstoff stammt aus Glycin, zwei aus den Amidgruppen zweier Glutaminmoleküle und einer aus Aspartat. Damit sind alle vier Ringstickstoffe erfasst. Bei zwei verschiedenen Schritten wird eine Formylgruppe eingebracht. Ihre Kohlenstoffatome bleiben im fertigen Purinring erhalten. IMP trägt bereits das geschlossene Doppelringsystem. Die Wege ändern danach die Substituenten an diesem gemeinsamen Gerüst. Beim vollständigen Neuaufbau entsteht der Purinring auf einem vorhandenen Ribosegerüst. Eine fertige freie Purinbase kann dagegen in die Wiederverwertung eintreten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Purinsynthese"
+        "Herkunft der Purinringatome"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Purinsynthese"
+        "Herkunft der Purinringatome"
       ],
-      "questionGoal": "Purinsynthese",
+      "questionGoal": "Die neun Atome des Purindoppelrings ihren unmittelbaren Quellen zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Purinsynthese",
-        "correctReasoning": "Mehrere Vorstufen liefern unterschiedliche Ringatome. Damit ist die Purinsynthese an den Folatstoffwechsel gekoppelt.",
+        "coreIdea": "Der Purinring besteht aus fünf Kohlenstoff- und vier Stickstoffatomen. Mehrere Stoffwechselwege steuern einzelne Atome oder Gruppen von Atomen bei.",
+        "correctReasoning": "Glycin liefert zwei C und ein N. Glutamin liefert zwei N, Aspartat ein N, Formyl-THF zwei C und Hydrogencarbonat ein C. Der fertige Ring gehört zum gemeinsamen Vorläufer IMP.",
         "wrongAnswerExplanations": {
-          "A": "Mehrere Vorstufen liefern unterschiedliche Ringatome.",
-          "B": "Damit ist die Purinsynthese an den Folatstoffwechsel gekoppelt.",
-          "C": "Beide gehen von IMP aus.",
-          "D": "Er wird schrittweise am Ribosegerüst aufgebaut."
-        }
+          "A": "Ein Stickstoff stammt aus Glycin, zwei aus den Amidgruppen zweier Glutaminmoleküle und einer aus Aspartat. Damit sind alle vier Ringstickstoffe erfasst.",
+          "B": "Bei zwei verschiedenen Schritten wird eine Formylgruppe eingebracht. Ihre Kohlenstoffatome bleiben im fertigen Purinring erhalten.",
+          "C": "IMP trägt bereits das geschlossene Doppelringsystem. Die Wege ändern danach die Substituenten an diesem gemeinsamen Gerüst.",
+          "D": "Beim vollständigen Neuaufbau entsteht der Purinring auf einem vorhandenen Ribosegerüst. Eine fertige freie Purinbase kann dagegen in die Wiederverwertung eintreten."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Pyrimidinsynthese» treffen zu?",
+      "stem": "Im menschlichen Pyrimidinweg entstehen nacheinander Dihydroorotat, Orotat und OMP. Beurteile die Zuordnungen zu den Reaktionsschritten auf dem Weg zu UTP.",
       "options": [
         {
-          "text": "Für jede Phosphorylierung eines Nucleotids muss die Base vollständig neu aufgebaut werden.",
+          "text": "Die Oxidation von Dihydroorotat zu Orotat fügt den Ribosephosphatrest an.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der CAD-Komplex vereint mehrere frühe katalytische Funktionen.",
+          "text": "Das CAD-Protein vereinigt drei frühe Enzymaktivitäten auf einer Polypeptidkette.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Pyrimidin-De-novo-Synthese beginnt mit Harnsäure.",
+          "text": "Bei der Umwandlung von OMP in UMP wird der soeben gebundene Zucker abgespalten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Aus UMP können durch Phosphorylierung UDP und UTP entstehen.",
+          "text": "Bei der Bildung von UDP und UTP aus UMP bleibt der Uracilring erhalten.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Phosphatstufe kann unabhängig vom Ringaufbau verändert werden. B: Die Quelle beschreibt drei aktive Zentren in einer Polypeptidkette. C: Sie beginnt mit kleinen Vorstufen, darunter Carbamoylphosphat und Aspartat. D: Anschliessend kann UTP in CTP überführt werden. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Der Ring entsteht vor der Ribosebindung. Mehrere katalytische Funktionen können auf einer einzelnen Polypeptidkette liegen. Die ersten drei Reaktionen liegen beim CAD-Protein. Nach der Oxidation von Dihydroorotat folgt die Verknüpfung von Orotat mit Ribosephosphat. Über OMP und UMP gelangt der Weg zu UTP. Diese Oxidation betrifft das Ringsystem. Der Ribosephosphatrest kommt erst bei der anschliessenden Bildung von OMP hinzu. Die drei katalytischen Bereiche vermitteln die Schritte von der Carbamoylphosphatbildung bis zum Dihydroorotat. Die OMP-Decarboxylase entfernt eine Carboxylgruppe als CO₂. Die Ribosephosphat-Einheit bleibt im UMP erhalten. Die Zelle überträgt weitere Phosphatgruppen auf das Nukleotid. Die chemische Identität der Base ändert sich in diesen Schritten nicht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Pyrimidinsynthese"
+        "Pyrimidinweg und multifunktionelle Enzyme"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pyrimidinsynthese"
+        "Pyrimidinweg und multifunktionelle Enzyme"
       ],
-      "questionGoal": "Pyrimidinsynthese",
+      "questionGoal": "Ringbildung, Ribosebindung und Phosphorylierung entlang des Wegs zu UTP trennen",
       "structuredExplanation": {
-        "coreIdea": "Pyrimidinsynthese",
-        "correctReasoning": "Die Quelle beschreibt drei aktive Zentren in einer Polypeptidkette. Anschliessend kann UTP in CTP überführt werden.",
+        "coreIdea": "Der Ring entsteht vor der Ribosebindung. Mehrere katalytische Funktionen können auf einer einzelnen Polypeptidkette liegen.",
+        "correctReasoning": "Die ersten drei Reaktionen liegen beim CAD-Protein. Nach der Oxidation von Dihydroorotat folgt die Verknüpfung von Orotat mit Ribosephosphat. Über OMP und UMP gelangt der Weg zu UTP.",
         "wrongAnswerExplanations": {
-          "A": "Die Phosphatstufe kann unabhängig vom Ringaufbau verändert werden.",
-          "B": "Die Quelle beschreibt drei aktive Zentren in einer Polypeptidkette.",
-          "C": "Sie beginnt mit kleinen Vorstufen, darunter Carbamoylphosphat und Aspartat.",
-          "D": "Anschliessend kann UTP in CTP überführt werden."
-        }
+          "A": "Diese Oxidation betrifft das Ringsystem. Der Ribosephosphatrest kommt erst bei der anschliessenden Bildung von OMP hinzu.",
+          "B": "Die drei katalytischen Bereiche vermitteln die Schritte von der Carbamoylphosphatbildung bis zum Dihydroorotat.",
+          "C": "Die OMP-Decarboxylase entfernt eine Carboxylgruppe als CO₂. Die Ribosephosphat-Einheit bleibt im UMP erhalten.",
+          "D": "Die Zelle überträgt weitere Phosphatgruppen auf das Nukleotid. Die chemische Identität der Base ändert sich in diesen Schritten nicht."
+        },
+        "references": [
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          },
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "Allosteric regulation of CAD modulates de novo pyrimidine synthesis during the cell cycle",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10064490/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «DNA-Bausteine» treffen zu?",
+      "stem": "Ein Vergleich von UDP und dTMP zeigt Unterschiede am Zucker, an der Base und an der Zahl der Phosphatgruppen. Beurteile die Beiträge der beteiligten Reaktionen.",
       "options": [
         {
-          "text": "Die dTMP-Synthese benötigt als Substrat ein bereits fertiges DNA-Molekül.",
+          "text": "Die Thymidylatsynthase methyliert zunächst UMP, erst danach erfolgt die Reduktion der Ribose.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ribonucleotidreductase erzeugt die Thymin-Methylgruppe direkt.",
+          "text": "Die Reduktion von UDP zu dUDP fügt dem Uracilring die Methylgruppe von Thymin hinzu.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "NADPH liefert letztlich Reduktionsäquivalente für die Desoxyribonucleotidbildung.",
+          "text": "Im Thioredoxin-System liefert NADPH über Thioredoxin-Reduktase und Thioredoxin die Elektronen für die Zuckerreduktion.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein Folatmangel kann die dTMP-Bildung beeinträchtigen.",
+          "text": "Folatmangel begrenzt die Verfügbarkeit der beim Schritt von dUMP zu dTMP benötigten C1-Einheit.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Das Substrat ist dUMP. B: Sie verändert den Zucker, nicht die Uracil-Methylierung. C: Die Übertragung erfolgt über weitere Redoxpartner. D: Der erforderliche C1-Donor hängt vom Folatstoffwechsel ab. Quelle: Originalunterlagen, PDF-S. 15–16.",
+      "explanation": "Die Reduktion am Zucker und die C1-Übertragung auf die Base erfolgen an verschiedenen Substraten und durch verschiedene Enzyme. Die Ribonukleotidreduktase verändert UDP zu dUDP. Für den Schritt von dUMP zu dTMP wird ein Folatderivat benötigt. NADPH stellt über Redoxpartner Elektronen für die Zuckerreduktion bereit. Ihr Substrat dUMP trägt schon Desoxyribose. Die Reduktion am Zucker liegt auf dem beschriebenen Weg zeitlich davor. Die Reduktase verändert die 2′-Position des Zuckers. Der Uracilring bleibt im dUDP unverändert. NADPH gibt Elektronen an ein Redoxsystem ab. Reduziertes Thioredoxin kann anschliessend die Ribonukleotidreduktase regenerieren. Für die Methylgruppe der neuen Base braucht die Thymidylatsynthase N⁵,N¹⁰-Methylen-THF. Ein Mangel an verfügbarem Folat kann diesen Umsatz mindern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "DNA-Bausteine"
+        "Zuckerreduktion und Basenmethylierung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "DNA-Bausteine"
+        "Zuckerreduktion und Basenmethylierung"
       ],
-      "questionGoal": "DNA-Bausteine",
+      "questionGoal": "Die Herkunft von Reduktionsäquivalenten und Kohlenstoff bei der Bildung von DNA-Bausteinen unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "DNA-Bausteine",
-        "correctReasoning": "Die Übertragung erfolgt über weitere Redoxpartner. Der erforderliche C1-Donor hängt vom Folatstoffwechsel ab.",
+        "coreIdea": "Die Reduktion am Zucker und die C1-Übertragung auf die Base erfolgen an verschiedenen Substraten und durch verschiedene Enzyme.",
+        "correctReasoning": "Die Ribonukleotidreduktase verändert UDP zu dUDP. Für den Schritt von dUMP zu dTMP wird ein Folatderivat benötigt. NADPH stellt über Redoxpartner Elektronen für die Zuckerreduktion bereit.",
         "wrongAnswerExplanations": {
-          "A": "Das Substrat ist dUMP.",
-          "B": "Sie verändert den Zucker, nicht die Uracil-Methylierung.",
-          "C": "Die Übertragung erfolgt über weitere Redoxpartner.",
-          "D": "Der erforderliche C1-Donor hängt vom Folatstoffwechsel ab."
-        }
+          "A": "Ihr Substrat dUMP trägt schon Desoxyribose. Die Reduktion am Zucker liegt auf dem beschriebenen Weg zeitlich davor.",
+          "B": "Die Reduktase verändert die 2′-Position des Zuckers. Der Uracilring bleibt im dUDP unverändert.",
+          "C": "NADPH gibt Elektronen an ein Redoxsystem ab. Reduziertes Thioredoxin kann anschliessend die Ribonukleotidreduktase regenerieren.",
+          "D": "Für die Methylgruppe der neuen Base braucht die Thymidylatsynthase N⁵,N¹⁰-Methylen-THF. Ein Mangel an verfügbarem Folat kann diesen Umsatz mindern."
+        },
+        "references": [
+          {
+            "title": "Pyridine Dinucleotides from Molecules to Man · Ribonukleotidreduktase und NADPH",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5737636/"
+          },
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb29_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Poolregulation» treffen zu?",
+      "stem": "Ein Wirkstoff mindert die Aktivität des menschlichen CAD-Proteins. Zugleich ist in einer Zelle UTP knapp und PRPP reichlich vorhanden. Beurteile den Synthesebedarf und die beiden körpereigenen Regulationssignale unabhängig von der Stärke der Arzneiwirkung.",
       "options": [
         {
-          "text": "Eine solche Hemmung betrifft grundsätzlich nur Tumorzellen und nie normale proliferierende Zellen.",
+          "text": "Die Hemmung schont gesunde proliferierende Zellen, weil deren DNA-Bausteine aus einem anderen Syntheseweg stammen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Hemmstoffe der Nucleotidbiosynthese können proliferierende Zellen besonders treffen.",
+          "text": "Ein Pyrimidinmangel trifft rasch proliferierende Zellen besonders stark, weil sie viele DNA-Bausteine benötigen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Endprodukte können frühe Syntheseschritte hemmen.",
+          "text": "Bei niedrigem UTP lässt die hemmende Rückkopplung auf das CAD-Protein nach.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Alle Nucleotidpools sollen unabhängig voneinander unbegrenzt ansteigen.",
+          "text": "Reichlich PRPP verstärkt die körpereigene Hemmung der Carbamoylphosphatbildung am CAD-Protein.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Auch normale Gewebe können betroffen sein. B: Diese haben hohen Bedarf für Nukleinsäuresynthese. C: Dies begrenzt unnötigen Energieverbrauch. D: Ausgeglichene Pools sind für zuverlässige Synthese wichtig. Quelle: Originalunterlagen, PDF-S. 17–19.",
+      "explanation": "Der Pyrimidinbedarf steigt bei der Zellvermehrung. UTP hemmt das CAD-Protein, PRPP aktiviert es. Ein Wirkstoff kann zusätzlich in den Weg eingreifen. Wenig UTP schwächt die Rückkopplungshemmung ab, reichlich PRPP begünstigt die CAD-Aktivität. Beide Signale können der Arzneiwirkung entgegenwirken. Die verbleibende Aktivität ist aus den Angaben nicht berechenbar. Auch gesunde Zellen mit häufiger Teilung benötigen Pyrimidine für die DNA-Synthese. Der betroffene Weg ist kein ausschliessliches Merkmal von Tumorzellen. Vor jeder Teilung muss das Genom kopiert werden. Der damit verbundene Bedarf an Bausteinen macht die Zellvermehrung empfindlich gegenüber einem Engpass. UTP signalisiert als späteres Produkt eine ausreichende Versorgung. Sinkt die UTP-Menge, wird dieses hemmende Signal schwächer. PRPP aktiviert die Carbamoylphosphat-Synthetase II im CAD-Protein. Es signalisiert zugleich die Verfügbarkeit einer Vorstufe, die später für die OMP-Bildung benötigt wird.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Poolregulation"
+        "Bedarf und Rückkopplung am CAD-Protein"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Poolregulation"
+        "Bedarf und Rückkopplung am CAD-Protein"
       ],
-      "questionGoal": "Poolregulation",
+      "questionGoal": "Zwei Regulationssignale der Pyrimidinsynthese mit der gegenläufigen Arzneiwirkung vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Poolregulation",
-        "correctReasoning": "Diese haben hohen Bedarf für Nukleinsäuresynthese. Dies begrenzt unnötigen Energieverbrauch.",
+        "coreIdea": "Der Pyrimidinbedarf steigt bei der Zellvermehrung. UTP hemmt das CAD-Protein, PRPP aktiviert es. Ein Wirkstoff kann zusätzlich in den Weg eingreifen.",
+        "correctReasoning": "Wenig UTP schwächt die Rückkopplungshemmung ab, reichlich PRPP begünstigt die CAD-Aktivität. Beide Signale können der Arzneiwirkung entgegenwirken. Die verbleibende Aktivität ist aus den Angaben nicht berechenbar.",
         "wrongAnswerExplanations": {
-          "A": "Auch normale Gewebe können betroffen sein.",
-          "B": "Diese haben hohen Bedarf für Nukleinsäuresynthese.",
-          "C": "Dies begrenzt unnötigen Energieverbrauch.",
-          "D": "Ausgeglichene Pools sind für zuverlässige Synthese wichtig."
-        }
+          "A": "Auch gesunde Zellen mit häufiger Teilung benötigen Pyrimidine für die DNA-Synthese. Der betroffene Weg ist kein ausschliessliches Merkmal von Tumorzellen.",
+          "B": "Vor jeder Teilung muss das Genom kopiert werden. Der damit verbundene Bedarf an Bausteinen macht die Zellvermehrung empfindlich gegenüber einem Engpass.",
+          "C": "UTP signalisiert als späteres Produkt eine ausreichende Versorgung. Sinkt die UTP-Menge, wird dieses hemmende Signal schwächer.",
+          "D": "PRPP aktiviert die Carbamoylphosphat-Synthetase II im CAD-Protein. Es signalisiert zugleich die Verfügbarkeit einer Vorstufe, die später für die OMP-Bildung benötigt wird."
+        },
+        "references": [
+          {
+            "title": "Allosteric regulation of CAD modulates de novo pyrimidine synthesis during the cell cycle",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10064490/"
+          },
+          {
+            "title": "Regulation of mammalian nucleotide metabolism and biosynthesis · Synthesezweige und Rückkopplung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4344498/"
+          },
+          {
+            "title": "National Cancer Institute · Chemotherapy to Treat Cancer · Teilungsaktive gesunde Zellen",
+            "url": "https://www.cancer.gov/about-cancer/treatment/types/chemotherapy"
+          }
+        ]
       }
     },
     {
@@ -1198,54 +1415,64 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Abbauvergleich» treffen zu?",
+      "stem": "Beim Abbau einer Mischung aus Adenin-, Guanin-, Uracil- und Thyminverbindungen entstehen unterschiedliche Endprodukte. Beurteile die Aussagen zum menschlichen Stoffwechsel.",
       "options": [
         {
-          "text": "Beim Pyrimidinabbau können kleine lösliche Stoffwechselmetabolite entstehen.",
+          "text": "Beim Abbau des Uracilrings entsteht nach mehreren Schritten β-Alanin.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Löslichkeit eines Abbauprodukts spielt für Ablagerungen keine Rolle.",
+          "text": "Eine höhere Löslichkeit von Mononatriumurat würde bei gleicher Konzentration die Kristallbildung begünstigen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Pyrimidinringe werden beim Menschen ausschliesslich zu Harnsäure abgebaut.",
+          "text": "Xanthin ist das gemeinsame Zwischenprodukt beim Abbau von Uracil und Thymin.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Purinabbau führt beim Menschen zu Harnsäure.",
+          "text": "Der Abbau von Guanin führt über Xanthin zur Harnsäure.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dazu gehören beispielsweise β-Alanin oder β-Aminoisobutyrat. B: Geringe Löslichkeit begünstigt Kristallbildung bei Übersättigung. C: Ihre Ringe werden zu anderen Metaboliten abgebaut. D: Die Quelle nennt sie als charakteristisches Endprodukt. Quelle: Originalunterlagen, PDF-S. 20–21.",
+      "explanation": "Beim Pyrimidinabbau wird der Ring geöffnet. Der Purinabbau führt dagegen zur Harnsäure mit erhaltenem Doppelringsystem. Uracil kann zu β-Alanin und Thymin zu β-Aminoisobutyrat abgebaut werden. Beide Purinwege führen über Xanthin zur Harnsäure, deren Salz bei Übersättigung ausfallen kann. Nach Reduktion und Ringöffnung wird unter Abgabe von CO₂ und Ammoniak β-Alanin gebildet. Höhere Löslichkeit verringert bei gleicher Konzentration die Übersättigung. Diese ist eine wichtige Voraussetzung der Kristallbildung. Xanthin gehört zum Purinabbau. Die beiden Pyrimidine führen nach der Ringöffnung zu unterschiedlichen kleineren Produkten. Aus Guanin entsteht durch Desaminierung Xanthin. Dessen weitere Oxidation führt zum charakteristischen Endprodukt des menschlichen Purinabbaus.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Abbauvergleich"
+        "Abbauprodukte der Basen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Abbauvergleich"
+        "Abbauprodukte der Basen"
       ],
-      "questionGoal": "Abbauvergleich",
+      "questionGoal": "An Ringöffnung und Löslichkeit die menschlichen Abbauwege voneinander unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Abbauvergleich",
-        "correctReasoning": "Dazu gehören beispielsweise β-Alanin oder β-Aminoisobutyrat. Die Quelle nennt sie als charakteristisches Endprodukt.",
+        "coreIdea": "Beim Pyrimidinabbau wird der Ring geöffnet. Der Purinabbau führt dagegen zur Harnsäure mit erhaltenem Doppelringsystem.",
+        "correctReasoning": "Uracil kann zu β-Alanin und Thymin zu β-Aminoisobutyrat abgebaut werden. Beide Purinwege führen über Xanthin zur Harnsäure, deren Salz bei Übersättigung ausfallen kann.",
         "wrongAnswerExplanations": {
-          "A": "Dazu gehören beispielsweise β-Alanin oder β-Aminoisobutyrat.",
-          "B": "Geringe Löslichkeit begünstigt Kristallbildung bei Übersättigung.",
-          "C": "Ihre Ringe werden zu anderen Metaboliten abgebaut.",
-          "D": "Die Quelle nennt sie als charakteristisches Endprodukt."
-        }
+          "A": "Nach Reduktion und Ringöffnung wird unter Abgabe von CO₂ und Ammoniak β-Alanin gebildet.",
+          "B": "Höhere Löslichkeit verringert bei gleicher Konzentration die Übersättigung. Diese ist eine wichtige Voraussetzung der Kristallbildung.",
+          "C": "Xanthin gehört zum Purinabbau. Die beiden Pyrimidine führen nach der Ringöffnung zu unterschiedlichen kleineren Produkten.",
+          "D": "Aus Guanin entsteht durch Desaminierung Xanthin. Dessen weitere Oxidation führt zum charakteristischen Endprodukt des menschlichen Purinabbaus."
+        },
+        "references": [
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          },
+          {
+            "title": "AHRQ · Gout · Harnsäure, Urat und Kristallablagerungen",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK350130/"
+          }
+        ]
       }
     },
     {
@@ -1261,54 +1488,72 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB29",
-      "stem": "Welche Aussagen zum Thema «Versorgung der Replikation» treffen zu?",
+      "stem": "In einer menschlichen Zelle sind ATP und Ribose-5-phosphat reichlich vorhanden. Die Bildung von dTMP ist eingeschränkt und die Wiederverwertung gleicht den Mangel nicht aus. Beurteile die Bereitstellung der Bausteine für DNA und RNA.",
       "options": [
         {
-          "text": "Ribosebereitstellung allein genügt nicht zur Synthese aller dNTPs.",
+          "text": "Die Bildung der aktivierten Ribose PRPP aus Ribose-5-phosphat benötigt ATP.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "RNA-Synthese verwendet ausschliesslich Desoxyribonucleosidtriphosphate.",
+          "text": "Die RNA-Polymerase benötigt für den Einbau von Uracil denselben dTTP-Vorrat wie die DNA-Polymerase.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Blockade der dTMP-Synthese kann die DNA-Synthese trotz vorhandener anderer Basen limitieren.",
+          "text": "Der Engpass bei dTMP gefährdet die Replikation selbst bei ausreichenden Mengen der drei anderen dNTPs.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein hoher ATP-Spiegel ersetzt automatisch jedes fehlende dNTP.",
+          "text": "Die DNA-Polymerase kann an einer Adeninposition der Matrize überschüssiges ATP als passenden Ersatz für dTTP verwenden.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Basenaufbau, Reduktion und Phosphorylierungen sind ebenfalls nötig. B: Sie verwendet Ribonucleosidtriphosphate. C: Der fehlende Baustein lässt sich nicht beliebig ersetzen. D: DNA-Polymerasen benötigen die verschiedenen passenden dNTPs. Quelle: Originalunterlagen, PDF-S. 6–19.",
+      "explanation": "Die Replikation erfordert einen ausreichenden Vorrat jedes einzelnen Desoxyribonukleosidtriphosphats. Energie und ein gemeinsamer Zucker allein sichern diesen Vorrat nicht. Ein Engpass bei dTMP kann zu wenig dTTP für die Replikation nach sich ziehen. ATP kann Phosphat übertragen, ersetzt jedoch den spezifischen DNA-Baustein nicht. Die RNA-Synthese benötigt regulär UTP anstelle von dTTP. Bei der Bildung von Phosphoribosylpyrophosphat überträgt ATP eine Diphosphatgruppe auf Ribose-5-phosphat. Dabei entsteht AMP. Die RNA-Polymerase verwendet UTP für Uracil. Dieses besitzt Ribose und eine andere Base als dTTP. Aus dTMP entsteht über dTDP das benötigte dTTP. Sinkt dessen Vorrat, fehlen passende Bausteine gegenüber Adenin in der Matrize. An dieser Stelle wird im regulären DNA-Doppelstrang Thymin benötigt. ATP besitzt sowohl eine andere Base als auch Ribose anstelle von Desoxyribose.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB29",
-        "Versorgung der Replikation"
+        "Bausteinbedarf in der S-Phase"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Versorgung der Replikation"
+        "Bausteinbedarf in der S-Phase"
       ],
-      "questionGoal": "Versorgung der Replikation",
+      "questionGoal": "Einen einzelnen Engpass im Vorrat an DNA-Bausteinen von einer allgemeinen Energieknappheit trennen",
       "structuredExplanation": {
-        "coreIdea": "Versorgung der Replikation",
-        "correctReasoning": "Basenaufbau, Reduktion und Phosphorylierungen sind ebenfalls nötig. Der fehlende Baustein lässt sich nicht beliebig ersetzen.",
+        "coreIdea": "Die Replikation erfordert einen ausreichenden Vorrat jedes einzelnen Desoxyribonukleosidtriphosphats. Energie und ein gemeinsamer Zucker allein sichern diesen Vorrat nicht.",
+        "correctReasoning": "Ein Engpass bei dTMP kann zu wenig dTTP für die Replikation nach sich ziehen. ATP kann Phosphat übertragen, ersetzt jedoch den spezifischen DNA-Baustein nicht. Die RNA-Synthese benötigt regulär UTP anstelle von dTTP.",
         "wrongAnswerExplanations": {
-          "A": "Basenaufbau, Reduktion und Phosphorylierungen sind ebenfalls nötig.",
-          "B": "Sie verwendet Ribonucleosidtriphosphate.",
-          "C": "Der fehlende Baustein lässt sich nicht beliebig ersetzen.",
-          "D": "DNA-Polymerasen benötigen die verschiedenen passenden dNTPs."
-        }
+          "A": "Bei der Bildung von Phosphoribosylpyrophosphat überträgt ATP eine Diphosphatgruppe auf Ribose-5-phosphat. Dabei entsteht AMP.",
+          "B": "Die RNA-Polymerase verwendet UTP für Uracil. Dieses besitzt Ribose und eine andere Base als dTTP.",
+          "C": "Aus dTMP entsteht über dTDP das benötigte dTTP. Sinkt dessen Vorrat, fehlen passende Bausteine gegenüber Adenin in der Matrize.",
+          "D": "An dieser Stelle wird im regulären DNA-Doppelstrang Thymin benötigt. ATP besitzt sowohl eine andere Base als auch Ribose anstelle von Desoxyribose."
+        },
+        "references": [
+          {
+            "title": "SIB ExPASy · EC 2.7.6.1 · PRPP-Synthetase",
+            "url": "https://enzyme.expasy.org/EC/2.7.6.1"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     }
   ]

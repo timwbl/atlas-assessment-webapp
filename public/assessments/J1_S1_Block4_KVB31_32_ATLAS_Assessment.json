@@ -5,23 +5,23 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB31&32_Transgene_Organismen_2025_Albrecht. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Keimbahnvererbung klar von somatischer Veränderung getrennt. Poly-A-Signal nicht als Translationstermination übernommen. NHEJ erzeugt nicht zwingend Knockouts. Kernklone nicht als in mtDNA/Epigenetik vollständig identisch dargestellt; Primärbelege zu CRISPR in review/block4_notes.md.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB31/32 · Transgene Organismen und Genome Editing. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
-      "text": "Transgenese und Anwendungen in Forschung und Produktion erklären."
+      "text": "Transgene Merkmale, gewebespezifische Expression und medizinische Anwendungen beurteilen."
     },
     {
       "id": "lo2",
-      "text": "Pronukleusinjektion, ES-Zell-Methode und Kerntransfer unterscheiden."
+      "text": "Bei Modellen mit klassischer Pronukleusinjektion, embryonalen Stammzellen oder Kerntransfer die genetischen und entwicklungsbiologischen Befunde unterscheiden."
     },
     {
       "id": "lo3",
-      "text": "Gezieltes Gene Targeting, Selektion, Chimären und Vererbung erklären."
+      "text": "Chimärismus, Vererbung und die Grenzen der Auswahl nach indirekten Merkmalen in Modellstudien erklären."
     },
     {
       "id": "lo4",
-      "text": "CRISPR/Cas9 sowie NHEJ und HDR mechanistisch einordnen."
+      "text": "Die Molekülrollen bei CRISPR/Cas9 und die Folgen natürlicher Reparatur von DNA-Doppelstrangbrüchen unterscheiden."
     }
   ],
   "questions": [
@@ -36,59 +36,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Eigenschaft ermöglicht die Weitergabe eines stabil eingeführten Transgens an Nachkommen?",
+      "stem": "Ein Tier besitzt einen zusätzlichen DNA-Abschnitt. Welcher Befund zeigt am unmittelbarsten, dass der Abschnitt bei sexueller Fortpflanzung an Nachkommen gelangen kann?",
       "options": [
         {
-          "text": "Eine einzelne Zellkultur exprimiert es nach Transfektion für einige Stunden.",
+          "text": "Das zugehörige Protein ist im Blut des Tiers messbar.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es wird vorübergehend in isolierten Leberzellen exprimiert.",
+          "text": "Die zugehörige mRNA ist in Zellen der Leber vorhanden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das gereinigte Transgenprotein wird ins Blut injiziert.",
+          "text": "Das Merkmal bleibt nach mehreren Teilungen von Hautzellen sichtbar.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es liegt nur als freie DNA ausserhalb der Zellen vor.",
+          "text": "Der DNA-Abschnitt liegt stabil im Erbgut der Muskelzellen vor.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das Transgen ist in keimbahnbeitragenden Zellen vorhanden.",
+          "text": "Ein Teil der reifen Keimzellen trägt den Abschnitt im Genom.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Transiente Kultur-Expression belegt keine Keimbahnintegration. B: Somatische Expression allein ist nicht erblich. C: Proteinverabreichung integriert keine Erbinformation. D: Extrazelluläre DNA ist kein stabiler Keimbahnbestandteil. E: Nur eine entsprechende Keimbahnbeteiligung ermöglicht reguläre Vererbung. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Für die sexuelle Vererbung muss die genetische Information über eine Keimzelle in die nächste Generation gelangen können. Solche Keimzellen können den Abschnitt bei der Befruchtung weitergeben. Ist nur ein Teil Träger, bleibt die Übertragung auf einen bestimmten Nachkommen offen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Keimbahntransgenese"
+        "Keimbahn und Transgen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Keimbahntransgenese"
+        "Keimbahn und Transgen"
       ],
-      "questionGoal": "Keimbahntransgenese",
+      "questionGoal": "Den Befund mit unmittelbarer Bedeutung für die sexuelle Vererbung erkennen",
       "structuredExplanation": {
-        "coreIdea": "Keimbahntransgenese",
-        "correctReasoning": "Nur eine entsprechende Keimbahnbeteiligung ermöglicht reguläre Vererbung.",
+        "coreIdea": "Für die sexuelle Vererbung muss die genetische Information über eine Keimzelle in die nächste Generation gelangen können.",
+        "correctReasoning": "Solche Keimzellen können den Abschnitt bei der Befruchtung weitergeben. Ist nur ein Teil Träger, bleibt die Übertragung auf einen bestimmten Nachkommen offen.",
         "wrongAnswerExplanations": {
-          "A": "Transiente Kultur-Expression belegt keine Keimbahnintegration.",
-          "B": "Somatische Expression allein ist nicht erblich.",
-          "C": "Proteinverabreichung integriert keine Erbinformation.",
-          "D": "Extrazelluläre DNA ist kein stabiler Keimbahnbestandteil."
-        }
+          "A": "Der Blutbefund zeigt, dass ein Genprodukt vorhanden ist. Er belegt keine DNA in den Keimzellen.",
+          "B": "Der Nachweis belegt die Expression in einem Körpergewebe. Eine Beteiligung der Keimbahn folgt daraus nicht.",
+          "C": "Die Weitergabe innerhalb einer somatischen Zelllinie betrifft die mitotischen Nachkommen dieser Zellen. Sie sagt wenig über die Keimzellen aus.",
+          "D": "Die Stabilität erklärt das Fortbestehen im betreffenden Gewebe. Muskelzellen liefern bei der sexuellen Fortpflanzung kein Erbgut an die nächste Generation."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Germ Line",
+            "url": "https://www.genome.gov/genetics-glossary/germ-line"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Transgenic",
+            "url": "https://www.genome.gov/genetics-glossary/Transgenic"
+          }
+        ]
       }
     },
     {
@@ -102,59 +112,77 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Ein humanes Protein soll in der Milch transgener Tiere produziert werden. Welche Konstruktion passt am besten?",
+      "stem": "Leberzellen und Milchdrüsenzellen eines Tiers enthalten gleich viele Kopien desselben Transgens pro Zelle. In den Milchdrüsenzellen entstehen pro Zelle und Stunde mehr Transkripte dieses Gens. Was erklärt den Unterschied am unmittelbarsten?",
       "options": [
         {
-          "text": "Nur die Proteinsequenz als gereinigtes Protein im Pronukleus.",
+          "text": "Die Milchdrüse enthält insgesamt mehr Zellen mit dem Transgen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ausschliesslich ein Polyadenylierungssignal ohne Promotor und Gen.",
+          "text": "Die Ribosomen der Milchdrüse übersetzen jede mRNA häufiger.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein gewebsunabhängiger Promotor ohne Protein-kodierende Sequenz.",
+          "text": "Die zugehörige mRNA wird in der Milchdrüse langsamer abgebaut.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Milchdrüsenspezifischer Promotor vor der kodierenden Sequenz mit geeigneten 3′-Signalen.",
+          "text": "In der Milchdrüse sind die aktivierenden Transkriptionsfaktoren des Gens stärker wirksam.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Eine Promotordeletionskassette ohne alternativen Transkriptionsstart.",
+          "text": "Das fertige Protein bleibt in der Milchdrüse länger stabil.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist keine vererbbare DNA-Expressionskassette. B: Das Signal allein stellt weder Transkriptionsstart noch Produktsequenz bereit. C: Ein Promotor allein kodiert das Produkt nicht. D: Der Promotor richtet die Expression auf das gewünschte Gewebe aus. E: Sie ermöglicht keine gezielte Expression des gewünschten Produkts. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Zellen mit demselben Erbgut können unterschiedliche Transkriptionsfaktoren und unterschiedliche Zugänglichkeit der DNA aufweisen. Diese Faktoren können die Häufigkeit erhöhen, mit der die Transkription beginnt. So entstehen bei gleicher Kopienzahl pro Zelle und Stunde mehr Transkripte.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Gewebespezifische Expression"
+        "Gewebespezifische Transkriptionsrate"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gewebespezifische Expression"
+        "Gewebespezifische Transkriptionsrate"
       ],
-      "questionGoal": "Gewebespezifische Expression",
+      "questionGoal": "Bei gleicher Kopienzahl die RNA-Neubildung pro Zelle und Zeiteinheit vom Bestand an RNA unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Gewebespezifische Expression",
-        "correctReasoning": "Der Promotor richtet die Expression auf das gewünschte Gewebe aus.",
+        "coreIdea": "Zellen mit demselben Erbgut können unterschiedliche Transkriptionsfaktoren und unterschiedliche Zugänglichkeit der DNA aufweisen.",
+        "correctReasoning": "Diese Faktoren können die Häufigkeit erhöhen, mit der die Transkription beginnt. So entstehen bei gleicher Kopienzahl pro Zelle und Stunde mehr Transkripte.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist keine vererbbare DNA-Expressionskassette.",
-          "B": "Das Signal allein stellt weder Transkriptionsstart noch Produktsequenz bereit.",
-          "C": "Ein Promotor allein kodiert das Produkt nicht.",
-          "E": "Sie ermöglicht keine gezielte Expression des gewünschten Produkts."
-        }
+          "A": "Die Zahl der Zellen könnte die RNA-Menge im ganzen Organ beeinflussen. Der Vergleich gilt für jeweils eine Zelle.",
+          "B": "Mehr Translationsvorgänge pro mRNA können die Proteinmenge erhöhen. Sie betreffen einen späteren Schritt als die beobachtete Transkription.",
+          "C": "Langsamerer Abbau könnte die Menge vorhandener mRNA erhöhen. Er erklärt für sich keine höhere Rate der Neubildung.",
+          "E": "Die Halbwertszeit des Proteins beeinflusst dessen Menge. Sie liefert keine unmittelbare Erklärung für die unterschiedliche Rate der RNA-Synthese."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Transgenic",
+            "url": "https://www.genome.gov/genetics-glossary/Transgenic"
+          },
+          {
+            "title": "FDA · ATryn · Herkunft des rekombinanten Antithrombins",
+            "url": "https://www.fda.gov/media/75529/download?attachment=#page=15"
+          },
+          {
+            "title": "National Human Genome Research Institute · Gene expression",
+            "url": "https://www.genome.gov/genetics-glossary/Gene-Expression"
+          }
+        ]
       }
     },
     {
@@ -168,101 +196,115 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Einschränkung ist für die klassische Pronukleus-Mikroinjektion besonders typisch?",
+      "stem": "Zwei unabhängige Mauslinien tragen je eine Kopie derselben zusätzlichen DNA-Sequenz. Bei Linie I liegt sie mitten in einem körpereigenen Gen, bei Linie II zwischen zwei Genen. Nur bei Linie I tritt eine Stoffwechselstörung auf. Welche Schlussfolgerung ist gerechtfertigt?",
       "options": [
         {
-          "text": "Jede injizierte Zygote liefert garantiert eine gleich exprimierende transgene Linie.",
+          "text": "Die Stoffwechselstörung ist dem zusätzlichen Genprodukt allein zuzuschreiben.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Integration erfolgt gewöhnlich an nicht gezielt festgelegten Genomstellen.",
+          "text": "Eine Störung des körpereigenen Gens kommt als Mitursache des Befunds in Linie I infrage.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sie ersetzt grundsätzlich exakt ein bestimmtes Zielallel durch homologe Rekombination.",
+          "text": "Das betroffene körpereigene Gen hat in Linie I seine Funktion vollständig verloren.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie erzeugt ausschliesslich transiente Expression ohne mögliche Integration.",
+          "text": "In Linie II bleibt die zusätzliche Sequenz wegen ihrer Lage zwischen zwei Genen inaktiv.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie benötigt zwingend vorher selektierte embryonale Stammzellen.",
+          "text": "Die gleiche Kopienzahl bedeutet, dass beide Linien gleich viel zusätzliches Genprodukt bilden.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Effizienz und Expressionsstärke variieren. B: Positionseffekte und Insertionsmutagenese können die Linie beeinflussen. C: Das kennzeichnet gezieltes Targeting, nicht klassische Zufallsintegration. D: Eine stabile Integration ist gerade Ziel der Methode. E: DNA wird direkt in die Zygote injiziert. Quelle: Originalunterlagen, PDF-S. 17.",
+      "explanation": "Eine zusätzliche Sequenz innerhalb eines Gens kann dessen Funktion beeinträchtigen. Aus dem gemeinsamen Auftreten mit einem Merkmal lässt sich dessen Ursache noch nicht sicher ableiten. Die zusätzliche Sequenz könnte eine für die Genfunktion wichtige Region unterbrechen. Ob das betroffene Gen tatsächlich an der Stoffwechselstörung beteiligt ist, bleibt offen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Pronukleusinjektion"
+        "Genomort und Ursache eines Merkmals"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pronukleusinjektion"
+        "Genomort und Ursache eines Merkmals"
       ],
-      "questionGoal": "Pronukleusinjektion",
+      "questionGoal": "Eine mögliche Störung eines körpereigenen Gens von einer gesicherten Wirkung des zusätzlichen Genprodukts unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Pronukleusinjektion",
-        "correctReasoning": "Positionseffekte und Insertionsmutagenese können die Linie beeinflussen.",
+        "coreIdea": "Eine zusätzliche Sequenz innerhalb eines Gens kann dessen Funktion beeinträchtigen. Aus dem gemeinsamen Auftreten mit einem Merkmal lässt sich dessen Ursache noch nicht sicher ableiten.",
+        "correctReasoning": "Die zusätzliche Sequenz könnte eine für die Genfunktion wichtige Region unterbrechen. Ob das betroffene Gen tatsächlich an der Stoffwechselstörung beteiligt ist, bleibt offen.",
         "wrongAnswerExplanations": {
-          "A": "Effizienz und Expressionsstärke variieren.",
-          "C": "Das kennzeichnet gezieltes Targeting, nicht klassische Zufallsintegration.",
-          "D": "Eine stabile Integration ist gerade Ziel der Methode.",
-          "E": "DNA wird direkt in die Zygote injiziert."
-        }
+          "A": "Die Lage innerhalb eines vorhandenen Gens liefert eine weitere mögliche Erklärung. Zur Menge und Wirkung des zusätzlichen Genprodukts fehlen Angaben.",
+          "C": "Die Lage im Gen allein verrät weder die betroffene Teilfunktion noch das Ausmass einer möglichen Einschränkung.",
+          "D": "Auch zwischen zwei Genen kann ein DNA-Abschnitt transkribiert werden. Über seine Aktivität in Linie II liegen keine Daten vor.",
+          "E": "Bei gleicher Kopienzahl kann die Genaktivität je nach chromosomaler Umgebung unterschiedlich ausfallen."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Chromosomal Position Effects",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68055012"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Transgenic",
+            "url": "https://www.genome.gov/genetics-glossary/Transgenic"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Knockout",
+            "url": "https://www.genome.gov/genetics-glossary/Knockout"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Zwei Mauslinien tragen dieselbe Transgenkassette, exprimieren sie aber unterschiedlich stark. Welche Erklärung passt?",
+      "stem": "Zwei Mauslinien tragen je eine Kopie desselben Transgens an unterschiedlichen Genomorten. Im gleichen Zelltyp entstehen daraus unterschiedlich viele neue Transkripte. Welche Erklärung beschreibt einen Positionseffekt?",
       "options": [
         {
-          "text": "Eine cDNA enthält definitionsgemäss alle regulatorischen Eigenschaften jedes Genomortes.",
+          "text": "In der aktiveren Linie sind mehr Kopien des Transgens vorhanden.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Verschiedene Integrationsorte beeinflussen die lokale Regulation.",
+          "text": "An den beiden Genomorten ist das Chromatin unterschiedlich gut zugänglich.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Das Transgen muss deswegen in beiden Linien fehlen.",
+          "text": "Ein Codon des Transgens hat abhängig vom Chromosom eine andere Bedeutung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Unterschied beweist eine abweichende Codonbedeutung in jeder Linie.",
+          "text": "In einer Linie wird die reife mRNA nach ihrer Bildung schneller abgebaut.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Identische Promotorsequenzen garantieren unabhängig vom Integrationsort identische Expression.",
+          "text": "Die Produktmenge unterscheidet sich wegen verschieden schneller Proteinfaltung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die isolierte cDNA ersetzt keine Chromatinumgebung. B: Chromatinumgebung und benachbarte Elemente können die Expression verändern. C: Unterschiedliche Expression ist auch bei vorhandenem Transgen möglich. D: Der genetische Code wird nicht durch den Integrationsort geändert. E: Der genomische Kontext kann trotzdem verschieden sein. Quelle: Originalunterlagen, PDF-S. 17–19.",
+      "explanation": "Die Aktivität eines Gens kann von der Zugänglichkeit des Chromatins und regulatorischen Einflüssen in seiner chromosomalen Nachbarschaft abhängen. Die unterschiedliche Verpackung beeinflusst, wie gut Faktoren der Transkription den Abschnitt erreichen. Der chromosomale Kontext erklärt so die abweichenden Syntheseraten bei gleicher Sequenz.",
       "trap": "",
       "tags": [
         "J1",
@@ -272,21 +314,31 @@
         "Positionseffekt"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Positionseffekt"
       ],
-      "questionGoal": "Positionseffekt",
+      "questionGoal": "Den Einfluss der Chromatinumgebung von Kopienzahl und RNA-Abbau abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Positionseffekt",
-        "correctReasoning": "Chromatinumgebung und benachbarte Elemente können die Expression verändern.",
+        "coreIdea": "Die Aktivität eines Gens kann von der Zugänglichkeit des Chromatins und regulatorischen Einflüssen in seiner chromosomalen Nachbarschaft abhängen.",
+        "correctReasoning": "Die unterschiedliche Verpackung beeinflusst, wie gut Faktoren der Transkription den Abschnitt erreichen. Der chromosomale Kontext erklärt so die abweichenden Syntheseraten bei gleicher Sequenz.",
         "wrongAnswerExplanations": {
-          "A": "Die isolierte cDNA ersetzt keine Chromatinumgebung.",
-          "C": "Unterschiedliche Expression ist auch bei vorhandenem Transgen möglich.",
-          "D": "Der genetische Code wird nicht durch den Integrationsort geändert.",
-          "E": "Der genomische Kontext kann trotzdem verschieden sein."
-        }
+          "A": "Die Kopienzahl könnte die Transkriptmenge beeinflussen. Hier wurde für beide Linien je eine Kopie angegeben.",
+          "C": "Die Zuordnung von Codons zu Aminosäuren betrifft die Translation. Der Genomort verändert diese Zuordnung im betrachteten Zelltyp nicht.",
+          "D": "Ein anderer RNA-Abbau kann den Bestand an reifer mRNA ändern. Die Beobachtung betrifft ausdrücklich die Neubildung von Transkripten.",
+          "E": "Die Faltung folgt auf die Translation und beschreibt die Verarbeitung des Proteins. Sie ist kein Positionseffekt auf die Transkriptionsrate."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Chromosomal Position Effects",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68055012"
+          },
+          {
+            "title": "NCBI Bookshelf · The Epigenome · Histonmodifikationen und Genaktivität",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK595933/?report=reader"
+          }
+        ]
       }
     },
     {
@@ -300,59 +352,73 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Was kennzeichnet embryonale Stammzellen im beschriebenen ES-Zell-Verfahren?",
+      "stem": "Nachkommen einer embryonalen Stammzelle gehören zu Zelltypen aller drei Keimblätter. Eine eigenständige Entwicklung einschliesslich der nötigen extraembryonalen Gewebe ist nicht möglich. Wie wird dieses Potenzial bezeichnet?",
       "options": [
         {
-          "text": "Sie sind bereits ausschliesslich auf reife Erythrozyten festgelegt.",
+          "text": "Unipotenz",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie können zu verschiedenen Zelltypen der drei Keimblätter beitragen.",
+          "text": "Pluripotenz",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sie können nach genetischer Veränderung niemals mehr differenzieren.",
+          "text": "Totipotenz",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Jede ES-Zelle bildet unter allen Bedingungen allein einen vollständigen Organismus inklusive extraembryonaler Gewebe.",
+          "text": "Multipotenz",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ihr Genom besteht nur aus dem eingeführten Transgen.",
+          "text": "Terminale Differenzierung",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: ES-Zellen haben eine breitere Differenzierungspotenz. B: Diese Pluripotenz ermöglicht breite Beiträge in Chimären. C: Geeignete veränderte ES-Zellen können weiter zur Entwicklung beitragen. D: Dies verwechselt Pluripotenz mit Totipotenz. E: Das übrige zelluläre Genom bleibt vorhanden. Quelle: Originalunterlagen, PDF-S. 20–21.",
+      "explanation": "Pluripotente Stammzellen können Zelltypen aller drei Keimblätter hervorbringen. Eine eigenständige Entwicklung zu einem gesamten Organismus geht darüber hinaus. Die Zelle kann zu Ektoderm, Mesoderm und Endoderm beitragen. Die fehlende eigenständige Gesamtentwicklung grenzt das Potenzial von Totipotenz ab.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Pluripotenz"
+        "Pluripotenz embryonaler Stammzellen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pluripotenz"
+        "Pluripotenz embryonaler Stammzellen"
       ],
-      "questionGoal": "Pluripotenz",
+      "questionGoal": "Ein Entwicklungspotenzial über drei Keimblätter von der Bildung eines ganzen Organismus abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Pluripotenz",
-        "correctReasoning": "Diese Pluripotenz ermöglicht breite Beiträge in Chimären.",
+        "coreIdea": "Pluripotente Stammzellen können Zelltypen aller drei Keimblätter hervorbringen. Eine eigenständige Entwicklung zu einem gesamten Organismus geht darüber hinaus.",
+        "correctReasoning": "Die Zelle kann zu Ektoderm, Mesoderm und Endoderm beitragen. Die fehlende eigenständige Gesamtentwicklung grenzt das Potenzial von Totipotenz ab.",
         "wrongAnswerExplanations": {
-          "A": "ES-Zellen haben eine breitere Differenzierungspotenz.",
-          "C": "Geeignete veränderte ES-Zellen können weiter zur Entwicklung beitragen.",
-          "D": "Dies verwechselt Pluripotenz mit Totipotenz.",
-          "E": "Das übrige zelluläre Genom bleibt vorhanden."
-        }
+          "A": "Ein einziges mögliches Differenzierungsziel wäre mit Nachkommen aus drei Keimblättern nicht vereinbar.",
+          "C": "Dazu gehörte auch das für die Gesamtentwicklung notwendige extraembryonale Potenzial. Diese Voraussetzung fehlt im Fall.",
+          "D": "Multipotente Zellen können mehrere verwandte Zelltypen bilden. Das beobachtete Potenzial über drei Keimblätter geht weiter.",
+          "E": "Eine ausgereifte Zelle besitzt im normalen Gewebe nicht die beschriebene breite Fähigkeit zur Bildung unterschiedlicher Zelltypen."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Pluripotent Stem Cells",
+            "url": "https://ncbi.nlm.nih.gov/mesh/68039904"
+          },
+          {
+            "title": "NIH · Stem Cell Basics · Differenzierungspotenzial",
+            "url": "https://stemcells.nih.gov/info/basics/stc-basics/"
+          },
+          {
+            "title": "NIH · Pluripotent stem cells: origin, maintenance and induction",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/20669057/"
+          }
+        ]
       }
     },
     {
@@ -366,59 +432,73 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Warum ist die nach ES-Zell-Injektion entstehende Maus zunächst eine Chimäre?",
+      "stem": "Bei zwei Mäusen gibt es je zwei genetisch verschiedene Zellgruppen. Bei Maus I gehen beide auf eine Zygote zurück. Eine Variante trat erst in einer ihrer Tochterzellen auf. Bei Maus II stammt jede Gruppe von einer anderen Zygote. Welche Zuordnung beschreibt die Herkunft der Zellgruppen?",
       "options": [
         {
-          "text": "Sämtliche Zellen haben zwingend beide Zielallele ausgeschaltet.",
+          "text": "Beide Mäuse sind Chimären.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es enthält definitionsgemäss nur extrazelluläre Fremd-DNA.",
+          "text": "Beide Mäuse weisen ein genetisches Mosaik auf.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jede einzelne Zelle besitzt obligatorisch zwei vollständige Zellkerne.",
+          "text": "Maus I ist eine Chimäre, Maus II weist ein genetisches Mosaik auf.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Das Tier besitzt ausschliesslich mütterliche Zellen.",
+          "text": "Bei beiden Mäusen erklärt die Heterozygotie der Ursprungszellen die beiden Gruppen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ihre Zellpopulationen können aus Wirtsblastozyste und injizierten ES-Zellen stammen.",
+          "text": "Maus I weist ein genetisches Mosaik auf, Maus II ist eine Chimäre.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Der ES-Zell-Beitrag und der Allelstatus müssen geprüft werden. B: Die genetisch verschiedenen Zellen sind Bestandteil des Tiers. C: Chimärismus bezeichnet verschiedene Zellpopulationen, keine notwendige Zweikernigkeit. D: Auch die injizierten ES-Zellen können beitragen. E: Damit enthält sie Zellen verschiedener genetischer Herkunft. Quelle: Originalunterlagen, PDF-S. 23–24.",
+      "explanation": "Ein genetisches Mosaik entsteht aus einer gemeinsamen Zygote. In einer Chimäre kommen Zelllinien aus verschiedenen Zygoten zusammen. Bei Maus I unterscheidet die spätere Variante zwei Zweige derselben Zelllinie. Bei Maus II bestanden von Anfang an getrennte zygotische Ursprünge.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Chimäre"
+        "Ursprung genetisch verschiedener Zellgruppen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Chimäre"
+        "Ursprung genetisch verschiedener Zellgruppen"
       ],
-      "questionGoal": "Chimäre",
+      "questionGoal": "Zwei Fälle anhand der Abstammung ihrer Zellgruppen einem Mosaik oder einer Chimäre zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Chimäre",
-        "correctReasoning": "Damit enthält sie Zellen verschiedener genetischer Herkunft.",
+        "coreIdea": "Ein genetisches Mosaik entsteht aus einer gemeinsamen Zygote. In einer Chimäre kommen Zelllinien aus verschiedenen Zygoten zusammen.",
+        "correctReasoning": "Bei Maus I unterscheidet die spätere Variante zwei Zweige derselben Zelllinie. Bei Maus II bestanden von Anfang an getrennte zygotische Ursprünge.",
         "wrongAnswerExplanations": {
-          "A": "Der ES-Zell-Beitrag und der Allelstatus müssen geprüft werden.",
-          "B": "Die genetisch verschiedenen Zellen sind Bestandteil des Tiers.",
-          "C": "Chimärismus bezeichnet verschiedene Zellpopulationen, keine notwendige Zweikernigkeit.",
-          "D": "Auch die injizierten ES-Zellen können beitragen."
-        }
+          "A": "Bei Maus I entstand die genetische Verschiedenheit erst innerhalb der Nachkommenschaft einer Zygote. Eine zweite Ursprungszygote fehlt.",
+          "B": "Bei Maus I passt der gemeinsame Ursprung zu einem Mosaik. Bei Maus II stammen die beiden Gruppen von verschiedenen Zygoten.",
+          "C": "Diese Zuordnung vertauscht die Ursprünge. Nur bei Maus II gehen die Zellgruppen auf verschiedene Zygoten zurück.",
+          "D": "Heterozygotie beschreibt verschiedene Allele innerhalb einer Zelle. Bei einer gewöhnlichen mitotischen Teilung erhalten beide Tochterzellen beide Allele."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Mosaicism und Chimerism",
+            "url": "https://www.genome.gov/genetics-glossary/Mosaicism"
+          },
+          {
+            "title": "MedlinePlus · Autosomal recessive · Mendelsche Vererbung",
+            "url": "https://medlineplus.gov/ency/article/002052.htm"
+          },
+          {
+            "title": "National Human Genome Research Institute · Genotype",
+            "url": "https://www.genome.gov/genetics-glossary/genotype"
+          }
+        ]
       }
     },
     {
@@ -432,125 +512,159 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Ein Targetingvektor trägt neo innerhalb und tk ausserhalb der Homologiearme. Welches Profil wird durch die beschriebene Kombination aus positiver Selektion und Ganciclovir begünstigt?",
+      "stem": "Das Archiv umfasst 80 Berichte über je ein Tier. Eine auffällige Fellzeichnung galt als Hinweis auf eine erbliche Variante. In die Auswertung kamen Berichte mit diesem Hinweis. Berichte ohne Verlaufsdaten schieden aus. Welcher Anteil des Archivs blieb übrig und was sagt die Abbildung über den Genotyp dieser Tiere aus?",
       "options": [
         {
-          "text": "Ausschliesslich Zellen mit möglichst vielen zufälligen tk-Integrationen.",
+          "text": "60 % erfüllen beide Kriterien. Der Genotyp bleibt offen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "neo-negativ und tk-positiv.",
+          "text": "75 % erfüllen beide Kriterien. Der Genotyp bleibt offen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "neo-negativ und tk-negativ.",
+          "text": "45 % erfüllen beide Kriterien. Die Variante ist bei diesen Tieren belegt.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "neo-positiv und tk-negativ.",
+          "text": "45 % erfüllen beide Kriterien. Der Genotyp bleibt offen.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "neo-positiv und tk-positiv.",
+          "text": "60 % erfüllen beide Kriterien. Die Variante ist bei diesen Tieren belegt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: tk erhöht gerade die Empfindlichkeit gegen Ganciclovir. B: Ohne Resistenzmarker fehlt positive Selektion; tk vermittelt Ganciclovirempfindlichkeit. C: Nichtintegrierte Zellen scheitern an der positiven Selektion. D: Gezielter Austausch kann neo integrieren, ohne das ausserhalb liegende tk mitzunehmen. E: Diese Zellen können an der negativen Selektion scheitern. Quelle: Originalunterlagen, PDF-S. 25–26.",
+      "explanation": "Die beiden Kriterien betreffen die Fellzeichnung und die Verfügbarkeit von Verlaufsdaten. Die Fellzeichnung allein erlaubt keinen sicheren Schluss auf die betreffende DNA-Variante. Bei 36 der 48 Berichte mit auffälliger Fellzeichnung liegen Verlaufsdaten vor. Das sind 36 von 80 Berichten oder 45 %. Die Tabelle enthält keinen genetischen Nachweis.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Positiv-Negativ-Selektion"
+        "Phänotypischer Hinweis und Einschlusskriterien"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Positiv-Negativ-Selektion"
+        "Phänotypischer Hinweis und Einschlusskriterien"
       ],
-      "questionGoal": "Positiv-Negativ-Selektion",
+      "questionGoal": "Den Anteil der Berichte mit passendem Phänotyp und dokumentiertem Verlauf berechnen und die Aussage zum Genotyp begrenzen",
       "structuredExplanation": {
-        "coreIdea": "Positiv-Negativ-Selektion",
-        "correctReasoning": "Gezielter Austausch kann neo integrieren, ohne das ausserhalb liegende tk mitzunehmen.",
+        "coreIdea": "Die beiden Kriterien betreffen die Fellzeichnung und die Verfügbarkeit von Verlaufsdaten. Die Fellzeichnung allein erlaubt keinen sicheren Schluss auf die betreffende DNA-Variante.",
+        "correctReasoning": "Bei 36 der 48 Berichte mit auffälliger Fellzeichnung liegen Verlaufsdaten vor. Das sind 36 von 80 Berichten oder 45 %. Die Tabelle enthält keinen genetischen Nachweis.",
         "wrongAnswerExplanations": {
-          "A": "tk erhöht gerade die Empfindlichkeit gegen Ganciclovir.",
-          "B": "Ohne Resistenzmarker fehlt positive Selektion; tk vermittelt Ganciclovirempfindlichkeit.",
-          "C": "Nichtintegrierte Zellen scheitern an der positiven Selektion.",
-          "E": "Diese Zellen können an der negativen Selektion scheitern."
+          "A": "48 der 80 Berichte nennen die Fellzeichnung. Bei 12 davon fehlen die Verlaufsdaten. Die 60 % berücksichtigen nur das erste Kriterium.",
+          "B": "36 von 48 Berichten mit der Fellzeichnung enthalten Verlaufsdaten. Das ergibt 75 % innerhalb dieser Teilgruppe. Gefragt ist der Anteil an allen 80 Berichten.",
+          "C": "Die Zahl der Berichte stimmt. Auch bei dokumentiertem Verlauf bleibt die Fellzeichnung ein indirekter Hinweis auf die Variante.",
+          "E": "Die 48 Berichte mit Hinweis umfassen auch 12 ohne Verlaufsdaten. Aus der Fellzeichnung allein lässt sich zudem keine bestimmte Variante sicher ableiten."
+        },
+        "references": [
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Analyzing and Interpreting Data · Bedeutung der Gruppenauswahl",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+          },
+          {
+            "title": "National Human Genome Research Institute · Phenotype",
+            "url": "https://www.genome.gov/genetics-glossary/Phenotype"
+          },
+          {
+            "title": "National Human Genome Research Institute · Genotype",
+            "url": "https://www.genome.gov/genetics-glossary/genotype"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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37Rm6Yt/udf14g3nPTevLyqreuFfHzBavk9n5e47evq2G1dRSwZlih37jzHStNhsdOPqJa88/SBVfe/B2zdu23P43+99dclWT61Ot3XnAXr7+lA6luhvT95/640ryVvr225ctWnt0qdefbuJNj1TU2vHzgPHn3/s7oko4FBRU99DG6CMIMitN676x7MPG2UYb2HlFZc/acjmGrnB6+rpP3HmfFxUKIqibDb7kzde/Pg/L/YPDN739D/oGS8oir769EN3b1l38fUNTQysiVFWVWt6Y+lgJ375qQe3rF9GbfehO2967Z0vzeYpjc3JMxey80voS1AU3bBi4T+ff4Q6T+7avO6v//rg8Mmz1DoarW7b7oPLF8ykTk4AJgekcIArJr+kglGnlsvhLJ0/g4r5nJ0cFs1JY1ztmls7Ms/n27otBEFWLZ6TvuPr/T9/fOS3z07t+vaFx+9JioskH83OK66uM+p6FgoELz1xH6NwqYO9+MkHbgsJ9KUv7Ozuzcopsr51Lofz+L23rFk6j/5enB0dHrjtRmcno/K9ao3GetKhWXweb9XiuUKBUZtofnGFaftQQWkVY3ozbw/3+TOTbd1iRnZeY4tRK6+DnfiVpx6iF1Pjcbn33rLhhlWL6KsNlSM8M15XXC6H8+QDt21Zv5zeAyDx9njkrk0i4xZirVbXazw2axLegkgoePn/Hsj48/s937+fsee7379864HbN3pYrkYyenweLzEmgp4G3dndW30x6bmto5tRTiQqPMjJgVko2qyi8urT53LpSxAEWbdswT+fe4QRoMRHh7//+nOMAt4are63PYd7aedwdX2TafLGglmpf3/2YXrtajabfcuGFY/es+WSnTn1Ta2MXwAURW+9ceUtNwxHz6Tp0+JeePwe+mlAEER65vmuHqMur/HS0yulz1mDIEhESIDp+LxpcVEP3nETj8t1sBNHhgYunJ16y4YV9GPIZrM5HDbHXHCMoojhoaH/JrQK3pnzBYwvC/lFu3nDcvp2nR0dXn3mwfG6GVZrtPuOnmb0e8RHhb305P3088Td1fmVpx8MDzbqRqioacgrtpZeD8BEgAAaXBl6PXboxFlGcoWvj+f0aXHUnyiKzp+V4upslDCq0+sPHMuwNektPDjg5aceoKoQ+Pp43n/bDWTVAgzDzpwvYLSQxUSELJidYvo6vt4eqxbPnTM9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",
+          "alt": "Berichte mit Hinweis auf die Variante haben 36-mal Verlaufsdaten und 12-mal keine. Bei Berichten ohne Hinweis liegen 18-mal Verlaufsdaten vor und fehlen 14-mal."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb31_32_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Zwei heterozygote Tiere (+/−) werden gekreuzt. Unter mendelscher Vererbung ohne Viabilitätsunterschiede: Welcher Anteil der Nachkommen ist −/−?",
+      "stem": "Beide Eltern eines Stammbaums tragen an einem autosomalen Ort die Allele V und v. Die Vererbung folgt den mendelschen Regeln, die Überlebenschancen sind gleich. Von einem Nachkommen ist bekannt, dass er mindestens ein v trägt. Wie wahrscheinlich ist der Genotyp vv?",
       "options": [
         {
-          "text": "Alle.",
+          "text": "Drei Viertel",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Drei Viertel.",
+          "text": "Zwei Drittel",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Keiner.",
+          "text": "Die Hälfte",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Hälfte.",
+          "text": "Ein Viertel",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Viertel.",
+          "text": "Ein Drittel",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Beide Eltern können auch ein Plusallel übertragen. B: Dies ist der Anteil mit mindestens einem Minusallel. C: Beide Eltern können das Minusallel übertragen. D: Dies ist der erwartete Anteil Heterozygoter, nicht Homozygoter −/−. E: Die Kombinationen +/+, +/−, −/+ und −/− sind gleich wahrscheinlich. Quelle: Originalunterlagen, PDF-S. 24.",
+      "explanation": "Bei zwei heterozygoten Eltern verteilen sich die Genotypen VV, Vv und vv im Verhältnis 1 zu 2 zu 1. Eine Zusatzinformation kann die Bezugsgruppe einschränken. Von den vier Kombinationen VV, Vv, vV und vv entfällt VV. Die beiden heterozygoten Kombinationen und vv sind gleich wahrscheinlich. Eine von drei erfüllt die Bedingung vv.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Kreuzung"
+        "Mendelsche Verteilung in einer Teilgruppe"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kreuzung"
+        "Mendelsche Verteilung in einer Teilgruppe"
       ],
-      "questionGoal": "Kreuzung",
+      "questionGoal": "Bei zwei heterozygoten Eltern die Wahrscheinlichkeit für eine homozygote Variante unter allen Trägern berechnen",
       "structuredExplanation": {
-        "coreIdea": "Kreuzung",
-        "correctReasoning": "Die Kombinationen +/+, +/−, −/+ und −/− sind gleich wahrscheinlich.",
+        "coreIdea": "Bei zwei heterozygoten Eltern verteilen sich die Genotypen VV, Vv und vv im Verhältnis 1 zu 2 zu 1. Eine Zusatzinformation kann die Bezugsgruppe einschränken.",
+        "correctReasoning": "Von den vier Kombinationen VV, Vv, vV und vv entfällt VV. Die beiden heterozygoten Kombinationen und vv sind gleich wahrscheinlich. Eine von drei erfüllt die Bedingung vv.",
         "wrongAnswerExplanations": {
-          "A": "Beide Eltern können auch ein Plusallel übertragen.",
-          "B": "Dies ist der Anteil mit mindestens einem Minusallel.",
-          "C": "Beide Eltern können das Minusallel übertragen.",
-          "D": "Dies ist der erwartete Anteil Heterozygoter, nicht Homozygoter −/−."
-        }
+          "A": "Drei der vier gleich wahrscheinlichen Kombinationen enthalten mindestens ein v. Das ist die Wahrscheinlichkeit der bereits bekannten Zusatzinformation.",
+          "B": "Unter den drei verbleibenden Kombinationen sind zwei heterozygot. Gefragt ist die einzige homozygote Kombination vv.",
+          "C": "Jeder Elternteil gibt sein v mit Wahrscheinlichkeit 1/2 weiter. Nach Berücksichtigung der Zusatzinformation ist die Wahrscheinlichkeit für zwei v anders.",
+          "D": "Ohne Zusatzinformation gilt für vv die Wahrscheinlichkeit 1/2 × 1/2 = 1/4. Der Genotyp VV ist hier aber bereits ausgeschlossen."
+        },
+        "references": [
+          {
+            "title": "MedlinePlus · Autosomal recessive · Mendelsche Vererbung",
+            "url": "https://medlineplus.gov/ency/article/002052.htm"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Germ Line",
+            "url": "https://www.genome.gov/genetics-glossary/germ-line"
+          }
+        ]
       }
     },
     {
@@ -564,59 +678,77 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Was ist beim somatischen Kerntransfer der entscheidende Beitrag der entkernten Eizelle?",
+      "stem": "Beim Schaf Dolly stammte das Kerngenom aus einer differenzierten Körperzelle. Wie konnten sich daraus so unterschiedliche Zelltypen wie Muskel- und Nervenzellen entwickeln?",
       "options": [
         {
-          "text": "Sie garantiert identische mitochondriale DNA mit dem Kernspender.",
+          "text": "Im Zellkern wurden die bei der Differenzierung verlorenen Gene durch Kopien aus der Eizelle ersetzt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ihr Cytoplasma ermöglicht Reprogrammierung und frühe Entwicklung des übertragenen Kerns.",
+          "text": "Einflüsse des Eizellzytoplasmas veränderten die Aktivität der im Zellkern erhaltenen Gene.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sie beseitigt gezielt jede einzelne DNA-Sequenz des Spenderkerns.",
+          "text": "Die verschiedenen Gewebe erhielten bei den Zellteilungen jeweils nur die für sie benötigten Chromosomen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie liefert einen zweiten vollständigen mütterlichen Zellkern zur gewöhnlichen Befruchtung.",
+          "text": "Die unterschiedlichen Zelltypen beruhten auf dauerhaft verschiedenen Vorräten an RNA aus der Eizelle.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie macht sämtliche Nachkommen ohne weitere Eingriffe transgen.",
+          "text": "Bei der Entwicklung veränderte sich die Basenfolge der inaktiven Gene je nach Gewebe.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Mitochondrien stammen überwiegend aus der Eizelle. B: Der Kern stammt von der Spenderzelle; Eizellfaktoren unterstützen den Neustart. C: Der Spenderkern liefert gerade die Kerninformation. D: Der eigene Kern wurde entfernt. E: Klonierung allein führt kein zusätzliches Transgen ein. Quelle: Originalunterlagen, PDF-S. 28–30.",
+      "explanation": "Bei der Differenzierung bleiben die Gene für andere Zellfunktionen weitgehend erhalten. Welche davon aktiv sind, kann sich im Verlauf der Entwicklung ändern. Durch die Reprogrammierung konnten zuvor inaktive Gene wieder aktiv werden. Später entwickelten sich in den einzelnen Geweben unterschiedliche Muster der Genaktivität.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Kerntransfer"
+        "Reprogrammierung eines somatischen Zellkerns"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kerntransfer"
+        "Reprogrammierung eines somatischen Zellkerns"
       ],
-      "questionGoal": "Kerntransfer",
+      "questionGoal": "Die Entstehung verschiedener Zelltypen mit der erhaltenen Erbinformation eines differenzierten Zellkerns erklären",
       "structuredExplanation": {
-        "coreIdea": "Kerntransfer",
-        "correctReasoning": "Der Kern stammt von der Spenderzelle; Eizellfaktoren unterstützen den Neustart.",
+        "coreIdea": "Bei der Differenzierung bleiben die Gene für andere Zellfunktionen weitgehend erhalten. Welche davon aktiv sind, kann sich im Verlauf der Entwicklung ändern.",
+        "correctReasoning": "Durch die Reprogrammierung konnten zuvor inaktive Gene wieder aktiv werden. Später entwickelten sich in den einzelnen Geweben unterschiedliche Muster der Genaktivität.",
         "wrongAnswerExplanations": {
-          "A": "Mitochondrien stammen überwiegend aus der Eizelle.",
-          "C": "Der Spenderkern liefert gerade die Kerninformation.",
-          "D": "Der eigene Kern wurde entfernt.",
-          "E": "Klonierung allein führt kein zusätzliches Transgen ein."
-        }
+          "A": "Die Gene für andere Gewebe waren im Kern der Körperzelle weitgehend erhalten. Ihre fehlende Aktivität in dieser Zelle bedeutet keinen Verlust der DNA.",
+          "C": "Bei gewöhnlichen Mitosen wird der vollständige Chromosomensatz an beide Tochterzellen weitergegeben. Eine gewebespezifische Aufteilung der Chromosomen erklärt die Differenzierung nicht.",
+          "D": "RNA der Eizelle kann die frühe Entwicklung beeinflussen. Die späteren Gewebe bilden laufend eigene Transkripte und erhalten so ihre unterschiedlichen Funktionen.",
+          "E": "Eine Zelle kann Gene aktivieren oder stilllegen, während deren Basenfolge erhalten bleibt. Für die beschriebenen Gewebe sind keine solchen Sequenzänderungen belegt."
+        },
+        "references": [
+          {
+            "title": "Yamanaka · Nobel Lecture · The Winding Road to Pluripotency · Reprogrammierung",
+            "url": "https://www.nobelprize.org/uploads/2018/06/yamanaka-lecture.pdf#page=1"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Cloning",
+            "url": "https://www.genome.gov/genetics-glossary/Cloning"
+          },
+          {
+            "title": "NIH · Stem Cell Basics · Differenzierungspotenzial",
+            "url": "https://stemcells.nih.gov/info/basics/stc-basics/"
+          },
+          {
+            "title": "National Human Genome Research Institute · Gene expression",
+            "url": "https://www.genome.gov/genetics-glossary/Gene-Expression"
+          }
+        ]
       }
     },
     {
@@ -630,59 +762,73 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Kombination lenkt das übliche Cas9-System zur gewählten Zielregion?",
+      "stem": "Zwei DNA-Abschnitte stimmen in der Anzahl jeder Basensorte überein. Die Reihenfolge der Basen ist verschieden. Wie trägt die RNA in einem natürlichen Cas9-Komplex dazu bei, solche Abschnitte zu unterscheiden?",
       "options": [
         {
-          "text": "Eine beliebige RNA unabhängig von ihrer Sequenz und jedem PAM.",
+          "text": "Die RNA erkennt den Anteil an Guanin und Cytosin im jeweiligen DNA-Abschnitt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Komplementäre Leit-RNA und ein geeignetes benachbartes PAM.",
+          "text": "Ein Abschnitt der RNA kann mit einer komplementären Folge von DNA-Basen paaren.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Eine homologe Reparaturvorlage ohne Leit-RNA und ohne Zielerkennung.",
+          "text": "Die RNA unterscheidet die DNA-Abschnitte anhand der Zahl ihrer Phosphatgruppen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nur die Expression von Cas9 ohne passende Leit-RNA.",
+          "text": "Die RNA erkennt die unterschiedliche Verteilung von Ribose und Desoxyribose in den DNA-Abschnitten.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Nur ein passendes PAM ohne komplementäre Leit-RNA.",
+          "text": "Die RNA wird in ein Peptid übersetzt, das die beiden DNA-Abschnitte unterscheidet.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Zielerkennung ist sequenzabhängig. B: RNA-Basenpaarung und PAM-Erkennung ermöglichen Zielbindung und Schnitt. C: Die Vorlage allein lenkt das Cas9-System nicht zur Schnittstelle. D: Cas9 benötigt die RNA-vermittelte Sequenzspezifität. E: PAM allein legt die programmierte Zielsequenz nicht fest. Quelle: Originalunterlagen, PDF-S. 32–33.",
+      "explanation": "Bei der komplementären Basenpaarung kommt es auf die Reihenfolge der Basen an. Zwei Abschnitte können trotz gleicher Zusammensetzung unterschiedliche Paarungsmöglichkeiten bieten. Für die Paarung kommt es darauf an, welche Basen einander an den einzelnen Positionen gegenüberliegen. Daher kann die RNA zur Unterscheidung gleich zusammengesetzter DNA-Abschnitte beitragen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Cas9-Zielerkennung"
+        "Sequenzabhängige Erkennung durch RNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Cas9-Zielerkennung"
+        "Sequenzabhängige Erkennung durch RNA"
       ],
-      "questionGoal": "Cas9-Zielerkennung",
+      "questionGoal": "Die Rolle eines RNA-Abschnitts bei der Unterscheidung von DNA-Sequenzen aus dem Prinzip der Basenpaarung erklären",
       "structuredExplanation": {
-        "coreIdea": "Cas9-Zielerkennung",
-        "correctReasoning": "RNA-Basenpaarung und PAM-Erkennung ermöglichen Zielbindung und Schnitt.",
+        "coreIdea": "Bei der komplementären Basenpaarung kommt es auf die Reihenfolge der Basen an. Zwei Abschnitte können trotz gleicher Zusammensetzung unterschiedliche Paarungsmöglichkeiten bieten.",
+        "correctReasoning": "Für die Paarung kommt es darauf an, welche Basen einander an den einzelnen Positionen gegenüberliegen. Daher kann die RNA zur Unterscheidung gleich zusammengesetzter DNA-Abschnitte beitragen.",
         "wrongAnswerExplanations": {
-          "A": "Die Zielerkennung ist sequenzabhängig.",
-          "C": "Die Vorlage allein lenkt das Cas9-System nicht zur Schnittstelle.",
-          "D": "Cas9 benötigt die RNA-vermittelte Sequenzspezifität.",
-          "E": "PAM allein legt die programmierte Zielsequenz nicht fest."
-        }
+          "A": "Die Anteile von Guanin und Cytosin stimmen laut Befund überein. Ihre Häufigkeit allein beschreibt die Reihenfolge nicht.",
+          "C": "Bei gleicher Länge und gleichen Enden tragen beide DNA-Abschnitte gleich viele Phosphatgruppen. Im Rückgrat ist die Reihenfolge der Basen nicht abgebildet.",
+          "D": "Die Nukleotide beider DNA-Abschnitte enthalten Desoxyribose. Der Zucker unterscheidet hier die Nukleinsäureklassen, nicht die beiden Basenfolgen.",
+          "E": "Der an der Erkennung beteiligte RNA-Abschnitt wirkt durch Basenpaarung. Dafür wird er im Komplex nicht in ein Peptid übersetzt."
+        },
+        "references": [
+          {
+            "title": "MedlinePlus Genetics · What are genome editing and CRISPR-Cas9? · Begriffliche Einführung",
+            "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          }
+        ]
       }
     },
     {
@@ -696,125 +842,153 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Nach Cas9-Schnitt wird eine kleine Insertion im Zielgen gefunden. Welche Interpretation ist am besten?",
+      "stem": "Nach einem spontanen DNA-Bruch sind in einem Gen drei Basenpaare hinzugekommen. In der reifen mRNA liegen die drei zusätzlichen Basen zwischen der ersten und der zweiten Base eines Codons in der Mitte der codierenden Region. Die übrige Sequenz und der Translationsstart sind unverändert. Was folgt für das weitere Leseraster und die Proteinaktivität?",
       "options": [
         {
-          "text": "Der Befund beweist zwingend HDR mit einer externen Vorlage.",
+          "text": "Das nachfolgende Leseraster bleibt erhalten. Die Aktivität geht durch die Unterbrechung des Codons verloren.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Cas9 selbst synthetisiert alle eingefügten Nucleotide als DNA-Polymerase.",
+          "text": "Das nachfolgende Leseraster verschiebt sich um zwei Basen. Die Wirkung auf die Aktivität bleibt offen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "NHEJ kann solche Indels erzeugen; ob ein Funktionsverlust vorliegt, muss geprüft werden.",
+          "text": "Das nachfolgende Leseraster bleibt erhalten. Die Wirkung auf die Aktivität bleibt offen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "NHEJ erfordert immer zwei vollständige homologe Chromosomen als Kopiervorlage.",
+          "text": "Das nachfolgende Leseraster verschiebt sich um eine Base. Die Aktivität geht dadurch verloren.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Jede reparierte Schnittstelle ist garantiert ein vollständiger Genverlust.",
+          "text": "Das nachfolgende Leseraster bleibt erhalten. Damit bleibt auch die Aktivität erhalten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Eine kleine Insertion kann ohne solche Vorlage entstehen. B: Cas9 ist primär eine Endonuclease. C: Nicht jede Reparatur und nicht jedes Indel führt zwingend zum Knockout. D: Der Weg kann Enden ohne entsprechende homologe Vorlage verknüpfen. E: Reparatur kann auch funktionserhaltend verlaufen. Quelle: Originalunterlagen, PDF-S. 34.",
+      "explanation": "Ein Codon umfasst drei Basen. Zusätzliche Basen in einem ganzen Vielfachen von drei lassen die Gruppierung hinter der betroffenen Stelle unverändert. Die lokale Sequenzänderung kann funktionell bedeutsam sein. Drei zusätzliche Basen entsprechen einer Triplettlänge. Hinter dem betroffenen Codon stehen die ursprünglichen Basen wieder in denselben Dreiergruppen. Welche Aminosäuren oder Signale lokal entstehen und was dies für die Aktivität bedeutet, ist unbekannt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "NHEJ"
+        "Leseraster und Proteinaktivität nach einer Insertion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "NHEJ"
+        "Leseraster und Proteinaktivität nach einer Insertion"
       ],
-      "questionGoal": "NHEJ",
+      "questionGoal": "Die lokale Änderung eines Codons und das nachfolgende Leseraster von der unbekannten Wirkung auf das Protein unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "NHEJ",
-        "correctReasoning": "Nicht jede Reparatur und nicht jedes Indel führt zwingend zum Knockout.",
+        "coreIdea": "Ein Codon umfasst drei Basen. Zusätzliche Basen in einem ganzen Vielfachen von drei lassen die Gruppierung hinter der betroffenen Stelle unverändert. Die lokale Sequenzänderung kann funktionell bedeutsam sein.",
+        "correctReasoning": "Drei zusätzliche Basen entsprechen einer Triplettlänge. Hinter dem betroffenen Codon stehen die ursprünglichen Basen wieder in denselben Dreiergruppen. Welche Aminosäuren oder Signale lokal entstehen und was dies für die Aktivität bedeutet, ist unbekannt.",
         "wrongAnswerExplanations": {
-          "A": "Eine kleine Insertion kann ohne solche Vorlage entstehen.",
-          "B": "Cas9 ist primär eine Endonuclease.",
-          "D": "Der Weg kann Enden ohne entsprechende homologe Vorlage verknüpfen.",
-          "E": "Reparatur kann auch funktionserhaltend verlaufen."
-        }
+          "A": "Die lokale Codonfolge kann sich ändern. Ob davon eine für die Funktion wichtige Stelle betroffen ist, lässt sich aus der Position innerhalb eines Codons allein nicht ableiten.",
+          "B": "Die Lage innerhalb des Codons bestimmt, welche Basen lokal neu gruppiert werden. Für das nachfolgende Raster zählt die Gesamtzahl der eingefügten Basen.",
+          "D": "Eine zusätzliche Triplettlänge entspricht keiner Verschiebung um eine Base. Auch ein Funktionsverlust ist durch den Befund nicht belegt.",
+          "E": "Die unveränderte Gruppierung der späteren Codons lässt die örtliche Änderung offen. Diese kann die Funktion des Proteins beeinträchtigen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Frameshift Mutation",
+            "url": "https://www.genome.gov/genetics-glossary/Frameshift-Mutation?id=68"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Ergänzung unterstützt die gezielte Einführung einer vorgegebenen Sequenzänderung über HDR?",
+      "stem": "In G1 trägt eine menschliche Körperzelle an einem autosomalen Genort die Allele M und N. Die DNA wird fehlerfrei verdoppelt. In G2 betrifft ein spontaner Doppelstrangbruch eine der Kopien von M. Weshalb liegt jetzt im Unterschied zu G1 eine weitere Kopie von M für die homologe Reparatur vor?",
       "options": [
         {
-          "text": "Ausschliesslich mehr Ganciclovir ohne Targetingkonstrukt.",
+          "text": "Die komplementären Stränge von M zählen seit Beginn von G2 als zwei getrennte Chromosomen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Nur ein längerer unspezifischer Hitzeschritt.",
+          "text": "Das homologe Chromosom mit N übernimmt bei der Verdopplung die Variante M.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine geeignete homologe DNA-Reparaturvorlage mit der gewünschten Änderung.",
+          "text": "Die Schwesterchromatiden des Chromosoms mit M enthalten vor dem Bruch je eine Kopie dieses Allels.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Vollständige Entfernung aller zellulären Reparaturenzyme.",
+          "text": "Durch Verdopplung allein des Chromosoms mit M entstehen zwei Kopien von M neben einer Kopie von N.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine zweite beliebige RNA ohne Zielkomplementarität.",
+          "text": "Erst die Trennung der Schwesterchromatiden in der Mitose erzeugt die zweite Kopie von M.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Selektion ersetzt keine Reparaturinformation. B: Dies kodiert keine gewünschte Sequenzänderung. C: Die zelluläre Reparatur kann diese Information übernehmen. D: HDR benötigt zelluläre Reparaturfunktionen. E: Sie liefert keine definierte homologe DNA-Vorlage. Quelle: Originalunterlagen, PDF-S. 34.",
+      "explanation": "Bei der DNA-Verdopplung entstehen zwei Schwesterchromatiden je Chromosom. An einem heterozygoten Genort trägt die Schwester dieselbe Variante wie die beschädigte Chromatide vor dem Bruch. Nach der S-Phase liegen zwei Chromatiden mit M und zwei mit N vor. Betrifft der Bruch eine der beiden M-Kopien, enthält ihre Schwester weiterhin die ursprüngliche Variante.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "HDR"
+        "Homologieabhängige Reparatur und Zellzyklus"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "HDR"
+        "Homologieabhängige Reparatur und Zellzyklus"
       ],
-      "questionGoal": "HDR",
+      "questionGoal": "Aus dem Kopienbestand eines heterozygoten Genorts ableiten, wann eine allelgleiche Schwesterchromatide für die natürliche Reparatur vorliegt",
       "structuredExplanation": {
-        "coreIdea": "HDR",
-        "correctReasoning": "Die zelluläre Reparatur kann diese Information übernehmen.",
+        "coreIdea": "Bei der DNA-Verdopplung entstehen zwei Schwesterchromatiden je Chromosom. An einem heterozygoten Genort trägt die Schwester dieselbe Variante wie die beschädigte Chromatide vor dem Bruch.",
+        "correctReasoning": "Nach der S-Phase liegen zwei Chromatiden mit M und zwei mit N vor. Betrifft der Bruch eine der beiden M-Kopien, enthält ihre Schwester weiterhin die ursprüngliche Variante.",
         "wrongAnswerExplanations": {
-          "A": "Selektion ersetzt keine Reparaturinformation.",
-          "B": "Dies kodiert keine gewünschte Sequenzänderung.",
-          "D": "HDR benötigt zelluläre Reparaturfunktionen.",
-          "E": "Sie liefert keine definierte homologe DNA-Vorlage."
-        }
+          "A": "Die beiden Stränge bilden zusammen einen DNA-Doppelstrang. Auch in G1 war die DNA bereits doppelsträngig.",
+          "B": "Jedes der beiden homologen Chromosomen wird mit seiner eigenen Variante kopiert. Das Chromosom mit N bleibt nach der fehlerfreien Verdopplung Träger von N.",
+          "D": "Die Verdopplung betrifft das gesamte Genom. Auch von N gibt es in G2 zwei Kopien.",
+          "E": "Die DNA ist in G2 bereits verdoppelt. Die spätere Trennung verteilt die vorhandenen Kopien auf die Tochterzellen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Regulation of the DNA Damage Response to DSBs by Post-Translational Modifications · Homologe Reparatur und Zellzyklus",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878983/"
+          }
+        ]
       }
     },
     {
@@ -828,61 +1002,79 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Anwendungen» treffen zu?",
+      "stem": "Bei einer Mauslinie und bei Menschen mit einer Stoffwechselerkrankung ist der Nüchternblutzucker erhöht. Bei den Mäusen sank er unter einem Wirkstoff. Ein zweiter Bericht nennt die Milch transgener Ziegen als Quelle von rekombinantem Antithrombin für ein Arzneimittel. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein Krankheitsmodell bildet automatisch sämtliche Aspekte der menschlichen Erkrankung ab.",
+          "text": "Aus dem gemeinsamen Blutzuckerbefund lässt sich der Zeitpunkt späterer Organschäden beim Menschen ableiten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine rein somatische Genänderung wird regelhaft an alle Nachkommen vererbt.",
+          "text": "Die beobachtete Blutzuckersenkung belegt die Wirksamkeit des Wirkstoffs bei den betroffenen Menschen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Knock-out-Tier beweist ohne weitere Kontrollen jede physiologische Funktion seines Zielgens.",
+          "text": "Der gleiche Stoffwechselbefund weist bei Maus und Mensch denselben ursächlichen Gendefekt nach.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Gene farming kann Tiere zur Produktion therapeutischer Proteine nutzen.",
+          "text": "Die medizinische Bedeutung der Ziegen als Quelle des Arzneiproteins setzt keine eigene Erkrankung der Tiere voraus.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Spezies- und Modellunterschiede begrenzen die Übertragbarkeit. B: Vererbung benötigt einen entsprechenden Keimbahnbeitrag. C: Kompensation, Hintergrund und Modellgrenzen müssen berücksichtigt werden. D: Das Zielprotein wird in geeigneten Geweben exprimiert. Quelle: Originalunterlagen, PDF-S. 3,6–14.",
+      "explanation": "Ein Tiermodell kann einzelne Merkmale einer Erkrankung abbilden. Die Herkunft eines therapeutisch verwendeten Proteins ist eine eigene medizinische Fragestellung. Der erhöhte Blutzucker ist ein gemeinsamer Phänotyp. Er belegt weder denselben Krankheitsverlauf noch eine bestimmte genetische Ursache. Auch die Wirkung beim Menschen bleibt offen. Der Ziegenbericht dokumentiert die Herkunft eines Arzneiproteins. Der Bericht gibt keine vergleichenden Verlaufsdaten zu den Organen an. Ein gemeinsamer Messbefund legt den zeitlichen Verlauf von Folgeschäden nicht fest. Die Senkung ist für die beschriebene Mauslinie dokumentiert. Über die Wirkung beim Menschen gibt der Bericht keine Auskunft. Ein erhöhter Nüchternblutzucker kann verschiedene Ursachen haben. Der beobachtete Phänotyp lässt keine eindeutige Zuordnung zu einem einzelnen Gendefekt zu. Im zweiten Bericht geht es um die Herkunft des Antithrombins. Dafür müssen die Ziegen keine menschliche Erkrankung nachbilden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Anwendungen"
+        "Aussagekraft eines Krankheitsmodells und Herkunft eines Arzneiproteins"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Anwendungen"
+        "Aussagekraft eines Krankheitsmodells und Herkunft eines Arzneiproteins"
       ],
-      "questionGoal": "Anwendungen",
+      "questionGoal": "Die Grenzen eines gemeinsamen Krankheitsmerkmals beurteilen und die medizinische Bedeutung eines zweiten Tierbefunds einordnen",
       "structuredExplanation": {
-        "coreIdea": "Anwendungen",
-        "correctReasoning": "Das Zielprotein wird in geeigneten Geweben exprimiert.",
+        "coreIdea": "Ein Tiermodell kann einzelne Merkmale einer Erkrankung abbilden. Die Herkunft eines therapeutisch verwendeten Proteins ist eine eigene medizinische Fragestellung.",
+        "correctReasoning": "Der erhöhte Blutzucker ist ein gemeinsamer Phänotyp. Er belegt weder denselben Krankheitsverlauf noch eine bestimmte genetische Ursache. Auch die Wirkung beim Menschen bleibt offen. Der Ziegenbericht dokumentiert die Herkunft eines Arzneiproteins.",
         "wrongAnswerExplanations": {
-          "A": "Spezies- und Modellunterschiede begrenzen die Übertragbarkeit.",
-          "B": "Vererbung benötigt einen entsprechenden Keimbahnbeitrag.",
-          "C": "Kompensation, Hintergrund und Modellgrenzen müssen berücksichtigt werden.",
-          "D": "Das Zielprotein wird in geeigneten Geweben exprimiert."
-        }
+          "A": "Der Bericht gibt keine vergleichenden Verlaufsdaten zu den Organen an. Ein gemeinsamer Messbefund legt den zeitlichen Verlauf von Folgeschäden nicht fest.",
+          "B": "Die Senkung ist für die beschriebene Mauslinie dokumentiert. Über die Wirkung beim Menschen gibt der Bericht keine Auskunft.",
+          "C": "Ein erhöhter Nüchternblutzucker kann verschiedene Ursachen haben. Der beobachtete Phänotyp lässt keine eindeutige Zuordnung zu einem einzelnen Gendefekt zu.",
+          "D": "Im zweiten Bericht geht es um die Herkunft des Antithrombins. Dafür müssen die Ziegen keine menschliche Erkrankung nachbilden."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Mouse Model",
+            "url": "https://www.genome.gov/genetics-glossary/Mouse-Model"
+          },
+          {
+            "title": "FDA · ATryn · Herkunft des rekombinanten Antithrombins",
+            "url": "https://www.fda.gov/media/75529/download?attachment=#page=15"
+          },
+          {
+            "title": "National Human Genome Research Institute · Animal model",
+            "url": "https://www.genome.gov/genetics-glossary/Animal-Model"
+          },
+          {
+            "title": "National Human Genome Research Institute · Phenotype",
+            "url": "https://www.genome.gov/genetics-glossary/Phenotype"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -890,61 +1082,83 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Expressionskassette» treffen zu?",
+      "stem": "Zwei Mauslinien tragen dasselbe Transgen. In einer Linie liegt es innerhalb eines körpereigenen Gens. Die reifen mRNAs des Transgens stimmen vom gemeinsamen Startcodon bis zum regulären Stoppcodon überein. Sie unterscheiden sich in der Länge des anschliessenden 3′-Abschnitts vor dem Poly(A)-Schwanz. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein gewebespezifischer Promotor kann die Transkription räumlich begrenzen.",
+          "text": "Die unterschiedlichen Abschnitte hinter dem Stoppcodon können die Lebensdauer der beiden mRNAs beeinflussen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein Integrationsereignis kann ein endogenes Gen stören.",
+          "text": "Das Transgen kann die Funktion des körpereigenen Gens beeinträchtigen, in dem es liegt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein Polyadenylierungssignal ist gleichbedeutend mit einem Stopcodon.",
+          "text": "Das Ribosom erkennt das Polyadenylierungssignal als Zeichen zur Freisetzung der Polypeptidkette.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Gleiche Transgenkassetten können durch verschiedene Integrationsorte unterschiedlich exprimiert werden.",
+          "text": "Die beiden unterschiedlich langen mRNAs codieren dieselbe Aminosäurefolge.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Er beeinflusst die Genaktivität in bestimmten Zelltypen. B: Dies ist ein Risiko der Insertionsmutagenese. C: Es betrifft RNA-Prozessierung; Stopcodons beenden die Translation. D: Positionseffekte verändern den regulatorischen Kontext. Quelle: Originalunterlagen, PDF-S. 7,17.",
+      "explanation": "Am regulären Stoppcodon endet die Translation. Die reife mRNA enthält dahinter noch einen untranslatierten Abschnitt. Die Verarbeitung ihres 3′-Endes ist ein eigener Vorgang. Die übereinstimmende codierende Sequenz legt die gleiche Aminosäurefolge fest. Ein Unterschied hinter dem Stoppcodon kann die Stabilität der mRNA beeinflussen. Die Lage des Transgens ist zusätzlich für die Funktion des körpereigenen Gens relevant. Die untranslatierte 3′-Region kann Bindungsstellen für regulatorische Moleküle enthalten. Unterschiede in dieser Region können sich auf den RNA-Abbau auswirken. Die zusätzliche Sequenz kann einen für das vorhandene Gen wichtigen Bereich unterbrechen. Die beiden mRNA-Sequenzen des Transgens geben keine Auskunft über die Funktion dieses anderen Gens. Die Freisetzung erfolgt am Stoppcodon. Das Polyadenylierungssignal ist an der Verarbeitung des 3′-Endes der Vorläufer-RNA beteiligt. Zwischen gemeinsamem Start und regulärem Stopp stimmen die Codons überein. Die unterschiedlichen Abschnitte dahinter verlängern die Polypeptidkette nicht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Expressionskassette"
+        "3′-Ende der mRNA und Ende der Translation"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Expressionskassette"
+        "3′-Ende der mRNA und Ende der Translation"
       ],
-      "questionGoal": "Expressionskassette",
+      "questionGoal": "Aus der Lage des Stoppcodons und unterschiedlichen mRNA-Enden auf die codierte Aminosäurefolge und die RNA-Stabilität schliessen",
       "structuredExplanation": {
-        "coreIdea": "Expressionskassette",
-        "correctReasoning": "Er beeinflusst die Genaktivität in bestimmten Zelltypen. Dies ist ein Risiko der Insertionsmutagenese. Positionseffekte verändern den regulatorischen Kontext.",
+        "coreIdea": "Am regulären Stoppcodon endet die Translation. Die reife mRNA enthält dahinter noch einen untranslatierten Abschnitt. Die Verarbeitung ihres 3′-Endes ist ein eigener Vorgang.",
+        "correctReasoning": "Die übereinstimmende codierende Sequenz legt die gleiche Aminosäurefolge fest. Ein Unterschied hinter dem Stoppcodon kann die Stabilität der mRNA beeinflussen. Die Lage des Transgens ist zusätzlich für die Funktion des körpereigenen Gens relevant.",
         "wrongAnswerExplanations": {
-          "A": "Er beeinflusst die Genaktivität in bestimmten Zelltypen.",
-          "B": "Dies ist ein Risiko der Insertionsmutagenese.",
-          "C": "Es betrifft RNA-Prozessierung; Stopcodons beenden die Translation.",
-          "D": "Positionseffekte verändern den regulatorischen Kontext."
-        }
+          "A": "Die untranslatierte 3′-Region kann Bindungsstellen für regulatorische Moleküle enthalten. Unterschiede in dieser Region können sich auf den RNA-Abbau auswirken.",
+          "B": "Die zusätzliche Sequenz kann einen für das vorhandene Gen wichtigen Bereich unterbrechen. Die beiden mRNA-Sequenzen des Transgens geben keine Auskunft über die Funktion dieses anderen Gens.",
+          "C": "Die Freisetzung erfolgt am Stoppcodon. Das Polyadenylierungssignal ist an der Verarbeitung des 3′-Endes der Vorläufer-RNA beteiligt.",
+          "D": "Zwischen gemeinsamem Start und regulärem Stopp stimmen die Codons überein. Die unterschiedlichen Abschnitte dahinter verlängern die Polypeptidkette nicht."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Chromosomal Position Effects",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68055012"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          },
+          {
+            "title": "RNA-regulierende Elemente · The role of the AU-rich elements of mRNAs in controlling translation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15659340/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -952,176 +1166,234 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «ES-Zellen und Keimbahn» treffen zu?",
+      "stem": "Eine Chimäre besteht aus den Zelllinien VV und vv. Jede betrachtete Zelle enthält zwei Kopien des autosomalen Gens. In der Haut sind 40 % der Zellen VV und 60 % vv. Eine vv-Hautzelle enthält im Mittel halb so viele Transkripte des Gens wie eine VV-Hautzelle. In der Leber sind die DNA-Kopien von V und v gleich häufig. Zur Keimbahn fehlen Angaben. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Genetisch veränderte ES-Zellen können vor Embryoinjektion in Kultur untersucht werden.",
+          "text": "In der Haut entfallen 60 % der DNA-Kopien dieses Gens auf v.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Jede sichtbare Chimäre überträgt die Veränderung sicher über ihre Keimbahn.",
+          "text": "Aus dem Hautbefund folgt, dass die Chimäre v mit 60 % Wahrscheinlichkeit an einen Nachkommen weitergibt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Chimäre ist definitionsgemäss in jeder Zelle für dasselbe Allel heterozygot.",
+          "text": "Die gleich häufigen Allele in der Leber belegen, dass dort heterozygote Zellen vorkommen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nach Keimbahnübertragung können definierte heterozygote Linien aufgebaut werden.",
+          "text": "In der Haut entfallen drei Siebtel der Transkripte dieses Gens auf die Linie vv.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies erlaubt die Auswahl geeigneter Klone. B: Der Beitrag zur Keimbahn muss nachgewiesen werden. C: Sie enthält genetisch verschiedene Zellpopulationen. D: Weitere Kreuzungen ermöglichen homozygote Tiere. Quelle: Originalunterlagen, PDF-S. 20–24.",
+      "explanation": "Die Häufigkeit eines Allels in der DNA ergibt sich aus den Kopien pro Zelllinie. Für seinen Anteil an der RNA zählt zusätzlich die mittlere Transkriptzahl pro Zelle. Auf 100 Hautzellen entfallen 80 Kopien von V und 120 von v. Bei doppelter Transkriptzahl pro VV-Zelle ist das Verhältnis der V- zu den v-Transkripten dagegen 80 zu 60. Die Verteilung in Leber und Keimbahn ist getrennt zu beurteilen. Je 100 Hautzellen tragen 60 vv-Zellen jeweils zwei Kopien von v. Damit entfallen 120 von 200 Kopien auf v. Der Anteil der vv-Zellen in der Haut ist bekannt. Wie häufig v in den Keimzellen vorkommt, lässt sich daraus nicht bestimmen. Gleich viele VV- und vv-Zellen ergeben ebenfalls gleich viele Kopien beider Allele. Beide beschriebenen Zelllinien sind homozygot. Bei einer relativen Transkriptzahl von 1 pro vv-Zelle und 2 pro VV-Zelle ergeben sich 60 Einheiten für vv und 80 für VV. Der Anteil von vv beträgt 60/140 = 3/7.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "ES-Zellen und Keimbahn"
+        "Chimäre und gewebespezifische Allelanteile"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "ES-Zellen und Keimbahn"
+        "Chimäre und gewebespezifische Allelanteile"
       ],
-      "questionGoal": "ES-Zellen und Keimbahn",
+      "questionGoal": "Die Häufigkeit eines Allels in der DNA, seinen Anteil an der RNA und die Keimbahn einer Chimäre getrennt beurteilen",
       "structuredExplanation": {
-        "coreIdea": "ES-Zellen und Keimbahn",
-        "correctReasoning": "Dies erlaubt die Auswahl geeigneter Klone. Weitere Kreuzungen ermöglichen homozygote Tiere.",
+        "coreIdea": "Die Häufigkeit eines Allels in der DNA ergibt sich aus den Kopien pro Zelllinie. Für seinen Anteil an der RNA zählt zusätzlich die mittlere Transkriptzahl pro Zelle.",
+        "correctReasoning": "Auf 100 Hautzellen entfallen 80 Kopien von V und 120 von v. Bei doppelter Transkriptzahl pro VV-Zelle ist das Verhältnis der V- zu den v-Transkripten dagegen 80 zu 60. Die Verteilung in Leber und Keimbahn ist getrennt zu beurteilen.",
         "wrongAnswerExplanations": {
-          "A": "Dies erlaubt die Auswahl geeigneter Klone.",
-          "B": "Der Beitrag zur Keimbahn muss nachgewiesen werden.",
-          "C": "Sie enthält genetisch verschiedene Zellpopulationen.",
-          "D": "Weitere Kreuzungen ermöglichen homozygote Tiere."
-        }
+          "A": "Je 100 Hautzellen tragen 60 vv-Zellen jeweils zwei Kopien von v. Damit entfallen 120 von 200 Kopien auf v.",
+          "B": "Der Anteil der vv-Zellen in der Haut ist bekannt. Wie häufig v in den Keimzellen vorkommt, lässt sich daraus nicht bestimmen.",
+          "C": "Gleich viele VV- und vv-Zellen ergeben ebenfalls gleich viele Kopien beider Allele. Beide beschriebenen Zelllinien sind homozygot.",
+          "D": "Bei einer relativen Transkriptzahl von 1 pro vv-Zelle und 2 pro VV-Zelle ergeben sich 60 Einheiten für vv und 80 für VV. Der Anteil von vv beträgt 60/140 = 3/7."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Mosaicism und Chimerism",
+            "url": "https://www.genome.gov/genetics-glossary/Mosaicism"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Germ Line",
+            "url": "https://www.genome.gov/genetics-glossary/germ-line"
+          },
+          {
+            "title": "MedlinePlus · Autosomal recessive · Mendelsche Vererbung",
+            "url": "https://medlineplus.gov/ency/article/002052.htm"
+          },
+          {
+            "title": "National Human Genome Research Institute · Gene expression",
+            "url": "https://www.genome.gov/genetics-glossary/Gene-Expression"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q16",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Selektionslogik» treffen zu?",
+      "stem": "Für 100 Mäuse sind Fellfarbe und Genotyp an einem autosomalen Genort dokumentiert. Von 30 dunklen Mäusen sind 24 heterozygot (Vv), von 70 hellen sind es 7. Alle übrigen Tiere sind VV. Jede Maus hat die gleiche Chance, ausgewählt zu werden. Die Vererbung folgt den mendelschen Regeln. Beurteile die Aussagen zur Fellfarbe und zur Weitergabe von v an einen Nachkommen.",
       "options": [
         {
-          "text": "neo erlaubt positive Auswahl geeigneter resistenter Zellen.",
+          "text": "Rund 77 % der Tiere mit dem Genotyp Vv haben dunkles Fell.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Das Selektionsprofil allein ersetzt jede molekulare Kontrolle des Zielortes.",
+          "text": "Ist das ausgewählte Tier dunkel, gibt es v mit einer Wahrscheinlichkeit von 80 % weiter.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Lage des tk-Markers ausserhalb der Homologiearme ist für die negative Selektion wichtig.",
+          "text": "Die Wahrscheinlichkeit, dass das ausgewählte Tier hell ist und v weitergibt, beträgt 3,5 %.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "tk macht die Zelle im beschriebenen System gegen Ganciclovir resistent.",
+          "text": "Von den Tieren mit dem Genotyp VV haben 20 % dunkles Fell.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Nicht resistente Zellen werden unter entsprechender Selektion eliminiert. B: Auch ausgewählte Klone müssen genotypisiert werden. C: Bei korrektem Austausch muss er nicht mit integriert werden. D: Die Thymidinkinase aktiviert den Stoff zu einem toxischen Produkt. Quelle: Originalunterlagen, PDF-S. 25–26.",
+      "explanation": "Die Häufigkeit eines Genotyps innerhalb einer Farbgruppe ist von der Häufigkeit einer Fellfarbe innerhalb einer Genotypgruppe zu unterscheiden. Ein heterozygotes Tier gibt v mit Wahrscheinlichkeit 1/2 weiter. Von 31 Tieren mit Vv sind 24 dunkel und 7 hell. In der dunklen Gruppe beträgt der Anteil mit Vv dagegen 24/30. Für die Weitergabe von v muss das Tier Träger sein und das Allel v weitergeben. Unter den 24 + 7 = 31 heterozygoten Tieren sind 24 dunkel. Das entspricht 24/31 oder rund 77,4 %. 24/30 = 80 % ist der Anteil heterozygoter Tiere unter den dunklen Mäusen. Jedes Vv-Tier gibt v mit Wahrscheinlichkeit 1/2 weiter. Die bedingte Wahrscheinlichkeit beträgt 24/30 × 1/2 = 40 %. Von allen 100 Tieren sind 7 hell und heterozygot. Für die gemeinsame Wahrscheinlichkeit gilt 7/100 × 1/2 = 3,5 %. Innerhalb der hellen Gruppe wären es 7/70 × 1/2 = 5 %. Unter den 69 Tieren mit VV sind 30 − 24 = 6 dunkel. Das ergibt 6/69 oder rund 8,7 %. Die 20 % ergeben sich bei umgekehrter Fragestellung aus 6 von 30 dunklen Tieren.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Selektionslogik"
+        "Fellfarbe, Genotyp und Vererbung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Selektionslogik"
+        "Fellfarbe, Genotyp und Vererbung"
       ],
-      "questionGoal": "Selektionslogik",
+      "questionGoal": "Bedingte Anteile nach Fellfarbe und Genotyp von der Wahrscheinlichkeit einer Allelweitergabe unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Selektionslogik",
-        "correctReasoning": "Nicht resistente Zellen werden unter entsprechender Selektion eliminiert. Bei korrektem Austausch muss er nicht mit integriert werden.",
+        "coreIdea": "Die Häufigkeit eines Genotyps innerhalb einer Farbgruppe ist von der Häufigkeit einer Fellfarbe innerhalb einer Genotypgruppe zu unterscheiden. Ein heterozygotes Tier gibt v mit Wahrscheinlichkeit 1/2 weiter.",
+        "correctReasoning": "Von 31 Tieren mit Vv sind 24 dunkel und 7 hell. In der dunklen Gruppe beträgt der Anteil mit Vv dagegen 24/30. Für die Weitergabe von v muss das Tier Träger sein und das Allel v weitergeben.",
         "wrongAnswerExplanations": {
-          "A": "Nicht resistente Zellen werden unter entsprechender Selektion eliminiert.",
-          "B": "Auch ausgewählte Klone müssen genotypisiert werden.",
-          "C": "Bei korrektem Austausch muss er nicht mit integriert werden.",
-          "D": "Die Thymidinkinase aktiviert den Stoff zu einem toxischen Produkt."
-        }
+          "A": "Unter den 24 + 7 = 31 heterozygoten Tieren sind 24 dunkel. Das entspricht 24/31 oder rund 77,4 %.",
+          "B": "24/30 = 80 % ist der Anteil heterozygoter Tiere unter den dunklen Mäusen. Jedes Vv-Tier gibt v mit Wahrscheinlichkeit 1/2 weiter. Die bedingte Wahrscheinlichkeit beträgt 24/30 × 1/2 = 40 %.",
+          "C": "Von allen 100 Tieren sind 7 hell und heterozygot. Für die gemeinsame Wahrscheinlichkeit gilt 7/100 × 1/2 = 3,5 %. Innerhalb der hellen Gruppe wären es 7/70 × 1/2 = 5 %.",
+          "D": "Unter den 69 Tieren mit VV sind 30 − 24 = 6 dunkel. Das ergibt 6/69 oder rund 8,7 %. Die 20 % ergeben sich bei umgekehrter Fragestellung aus 6 von 30 dunklen Tieren."
+        },
+        "references": [
+          {
+            "title": "AHRQ · Berechnung von Sensitivität und positivem Vorhersagewert anhand einer Vierfeldertafel",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK98249/table/appendix.t1/"
+          },
+          {
+            "title": "MedlinePlus · Autosomal recessive · Mendelsche Vererbung",
+            "url": "https://medlineplus.gov/ency/article/002052.htm"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Analyzing and Interpreting Data · Bedeutung der Gruppenauswahl",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+          },
+          {
+            "title": "National Human Genome Research Institute · Phenotype",
+            "url": "https://www.genome.gov/genetics-glossary/Phenotype"
+          },
+          {
+            "title": "National Human Genome Research Institute · Genotype",
+            "url": "https://www.genome.gov/genetics-glossary/genotype"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Klonen» treffen zu?",
+      "stem": "Der Spenderkern des geklonten Schafs Dolly stammte aus einer differenzierten Körperzelle. Die untersuchten Marker der Kern-DNA stimmten mit denen des Kernspendertiers überein. Die mitochondriale DNA stammte von einem anderen Tier. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein somatischer Kern kann unter geeigneten Bedingungen Entwicklung nach Reprogrammierung ermöglichen.",
+          "text": "Die Entwicklung verschiedener Gewebe erfordert veränderte Aktivitätsmuster im zuvor differenzierten Zellkern.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Klonierung bedeutet zwingend Einführung eines artfremden Gens.",
+          "text": "Nach der Definition des Begriffs Klon stammt mindestens eines der Gene aus einer anderen Tierart.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Kerntransferklon muss in jedem Umwelt- und Epigenetikmerkmal mit dem Spender identisch sein.",
+          "text": "Die Übereinstimmung des Kerngenoms reicht aus, um identische Genaktivität im Erwachsenenalter vorherzusagen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Kern- und mitochondriale Abstammung können auseinanderfallen.",
+          "text": "Der Befund passt zu einer Herkunft der meisten Mitochondrien aus dem Zytoplasma der Eizelle.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies ist das Prinzip des Dolly-Beispiels. B: Kerntransfer und Transgenese sind verschiedene Begriffe. C: Entwicklung und Umwelt können Unterschiede erzeugen. D: Kernspender und Eizellspender tragen verschiedene Komponenten bei. Quelle: Originalunterlagen, PDF-S. 28–30.",
+      "explanation": "Kern-DNA und mitochondriale DNA liegen in unterschiedlichen Zellkompartimenten. Ihre Herkunft kann daher selbst bei weitgehender Übereinstimmung des Kerngenoms verschieden sein. Die Entwicklung aus einem differenzierten Kerngenom ist mit Reprogrammierung vereinbar. Ein übereinstimmendes Kerngenom legt weder die Herkunft sämtlicher Mitochondrien noch den späteren Phänotyp fest. Bei der Differenzierung werden viele Gene stillgelegt oder aktiviert. Ihre Aktivitätsmuster können sich ändern, während die genetische Information weitgehend erhalten bleibt. Klonierung beschreibt die weitgehende genetische Übereinstimmung einer Kopie mit ihrer Herkunft. Ein zusätzliches artfremdes Gen ist dafür keine Voraussetzung. Entwicklung, Umwelt und epigenetischer Zustand können die Aktivität der Gene beeinflussen. Sequenzgleichheit setzt diese Einflüsse nicht fest. Die Mitochondrien liegen ausserhalb des Zellkerns und besitzen eigene DNA. Sie können aus der Eizelle stammen, während das Kerngenom vom Kernspendertier stammt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Klonen"
+        "Kern- und Mitochondriengenom"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Klonen"
+        "Kern- und Mitochondriengenom"
       ],
-      "questionGoal": "Klonen",
+      "questionGoal": "Unterschiedliche Abstammung zweier DNA-Kompartimente mit dem Begriff Klon vereinbaren",
       "structuredExplanation": {
-        "coreIdea": "Klonen",
-        "correctReasoning": "Dies ist das Prinzip des Dolly-Beispiels. Kernspender und Eizellspender tragen verschiedene Komponenten bei.",
+        "coreIdea": "Kern-DNA und mitochondriale DNA liegen in unterschiedlichen Zellkompartimenten. Ihre Herkunft kann daher selbst bei weitgehender Übereinstimmung des Kerngenoms verschieden sein.",
+        "correctReasoning": "Die Entwicklung aus einem differenzierten Kerngenom ist mit Reprogrammierung vereinbar. Ein übereinstimmendes Kerngenom legt weder die Herkunft sämtlicher Mitochondrien noch den späteren Phänotyp fest.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist das Prinzip des Dolly-Beispiels.",
-          "B": "Kerntransfer und Transgenese sind verschiedene Begriffe.",
-          "C": "Entwicklung und Umwelt können Unterschiede erzeugen.",
-          "D": "Kernspender und Eizellspender tragen verschiedene Komponenten bei."
-        }
+          "A": "Bei der Differenzierung werden viele Gene stillgelegt oder aktiviert. Ihre Aktivitätsmuster können sich ändern, während die genetische Information weitgehend erhalten bleibt.",
+          "B": "Klonierung beschreibt die weitgehende genetische Übereinstimmung einer Kopie mit ihrer Herkunft. Ein zusätzliches artfremdes Gen ist dafür keine Voraussetzung.",
+          "C": "Entwicklung, Umwelt und epigenetischer Zustand können die Aktivität der Gene beeinflussen. Sequenzgleichheit setzt diese Einflüsse nicht fest.",
+          "D": "Die Mitochondrien liegen ausserhalb des Zellkerns und besitzen eigene DNA. Sie können aus der Eizelle stammen, während das Kerngenom vom Kernspendertier stammt."
+        },
+        "references": [
+          {
+            "title": "Yamanaka · Nobel Lecture · The Winding Road to Pluripotency · Reprogrammierung",
+            "url": "https://www.nobelprize.org/uploads/2018/06/yamanaka-lecture.pdf#page=1"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Cloning",
+            "url": "https://www.genome.gov/genetics-glossary/Cloning"
+          },
+          {
+            "title": "Evans et al. · Mitochondrial DNA genotypes in nuclear transfer-derived cloned sheep",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3042135/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
@@ -1135,54 +1407,68 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «CRISPR-Komponenten» treffen zu?",
+      "stem": "Im Zusammenhang mit CRISPR/Cas9 werden RNA, Protein und zelluläre DNA-Reparatur erwähnt. Beurteile die Rollen dieser Komponenten im klassischen System.",
       "options": [
         {
-          "text": "Die nachfolgende Zellreparatur beeinflusst das endgültige Editierergebnis.",
+          "text": "Die zelluläre Reparatur kann beeinflussen, welche Basenfolge nach einem Doppelstrangbruch vorliegt.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "PAM-Erkennung macht die Komplementarität der Leit-RNA grundsätzlich überflüssig.",
+          "text": "Die beteiligte Leit-RNA wird für ihre Erkennungsfunktion zunächst in ein Peptid übersetzt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Cas9 schneidet DNA als RNA-gelenkte Endonuclease.",
+          "text": "Das Cas9-Protein gehört zur Enzymklasse der DNA-schneidenden Endonukleasen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Leit-RNA ist die homologe DNA-Vorlage der HDR.",
+          "text": "Die RNA zur Wiedererkennung einer Sequenz ersetzt bei der Reparatur die DNA der Schwesterchromatide.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Der Schnitt allein legt noch nicht jede Endsequenz fest. B: Für das übliche System sind beide Voraussetzungen relevant. C: Die Leit-RNA vermittelt einen Teil der Sequenzspezifität. D: Leit-RNA und Reparaturvorlage erfüllen verschiedene Aufgaben. Quelle: Originalunterlagen, PDF-S. 32–34.",
+      "explanation": "Die RNA ist an der Erkennung beteiligt, Cas9 ist eine Endonuklease. Eine anschliessende Reaktion der Zelle kann die endgültige DNA-Sequenz beeinflussen. Die Rollen verteilen sich auf verschiedene Moleküle. RNA-vermittelte Erkennung und Spaltung legen das Resultat der anschliessenden Reparatur nicht eindeutig fest. Abhängig von der Reparatur kann die ursprüngliche Sequenz erhalten bleiben oder sich lokal verändern. Diese RNA erfüllt ihre Funktion als Nukleinsäure. Eine Übersetzung ihrer Basenfolge in eine Aminosäuresequenz gehört nicht dazu. Eine Endonuklease spaltet Bindungen im Inneren eines Nukleinsäurestrangs. Das klassische Cas9-Protein besitzt diese katalytische Funktion. Die Erkennungsfunktion dieser RNA macht sie nicht zur homologen DNA-Kopie. Eine Schwesterchromatide besteht aus replizierter chromosomaler DNA.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "CRISPR-Komponenten"
+        "Enzymaktivität und Zellantwort"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "CRISPR-Komponenten"
+        "Enzymaktivität und Zellantwort"
       ],
-      "questionGoal": "CRISPR-Komponenten",
+      "questionGoal": "Erkennung, enzymatische Aktivität und Reparatur verschiedenen Molekülen zuordnen",
       "structuredExplanation": {
-        "coreIdea": "CRISPR-Komponenten",
-        "correctReasoning": "Der Schnitt allein legt noch nicht jede Endsequenz fest. Die Leit-RNA vermittelt einen Teil der Sequenzspezifität.",
+        "coreIdea": "Die RNA ist an der Erkennung beteiligt, Cas9 ist eine Endonuklease. Eine anschliessende Reaktion der Zelle kann die endgültige DNA-Sequenz beeinflussen.",
+        "correctReasoning": "Die Rollen verteilen sich auf verschiedene Moleküle. RNA-vermittelte Erkennung und Spaltung legen das Resultat der anschliessenden Reparatur nicht eindeutig fest.",
         "wrongAnswerExplanations": {
-          "A": "Der Schnitt allein legt noch nicht jede Endsequenz fest.",
-          "B": "Für das übliche System sind beide Voraussetzungen relevant.",
-          "C": "Die Leit-RNA vermittelt einen Teil der Sequenzspezifität.",
-          "D": "Leit-RNA und Reparaturvorlage erfüllen verschiedene Aufgaben."
-        }
+          "A": "Abhängig von der Reparatur kann die ursprüngliche Sequenz erhalten bleiben oder sich lokal verändern.",
+          "B": "Diese RNA erfüllt ihre Funktion als Nukleinsäure. Eine Übersetzung ihrer Basenfolge in eine Aminosäuresequenz gehört nicht dazu.",
+          "C": "Eine Endonuklease spaltet Bindungen im Inneren eines Nukleinsäurestrangs. Das klassische Cas9-Protein besitzt diese katalytische Funktion.",
+          "D": "Die Erkennungsfunktion dieser RNA macht sie nicht zur homologen DNA-Kopie. Eine Schwesterchromatide besteht aus replizierter chromosomaler DNA."
+        },
+        "references": [
+          {
+            "title": "MedlinePlus Genetics · What are genome editing and CRISPR-Cas9? · Begriffliche Einführung",
+            "url": "https://medlineplus.gov/genetics/understanding/genomicresearch/genomeediting/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
@@ -1196,118 +1482,161 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Reparaturfolgen» treffen zu?",
+      "stem": "Nach fehlerfreier DNA-Verdopplung kam es in zwei menschlichen Zellen in G2 zu je einem spontanen Doppelstrangbruch. Betroffen war jeweils eine Chromatide in einer codierenden Region. Nach der Reparatur entspricht die Sequenz in Zelle I dem Ausgangszustand. In Zelle II fehlen sechs aufeinanderfolgende Basenpaare der codierenden Region. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Jeder Cas9-Schnitt führt mit hundertprozentiger Sicherheit zu derselben Mutation.",
+          "text": "In Zelle I beweist die wiederhergestellte Sequenz, dass in G2 die Schwesterchromatide als Vorlage diente.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "HDR kann eine bereitgestellte Sequenzinformation gezielt übernehmen.",
+          "text": "In Zelle II trug die intakte Schwesterchromatide zum Zeitpunkt des Bruchs in G2 eine zweite Kopie des betroffenen Abschnitts.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "NHEJ kann kleine Deletionen oder Insertionen erzeugen.",
+          "text": "Der Verlust der sechs Basenpaare in Zelle II ist mit einer nicht homologen Endverknüpfung vereinbar.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jedes Indel muss den Leserahmen verschieben.",
+          "text": "Die Deletion in Zelle II verschiebt das nachfolgende Leseraster um zwei Basen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Reparaturresultate und Effizienz variieren. B: Das ermöglicht definierte Änderungen bei geeigneten Bedingungen. C: Solche Änderungen können den Leserahmen verändern. D: Ein Vielfaches von drei kann den Rahmen erhalten. Quelle: Originalunterlagen, PDF-S. 34.",
+      "explanation": "In G2 liegt nach der Replikation eine Schwesterchromatide vor. Die Verfügbarkeit einer identischen Kopie und die tatsächliche Art der Reparatur sind getrennte Fragen. Die Ausgangssequenz kann auf verschiedenen Wegen wiederhergestellt werden. Der Verlust von sechs Basenpaaren in Zelle II ist mit einer Endverknüpfung vereinbar. Zwei ganze Triplettlängen lassen das nachfolgende Leseraster unverändert. Eine intakte Schwesterchromatide stand zur Verfügung. Auch eine genaue Verknüpfung der Bruchenden kann die Ausgangssequenz wiederherstellen. Das Ergebnis allein legt den Reparaturweg nicht fest. Bei der fehlerfreien Replikation entstanden zwei Kopien. Der Bruch betraf nur eine der beiden Schwesterchromatiden. Die zweite Kopie war beim Bruch also vorhanden. Bei der Verknüpfung können einzelne Basenpaare verloren gehen. Der Befund passt dazu, lässt aber keine eindeutige Zuordnung des Reparaturwegs zu. Sechs Basenpaare entsprechen zwei ganzen Triplettlängen. Hinter der veränderten Stelle bleiben die Basen in denselben Dreiergruppen wie zuvor.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Reparaturfolgen"
+        "DNA-Reparatur in G2 und nachfolgendes Leseraster"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reparaturfolgen"
+        "DNA-Reparatur in G2 und nachfolgendes Leseraster"
       ],
-      "questionGoal": "Reparaturfolgen",
+      "questionGoal": "In G2 eine verfügbare identische Kopie von einem nachgewiesenen Reparaturweg unterscheiden und eine Deletion deuten",
       "structuredExplanation": {
-        "coreIdea": "Reparaturfolgen",
-        "correctReasoning": "Das ermöglicht definierte Änderungen bei geeigneten Bedingungen. Solche Änderungen können den Leserahmen verändern.",
+        "coreIdea": "In G2 liegt nach der Replikation eine Schwesterchromatide vor. Die Verfügbarkeit einer identischen Kopie und die tatsächliche Art der Reparatur sind getrennte Fragen.",
+        "correctReasoning": "Die Ausgangssequenz kann auf verschiedenen Wegen wiederhergestellt werden. Der Verlust von sechs Basenpaaren in Zelle II ist mit einer Endverknüpfung vereinbar. Zwei ganze Triplettlängen lassen das nachfolgende Leseraster unverändert.",
         "wrongAnswerExplanations": {
-          "A": "Reparaturresultate und Effizienz variieren.",
-          "B": "Das ermöglicht definierte Änderungen bei geeigneten Bedingungen.",
-          "C": "Solche Änderungen können den Leserahmen verändern.",
-          "D": "Ein Vielfaches von drei kann den Rahmen erhalten."
-        }
+          "A": "Eine intakte Schwesterchromatide stand zur Verfügung. Auch eine genaue Verknüpfung der Bruchenden kann die Ausgangssequenz wiederherstellen. Das Ergebnis allein legt den Reparaturweg nicht fest.",
+          "B": "Bei der fehlerfreien Replikation entstanden zwei Kopien. Der Bruch betraf nur eine der beiden Schwesterchromatiden. Die zweite Kopie war beim Bruch also vorhanden.",
+          "C": "Bei der Verknüpfung können einzelne Basenpaare verloren gehen. Der Befund passt dazu, lässt aber keine eindeutige Zuordnung des Reparaturwegs zu.",
+          "D": "Sechs Basenpaare entsprechen zwei ganzen Triplettlängen. Hinter der veränderten Stelle bleiben die Basen in denselben Dreiergruppen wie zuvor."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Frameshift Mutation",
+            "url": "https://www.genome.gov/genetics-glossary/Frameshift-Mutation?id=68"
+          },
+          {
+            "title": "Regulation of the DNA Damage Response to DSBs by Post-Translational Modifications · Homologe Reparatur und Zellzyklus",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2878983/"
+          },
+          {
+            "title": "National Human Genome Research Institute · Chromatid",
+            "url": "https://www.genome.gov/genetics-glossary/Chromatid"
+          },
+          {
+            "title": "Präzise und unpräzise Reparatur · Consider the workhorse: Nonhomologous end joining in budding yeast",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5367924/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb31_32_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
         "lo2",
-        "lo3",
-        "lo4"
+        "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB31/32",
-      "stem": "Welche Aussagen zum Thema «Methodenvergleich» treffen zu?",
+      "stem": "Berichte über Tiermodelle beschreiben Veränderungen an einem Genort, Unterschiede zwischen Geweben und Ähnlichkeiten zwischen Eltern und Nachkommen. Beurteile die Verwendung der Fachbegriffe und die Schlüsse aus den Befunden.",
       "options": [
         {
-          "text": "Ein Knock-in kann neue Sequenzinformation an einem definierten Ort einbringen.",
+          "text": "Die Angabe «Knock-in» verweist auf neue Sequenzinformation an einem bestimmten Genomort.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein rein somatischer Gentransfer im adulten Tier belegt bereits eine Keimbahnübertragung.",
+          "text": "Ein übereinstimmendes Fellmuster bei Elterntier und Nachkommen belegt die Weitergabe eines bestimmten DNA-Abschnitts.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Pronukleusinjektion und ES-Targeting unterscheiden sich in der Kontrolle über den Integrationsort.",
+          "text": "Bei einer Chimäre mit embryonalen Stammzellen können die beiden Zelllinien unterschiedlich stark zu Haut und Leber beitragen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein Knock-down und eine DNA-Deletion bedeuten definitionsgemäss dasselbe.",
+          "text": "Die Angabe «Knock-down» bedeutet, dass der betreffende DNA-Abschnitt durch eine Deletion verloren ging.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies unterscheidet ihn von einem reinen Funktionsverlust. B: Erbliche Weitergabe erfordert einen Beitrag der Veränderung zur Keimbahn. C: Klassische Injektion integriert zufällig, homologes Targeting zielt auf einen Ort. D: Knock-down vermindert Expression ohne notwendige Genomdeletion. Quelle: Originalunterlagen, PDF-S. 3–34.",
+      "explanation": "Die Lage eines DNA-Abschnitts, die Menge eines Genprodukts und die Weitergabe an Nachkommen sind getrennt zu beurteilen. Ein Knock-in kann zusätzliche Sequenzinformation an einem definierten Ort bezeichnen. Bei einem Knock-down ist die Expression vermindert. Eine äussere Ähnlichkeit allein belegt keine Vererbung eines bestimmten DNA-Abschnitts. Der Begriff bezeichnet eine definierte Veränderung der Erbinformation an einem bestimmten Ort. Wie stark das betroffene Gen aktiv ist, bleibt damit offen. Ein ähnliches Merkmal kann unterschiedliche genetische Ursachen haben. Die Fellzeichnung allein lässt keinen eindeutigen Schluss auf den geerbten Abschnitt zu. Die Zellen der Ursprungslinien können in unterschiedlichem Ausmass zu den einzelnen Organen beitragen. Ein Befund in der Haut legt die Anteile in der Leber nicht fest. Knock-down bezeichnet eine verminderte Genexpression. Auch bei erhaltener DNA kann die Menge einer RNA oder eines Proteins sinken.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB31/32",
-        "Methodenvergleich"
+        "Genomort, Genexpression und Vererbung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Methodenvergleich"
+        "Genomort, Genexpression und Vererbung"
       ],
-      "questionGoal": "Methodenvergleich",
+      "questionGoal": "Begriffe aus Modellberichten der DNA-Sequenz, der Genaktivität, der Herkunft von Zelllinien oder der Vererbung zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Methodenvergleich",
-        "correctReasoning": "Dies unterscheidet ihn von einem reinen Funktionsverlust. Klassische Injektion integriert zufällig, homologes Targeting zielt auf einen Ort.",
+        "coreIdea": "Die Lage eines DNA-Abschnitts, die Menge eines Genprodukts und die Weitergabe an Nachkommen sind getrennt zu beurteilen.",
+        "correctReasoning": "Ein Knock-in kann zusätzliche Sequenzinformation an einem definierten Ort bezeichnen. Bei einem Knock-down ist die Expression vermindert. Eine äussere Ähnlichkeit allein belegt keine Vererbung eines bestimmten DNA-Abschnitts.",
         "wrongAnswerExplanations": {
-          "A": "Dies unterscheidet ihn von einem reinen Funktionsverlust.",
-          "B": "Erbliche Weitergabe erfordert einen Beitrag der Veränderung zur Keimbahn.",
-          "C": "Klassische Injektion integriert zufällig, homologes Targeting zielt auf einen Ort.",
-          "D": "Knock-down vermindert Expression ohne notwendige Genomdeletion."
-        }
+          "A": "Der Begriff bezeichnet eine definierte Veränderung der Erbinformation an einem bestimmten Ort. Wie stark das betroffene Gen aktiv ist, bleibt damit offen.",
+          "B": "Ein ähnliches Merkmal kann unterschiedliche genetische Ursachen haben. Die Fellzeichnung allein lässt keinen eindeutigen Schluss auf den geerbten Abschnitt zu.",
+          "C": "Die Zellen der Ursprungslinien können in unterschiedlichem Ausmass zu den einzelnen Organen beitragen. Ein Befund in der Haut legt die Anteile in der Leber nicht fest.",
+          "D": "Knock-down bezeichnet eine verminderte Genexpression. Auch bei erhaltener DNA kann die Menge einer RNA oder eines Proteins sinken."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Gene Knock-In · Begriff",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68055879"
+          },
+          {
+            "title": "NLM · MeSH · Gene Knockdown · Begriff der verminderten Genexpression",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68055785"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Germ Line",
+            "url": "https://www.genome.gov/genetics-glossary/germ-line"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Mosaicism und Chimerism",
+            "url": "https://www.genome.gov/genetics-glossary/Mosaicism"
+          }
+        ]
       }
     }
   ]

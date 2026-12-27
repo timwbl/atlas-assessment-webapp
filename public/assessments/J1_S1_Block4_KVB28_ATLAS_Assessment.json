@@ -5,11 +5,11 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB28_AB-Resistenz-Spital. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Mechanismen gegen Primärforschung/IDSA geprüft. Tabellenaussagen «ESBL alle ausser Carbapeneme», «Carbapenemase alle» nicht als absolute Regeln übernommen; keine empirische Therapieempfehlung, keine veralteten Prävalenzen oder 10:1-Mikrobiomzahl. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB28 · Antibiotikaresistenz. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
-      "text": "Antibiotikaklassen und ihre bakteriellen Zielstrukturen unterscheiden."
+      "text": "Antibiotikaklassen ihren zellulären Zielstrukturen zuordnen und Generationen von Cephalosporinen einordnen."
     },
     {
       "id": "lo2",
@@ -21,7 +21,7 @@
     },
     {
       "id": "lo4",
-      "text": "Selektion, horizontalen Gentransfer, Reservoirs und Resistenztestung beurteilen."
+      "text": "Selektion und Vererbung unterscheiden, Angaben zu Kolonisation, Empfindlichkeit und Antibiotikaverbrauch im Zusammenhang beurteilen."
     }
   ],
   "questions": [
@@ -37,125 +37,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Funktion wird durch die klassische Bindung eines β-Lactams an penicillinbindende Proteine beeinträchtigt?",
+      "stem": "Ein β-Lactam blockiert die Transpeptidase eines penicillinbindenden Proteins. Die Zuckerketten der Zellwand sind vorhanden. Welcher Schritt trägt nun weniger zur mechanischen Stabilität bei?",
       "options": [
         {
-          "text": "Die bakterielle DNA-Gyrase.",
+          "text": "Die Bildung von Peptidbindungen am Ribosom",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die ribosomale Peptidyltransferase.",
+          "text": "Die Verknüpfung von Fettsäuren mit dem Rückgrat von Membranlipiden",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Quervernetzung des Peptidoglycans.",
+          "text": "Die Verknüpfung von Peptidseitenketten benachbarter Zuckerstränge",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die bakterielle Folsäurebiosynthese.",
+          "text": "Die Verlängerung der Zuckerketten über glykosidische Bindungen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Synthese aller Phospholipide als alleiniges primäres Ziel.",
+          "text": "Die Verknüpfung von Aminosäuren mit ihren jeweiligen tRNAs",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist ein Ziel bestimmter anderer Antibiotika. B: Dies betrifft Proteinsynthese, nicht das PBP-Ziel. C: PBP katalysieren wichtige Schritte der Zellwandsynthese, insbesondere Transpeptidierung. D: Diese wird durch andere Wirkstoffklassen gehemmt. E: PBP wirken im Peptidoglycansystem. Quelle: Originalunterlagen, PDF-S. 10.",
+      "explanation": "Peptidoglykan enthält Zuckerketten mit kurzen Peptidseitenketten. Transpeptidasen knüpfen die Querverbindungen zwischen diesen Peptiden. Die Zuckerstränge allein bilden noch kein ausreichend quervernetztes Gerüst. Fällt die Transpeptidase aus, fehlen Verbindungen zwischen ihren Peptidseitenketten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "β-Lactam-Ziel"
+        "β-Lactame und Peptidoglykan"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "β-Lactam-Ziel"
+        "β-Lactame und Peptidoglykan"
       ],
-      "questionGoal": "β-Lactam-Ziel",
+      "questionGoal": "Aus dem Ausfall einer Transpeptidase die betroffene Bindung in der Zellwand ableiten",
       "structuredExplanation": {
-        "coreIdea": "β-Lactam-Ziel",
-        "correctReasoning": "PBP katalysieren wichtige Schritte der Zellwandsynthese, insbesondere Transpeptidierung.",
+        "coreIdea": "Peptidoglykan enthält Zuckerketten mit kurzen Peptidseitenketten. Transpeptidasen knüpfen die Querverbindungen zwischen diesen Peptiden.",
+        "correctReasoning": "Die Zuckerstränge allein bilden noch kein ausreichend quervernetztes Gerüst. Fällt die Transpeptidase aus, fehlen Verbindungen zwischen ihren Peptidseitenketten.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist ein Ziel bestimmter anderer Antibiotika.",
-          "B": "Dies betrifft Proteinsynthese, nicht das PBP-Ziel.",
-          "D": "Diese wird durch andere Wirkstoffklassen gehemmt.",
-          "E": "PBP wirken im Peptidoglycansystem."
-        }
+          "A": "Am Ribosom entstehen Polypeptide nach einer mRNA-Vorlage. Das beschriebene Enzym verbindet bereits vorhandene Peptidseitenketten der Zellwand.",
+          "B": "Die Lipidbildung betrifft die Membran. Für die Vernetzung der äusseren Mureinschicht ist ein anderer Bindungstyp massgebend.",
+          "D": "Hier entsteht das Rückgrat der einzelnen Ketten. Die im Fall genannte Transpeptidase knüpft Querverbindungen zwischen Ketten.",
+          "E": "Diese Reaktion stellt die Bausteine für die Translation bereit. Sie wird von Aminoacyl-tRNA-Synthetasen katalysiert."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 14.3 · Mechanisms of Antibacterial Drugs",
+            "url": "https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs"
+          },
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Ein Antibiotikum bindet an bakterielle Ribosomen. Welcher Prozess wird dadurch unmittelbar gehemmt?",
+      "stem": "Ein Antibiotikum hemmt die Funktion bakterieller Ribosomen. Ein bestimmtes Gen wurde bereits in mRNA umgeschrieben. Welcher Vorgang an dieser mRNA ist unmittelbar beeinträchtigt?",
       "options": [
         {
-          "text": "Die DNA-Topologie durch Gyrasehemmung.",
+          "text": "Das Entwinden der DNA vor einer Replikationsgabel",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Mureinquervernetzung durch PBP-Hemmung.",
+          "text": "Das Quervernetzen der Zellwandbestandteile",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Proteinsynthese.",
+          "text": "Das Übersetzen der Codons in eine Aminosäuresequenz",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Folatsynthese durch p-Aminobenzoat-Konkurrenz.",
+          "text": "Das Übertragen einer Aminosäure auf ihre tRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die RNA-Transkription durch direkte Polymerasehemmung.",
+          "text": "Das Abschreiben des DNA-Abschnitts durch die RNA-Polymerase",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre ein anderer unmittelbarer Angriffspunkt. B: Ribosomen katalysieren diese nicht. C: Ribosomen übersetzen mRNA in Polypeptide. D: Dies ist keine ribosomale Funktion. E: Transkription und Translation sind zu unterscheiden. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "Ribosomen lesen Codons einer mRNA und verbinden die entsprechenden Aminosäuren zu einem Polypeptid. Die Information liegt als mRNA vor. Für die Zuordnung der tRNAs zu den Codons und den Aufbau des Polypeptids braucht die Zelle ein funktionsfähiges Ribosom.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Ribosomenhemmung"
+        "Ribosom als Wirkstoffziel"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ribosomenhemmung"
+        "Ribosom als Wirkstoffziel"
       ],
-      "questionGoal": "Ribosomenhemmung",
+      "questionGoal": "Bei vorliegender mRNA das unmittelbar betroffene Produkt bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Ribosomenhemmung",
-        "correctReasoning": "Ribosomen übersetzen mRNA in Polypeptide.",
+        "coreIdea": "Ribosomen lesen Codons einer mRNA und verbinden die entsprechenden Aminosäuren zu einem Polypeptid.",
+        "correctReasoning": "Die Information liegt als mRNA vor. Für die Zuordnung der tRNAs zu den Codons und den Aufbau des Polypeptids braucht die Zelle ein funktionsfähiges Ribosom.",
         "wrongAnswerExplanations": {
-          "A": "Dies wäre ein anderer unmittelbarer Angriffspunkt.",
-          "B": "Ribosomen katalysieren diese nicht.",
-          "D": "Dies ist keine ribosomale Funktion.",
-          "E": "Transkription und Translation sind zu unterscheiden."
-        }
+          "A": "An der Replikationsgabel wird DNA für ihre Verdopplung geöffnet. Die vorliegende mRNA dient hier als Vorlage für einen anderen Prozess.",
+          "B": "Dieser Schritt wird von Enzymen der Zellwandsynthese ausgeführt. Eine spätere Knappheit solcher Enzyme wäre ein indirekter Effekt.",
+          "D": "Die Beladung der tRNA geschieht durch eine Synthetase vor dem Einsatz der tRNA am Ribosom.",
+          "E": "Die Transkription hat das genannte Molekül bereits geliefert. Das Ribosom verarbeitet das entstandene Transkript weiter."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 14.3 · Mechanisms of Antibacterial Drugs",
+            "url": "https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -169,35 +189,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Warum konnte Methicillin im historischen Kursbeispiel gegen penicillinasebildende Staphylokokken nützlich sein?",
+      "stem": "Penicillin G und Methicillin gehören beide zu den β-Lactamen. Methicillin galt historisch als penicillinasefest. Auf welche Eigenschaft bezieht sich dieser Vergleich?",
       "options": [
         {
-          "text": "Seine Seitenstruktur schützt den β-Lactam-Ring vor dieser Penicillinase.",
+          "text": "Sein β-Lactam-Ring ist gegenüber der Penicillinase stabiler.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Es hemmt ausschliesslich bakterielle Ribosomen statt PBP.",
+          "text": "Seine Bindung an das penicillinbindende Protein ist stärker.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es beseitigt jede mecA-vermittelte Zielveränderung.",
+          "text": "Seine Wirkung auf die bakterielle Proteinsynthese ist ausgeprägter.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es besitzt keinen β-Lactam-Ring mehr.",
+          "text": "Seine Bindung an menschliche Plasmaproteine ist schwächer.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Es inaktiviert grundsätzlich jede Carbapenemase.",
+          "text": "Seine Stabilität gegenüber Magensäure ist höher.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Enzymstabilität und Bindung an PBP sind verschiedene Eigenschaften. B: Methicillin bleibt ein Zellwandwirkstoff. C: Penicillinasefestigkeit löst PBP2a-Resistenz nicht automatisch. D: Gerade dieser Ring gehört zur Wirkstoffklasse. E: Dies ist keine Methicillineigenschaft. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Die Stabilität eines Wirkstoffs gegenüber einem abbauenden Enzym und seine Affinität zum Zielprotein sind verschiedene Eigenschaften. Die Penicillinase kann den Ring von Penicillin G öffnen. Bei Methicillin erschwert die räumliche Abschirmung diese Reaktion. Der Wirkstoff bleibt ein β-Lactam.",
       "trap": "",
       "tags": [
         "J1",
@@ -212,82 +232,103 @@
       "concepts": [
         "Penicillinasefestigkeit"
       ],
-      "questionGoal": "Penicillinasefestigkeit",
+      "questionGoal": "Bei gleichem Wirkstoffziel die historische Bedeutung der Penicillinasefestigkeit erklären",
       "structuredExplanation": {
-        "coreIdea": "Penicillinasefestigkeit",
-        "correctReasoning": "Enzymstabilität und Bindung an PBP sind verschiedene Eigenschaften.",
+        "coreIdea": "Die Stabilität eines Wirkstoffs gegenüber einem abbauenden Enzym und seine Affinität zum Zielprotein sind verschiedene Eigenschaften.",
+        "correctReasoning": "Die Penicillinase kann den Ring von Penicillin G öffnen. Bei Methicillin erschwert die räumliche Abschirmung diese Reaktion. Der Wirkstoff bleibt ein β-Lactam.",
         "wrongAnswerExplanations": {
-          "B": "Methicillin bleibt ein Zellwandwirkstoff.",
-          "C": "Penicillinasefestigkeit löst PBP2a-Resistenz nicht automatisch.",
-          "D": "Gerade dieser Ring gehört zur Wirkstoffklasse.",
-          "E": "Dies ist keine Methicillineigenschaft."
-        }
+          "B": "Die Formulierung beschreibt, wie leicht ein bestimmtes Enzym den Wirkstoff abbaut. Ein direkter Vergleich der Bindung am Wirkort folgt daraus nicht.",
+          "C": "Beide Stoffe gehören zu den Zellwandwirkstoffen. Die historische Bezeichnung beschreibt den Umgang eines Enzyms mit ihrem gemeinsamen Ring.",
+          "D": "Die Bindung im Blut kann die Verteilung eines Arzneimittels beeinflussen. Penicillinasefestigkeit meint dessen Beständigkeit gegenüber enzymatischer Spaltung.",
+          "E": "Säurestabilität und enzymatische Stabilität betreffen verschiedene Bedingungen. Im Begriff ist das spaltende Enzym angegeben."
+        },
+        "references": [
+          {
+            "title": "Bush und Bradford · β-Lactams and β-Lactamase Inhibitors · Penicilline im historischen Vergleich",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968164/"
+          },
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welcher Mechanismus erklärt die klassische mecA-vermittelte Methicillinresistenz von Staphylococcus aureus?",
+      "stem": "Ein Lehrfall zu Methicillin-resistentem Staphylococcus aureus beschreibt eine verminderte Bindung eines chemisch intakten β-Lactams an sein Ziel. Welche Erklärung passt zum klassischen MRSA-Mechanismus?",
       "options": [
         {
-          "text": "Ausschliesslich Hydrolyse durch eine gewöhnliche Penicillinase.",
+          "text": "Eine Penicillinase hat den Wirkstoff vor der Bindung gespalten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Verlust sämtlicher ribosomaler Bindestellen für Makrolide.",
+          "text": "Das Ziel des Wirkstoffs liegt im Zentrum für die Peptidbindung am Ribosom.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Vollständiger physiologischer Verzicht auf Peptidoglycan.",
+          "text": "Das Bakterium hat eine Zellhülle ohne Peptidoglykan.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bildung von PBP2a mit geringer Affinität zu vielen β-Lactamen.",
+          "text": "Ein verändertes penicillinbindendes Protein hat eine geringere Affinität.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Allein eine AmpC-β-Lactamase wie in Enterobakterien.",
+          "text": "Die β-Lactam-Ringe werden durch ein Enzym des Folatstoffwechsels geöffnet.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: mecA vermittelt ein verändertes Zielprotein. B: Dies ist ein anderer möglicher Resistenzansatz. C: MRSA bleibt ein zellwandbildendes Bakterium. D: Die Zellwandquervernetzung kann trotz Hemmung anderer PBP fortgesetzt werden. E: Dies ist nicht der klassische mecA/PBP2a-Mechanismus. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "Das für den klassischen MRSA-Mechanismus charakteristische penicillinbindende Protein hat eine geringe Affinität zu vielen β-Lactamen. Der Wirkstoff bleibt intakt. Die geringere Affinität betrifft das Zielprotein PBP2a, das an der Quervernetzung der Zellwand beteiligt ist.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "MRSA"
+        "MRSA und veränderte Zielbindung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "MRSA"
+        "MRSA und veränderte Zielbindung"
       ],
-      "questionGoal": "MRSA",
+      "questionGoal": "Den klassischen MRSA-Befund auf eine veränderte Beziehung zwischen Wirkstoff und Ziel zurückführen",
       "structuredExplanation": {
-        "coreIdea": "MRSA",
-        "correctReasoning": "Die Zellwandquervernetzung kann trotz Hemmung anderer PBP fortgesetzt werden.",
+        "coreIdea": "Das für den klassischen MRSA-Mechanismus charakteristische penicillinbindende Protein hat eine geringe Affinität zu vielen β-Lactamen.",
+        "correctReasoning": "Der Wirkstoff bleibt intakt. Die geringere Affinität betrifft das Zielprotein PBP2a, das an der Quervernetzung der Zellwand beteiligt ist.",
         "wrongAnswerExplanations": {
-          "A": "mecA vermittelt ein verändertes Zielprotein.",
-          "B": "Dies ist ein anderer möglicher Resistenzansatz.",
-          "C": "MRSA bleibt ein zellwandbildendes Bakterium.",
-          "E": "Dies ist nicht der klassische mecA/PBP2a-Mechanismus."
-        }
+          "A": "Eine solche Hydrolyse würde den Wirkstoff chemisch verändern. Im Lehrfall ist er intakt.",
+          "B": "Peptidbindungen kommen auch in der Zellwand vor. Das Ziel der β-Lactame gehört zur Zellwandsynthese und liegt ausserhalb des Ribosoms.",
+          "C": "Staphylococcus aureus besitzt eine peptidoglykanreiche Wand. Eine fehlende Wand würde auch das beschriebene Bindungsverhalten am Ziel nicht erklären.",
+          "E": "Auch hier müsste der Ring verändert sein. Enzyme des Folatstoffwechsels sind zudem Ziele einer anderen Wirkstoffgruppe."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Methicillin-Resistant Staphylococcus aureus · Definition und klinische Bedeutung",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482221/"
+          },
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          }
+        ]
       }
     },
     {
@@ -297,63 +338,78 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Was kennzeichnet Extended-spectrum-β-Lactamasen am besten?",
+      "stem": "Ein Befund erwähnt eine ESBL. In der Erläuterung steht, dass mehrere Penicilline und auch bestimmte Cephalosporine neuerer Generationen chemisch verändert werden. Was haben die betroffenen Moleküle gemeinsam?",
       "options": [
         {
-          "text": "Veränderte PBP mit geringer Wirkstoffaffinität.",
+          "text": "Sie verlieren Bindungsstärke, weil sich ihr gemeinsames Zielprotein verändert hat.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ausschliesslich ein Effluxsystem für Aminoglycoside.",
+          "text": "Ihre Peptidseitenketten werden in die Zellwand eingebaut.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Carbapenemase als zwingend identische Enzymgruppe.",
+          "text": "Ihre ringförmige Zuckergruppe wird durch eine Glykosidase abgespalten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine unselektive Verminderung der Wachstumsrate ohne enzymatische Wirkung.",
+          "text": "Ihr Ringsystem wird durch die Anlagerung einer Phosphatgruppe blockiert.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Enzyme, die viele Penicilline und erweiterte Cephalosporine hydrolysieren können.",
+          "text": "Ihr β-Lactam-Ring wird durch das genannte Enzym hydrolysiert.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist Zielveränderung statt β-Lactamhydrolyse. B: Das ist kein ESBL-Enzym. C: Carbapenemasen besitzen ein anderes relevantes Substratprofil. D: ESBL sind spezifisch β-Lactam-spaltende Enzyme. E: Es handelt sich um enzymatische Inaktivierung, nicht um ein neues PBP. Quelle: Originalunterlagen, PDF-S. 17,25.",
+      "explanation": "Eine β-Lactamase mit erweitertem Spektrum kann den β-Lactam-Ring verschiedener Wirkstoffe dieser Familie öffnen. Beide Gruppen enthalten den Ring. ESBL steht für eine β-Lactamase mit erweitertem Substratspektrum. Die Ringöffnung nimmt den betroffenen Molekülen ihre typische Wirkung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "ESBL"
+        "ESBL als Enzymklasse"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "ESBL"
+        "ESBL als Enzymklasse"
       ],
-      "questionGoal": "ESBL",
+      "questionGoal": "Den Hinweis auf ein erweitertes Substratspektrum einem chemischen Vorgang zuordnen",
       "structuredExplanation": {
-        "coreIdea": "ESBL",
-        "correctReasoning": "Es handelt sich um enzymatische Inaktivierung, nicht um ein neues PBP.",
+        "coreIdea": "Eine β-Lactamase mit erweitertem Spektrum kann den β-Lactam-Ring verschiedener Wirkstoffe dieser Familie öffnen.",
+        "correctReasoning": "Beide Gruppen enthalten den Ring. ESBL steht für eine β-Lactamase mit erweitertem Substratspektrum. Die Ringöffnung nimmt den betroffenen Molekülen ihre typische Wirkung.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist Zielveränderung statt β-Lactamhydrolyse.",
-          "B": "Das ist kein ESBL-Enzym.",
-          "C": "Carbapenemasen besitzen ein anderes relevantes Substratprofil.",
-          "D": "ESBL sind spezifisch β-Lactam-spaltende Enzyme."
-        }
+          "A": "Eine Änderung des Ziels erklärt keine chemische Veränderung der Arzneistoffe selbst.",
+          "B": "Die Quervernetzung von Peptidseitenketten betrifft das Peptidoglykan der Zelle. ESBL verändert ein Wirkstoffmolekül durch Spaltung.",
+          "C": "Der für beide Gruppen massgebende Ring ist ein zyklisches Amid. Eine glykosidische Bindung wäre ein anderes Substrat.",
+          "D": "Phosphatübertragung und Hydrolyse sind verschiedene chemische Reaktionen. Eine β-Lactamase greift die Ringbindung unter Beteiligung von Wasser an."
+        },
+        "references": [
+          {
+            "title": "CDC · About ESBL-producing Enterobacterales",
+            "url": "https://www.cdc.gov/esbl-producing-enterobacterales/about/"
+          },
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          },
+          {
+            "title": "IDSA · AMR Guidance · Begriffliche Abgrenzung von ESBL und Carbapenemasen",
+            "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+          }
+        ]
       }
     },
     {
@@ -367,191 +423,225 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Ein Isolat produziert eine ESBL. Welche zusätzliche Aussage ist ohne weitere Testung nicht gerechtfertigt?",
+      "stem": "Im Arztbrief steht «ESBL-bildender Darmkeim». Weitere Angaben zur Antibiotikaempfindlichkeit fehlen. Was lässt sich daraus über die Carbapeneme ableiten?",
       "options": [
         {
-          "text": "Es könne trotz Kolonisation ohne Symptome vorkommen.",
+          "text": "Der Keim ist empfindlich, weil klassische ESBL Carbapeneme gewöhnlich nicht spalten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es sei allein deshalb gegen sämtliche Carbapeneme resistent.",
+          "text": "Die Angabe lässt die Empfindlichkeit für diese Wirkstoffgruppe offen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Es könne β-Lactame enzymatisch inaktivieren.",
+          "text": "Der Keim ist resistent, weil Carbapeneme ebenfalls einen β-Lactam-Ring tragen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es könne zusätzliche Resistenzgene tragen.",
+          "text": "Die Angabe bezeichnet eine Carbapenemase unter einem zweiten Namen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Seine genaue Empfindlichkeit müsse im Labor bestimmt werden.",
+          "text": "Die Empfindlichkeit ergibt sich aus dem Ort der Besiedlung im Darm.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Kolonisation bedeutet nicht zwingend Krankheit. B: ESBL allein hydrolysieren Carbapeneme gewöhnlich nicht; weitere Mechanismen sind möglich. C: Dies gehört zum ESBL-Mechanismus. D: Mehrere Mechanismen können in einem Isolat koexistieren. E: Der Phänotyp muss differenziert untersucht werden. Quelle: Originalunterlagen, PDF-S. 17,25–28.",
+      "explanation": "Klassische ESBL und Carbapenemasen unterscheiden sich in ihrem Substratspektrum. Eine Enzymbezeichnung beschreibt nur einen Teil des bakteriellen Phänotyps. Aus dem Wort ESBL ergibt sich kein Nachweis einer Carbapenemase. Weitere Eigenschaften des Keims sind unbekannt. Daher folgt aus dem Brief weder Empfindlichkeit noch Resistenz gegen diese Gruppe.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Carbapenemresistenz"
+        "Grenzen eines ESBL-Befunds"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Carbapenemresistenz"
+        "Grenzen eines ESBL-Befunds"
       ],
-      "questionGoal": "Carbapenemresistenz",
+      "questionGoal": "Die Bezeichnung einer Enzymklasse von der individuellen Empfindlichkeit abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Carbapenemresistenz",
-        "correctReasoning": "ESBL allein hydrolysieren Carbapeneme gewöhnlich nicht; weitere Mechanismen sind möglich.",
+        "coreIdea": "Klassische ESBL und Carbapenemasen unterscheiden sich in ihrem Substratspektrum. Eine Enzymbezeichnung beschreibt nur einen Teil des bakteriellen Phänotyps.",
+        "correctReasoning": "Aus dem Wort ESBL ergibt sich kein Nachweis einer Carbapenemase. Weitere Eigenschaften des Keims sind unbekannt. Daher folgt aus dem Brief weder Empfindlichkeit noch Resistenz gegen diese Gruppe.",
         "wrongAnswerExplanations": {
-          "A": "Kolonisation bedeutet nicht zwingend Krankheit.",
-          "C": "Dies gehört zum ESBL-Mechanismus.",
-          "D": "Mehrere Mechanismen können in einem Isolat koexistieren.",
-          "E": "Der Phänotyp muss differenziert untersucht werden."
-        }
+          "A": "Die Aussage zum typischen Substratspektrum ist richtig. Der Schluss auf die Empfindlichkeit des Keims lässt mögliche weitere Einflüsse ausser Acht.",
+          "C": "Ein gemeinsamer Ring garantiert keine identische Reaktion mit jeder β-Lactamase. Die ESBL-Angabe reicht für diese Aussage nicht aus.",
+          "D": "Beide Begriffe gehören zum Oberbegriff β-Lactamasen. Die Untergruppen unterscheiden sich unter anderem hinsichtlich der Spaltung von Carbapenemen.",
+          "E": "Der Fundort hilft beim Einordnen der klinischen Situation. Er beschreibt keine bestimmte Empfindlichkeit gegenüber einer Arzneistoffgruppe."
+        },
+        "references": [
+          {
+            "title": "CDC · About ESBL-producing Enterobacterales",
+            "url": "https://www.cdc.gov/esbl-producing-enterobacterales/about/"
+          },
+          {
+            "title": "CDC · About Carbapenem-resistant Enterobacterales",
+            "url": "https://www.cdc.gov/cre/about/"
+          },
+          {
+            "title": "IDSA · AMR Guidance · Begriffliche Abgrenzung von ESBL und Carbapenemasen",
+            "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Eine gemischte Bakterienpopulation enthält bereits wenige resistente Zellen. Unter einem wirksamen Antibiotikum steigt deren Anteil. Was erklärt dies am besten?",
+      "stem": "In einem vereinfachten Modell einer mikrobiellen Gemeinschaft tragen anfangs 20 von 200 Zellen ein Merkmal, später 15 von 50. Zu- und Abwanderung spielen keine Rolle. Welche Deutung ist mit einer Selektion bereits vorhandener Varianten vereinbar?",
       "options": [
         {
-          "text": "Jede empfindliche Zelle erhält zielgerichtet dieselbe notwendige Mutation.",
+          "text": "Der Anteil der Merkmalsträger ist gesunken, weil es fünf Merkmalsträger weniger gibt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Antibiotikagabe beseitigt ausschliesslich resistente Varianten.",
+          "text": "Mit dem höheren Anteil hat sich die Zahl der Merkmalsträger verdreifacht.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Resistente Varianten haben unter dem Selektionsdruck einen relativen Überlebensvorteil.",
+          "text": "Der Anteil der Träger steigt, weil die übrigen Zellen relativ stärker abnehmen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Der steigende Anteil beweist zwangsläufig neue Resistenzgene in jeder einzelnen Zelle.",
+          "text": "Der Anteil wächst um 5 Prozentpunkte, weil die Zahl der Träger um fünf sinkt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Resistenz entsteht nur durch Umwandlung aller empfindlichen Zellen in Dauerstadien.",
+          "text": "Der höhere Anteil setzt voraus, dass zwischenzeitlich neue Träger hinzugekommen sind.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Selektion ist nicht absichtsvolle Mutationsplanung. B: Dann würde ihr Anteil nicht entsprechend steigen. C: Die empfindlichen Konkurrenten werden stärker gehemmt. D: Bereits vorhandene Varianten können expandieren. E: Genetische Resistenz und Überdauerungszustände sind verschieden. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Für die Häufigkeit eines Merkmals zählt sein Anteil an der jeweiligen Gesamtpopulation. Dieser kann steigen, obwohl die Zahl der Merkmalsträger sinkt. Die Träger gehen von 20 auf 15 zurück, die übrigen Zellen von 180 auf 35. Der Anteil steigt von 20/200 auf 15/50. Dafür ist kein neu entstandenes Merkmal erforderlich.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Selektion"
+        "Selektion und relative Häufigkeit"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Selektion"
+        "Selektion und relative Häufigkeit"
       ],
-      "questionGoal": "Selektion",
+      "questionGoal": "Einen steigenden Anteil trotz sinkender absoluter Zahl aus bereits vorhandener Variation erklären",
       "structuredExplanation": {
-        "coreIdea": "Selektion",
-        "correctReasoning": "Die empfindlichen Konkurrenten werden stärker gehemmt.",
+        "coreIdea": "Für die Häufigkeit eines Merkmals zählt sein Anteil an der jeweiligen Gesamtpopulation. Dieser kann steigen, obwohl die Zahl der Merkmalsträger sinkt.",
+        "correctReasoning": "Die Träger gehen von 20 auf 15 zurück, die übrigen Zellen von 180 auf 35. Der Anteil steigt von 20/200 auf 15/50. Dafür ist kein neu entstandenes Merkmal erforderlich.",
         "wrongAnswerExplanations": {
-          "A": "Selektion ist nicht absichtsvolle Mutationsplanung.",
-          "B": "Dann würde ihr Anteil nicht entsprechend steigen.",
-          "D": "Bereits vorhandene Varianten können expandieren.",
-          "E": "Genetische Resistenz und Überdauerungszustände sind verschieden."
-        }
+          "A": "Die absolute Zahl sinkt von 20 auf 15. Die Gesamtzahl ist allerdings noch stärker zurückgegangen, weshalb die relative Häufigkeit steigt.",
+          "B": "Verdreifacht hat sich der Anteil von 10 % auf 30 %. Bei den Zellzahlen liegt ein Rückgang vor.",
+          "D": "Ein Unterschied von fünf Zellen ist kein Unterschied von fünf Prozentpunkten. Die Anteile unterscheiden sich um 30 % − 10 % = 20 Prozentpunkte.",
+          "E": "Bereits zu Beginn tragen 20 Zellen das Merkmal. Die Verschiebung der Anteile lässt sich mit einer unterschiedlichen Abnahme der beiden Gruppen vereinbaren."
+        },
+        "references": [
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Ein Resistenzplasmid wird bei direktem Kontakt von einem Bakterium auf ein anderes übertragen. Welcher Begriff passt?",
+      "stem": "Zwei gleichzeitig lebende Bakterienzellen gehören zu getrennten Abstammungslinien. Ein DNA-Abschnitt wechselt von der einen Linie in die andere. Welcher Oberbegriff passt?",
       "options": [
         {
-          "text": "Translation.",
+          "text": "Translation an einem Ribosom",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Konjugation.",
+          "text": "Horizontaler Gentransfer",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Transformation durch freie DNA.",
+          "text": "Transkription eines Gens",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Vertikale Vererbung bei Zellteilung.",
+          "text": "Vertikale Vererbung",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Transduktion.",
+          "text": "Verdopplung eines Chromosoms",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie erzeugt Protein aus mRNA. B: Der direkte bakterielle Kontakt ermöglicht diesen horizontalen DNA-Transfer. C: Diese erfordert keinen solchen direkten Donorkontakt. D: Hier wechselt DNA zwischen verschiedenen Zellen. E: Diese bezeichnet phagenvermittelten Transfer. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Bei horizontalem Gentransfer gelangt genetische Information über die direkte Abstammungslinie hinaus in eine andere Zelle. Keine der beiden Zellen ist die Tochter der anderen. Die Weitergabe überschreitet die Grenze zwischen den Abstammungslinien.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Horizontaler Transfer"
+        "Horizontale und vertikale Weitergabe"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Horizontaler Transfer"
+        "Horizontale und vertikale Weitergabe"
       ],
-      "questionGoal": "Horizontaler Transfer",
+      "questionGoal": "Eine im Stammbaum seitlich verlaufende Verbindung von Abstammung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Horizontaler Transfer",
-        "correctReasoning": "Der direkte bakterielle Kontakt ermöglicht diesen horizontalen DNA-Transfer.",
+        "coreIdea": "Bei horizontalem Gentransfer gelangt genetische Information über die direkte Abstammungslinie hinaus in eine andere Zelle.",
+        "correctReasoning": "Keine der beiden Zellen ist die Tochter der anderen. Die Weitergabe überschreitet die Grenze zwischen den Abstammungslinien.",
         "wrongAnswerExplanations": {
-          "A": "Sie erzeugt Protein aus mRNA.",
-          "C": "Diese erfordert keinen solchen direkten Donorkontakt.",
-          "D": "Hier wechselt DNA zwischen verschiedenen Zellen.",
-          "E": "Diese bezeichnet phagenvermittelten Transfer."
-        }
+          "A": "Translation setzt die Basensequenz einer mRNA in ein Polypeptid um. Im Fall geht es um einen Wechsel zwischen zwei Zellen.",
+          "C": "Eine Transkription erzeugt ein RNA-Molekül anhand einer DNA-Vorlage. Die DNA wechselt dabei nicht die Zelle.",
+          "D": "Bei vertikaler Vererbung wird ein Merkmal von der Mutterzelle an ihre Nachkommen weitergegeben. Hier sind zwei verschiedene Linien beteiligt.",
+          "E": "Replikation schafft innerhalb einer Zelle eine weitere Kopie der DNA. Der Übergang zwischen zwei Linien ist damit nicht beschrieben."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology · Kapitel 11, genetische Vielfalt und Vererbung",
+            "url": "https://openstax.org/books/microbiology/pages/11-summary"
+          },
+          {
+            "title": "Medical Microbiology · Genetics · Gliederung bakterieller Genome",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK7908/"
+          }
+        ]
       }
     },
     {
@@ -566,59 +656,77 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Bei einer gesunden Person werden resistente Darmbakterien nachgewiesen. Welche Schlussfolgerung ist angemessen?",
+      "stem": "Ein fiktiver Bericht erfasst 120 Reiserückkehrende. Bei 30 wurden im Darm ESBL-bildende Bakterien nachgewiesen. Davon hatten sechs eine klinisch bestätigte Infektion durch diese Bakterien. Die übrigen waren beschwerdefrei und zeigten keine Zeichen einer Infektion. Wie hoch war der Anteil der asymptomatisch Kolonisierten unter den Personen mit positivem Befund?",
       "options": [
         {
-          "text": "Der Nachweis allein beweist eine invasive Infektion.",
+          "text": "20 %",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Stamm ist damit sicher gegen alle Antibiotikaklassen resistent.",
+          "text": "25 %",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Person besitzt deshalb zwingend eine Antibiotikaallergie.",
+          "text": "5 %",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine asymptomatische Kolonisation ist möglich; Resistenznachweis allein beweist keine Infektion.",
+          "text": "80 %",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Resistente Stämme können nie ohne Symptome persistieren.",
+          "text": "75 %",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Asymptomatische Kolonisation ist möglich. B: Die genaue Empfindlichkeit bleibt spezifisch. C: Allergie und Resistenz sind verschiedene Eigenschaften. D: Besiedelung, Erkrankung und Resistenz sind getrennte Eigenschaften. E: Auch sie können kolonisieren. Quelle: Originalunterlagen, PDF-S. 12,18,24.",
+      "explanation": "Ein Nachweis kann eine Besiedlung ohne Erkrankung anzeigen. Für den Anteil innerhalb der Gruppe mit positivem Befund zählen alle Personen dieser Gruppe im Nenner. Bei 30 Personen liegt ein positiver Befund vor. Davon sind 30 − 6 = 24 ohne Infektionszeichen und damit asymptomatisch kolonisiert. Ihr Anteil beträgt 24/30 = 80 %.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Kolonisation"
+        "Besiedlung und Infektion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kolonisation"
+        "Besiedlung und Infektion"
       ],
-      "questionGoal": "Kolonisation",
+      "questionGoal": "Bei einem positiven Darmbefund die Personen mit asymptomatischer Kolonisation von den Erkrankten abgrenzen und die richtige Bezugsgruppe wählen",
       "structuredExplanation": {
-        "coreIdea": "Kolonisation",
-        "correctReasoning": "Besiedelung, Erkrankung und Resistenz sind getrennte Eigenschaften.",
+        "coreIdea": "Ein Nachweis kann eine Besiedlung ohne Erkrankung anzeigen. Für den Anteil innerhalb der Gruppe mit positivem Befund zählen alle Personen dieser Gruppe im Nenner.",
+        "correctReasoning": "Bei 30 Personen liegt ein positiver Befund vor. Davon sind 30 − 6 = 24 ohne Infektionszeichen und damit asymptomatisch kolonisiert. Ihr Anteil beträgt 24/30 = 80 %.",
         "wrongAnswerExplanations": {
-          "A": "Asymptomatische Kolonisation ist möglich.",
-          "B": "Die genaue Empfindlichkeit bleibt spezifisch.",
-          "C": "Allergie und Resistenz sind verschiedene Eigenschaften.",
-          "E": "Auch sie können kolonisieren."
-        }
+          "A": "6/30 ergibt den Anteil der Erkrankten unter den Personen mit positivem Befund. Auf 20 % kommt auch, wer die 24 asymptomatisch Kolonisierten auf alle 120 Reisenden bezieht. Gesucht ist ihr Anteil unter den 30 Personen mit Nachweis.",
+          "B": "30/120 beschreibt den Anteil aller Personen mit positivem Befund unter den Reisenden. Darin sind auch die sechs Erkrankten enthalten.",
+          "C": "6/120 ergibt den Anteil der Personen mit einer bestätigten Infektion unter allen Reisenden. Zähler und Nenner beziehen sich auf andere Gruppen als die gesuchten.",
+          "E": "Bei 90 von 120 Reisenden fehlt der positive Befund. Für eine nachgewiesene asymptomatische Kolonisation muss der Erreger jedoch vorhanden sein."
+        },
+        "references": [
+          {
+            "title": "CDC · About ESBL-producing Enterobacterales",
+            "url": "https://www.cdc.gov/esbl-producing-enterobacterales/about/"
+          },
+          {
+            "title": "CDC · Infection Control Basics · Kolonisation und Infektion",
+            "url": "https://www.cdc.gov/infection-control/about/"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "Arcilla et al. · COMBAT-Kohortenstudie · Reisen und Kolonisation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27751772/"
+          }
+        ]
       }
     },
     {
@@ -632,35 +740,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Erklärung passt zum Zusammenhang von Antibiotikaeinsatz bei Mensch und Tier mit Resistenzverbreitung?",
+      "stem": "In einer Region nehmen ähnliche Resistenzbefunde bei Menschen und Nutztieren zu. Daten zu einzelnen Kontakten fehlen. Wie lässt sich die Beobachtung im Sinne von One Health einordnen?",
       "options": [
         {
-          "text": "Resistenzselektion findet ausschliesslich während stationärer Behandlung statt.",
+          "text": "Der zeitgleiche Anstieg erlaubt die Zuordnung zu einem Ausbruch in einem Spital.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Gentransfer ist auf Bakterien desselben individuellen Wirts beschränkt.",
+          "text": "Die beiden Zeitreihen zeigen die Richtung der Übertragung vom Tier auf den Menschen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Tierische Resistenz kann keine menschliche Exposition beeinflussen.",
+          "text": "Die gemeinsame Region macht Unterschiede im Antibiotikaverbrauch beider Bereiche unerheblich.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Selektion und Austausch von Bakterien beziehungsweise Genen verbinden mehrere Reservoirs.",
+          "text": "Gemeinsame Umweltfaktoren und Verbindungen zwischen beiden Gruppen kommen als Erklärung infrage.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Weniger Antibiotikaverbrauch entfernt augenblicklich alle vorhandenen Resistenzgene.",
+          "text": "Aus der Zunahme bei Menschen lässt sich die Höhe des tierärztlichen Verbrauchs ablesen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ambulante, tierische und Umweltreservoirs tragen bei. B: Mobile Gene und Bakterien können Reservoirs verbinden. C: Kontaktketten können entsprechende Verbindungen schaffen. D: Menschen, Tiere und Umwelt stehen miteinander in Kontakt. E: Persistenz und Weitergabe können fortbestehen. Quelle: Originalunterlagen, PDF-S. 22–24,30–33,40.",
+      "explanation": "One Health bezieht die Gesundheit von Menschen und Tieren sowie ihre gemeinsame Umwelt in die Beurteilung von Resistenzentwicklungen ein. Menschen und Tiere teilen Teile ihrer Umwelt. Die Parallele begründet die gemeinsame Betrachtung der Bereiche. Für eine bestimmte Übertragungsrichtung fehlen Daten.",
       "trap": "",
       "tags": [
         "J1",
@@ -670,21 +778,31 @@
         "One Health"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "One Health"
       ],
-      "questionGoal": "One Health",
+      "questionGoal": "Aus Beobachtungen bei Menschen und Tieren eine begrenzte epidemiologische Aussage ableiten",
       "structuredExplanation": {
-        "coreIdea": "One Health",
-        "correctReasoning": "Menschen, Tiere und Umwelt stehen miteinander in Kontakt.",
+        "coreIdea": "One Health bezieht die Gesundheit von Menschen und Tieren sowie ihre gemeinsame Umwelt in die Beurteilung von Resistenzentwicklungen ein.",
+        "correctReasoning": "Menschen und Tiere teilen Teile ihrer Umwelt. Die Parallele begründet die gemeinsame Betrachtung der Bereiche. Für eine bestimmte Übertragungsrichtung fehlen Daten.",
         "wrongAnswerExplanations": {
-          "A": "Ambulante, tierische und Umweltreservoirs tragen bei.",
-          "B": "Mobile Gene und Bakterien können Reservoirs verbinden.",
-          "C": "Kontaktketten können entsprechende Verbindungen schaffen.",
-          "E": "Persistenz und Weitergabe können fortbestehen."
-        }
+          "A": "Eine regionale Entwicklung in mehreren Bereichen grenzt noch keinen zeitlich und räumlich zusammengehörigen Spitalausbruch ab.",
+          "B": "Die Richtung bleibt offen. Auch gemeinsame Einflüsse oder parallele Entwicklungen können ähnliche Muster erzeugen.",
+          "C": "Expositionen und Verbrauch können sich innerhalb einer Region wesentlich unterscheiden. Beide Bereiche tragen zur Beurteilung bei.",
+          "E": "Die Häufigkeit von Resistenzbefunden und der Verbrauch sind verschiedene Grössen. Ihre Beziehung ist von weiteren Faktoren abhängig."
+        },
+        "references": [
+          {
+            "title": "WHO Europa · Action against antimicrobial resistance requires a One Health approach",
+            "url": "https://www.who.int/europe/publications/i/item/WHO-EURO-2024-9510-49282-73655"
+          },
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          }
+        ]
       }
     },
     {
@@ -698,59 +816,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Bei einem standardisierten Hemmhof-Test muss das Labor einen Durchmesser interpretieren. Was ist dafür erforderlich?",
+      "stem": "Ein fertiger Laborbericht bezeichnet dasselbe Bakterium für Wirkstoff X als «empfindlich» und für Wirkstoff Y als «resistent». Welche Aussage gibt die Bedeutung dieser beiden Angaben wieder?",
       "options": [
         {
-          "text": "Derselbe Durchmessergrenzwert für jeden Erreger und jeden Wirkstoff.",
+          "text": "Die Einstufungen sprechen für zwei unterschiedliche Bakterienarten im Bericht.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Passende standardisierte Bedingungen und substanz-/erregerspezifische Grenzwerte.",
+          "text": "Die Einstufungen beziehen sich auf zwei verschiedene Kombinationen von Bakterium und Wirkstoff.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Nur die absolute Grösse des Hemmhofs ohne Testbedingungen.",
+          "text": "Die Einstufungen widersprechen sich, weil Empfindlichkeit eine feste Eigenschaft der Art ist.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der blosse Vergleich mit dem grössten Hemmhof einer anderen Wirkstoffklasse.",
+          "text": "Die Einstufungen beschreiben die Verträglichkeit der beiden Wirkstoffe für die erkrankte Person.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Nur ein Resistenzgennachweis ohne jede Rücksicht auf den Phänotyp.",
+          "text": "Die Einstufungen geben den Schweregrad der Infektion unter X und Y wieder.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Grenzwerte sind kontext- und substanzabhängig. B: Ein Rohdurchmesser ist nicht kontextfrei mit jeder anderen Kombination vergleichbar. C: Inokulum und standardisierte Bedingungen beeinflussen die Auswertung. D: Diffusionseigenschaften und Grenzwerte können verschieden sein. E: Genotyp und Empfindlichkeit müssen passend interpretiert werden. Quelle: Originalunterlagen, PDF-S. 35–36.",
+      "explanation": "Die Empfindlichkeit eines Bakteriums wird in Bezug auf einen bestimmten Wirkstoff beurteilt. Die eine Angabe betrifft die Beziehung zu X, die andere die Beziehung zu Y. Verschiedene Ziele und Eigenschaften der Wirkstoffe machen den Befund in sich stimmig.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Empfindlichkeitstestung"
+        "Aussage eines Antibiogramms"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Empfindlichkeitstestung"
+        "Aussage eines Antibiogramms"
       ],
-      "questionGoal": "Empfindlichkeitstestung",
+      "questionGoal": "Zwei unterschiedliche Kategorien in einem abgeschlossenen Befund gemeinsam deuten",
       "structuredExplanation": {
-        "coreIdea": "Empfindlichkeitstestung",
-        "correctReasoning": "Ein Rohdurchmesser ist nicht kontextfrei mit jeder anderen Kombination vergleichbar.",
+        "coreIdea": "Die Empfindlichkeit eines Bakteriums wird in Bezug auf einen bestimmten Wirkstoff beurteilt.",
+        "correctReasoning": "Die eine Angabe betrifft die Beziehung zu X, die andere die Beziehung zu Y. Verschiedene Ziele und Eigenschaften der Wirkstoffe machen den Befund in sich stimmig.",
         "wrongAnswerExplanations": {
-          "A": "Grenzwerte sind kontext- und substanzabhängig.",
-          "C": "Inokulum und standardisierte Bedingungen beeinflussen die Auswertung.",
-          "D": "Diffusionseigenschaften und Grenzwerte können verschieden sein.",
-          "E": "Genotyp und Empfindlichkeit müssen passend interpretiert werden."
-        }
+          "A": "Ein einzelnes Bakterienisolat kann je nach Wirkstoff verschieden eingestuft sein. Der Befund verlangt keine zweite Art.",
+          "C": "Für die Beurteilung zählen das konkret untersuchte Bakterium und der jeweilige Wirkstoff. Eine Artbezeichnung ersetzt diese Zuordnung nicht.",
+          "D": "Verträglichkeit betrifft unerwünschte Wirkungen am Menschen. Die Angaben im Bericht beziehen sich auf den Keim.",
+          "E": "Der klinische Schweregrad hängt unter anderem vom betroffenen Organ und von der Wirtsreaktion ab. Im Bericht steht eine Eigenschaft des Bakteriums."
+        },
+        "references": [
+          {
+            "title": "MedlinePlus · Antibiotic Sensitivity Test · Bedeutung eines Befunds",
+            "url": "https://medlineplus.gov/lab-tests/antibiotic-sensitivity-test/"
+          },
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          }
+        ]
       }
     },
     {
@@ -764,120 +892,141 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Warum kann ein Antibiotikum neben dem Zielerreger auch das Mikrobiom verändern?",
+      "stem": "Nach der Behandlung einer Infektion ausserhalb des Darms hat sich die Zusammensetzung des Darmmikrobioms verändert. Ein Teil des Antibiotikums hat den Darm erreicht. Was kann die Veränderung erklären?",
       "options": [
         {
-          "text": "Es eliminiert ausschliesslich den Zielerreger und lässt jeden Kommensalen sicher unverändert.",
+          "text": "Die betroffene Infektion muss sich vor der Behandlung bis in den Darm ausgebreitet haben.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es erzeugt bei allen Arten identische Resistenz unabhängig von ihrer Ausstattung.",
+          "text": "Das Antibiotikum unterscheidet krank machende Bakterien anhand ihrer Wirkung auf den Patienten.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Auch empfindliche Mitglieder der normalen mikrobiellen Gemeinschaft werden gehemmt.",
+          "text": "Auch empfindliche Kommensalen werden gehemmt und konkurrieren weniger um Nährstoffe.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Es ändert nur menschliche Gene, nicht die mikrobiellen Konkurrenzverhältnisse.",
+          "text": "Die Darmgemeinschaft bleibt im selben Verhältnis, wenn einzelne Arten stärker gehemmt werden als andere.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein resistenter Stamm kann grundsätzlich nicht von verminderten Konkurrenten profitieren.",
+          "text": "Ursache der Veränderung ist eine bleibende genetische Umstellung der Darmepithelzellen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Auch Kommensalen können empfindlich sein. B: Reaktionen und Mechanismen unterscheiden sich. C: Das verändert Konkurrenzverhältnisse und ökologische Nischen. D: Die Hemmung mikrobieller Populationen verändert die Gemeinschaft. E: Freie Nischen können sein Wachstum begünstigen. Quelle: Originalunterlagen, PDF-S. 37–40.",
+      "explanation": "Wirkstoffziele können bei Krankheitserregern und harmlosen Mitgliedern einer mikrobiellen Gemeinschaft vorkommen. Die Hemmung einer Gruppe verändert die Konkurrenz um Ressourcen. Der Wirkstoff erreicht die Darmgemeinschaft. Teilen einige ihrer Mitglieder den empfindlichen Angriffspunkt, können sie zurückgehen und das Verhältnis der übrigen Gruppen verändern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Mikrobiomwirkung"
+        "Antibiotika und Darmmikrobiom"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mikrobiomwirkung"
+        "Antibiotika und Darmmikrobiom"
       ],
-      "questionGoal": "Mikrobiomwirkung",
+      "questionGoal": "Die Änderung einer mikrobiellen Gemeinschaft aus der Wirkung auf Kommensalen erklären",
       "structuredExplanation": {
-        "coreIdea": "Mikrobiomwirkung",
-        "correctReasoning": "Das verändert Konkurrenzverhältnisse und ökologische Nischen.",
+        "coreIdea": "Wirkstoffziele können bei Krankheitserregern und harmlosen Mitgliedern einer mikrobiellen Gemeinschaft vorkommen. Die Hemmung einer Gruppe verändert die Konkurrenz um Ressourcen.",
+        "correctReasoning": "Der Wirkstoff erreicht die Darmgemeinschaft. Teilen einige ihrer Mitglieder den empfindlichen Angriffspunkt, können sie zurückgehen und das Verhältnis der übrigen Gruppen verändern.",
         "wrongAnswerExplanations": {
-          "A": "Auch Kommensalen können empfindlich sein.",
-          "B": "Reaktionen und Mechanismen unterscheiden sich.",
-          "D": "Die Hemmung mikrobieller Populationen verändert die Gemeinschaft.",
-          "E": "Freie Nischen können sein Wachstum begünstigen."
-        }
+          "A": "Auch ohne Ausbreitung der Infektion kann ein Wirkstoff lokal auf dort bereits vorhandene Bakterien einwirken.",
+          "B": "Entscheidend sind molekulare Eigenschaften der Bakterien. Ob ein Bakterium gerade Beschwerden auslöst, bestimmt seine Empfindlichkeit nicht.",
+          "D": "Unterschiedliche Auswirkungen auf einzelne Gruppen können gerade deren relative Anteile verschieben. Dafür braucht es keinen neuen Erreger.",
+          "E": "Eine veränderte Artenzusammensetzung ist ein Befund über die Mikroorganismen. Er verlangt keine Veränderung des menschlichen Erbguts."
+        },
+        "references": [
+          {
+            "title": "CDC · About C. diff · Antibiotika und Darmmikrobiom",
+            "url": "https://cdc.gov/c-diff/about/index.html"
+          },
+          {
+            "title": "OpenStax · Microbiology 4.1 · Lebensräume und Mikrobiota",
+            "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo1"
+        "lo1",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Wirkorte» treffen zu?",
+      "stem": "Nach Hemmung einer Zellfunktion können auch andere Synthesewege beeinträchtigt sein. Beurteile die Aussagen zu den unmittelbaren Angriffspunkten und ihren Folgen.",
       "options": [
         {
-          "text": "Folatantagonisten: primäre Hemmung der bakteriellen DNA-Gyrase.",
+          "text": "Wenn nach einer Folathemmung weniger DNA entsteht, spricht das für eine direkte Hemmung der DNA-Gyrase.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ribosomenhemmer: ausschliesslich Synthese von Peptidoglycanzuckern.",
+          "text": "Eine Ribosomenhemmung trifft die Bildung neuer mRNA unmittelbar an der RNA-Polymerase.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "β-Lactame: bakterielle Zellwandsynthese.",
+          "text": "Cephalosporine der ersten und der dritten Generation greifen beide an der bakteriellen Zellwandsynthese an.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede höhere Cephalosporingeneration garantiert Wirksamkeit gegen jede β-Lactamase.",
+          "text": "Aus der höheren Generation eines Cephalosporins lässt sich die Stabilität gegenüber einer bestimmten β-Lactamase ablesen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie greifen in den Folatstoffwechsel ein. B: Ihr primäres Ziel liegt in der Translation. C: Sie hemmen PBP-Funktionen. D: Generation und Seitenstruktur ergeben keine universelle Enzymstabilität. Quelle: Originalunterlagen, PDF-S. 8–10.",
+      "explanation": "Die Primärwirkung ergibt sich aus der direkt beeinflussten molekularen Funktion. Eine Störung kann indirekt auf andere Synthesewege übergreifen. Die Folatversorgung beeinflusst die Verfügbarkeit von Nukleotiden, das Ribosom die Translation und die Transpeptidase die Zellwand. Cephalosporine verschiedener Generationen teilen das β-Lactam-Wirkprinzip. Die Folatversorgung trägt zur Nukleotidsynthese bei. Ein Mangel an Bausteinen kann die DNA-Synthese auch bei funktionsfähiger Gyrase bremsen. Das Ribosom übersetzt vorhandene mRNA. Wenn später Enzyme der Transkription fehlen, ist das eine indirekte Folge. Beide Gruppen gehören zu den β-Lactamen und binden an penicillinbindende Proteine. Ihr Spektrum kann sich unterscheiden. Die Generation beschreibt eine Gruppe verwandter Präparate. Die Interaktion eines einzelnen Moleküls mit einem bestimmten Enzym erfordert weitere Angaben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Wirkorte"
+        "Gemeinsamer Wirkort von Cephalosporinen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wirkorte"
+        "Gemeinsamer Wirkort von Cephalosporinen"
       ],
-      "questionGoal": "Wirkorte",
+      "questionGoal": "Primärwirkung und mögliche Folgen bei mehreren Antibiotikaklassen auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Wirkorte",
-        "correctReasoning": "Sie hemmen PBP-Funktionen.",
+        "coreIdea": "Die Primärwirkung ergibt sich aus der direkt beeinflussten molekularen Funktion. Eine Störung kann indirekt auf andere Synthesewege übergreifen.",
+        "correctReasoning": "Die Folatversorgung beeinflusst die Verfügbarkeit von Nukleotiden, das Ribosom die Translation und die Transpeptidase die Zellwand. Cephalosporine verschiedener Generationen teilen das β-Lactam-Wirkprinzip.",
         "wrongAnswerExplanations": {
-          "A": "Sie greifen in den Folatstoffwechsel ein.",
-          "B": "Ihr primäres Ziel liegt in der Translation.",
-          "C": "Sie hemmen PBP-Funktionen.",
-          "D": "Generation und Seitenstruktur ergeben keine universelle Enzymstabilität."
-        }
+          "A": "Die Folatversorgung trägt zur Nukleotidsynthese bei. Ein Mangel an Bausteinen kann die DNA-Synthese auch bei funktionsfähiger Gyrase bremsen.",
+          "B": "Das Ribosom übersetzt vorhandene mRNA. Wenn später Enzyme der Transkription fehlen, ist das eine indirekte Folge.",
+          "C": "Beide Gruppen gehören zu den β-Lactamen und binden an penicillinbindende Proteine. Ihr Spektrum kann sich unterscheiden.",
+          "D": "Die Generation beschreibt eine Gruppe verwandter Präparate. Die Interaktion eines einzelnen Moleküls mit einem bestimmten Enzym erfordert weitere Angaben."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 14.3 · Mechanisms of Antibacterial Drugs",
+            "url": "https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs"
+          },
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          }
+        ]
       }
     },
     {
@@ -892,54 +1041,68 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Resistenzmechanismen» treffen zu?",
+      "stem": "Ein Fallbericht beschreibt eine Spaltung des β-Lactam-Rings, ein zweiter eine geringe Affinität des Zielproteins für den intakten Wirkstoff. Beurteile die beiden Erklärungen.",
       "options": [
         {
-          "text": "Jede Resistenz gegenüber einem β-Lactam beruht zwingend auf demselben Enzym.",
+          "text": "Die geringe Zielaffinität im zweiten Fall lässt sich durch die Ringöffnung aus dem ersten Fall erklären.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "PBP2a und ESBL vermitteln unterschiedliche Resistenzmechanismen.",
+          "text": "Die geringe Zielaffinität im zweiten Fall ist typisch für ein verändertes PBP bei MRSA.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "β-Lactamasen verändern den Wirkstoff durch Hydrolyse.",
+          "text": "Die im ersten Fall beschriebene Reaktion entspricht einer Hydrolyse durch eine β-Lactamase.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Penicillinasefestigkeit eines Wirkstoffs garantiert keine Wirksamkeit gegen MRSA.",
+          "text": "Die Bezeichnung «penicillinasefest» lässt die Affinität zum veränderten Ziel im zweiten Fall offen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Enzyme, Zielveränderungen und Zugangsbarrieren sind verschiedene Mechanismen. B: PBP2a verändert das Ziel; ESBL hydrolysieren den Wirkstoff. C: Dies kann seine Bindungswirkung zerstören. D: Das Ziel kann zusätzlich geringe Affinität besitzen. Quelle: Originalunterlagen, PDF-S. 10–17.",
+      "explanation": "Die Menge des intakten Wirkstoffs und seine Bindung am Ziel sind zwei eigenständige Voraussetzungen seiner Wirkung. Die Ringöffnung betrifft das Molekül, die geringe Affinität eine Eigenschaft der Bindung am Ziel. Der Schutz vor einer bestimmten Spaltung entscheidet daher nicht über die Zielbindung. Die Bindung wurde für intakten Wirkstoff beschrieben. Eine Spaltung würde diese Voraussetzung verändern. Ein penicillinbindendes Protein ist ein Ziel der β-Lactame. Das für MRSA charakteristische PBP2a bindet viele Vertreter schwach. β-Lactamasen öffnen den charakteristischen Ring unter Beteiligung von Wasser. Das Molekül verliert dadurch seine typische Wirkung am Ziel. Sie beschreibt die Beständigkeit gegenüber der betreffenden Penicillinase. Das Bindungsverhalten gegenüber einem veränderten PBP ist eine eigene Frage.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Resistenzmechanismen"
+        "Wirkstoffstabilität und Zielaffinität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Resistenzmechanismen"
+        "Wirkstoffstabilität und Zielaffinität"
       ],
-      "questionGoal": "Resistenzmechanismen",
+      "questionGoal": "Zwei Ursachen einer abgeschwächten β-Lactam-Wirkung unabhängig voneinander beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Resistenzmechanismen",
-        "correctReasoning": "PBP2a verändert das Ziel; ESBL hydrolysieren den Wirkstoff. Dies kann seine Bindungswirkung zerstören. Das Ziel kann zusätzlich geringe Affinität besitzen.",
+        "coreIdea": "Die Menge des intakten Wirkstoffs und seine Bindung am Ziel sind zwei eigenständige Voraussetzungen seiner Wirkung.",
+        "correctReasoning": "Die Ringöffnung betrifft das Molekül, die geringe Affinität eine Eigenschaft der Bindung am Ziel. Der Schutz vor einer bestimmten Spaltung entscheidet daher nicht über die Zielbindung.",
         "wrongAnswerExplanations": {
-          "A": "Enzyme, Zielveränderungen und Zugangsbarrieren sind verschiedene Mechanismen.",
-          "B": "PBP2a verändert das Ziel; ESBL hydrolysieren den Wirkstoff.",
-          "C": "Dies kann seine Bindungswirkung zerstören.",
-          "D": "Das Ziel kann zusätzlich geringe Affinität besitzen."
-        }
+          "A": "Die Bindung wurde für intakten Wirkstoff beschrieben. Eine Spaltung würde diese Voraussetzung verändern.",
+          "B": "Ein penicillinbindendes Protein ist ein Ziel der β-Lactame. Das für MRSA charakteristische PBP2a bindet viele Vertreter schwach.",
+          "C": "β-Lactamasen öffnen den charakteristischen Ring unter Beteiligung von Wasser. Das Molekül verliert dadurch seine typische Wirkung am Ziel.",
+          "D": "Sie beschreibt die Beständigkeit gegenüber der betreffenden Penicillinase. Das Bindungsverhalten gegenüber einem veränderten PBP ist eine eigene Frage."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Methicillin-Resistant Staphylococcus aureus · Definition und klinische Bedeutung",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482221/"
+          },
+          {
+            "title": "Bush und Bradford · β-Lactams and β-Lactamase Inhibitors · Penicilline im historischen Vergleich",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4968164/"
+          },
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          }
+        ]
       }
     },
     {
@@ -953,61 +1116,75 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «ESBL und Carbapenemasen» treffen zu?",
+      "stem": "In zwei anonymen Berichten steht einmal «ESBL» und einmal «Carbapenemase». Weitere Angaben zur Empfindlichkeit fehlen. Wie weit reichen die Aussagen dieser Begriffe?",
       "options": [
         {
-          "text": "Ein ESBL-bildendes Bakterium kann zusätzlich andere Resistenzmechanismen besitzen.",
+          "text": "Der ESBL-Hinweis lässt zusätzliche Ursachen einer verminderten Empfindlichkeit offen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Jede Carbapenemase hydrolysiert ausnahmslos jedes β-Lactam gleich stark.",
+          "text": "Die Bezeichnung Carbapenemase legt für Penicilline und Cephalosporine dieselbe Spaltungsrate fest.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Bezeichnung ESBL beweist Resistenz gegen alle Nicht-β-Lactame.",
+          "text": "Aus dem ESBL-Hinweis folgt eine direkte enzymatische Inaktivierung von Makroliden.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine Carbapenemase kann Carbapeneme hydrolysieren.",
+          "text": "Beim zweiten Bericht gehört die Hydrolyse von Carbapenemen zur bezeichneten Enzymfunktion.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Ein einzelnes Gen erklärt nicht den gesamten Empfindlichkeitsphänotyp. B: Substratprofile verschiedener Enzymfamilien unterscheiden sich. C: ESBL spalten diese nicht; zusätzliche Mechanismen können aber vorliegen. D: Dies unterscheidet sie von klassischen ESBL. Quelle: Originalunterlagen, PDF-S. 17,25–28.",
+      "explanation": "Die Namen bezeichnen β-Lactamasen mit unterschiedlichem Substratspektrum. Sie fassen jeweils eine Enzymgruppe zusammen. Eine Carbapenemase kann Carbapeneme spalten. Ein ESBL-Hinweis ist mit weiteren bakteriellen Eigenschaften vereinbar. Er liefert keine unmittelbare Aussage über andere Wirkstofffamilien. Der Begriff beschreibt einen einzelnen Mechanismus. Ob weitere Eigenschaften vorliegen, geht aus dieser Angabe nicht hervor. Der Gruppenname benennt eine charakteristische Fähigkeit. Er gibt keine identischen Reaktionsgeschwindigkeiten für andere Stoffgruppen vor. Makrolide gehören zu einer anderen Stofffamilie. Der von einer ESBL gespaltene β-Lactam-Ring fehlt ihnen. Carbapeneme sind β-Lactame. Die Fähigkeit zur Hydrolyse dieser Untergruppe begründet den Namen Carbapenemase.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "ESBL und Carbapenemasen"
+        "Enzymspektrum und klinischer Befund"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "ESBL und Carbapenemasen"
+        "Enzymspektrum und klinischer Befund"
       ],
-      "questionGoal": "ESBL und Carbapenemasen",
+      "questionGoal": "Die Tragweite zweier β-Lactamasebezeichnungen für weitere Wirkstoffgruppen einschätzen",
       "structuredExplanation": {
-        "coreIdea": "ESBL und Carbapenemasen",
-        "correctReasoning": "Ein einzelnes Gen erklärt nicht den gesamten Empfindlichkeitsphänotyp. Dies unterscheidet sie von klassischen ESBL.",
+        "coreIdea": "Die Namen bezeichnen β-Lactamasen mit unterschiedlichem Substratspektrum. Sie fassen jeweils eine Enzymgruppe zusammen.",
+        "correctReasoning": "Eine Carbapenemase kann Carbapeneme spalten. Ein ESBL-Hinweis ist mit weiteren bakteriellen Eigenschaften vereinbar. Er liefert keine unmittelbare Aussage über andere Wirkstofffamilien.",
         "wrongAnswerExplanations": {
-          "A": "Ein einzelnes Gen erklärt nicht den gesamten Empfindlichkeitsphänotyp.",
-          "B": "Substratprofile verschiedener Enzymfamilien unterscheiden sich.",
-          "C": "ESBL spalten diese nicht; zusätzliche Mechanismen können aber vorliegen.",
-          "D": "Dies unterscheidet sie von klassischen ESBL."
-        }
+          "A": "Der Begriff beschreibt einen einzelnen Mechanismus. Ob weitere Eigenschaften vorliegen, geht aus dieser Angabe nicht hervor.",
+          "B": "Der Gruppenname benennt eine charakteristische Fähigkeit. Er gibt keine identischen Reaktionsgeschwindigkeiten für andere Stoffgruppen vor.",
+          "C": "Makrolide gehören zu einer anderen Stofffamilie. Der von einer ESBL gespaltene β-Lactam-Ring fehlt ihnen.",
+          "D": "Carbapeneme sind β-Lactame. Die Fähigkeit zur Hydrolyse dieser Untergruppe begründet den Namen Carbapenemase."
+        },
+        "references": [
+          {
+            "title": "MSD Manual · Overview of Beta-Lactams · Wirkprinzip und Enzymklassen",
+            "url": "https://www.msdmanuals.com/professional/infectious-diseases/bacteria-and-antibacterial-medications/overview-of-beta-lactams?media=print"
+          },
+          {
+            "title": "IDSA · AMR Guidance · Begriffliche Abgrenzung von ESBL und Carbapenemasen",
+            "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+          },
+          {
+            "title": "CDC · About Carbapenem-resistant Enterobacterales",
+            "url": "https://www.cdc.gov/cre/about/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1015,115 +1192,149 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Epidemiologie» treffen zu?",
+      "stem": "Zwei Spitäler berichten die Zahl der bei Eintritt auf MRSA untersuchten Personen und die positiven Befunde. Jede Person zählt einmal. Beurteile die Aussagen zur Erhebung.",
       "options": [
         {
-          "text": "Historische Prävalenzzahlen sind ohne Ort und Zeitpunkt allgemein gültig.",
+          "text": "Der Anteil positiver Befunde im Osten ist höher, weil dort fünf zusätzliche Personen positiv waren.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Reisen können zur Aufnahme resistenter Darmbakterien beitragen.",
+          "text": "Über beide Spitäler zusammen beträgt der Anteil positiver Befunde 6,25 %.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "MRSA bedeutet automatisch schwerere Krankheit bei jeder besiedelten Person.",
+          "text": "Im Westen wurden laut Tabelle zehn invasive MRSA-Infektionen festgestellt.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Staphylococcus aureus kann Menschen asymptomatisch besiedeln.",
+          "text": "Eine nachgewiesene MRSA-Besiedlung der Nase zählt auch ohne Beschwerden als positiver Befund.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Erhebungsmethode, Region und Jahr beeinflussen sie. B: Expositionen in anderen Reservoirs können Kolonisation ermöglichen. C: Resistenz ist kein unmittelbares Mass der individuellen Krankheitsausprägung. D: Die Quelle nennt insbesondere Haut und Nasenbereich. Quelle: Originalunterlagen, PDF-S. 12–24.",
+      "explanation": "Ein Anteil bezieht sich auf die zugehörige untersuchte Gruppe. Für den gemeinsamen Anteil werden die Zähler und Nenner separat addiert. Im Westen sind 10 von 100 Personen positiv, im Osten 15 von 300. Zusammen sind es 25 von 400, also 6,25 %. Erfasst wurde eine Nasenbesiedlung. Im Osten beträgt der Anteil 15/300 = 5 %, im Westen 10/100 = 10 %. Die grössere Zahl im Osten geht mit einer dreimal so grossen untersuchten Gruppe einher. Der Zähler ist 10 + 15 = 25, der Nenner 100 + 300 = 400. Das einfache Mittel der beiden Prozentwerte würde beide Spitäler trotz ungleicher Gruppengrösse gleich gewichten. Erfasst wurde der Nachweis in der Nase. Die Zahl invasiver Infektionen ist darin nicht enthalten. Staphylococcus aureus kann die Nase asymptomatisch besiedeln. Das gilt auch für Methicillin-resistente Stämme.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Epidemiologie"
+        "MRSA-Häufigkeit und Bezugsgruppe"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Epidemiologie"
+        "MRSA-Häufigkeit und Bezugsgruppe"
       ],
-      "questionGoal": "Epidemiologie",
+      "questionGoal": "Rohe und zusammengefasste Anteile berechnen und von der Erkrankungshäufigkeit abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Epidemiologie",
-        "correctReasoning": "Expositionen in anderen Reservoirs können Kolonisation ermöglichen. Die Quelle nennt insbesondere Haut und Nasenbereich.",
+        "coreIdea": "Ein Anteil bezieht sich auf die zugehörige untersuchte Gruppe. Für den gemeinsamen Anteil werden die Zähler und Nenner separat addiert.",
+        "correctReasoning": "Im Westen sind 10 von 100 Personen positiv, im Osten 15 von 300. Zusammen sind es 25 von 400, also 6,25 %. Erfasst wurde eine Nasenbesiedlung.",
         "wrongAnswerExplanations": {
-          "A": "Erhebungsmethode, Region und Jahr beeinflussen sie.",
-          "B": "Expositionen in anderen Reservoirs können Kolonisation ermöglichen.",
-          "C": "Resistenz ist kein unmittelbares Mass der individuellen Krankheitsausprägung.",
-          "D": "Die Quelle nennt insbesondere Haut und Nasenbereich."
+          "A": "Im Osten beträgt der Anteil 15/300 = 5 %, im Westen 10/100 = 10 %. Die grössere Zahl im Osten geht mit einer dreimal so grossen untersuchten Gruppe einher.",
+          "B": "Der Zähler ist 10 + 15 = 25, der Nenner 100 + 300 = 400. Das einfache Mittel der beiden Prozentwerte würde beide Spitäler trotz ungleicher Gruppengrösse gleich gewichten.",
+          "C": "Erfasst wurde der Nachweis in der Nase. Die Zahl invasiver Infektionen ist darin nicht enthalten.",
+          "D": "Staphylococcus aureus kann die Nase asymptomatisch besiedeln. Das gilt auch für Methicillin-resistente Stämme."
+        },
+        "references": [
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "CDC · Klinischer Überblick zu MRSA und Kolonisation",
+            "url": "https://www.cdc.gov/mrsa/hcp/clinical-overview/"
+          },
+          {
+            "title": "CDC · Infection Control Basics · Kolonisation und Infektion",
+            "url": "https://www.cdc.gov/infection-control/about/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Fiktive Erhebung zur Nasenbesiedlung mit MRSA im selben Jahr. Im Spital West waren 10 von 100 untersuchten Personen positiv, im Spital Ost 15 von 300."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb28_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Evolution» treffen zu?",
+      "stem": "In Material aus einer Zeit lange vor Einführung der Antibiotikatherapie sind bereits genetische Merkmale für Resistenz belegt. Beurteile, welche Schlüsse zur Evolution daraus möglich sind.",
       "options": [
         {
-          "text": "Antibiotika erschaffen zielgerichtet genau die Mutation, welche das Bakterium gerade benötigt.",
+          "text": "Das frühe Vorkommen spricht gegen einen Einfluss des heutigen Antibiotikaverbrauchs auf die Häufigkeit solcher Merkmale.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Resistente Bakterien können ihre Gene bei Teilung vertikal weitergeben.",
+          "text": "Die Weitergabe eines geerbten Merkmals an Tochterzellen gilt als vertikale Vererbung.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Horizontale Übertragung ist nur zwischen Eltern- und Tochterzelle möglich.",
+          "text": "Die Zunahme des Anteils beruht auf der unabhängigen Entstehung des Merkmals in jeder neuen Trägerzelle.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Resistenzdeterminanten existierten bereits vor der medizinischen Antibiotikaanwendung.",
+          "text": "Für das ursprüngliche Auftreten der nachgewiesenen Merkmale war eine medizinische Antibiotikatherapie entbehrlich.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Selektion wirkt auf Varianten; sie ist nicht zielgerichtete Mutationsplanung. B: Daneben existiert horizontaler Transfer. C: Sie betrifft gerade Transfer ausserhalb dieser Abstammung. D: Die Quelle nennt alte Umweltproben. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "Die Entstehung eines Merkmals und seine spätere Häufigkeitsentwicklung sind getrennte Fragen. Ein historischer Nachweis belegt frühes Vorkommen. Bestehende Varianten können vererbt werden. Gegenwärtige Einflüsse auf die Häufigkeit bleiben mit dem alten Befund vereinbar. Das Alter eines Merkmals sagt wenig darüber aus, wie sich sein Anteil unter später veränderten Bedingungen entwickelt. Bei der Zellteilung führt die Abstammungslinie von einer Zelle zu ihren Nachkommen. Das Merkmal kann auf diesem Weg fortbestehen. Der Anteil kann sich durch die unterschiedliche Häufigkeit bereits bestehender Linien verschieben. Eine unabhängige Neuentstehung in jeder Zelle folgt daraus nicht. Die Merkmale waren schon vor dieser Anwendung vorhanden. Eine erst später eingeführte Therapie kann ihr damaliges Vorkommen nicht verursacht haben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Evolution"
+        "Evolution und historisches Vorkommen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Evolution"
+        "Evolution und historisches Vorkommen"
       ],
-      "questionGoal": "Evolution",
+      "questionGoal": "Zeitliche Evidenz für alte Varianten von späteren Häufigkeitsänderungen unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Evolution",
-        "correctReasoning": "Daneben existiert horizontaler Transfer. Die Quelle nennt alte Umweltproben.",
+        "coreIdea": "Die Entstehung eines Merkmals und seine spätere Häufigkeitsentwicklung sind getrennte Fragen.",
+        "correctReasoning": "Ein historischer Nachweis belegt frühes Vorkommen. Bestehende Varianten können vererbt werden. Gegenwärtige Einflüsse auf die Häufigkeit bleiben mit dem alten Befund vereinbar.",
         "wrongAnswerExplanations": {
-          "A": "Selektion wirkt auf Varianten; sie ist nicht zielgerichtete Mutationsplanung.",
-          "B": "Daneben existiert horizontaler Transfer.",
-          "C": "Sie betrifft gerade Transfer ausserhalb dieser Abstammung.",
-          "D": "Die Quelle nennt alte Umweltproben."
-        }
+          "A": "Das Alter eines Merkmals sagt wenig darüber aus, wie sich sein Anteil unter später veränderten Bedingungen entwickelt.",
+          "B": "Bei der Zellteilung führt die Abstammungslinie von einer Zelle zu ihren Nachkommen. Das Merkmal kann auf diesem Weg fortbestehen.",
+          "C": "Der Anteil kann sich durch die unterschiedliche Häufigkeit bereits bestehender Linien verschieben. Eine unabhängige Neuentstehung in jeder Zelle folgt daraus nicht.",
+          "D": "Die Merkmale waren schon vor dieser Anwendung vorhanden. Eine erst später eingeführte Therapie kann ihr damaliges Vorkommen nicht verursacht haben."
+        },
+        "references": [
+          {
+            "title": "D’Costa et al. · Antibiotic resistance is ancient",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21881561/"
+          },
+          {
+            "title": "OpenStax · Microbiology · Kapitel 11, genetische Vielfalt und Vererbung",
+            "url": "https://openstax.org/books/microbiology/pages/11-summary"
+          },
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          }
+        ]
       }
     },
     {
@@ -1137,115 +1348,143 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Gentransferwege» treffen zu?",
+      "stem": "Genetische Information kann zwischen bakteriellen Abstammungslinien wechseln und später an Nachkommen weitergegeben werden. Beurteile die Begriffe für diese Vorgänge.",
       "options": [
         {
-          "text": "Transduktion bezeichnet ausschliesslich die Aufnahme freier DNA ohne Phagenbeteiligung.",
+          "text": "Dasselbe Merkmal in zwei Abstammungslinien genügt als Nachweis einer Transduktion.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Konjugation kann die Weitergabe eines Resistenzplasmids ermöglichen.",
+          "text": "Die Konjugation zwischen getrennten Abstammungslinien gehört zum horizontalen Gentransfer.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Transformation kann Aufnahme freier DNA bedeuten.",
+          "text": "Die Aufnahme frei vorliegender DNA wird als Transformation bezeichnet.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein mobiles Resistenzgen kann nur in einer einzigen Bakteriengeneration vorkommen.",
+          "text": "Ein horizontal erworbenes Merkmal bleibt bei der anschliessenden Vererbung an Tochterzellen horizontal.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Phagen vermitteln Transduktion; freie DNA gehört zur Transformation. B: Der direkte Zellkontakt ist dabei zentral. C: Die Empfängerzelle muss dafür kompetent sein. D: Es kann vererbt und weiterverbreitet werden. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Für die begriffliche Einordnung zählen die Abstammungsbeziehung und die Form der Weitergabe genetischer Information. Transduktion ist mit Bakteriophagen verbunden. Konjugation und Transformation sind weitere Kategorien horizontaler Weitergabe. Ein früherer seitlicher Übergang und spätere Vererbung schliessen sich nicht aus. Transduktion bezeichnet eine Weitergabe durch Bakteriophagen. Ein gemeinsames Merkmal erlaubt für sich keinen Schluss auf die Art der Weitergabe. Die beteiligten Zellen stehen dabei ausserhalb einer direkten Beziehung von Mutter- zu Tochterzelle. Der Begriff bezieht sich in diesem mikrobiologischen Zusammenhang auf die Herkunft der DNA ausserhalb der Zelle. Die Bezeichnung gehört zum einzelnen Übergang. Die anschliessende Weitergabe innerhalb der Abstammungslinie ist vertikal.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Gentransferwege"
+        "Begriffe des horizontalen Gentransfers"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gentransferwege"
+        "Begriffe des horizontalen Gentransfers"
       ],
-      "questionGoal": "Gentransferwege",
+      "questionGoal": "Verschiedene Übergänge zwischen und innerhalb von Abstammungslinien einordnen",
       "structuredExplanation": {
-        "coreIdea": "Gentransferwege",
-        "correctReasoning": "Der direkte Zellkontakt ist dabei zentral. Die Empfängerzelle muss dafür kompetent sein.",
+        "coreIdea": "Für die begriffliche Einordnung zählen die Abstammungsbeziehung und die Form der Weitergabe genetischer Information.",
+        "correctReasoning": "Transduktion ist mit Bakteriophagen verbunden. Konjugation und Transformation sind weitere Kategorien horizontaler Weitergabe. Ein früherer seitlicher Übergang und spätere Vererbung schliessen sich nicht aus.",
         "wrongAnswerExplanations": {
-          "A": "Phagen vermitteln Transduktion; freie DNA gehört zur Transformation.",
-          "B": "Der direkte Zellkontakt ist dabei zentral.",
-          "C": "Die Empfängerzelle muss dafür kompetent sein.",
-          "D": "Es kann vererbt und weiterverbreitet werden."
-        }
+          "A": "Transduktion bezeichnet eine Weitergabe durch Bakteriophagen. Ein gemeinsames Merkmal erlaubt für sich keinen Schluss auf die Art der Weitergabe.",
+          "B": "Die beteiligten Zellen stehen dabei ausserhalb einer direkten Beziehung von Mutter- zu Tochterzelle.",
+          "C": "Der Begriff bezieht sich in diesem mikrobiologischen Zusammenhang auf die Herkunft der DNA ausserhalb der Zelle.",
+          "D": "Die Bezeichnung gehört zum einzelnen Übergang. Die anschliessende Weitergabe innerhalb der Abstammungslinie ist vertikal."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology · Kapitel 11, genetische Vielfalt und Vererbung",
+            "url": "https://openstax.org/books/microbiology/pages/11-summary"
+          },
+          {
+            "title": "Medical Microbiology · Genetics · Gliederung bakterieller Genome",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK7908/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb28_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Reservoir und Selektion» treffen zu?",
+      "stem": "In einer Region sinkt der Antibiotikaverbrauch in der Humanmedizin pro 1000 Einwohner und Tag. Für die Tiermedizin sinkt die abgegebene Masse pro Jahr. Gleichzeitig werden mehr Besiedlungen nach Reisen erfasst. Beurteile die Deutungen.",
       "options": [
         {
-          "text": "Weniger Antibiotikaverbrauch beseitigt garantiert sofort jedes Resistenzgen.",
+          "text": "Die zunehmende Zahl erfasster Besiedlungen widerlegt einen Einfluss des Antibiotikaverbrauchs auf die Häufigkeit von Resistenzen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Prävention der Übertragung und umsichtiger Antibiotikaeinsatz wirken an unterschiedlichen Stellen an.",
+          "text": "Umsichtiger Antibiotikaeinsatz und das Verhindern von Übertragungen betreffen verschiedene Teile des Geschehens.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein tierisches Reservoir ist für die menschliche Epidemiologie grundsätzlich bedeutungslos.",
+          "text": "Aus den beiden Verbrauchswerten lässt sich durch direkte Addition eine regionale Gesamtdosis pro Person und Tag bestimmen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Wiederholte Antibiotikaexposition kann resistente Populationen begünstigen.",
+          "text": "Der Verbrauch in der Heimatregion erfasst nicht die Exposition gegenüber resistenten Bakterien auf Reisen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Persistenz und Übertragung können trotz geringerem Druck fortbestehen. B: Sie begrenzen Ausbreitung beziehungsweise Selektionsdruck. C: Kontaktketten können Reservoirs verbinden. D: Empfindliche Konkurrenten werden stärker unterdrückt. Quelle: Originalunterlagen, PDF-S. 18,22–24,30–40.",
+      "explanation": "Verbrauch, Kontakt mit anderen Reservoiren und Häufigkeit von Nachweisen beschreiben verschiedene Vorgänge und haben unterschiedliche Bezugsgrössen. Die beiden Verbrauchsreihen sind innerhalb ihres Bereichs rückläufig. Die Angaben erlauben weder eine direkte Addition noch die Zuordnung einzelner Besiedlungen zu einer Quelle. Reisen können mit einer neuen Besiedlung verbunden sein. Erfasste Zahlen hängen auch von Gruppengrösse, Untersuchungen und Expositionen ab. Solche Einflüsse können einen Verbrauchseffekt überlagern. Der Verbrauch beeinflusst unter anderem den Selektionsdruck. Infektionsprävention setzt an möglichen Übertragungen zwischen Personen an. Eine Jahresmasse für Tiere und ein standardisierter Verbrauch bezogen auf Einwohner und Tage haben unterschiedliche Einheiten und Bezugsgruppen. Die heimischen Verbrauchsreihen erfassen die Kontakte ausserhalb der Region nicht. Eine mögliche Reiseassoziation belegt für den Einzelfall noch keinen bestimmten Ursprung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Reservoir und Selektion"
+        "Verbrauch und Resistenzentwicklung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reservoir und Selektion"
+        "Verbrauch und Resistenzentwicklung"
       ],
-      "questionGoal": "Reservoir und Selektion",
+      "questionGoal": "Verbrauchsmasse vergleichen und die Grenzen einer kausalen Zuordnung erkennen",
       "structuredExplanation": {
-        "coreIdea": "Reservoir und Selektion",
-        "correctReasoning": "Sie begrenzen Ausbreitung beziehungsweise Selektionsdruck. Empfindliche Konkurrenten werden stärker unterdrückt.",
+        "coreIdea": "Verbrauch, Kontakt mit anderen Reservoiren und Häufigkeit von Nachweisen beschreiben verschiedene Vorgänge und haben unterschiedliche Bezugsgrössen.",
+        "correctReasoning": "Die beiden Verbrauchsreihen sind innerhalb ihres Bereichs rückläufig. Die Angaben erlauben weder eine direkte Addition noch die Zuordnung einzelner Besiedlungen zu einer Quelle. Reisen können mit einer neuen Besiedlung verbunden sein.",
         "wrongAnswerExplanations": {
-          "A": "Persistenz und Übertragung können trotz geringerem Druck fortbestehen.",
-          "B": "Sie begrenzen Ausbreitung beziehungsweise Selektionsdruck.",
-          "C": "Kontaktketten können Reservoirs verbinden.",
-          "D": "Empfindliche Konkurrenten werden stärker unterdrückt."
-        }
+          "A": "Erfasste Zahlen hängen auch von Gruppengrösse, Untersuchungen und Expositionen ab. Solche Einflüsse können einen Verbrauchseffekt überlagern.",
+          "B": "Der Verbrauch beeinflusst unter anderem den Selektionsdruck. Infektionsprävention setzt an möglichen Übertragungen zwischen Personen an.",
+          "C": "Eine Jahresmasse für Tiere und ein standardisierter Verbrauch bezogen auf Einwohner und Tage haben unterschiedliche Einheiten und Bezugsgruppen.",
+          "D": "Die heimischen Verbrauchsreihen erfassen die Kontakte ausserhalb der Region nicht. Eine mögliche Reiseassoziation belegt für den Einzelfall noch keinen bestimmten Ursprung."
+        },
+        "references": [
+          {
+            "title": "WHO Europa · Action against antimicrobial resistance requires a One Health approach",
+            "url": "https://www.who.int/europe/publications/i/item/WHO-EURO-2024-9510-49282-73655"
+          },
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "Arcilla et al. · COMBAT-Kohortenstudie · Reisen und Kolonisation",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/27751772/"
+          }
+        ]
       }
     },
     {
@@ -1261,54 +1500,68 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB28",
-      "stem": "Welche Aussagen zum Thema «Begriffe trennen» treffen zu?",
+      "stem": "Eine Person ohne Beschwerden hat einen Befund über ESBL-bildende Darmbakterien. Für ein einzelnes Antibiotikum ist «empfindlich» angegeben. Weitere klinische Angaben fehlen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Kolonisation und invasive Infektion müssen unterschieden werden.",
+          "text": "Eine Besiedlung ohne invasive Infektion ist eine mögliche Deutung des Befunds.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Resistenz ist eine Eigenschaft der untersuchten Bakterien-Wirkstoff-Kombination.",
+          "text": "Die Einstufung bezieht sich auf die im Bericht genannte Kombination von Bakterium und Wirkstoff.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die Empfindlichkeit gegen einen Wirkstoff beweist dieselbe Empfindlichkeit gegen jede Antibiotikaklasse.",
+          "text": "Die Angabe «empfindlich» beschreibt die Verträglichkeit des Wirkstoffs für die betroffene Person.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine ESBL ist ein verändertes PBP mit verminderter β-Lactamaffinität.",
+          "text": "Mit ESBL ist ein penicillinbindendes Protein mit verminderter Wirkstoffaffinität gemeint.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Ein Keimnachweis allein legt die Erkrankung nicht vollständig fest. B: Sie ist nicht mit einer Allergie des Menschen gleichzusetzen. C: Zielstrukturen und Resistenzmechanismen unterscheiden sich. D: ESBL hydrolysieren Wirkstoffe; PBP-Veränderung ist ein anderer Mechanismus. Quelle: Originalunterlagen, PDF-S. 10–40.",
+      "explanation": "Klinischer Zustand, Enzymfunktion und Empfindlichkeit eines Keims enthalten unterschiedliche Informationen. Eine Besiedlung ist möglich. Die Empfindlichkeitsangabe gilt für den dokumentierten Wirkstoff. ESBL bezeichnet ein ringöffnendes Enzym. Die beschriebenen Bakterien können im Darm vorkommen, ohne in Gewebe einzudringen. Ein ESBL-Nachweis ändert an dieser Möglichkeit nichts. Für den dokumentierten Keim kann sich die Empfindlichkeit zwischen Wirkstoffen unterscheiden. Die konkrete Zuordnung gehört zur Aussage. Die Empfindlichkeit des Bakteriums beschreibt dessen Reaktion auf den Wirkstoff. Über die Verträglichkeit für eine Person sagt der Befund nichts aus. ESBL bezeichnet eine β-Lactamase mit erweitertem Spektrum. Eine geringe Zielaffinität eines veränderten PBP ist ein anderer Mechanismus, wie er bei MRSA vorkommt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB28",
-        "Begriffe trennen"
+        "Wirtsbefund und bakterielle Eigenschaft"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Begriffe trennen"
+        "Wirtsbefund und bakterielle Eigenschaft"
       ],
-      "questionGoal": "Begriffe trennen",
+      "questionGoal": "Eine Befundzeile nach klinischer Bedeutung, Wirkstoffbezug und Wirkmechanismus aufschlüsseln",
       "structuredExplanation": {
-        "coreIdea": "Begriffe trennen",
-        "correctReasoning": "Ein Keimnachweis allein legt die Erkrankung nicht vollständig fest. Sie ist nicht mit einer Allergie des Menschen gleichzusetzen.",
+        "coreIdea": "Klinischer Zustand, Enzymfunktion und Empfindlichkeit eines Keims enthalten unterschiedliche Informationen.",
+        "correctReasoning": "Eine Besiedlung ist möglich. Die Empfindlichkeitsangabe gilt für den dokumentierten Wirkstoff. ESBL bezeichnet ein ringöffnendes Enzym.",
         "wrongAnswerExplanations": {
-          "A": "Ein Keimnachweis allein legt die Erkrankung nicht vollständig fest.",
-          "B": "Sie ist nicht mit einer Allergie des Menschen gleichzusetzen.",
-          "C": "Zielstrukturen und Resistenzmechanismen unterscheiden sich.",
-          "D": "ESBL hydrolysieren Wirkstoffe; PBP-Veränderung ist ein anderer Mechanismus."
-        }
+          "A": "Die beschriebenen Bakterien können im Darm vorkommen, ohne in Gewebe einzudringen. Ein ESBL-Nachweis ändert an dieser Möglichkeit nichts.",
+          "B": "Für den dokumentierten Keim kann sich die Empfindlichkeit zwischen Wirkstoffen unterscheiden. Die konkrete Zuordnung gehört zur Aussage.",
+          "C": "Die Empfindlichkeit des Bakteriums beschreibt dessen Reaktion auf den Wirkstoff. Über die Verträglichkeit für eine Person sagt der Befund nichts aus.",
+          "D": "ESBL bezeichnet eine β-Lactamase mit erweitertem Spektrum. Eine geringe Zielaffinität eines veränderten PBP ist ein anderer Mechanismus, wie er bei MRSA vorkommt."
+        },
+        "references": [
+          {
+            "title": "CDC · About ESBL-producing Enterobacterales",
+            "url": "https://www.cdc.gov/esbl-producing-enterobacterales/about/"
+          },
+          {
+            "title": "MedlinePlus · Antibiotic Sensitivity Test · Bedeutung eines Befunds",
+            "url": "https://medlineplus.gov/lab-tests/antibiotic-sensitivity-test/"
+          },
+          {
+            "title": "StatPearls · Methicillin-Resistant Staphylococcus aureus · Definition und klinische Bedeutung",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK482221/"
+          }
+        ]
       }
     }
   ]

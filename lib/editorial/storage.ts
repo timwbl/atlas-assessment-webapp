@@ -151,7 +151,9 @@ export async function active(
   const state = m.sets[base.id],
     key = liveKey(state, now);
   if (state?.hidden && !includeHidden) return null;
-  return applyRules(key ? await version(key, base.id) : base, m, key, includeHidden);
+  // A release can match the validated local base. Still apply current pauses and rules.
+  const current = key && key !== digest(base) ? await version(key, base.id) : base;
+  return applyRules(current, m, key, includeHidden);
 }
 
 function applyRules(a: Assessment, m: Manifest, key: string | undefined, includeHidden: boolean): Assessment {

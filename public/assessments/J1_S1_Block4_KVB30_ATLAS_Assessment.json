@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB30_VitamineNucleotidStoffwechsel_WK. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Quelle enthält «Produktion von Acetylcholine» als SAM-Beispiel; nicht übernommen (Cholin-Acetylierung nutzt Acetyl-CoA). B12-Aufnahme und Mangelfaktoren nach NIH geprüft; keine Behauptung ausreichender Darmflora-Versorgung oder überwiegend hereditärer Mängel. Keine Dosierungs-/Therapiefragen. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB30 · Folat, Vitamin B12 und SAM. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -17,11 +17,11 @@
     },
     {
       "id": "lo3",
-      "text": "Vitamin-B12-abhängige Reaktionen und die Kopplung an Folat erklären."
+      "text": "Die Funktionen der beiden aktiven Vitamin-B₁₂-Formen und die Kopplung an den Folatstoffwechsel erklären."
     },
     {
       "id": "lo4",
-      "text": "Folat-/B12-Aufnahme und Methioninaktivierung zu SAM unterscheiden."
+      "text": "Folat- und Vitamin-B₁₂-Aufnahme vergleichen und die Bildung und Funktion von S-Adenosylmethionin erklären."
     }
   ],
   "questions": [
@@ -36,59 +36,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Beschreibung passt zu einem vitaminabgeleiteten Coenzym?",
+      "stem": "Ein Enzym benötigt ein kleines, aus einem Vitamin abgeleitetes organisches Molekül. Es nimmt während der Reaktion eine Gruppe auf, gibt sie wieder ab und liegt danach in der ursprünglichen Form vor. Welche Rolle spielt es?",
       "options": [
         {
-          "text": "Eine Nichtprotein-Komponente, die an enzymatischen Stoff- oder Gruppenübertragungen mitwirkt.",
+          "text": "Ein Coenzym, das die chemische Gruppe zwischen Reaktionspartnern überträgt",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Der Proteinanteil eines Enzyms ohne Cofaktoren.",
+          "text": "Ein Apoenzym, das den katalytisch wirksamen Proteinanteil bildet",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein ausschliesslich strukturelles DNA-Protein.",
+          "text": "Ein allosterischer Regulator, der die Bindung des Substrats beeinflusst",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein kompetitiver Hemmstoff ohne physiologische Transferfunktion.",
+          "text": "Ein Endprodukt, das die übertragene Gruppe dauerhaft behält",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Substratrezeptor, der grundsätzlich selbst ein vollständiges Membranprotein ist.",
+          "text": "Ein Membrantransporter, der das Vitamin in die Zelle einschleust",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das Vitamin kann als Vorstufe einer aktiven Coenzymform dienen. B: Dies ist eher das Apoenzym. C: Dies definiert kein vitaminabgeleitetes Coenzym. D: Coenzyme unterstützen die jeweilige Katalyse. E: Coenzyme sind keine solche Proteinklasse. Quelle: Originalunterlagen, PDF-S. 2.",
+      "explanation": "Ein Coenzym unterstützt die Katalyse, indem es zum Beispiel eine chemische Gruppe vorübergehend bindet und weitergibt. Das Molekül übernimmt selbst einen Teil der chemischen Reaktion. Die vorübergehende Bindung und Weitergabe der Gruppe ist eine typische Coenzymfunktion.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Coenzym"
+        "Coenzym und Enzymprotein"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Coenzym"
+        "Coenzym und Enzymprotein"
       ],
-      "questionGoal": "Coenzym",
+      "questionGoal": "Anhand der vorübergehenden Gruppenbindung auf die Funktion eines kleinen organischen Moleküls schliessen",
       "structuredExplanation": {
-        "coreIdea": "Coenzym",
-        "correctReasoning": "Das Vitamin kann als Vorstufe einer aktiven Coenzymform dienen.",
+        "coreIdea": "Ein Coenzym unterstützt die Katalyse, indem es zum Beispiel eine chemische Gruppe vorübergehend bindet und weitergibt.",
+        "correctReasoning": "Das Molekül übernimmt selbst einen Teil der chemischen Reaktion. Die vorübergehende Bindung und Weitergabe der Gruppe ist eine typische Coenzymfunktion.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist eher das Apoenzym.",
-          "C": "Dies definiert kein vitaminabgeleitetes Coenzym.",
-          "D": "Coenzyme unterstützen die jeweilige Katalyse.",
-          "E": "Coenzyme sind keine solche Proteinklasse."
-        }
+          "B": "Apoenzym bezeichnet das Protein ohne den benötigten Cofaktor. Beschrieben ist das kleinere organische Hilfsmolekül.",
+          "C": "Ein allosterischer Einfluss auf die Enzymform erklärt die vorübergehende chemische Übernahme der Gruppe nicht. Diese ist das entscheidende Merkmal.",
+          "D": "Der Empfänger behält die Gruppe. Das beschriebene Molekül gibt sie dagegen wieder ab und kann erneut am Umsatz teilnehmen.",
+          "E": "Die Aufnahme in die Zelle ist ein eigener Vorgang. Hier wird die Funktion des Moleküls während einer chemischen Umsetzung beschrieben."
+        },
+        "references": [
+          {
+            "title": "National Research Council · Water-Soluble Vitamins · Coenzymfunktionen",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK234924/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Vitamin B12 · Aufnahme, Funktion und Mangelursachen",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+          }
+        ]
       }
     },
     {
@@ -102,59 +112,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche zentrale Funktion haben Tetrahydrofolat-Derivate?",
+      "stem": "Ein Folatderivat trägt eine Formylgruppe, ein zweites eine Methylengruppe und ein drittes eine Methylgruppe. Welche gemeinsame chemische Funktion lässt sich daraus ableiten?",
       "options": [
         {
-          "text": "Sie übertragen vorwiegend Acylgruppen wie Coenzym A.",
+          "text": "Sie übertragen jeweils einen Acetylrest mit zwei Kohlenstoffatomen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie übertragen ausschliesslich Phosphatgruppen wie ATP.",
+          "text": "Sie übertragen dieselbe Phosphatgruppe auf unterschiedliche Akzeptoren.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie übertragen Aminogruppen wie Pyridoxalphosphat.",
+          "text": "Sie übertragen die Aminogruppe des Glutamatanteils auf ein Substrat.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie übertragen C1-Gruppen verschiedener Oxidationsstufen.",
+          "text": "Sie tragen C1-Einheiten mit unterschiedlicher Oxidationsstufe.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Sie dienen ausschliesslich als Elektronenträger wie NADH.",
+          "text": "Sie liefern jeweils ein intaktes Ribosegerüst für ein Nukleotid.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Folate dienen der C1-Übertragung. B: Dies ist nicht ihre zentrale Transferfunktion. C: Dies ist eine andere Cofaktorfunktion. D: Die konkrete Folatform bestimmt die verfügbare C1-Einheit. E: THF-Derivate tragen unterschiedliche C1-Gruppen. Quelle: Originalunterlagen, PDF-S. 3–4.",
+      "explanation": "Tetrahydrofolat kann Einheiten mit einem Kohlenstoffatom in verschiedenen Oxidationsstufen tragen. Alle drei Einheiten enthalten genau ein Kohlenstoffatom. Dessen Bindungen unterscheiden sich. Dadurch eignen sich die Folatderivate für unterschiedliche Stoffwechselreaktionen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "THF"
+        "Oxidationsstufen der C1-Einheiten"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "THF"
+        "Oxidationsstufen der C1-Einheiten"
       ],
-      "questionGoal": "THF",
+      "questionGoal": "Das gemeinsame Übertragungsprinzip von Formyl-, Methylen- und Methylfolat bestimmen",
       "structuredExplanation": {
-        "coreIdea": "THF",
-        "correctReasoning": "Die konkrete Folatform bestimmt die verfügbare C1-Einheit.",
+        "coreIdea": "Tetrahydrofolat kann Einheiten mit einem Kohlenstoffatom in verschiedenen Oxidationsstufen tragen.",
+        "correctReasoning": "Alle drei Einheiten enthalten genau ein Kohlenstoffatom. Dessen Bindungen unterscheiden sich. Dadurch eignen sich die Folatderivate für unterschiedliche Stoffwechselreaktionen.",
         "wrongAnswerExplanations": {
-          "A": "Folate dienen der C1-Übertragung.",
-          "B": "Dies ist nicht ihre zentrale Transferfunktion.",
-          "C": "Dies ist eine andere Cofaktorfunktion.",
-          "E": "THF-Derivate tragen unterschiedliche C1-Gruppen."
-        }
+          "A": "Ein Acetylrest enthält zwei Kohlenstoffatome. Formyl, Methylen und Methyl enthalten jeweils eines.",
+          "B": "Die genannten Gruppen enthalten Kohlenstoff. Ein Phosphatrest hätte einen Phosphor als Zentralatom.",
+          "C": "Glutamat gehört zum Folatgerüst. Die variablen Gruppen werden an Stickstoffatomen des Folats getragen und enthalten jeweils Kohlenstoff.",
+          "E": "Ribose hat fünf Kohlenstoffatome. Folate steuern zum Beispiel einzelne C-Atome eines Purinrings bei."
+        },
+        "references": [
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
@@ -168,59 +188,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche drei Komponenten sind charakteristisch für Folat?",
+      "stem": "Bei einem natürlichen Nahrungsfolat werden im Darm die zusätzlichen Glutamatreste abgespalten. Welche Bausteine besitzt die zurückbleibende Monoglutamatform?",
       "options": [
         {
-          "text": "Pteridin, Nicotinamid und Ribose.",
+          "text": "Pteridin, Ribose und ein Glutamatrest",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Adenin, Ribose und drei Phosphate.",
+          "text": "Pteridin und p-Aminobenzoat ohne Glutamatrest",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Isoalloxazin, Ribitol und Phosphat.",
+          "text": "Pteridin, p-Aminobenzoat und ein Glutaminrest",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Pteridin, p-Aminobenzoat und Glutamat.",
+          "text": "Pteridin, p-Aminobenzoat und ein Glutamatrest",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Cobaltring, Dimethylbenzimidazol und Cobalt.",
+          "text": "Nicotinamid, p-Aminobenzoat und ein Glutamatrest",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Nicotinamid gehört nicht zum Folatgrundgerüst. B: Dies beschreibt ATP. C: Dies erinnert an Flavinstrukturen, nicht Folat. D: Sie bilden das in der Quelle dargestellte Grundgerüst. E: Dies gehört zur Cobalaminstruktur. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Das Folatgerüst besteht aus einem Pteridinanteil, p-Aminobenzoat und mindestens einem Glutamatrest. Die Verkürzung der Kette lässt den letzten Glutamatrest am p-Aminobenzoatanteil bestehen. Dieser ist mit dem Pteridinanteil verbunden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Folatstruktur"
+        "Folatgerüst"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Folatstruktur"
+        "Folatgerüst"
       ],
-      "questionGoal": "Folatstruktur",
+      "questionGoal": "Nach einer Verkürzung der Glutamatkette die verbleibenden Folatbestandteile erkennen",
       "structuredExplanation": {
-        "coreIdea": "Folatstruktur",
-        "correctReasoning": "Sie bilden das in der Quelle dargestellte Grundgerüst.",
+        "coreIdea": "Das Folatgerüst besteht aus einem Pteridinanteil, p-Aminobenzoat und mindestens einem Glutamatrest.",
+        "correctReasoning": "Die Verkürzung der Kette lässt den letzten Glutamatrest am p-Aminobenzoatanteil bestehen. Dieser ist mit dem Pteridinanteil verbunden.",
         "wrongAnswerExplanations": {
-          "A": "Nicotinamid gehört nicht zum Folatgrundgerüst.",
-          "B": "Dies beschreibt ATP.",
-          "C": "Dies erinnert an Flavinstrukturen, nicht Folat.",
-          "E": "Dies gehört zur Cobalaminstruktur."
-        }
+          "A": "Ein Zucker gehört beispielsweise zu einem Nukleotid. Im Folat verbindet ein p-Aminobenzoatanteil das Pteridingerüst mit Glutamat.",
+          "B": "Der Begriff Monoglutamat bedeutet, dass ein Glutamat verbleibt. Abgespalten wurden die zusätzlichen Reste.",
+          "C": "Glutamin besitzt eine Amidgruppe an seiner Seitenkette. Der betreffende Baustein im Folat ist die Aminosäure Glutamat.",
+          "E": "Nicotinamid gehört unter anderem zu NAD⁺. Den entsprechenden Ringanteil im Folat bildet ein Pteridinderivat."
+        },
+        "references": [
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          }
+        ]
       }
     },
     {
@@ -234,59 +264,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Warum kann die Hemmung der bakteriellen p-Aminobenzoat-Verwertung selektiv wirken?",
+      "stem": "Menschliche Zellen und viele Bakterien benötigen Folatderivate für C1-Übertragungen. Weshalb kann ein Wirkstoff, der den Einbau von p-Aminobenzoat in neu gebildetes Folat hemmt, dennoch selektiv wirken?",
       "options": [
         {
-          "text": "Viele Bakterien synthetisieren Folat selbst; Menschen beziehen es aus der Nahrung.",
+          "text": "Der Mensch bezieht Folate aus der Nahrung, während viele Bakterien sie selbst bilden.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Menschliche Zellen synthetisieren Folat vollständig aus denselben drei Vorstufen.",
+          "text": "Menschliche Zellen stellen das Folatgerüst aus Pteridin und Ribose her.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Viele Bakterien benötigen grundsätzlich keine Folat-abhängigen Reaktionen.",
+          "text": "Menschliche Zellen ersetzen Folat in der Purinsynthese durch Vitamin B₁₂.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Hemmung trifft ausschliesslich menschliche Methioninsynthase.",
+          "text": "Menschliche Zellen beziehen ihren p-Aminobenzoatanteil für die Neusynthese aus Nahrungsproteinen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "p-Aminobenzoat ist der direkte B12-Transportträger im Blut.",
+          "text": "Bakterien benötigen p-Aminobenzoat zur direkten Methylierung der DNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die angegriffene Synthesefunktion ist im Menschen nicht entsprechend vorhanden. B: Menschen beziehen Folat extern. C: Die eigene Synthese versorgt solche Reaktionen. D: Der beschriebene Angriff liegt in bakterieller Folatsynthese. E: Dafür dient unter anderem Transcobalamin. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Ein gemeinsamer Bedarf an einer Verbindung bedeutet nicht, dass verschiedene Organismen sie auf demselben Weg bereitstellen. Der beschriebene Schritt gehört zur Neusynthese des Gerüsts. Menschliche Zellen verarbeiten bereits vorhandene Folate und benötigen diesen speziellen Einbauschritt nicht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Selektive Folathemmung"
+        "Unterschiede im Folatstoffwechsel"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Selektive Folathemmung"
+        "Unterschiede im Folatstoffwechsel"
       ],
-      "questionGoal": "Selektive Folathemmung",
+      "questionGoal": "Die unterschiedliche Bedeutung der Folatneusynthese für menschliche und bakterielle Zellen erklären",
       "structuredExplanation": {
-        "coreIdea": "Selektive Folathemmung",
-        "correctReasoning": "Die angegriffene Synthesefunktion ist im Menschen nicht entsprechend vorhanden.",
+        "coreIdea": "Ein gemeinsamer Bedarf an einer Verbindung bedeutet nicht, dass verschiedene Organismen sie auf demselben Weg bereitstellen.",
+        "correctReasoning": "Der beschriebene Schritt gehört zur Neusynthese des Gerüsts. Menschliche Zellen verarbeiten bereits vorhandene Folate und benötigen diesen speziellen Einbauschritt nicht.",
         "wrongAnswerExplanations": {
-          "B": "Menschen beziehen Folat extern.",
-          "C": "Die eigene Synthese versorgt solche Reaktionen.",
-          "D": "Der beschriebene Angriff liegt in bakterieller Folatsynthese.",
-          "E": "Dafür dient unter anderem Transcobalamin."
-        }
+          "B": "Die menschliche Versorgung beruht auf der Aufnahme von Folaten. Eine eigene Synthese mit Ribose anstelle des p-Aminobenzoats findet nicht statt.",
+          "C": "Für die Neusynthese von Purinen liefern auch beim Menschen Folatderivate zwei C1-Einheiten. B₁₂ ist dafür kein direkter Ersatz.",
+          "D": "Der Mensch gewinnt das bereits aufgebaute Folatgerüst aus der Nahrung. Eine andere Herkunft eines einzelnen Bausteins würde den betroffenen Einbauschritt nicht umgehen.",
+          "E": "p-Aminobenzoat ist ein Bestandteil des Folatgerüsts. Bei einer direkten DNA-Methylierung steht die Übertragung eines Methylrests im Vordergrund."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 14.3 · Mechanisms of Antibacterial Drugs",
+            "url": "https://openstax.org/books/microbiology/pages/14-3-mechanisms-of-antibacterial-drugs"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          }
+        ]
       }
     },
     {
@@ -296,195 +336,227 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Warum muss oxidierte Folsäure vor ihrer Nutzung als C1-Träger reduziert werden?",
+      "stem": "Synthetische Folsäure liegt bereits als Monoglutamat vor. Welche Veränderung des oxidierten Grundgerüsts ist nötig, damit daraus ein Träger für C1-Gruppen entstehen kann?",
       "options": [
         {
-          "text": "Die aktive Trägerform ist Tetrahydrofolat beziehungsweise ein entsprechendes Derivat.",
+          "text": "Reduktion über Dihydrofolat zu Tetrahydrofolat",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Reduktion erzeugt unmittelbar SAM statt Folatderivate.",
+          "text": "Abspaltung des letzten Glutamats zur Freisetzung der aktiven Base",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die reduzierte Form kann keine C1-Gruppen mehr tragen.",
+          "text": "Oxidation der Folsäure zur Formylgruppe des fertigen C1-Trägers",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es genügt ausschliesslich die Vermehrung der Glutamatkette ohne Reduktion.",
+          "text": "Verlängerung der Glutamatkette bei unverändertem Oxidationszustand",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Reaktion ersetzt den gesamten Folatstoffwechsel durch Vitamin B12.",
+          "text": "Anlagerung eines Adenosylrests aus ATP an das Folatgerüst",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Reduktion stellt die funktionelle Folatform bereit. B: SAM entsteht aus Methionin und ATP. C: Gerade THF-Derivate sind funktionelle C1-Träger. D: Oxidationsstufe und Konjugation sind verschiedene Eigenschaften. E: Beide Systeme bleiben verschieden und gekoppelt. Quelle: Originalunterlagen, PDF-S. 4–6.",
+      "explanation": "Oxidierte Folsäure wird über Dihydrofolat zu Tetrahydrofolat reduziert. Die Reduktion des Ringsystems und die Länge der Glutamatkette sind verschiedene Merkmale. Die Reduktionsschritte am Pteridinanteil schaffen das für die C1-Bindung geeignete THF-Gerüst. Dieses kann anschliessend mit verschiedenen C1-Einheiten beladen werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Aktivierung von Folsäure"
+        "Reduktion von Folsäure"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Aktivierung von Folsäure"
+        "Reduktion von Folsäure"
       ],
-      "questionGoal": "Aktivierung von Folsäure",
+      "questionGoal": "Die notwendige Aktivierung oxidierter Folsäure von der Verarbeitung einer Glutamatkette unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Aktivierung von Folsäure",
-        "correctReasoning": "Die Reduktion stellt die funktionelle Folatform bereit.",
+        "coreIdea": "Oxidierte Folsäure wird über Dihydrofolat zu Tetrahydrofolat reduziert. Die Reduktion des Ringsystems und die Länge der Glutamatkette sind verschiedene Merkmale.",
+        "correctReasoning": "Die Reduktionsschritte am Pteridinanteil schaffen das für die C1-Bindung geeignete THF-Gerüst. Dieses kann anschliessend mit verschiedenen C1-Einheiten beladen werden.",
         "wrongAnswerExplanations": {
-          "B": "SAM entsteht aus Methionin und ATP.",
-          "C": "Gerade THF-Derivate sind funktionelle C1-Träger.",
-          "D": "Oxidationsstufe und Konjugation sind verschiedene Eigenschaften.",
-          "E": "Beide Systeme bleiben verschieden und gekoppelt."
-        }
+          "B": "Das letzte Glutamat gehört zur Folatstruktur. Die Dekonjugation natürlicher Nahrungsfolate entfernt zusätzliche Reste und reduziert den Ring nicht.",
+          "C": "Die synthetische Folsäure ist bereits oxidiert. Die Beladung mit einer Formylgruppe setzt ein reduziertes Trägergerüst voraus.",
+          "D": "Polyglutamierung kann die intrazelluläre Bindung und Verfügbarkeit beeinflussen. Sie ersetzt die Reduktion des Pteridinanteils nicht.",
+          "E": "Das beschreibt den Reaktionstyp der Aktivierung von Methionin zu SAM. Für THF werden Reduktionsäquivalente benötigt."
+        },
+        "references": [
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Reaktion erklärt die Verbindung von Folatversorgung und DNA-Replikation besonders direkt?",
+      "stem": "Bei der Bildung von dTMP entsteht Dihydrofolat. Dieses kann in einer Zelle nur noch langsam zu Tetrahydrofolat zurückgeführt werden. Die Zufuhr anderer Folate gleicht dies nicht aus. Weshalb kann die weitere dTMP-Bildung abnehmen?",
       "options": [
         {
-          "text": "Direkte Übertragung einer Methylgruppe von SAM auf UMP.",
+          "text": "Dem dUMP fehlt dadurch die Desoxyribose als Bestandteil des Substrats.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Phosphorylierung von dUMP ohne Veränderung der Base.",
+          "text": "Dihydrofolat kann die Phosphorylierung von dTMP zu dTDP nicht weiter antreiben.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Reduktion von ATP zu dATP als einziger Folatweg.",
+          "text": "Dihydrofolat gibt seine Formylgruppe seltener direkt an dUMP ab.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "C1-Übertragung von Methylen-THF bei dUMP → dTMP.",
+          "text": "Für die erneute C1-Übertragung auf dUMP wird weniger Methylen-THF verfügbar.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Folat ersetzt als fertige Base unmittelbar Uracil in der DNA, ohne dTMP-Zwischenstufe.",
+          "text": "Weniger THF steht als direkter Elektronendonor für die Ribonukleotidreduktase zur Verfügung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die dTMP-Synthase nutzt dUMP und Methylen-THF. B: dTMP entsteht durch Methylierung, nicht nur Phosphorylierung. C: Ribonucleotidreduktion ist nicht diese Folat-C1-Reaktion. D: Ein Mangel kann die Bereitstellung von Thymidylat begrenzen. E: Die Verbindung besteht über C1-Übertragung bei der dTMP-Synthese, nicht direkten Basenersatz durch Folat. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Bei der Reaktion der Thymidylatsynthase entsteht aus Methylen-THF Dihydrofolat. Für weitere Umsätze muss wieder reduziertes, beladenes Folat bereitstehen. Wird wenig THF regeneriert, steht weniger Träger für die erneute Beladung mit einer Methylengruppe bereit. Dadurch kann der nächste Umsatz der Thymidylatsynthase ausbleiben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "dTMP und Folat"
+        "Wiedergewinnung von THF"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "dTMP und Folat"
+        "Wiedergewinnung von THF"
       ],
-      "questionGoal": "dTMP und Folat",
+      "questionGoal": "Die Folge einer unzureichenden Rückbildung von THF nach einer Thymidylatreaktion ableiten",
       "structuredExplanation": {
-        "coreIdea": "dTMP und Folat",
-        "correctReasoning": "Ein Mangel kann die Bereitstellung von Thymidylat begrenzen.",
+        "coreIdea": "Bei der Reaktion der Thymidylatsynthase entsteht aus Methylen-THF Dihydrofolat. Für weitere Umsätze muss wieder reduziertes, beladenes Folat bereitstehen.",
+        "correctReasoning": "Wird wenig THF regeneriert, steht weniger Träger für die erneute Beladung mit einer Methylengruppe bereit. Dadurch kann der nächste Umsatz der Thymidylatsynthase ausbleiben.",
         "wrongAnswerExplanations": {
-          "A": "Die dTMP-Synthase nutzt dUMP und Methylen-THF.",
-          "B": "dTMP entsteht durch Methylierung, nicht nur Phosphorylierung.",
-          "C": "Ribonucleotidreduktion ist nicht diese Folat-C1-Reaktion.",
-          "E": "Die Verbindung besteht über C1-Übertragung bei der dTMP-Synthese, nicht direkten Basenersatz durch Folat."
-        }
+          "A": "dUMP enthält bereits Desoxyribose. Die Regeneration des Folatträgers betrifft die Veränderung der Base.",
+          "B": "Dieser Schritt folgt der Bildung von dTMP. Für die Übertragung einer Phosphatgruppe ist eine Kinase zuständig.",
+          "C": "Das entstehende Dihydrofolat ist das oxidierte Folatprodukt. Der unmittelbare C1-Donor ist N⁵,N¹⁰-Methylen-THF.",
+          "E": "Die Zuckerreduktion nutzt andere Redoxpartner, beispielsweise reduziertes Thioredoxin. An der hier betroffenen Reaktion ist THF nach Beladung mit einer C1-Gruppe beteiligt."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          },
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Warum kann Folatmangel neben dTMP auch Purinnucleotide betreffen?",
+      "stem": "Eine Zelle verfügt nur noch über wenig N¹⁰-Formyl-THF. Sie kann IMP neu aufbauen oder eine schon vorhandene freie Purinbase wiederverwerten. Welcher Unterschied erklärt den unmittelbaren Effekt dieses Mangels?",
       "options": [
         {
-          "text": "Formyl-THF liefert C1-Einheiten für den Purinringaufbau.",
+          "text": "Die Neusynthese braucht zwei Formylübertragungen, die Wiederverwertung von Hypoxanthin umgeht diese Schritte.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "SAM liefert grundsätzlich alle Purinringatome ohne Folatbeteiligung.",
+          "text": "Beide Wege benötigen Formyl-THF, weil es den Ribosephosphatanteil des IMP liefert.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Purine werden ausschliesslich durch dieselbe Methylierung wie dTMP gebildet.",
+          "text": "Die Wiederverwertung braucht die Formylgruppen, weil erst dadurch Hypoxanthin einen zweiten Ring erhält.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Folat liefert bei der Purinsynthese stets den vollständigen bereits geschlossenen Purinring.",
+          "text": "Die Neusynthese bleibt unbeeinflusst, weil sie dieselbe Methylen-THF-Reaktion wie die dTMP-Bildung nutzt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "B12 ist der unmittelbare Donor der beiden Formylgruppen im Purinring.",
+          "text": "Beide Wege benötigen Formyl-THF erst bei der Umwandlung des fertigen IMP in AMP.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Folatabhängige Reaktionen sind nicht auf Pyrimidine beschränkt. B: Verschiedene Vorstufen und Formyl-THF werden benötigt. C: Der Purinringaufbau enthält andere C1-Schritte. D: Formyl-THF liefert einzelne C1-Bausteine, nicht das gesamte Ringsystem. E: Diese C1-Einheiten stammen aus Formyl-THF. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Formyl-THF liefert beim Aufbau des Purinrings zwei einzelne Kohlenstoffatome. Bei der Wiederverwertung einer fertigen Purinbase sind diese Atome schon vorhanden. Der Ring entsteht im De-novo-Weg schrittweise. An zwei Stellen stammt je ein C-Atom aus Formyl-THF. Hypoxanthin bringt den vollständigen Ring mit und wird mit Ribosephosphat zu IMP verbunden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Purinsynthese"
+        "Folatbedarf von Neusynthese und Wiederverwertung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Purinsynthese"
+        "Folatbedarf von Neusynthese und Wiederverwertung"
       ],
-      "questionGoal": "Purinsynthese",
+      "questionGoal": "Die Abhängigkeit zweier Wege zum gleichen Purinnukleotid von Formyl-THF vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Purinsynthese",
-        "correctReasoning": "Folatabhängige Reaktionen sind nicht auf Pyrimidine beschränkt.",
+        "coreIdea": "Formyl-THF liefert beim Aufbau des Purinrings zwei einzelne Kohlenstoffatome. Bei der Wiederverwertung einer fertigen Purinbase sind diese Atome schon vorhanden.",
+        "correctReasoning": "Der Ring entsteht im De-novo-Weg schrittweise. An zwei Stellen stammt je ein C-Atom aus Formyl-THF. Hypoxanthin bringt den vollständigen Ring mit und wird mit Ribosephosphat zu IMP verbunden.",
         "wrongAnswerExplanations": {
-          "B": "Verschiedene Vorstufen und Formyl-THF werden benötigt.",
-          "C": "Der Purinringaufbau enthält andere C1-Schritte.",
-          "D": "Formyl-THF liefert einzelne C1-Bausteine, nicht das gesamte Ringsystem.",
-          "E": "Diese C1-Einheiten stammen aus Formyl-THF."
-        }
+          "B": "Der gemeinsame Zucker stammt aus PRPP. Die Folatabhängigkeit betrifft den Aufbau des Rings, der bei der Wiederverwertung schon vorliegt.",
+          "C": "Hypoxanthin besitzt bereits beide Purinringe. Die Wiederverwertung verbindet es mit der Zuckerkomponente des Nukleotids.",
+          "D": "Für die Formylübertragungen beim Purinaufbau wird eine andere Oxidationsstufe des gebundenen Kohlenstoffs benötigt als bei der dTMP-Bildung.",
+          "E": "Die zwei Formylübertragungen liegen im gemeinsamen Syntheseweg vor IMP. Der AMP-spezifische Zweig beginnt erst danach."
+        },
+        "references": [
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          },
+          {
+            "title": "Nucleotide Metabolism · Synthese, Wiederverwertung und Abbau der Nukleotide",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8247561/"
+          }
+        ]
       }
     },
     {
@@ -494,63 +566,74 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Reaktion ist über Methylcobalamin an N5-Methyl-THF gekoppelt?",
+      "stem": "Die menschliche Methioninsynthase setzt Homocystein und N⁵-Methyl-THF um. Welche beiden Produkte entstehen dabei?",
       "options": [
         {
-          "text": "Methionin wird zu Homocystein methyliert.",
+          "text": "Methionin und N⁵,N¹⁰-Methylen-THF",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "dUMP wird durch Methylcobalamin direkt zu dTMP.",
+          "text": "S-Adenosylmethionin und Tetrahydrofolat",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "N5-Methyl-THF wird direkt zu SAM adenylisiert.",
+          "text": "Methionin und Dihydrofolat",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Homocystein wird zu Methionin methyliert.",
+          "text": "Methionin und Tetrahydrofolat",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Homocystein wird in dieser Reaktion statt methyliert ausschliesslich zu Cystein transsulfuriert.",
+          "text": "S-Adenosylhomocystein und Dihydrofolat",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Methioninsynthase wirkt in der umgekehrten angegebenen Richtung. B: Diese C1-Übertragung nutzt Methylen-THF. C: SAM entsteht aus Methionin und ATP. D: Dabei wird der Methylrest über Vitamin B12 übertragen und THF regeneriert. E: Methioninsynthase vermittelt Remethylierung; Transsulfurierung ist ein anderer Weg. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Der Methylrest wechselt vom Folatträger über Vitamin B₁₂ auf Homocystein. Damit sind die Bildung von Methionin und die Regeneration von THF gekoppelt. Der Schwefel des Homocysteins nimmt den Methylrest auf. Damit entsteht Methionin. Das demethylierte Folat liegt als THF vor und kann erneut eine C1-Einheit aufnehmen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Methioninsynthase"
+        "Methioninsynthase als Verbindung zweier Kreisläufe"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Methioninsynthase"
+        "Methioninsynthase als Verbindung zweier Kreisläufe"
       ],
-      "questionGoal": "Methioninsynthase",
+      "questionGoal": "Die Richtung der Methylübertragung und die beiden entstehenden Produkte bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Methioninsynthase",
-        "correctReasoning": "Dabei wird der Methylrest über Vitamin B12 übertragen und THF regeneriert.",
+        "coreIdea": "Der Methylrest wechselt vom Folatträger über Vitamin B₁₂ auf Homocystein. Damit sind die Bildung von Methionin und die Regeneration von THF gekoppelt.",
+        "correctReasoning": "Der Schwefel des Homocysteins nimmt den Methylrest auf. Damit entsteht Methionin. Das demethylierte Folat liegt als THF vor und kann erneut eine C1-Einheit aufnehmen.",
         "wrongAnswerExplanations": {
-          "A": "Die Methioninsynthase wirkt in der umgekehrten angegebenen Richtung.",
-          "B": "Diese C1-Übertragung nutzt Methylen-THF.",
-          "C": "SAM entsteht aus Methionin und ATP.",
-          "E": "Methioninsynthase vermittelt Remethylierung; Transsulfurierung ist ein anderer Weg."
-        }
+          "A": "Methionin entsteht. Das Folat gibt jedoch die gesamte C1-Einheit ab. Eine verbleibende Methylengruppe würde noch ein zusätzliches Kohlenstoffatom enthalten.",
+          "B": "Für SAM benötigt Methionin zusätzlich den Adenosylrest aus ATP. Dieser Aktivierungsschritt findet erst später statt.",
+          "C": "Die Methioninsynthase gibt unbeladenes THF frei. Dihydrofolat ist das typische Folatprodukt der Thymidylatsynthase.",
+          "E": "S-Adenosylhomocystein entsteht bei der Abgabe eines Methylrests aus SAM. Die angegebene Folatform stammt ebenfalls aus einer anderen Reaktion."
+        },
+        "references": [
+          {
+            "title": "Biomarkers of Nutrition for Development · Vitamin B-12 Review · Methylfolatfalle und Blutbildung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297555/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Vitamin B12 · Aufnahme, Funktion und Mangelursachen",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+          }
+        ]
       }
     },
     {
@@ -560,129 +643,150 @@
       "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Die B12-abhängige Methioninsynthase fällt aus. Welche unmittelbare Kopplungsstörung ist zu erwarten?",
+      "stem": "Eine Person nimmt ausreichend Folat auf. Bei Vitamin-B₁₂-Mangel setzt die Methioninsynthase jedoch weniger N⁵-Methyl-THF um. Wie kann dadurch funktionell Folat für die Nukleotidbildung fehlen?",
       "options": [
         {
-          "text": "Die Rückgewinnung von THF aus N5-Methyl-THF ist beeinträchtigt.",
+          "text": "Aus N⁵-Methyl-THF wird weniger THF frei, das für andere Folatformen benötigt wird.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "THF wird dadurch unbegrenzt unabhängig von Methioninsynthase regeneriert.",
+          "text": "Die verminderte Methioninsynthaseaktivität verhindert die Reduktion von Dihydrofolat durch dieses Enzym.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "N5-Methyl-THF wird direkt in alle anderen Folatformen zurückverwandelt, ohne die blockierte Reaktion zu benötigen.",
+          "text": "N⁵-Methyl-THF wird schneller als sonst direkt für die Purinringsynthese verbraucht.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Homocystein-Remethylierung wird durch den Ausfall zwangsläufig beschleunigt.",
+          "text": "Durch den Ausfall nimmt die Methioninbildung zu und verbraucht vermehrt die verfügbaren Folate.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "SAM ersetzt dann automatisch jede fehlende Folat-C1-Funktion.",
+          "text": "Der Transport von Nahrungsfolat über den Intrinsic Factor nimmt ab.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Folat kann funktionell in der Methylform festgehalten werden. B: Gerade dieser gekoppelte Regenerationsweg ist gestört. C: Dies umgeht die physiologische Kopplung nicht einfach. D: Der erforderliche Transfer ist beeinträchtigt. E: Die Cofaktoren sind nicht beliebig austauschbar. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "Bei verminderter Methioninsynthaseaktivität kann Folat vermehrt in der Methylform gebunden bleiben. Für andere C1-Übertragungen fehlt dann regeneriertes THF. Der Methylrest gelangt seltener über Cobalamin auf Homocystein. Damit wird auch weniger THF für die Bildung von Methylen- und Formyl-THF verfügbar. Dieses Prinzip heisst Methylfolatfalle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Folatfalle"
+        "Funktioneller Folatmangel"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Folatfalle"
+        "Funktioneller Folatmangel"
       ],
-      "questionGoal": "Folatfalle",
+      "questionGoal": "Bei ausreichender Zufuhr den Engpass durch verminderte Methioninsynthaseaktivität erklären",
       "structuredExplanation": {
-        "coreIdea": "Folatfalle",
-        "correctReasoning": "Folat kann funktionell in der Methylform festgehalten werden.",
+        "coreIdea": "Bei verminderter Methioninsynthaseaktivität kann Folat vermehrt in der Methylform gebunden bleiben. Für andere C1-Übertragungen fehlt dann regeneriertes THF.",
+        "correctReasoning": "Der Methylrest gelangt seltener über Cobalamin auf Homocystein. Damit wird auch weniger THF für die Bildung von Methylen- und Formyl-THF verfügbar. Dieses Prinzip heisst Methylfolatfalle.",
         "wrongAnswerExplanations": {
-          "B": "Gerade dieser gekoppelte Regenerationsweg ist gestört.",
-          "C": "Dies umgeht die physiologische Kopplung nicht einfach.",
-          "D": "Der erforderliche Transfer ist beeinträchtigt.",
-          "E": "Die Cofaktoren sind nicht beliebig austauschbar."
-        }
+          "B": "Dihydrofolat-Reduktase und Methioninsynthase sind verschiedene Enzyme. An der Methioninsynthase geht es um die Abgabe der Methylgruppe von N⁵-Methyl-THF.",
+          "C": "Dort liefert die Formylverbindung die nötigen Kohlenstoffatome. Die Anreicherung der Methylform schafft dafür keinen direkten Ersatz.",
+          "D": "Die geringere Aktivität der Methioninsynthase vermindert die Remethylierung über diesen Weg. Die gebundene Methylgruppe wird gerade seltener übertragen.",
+          "E": "Der Intrinsic Factor ist am intestinalen Transport von Vitamin B₁₂ beteiligt. Die beschriebene Störung betrifft die weitere Nutzung von bereits aufgenommenem Folat."
+        },
+        "references": [
+          {
+            "title": "Biomarkers of Nutrition for Development · Vitamin B-12 Review · Methylfolatfalle und Blutbildung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297555/"
+          },
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Ausgangsstoffe führen zur Bildung von S-Adenosylmethionin?",
+      "stem": "Bei der Bildung von S-Adenosylmethionin (SAM) sind sowohl ein Adenosylrest als auch eine übertragbare Methylgruppe im Produkt zu finden. Woher stammen diese beiden Gruppen unmittelbar?",
       "options": [
         {
-          "text": "Homocystein und GTP.",
+          "text": "Der Adenosylrest stammt aus ATP, die Methylgruppe unmittelbar aus N⁵-Methyl-THF.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Methionin und ATP.",
+          "text": "Der Adenosylrest stammt aus ATP, die Methylgruppe aus Methionin.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Methionin und N5-Methyl-THF ohne ATP.",
+          "text": "Der Adenosylrest stammt aus freiem Adenosin, die Methylgruppe aus Homocystein.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Serin und NADPH.",
+          "text": "Der Adenosylrest stammt aus AMP, die Methylgruppe aus Methionin. ATP liefert dabei nur Energie.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "S-Adenosylhomocystein und ausschliesslich Wasser als direkter Methylierungsweg.",
+          "text": "Der Adenosylrest stammt aus Adenosylcobalamin, die Methylgruppe aus Methionin.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die SAM-Synthese aktiviert Methionin mit ATP. B: Die Aktivierung macht SAM zu einem wichtigen Methylgruppendonor. C: Der Adenosylanteil wird durch ATP bereitgestellt. D: Dies ist nicht die SAM-Ausgangskombination. E: Hydrolyse liefert nicht die SAM-Aktivierung. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "ATP liefert bei der Aktivierung von Methionin den Adenosylrest. Die Methylgruppe sitzt bereits vor der Aktivierung am Schwefel des Methionins. Methionin-Adenosyltransferase verbindet den Schwefel des Methionins mit dem Adenosylrest des ATP. Die Methylgruppe am Schwefel bleibt dabei erhalten und kann anschliessend übertragen werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "SAM-Bildung"
+        "Adenosylierung von Methionin"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "SAM-Bildung"
+        "Adenosylierung von Methionin"
       ],
-      "questionGoal": "SAM-Bildung",
+      "questionGoal": "Bei der SAM-Bildung die Herkunft von Adenosylrest und Methylgruppe auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "SAM-Bildung",
-        "correctReasoning": "Die Aktivierung macht SAM zu einem wichtigen Methylgruppendonor.",
+        "coreIdea": "ATP liefert bei der Aktivierung von Methionin den Adenosylrest. Die Methylgruppe sitzt bereits vor der Aktivierung am Schwefel des Methionins.",
+        "correctReasoning": "Methionin-Adenosyltransferase verbindet den Schwefel des Methionins mit dem Adenosylrest des ATP. Die Methylgruppe am Schwefel bleibt dabei erhalten und kann anschliessend übertragen werden.",
         "wrongAnswerExplanations": {
-          "A": "Die SAM-Synthese aktiviert Methionin mit ATP.",
-          "C": "Der Adenosylanteil wird durch ATP bereitgestellt.",
-          "D": "Dies ist nicht die SAM-Ausgangskombination.",
-          "E": "Hydrolyse liefert nicht die SAM-Aktivierung."
-        }
+          "A": "N⁵-Methyl-THF kann die Methylgruppe im vorgelagerten Schritt zur Methioninbildung bereitstellen. Beim direkten SAM-Aufbau ist sie schon Bestandteil des Methionins.",
+          "C": "Homocystein besitzt die entsprechende Methylgruppe noch nicht. Bei der direkten Aktivierung wird ausserdem ATP als Adenosylquelle eingesetzt.",
+          "D": "Die Methylgruppe ist richtig zugeordnet. Der Adenosylrest des ATP wird aber selbst in das SAM eingebaut. Ein separates AMP ist als Lieferant nicht erforderlich.",
+          "E": "Adenosylcobalamin ist ein Coenzym für Umlagerungen. Bei der Aktivierung von Methionin kommt der Adenosylrest aus ATP."
+        },
+        "references": [
+          {
+            "title": "Mechanism and Inhibition of Human Methionine Adenosyltransferase 2A · Substrate und Produkte",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315116/"
+          },
+          {
+            "title": "Basic Neurochemistry · Sulfur Amino Acid Metabolism · Remethylierung und Methylgruppenzyklus",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK28195/"
+          }
+        ]
       }
     },
     {
@@ -696,125 +800,153 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Reaktion ist ein passendes Beispiel für SAM-abhängige Methylübertragung?",
+      "stem": "Bei einer Reaktion wird S-Adenosylmethionin zu S-Adenosylhomocystein. Welche Veränderung am Akzeptor passt unmittelbar zu diesem Umsatz?",
       "options": [
         {
-          "text": "Acetylierung von Cholin durch Cholinacetyltransferase.",
+          "text": "Die Bildung von Acetylcholin aus Cholin",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Phosphorylierung eines Proteins durch eine Kinase.",
+          "text": "Die Bildung eines phosphorylierten Serinrests in einem Protein",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Carboxylierung eines Substrats mit Biotin.",
+          "text": "Die Bildung von dTMP aus dUMP durch Thymidylatsynthase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Aminoacylierung einer tRNA durch ihre Synthetase.",
+          "text": "Die Bindung einer Aminosäure an ihre zugehörige tRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Methylierung bestimmter Basen in DNA.",
+          "text": "Die Bildung von 5-Methylcytosin aus einem Cytosinrest der DNA",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dabei dient Acetyl-CoA als Acetyldonor. B: Dies ist Phosphat- statt Methyltransfer. C: Dies ist ein anderer Gruppentransfer. D: Dies benötigt ATP, ist aber kein SAM-Methyltransfer. E: SAM liefert dabei einen Methylrest an eine Methyltransferase-Reaktion. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "Eine SAM-abhängige Methyltransferase überträgt einen Methylrest auf einen Akzeptor. Dabei entsteht S-Adenosylhomocystein. Der Cytosinrest erhält eine Methylgruppe am fünften Kohlenstoff. Der Verlust genau dieser Gruppe wandelt SAM in S-Adenosylhomocystein um.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Methylgruppendonor"
+        "SAM-abhängige Methyltransferase"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Methylgruppendonor"
+        "SAM-abhängige Methyltransferase"
       ],
-      "questionGoal": "Methylgruppendonor",
+      "questionGoal": "Einen SAM-Verbrauch mit einer passenden chemischen Produktänderung verbinden",
       "structuredExplanation": {
-        "coreIdea": "Methylgruppendonor",
-        "correctReasoning": "SAM liefert dabei einen Methylrest an eine Methyltransferase-Reaktion.",
+        "coreIdea": "Eine SAM-abhängige Methyltransferase überträgt einen Methylrest auf einen Akzeptor. Dabei entsteht S-Adenosylhomocystein.",
+        "correctReasoning": "Der Cytosinrest erhält eine Methylgruppe am fünften Kohlenstoff. Der Verlust genau dieser Gruppe wandelt SAM in S-Adenosylhomocystein um.",
         "wrongAnswerExplanations": {
-          "A": "Dabei dient Acetyl-CoA als Acetyldonor.",
-          "B": "Dies ist Phosphat- statt Methyltransfer.",
-          "C": "Dies ist ein anderer Gruppentransfer.",
-          "D": "Dies benötigt ATP, ist aber kein SAM-Methyltransfer."
-        }
+          "A": "Cholinacetyltransferase überträgt in diesem Schritt einen Acetylrest aus Acetyl-CoA. Methylgruppen im bereits vorhandenen Cholin ändern daran nichts.",
+          "B": "Für eine Phosphorylierung wird eine Phosphatgruppe übertragen, beispielsweise aus ATP. Bei der SAM-Reaktion verlässt ein Methylrest den Donor.",
+          "C": "Die Base erhält zwar eine Methylgruppe, der Kohlenstoff stammt hier aber aus Methylen-THF. Dabei entsteht Dihydrofolat.",
+          "D": "Bei der Beladung wird die Aminosäure mithilfe von ATP aktiviert und auf die tRNA übertragen. Die beobachtete SAM-Umsetzung erklärt dieser Vorgang nicht."
+        },
+        "references": [
+          {
+            "title": "Paro et al. · Introduction to Epigenetics · Abb. 9.5, Methylgruppentransfer durch SAM",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK585707/figure/ch9.Fig5/"
+          },
+          {
+            "title": "Purves et al. · Neuroscience · Acetylcholine · Synthese und Funktion",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK11143/"
+          },
+          {
+            "title": "How is epigenetic information maintained through DNA replication? · Erhaltung der DNA-Methylierung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852060/"
+          },
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q12",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Kombination beschreibt den physiologischen rezeptorvermittelten Hauptweg der Vitamin-B12-Aufnahme?",
+      "stem": "Bei einer Person wurde das terminale Ileum entfernt. Welcher Schritt des physiologischen Hauptwegs der Vitamin-B₁₂-Versorgung ist durch den Verlust des Darmabschnitts direkt betroffen?",
       "options": [
         {
-          "text": "Bindung an Intrinsic Factor und Resorption im distalen Ileum.",
+          "text": "Die Aufnahme des B₁₂-Intrinsic-Factor-Komplexes in Enterozyten",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bindung an Intrinsic Factor und Hauptresorption im Colon.",
+          "text": "Die Freisetzung von Vitamin B₁₂ aus Nahrungsproteinen im Magen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bindung an Transcobalamin als Ersatz für jeden intestinalen IF-Schritt.",
+          "text": "Die Bildung von Intrinsic Factor durch die Belegzellen des Magens",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Resorption des IF-B12-Komplexes vorwiegend im Magen.",
+          "text": "Die Aufnahme von Transcobalamin-gebundenem Vitamin B₁₂ durch Körperzellen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Spaltung von B12 in freie Cobaltatome vor der Resorption.",
+          "text": "Die Abspaltung zusätzlicher Glutamatreste von Nahrungsfolaten",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Im Blut erfolgt weiterer Transport unter anderem an Transcobalamin. B: Der rezeptorvermittelte Weg liegt im distalen Ileum. C: Transcobalamin dient dem weiteren Transport. D: Dort beginnt die Vorbereitung, die spezifische Aufnahme liegt distal. E: Aufgenommen wird Cobalamin, nicht bloss das Metall. Quelle: Originalunterlagen, PDF-S. 10.",
+      "explanation": "Für die rezeptorvermittelte Aufnahme von Vitamin B₁₂ ist der Komplex mit Intrinsic Factor am Ende des Dünndarms entscheidend. Der Komplex kann sich trotz des Eingriffs bilden. Es fehlt aber die für seine spezifische Aufnahme besonders wichtige Schleimhaut im terminalen Ileum.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "B12-Aufnahme"
+        "Resorptionsort von Vitamin B₁₂"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "B12-Aufnahme"
+        "Resorptionsort von Vitamin B₁₂"
       ],
-      "questionGoal": "B12-Aufnahme",
+      "questionGoal": "Eine intakte Bildung von Intrinsic Factor von einer gestörten Aufnahme im Ileum abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "B12-Aufnahme",
-        "correctReasoning": "Im Blut erfolgt weiterer Transport unter anderem an Transcobalamin.",
+        "coreIdea": "Für die rezeptorvermittelte Aufnahme von Vitamin B₁₂ ist der Komplex mit Intrinsic Factor am Ende des Dünndarms entscheidend.",
+        "correctReasoning": "Der Komplex kann sich trotz des Eingriffs bilden. Es fehlt aber die für seine spezifische Aufnahme besonders wichtige Schleimhaut im terminalen Ileum.",
         "wrongAnswerExplanations": {
-          "B": "Der rezeptorvermittelte Weg liegt im distalen Ileum.",
-          "C": "Transcobalamin dient dem weiteren Transport.",
-          "D": "Dort beginnt die Vorbereitung, die spezifische Aufnahme liegt distal.",
-          "E": "Aufgenommen wird Cobalamin, nicht bloss das Metall."
-        }
+          "B": "Diese Vorbereitung beginnt im Magen. Die Entfernung eines distalen Dünndarmabschnitts beseitigt den Ort dieser Reaktion nicht.",
+          "C": "Die Belegzellen liegen im Magen. Die Entfernung des letzten Dünndarmabschnitts betrifft nicht den Bildungsort des Intrinsic Factor.",
+          "D": "Diese Aufnahme erfolgt nach dem Transport im Blut. Ein verminderter Nachschub kann sie sekundär beeinflussen, aber die Resektion entfernt primär die intestinale Aufnahmestelle.",
+          "E": "Dies ist ein Verarbeitungsschritt des Folats und betrifft den beschriebenen Vitamin-B₁₂-Komplex nicht."
+        },
+        "references": [
+          {
+            "title": "NIH Office of Dietary Supplements · Vitamin B12 · Aufnahme, Funktion und Mangelursachen",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+          },
+          {
+            "title": "StatPearls · Physiology, Gastric Intrinsic Factor · Resorption und Weitertransport",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK546655/?report=reader"
+          }
+        ]
       }
     },
     {
@@ -828,61 +960,75 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Coenzymzuordnung» treffen zu?",
+      "stem": "Mehrere Coenzyme enthalten einen Adenosinanteil. Beurteile, wie sich ihre übrigen Bestandteile und weitere Coenzymformen auf Vitaminvorstufen zurückführen lassen.",
       "options": [
         {
-          "text": "Jedes Coenzym muss vom Menschen vollständig aus einem Vitamin gebildet werden.",
+          "text": "Pyridoxalphosphat, das bei der C1-Übertragung aus Serin mitwirkt, ist ein Folatderivat.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "NAD ist die aktive Coenzymform des Vitamin B12.",
+          "text": "Der Nicotinamidanteil von NAD⁺ ist die für Redoxreaktionen aktive Form von Vitamin B₁₂.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Tetrahydrofolat ist die aktive Form von Vitamin C.",
+          "text": "Das THF-Gerüst wird durch Reduktion von Ascorbat gebildet.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "FAD enthält eine von Riboflavin abgeleitete Struktur.",
+          "text": "Der Flavinanteil von FAD geht auf Riboflavin zurück.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Es gibt auch selbst synthetisierte Cofaktoren. B: NAD ist von Niacin abgeleitet, nicht von Cobalamin. C: Es gehört zum Folatstoffwechsel. D: Riboflavin ist Vitamin B2. Quelle: Originalunterlagen, PDF-S. 2–4.",
+      "explanation": "Bei einem Coenzym können verschiedene Strukturteile unterschiedliche Vorstufen haben. Der Adenosinanteil allein legt den Vitaminbezug nicht fest. Der Flavinanteil von FAD stammt aus Riboflavin und der Nicotinamidanteil von NAD⁺ aus dem Niacinstoffwechsel. Pyridoxalphosphat gehört zu Vitamin B₆ und THF zu den Folaten. Pyridoxalphosphat ist eine aktive Form von Vitamin B₆. Es wirkt zusammen mit THF an der Umsetzung von Serin zu Glycin mit. Nicotinamid gehört zur Niacingruppe. Vitamin B₁₂ ist ein Cobalamin mit einem zentralen Cobaltatom. Ascorbat gehört zum Stoffwechsel von Vitamin C. THF ist die reduzierte Form des Folatgerüsts, das der Mensch über die Nahrung aufnimmt. Riboflavin ist Vitamin B₂. Es liefert das Flavinsystem, das im Coenzym an Redoxreaktionen beteiligt ist.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Coenzymzuordnung"
+        "Vitaminvorstufen der Coenzyme"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Coenzymzuordnung"
+        "Vitaminvorstufen der Coenzyme"
       ],
-      "questionGoal": "Coenzymzuordnung",
+      "questionGoal": "Aus Strukturanteilen eines Coenzyms die passende Vitaminvorstufe ableiten",
       "structuredExplanation": {
-        "coreIdea": "Coenzymzuordnung",
-        "correctReasoning": "Riboflavin ist Vitamin B2.",
+        "coreIdea": "Bei einem Coenzym können verschiedene Strukturteile unterschiedliche Vorstufen haben. Der Adenosinanteil allein legt den Vitaminbezug nicht fest.",
+        "correctReasoning": "Der Flavinanteil von FAD stammt aus Riboflavin und der Nicotinamidanteil von NAD⁺ aus dem Niacinstoffwechsel. Pyridoxalphosphat gehört zu Vitamin B₆ und THF zu den Folaten.",
         "wrongAnswerExplanations": {
-          "A": "Es gibt auch selbst synthetisierte Cofaktoren.",
-          "B": "NAD ist von Niacin abgeleitet, nicht von Cobalamin.",
-          "C": "Es gehört zum Folatstoffwechsel.",
-          "D": "Riboflavin ist Vitamin B2."
-        }
+          "A": "Pyridoxalphosphat ist eine aktive Form von Vitamin B₆. Es wirkt zusammen mit THF an der Umsetzung von Serin zu Glycin mit.",
+          "B": "Nicotinamid gehört zur Niacingruppe. Vitamin B₁₂ ist ein Cobalamin mit einem zentralen Cobaltatom.",
+          "C": "Ascorbat gehört zum Stoffwechsel von Vitamin C. THF ist die reduzierte Form des Folatgerüsts, das der Mensch über die Nahrung aufnimmt.",
+          "D": "Riboflavin ist Vitamin B₂. Es liefert das Flavinsystem, das im Coenzym an Redoxreaktionen beteiligt ist."
+        },
+        "references": [
+          {
+            "title": "National Research Council · Water-Soluble Vitamins · Coenzymfunktionen",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK234924/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -890,61 +1036,71 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Folate» treffen zu?",
+      "stem": "Ein Nahrungsfolat liegt bereits reduziert vor und trägt mehrere Glutamatreste. Daneben gelangt oxidierte Folsäure in den Darm. Beurteile, wodurch sich die Verarbeitung und die entstehenden Formen unterscheiden.",
       "options": [
         {
-          "text": "Folate können C1-Gruppen unterschiedlicher Oxidationsstufen tragen.",
+          "text": "Bei gleichem THF-Trägergerüst unterscheiden sich Formylrest und Methylrest in der Oxidationsstufe des übertragenen Kohlenstoffs.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Reduzierte Folatformen beteiligen sich an C1-Übertragungen.",
+          "text": "Für die Nutzung der oxidierten Folsäure als C1-Träger ist eine Reduktion des Pteridinanteils erforderlich.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Menschen synthetisieren Folat vollständig aus p-Aminobenzoat wie viele Bakterien.",
+          "text": "Bei der Dekonjugation stellt der menschliche Darm aus freiem p-Aminobenzoat ein neues Folatgerüst her.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Folatformen können sich in C1-Substituenten und Glutamatanzahl unterscheiden.",
+          "text": "Die Art der gebundenen C1-Gruppe legt die Zahl der Glutamatreste eines Folats nicht fest.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dazu zählen beispielsweise Methyl-, Methylen- und Formylformen. B: Oxidierte Folsäure muss zuvor aktiviert werden. C: Menschen benötigen eine externe Folatzufuhr. D: Diese Unterschiede sind in der Quelle dargestellt. Quelle: Originalunterlagen, PDF-S. 3–6.",
+      "explanation": "Oxidationsstufe des Folatgerüsts, Zahl der Glutamatreste und Beladung mit einer C1-Gruppe sind getrennte Merkmale. Die Dekonjugation des Nahrungsfolats verkürzt die Glutamatkette. Oxidierte Folsäure benötigt eine Reduktion. Am THF-Gerüst können verschiedene C1-Gruppen gebunden sein. Der einzelne Kohlenstoff ist in der Formylgruppe stärker oxidiert als in der Methylgruppe. Das reduzierte Trägergerüst ist bei beiden THF. Über Dihydrofolat wird das THF-Gerüst erreicht. Erst dieses kann die für den Stoffwechsel typischen C1-Einheiten tragen. Die Dekonjugation verarbeitet bereits vorliegendes Folat und entfernt zusätzliche Glutamatreste. Dem Menschen fehlt die entsprechende Neusynthese des Gerüsts. Die Glutamatkette und die gebundene C1-Einheit befinden sich an verschiedenen Teilen des Moleküls. Eine gleiche C1-Gruppe legt die Kettenlänge nicht fest.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Folate"
+        "Verarbeitung natürlicher Nahrungsfolate"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Folate"
+        "Verarbeitung natürlicher Nahrungsfolate"
       ],
-      "questionGoal": "Folate",
+      "questionGoal": "Die Änderung der Glutamatkette von Reduktion und C1-Beladung trennen",
       "structuredExplanation": {
-        "coreIdea": "Folate",
-        "correctReasoning": "Dazu zählen beispielsweise Methyl-, Methylen- und Formylformen. Oxidierte Folsäure muss zuvor aktiviert werden. Diese Unterschiede sind in der Quelle dargestellt.",
+        "coreIdea": "Oxidationsstufe des Folatgerüsts, Zahl der Glutamatreste und Beladung mit einer C1-Gruppe sind getrennte Merkmale.",
+        "correctReasoning": "Die Dekonjugation des Nahrungsfolats verkürzt die Glutamatkette. Oxidierte Folsäure benötigt eine Reduktion. Am THF-Gerüst können verschiedene C1-Gruppen gebunden sein.",
         "wrongAnswerExplanations": {
-          "A": "Dazu zählen beispielsweise Methyl-, Methylen- und Formylformen.",
-          "B": "Oxidierte Folsäure muss zuvor aktiviert werden.",
-          "C": "Menschen benötigen eine externe Folatzufuhr.",
-          "D": "Diese Unterschiede sind in der Quelle dargestellt."
-        }
+          "A": "Der einzelne Kohlenstoff ist in der Formylgruppe stärker oxidiert als in der Methylgruppe. Das reduzierte Trägergerüst ist bei beiden THF.",
+          "B": "Über Dihydrofolat wird das THF-Gerüst erreicht. Erst dieses kann die für den Stoffwechsel typischen C1-Einheiten tragen.",
+          "C": "Die Dekonjugation verarbeitet bereits vorliegendes Folat und entfernt zusätzliche Glutamatreste. Dem Menschen fehlt die entsprechende Neusynthese des Gerüsts.",
+          "D": "Die Glutamatkette und die gebundene C1-Einheit befinden sich an verschiedenen Teilen des Moleküls. Eine gleiche C1-Gruppe legt die Kettenlänge nicht fest."
+        },
+        "references": [
+          {
+            "title": "Toward a better understanding of folate metabolism in health and disease · Folatstruktur und Stoffwechsel",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6363433/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -952,237 +1108,304 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Verknüpfte Wege» treffen zu?",
+      "stem": "Eine Zelle kann aus N⁵-Methyl-THF weniger THF zurückgewinnen. Dadurch stehen auch weniger andere beladene THF-Formen zur Verfügung. Beurteile die Folgen und die Richtung der beteiligten Übertragungen.",
       "options": [
         {
-          "text": "Homocystein wird in der Methioninsynthasereaktion als Methylgruppendonor auf THF übertragen.",
+          "text": "Die Methioninsynthase gewinnt THF zurück, indem sie eine Methylgruppe von Homocystein auf das Folat verschiebt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Methylen-THF ist mit der dTMP-Synthese verbunden.",
+          "text": "Ein Rückgang von N⁵,N¹⁰-Methylen-THF kann die Bildung von dTMP aus dUMP bremsen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Methioninsynthase benötigt grundsätzlich kein Vitamin B12 beim Menschen.",
+          "text": "Mehr Vitamin B₁₂ kann als unmittelbarer C1-Donor der Thymidylatsynthase die knappe Folatform ersetzen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Folatstoffwechsel trägt zur Purinsynthese bei.",
+          "text": "Der Bedarf an N¹⁰-Formyl-THF betrifft schon die Bildung der gemeinsamen Vorstufe von AMP und GMP.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Homocystein empfängt den Methylrest und wird zu Methionin. B: Es liefert die erforderliche C1-Einheit. C: Die menschliche Reaktion ist B12-abhängig. D: Formylgruppen werden für den Ringaufbau gebraucht. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "Die Reaktion der Methioninsynthase erhält den Vorrat an frei beladbarem THF. Davon können auch Umsetzungen abhängen, an denen Cobalamin selbst nicht beteiligt ist. Der Methylrest geht vom Methylfolat über Cobalamin auf Homocystein. Steht weniger THF zur erneuten Beladung bereit, können Methylen-THF für dTMP und Formyl-THF für Purine knapp werden. Homocystein ist hier der Empfänger. Erst mit der übertragenen Methylgruppe wird daraus Methionin. Frei wird das Folat nach Abgabe seiner C1-Gruppe. Diese Form liefert der Thymidylatsynthase die C1-Einheit für die Methylgruppe. Die Verfügbarkeit von dUMP allein reicht für den Umsatz nicht. B₁₂ ist bei der Methioninsynthase direkt beteiligt. Die Thymidylatsynthase benötigt dagegen die spezifische Methylenform des Folats. Beim Aufbau des Rings von IMP liefert Formyl-THF zweimal je ein Kohlenstoffatom. Der Engpass kann daher vor der Aufteilung in die beiden Purinzweige liegen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Verknüpfte Wege"
+        "Verteilung der C1-Einheiten"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Verknüpfte Wege"
+        "Verteilung der C1-Einheiten"
       ],
-      "questionGoal": "Verknüpfte Wege",
+      "questionGoal": "Die Folgen einer verminderten Rückgewinnung von THF auf drei verschiedene Synthesewege übertragen",
       "structuredExplanation": {
-        "coreIdea": "Verknüpfte Wege",
-        "correctReasoning": "Es liefert die erforderliche C1-Einheit. Formylgruppen werden für den Ringaufbau gebraucht.",
+        "coreIdea": "Die Reaktion der Methioninsynthase erhält den Vorrat an frei beladbarem THF. Davon können auch Umsetzungen abhängen, an denen Cobalamin selbst nicht beteiligt ist.",
+        "correctReasoning": "Der Methylrest geht vom Methylfolat über Cobalamin auf Homocystein. Steht weniger THF zur erneuten Beladung bereit, können Methylen-THF für dTMP und Formyl-THF für Purine knapp werden.",
         "wrongAnswerExplanations": {
-          "A": "Homocystein empfängt den Methylrest und wird zu Methionin.",
-          "B": "Es liefert die erforderliche C1-Einheit.",
-          "C": "Die menschliche Reaktion ist B12-abhängig.",
-          "D": "Formylgruppen werden für den Ringaufbau gebraucht."
-        }
+          "A": "Homocystein ist hier der Empfänger. Erst mit der übertragenen Methylgruppe wird daraus Methionin. Frei wird das Folat nach Abgabe seiner C1-Gruppe.",
+          "B": "Diese Form liefert der Thymidylatsynthase die C1-Einheit für die Methylgruppe. Die Verfügbarkeit von dUMP allein reicht für den Umsatz nicht.",
+          "C": "B₁₂ ist bei der Methioninsynthase direkt beteiligt. Die Thymidylatsynthase benötigt dagegen die spezifische Methylenform des Folats.",
+          "D": "Beim Aufbau des Rings von IMP liefert Formyl-THF zweimal je ein Kohlenstoffatom. Der Engpass kann daher vor der Aufteilung in die beiden Purinzweige liegen."
+        },
+        "references": [
+          {
+            "title": "Biomarkers of Nutrition for Development · Vitamin B-12 Review · Methylfolatfalle und Blutbildung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297555/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          },
+          {
+            "title": "NLM · MeSH · Thymidylate Synthase",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68013940"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «B12-Funktionen» treffen zu?",
+      "stem": "Cobalamin kann in einer aktiven Form einen Methylrest und in einer anderen einen 5′-Desoxyadenosylrest tragen. Beurteile die funktionelle Bedeutung dieser beiden Formen im Menschen.",
       "options": [
         {
-          "text": "Methylcobalamin ist an der Methioninbildung beteiligt.",
+          "text": "Während der Methioninsynthasereaktion geht die Methylgruppe von Methylcobalamin auf Homocystein über.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Methylcobalamin und Adenosylcobalamin erfüllen grundsätzlich dieselbe Umlagerungsfunktion.",
+          "text": "Beim Übergang von der Methylform zur Adenosylform wird das zentrale Metallion durch Eisen ersetzt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Adenosylcobalamin kann Umlagerungsreaktionen unterstützen.",
+          "text": "Adenosylcobalamin unterstützt die Umlagerung des Kohlenstoffgerüsts von Methylmalonyl-CoA zu Succinyl-CoA.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Vitamin B12 ersetzt alle Folatformen in jeder Purinsynthesereaktion direkt.",
+          "text": "Für den Aufbau des Purinrings liefert Methylcobalamin direkt die beiden Formylgruppen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Es überträgt vorübergehend die Methylgruppe. B: Methylcobalamin vermittelt Methyltransfer, Adenosylcobalamin bestimmte Umlagerungen. C: Die Quelle nennt intramolekulare Umlagerungen als zweite Funktionsgruppe. D: Beide Cofaktorsysteme haben unterschiedliche, gekoppelte Rollen. Quelle: Originalunterlagen, PDF-S. 7,9.",
+      "explanation": "Methylcobalamin wirkt bei der Remethylierung von Homocystein. Adenosylcobalamin unterstützt eine intramolekulare Umlagerung im Stoffwechsel von Methylmalonyl-CoA. Die beiden Cobalaminformen erfüllen unterschiedliche chemische Aufgaben. Beide enthalten ein zentrales Cobaltatom. Die Formylgruppen für den Purinring stammen aus Folatderivaten. Cobalamin übernimmt den Methylrest zunächst von Methyl-THF und gibt ihn an den Schwefel von Homocystein weiter. In beiden Formen sitzt Cobalt im Ring. Der am Cobalt gebundene organische Rest unterscheidet die beiden Derivate. Bei dieser Mutasereaktion werden Bindungen innerhalb eines Moleküls umgeordnet. Das Coenzym unterstützt den Umlagerungsmechanismus. Diese beiden C1-Einheiten kommen aus N¹⁰-Formyl-THF. B₁₂ kann ihre Verfügbarkeit über die Regeneration des Folatgerüsts indirekt beeinflussen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "B12-Funktionen"
+        "Zwei aktive Cobalaminformen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "B12-Funktionen"
+        "Zwei aktive Cobalaminformen"
       ],
-      "questionGoal": "B12-Funktionen",
+      "questionGoal": "Aus dem jeweiligen Reaktionstyp auf die Funktion des Cobalaminderivats schliessen",
       "structuredExplanation": {
-        "coreIdea": "B12-Funktionen",
-        "correctReasoning": "Es überträgt vorübergehend die Methylgruppe. Die Quelle nennt intramolekulare Umlagerungen als zweite Funktionsgruppe.",
+        "coreIdea": "Methylcobalamin wirkt bei der Remethylierung von Homocystein. Adenosylcobalamin unterstützt eine intramolekulare Umlagerung im Stoffwechsel von Methylmalonyl-CoA.",
+        "correctReasoning": "Die beiden Cobalaminformen erfüllen unterschiedliche chemische Aufgaben. Beide enthalten ein zentrales Cobaltatom. Die Formylgruppen für den Purinring stammen aus Folatderivaten.",
         "wrongAnswerExplanations": {
-          "A": "Es überträgt vorübergehend die Methylgruppe.",
-          "B": "Methylcobalamin vermittelt Methyltransfer, Adenosylcobalamin bestimmte Umlagerungen.",
-          "C": "Die Quelle nennt intramolekulare Umlagerungen als zweite Funktionsgruppe.",
-          "D": "Beide Cofaktorsysteme haben unterschiedliche, gekoppelte Rollen."
-        }
+          "A": "Cobalamin übernimmt den Methylrest zunächst von Methyl-THF und gibt ihn an den Schwefel von Homocystein weiter.",
+          "B": "In beiden Formen sitzt Cobalt im Ring. Der am Cobalt gebundene organische Rest unterscheidet die beiden Derivate.",
+          "C": "Bei dieser Mutasereaktion werden Bindungen innerhalb eines Moleküls umgeordnet. Das Coenzym unterstützt den Umlagerungsmechanismus.",
+          "D": "Diese beiden C1-Einheiten kommen aus N¹⁰-Formyl-THF. B₁₂ kann ihre Verfügbarkeit über die Regeneration des Folatgerüsts indirekt beeinflussen."
+        },
+        "references": [
+          {
+            "title": "NIH Office of Dietary Supplements · Vitamin B12 · Aufnahme, Funktion und Mangelursachen",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+          },
+          {
+            "title": "Biomarkers of Nutrition for Development · Vitamin B-12 Review · Methylfolatfalle und Blutbildung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297555/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «SAM-Zyklus» treffen zu?",
+      "stem": "Die Abbildung zeigt den Methylgruppenzyklus. X ist ein Zwischenprodukt. Bei Y gelangt ein Methylrest über die Vitamin-B₁₂-abhängige Methioninsynthase in den Kreislauf. Beurteile die dargestellten Schritte.",
       "options": [
         {
-          "text": "SAM gibt bei Methyltransferasen einen Methylrest ab.",
+          "text": "Die Bildung von 5-Methylcytosin aus einem Cytosinrest der DNA ist ein Beispiel für die Übertragung auf R.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Nach der Methylübertragung entsteht unmittelbar freies Methionin statt S-Adenosylhomocystein.",
+          "text": "X steht im abgebildeten Kreislauf für freies Homocystein.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Methioninversorgung und Remethylierung von Homocystein beeinflussen das SAM-System.",
+          "text": "Bei knappem Methioninangebot kommt ein verminderter Umsatz bei Y als Engpass für die SAM-Bildung infrage.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "DNA-Methylierung verändert zwingend die Reihenfolge aller DNA-Basen.",
+          "text": "Die Methylierung eines DNA-Abschnitts verändert die Reihenfolge seiner Nukleotide.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Dabei entsteht S-Adenosylhomocystein. B: Die Methyltransferase-Reaktion erzeugt S-Adenosylhomocystein; dessen weiterer Stoffwechsel ist davon zu trennen. C: Sie stellen die Vorstufe bereit. D: Sie modifiziert Basen chemisch, ohne generell ihre Reihenfolge zu ändern. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "SAM gibt einen Methylrest ab. Das entstandene S-Adenosylhomocystein wird zu Adenosin und Homocystein gespalten. Die erneute Methylierung des Homocysteins schliesst den Kreislauf. X ist S-Adenosylhomocystein. Die Reaktion bei Y liefert Methionin für die nächste SAM-Bildung. Eine übertragene Methylgruppe kann ein Cytosin chemisch verändern, ohne die Reihenfolge der Basen zu ändern. Eine DNA-Methyltransferase kann den Methylrest von SAM auf den fünften Kohlenstoff des Cytosinrings übertragen. Aus X wird im nächsten Schritt noch Adenosin frei. X muss daher den Adenosylrest tragen und entspricht S-Adenosylhomocystein. Der Rückweg regeneriert Methionin, das zusammen mit ATP zur SAM-Bildung dient. Fehlt ein ausreichender Ausgleich, kann diese Vorstufe knapp werden. Der Methylrest wird an die vorhandene Base angefügt. Der Vorgang ändert ihre chemische Modifikation, ohne die Basenfolge auszutauschen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "SAM-Zyklus"
+        "Methylgruppenzyklus"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "SAM-Zyklus"
+        "Methylgruppenzyklus"
       ],
-      "questionGoal": "SAM-Zyklus",
+      "questionGoal": "Die Zwischenstufe nach der SAM-Reaktion, den Rückweg zu Methionin und die DNA-Modifikation einordnen",
       "structuredExplanation": {
-        "coreIdea": "SAM-Zyklus",
-        "correctReasoning": "Dabei entsteht S-Adenosylhomocystein. Sie stellen die Vorstufe bereit.",
+        "coreIdea": "SAM gibt einen Methylrest ab. Das entstandene S-Adenosylhomocystein wird zu Adenosin und Homocystein gespalten. Die erneute Methylierung des Homocysteins schliesst den Kreislauf.",
+        "correctReasoning": "X ist S-Adenosylhomocystein. Die Reaktion bei Y liefert Methionin für die nächste SAM-Bildung. Eine übertragene Methylgruppe kann ein Cytosin chemisch verändern, ohne die Reihenfolge der Basen zu ändern.",
         "wrongAnswerExplanations": {
-          "A": "Dabei entsteht S-Adenosylhomocystein.",
-          "B": "Die Methyltransferase-Reaktion erzeugt S-Adenosylhomocystein; dessen weiterer Stoffwechsel ist davon zu trennen.",
-          "C": "Sie stellen die Vorstufe bereit.",
-          "D": "Sie modifiziert Basen chemisch, ohne generell ihre Reihenfolge zu ändern."
+          "A": "Eine DNA-Methyltransferase kann den Methylrest von SAM auf den fünften Kohlenstoff des Cytosinrings übertragen.",
+          "B": "Aus X wird im nächsten Schritt noch Adenosin frei. X muss daher den Adenosylrest tragen und entspricht S-Adenosylhomocystein.",
+          "C": "Der Rückweg regeneriert Methionin, das zusammen mit ATP zur SAM-Bildung dient. Fehlt ein ausreichender Ausgleich, kann diese Vorstufe knapp werden.",
+          "D": "Der Methylrest wird an die vorhandene Base angefügt. Der Vorgang ändert ihre chemische Modifikation, ohne die Basenfolge auszutauschen."
+        },
+        "references": [
+          {
+            "title": "Paro et al. · Introduction to Epigenetics · Abb. 9.5, Methylgruppentransfer durch SAM",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK585707/figure/ch9.Fig5/"
+          },
+          {
+            "title": "Basic Neurochemistry · Sulfur Amino Acid Metabolism · Remethylierung und Methylgruppenzyklus",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK28195/"
+          },
+          {
+            "title": "How is epigenetic information maintained through DNA replication? · Erhaltung der DNA-Methylierung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852060/"
+          },
+          {
+            "title": "Mechanism and Inhibition of Human Methionine Adenosyltransferase 2A · Substrate und Produkte",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315116/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Von Methionin geht es unter ATP-Verbrauch zu SAM. Bei der Umwandlung in X geht eine Methylgruppe auf R über. Aus X entstehen Adenosin und Homocystein. Bei Y erfolgt der Rückweg zu Methionin."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb30_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Aufnahme und Transport» treffen zu?",
+      "stem": "Auf dem Weg von der Nahrung zu einer Körperzelle werden Folate und Vitamin B₁₂ unterschiedlich verarbeitet. Beurteile die Zuordnung der einzelnen Moleküle und Aufnahmeorte.",
       "options": [
         {
-          "text": "Intrinsic Factor ist der wichtigste Bluttransportträger für B12 zu allen Geweben.",
+          "text": "Nach dem Übertritt ins Blut vermittelt der Intrinsic Factor die Abgabe von Vitamin B₁₂ an die Körperzellen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Natürliche polyglutamierte Nahrungsfolate werden vor der Aufnahme dekonjugiert.",
+          "text": "Bei polyglutamierten Nahrungsfolaten werden vor der Aufnahme in Enterozyten zusätzliche Glutamatreste entfernt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Das distale Ileum ist für den IF-abhängigen B12-Aufnahmeweg wichtig.",
+          "text": "Der Komplex von Vitamin B₁₂ mit Intrinsic Factor wird im terminalen Ileum rezeptorvermittelt aufgenommen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Darmflora garantiert bei jedem Menschen eine ausreichende nutzbare B12-Versorgung.",
+          "text": "Im Dickdarm gebildetes Cobalamin erreicht mit der regulären Darmpassage anschliessend die Hauptresorptionsstelle.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Dafür dient insbesondere Transcobalamin; IF unterstützt den intestinalen Weg. B: Die Quelle unterscheidet diesen Schritt von der anschliessenden Reduktion. C: Dort wird der Komplex rezeptorvermittelt aufgenommen. D: Bakterielle Synthese allein garantiert keine ausreichende Resorption. Quelle: Originalunterlagen, PDF-S. 5,10.",
+      "explanation": "Für die Aufnahme natürlicher Folate ist die Länge ihrer Glutamatkette wichtig. Beim Cobalamin wechseln die beteiligten Bindungsproteine zwischen Darmlumen und Blut. Der Intrinsic Factor unterstützt die Aufnahme von B₁₂ im terminalen Ileum. Transcobalamin vermittelt den Weitertransport zu Zellen. Eine mögliche bakterielle Bildung im Dickdarm gewährleistet die Versorgung nicht. Der Intrinsic Factor ist am Aufnahmevorgang im Darm beteiligt. Für den weiteren Weg zu den Körperzellen spielt Transcobalamin eine wesentliche Rolle. Die Dekonjugation verkürzt die Kette bis zum Monoglutamat. Diese Form kann durch die intestinalen Folattransporter aufgenommen werden. Dieser Abschnitt des Dünndarms besitzt die für den Komplex zuständigen Aufnahmemechanismen. Der Bildungsort des Intrinsic Factor liegt weiter oben im Magen. Der Dickdarm liegt in der normalen Passage hinter dem Ileum. Die mikrobielle Bildung im Dickdarm ist daher keine verlässliche Quelle für den beschriebenen Aufnahmeweg.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Aufnahme und Transport"
+        "Darmaufnahme und Transport im Blut"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Aufnahme und Transport"
+        "Darmaufnahme und Transport im Blut"
       ],
-      "questionGoal": "Aufnahme und Transport",
+      "questionGoal": "Die Aufgaben von Intrinsic Factor, Enterozyten und Transcobalamin zeitlich und räumlich ordnen",
       "structuredExplanation": {
-        "coreIdea": "Aufnahme und Transport",
-        "correctReasoning": "Die Quelle unterscheidet diesen Schritt von der anschliessenden Reduktion. Dort wird der Komplex rezeptorvermittelt aufgenommen.",
+        "coreIdea": "Für die Aufnahme natürlicher Folate ist die Länge ihrer Glutamatkette wichtig. Beim Cobalamin wechseln die beteiligten Bindungsproteine zwischen Darmlumen und Blut.",
+        "correctReasoning": "Der Intrinsic Factor unterstützt die Aufnahme von B₁₂ im terminalen Ileum. Transcobalamin vermittelt den Weitertransport zu Zellen. Eine mögliche bakterielle Bildung im Dickdarm gewährleistet die Versorgung nicht.",
         "wrongAnswerExplanations": {
-          "A": "Dafür dient insbesondere Transcobalamin; IF unterstützt den intestinalen Weg.",
-          "B": "Die Quelle unterscheidet diesen Schritt von der anschliessenden Reduktion.",
-          "C": "Dort wird der Komplex rezeptorvermittelt aufgenommen.",
-          "D": "Bakterielle Synthese allein garantiert keine ausreichende Resorption."
-        }
+          "A": "Der Intrinsic Factor ist am Aufnahmevorgang im Darm beteiligt. Für den weiteren Weg zu den Körperzellen spielt Transcobalamin eine wesentliche Rolle.",
+          "B": "Die Dekonjugation verkürzt die Kette bis zum Monoglutamat. Diese Form kann durch die intestinalen Folattransporter aufgenommen werden.",
+          "C": "Dieser Abschnitt des Dünndarms besitzt die für den Komplex zuständigen Aufnahmemechanismen. Der Bildungsort des Intrinsic Factor liegt weiter oben im Magen.",
+          "D": "Der Dickdarm liegt in der normalen Passage hinter dem Ileum. Die mikrobielle Bildung im Dickdarm ist daher keine verlässliche Quelle für den beschriebenen Aufnahmeweg."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Physiology, Gastric Intrinsic Factor · Resorption und Weitertransport",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK546655/?report=reader"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          },
+          {
+            "title": "Drug-Induced Vitamin B12 Deficiency · Beitrag der Darmmikrobiota zur Versorgung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13805543/"
+          }
+        ]
       }
     },
     {
@@ -1197,61 +1420,75 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Mangelmechanismen» treffen zu?",
+      "stem": "Bei einer Person mit eingeschränkter Nährstoffaufnahme wird eine megaloblastäre Blutbildung beschrieben. Einzelne Vitaminwerte liegen noch nicht vor. Beurteile, wie Folat und Vitamin B₁₂ den Befund erklären könnten.",
       "options": [
         {
-          "text": "Eine megaloblastische Anämie beweist allein, welches der beiden Vitamine fehlt.",
+          "text": "Die megaloblastäre Veränderung unterscheidet in diesem Fall einen Folatmangel eindeutig von einem Vitamin-B₁₂-Mangel.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Vitamin-B12-Mangel ist ausschliesslich durch erbliche Defekte möglich.",
+          "text": "Bei normaler Menge an Vitamin B₁₂ in der Nahrung lässt sich ein durch Malabsorption bedingter Mangel ausschliessen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Gestörte DNA-Bausteinversorgung kann die Blutbildung beeinträchtigen.",
+          "text": "Ein Mangel an DNA-Bausteinen behindert die Teilung der Vorläufer roter Blutkörperchen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein B12-Mangel kann den Folatstoffwechsel funktionell mitbeeinträchtigen.",
+          "text": "Bei verminderter B₁₂-abhängiger Remethylierung wird weniger frei verfügbares THF zurückgewonnen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Mehrere Ursachen können ein ähnliches Blutbild erzeugen. B: Auch erworbene Resorptionsstörungen oder unzureichende Zufuhr sind möglich. C: Dies erklärt die Verbindung zu megaloblastären Veränderungen. D: Die Methioninsynthasereaktion verbindet beide Systeme. Quelle: Originalunterlagen, PDF-S. 3–9.",
+      "explanation": "Ein Engpass bei der DNA-Synthese kann die Kernreifung rasch proliferierender Blutvorläufer stören. Mehrere Störungen des Vitaminhaushalts können zu diesem gemeinsamen Befund führen. Sowohl ein Folatmangel als auch ein funktioneller Folatengpass bei B₁₂-Mangel können die Nukleotidversorgung beeinträchtigen. Erworbene Aufnahmestörungen sind möglich. Der Befund legt die Ursache noch nicht fest. Beide Mangelzustände können die DNA-Synthese in Blutvorläufern stören. Ein gemeinsamer Endbefund trennt ihre Ursachen nicht sicher. Auch bei ausreichendem Angebot kann zu wenig Vitamin aufgenommen werden, etwa bei fehlendem Intrinsic Factor oder nach Verlust von Schleimhaut im terminalen Ileum. Diese Zellen müssen ihre DNA vor jeder Teilung verdoppeln. Unzureichende Nukleotidbildung kann die Kernreifung gegenüber der zytoplasmatischen Reifung verzögern. Bleibt Folat vermehrt als N⁵-Methyl-THF gebunden, steht weniger THF für andere C1-abhängige Reaktionen zur Verfügung. So kann Vitamin-B₁₂-Mangel indirekt die Nukleotidbildung betreffen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Mangelmechanismen"
+        "Megaloblastäre Blutbildung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mangelmechanismen"
+        "Megaloblastäre Blutbildung"
       ],
-      "questionGoal": "Mangelmechanismen",
+      "questionGoal": "Aus einem gemeinsamen Befund die Grenzen der Ursachenzuordnung ableiten",
       "structuredExplanation": {
-        "coreIdea": "Mangelmechanismen",
-        "correctReasoning": "Dies erklärt die Verbindung zu megaloblastären Veränderungen. Die Methioninsynthasereaktion verbindet beide Systeme.",
+        "coreIdea": "Ein Engpass bei der DNA-Synthese kann die Kernreifung rasch proliferierender Blutvorläufer stören. Mehrere Störungen des Vitaminhaushalts können zu diesem gemeinsamen Befund führen.",
+        "correctReasoning": "Sowohl ein Folatmangel als auch ein funktioneller Folatengpass bei B₁₂-Mangel können die Nukleotidversorgung beeinträchtigen. Erworbene Aufnahmestörungen sind möglich. Der Befund legt die Ursache noch nicht fest.",
         "wrongAnswerExplanations": {
-          "A": "Mehrere Ursachen können ein ähnliches Blutbild erzeugen.",
-          "B": "Auch erworbene Resorptionsstörungen oder unzureichende Zufuhr sind möglich.",
-          "C": "Dies erklärt die Verbindung zu megaloblastären Veränderungen.",
-          "D": "Die Methioninsynthasereaktion verbindet beide Systeme."
-        }
+          "A": "Beide Mangelzustände können die DNA-Synthese in Blutvorläufern stören. Ein gemeinsamer Endbefund trennt ihre Ursachen nicht sicher.",
+          "B": "Auch bei ausreichendem Angebot kann zu wenig Vitamin aufgenommen werden, etwa bei fehlendem Intrinsic Factor oder nach Verlust von Schleimhaut im terminalen Ileum.",
+          "C": "Diese Zellen müssen ihre DNA vor jeder Teilung verdoppeln. Unzureichende Nukleotidbildung kann die Kernreifung gegenüber der zytoplasmatischen Reifung verzögern.",
+          "D": "Bleibt Folat vermehrt als N⁵-Methyl-THF gebunden, steht weniger THF für andere C1-abhängige Reaktionen zur Verfügung. So kann Vitamin-B₁₂-Mangel indirekt die Nukleotidbildung betreffen."
+        },
+        "references": [
+          {
+            "title": "Biomarkers of Nutrition for Development · Vitamin B-12 Review · Methylfolatfalle und Blutbildung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6297555/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Folate · Formen, Aufnahme und Funktion",
+            "url": "https://ods.od.nih.gov/factsheets/Folate-HealthProfessional/"
+          },
+          {
+            "title": "NIH Office of Dietary Supplements · Vitamin B12 · Aufnahme, Funktion und Mangelursachen",
+            "url": "https://ods.od.nih.gov/factsheets/VitaminB12-HealthProfessional/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb30_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1260,54 +1497,72 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB30",
-      "stem": "Welche Aussagen zum Thema «Reaktionstypen» treffen zu?",
+      "stem": "Eine Zelle synthetisiert Purine und überträgt zugleich Methylgruppen auf DNA. An beiden Vorgängen sind Verbindungen mit einzelnen übertragbaren Kohlenstoffatomen beteiligt. Beurteile die Rollen der Reaktionspartner.",
       "options": [
         {
-          "text": "Alle Folat-C1-Derivate können in jeder Reaktion ohne Umwandlung beliebig ausgetauscht werden.",
+          "text": "N⁵-Methyl-THF kann an den beiden Formylübertragungen der Purinsynthese direkt anstelle von N¹⁰-Formyl-THF teilnehmen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "SAM ist ein aktivierter Donor, nicht selbst die gesamte Methyltransferase.",
+          "text": "Bei der DNA-Methylierung dient SAM als Donor und eine Methyltransferase als Katalysator.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "SAM überträgt in der DNA-Methylierung statt eines Methylrests grundsätzlich eine Phosphatgruppe.",
+          "text": "Die DNA-Methyltransferase löst beim Methyltransfer die Bindung zwischen Cytosin und Desoxyribose.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine C1-Übertragung unterscheidet sich von einer Phosphatübertragung.",
+          "text": "Bei der Aktivierung von Methionin geht der Adenosylrest aus ATP in das SAM-Molekül ein.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die jeweils erforderliche C1-Form und Oxidationsstufe sind spezifisch. B: Das Protein-Enzym katalysiert die Übertragung. C: SAM ist hier ein Methylgruppendonor. D: Gruppe und Cofaktoren sind verschieden. Quelle: Originalunterlagen, PDF-S. 2–10.",
+      "explanation": "Die chemische Form einer C1-Einheit bestimmt ihre unmittelbare Verwendbarkeit. Der Gruppendonor und das katalysierende Enzym haben verschiedene Funktionen. Formyl-THF liefert C-Atome für den Purinring. SAM dient bei der DNA-Methylierung als Donor. Der Einbau eines Adenosylrests aus ATP bei der SAM-Bildung ist ein separater Schritt. Die beteiligten Enzyme nutzen eine Formylgruppe. Eine Methylgruppe besitzt eine andere Oxidationsstufe und ist ohne vorherige Umwandlung kein direkter Ersatz. Der Methylrest stammt aus SAM. Das Enzym ermöglicht seine Übertragung auf eine passende Position der DNA. Die Modifikation erfolgt am Ring des Cytosins. Seine Bindung an die Desoxyribose bleibt im Produkt erhalten. Der Adenosylrest aus ATP bindet an den Schwefel des Methionins. Die Phosphatgruppen des ATP werden dabei als Phosphat und Pyrophosphat frei.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB30",
-        "Reaktionstypen"
+        "Donor und übertragene Gruppe"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reaktionstypen"
+        "Donor und übertragene Gruppe"
       ],
-      "questionGoal": "Reaktionstypen",
+      "questionGoal": "Bei zwei C1-Reaktionen jeweils den Donor und das katalysierende Enzym unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Reaktionstypen",
-        "correctReasoning": "Das Protein-Enzym katalysiert die Übertragung. Gruppe und Cofaktoren sind verschieden.",
+        "coreIdea": "Die chemische Form einer C1-Einheit bestimmt ihre unmittelbare Verwendbarkeit. Der Gruppendonor und das katalysierende Enzym haben verschiedene Funktionen.",
+        "correctReasoning": "Formyl-THF liefert C-Atome für den Purinring. SAM dient bei der DNA-Methylierung als Donor. Der Einbau eines Adenosylrests aus ATP bei der SAM-Bildung ist ein separater Schritt.",
         "wrongAnswerExplanations": {
-          "A": "Die jeweils erforderliche C1-Form und Oxidationsstufe sind spezifisch.",
-          "B": "Das Protein-Enzym katalysiert die Übertragung.",
-          "C": "SAM ist hier ein Methylgruppendonor.",
-          "D": "Gruppe und Cofaktoren sind verschieden."
-        }
+          "A": "Die beteiligten Enzyme nutzen eine Formylgruppe. Eine Methylgruppe besitzt eine andere Oxidationsstufe und ist ohne vorherige Umwandlung kein direkter Ersatz.",
+          "B": "Der Methylrest stammt aus SAM. Das Enzym ermöglicht seine Übertragung auf eine passende Position der DNA.",
+          "C": "Die Modifikation erfolgt am Ring des Cytosins. Seine Bindung an die Desoxyribose bleibt im Produkt erhalten.",
+          "D": "Der Adenosylrest aus ATP bindet an den Schwefel des Methionins. Die Phosphatgruppen des ATP werden dabei als Phosphat und Pyrophosphat frei."
+        },
+        "references": [
+          {
+            "title": "Paro et al. · Introduction to Epigenetics · Abb. 9.5, Methylgruppentransfer durch SAM",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK585707/figure/ch9.Fig5/"
+          },
+          {
+            "title": "Folate metabolism · Folatgebundene C1-Gruppen bei Purin- und Thymidylatsynthese",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8179844/"
+          },
+          {
+            "title": "Mechanism and Inhibition of Human Methionine Adenosyltransferase 2A · Substrate und Produkte",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8315116/"
+          },
+          {
+            "title": "How is epigenetic information maintained through DNA replication? · Erhaltung der DNA-Methylierung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852060/"
+          }
+        ]
       }
     }
   ]

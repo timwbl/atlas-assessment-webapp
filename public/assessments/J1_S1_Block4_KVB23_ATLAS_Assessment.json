@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB23_Genexpression 2025_Fotiadis. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Lac-Induktor präzisiert als Allolactose. Histon- und DNA-Modifikation getrennt. Kein universelles starres 30-nm-Fasermodell geprüft; RNAi kann Abbau oder Translationshemmung bewirken und ist nicht mit genomischem Knock-out identisch. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB23 · Regulation der Genexpression. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -36,125 +36,141 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Ein Induktor vermindert die DNA-Bindung eines Repressors. Was kann folgen?",
+      "stem": "An einem bakteriellen Promotor bindet die RNA-Polymerase ohne Aktivator nur schwach. Ein Induktor löst den gebundenen Repressor vom Operator. Der Aktivator bleibt inaktiv. Was ist am ehesten zu erwarten?",
       "options": [
         {
-          "text": "Die Transkription muss trotz Repressorablösung vollständig blockiert bleiben.",
+          "text": "Die Transkription erreicht dasselbe Niveau wie bei zusätzlicher Aktivatorbindung.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Induktor muss dabei den Operator dauerhaft mutieren.",
+          "text": "Die Transkription bleibt unterdrückt, weil der freie Operator nun die Polymerase blockiert.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Bindung verstärkt zwingend die Repressor-Operator-Affinität.",
+          "text": "Der Induktor übernimmt als Startfaktor die Bindung der Polymerase an den Promotor.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die zuvor unterdrückte Transkription wird ermöglicht.",
+          "text": "Die Transkription setzt nach der Enthemmung auf niedrigem Niveau ein.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Der Induktor muss den Repressor vor jedem Transkriptionsstart zwingend proteolytisch abbauen.",
+          "text": "Die RNA-Polymerase beginnt jetzt ihre Abschrift am Bindungsort des Aktivators.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Repressorablösung kann die Blockade aufheben. B: Allosterische Regulation benötigt keine Sequenzänderung. C: Im Stamm wird diese Bindung vermindert. D: Die Hemmung der Startregion fällt weg. E: Im klassischen Modell genügt die allosterische Änderung seiner DNA-Bindung. Quelle: Originalunterlagen, PDF-S. 3–6.",
+      "explanation": "Der Wegfall einer Hemmung und die zusätzliche Förderung des Transkriptionsstarts sind verschiedene regulatorische Ereignisse. Die Ablösung des Repressors gibt den Zugang frei. Ohne den zusätzlichen Aktivator ist wegen der schwachen Bindung zunächst eine geringe Startfrequenz plausibel.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Derepression"
+        "Derepression und Grundaktivität"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Derepression"
+        "Derepression und Grundaktivität"
       ],
-      "questionGoal": "Derepression",
+      "questionGoal": "Die unmittelbare Folge einer gelockerten Repressorbindung ohne zusätzliche Aktivierung vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Derepression",
-        "correctReasoning": "Die Hemmung der Startregion fällt weg.",
+        "coreIdea": "Der Wegfall einer Hemmung und die zusätzliche Förderung des Transkriptionsstarts sind verschiedene regulatorische Ereignisse.",
+        "correctReasoning": "Die Ablösung des Repressors gibt den Zugang frei. Ohne den zusätzlichen Aktivator ist wegen der schwachen Bindung zunächst eine geringe Startfrequenz plausibel.",
         "wrongAnswerExplanations": {
-          "A": "Repressorablösung kann die Blockade aufheben.",
-          "B": "Allosterische Regulation benötigt keine Sequenzänderung.",
-          "C": "Im Stamm wird diese Bindung vermindert.",
-          "E": "Im klassischen Modell genügt die allosterische Änderung seiner DNA-Bindung."
-        }
+          "A": "Die Hemmung entfällt, doch die stabilisierende Wirkung des Aktivators fehlt weiterhin. Die schwache Eigenbindung der Polymerase bleibt relevant.",
+          "B": "Die Blockade ging vom gebundenen Repressor aus. Der unbesetzte DNA-Abschnitt allein übernimmt dessen hemmende Funktion nicht.",
+          "C": "Der Induktor wirkt im beschriebenen Modell auf den Repressor. Die Polymerase kann bei freiem Zugang auch ohne diesen Kontakt schwach binden.",
+          "E": "Die Aktivatorstelle beeinflusst die Wahrscheinlichkeit eines Starts. Die Lage des Transkriptionsstarts folgt aus der Promotorarchitektur."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Genetics, Inducible Operon · lac-Operon und Allosterie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK564361/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Mehrere bakterielle Gene werden von einem gemeinsamen Promotor in eine mRNA transkribiert. Was ist beschrieben?",
+      "stem": "Drei benachbarte bakterielle Gene werden von einem gemeinsamen Promotor aus in eine mRNA abgeschrieben. Für jedes der drei Proteine gibt es einen eigenen Translationsstart. Welche Beschreibung passt?",
       "options": [
         {
-          "text": "Ein Regulon, das definitionsgemäss nur ein gemeinsames Transkript besitzt.",
+          "text": "Ein gemeinsamer Regulator steuert drei getrennte Transkriptionseinheiten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein einzelnes eukaryotisches Monocistron als einzige Möglichkeit.",
+          "text": "Ein einziges Cistron ergibt eine Vorläuferkette, aus der drei Proteine gespalten werden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Operator ohne zugehörige Gene und Promotor.",
+          "text": "Ein Operator stellt drei unterschiedliche mRNA-Vorlagen bereit.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Operon mit polycistronischem Transkript.",
+          "text": "Ein Operon liefert ein polycistronisches Transkript.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Ein Polysom als DNA-Transkriptionseinheit.",
+          "text": "Ein Polysom bezeichnet die Anordnung der drei Gene auf der DNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein Regulon kann mehrere getrennte Operons umfassen. B: Mehrere gemeinsam transkribierte bakterielle Gene bilden ein Operon. C: Der Operator ist ein regulatorischer DNA-Abschnitt. D: Die Gene können gemeinsam reguliert werden. E: Ein Polysom bezeichnet mehrere Ribosomen auf mRNA. Quelle: Originalunterlagen, PDF-S. 6–8.",
+      "explanation": "In einem Operon können verschiedene Gene gemeinsam transkribiert und ihre codierenden Bereiche getrennt übersetzt werden. Die Gene bilden eine Transkriptionseinheit. Weil auf der gemeinsamen mRNA drei getrennt übersetzbare Bereiche liegen, ist das Transkript polycistronisch.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Operon"
+        "Operon und polycistronische mRNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Operon"
+        "Operon und polycistronische mRNA"
       ],
-      "questionGoal": "Operon",
+      "questionGoal": "Gemeinsame Abschrift und getrennte Proteinbildung einer Organisationsform zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Operon",
-        "correctReasoning": "Die Gene können gemeinsam reguliert werden.",
+        "coreIdea": "In einem Operon können verschiedene Gene gemeinsam transkribiert und ihre codierenden Bereiche getrennt übersetzt werden.",
+        "correctReasoning": "Die Gene bilden eine Transkriptionseinheit. Weil auf der gemeinsamen mRNA drei getrennt übersetzbare Bereiche liegen, ist das Transkript polycistronisch.",
         "wrongAnswerExplanations": {
-          "A": "Ein Regulon kann mehrere getrennte Operons umfassen.",
-          "B": "Mehrere gemeinsam transkribierte bakterielle Gene bilden ein Operon.",
-          "C": "Der Operator ist ein regulatorischer DNA-Abschnitt.",
-          "E": "Ein Polysom bezeichnet mehrere Ribosomen auf mRNA."
-        }
+          "A": "Eine gemeinsame Regulation kann auch getrennte Gene betreffen. Hier gibt es ausdrücklich nur eine gemeinsame Abschrift.",
+          "B": "Die drei eigenen Translationsstarts sprechen für eine getrennte Synthese der Ketten auf derselben Vorlage.",
+          "C": "Der Operator ist ein regulatorischer DNA-Abschnitt. Die Angabe beschreibt eine einzige mRNA mit mehreren codierenden Bereichen.",
+          "E": "Ein Polysom besteht aus mehreren Ribosomen auf einer mRNA. Daraus folgt keine bestimmte Zahl von Genen auf der DNA."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Genetics, Inducible Operon · lac-Operon und Allosterie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK564361/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -168,125 +184,137 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Welche Veränderung ermöglicht im klassischen lac-Modell die Derepression bei verfügbarem Induktor?",
+      "stem": "Im klassischen lac-Modell bleibt die Menge des Lac-Repressors gleich. Bei Anwesenheit von Allolactose sind dennoch weniger Operatoren mit Repressor besetzt. Was erklärt den Unterschied?",
       "options": [
         {
-          "text": "Der Induktor besetzt den Operator direkt und verdrängt den Repressor allein durch konkurrierende DNA-Bindung.",
+          "text": "Allolactose konkurriert am Operator direkt mit dem Repressor um dieselbe DNA-Bindestelle.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Induktor bindet an den Repressor und erhöht dessen Operatoraffinität.",
+          "text": "Die Bindung von Allolactose erhöht die Affinität des Repressors zum Operator.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Allosterische Änderung des Lac-Repressors vermindert seine Operatorbindung.",
+          "text": "Allolactose ändert die räumliche Form des Repressors und senkt seine Affinität zum Operator.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "CAP-cAMP entfernt den Repressor durch direkte proteolytische Spaltung.",
+          "text": "Die Repressormenge nimmt durch einen beschleunigten Abbau des Proteins ab.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Der Induktor aktiviert ausschliesslich die katalytische RNA-Polymerase, ohne die Repressorbindung zu verändern.",
+          "text": "Der Repressor wechselt beim Kontakt mit Allolactose vom Operator auf die lacZYA-mRNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Induktor bindet im klassischen Modell an den Repressor. B: Derepression benötigt eine verminderte Repressorbindung. C: Allolactose kann die Repression aufheben. D: Positive CAP-Regulation ist von allosterischer Derepression zu unterscheiden. E: Der gefragte Derepressionsschritt betrifft die Repressor-Operator-Bindung. Quelle: Originalunterlagen, PDF-S. 7–8.",
+      "explanation": "Die Bindung eines kleinen Moleküls an ein regulatorisches Protein kann dessen Affinität zur DNA durch eine Konformationsänderung beeinflussen. Durch die Bindung des Induktors verändert sich die räumliche Anordnung im Protein. So kann der Repressor seltener am Operator sitzen, obwohl gleich viel Protein vorhanden ist.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "lac-Repressor"
+        "Allosterie des Lac-Repressors"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "lac-Repressor"
+        "Allosterie des Lac-Repressors"
       ],
-      "questionGoal": "lac-Repressor",
+      "questionGoal": "Die Bindung des Induktors aus unveränderter Repressormenge und veränderter Operatorbesetzung erklären",
       "structuredExplanation": {
-        "coreIdea": "lac-Repressor",
-        "correctReasoning": "Allolactose kann die Repression aufheben.",
+        "coreIdea": "Die Bindung eines kleinen Moleküls an ein regulatorisches Protein kann dessen Affinität zur DNA durch eine Konformationsänderung beeinflussen.",
+        "correctReasoning": "Durch die Bindung des Induktors verändert sich die räumliche Anordnung im Protein. So kann der Repressor seltener am Operator sitzen, obwohl gleich viel Protein vorhanden ist.",
         "wrongAnswerExplanations": {
-          "A": "Der Induktor bindet im klassischen Modell an den Repressor.",
-          "B": "Derepression benötigt eine verminderte Repressorbindung.",
-          "D": "Positive CAP-Regulation ist von allosterischer Derepression zu unterscheiden.",
-          "E": "Der gefragte Derepressionsschritt betrifft die Repressor-Operator-Bindung."
-        }
+          "A": "Der Induktor bindet an das Repressorprotein. Der Rückgang der Operatorbesetzung erfordert deshalb keine direkte Konkurrenz zweier Moleküle an der DNA.",
+          "B": "Eine stärkere Bindung würde bei gleicher Repressormenge eine höhere Besetzung erwarten lassen. Beobachtet wird das Gegenteil.",
+          "D": "Eine verminderte Proteinmenge ist durch die Angabe ausgeschlossen. Die Aktivität eines vorhandenen Proteins kann sich dennoch verändern.",
+          "E": "Die regulatorische Änderung betrifft die Affinität des Repressors zur Operator-DNA. Ein Wechsel auf ein anderes Bindeziel in der mRNA gehört nicht zu diesem Modell."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Genetics, Inducible Operon · lac-Operon und Allosterie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK564361/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Was beschreibt positive Transkriptionsregulation unmittelbar?",
+      "stem": "Zwei Zustände desselben bakteriellen Promotors zeigen gleich geringe Repressorbesetzung und identische mRNA-Abbauraten. In einem Zustand beginnen mehr RNA-Ketten pro Minute. Welcher Befund würde eine zusätzliche positive Kontrolle des Starts direkt stützen?",
       "options": [
         {
-          "text": "Ein Repressor blockiert die RNA-Polymerase.",
+          "text": "Die Ribosomen übersetzen jede vorhandene mRNA häufiger.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Induktor vermindert die Bindung eines repressiven Proteins.",
+          "text": "Ein Induktor setzt die Besetzung des Operators durch den Repressor herab.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine miRNA hemmt die Translation einer vorhandenen mRNA.",
+          "text": "Ein RNA-bindendes Protein schützt Transkripte vor dem Abbau.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Proteasom baut ein fertiges Genprodukt ab.",
+          "text": "Die Halbwertszeit der bereits gebildeten Polypeptide nimmt zu.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Aktivator erleichtert einen produktiven Transkriptionsstart.",
+          "text": "Ein zusätzliches Protein erleichtert der Polymerase den Start.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist negative Regulation. B: Dies ist Derepression einer negativen Kontrolle. C: Dies ist posttranskriptionale Regulation. D: Dies reguliert Proteinmenge nach der Translation. E: Er unterstützt die Startmaschinerie. Quelle: Originalunterlagen, PDF-S. 3–6.",
+      "explanation": "Ein Aktivator fördert die produktive Initiation. Die Menge vorhandener RNA kann zusätzlich durch ihre Lebensdauer beeinflusst werden. Der gebundene Aktivator kann die Anlagerung oder die Arbeit der Polymerase am Promotor begünstigen. Das erklärt mehr neue Ketten bei unveränderter Repression.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Positive Regulation"
+        "Positive Transkriptionskontrolle"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Positive Regulation"
+        "Positive Transkriptionskontrolle"
       ],
-      "questionGoal": "Positive Regulation",
+      "questionGoal": "Bei unveränderter Repressorbindung die Erhöhung der Startfrequenz von einer verlängerten RNA-Lebensdauer unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Positive Regulation",
-        "correctReasoning": "Er unterstützt die Startmaschinerie.",
+        "coreIdea": "Ein Aktivator fördert die produktive Initiation. Die Menge vorhandener RNA kann zusätzlich durch ihre Lebensdauer beeinflusst werden.",
+        "correctReasoning": "Der gebundene Aktivator kann die Anlagerung oder die Arbeit der Polymerase am Promotor begünstigen. Das erklärt mehr neue Ketten bei unveränderter Repression.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist negative Regulation.",
-          "B": "Dies ist Derepression einer negativen Kontrolle.",
-          "C": "Dies ist posttranskriptionale Regulation.",
-          "D": "Dies reguliert Proteinmenge nach der Translation."
-        }
+          "A": "Häufigere Translation liefert mehr Protein aus einer Vorlage, erklärt aber keine zusätzliche Bindung der Transkriptionsmaschinerie.",
+          "B": "Damit würde eine negative Kontrolle gelockert. Die verglichenen Zustände zeigen aber die gleiche Repressorbesetzung.",
+          "C": "Eine längere Lebensdauer könnte den RNA-Bestand erhöhen. Die Abbauraten sind jedoch gleich und die Neubildung wurde getrennt erfasst.",
+          "D": "Damit könnte eine höhere Proteinmenge erhalten bleiben. Eine Zunahme der Transkriptionsstarts folgt daraus nicht unmittelbar."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Genetics, Inducible Operon · lac-Operon und Allosterie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK564361/"
+          }
+        ]
       }
     },
     {
@@ -300,35 +328,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Warum kann Acetylierung von Histonlysin die Zugänglichkeit der DNA erhöhen?",
+      "stem": "In der Umgebung eines Promotors werden Lysinreste an Histonen acetyliert. Der DNA-Abschnitt wird für Transkriptionsfaktoren besser zugänglich. Welche Änderung trägt dazu bei?",
       "options": [
         {
-          "text": "Sie neutralisiert positive Lysinseitenketten und verändert Chromatinkontakte.",
+          "text": "Die Lysinreste verlieren positive Ladung und ziehen die DNA dadurch schwächer an.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Sie erhöht die positive Ladung der Lysinreste.",
+          "text": "Die betroffenen Lysinreste erhalten eine negative Ladung und stossen dadurch die DNA ab.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie verändert zwingend die DNA-Basenfolge des Promotors.",
+          "text": "Die Phosphate im DNA-Rückgrat verlieren ihre negative Ladung durch die Acetylierung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Histonacetylierung ist chemisch identisch mit der Methylierung aller benachbarten CpG-Basen.",
+          "text": "Die Anziehung zwischen positiv geladenen Histonen und der DNA wird durch neue positive Ladungen stärker.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie muss in jedem genomischen Kontext alle Gene gleich stark aktivieren.",
+          "text": "Die Acetylgruppen ersetzen Methylgruppen an Cytosinen der Promotorregion.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies kann eine offenere Struktur begünstigen. B: Acetylierung neutralisiert deren positive Ladung. C: Histonmodifikation ändert nicht notwendig die Sequenz. D: Proteinacetylierung und DNA-Methylierung sind verschiedene Modifikationen. E: Wirkungen hängen von Kontext und weiteren Faktoren ab. Quelle: Originalunterlagen, PDF-S. 11–13.",
+      "explanation": "Die Acetylierung neutralisiert positive Ladungen an Lysinseitenketten und kann damit eine weniger kompakte Chromatinstruktur begünstigen. Die ε-Aminogruppe des Lysins wird zum neutralen Amid. Dadurch können elektrostatische Kontakte mit dem negativ geladenen DNA-Rückgrat schwächer werden.",
       "trap": "",
       "tags": [
         "J1",
@@ -343,82 +371,102 @@
       "concepts": [
         "Histonacetylierung"
       ],
-      "questionGoal": "Histonacetylierung",
+      "questionGoal": "Von der Änderung einer Lysinladung auf den Zugang zur DNA schliessen",
       "structuredExplanation": {
-        "coreIdea": "Histonacetylierung",
-        "correctReasoning": "Dies kann eine offenere Struktur begünstigen.",
+        "coreIdea": "Die Acetylierung neutralisiert positive Ladungen an Lysinseitenketten und kann damit eine weniger kompakte Chromatinstruktur begünstigen.",
+        "correctReasoning": "Die ε-Aminogruppe des Lysins wird zum neutralen Amid. Dadurch können elektrostatische Kontakte mit dem negativ geladenen DNA-Rückgrat schwächer werden.",
         "wrongAnswerExplanations": {
-          "B": "Acetylierung neutralisiert deren positive Ladung.",
-          "C": "Histonmodifikation ändert nicht notwendig die Sequenz.",
-          "D": "Proteinacetylierung und DNA-Methylierung sind verschiedene Modifikationen.",
-          "E": "Wirkungen hängen von Kontext und weiteren Faktoren ab."
-        }
+          "B": "Eine neutrale Acetylgruppe hebt die positive Ladung auf. Eine zusätzliche negative Ladung entsteht an dieser Stelle nicht.",
+          "C": "Die chemische Änderung betrifft die Lysinreste der Histone. Die Phosphatgruppen der DNA behalten ihre Ladung.",
+          "D": "Die Zahl positiver Ladungen an den betroffenen Lysinen nimmt ab. Verstärkte Kontakte würden die beobachtete Öffnung auch schlechter erklären.",
+          "E": "Eine Acetylierung am Histon und eine Cytosinmethylierung an der DNA betreffen unterschiedliche chemische Substrate."
+        },
+        "references": [
+          {
+            "title": "NCBI Bookshelf · The Epigenome · Histonmodifikationen und Genaktivität",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK595933/?report=reader"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Ein Genaktivitätszustand bleibt nach Zellteilung erhalten, ohne dass die DNA-Basenfolge verändert wurde. Welche Erklärung passt?",
+      "stem": "Ein CpG-reicher Promotor zeigt in einer Zelllinie über viele Teilungen dasselbe Methylierungsmuster. Unmittelbar nach der Replikation trägt zunächst nur der jeweilige Elternstrang die Markierung. Wie lässt sich das stabile Muster erklären?",
       "options": [
         {
-          "text": "Wiederherstellung eines regulatorischen DNA-Methylierungsmusters.",
+          "text": "Eine Methyltransferase ergänzt die entsprechenden Markierungen auf dem neu gebildeten Strang.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine notwendige Änderung der kodierenden DNA-Sequenz.",
+          "text": "Die DNA-Polymerase erkennt 5-Methylcytosin als Signal zum Einbau eines zweiten Cytosins gegenüber.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein ausschliesslich kurzlebiger mRNA-Abbau ohne jede Erhaltung nach Teilung.",
+          "text": "Die Verteilung der alten markierten Stränge auf Tochterzellen genügt zur dauerhaften Markierung beider Stränge.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Crossover, das zwangsläufig die Basenfolge verändert.",
+          "text": "Die Zelle übernimmt die Methylgruppen aus der mRNA des betreffenden Gens in die neue DNA.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Der Verlust des gesamten betreffenden Chromosoms.",
+          "text": "Die über viele Teilungen verteilten Proteinprodukte ersetzen die chemische Markierung auf der DNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies kann epigenetische Zustände erhalten. B: Im Stamm bleibt die Basenfolge gleich. C: Dies erklärt den vererbten Aktivitätszustand nicht allein. D: Dies ist keine erforderliche Erklärung für den beschriebenen Zustand. E: Dann wäre die Erbinformation nicht unverändert erhalten. Quelle: Originalunterlagen, PDF-S. 15–16.",
+      "explanation": "Bei der Erhaltungsmethylierung kann der alte DNA-Strang als Hinweis dienen, an welchen Stellen der neue Strang zu methylieren ist. Nach der semikonservativen Replikation besitzt jede Tochter-Doppelhelix einen alten Strang. Ein Enzym kann die zunächst einseitigen CpG-Markierungen erkennen und auf der Gegenseite ergänzen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Epigenetik"
+        "Erhaltung eines Methylierungsmusters"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Epigenetik"
+        "Erhaltung eines Methylierungsmusters"
       ],
-      "questionGoal": "Epigenetik",
+      "questionGoal": "Die Weitergabe eines regulatorischen Zustands über mehrere Zellteilungen mechanistisch erklären",
       "structuredExplanation": {
-        "coreIdea": "Epigenetik",
-        "correctReasoning": "Dies kann epigenetische Zustände erhalten.",
+        "coreIdea": "Bei der Erhaltungsmethylierung kann der alte DNA-Strang als Hinweis dienen, an welchen Stellen der neue Strang zu methylieren ist.",
+        "correctReasoning": "Nach der semikonservativen Replikation besitzt jede Tochter-Doppelhelix einen alten Strang. Ein Enzym kann die zunächst einseitigen CpG-Markierungen erkennen und auf der Gegenseite ergänzen.",
         "wrongAnswerExplanations": {
-          "B": "Im Stamm bleibt die Basenfolge gleich.",
-          "C": "Dies erklärt den vererbten Aktivitätszustand nicht allein.",
-          "D": "Dies ist keine erforderliche Erklärung für den beschriebenen Zustand.",
-          "E": "Dann wäre die Erbinformation nicht unverändert erhalten."
-        }
+          "B": "Auch methyliertes Cytosin paart mit Guanin. Die ergänzte Methylgruppe sitzt an einem Cytosin des komplementären CpG-Motivs.",
+          "C": "Ohne Ergänzung blieben neue Stränge zunächst unmarkiert. Der Anteil markierter DNA würde bei weiteren Teilungen sinken.",
+          "D": "Die Markierung wird enzymatisch an der DNA ergänzt. Eine Rückübertragung bereits markierter mRNA ist dafür nicht erforderlich.",
+          "E": "Ein Proteinbestand kann vorübergehend weitergegeben werden. Er erklärt für sich allein keine wiederkehrende Methylierung bestimmter CpG-Stellen."
+        },
+        "references": [
+          {
+            "title": "How is epigenetic information maintained through DNA replication? · Erhaltung der DNA-Methylierung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852060/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
@@ -432,191 +480,221 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Welcher Strukturanteil vermittelt besonders die Dimerisierung eines klassischen Leucin-Zipper-Proteins?",
+      "stem": "Zwei Untereinheiten eines Leucin-Zipper-Transkriptionsfaktors bilden auch in Abwesenheit ihrer Ziel-DNA ein stabiles Dimer. Welche Wechselwirkung trägt am unmittelbarsten zum Zusammenhalt dieses Dimers bei?",
       "options": [
         {
-          "text": "Die basische DNA-Binderegion allein.",
+          "text": "Kontakte der basischen Regionen mit den Phosphaten der DNA",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Methylgruppe eines freien DNA-Nucleotids.",
+          "text": "Wasserstoffbrücken einer Erkennungshelix zu den Basen der grossen DNA-Furche",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Hydrophobe Kontakte zwischen helikalen Bereichen.",
+          "text": "Hydrophobe Kontakte zwischen den Seitenketten zweier α-Helices",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein Cystein-Histidin-Zinkkoordinationsmotiv.",
+          "text": "Koordination eines Zinkions durch vier Cysteinseitenketten",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine katalytische RNA-Haarnadel.",
+          "text": "Elektrostatische Anziehung der beiden positiv geladenen DNA-Binderegionen",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Zipper-Dimerisierungsteil ist davon funktionell zu trennen. B: Sie bildet nicht den Proteindimerkontakt. C: Sie stabilisieren einen Coiled-coil. D: Dies kennzeichnet eher einen Zinkfinger. E: Der Leucin-Zipper ist eine Proteinstruktur. Quelle: Originalunterlagen, PDF-S. 21.",
+      "explanation": "Beim Leucin-Zipper halten hydrophobe Kontakte benachbarte Helices zusammen. Die angrenzenden basischen Bereiche vermitteln die DNA-Bindung. Hydrophobe Seitenketten, besonders Leucinreste, treffen entlang der beiden Helices aufeinander und stabilisieren die gemeinsame Doppelwendel.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Leucin-Zipper"
+        "Dimerisierung im Leucin-Zipper"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Leucin-Zipper"
+        "Dimerisierung im Leucin-Zipper"
       ],
-      "questionGoal": "Leucin-Zipper",
+      "questionGoal": "Die Kontaktfläche zweier Untereinheiten von ihrer gemeinsamen DNA-Erkennungsfläche unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Leucin-Zipper",
-        "correctReasoning": "Sie stabilisieren einen Coiled-coil.",
+        "coreIdea": "Beim Leucin-Zipper halten hydrophobe Kontakte benachbarte Helices zusammen. Die angrenzenden basischen Bereiche vermitteln die DNA-Bindung.",
+        "correctReasoning": "Hydrophobe Seitenketten, besonders Leucinreste, treffen entlang der beiden Helices aufeinander und stabilisieren die gemeinsame Doppelwendel.",
         "wrongAnswerExplanations": {
-          "A": "Der Zipper-Dimerisierungsteil ist davon funktionell zu trennen.",
-          "B": "Sie bildet nicht den Proteindimerkontakt.",
-          "D": "Dies kennzeichnet eher einen Zinkfinger.",
-          "E": "Der Leucin-Zipper ist eine Proteinstruktur."
-        }
+          "A": "Die basischen Regionen können an der DNA-Bindung mitwirken. Für das vorliegende Dimer ohne Ziel-DNA stehen diese Kontakte nicht zur Verfügung.",
+          "B": "Die Basenkontakte bestimmen mit, welche DNA erkannt wird. Sie erklären die Bindung der beiden Proteinpartner aneinander nicht.",
+          "D": "Diese Anordnung stabilisiert einen Typ von Zinkfinger. Sie ist für die Kontaktfläche eines Leucin-Zippers nicht charakteristisch.",
+          "E": "Gleichnamige Ladungen stossen sich ab. Die charakteristische Dimerisierung erfolgt über eine hydrophobe Kontaktfläche."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · DNA-Binding Motifs in Gene Regulatory Proteins",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26806/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Welche Rolle besitzt Zn2+ im Zinkfinger eines Transkriptionsfaktors?",
+      "stem": "Vier Cysteinreste der DNA-Bindungsdomäne eines Steroidrezeptors umgeben ein Zn²⁺-Ion. Welche Funktion hat diese Anordnung im klassischen Zinkfingermotiv?",
       "options": [
         {
-          "text": "Es dient als C1-Gruppendonor für jede DNA-Base.",
+          "text": "Das Ion liefert die Energie für die Bindung des Hormons.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es erzeugt ATP für die Transkriptionsinitiation.",
+          "text": "Das Ion liest durch direkten Kontakt die Abfolge der DNA-Basen ab.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es ersetzt durch unspezifische elektrostatische Anziehung jede sequenzspezifische Protein-DNA-Erkennung.",
+          "text": "Das Ion bildet die hydrophobe Dimerisierungsfläche eines Leucin-Zippers.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Stabilisierung einer gefalteten Bindungsdomäne.",
+          "text": "Das Ion stabilisiert die Faltung der DNA-Bindungsdomäne.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Es muss die DNA vor der Bindung obligatorisch an jedem Erkennungsmotiv spalten.",
+          "text": "Das Ion überträgt eine Methylgruppe auf die gebundene DNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Zink stabilisiert die Struktur, liefert keine Methylgruppe. B: Das ist keine Zinkfingerfunktion. C: Zink stabilisiert die Erkennungsdomäne, hebt deren molekulare Spezifität aber nicht auf. D: Cys- und/oder His-Reste können das Metall koordinieren. E: Ein struktureller Zinkfinger ist nicht zwingend eine DNA-spaltende Nuclease. Quelle: Originalunterlagen, PDF-S. 22–23.",
+      "explanation": "Ein koordiniertes Zinkion stabilisiert die räumliche Struktur eines Zinkfingers und damit die Anordnung der DNA-erkennenden Proteinbereiche. Die Cysteinreste halten das Zinkion in einer definierten räumlichen Anordnung. So wird die für die DNA-Erkennung benötigte Domänenstruktur stabilisiert.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Zinkfinger"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "mechanism",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Zinkfinger"
-      ],
-      "questionGoal": "Zinkfinger",
-      "structuredExplanation": {
-        "coreIdea": "Zinkfinger",
-        "correctReasoning": "Cys- und/oder His-Reste können das Metall koordinieren.",
-        "wrongAnswerExplanations": {
-          "A": "Zink stabilisiert die Struktur, liefert keine Methylgruppe.",
-          "B": "Das ist keine Zinkfingerfunktion.",
-          "C": "Zink stabilisiert die Erkennungsdomäne, hebt deren molekulare Spezifität aber nicht auf.",
-          "E": "Ein struktureller Zinkfinger ist nicht zwingend eine DNA-spaltende Nuclease."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb23_q09",
-      "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
-      "learningObjectiveIds": [
-        "lo3"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB23",
-      "stem": "Ein ligandenaktivierter Rezeptor bindet ein Hormone-response-Element. Welche Funktion wird dadurch unterstützt?",
-      "options": [
-        {
-          "text": "Direkte Öffnung einer ionotropen Pore durch dasselbe DNA-Motiv.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Regulation der Transkription entsprechender Zielgene.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Unmittelbare Hemmung des Ribosoms ohne Genkontakt.",
-          "correct": false,
-          "id": "C"
-        },
-        {
-          "text": "Ausschliesslich Abbau der hormonbindenden Domäne.",
-          "correct": false,
-          "id": "D"
-        },
-        {
-          "text": "Kovalente Verlängerung der Telomere durch den Rezeptor.",
-          "correct": false,
-          "id": "E"
-        }
-      ],
-      "explanation": "A: Ein Response-Element ist eine regulatorische DNA-Sequenz. B: Der Rezeptor wirkt als Transkriptionsfaktor. C: Der beschriebene Mechanismus bindet DNA. D: Der aktivierte Rezeptor reguliert Genexpression. E: Dies ist keine typische Steroidrezeptorfunktion. Quelle: Originalunterlagen, PDF-S. 23–24.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB23",
-        "Steroidrezeptor"
+        "Zinkfinger als Strukturmotiv"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Steroidrezeptor"
+        "Zinkfinger als Strukturmotiv"
       ],
-      "questionGoal": "Steroidrezeptor",
+      "questionGoal": "Aus der Koordination eines Metallions auf die Funktion der gefalteten Bindungsdomäne schliessen",
       "structuredExplanation": {
-        "coreIdea": "Steroidrezeptor",
-        "correctReasoning": "Der Rezeptor wirkt als Transkriptionsfaktor.",
+        "coreIdea": "Ein koordiniertes Zinkion stabilisiert die räumliche Struktur eines Zinkfingers und damit die Anordnung der DNA-erkennenden Proteinbereiche.",
+        "correctReasoning": "Die Cysteinreste halten das Zinkion in einer definierten räumlichen Anordnung. So wird die für die DNA-Erkennung benötigte Domänenstruktur stabilisiert.",
         "wrongAnswerExplanations": {
-          "A": "Ein Response-Element ist eine regulatorische DNA-Sequenz.",
-          "C": "Der beschriebene Mechanismus bindet DNA.",
-          "D": "Der aktivierte Rezeptor reguliert Genexpression.",
-          "E": "Dies ist keine typische Steroidrezeptorfunktion."
+          "A": "Die Koordination ist ein struktureller Bestandteil der DNA-Bindungsdomäne. Das Hormon bindet an eine andere Domäne.",
+          "B": "Die Abfolge wird vor allem durch Kontakte zwischen Proteinseitenketten und DNA erkannt. Das Zinkion hält die dafür nötige Proteinfaltung aufrecht.",
+          "C": "Beim Leucin-Zipper sorgen Seitenketten benachbarter Helices für die Kontaktfläche. Die vier Cysteine koordinieren hier ein Metallion.",
+          "E": "Eine Methylgruppe wird von einem geeigneten Donor durch eine Methyltransferase übertragen. Das Zinkion im Finger hat eine andere Funktion."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · DNA-Binding Motifs in Gene Regulatory Proteins",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26806/"
+          },
+          {
+            "title": "Basic Neurochemistry · Glucocorticoid and Mineralocorticoid Receptors as Transcription Factors",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK28050/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb23_q09",
+      "type": "A",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB23",
+      "stem": "Nach einem Anstieg des Glukokortikoidspiegels bindet ein Rezeptor im Kern an ein hormonabhängiges DNA-Element. Kurz darauf beginnen am zugehörigen Gen mehr RNA-Ketten. Erst später steigt die Proteinmenge. Welche Rezeptorwirkung erklärt die Zunahme neu begonnener RNA-Ketten am besten?",
+      "options": [
+        {
+          "text": "Der Rezeptor verlängert die Lebensdauer des vorhandenen Proteins.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Der Rezeptor fördert als Transkriptionsfaktor die Initiation am Zielgen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Der Rezeptor beschleunigt die Beladung der tRNAs für dieses Protein.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der Rezeptor schützt die reife mRNA im Zytosol vor dem Abbau.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Der Rezeptor fördert die Abgabe fertiger Polypeptide vom Ribosom.",
+          "correct": false,
+          "id": "E"
         }
+      ],
+      "explanation": "Ein aktivierter intrazellulärer Rezeptor kann über ein regulatorisches DNA-Element die Initiation der Transkription beeinflussen. Nach der Bindung an das hormonabhängige DNA-Element kann der Rezeptor die Transkriptionsmaschinerie über weitere Faktoren beeinflussen. Die Zunahme neu begonnener RNA passt zeitlich dazu.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB23",
+        "Hormonantwort eines Zielgens"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Hormonantwort eines Zielgens"
+      ],
+      "questionGoal": "Aus einer geordneten Hormonantwort den primär regulierten Schritt erkennen",
+      "structuredExplanation": {
+        "coreIdea": "Ein aktivierter intrazellulärer Rezeptor kann über ein regulatorisches DNA-Element die Initiation der Transkription beeinflussen.",
+        "correctReasoning": "Nach der Bindung an das hormonabhängige DNA-Element kann der Rezeptor die Transkriptionsmaschinerie über weitere Faktoren beeinflussen. Die Zunahme neu begonnener RNA passt zeitlich dazu.",
+        "wrongAnswerExplanations": {
+          "A": "Ein langsamerer Proteinabbau könnte den späten Proteinanstieg beeinflussen. Die frühere Zunahme neuer RNA-Ketten bleibt damit unerklärt.",
+          "C": "Eine verstärkte Bereitstellung beladener tRNAs beträfe die Translation. Sie erklärt keine erhöhte Zahl von Transkriptionsstarts.",
+          "D": "Stabilisierung erhöht den Bestand vorhandener mRNA. Gemessen wird jedoch die Zahl neu begonnener Ketten im Kern.",
+          "E": "Dieser Schritt betrifft den Abschluss der Translation. Die früheste beobachtete Wirkung liegt bereits auf der Ebene der RNA-Synthese."
+        },
+        "references": [
+          {
+            "title": "Basic Neurochemistry · Glucocorticoid and Mineralocorticoid Receptors as Transcription Factors",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK28050/"
+          },
+          {
+            "title": "Endotext · Primary Generalized Glucocorticoid Resistance Syndrome · Funktion des Glukokortikoidrezeptors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK278930/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
@@ -630,35 +708,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Wie können bei gleicher DNA-Sequenz unterschiedliche Proteinisoformen entstehen?",
+      "stem": "Zwei Gewebe bilden aus derselben Prä-mRNA-Form Proteine mit identischem Anfang und Ende. Im mittleren Abschnitt enthält die reife mRNA des einen Gewebes Exon X, die des anderen an dessen Stelle Exon Y. Welcher Vorgang erklärt dies?",
       "options": [
         {
-          "text": "Ausschliesslich durch eine unterschiedliche Codonbedeutung in jedem Gewebe.",
+          "text": "Die Ribosomen lesen dieselbe reife mRNA in zwei unterschiedlichen Leserastern.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Nur durch obligatorische dauerhafte Deletion sämtlicher alternativer Exons.",
+          "text": "Die Zellen beginnen die Transkription an zwei verschiedenen Promotoren.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Nur durch Zufallsaustausch von Aminosäuren am Ribosom.",
+          "text": "Ein C-zu-U-Editing ersetzt in der fertigen RNA die Sequenz eines ganzen Exons durch ein anderes.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nur durch getrennte identische Gene für jede Exonkombination.",
+          "text": "Die Zellen ändern die Länge des Poly(A)-Schwanzes am Ende des Transkripts.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Unterschiedliche Exonkombinationen werden in reifen Transkripten verbunden.",
+          "text": "Die Zellen wählen beim Spleissen unterschiedliche mittlere Exons aus.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Isoformen können bei gleichem Code durch Prozessierung entstehen. B: Alternatives Spleissen benötigt keine Genomdeletion. C: Regulierte Isoformen sind keine beliebige Fehltranslation. D: Ein Gen kann mehrere Transkriptvarianten liefern. E: Die RNA-Verarbeitung verändert das Produktmuster. Quelle: Originalunterlagen, PDF-S. 25.",
+      "explanation": "Beim alternativen Spleissen können aus einer gemeinsamen Vorläuferstruktur verschiedene Kombinationen von Exons entstehen. Durch alternative Auswahl der Spleissstellen bleiben X oder Y im reifen Transkript erhalten. Die beidseits gemeinsamen Exons können dieselben Enden des Proteins codieren.",
       "trap": "",
       "tags": [
         "J1",
@@ -668,21 +746,31 @@
         "Alternatives Spleissen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Alternatives Spleissen"
       ],
-      "questionGoal": "Alternatives Spleissen",
+      "questionGoal": "Aus gewebespezifischen Verbindungsstellen der RNA die Entstehung verschiedener Proteinformen ableiten",
       "structuredExplanation": {
-        "coreIdea": "Alternatives Spleissen",
-        "correctReasoning": "Die RNA-Verarbeitung verändert das Produktmuster.",
+        "coreIdea": "Beim alternativen Spleissen können aus einer gemeinsamen Vorläuferstruktur verschiedene Kombinationen von Exons entstehen.",
+        "correctReasoning": "Durch alternative Auswahl der Spleissstellen bleiben X oder Y im reifen Transkript erhalten. Die beidseits gemeinsamen Exons können dieselben Enden des Proteins codieren.",
         "wrongAnswerExplanations": {
-          "A": "Isoformen können bei gleichem Code durch Prozessierung entstehen.",
-          "B": "Alternatives Spleissen benötigt keine Genomdeletion.",
-          "C": "Regulierte Isoformen sind keine beliebige Fehltranslation.",
-          "D": "Ein Gen kann mehrere Transkriptvarianten liefern."
-        }
+          "A": "Ein anderer Leserahmen würde die Nukleotidabfolge der reifen RNA nicht verändern. Die beiden RNAs unterscheiden sich bereits vor der Translation.",
+          "B": "Ein wechselnder Start könnte den Anfang des Transkripts verändern. Hier liegt bereits dieselbe Vorläuferform vor, erst danach unterscheiden sich die inneren Abschnitte.",
+          "C": "Ein solcher Basenaustausch verändert ein Cytidin. Unterschiedliche Verknüpfungen vorgegebener Exons sprechen für eine Auswahl von Spleissstellen.",
+          "D": "Die Polyadenylierung betrifft das 3′-Ende. Sie erklärt nicht, warum ein ganzer innerer Abschnitt aus einer anderen Exonsequenz besteht."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Alternative Splicing",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68017398"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          }
+        ]
       }
     },
     {
@@ -696,125 +784,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Wie verleiht eine kleine regulatorische RNA einem Effektor-Komplex Zielspezifität?",
+      "stem": "Zwei gleich lange mRNAs tragen eine 5′-Kappe und gleich lange Poly(A)-Schwänze. Nur eine wird von einem bestimmten miRNA-haltigen Proteinkomplex bevorzugt gebunden. Was vermittelt bei diesem Mechanismus die Unterscheidung?",
       "options": [
         {
-          "text": "Durch beliebige Bindung an jedes Protein.",
+          "text": "Die miRNA erkennt die Aminosäureabfolge des fertigen Proteins.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Durch ausschliessliche Bindung an den DNA-Replikationsorigin.",
+          "text": "Der Komplex bindet an die gemeinsame Kappenstruktur der beiden mRNAs.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Durch ausschliessliche Erkennung einer entsprechenden Aminosäuresequenz des Zielproteins.",
+          "text": "Die miRNA bindet an den Promotor des betreffenden Kerngens.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Durch Basenpaarung mit geeigneten Ziel-RNA-Sequenzen.",
+          "text": "Die miRNA paart ihre Basen mit einem komplementären Abschnitt der Ziel-mRNA.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Durch zwingende Deletion des Zielgens vor jeder Bindung.",
+          "text": "Die miRNA erkennt durch Basenpaarung die gemeinsame Poly(A)-Sequenz.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sequenzkomplementarität zur Ziel-RNA ist entscheidend. B: Dies beschreibt keine RNAi-Zielsteuerung. C: Die kleine RNA vermittelt Zielspezifität vor allem über Nukleinsäure-Basenpaarung. D: Die Sequenz vermittelt gezielte Regulation. E: RNA-basierte Regulation benötigt keine Genomdeletion. Quelle: Originalunterlagen, PDF-S. 29–30.",
+      "explanation": "Die kurze regulatorische RNA im Effektorkomplex erkennt geeignete Abschnitte einer Ziel-mRNA durch Basenpaarung. Ein Abschnitt der miRNA kann komplementäre Basen der Ziel-RNA erkennen. So lässt sich eine mRNA von einer anderen gleicher Länge unterscheiden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "RNA-Interferenz"
+        "Zielerkennung durch miRNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RNA-Interferenz"
+        "Zielerkennung durch miRNA"
       ],
-      "questionGoal": "RNA-Interferenz",
+      "questionGoal": "Eine selektive Wirkung auf reife Transkripte dem richtigen molekularen Kontakt zuordnen",
       "structuredExplanation": {
-        "coreIdea": "RNA-Interferenz",
-        "correctReasoning": "Die Sequenz vermittelt gezielte Regulation.",
+        "coreIdea": "Die kurze regulatorische RNA im Effektorkomplex erkennt geeignete Abschnitte einer Ziel-mRNA durch Basenpaarung.",
+        "correctReasoning": "Ein Abschnitt der miRNA kann komplementäre Basen der Ziel-RNA erkennen. So lässt sich eine mRNA von einer anderen gleicher Länge unterscheiden.",
         "wrongAnswerExplanations": {
-          "A": "Sequenzkomplementarität zur Ziel-RNA ist entscheidend.",
-          "B": "Dies beschreibt keine RNAi-Zielsteuerung.",
-          "C": "Die kleine RNA vermittelt Zielspezifität vor allem über Nukleinsäure-Basenpaarung.",
-          "E": "RNA-basierte Regulation benötigt keine Genomdeletion."
-        }
+          "A": "Das regulierte Molekül ist hier eine RNA. Deren Erkennung kann bereits vor der Bildung eines Polypeptids stattfinden.",
+          "B": "Der Kontakt mit einer gemeinsamen Struktur würde die unterschiedliche Erkennung der beiden Transkripte nicht erklären.",
+          "C": "Die beschriebene Bindung erfolgt an einer bereits reifen mRNA. Die Promotorregion liegt in der DNA und gehört zu einer früheren Regulationsebene.",
+          "E": "Die gemeinsame A-Folge stellt keinen individuellen Sequenzabschnitt dar. Sie erlaubt hier keine eindeutige Zuordnung eines der beiden Transkripte."
+        },
+        "references": [
+          {
+            "title": "Mechanisms of control of microRNA biogenesis · Zielerkennung und Regulation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2981492/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Nach Zugabe einer passenden kleinen RNA sinkt die Proteinmenge, das Gen bleibt vorhanden. Welche Bezeichnung passt?",
+      "stem": "In einer Entwicklungsphase nimmt eine körpereigene miRNA zu. Die Ziel-mRNA wird gleich rasch neu gebildet, aber schneller abgebaut. Die Proteinmenge sinkt vorübergehend. Die DNA-Sequenz bleibt gleich. Wie ist dieser Befund einzuordnen?",
       "options": [
         {
-          "text": "Genomischer Knock-out als zwingend nachgewiesene Erklärung.",
+          "text": "Als genomischer Knock-out durch Wegfall der beiden Genkopien",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Überexpression des Zielproteins.",
+          "text": "Als erhöhte Expression durch beschleunigten Umsatz der mRNA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Gene Targeting mit sicherer homozygoter Deletion.",
+          "text": "Als verminderte Transkriptionsinitiation durch einen weniger aktiven Promotor",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Vermehrung der Ziel-mRNA als hinreichende Definition.",
+          "text": "Als verkürzte Proteinlebensdauer bei unveränderter Verfügbarkeit der mRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Knock-down der Genexpression.",
+          "text": "Als posttranskriptioneller Knock-down durch verstärkten mRNA-Abbau",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Das Gen ist ausdrücklich noch vorhanden. B: Die Proteinmenge nimmt ab. C: Dafür fehlt der Nachweis einer DNA-Veränderung. D: Der beobachtete Effekt ist eine verminderte Proteinexpression. E: Verminderte Expression ist kein zwingender Genverlust. Quelle: Originalunterlagen, PDF-S. 30.",
+      "explanation": "Eine verminderte Expression kann auf verstärktem Abbau bereits gebildeter RNA beruhen. Daraus folgt kein Verlust des Gens. Die Synthese geht weiter, doch der beschleunigte Abbau verringert die nutzbare mRNA-Menge. Diese Herabsetzung der Expression ist bei intaktem Gen reversibel.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Knock-down"
+        "Verminderte Genexpression"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Knock-down"
+        "Verminderte Genexpression"
       ],
-      "questionGoal": "Knock-down",
+      "questionGoal": "Eine reversible Verminderung der Expression auf RNA-Ebene von einem Verlust der Genfunktion abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Knock-down",
-        "correctReasoning": "Verminderte Expression ist kein zwingender Genverlust.",
+        "coreIdea": "Eine verminderte Expression kann auf verstärktem Abbau bereits gebildeter RNA beruhen. Daraus folgt kein Verlust des Gens.",
+        "correctReasoning": "Die Synthese geht weiter, doch der beschleunigte Abbau verringert die nutzbare mRNA-Menge. Diese Herabsetzung der Expression ist bei intaktem Gen reversibel.",
         "wrongAnswerExplanations": {
-          "A": "Das Gen ist ausdrücklich noch vorhanden.",
-          "B": "Die Proteinmenge nimmt ab.",
-          "C": "Dafür fehlt der Nachweis einer DNA-Veränderung.",
-          "D": "Der beobachtete Effekt ist eine verminderte Proteinexpression."
-        }
+          "A": "Ein Verlust beider Genkopien passt weder zur unveränderten DNA noch zur fortgesetzten Neubildung von RNA.",
+          "B": "Bei gleicher Neubildung steht durch einen schnelleren Abbau weniger mRNA zur Verfügung. Die Proteinmenge sinkt entsprechend.",
+          "C": "Eine primäre Hemmung der Initiation würde die Zahl neu gebildeter Transkripte vermindern. Diese Rate bleibt gleich.",
+          "D": "Die Halbwertszeit des Proteins wurde nicht bestimmt. Die Verfügbarkeit seiner RNA-Vorlage ist dagegen bereits durch deren schnelleren Abbau vermindert."
+        },
+        "references": [
+          {
+            "title": "Mechanisms of control of microRNA biogenesis · Zielerkennung und Regulation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2981492/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          }
+        ]
       }
     },
     {
@@ -828,54 +936,60 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Am lac-Operon werden Derepression, Stofftransport und Enzymbildung voneinander getrennt. Welche Aussagen sind richtig?",
+      "stem": "Im klassischen lac-Modell gibt es ein Regulatorgen mit eigenem Promotor und die gemeinsam transkribierten Gene lacZ, lacY und lacA. Beurteile die Zuordnungen.",
       "options": [
         {
-          "text": "Derepression muss allein bereits maximal mögliche Transkription erzeugen.",
+          "text": "Ein unbesetzter Operator genügt für die maximal mögliche Startfrequenz am Promotor.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Repressor und Operator sind beide regulatorische Proteinmoleküle.",
+          "text": "Der Operator ist ein bewegliches Protein, das sich je nach Signal an den Promotor anlagert.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "LacZ und LacY haben verschiedene Funktionen.",
+          "text": "Das Produkt von lacY trägt zum Transport bei, das von lacZ zum enzymatischen Umsatz der Lactose.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Der Operator ist das Protein, das Lactose transportiert.",
+          "text": "Der Repressor entsteht durch die Translation eines Abschnitts der gemeinsamen lacZYA-mRNA.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Zusätzliche Aktivierung kann erforderlich sein. B: Der Operator ist DNA, der Repressor ein Protein. C: Abbauenzym und Permease ergänzen sich. D: LacY ist ein Transportprotein; der Operator ist DNA. Quelle: Originalunterlagen, PDF-S. 3–8.",
+      "explanation": "Eine gemeinsame Regulation kann Proteine mit verschiedenen Aufgaben koordinieren. Der Repressor selbst wird getrennt von den Strukturgenen gebildet. Der Repressor bindet am Operator und kann die Abschrift der Strukturgene hemmen. LacY unterstützt den Transport und LacZ den Umsatz von Lactose. Weitere positive Regulation kann die Transkription zusätzlich fördern. Ein freier Operator spricht für eine aufgehobene Hemmung. Der Beitrag eines zusätzlichen Aktivators bleibt damit offen. Der Operator ist ein DNA-Abschnitt. Das bindende Protein ist der Repressor. Die Permease erleichtert die Aufnahme des Zuckers. Die β-Galactosidase katalysiert unter anderem seine Spaltung. Das Regulatorgen lacI besitzt einen eigenen Promotor. Sein Produkt kann die Transkription der getrennten lacZYA-Einheit beeinflussen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Operonlogik"
+        "Beteiligte des lac-Operons"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Operonlogik"
+        "Beteiligte des lac-Operons"
       ],
-      "questionGoal": "Operonlogik",
+      "questionGoal": "Regulatorische DNA, lösliche Proteine und Funktionen der gemeinsam transkribierten Gene auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Operonlogik",
-        "correctReasoning": "Abbauenzym und Permease ergänzen sich.",
+        "coreIdea": "Eine gemeinsame Regulation kann Proteine mit verschiedenen Aufgaben koordinieren. Der Repressor selbst wird getrennt von den Strukturgenen gebildet.",
+        "correctReasoning": "Der Repressor bindet am Operator und kann die Abschrift der Strukturgene hemmen. LacY unterstützt den Transport und LacZ den Umsatz von Lactose. Weitere positive Regulation kann die Transkription zusätzlich fördern.",
         "wrongAnswerExplanations": {
-          "A": "Zusätzliche Aktivierung kann erforderlich sein.",
-          "B": "Der Operator ist DNA, der Repressor ein Protein.",
-          "C": "Abbauenzym und Permease ergänzen sich.",
-          "D": "LacY ist ein Transportprotein; der Operator ist DNA."
-        }
+          "A": "Ein freier Operator spricht für eine aufgehobene Hemmung. Der Beitrag eines zusätzlichen Aktivators bleibt damit offen.",
+          "B": "Der Operator ist ein DNA-Abschnitt. Das bindende Protein ist der Repressor.",
+          "C": "Die Permease erleichtert die Aufnahme des Zuckers. Die β-Galactosidase katalysiert unter anderem seine Spaltung.",
+          "D": "Das Regulatorgen lacI besitzt einen eigenen Promotor. Sein Produkt kann die Transkription der getrennten lacZYA-Einheit beeinflussen."
+        },
+        "references": [
+          {
+            "title": "StatPearls · Genetics, Inducible Operon · lac-Operon und Allosterie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK564361/"
+          }
+        ]
       }
     },
     {
@@ -889,423 +1003,506 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Histone werden modifiziert und Nucleosomen umgelagert. Welche Aussagen zur Chromatinzugänglichkeit sind richtig?",
+      "stem": "An einem zuvor gut zugänglichen Promotor nimmt die Acetylierung benachbarter Histone ab. Weniger Transkriptionsfaktoren erreichen die DNA. Beurteile die möglichen Zusammenhänge.",
       "options": [
         {
-          "text": "Histondeacetylasen können acetylierte Lysinreste wieder deacetylieren.",
+          "text": "Histondeacetylasen entfernen die Acetylgruppen von den betroffenen Lysinresten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Euchromatin ist definitionsgemäss stärker verdichtet als Heterochromatin.",
+          "text": "Eine dichtere Packung in diesem Abschnitt spräche für einen Übergang zu stärker ausgeprägtem Euchromatin.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Histonmodifikation kann Genaktivität ohne Änderung der DNA-Sequenz beeinflussen.",
+          "text": "Die Basenfolge einer Erkennungssequenz legt deren Zugänglichkeit allein nicht fest.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Nucleosomen können den Zugang zum Promotor erschweren.",
+          "text": "Ein Nukleosom über der Bindestelle erschwert typischerweise die Anlagerung eines Transkriptionsfaktors.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Modifikation ist reversibel. B: Typischerweise ist es zugänglicher. C: Chromatinumgebung und Zugänglichkeit können verändert werden. D: Chromatin beeinflusst die Bindbarkeit der DNA. Quelle: Originalunterlagen, PDF-S. 10–13.",
+      "explanation": "Der Zugang zum Promotor kann sich mit der chemischen Modifikation und der räumlichen Anordnung von Histonen ändern. Deacetylasen entfernen Acetylgruppen von Lysinen. Engere Kontakte im Chromatin können daraufhin den Zugang zur DNA erschweren, während ihre Basenfolge erhalten bleibt. Die Abspaltung der Acetylgruppe stellt die positiv geladene Seitenkette unter physiologischen Bedingungen wieder her. Euchromatin ist typischerweise leichter zugänglich. Eine dichtere Packung entspricht eher heterochromatischen Merkmalen. Ein chemisch unverändertes DNA-Motiv kann räumlich verdeckt sein. Die Erkennung hängt auch von seiner Verfügbarkeit ab. Die Umwicklung von Histonen kann einen Teil der DNA abschirmen. Faktoren haben dann erschwerten Zugang zu ihrer Bindestelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Chromatinzugang"
+        "Reversibilität von Chromatinkontakten"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Chromatinzugang"
+        "Reversibilität von Chromatinkontakten"
       ],
-      "questionGoal": "Chromatinzugang",
+      "questionGoal": "Die Folgen der Deacetylierung mit der Zugänglichkeit eines Promotors verbinden",
       "structuredExplanation": {
-        "coreIdea": "Chromatinzugang",
-        "correctReasoning": "Die Modifikation ist reversibel. Chromatinumgebung und Zugänglichkeit können verändert werden. Chromatin beeinflusst die Bindbarkeit der DNA.",
+        "coreIdea": "Der Zugang zum Promotor kann sich mit der chemischen Modifikation und der räumlichen Anordnung von Histonen ändern.",
+        "correctReasoning": "Deacetylasen entfernen Acetylgruppen von Lysinen. Engere Kontakte im Chromatin können daraufhin den Zugang zur DNA erschweren, während ihre Basenfolge erhalten bleibt.",
         "wrongAnswerExplanations": {
-          "A": "Die Modifikation ist reversibel.",
-          "B": "Typischerweise ist es zugänglicher.",
-          "C": "Chromatinumgebung und Zugänglichkeit können verändert werden.",
-          "D": "Chromatin beeinflusst die Bindbarkeit der DNA."
-        }
+          "A": "Die Abspaltung der Acetylgruppe stellt die positiv geladene Seitenkette unter physiologischen Bedingungen wieder her.",
+          "B": "Euchromatin ist typischerweise leichter zugänglich. Eine dichtere Packung entspricht eher heterochromatischen Merkmalen.",
+          "C": "Ein chemisch unverändertes DNA-Motiv kann räumlich verdeckt sein. Die Erkennung hängt auch von seiner Verfügbarkeit ab.",
+          "D": "Die Umwicklung von Histonen kann einen Teil der DNA abschirmen. Faktoren haben dann erschwerten Zugang zu ihrer Bindestelle."
+        },
+        "references": [
+          {
+            "title": "NCBI Bookshelf · The Epigenome · Histonmodifikationen und Genaktivität",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK595933/?report=reader"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Ein regulatorisches DNA-Methylierungsmuster wird nach Replikation ergänzt. Welche Aussagen zur epigenetischen Regulation sind richtig?",
+      "stem": "In zwei Zelltypen liegt dieselbe CpG-reiche Promotorsequenz vor. Im einen Zelltyp ist ein grösserer Anteil der Cytosine zu 5-Methylcytosin modifiziert. Beurteile die Folgen.",
       "options": [
         {
-          "text": "Cytosinmethylierung kann Genaktivität beeinflussen.",
+          "text": "Ein Protein mit Bindungsstelle für methylierte CpGs kann in beiden Zelltypen unterschiedlich häufig am Promotor sitzen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "5-Methylcytosin paart deshalb regelhaft nur noch mit Adenin.",
+          "text": "Gegenüber dem methylierten Cytosin wird bei der regulären Replikation bevorzugt Adenin eingebaut.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Methylierungsmuster können nach Replikation enzymatisch ergänzt werden.",
+          "text": "Die Erhaltungsmethylierung ergänzt nach der Replikation die Markierungen auf den neuen Strängen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede Methylierung ist irreversibel und bedeutet eine Deletion.",
+          "text": "Für das Verschwinden der Methylgruppen ist der Verlust des zugehörigen DNA-Abschnitts erforderlich.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Methylierungsleser können regulatorische Faktoren rekrutieren. B: Die klassische C-G-Paarung bleibt grundsätzlich erhalten. C: Dies trägt zur zellulären Erinnerung bei. D: Sie ist weder notwendige Deletion noch universell irreversibel. Quelle: Originalunterlagen, PDF-S. 15–16.",
+      "explanation": "Die Methylgruppe an Cytosin kann Bindungsstellen für regulatorische Proteine verändern, während die übliche Basenpaarung mit Guanin erhalten bleibt. Proteine können das chemische Muster auf der DNA erkennen und die Genaktivität beeinflussen. Die Ergänzung des Musters nach der Replikation und seine mögliche Reversibilität sind mit identischen Basenfolgen vereinbar. Eine höhere Dichte methylierter Stellen kann einem solchen Protein mehr geeignete Kontakte bieten. Dadurch kann sich die regulatorische Umgebung unterscheiden. Die Methylierung an Position 5 verändert die zur Basenpaarung benötigte Seite des Cytosins nicht. Der reguläre Partner bleibt Guanin. Die zunächst auf den Elternsträngen vorhandenen Markierungen können die Erhaltungsmethylierung auf den neuen Strängen leiten. Methylierungsmuster können sich ohne Deletion ändern. Beispielsweise kann eine Markierung bei ausbleibender Ergänzung über Zellteilungen abnehmen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "DNA-Methylierung"
+        "Methylierte CpG-DNA"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "DNA-Methylierung"
+        "Methylierte CpG-DNA"
       ],
-      "questionGoal": "DNA-Methylierung",
+      "questionGoal": "Veränderte Proteinerkennung von unveränderter Basenpaarung und Vererbung des Musters unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "DNA-Methylierung",
-        "correctReasoning": "Methylierungsleser können regulatorische Faktoren rekrutieren. Dies trägt zur zellulären Erinnerung bei.",
+        "coreIdea": "Die Methylgruppe an Cytosin kann Bindungsstellen für regulatorische Proteine verändern, während die übliche Basenpaarung mit Guanin erhalten bleibt.",
+        "correctReasoning": "Proteine können das chemische Muster auf der DNA erkennen und die Genaktivität beeinflussen. Die Ergänzung des Musters nach der Replikation und seine mögliche Reversibilität sind mit identischen Basenfolgen vereinbar.",
         "wrongAnswerExplanations": {
-          "A": "Methylierungsleser können regulatorische Faktoren rekrutieren.",
-          "B": "Die klassische C-G-Paarung bleibt grundsätzlich erhalten.",
-          "C": "Dies trägt zur zellulären Erinnerung bei.",
-          "D": "Sie ist weder notwendige Deletion noch universell irreversibel."
-        }
+          "A": "Eine höhere Dichte methylierter Stellen kann einem solchen Protein mehr geeignete Kontakte bieten. Dadurch kann sich die regulatorische Umgebung unterscheiden.",
+          "B": "Die Methylierung an Position 5 verändert die zur Basenpaarung benötigte Seite des Cytosins nicht. Der reguläre Partner bleibt Guanin.",
+          "C": "Die zunächst auf den Elternsträngen vorhandenen Markierungen können die Erhaltungsmethylierung auf den neuen Strängen leiten.",
+          "D": "Methylierungsmuster können sich ohne Deletion ändern. Beispielsweise kann eine Markierung bei ausbleibender Ergänzung über Zellteilungen abnehmen."
+        },
+        "references": [
+          {
+            "title": "How is epigenetic information maintained through DNA replication? · Erhaltung der DNA-Methylierung",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3852060/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "DNA-bindende Transkriptionsfaktoren besitzen unterschiedliche Faltungs- und Dimerisierungsmotive. Welche Aussagen sind richtig?",
+      "stem": "Ein DNA-bindendes Protein erkennt als Homodimer zwei gleiche Halbseiten einer Bindestelle. Mit einem anderen Partner kann es auch zwei verschiedene Halbseiten erkennen. Beurteile die Strukturprinzipien.",
       "options": [
         {
-          "text": "Helix-turn-helix-Motive können sequenzspezifische DNA-Erkennung unterstützen.",
+          "text": "Beim klassischen Helix-Turn-Helix-Motiv bildet die Erkennungshelix Kontakte in der grossen Furche der DNA.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Zn2+ muss in jedem Zinkfinger als Redoxcoenzym arbeiten.",
+          "text": "Beim klassischen Zinkfinger eines Steroidrezeptors vermittelt ein Wechsel der Oxidationsstufe des Zinks die Basenerkennung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Heterodimerisierung kann die Auswahl erkannter Sequenzen verändern.",
+          "text": "Bei einem Leucin-Zipper kann ein Wechsel des Dimerpartners die Auswahl erkannter DNA-Abschnitte erweitern.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Leucin-Zipper und Zinkfinger sind identische chemische Strukturen.",
+          "text": "Die Leucinreste eines klassischen Leucin-Zippers lesen direkt die Basenfolge beider Halbseiten in der DNA-Furche.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Eine Helix kann in der grossen Furche binden. B: Hier dient es wesentlich der Strukturstabilisierung. C: Unterschiedliche Partner erweitern die Kombinationsmöglichkeiten. D: Sie nutzen unterschiedliche Strukturprinzipien. Quelle: Originalunterlagen, PDF-S. 20–23.",
+      "explanation": "Die Dimerisierung eines Transkriptionsfaktors kann die Kombination seiner DNA-Kontakte verändern. Die Faltung der einzelnen Domänen beruht je nach Motiv auf anderen Wechselwirkungen. Ein Heterodimer kann zwei unterschiedliche Erkennungsflächen zusammenbringen. Bei einem Leucin-Zipper liegen Dimerisierung und basische DNA-Bindung in benachbarten Bereichen. Beim Zinkfinger stabilisiert das Metall die Faltung. Die exponierten Seitenketten der Helix können das Muster an den Basenrändern in der grossen Furche erkennen. Das koordinierte Zn²⁺ stabilisiert die räumliche Anordnung der Domäne. Die DNA-Erkennung setzt keinen Redoxzyklus des Zinkions voraus. Die Partner können unterschiedliche basische Erkennungsbereiche beitragen. Dadurch lassen sich weitere Kombinationen von Halbseiten binden. Die Leucinreste liegen hauptsächlich an der Kontaktfläche der beiden Helices. Die benachbarten basischen Regionen vermitteln die spezifische DNA-Bindung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "DNA-Bindemotive"
+        "Erkennung und Dimerisierung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "DNA-Bindemotive"
+        "Erkennung und Dimerisierung"
       ],
-      "questionGoal": "DNA-Bindemotive",
+      "questionGoal": "Aus einer veränderten Partnerwahl auf die Erkennung eines DNA-Motivs schliessen und Strukturmodelle abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "DNA-Bindemotive",
-        "correctReasoning": "Eine Helix kann in der grossen Furche binden. Unterschiedliche Partner erweitern die Kombinationsmöglichkeiten.",
+        "coreIdea": "Die Dimerisierung eines Transkriptionsfaktors kann die Kombination seiner DNA-Kontakte verändern. Die Faltung der einzelnen Domänen beruht je nach Motiv auf anderen Wechselwirkungen.",
+        "correctReasoning": "Ein Heterodimer kann zwei unterschiedliche Erkennungsflächen zusammenbringen. Bei einem Leucin-Zipper liegen Dimerisierung und basische DNA-Bindung in benachbarten Bereichen. Beim Zinkfinger stabilisiert das Metall die Faltung.",
         "wrongAnswerExplanations": {
-          "A": "Eine Helix kann in der grossen Furche binden.",
-          "B": "Hier dient es wesentlich der Strukturstabilisierung.",
-          "C": "Unterschiedliche Partner erweitern die Kombinationsmöglichkeiten.",
-          "D": "Sie nutzen unterschiedliche Strukturprinzipien."
-        }
+          "A": "Die exponierten Seitenketten der Helix können das Muster an den Basenrändern in der grossen Furche erkennen.",
+          "B": "Das koordinierte Zn²⁺ stabilisiert die räumliche Anordnung der Domäne. Die DNA-Erkennung setzt keinen Redoxzyklus des Zinkions voraus.",
+          "C": "Die Partner können unterschiedliche basische Erkennungsbereiche beitragen. Dadurch lassen sich weitere Kombinationen von Halbseiten binden.",
+          "D": "Die Leucinreste liegen hauptsächlich an der Kontaktfläche der beiden Helices. Die benachbarten basischen Regionen vermitteln die spezifische DNA-Bindung."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · DNA-Binding Motifs in Gene Regulatory Proteins",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26806/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Ein intrazellulärer Steroidrezeptor wird im dargestellten Modell durch seinen Liganden reguliert. Welche Aussagen sind richtig?",
+      "stem": "Ein Glukokortikoidrezeptor bindet sein Hormon und gelangt in den Zellkern. Dort fehlt der erwartete direkte Kontakt mit dem hormonabhängigen DNA-Element. Beurteile, was mit diesem Befund vereinbar ist.",
       "options": [
         {
-          "text": "Alle Hormone benutzen zwingend dieses identische Rezeptorprinzip.",
+          "text": "Der Kontakt mit dem hormonabhängigen DNA-Element geht dem Durchtritt durch die Kernpore voraus.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Chaperoninteraktionen können die Rezeptoraktivierung beeinflussen.",
+          "text": "Hsp90 unterstützt als Chaperon vor dem Kerntransport die funktionsfähige Faltung des Rezeptors.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die DNA-Bindungsdomäne ist mit der Hormonbindungsdomäne identisch.",
+          "text": "Der Nachweis der Hormonbindung bestätigt zugleich die Funktionsfähigkeit der Zinkfinger für die DNA-Erkennung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein intrazellulärer Steroidrezeptor kann ligandengesteuert DNA binden.",
+          "text": "Der intakte Glukokortikoidrezeptor zählt zu den ligandengesteuerten DNA-bindenden Transkriptionsfaktoren.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Es existieren viele andere Signalwege. B: Hsp90 ist im Modell beteiligt. C: Die Domänen erfüllen unterschiedliche Aufgaben. D: Das verbindet Hormonsignal und Genexpression. Quelle: Originalunterlagen, PDF-S. 23–24.",
+      "explanation": "Ligandenbindung, Kerntransport und DNA-Erkennung sind unterscheidbare Leistungen eines intrazellulären Rezeptors. Der erhaltene Hormonkontakt und der Transport schliessen eine Störung der Zinkfinger-Domäne nicht aus. Bei einem funktionellen Rezeptor kann die Ligandenbindung den Kontakt mit einem passenden DNA-Element ermöglichen. Der Import liegt zeitlich vor der beschriebenen DNA-Erkennung und hat nachweislich stattgefunden. Die fehlende Bindung betrifft einen späteren Schritt. Der noch nicht aktivierte Rezeptor steht im Modell mit Chaperonen in Kontakt. Diese unterstützen unter anderem eine für die Hormonbindung geeignete Konformation. Die Bindungsstellen für Ligand und DNA liegen in verschiedenen Domänen. Ein funktioneller Nachweis für die eine reicht für die andere nicht. Im Zellkern kann der aktivierte Rezeptor hormonabhängige DNA-Elemente erkennen und die Transkription entsprechender Zielgene beeinflussen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Hormonelle Genregulation"
+        "Domänen eines Steroidrezeptors"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Hormonelle Genregulation"
+        "Domänen eines Steroidrezeptors"
       ],
-      "questionGoal": "Hormonelle Genregulation",
+      "questionGoal": "Bei erhaltener Hormonbindung und fehlender DNA-Bindung den betroffenen Funktionsabschnitt einordnen",
       "structuredExplanation": {
-        "coreIdea": "Hormonelle Genregulation",
-        "correctReasoning": "Hsp90 ist im Modell beteiligt. Das verbindet Hormonsignal und Genexpression.",
+        "coreIdea": "Ligandenbindung, Kerntransport und DNA-Erkennung sind unterscheidbare Leistungen eines intrazellulären Rezeptors.",
+        "correctReasoning": "Der erhaltene Hormonkontakt und der Transport schliessen eine Störung der Zinkfinger-Domäne nicht aus. Bei einem funktionellen Rezeptor kann die Ligandenbindung den Kontakt mit einem passenden DNA-Element ermöglichen.",
         "wrongAnswerExplanations": {
-          "A": "Es existieren viele andere Signalwege.",
-          "B": "Hsp90 ist im Modell beteiligt.",
-          "C": "Die Domänen erfüllen unterschiedliche Aufgaben.",
-          "D": "Das verbindet Hormonsignal und Genexpression."
-        }
+          "A": "Der Import liegt zeitlich vor der beschriebenen DNA-Erkennung und hat nachweislich stattgefunden. Die fehlende Bindung betrifft einen späteren Schritt.",
+          "B": "Der noch nicht aktivierte Rezeptor steht im Modell mit Chaperonen in Kontakt. Diese unterstützen unter anderem eine für die Hormonbindung geeignete Konformation.",
+          "C": "Die Bindungsstellen für Ligand und DNA liegen in verschiedenen Domänen. Ein funktioneller Nachweis für die eine reicht für die andere nicht.",
+          "D": "Im Zellkern kann der aktivierte Rezeptor hormonabhängige DNA-Elemente erkennen und die Transkription entsprechender Zielgene beeinflussen."
+        },
+        "references": [
+          {
+            "title": "Endotext · Primary Generalized Glucocorticoid Resistance Syndrome · Funktion des Glukokortikoidrezeptors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK278930/"
+          },
+          {
+            "title": "Basic Neurochemistry · Glucocorticoid and Mineralocorticoid Receptors as Transcription Factors",
+            "url": "https://ncbi.nlm.nih.gov/books/NBK28050/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Eine transkribierte RNA wird prozessiert und für den Export kontrolliert. Welche Aussagen zu späteren Regulationsebenen sind richtig?",
+      "stem": "Zwei Spleissvarianten X und Y desselben Gens sind im Zellkern gleich häufig. Im Zytosol liegt viermal so viel X wie Y vor. Angaben zur Lebensdauer fehlen. Beurteile die möglichen Erklärungen.",
       "options": [
         {
-          "text": "RNA-bindende Faktoren unterstützen Qualitätskontrolle und Export.",
+          "text": "Zu den Funktionen RNA-bindender Proteine zählt die Regulation der Reifung und des Exports einzelner RNA-Varianten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Kontrolle am Export ist gleichbedeutend mit einer Promotormutation.",
+          "text": "Das Verhältnis der Exportgeschwindigkeiten von X und Y beträgt nach diesen Angaben vier zu eins.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "RNA-Prozessierung beeinflusst die entstehenden Transkriptvarianten.",
+          "text": "Die unterschiedliche Verknüpfung von Exons einer Vorläuferform ist eine mögliche Erklärung für die beiden Varianten.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede unfertige Prä-mRNA wird ungeprüft wie reife mRNA exportiert.",
+          "text": "Gleiche Mengen im Kern setzen hier gleiche Neubildungsraten der beiden Varianten voraus.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Reifung und Transport werden koordiniert. B: Es sind verschiedene Regulationsebenen. C: Sie kann die Produktvielfalt verändern. D: Export unterliegt Qualitätskontrollen. Quelle: Originalunterlagen, PDF-S. 25–27.",
+      "explanation": "Die Menge einer reifen mRNA im Zytosol hängt von ihrer Verfügbarkeit im Kern, ihrem Export und ihrem Abbau ab. Die beiden Varianten können durch alternatives Spleissen entstehen. Ihre unterschiedlichen Mengen im Zytosol sind sowohl mit selektivem Export als auch mit unterschiedlichen Lebensdauern vereinbar. Die Verhältnisse allein trennen diese Ursachen nicht. Die Zusammensetzung der gebundenen Proteine kann die Passage durch die Kernpore beeinflussen. Das wäre eine mögliche Erklärung für die Verteilung. Dasselbe Verhältnis könnte bei gleichem Export durch langsameren Abbau von X entstehen. Ohne Angaben zum Abbau lässt sich die Exportrate nicht berechnen. Die Auswahl verschiedener Spleissstellen beeinflusst die Kombination der erhaltenen Exons. Eine abweichende DNA-Sequenz wird dafür nicht benötigt. Gleiche Mengen können bei unterschiedlichen Zuflüssen, Exportraten und Abbauraten bestehen. Der Bestand ist keine direkte Messung der Neubildung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "RNA-Verarbeitung und Export"
+        "Prozessierung und Kernexport"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RNA-Verarbeitung und Export"
+        "Prozessierung und Kernexport"
       ],
-      "questionGoal": "RNA-Verarbeitung und Export",
+      "questionGoal": "Aus Verhältnissen im Kern und im Zytosol mehrere mögliche Gründe einer ungleichen Isoformverteilung beurteilen",
       "structuredExplanation": {
-        "coreIdea": "RNA-Verarbeitung und Export",
-        "correctReasoning": "Reifung und Transport werden koordiniert. Sie kann die Produktvielfalt verändern.",
+        "coreIdea": "Die Menge einer reifen mRNA im Zytosol hängt von ihrer Verfügbarkeit im Kern, ihrem Export und ihrem Abbau ab.",
+        "correctReasoning": "Die beiden Varianten können durch alternatives Spleissen entstehen. Ihre unterschiedlichen Mengen im Zytosol sind sowohl mit selektivem Export als auch mit unterschiedlichen Lebensdauern vereinbar. Die Verhältnisse allein trennen diese Ursachen nicht.",
         "wrongAnswerExplanations": {
-          "A": "Reifung und Transport werden koordiniert.",
-          "B": "Es sind verschiedene Regulationsebenen.",
-          "C": "Sie kann die Produktvielfalt verändern.",
-          "D": "Export unterliegt Qualitätskontrollen."
-        }
+          "A": "Die Zusammensetzung der gebundenen Proteine kann die Passage durch die Kernpore beeinflussen. Das wäre eine mögliche Erklärung für die Verteilung.",
+          "B": "Dasselbe Verhältnis könnte bei gleichem Export durch langsameren Abbau von X entstehen. Ohne Angaben zum Abbau lässt sich die Exportrate nicht berechnen.",
+          "C": "Die Auswahl verschiedener Spleissstellen beeinflusst die Kombination der erhaltenen Exons. Eine abweichende DNA-Sequenz wird dafür nicht benötigt.",
+          "D": "Gleiche Mengen können bei unterschiedlichen Zuflüssen, Exportraten und Abbauraten bestehen. Der Bestand ist keine direkte Messung der Neubildung."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          },
+          {
+            "title": "NLM · MeSH · Alternative Splicing",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68017398"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Kleine regulatorische RNAs beeinflussen Zieltranskripte. Welche Aussagen zu Vorläufern und Wirkung sind richtig?",
+      "stem": "Eine körpereigene miRNA findet sich zusammen mit einem Proteinkomplex an einer Ziel-mRNA. Die Menge dieser mRNA ist zunächst unverändert, die Neubildung des Proteins nimmt jedoch ab. Beurteile die Interpretationen.",
       "options": [
         {
-          "text": "Ein RNA-Effektor-Komplex kann Ziel-mRNA-Abbau oder Translationshemmung fördern.",
+          "text": "Pro Molekül der Ziel-mRNA wird im betrachteten Zeitraum im Mittel weniger Protein neu gebildet.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine miRNA muss selbst ein langes Enzymprotein codieren.",
+          "text": "Ein von der miRNA codiertes kurzes Bindungsprotein vermittelt die Erkennung des Zieltranskripts.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "miRNAs können aus gefalteten Vorläufern prozessiert werden.",
+          "text": "Bei der Reifung körpereigener miRNAs entsteht aus einem gefalteten RNA-Vorläufer die wirksame kurze RNA.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Knock-down und genomischer Knock-out sind notwendigerweise identisch.",
+          "text": "Die geringere Proteinproduktion zeigt einen dauerhaften Funktionsverlust der codierenden DNA-Sequenz an.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Wirkung hängt vom jeweiligen System ab. B: Sie kann direkt als regulatorische RNA wirken. C: Spezialisierte Enzyme erzeugen die kleinen RNAs. D: Die zugrunde liegenden Veränderungen unterscheiden sich. Quelle: Originalunterlagen, PDF-S. 29–30.",
+      "explanation": "Ein miRNA-haltiger Komplex kann die Translation einer Ziel-mRNA vermindern und je nach Kontext auch deren Abbau fördern. Eine zunächst gleichbleibende mRNA-Menge ist mit einer verminderten Translation vereinbar. Die Beteiligung einer miRNA setzt weder die Übersetzung ihres Vorläufers noch einen Verlust der genomischen Zielsequenz voraus. Weniger neu gebildetes Protein bei gleicher Zahl verfügbarer Vorlagen bedeutet im Mittel eine geringere Ausbeute pro Vorlage und Zeit. Die kleine RNA selbst vermittelt durch Basenpaarung die Erkennung. Sie ist Teil eines Proteinkomplexes, aber keine Vorlage für dessen Proteinbestandteile. Bei der Reifung einer typischen miRNA werden aus einer gefalteten Vorläufer-RNA kurze RNA-Abschnitte freigesetzt. Ein Strang kann die Zielerkennung übernehmen. Eine veränderte Translation kann bei erhaltener DNA auftreten. Ein dauerhafter Verlust der Genfunktion lässt sich aus dem Proteinbefund nicht ableiten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Kleine RNAs"
+        "Wirkungen körpereigener miRNAs"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kleine RNAs"
+        "Wirkungen körpereigener miRNAs"
       ],
-      "questionGoal": "Kleine RNAs",
+      "questionGoal": "Eine geringere Proteinneubildung bei konstanter Ziel-mRNA mit der Funktion einer miRNA in Beziehung setzen",
       "structuredExplanation": {
-        "coreIdea": "Kleine RNAs",
-        "correctReasoning": "Die Wirkung hängt vom jeweiligen System ab. Spezialisierte Enzyme erzeugen die kleinen RNAs.",
+        "coreIdea": "Ein miRNA-haltiger Komplex kann die Translation einer Ziel-mRNA vermindern und je nach Kontext auch deren Abbau fördern.",
+        "correctReasoning": "Eine zunächst gleichbleibende mRNA-Menge ist mit einer verminderten Translation vereinbar. Die Beteiligung einer miRNA setzt weder die Übersetzung ihres Vorläufers noch einen Verlust der genomischen Zielsequenz voraus.",
         "wrongAnswerExplanations": {
-          "A": "Die Wirkung hängt vom jeweiligen System ab.",
-          "B": "Sie kann direkt als regulatorische RNA wirken.",
-          "C": "Spezialisierte Enzyme erzeugen die kleinen RNAs.",
-          "D": "Die zugrunde liegenden Veränderungen unterscheiden sich."
-        }
+          "A": "Weniger neu gebildetes Protein bei gleicher Zahl verfügbarer Vorlagen bedeutet im Mittel eine geringere Ausbeute pro Vorlage und Zeit.",
+          "B": "Die kleine RNA selbst vermittelt durch Basenpaarung die Erkennung. Sie ist Teil eines Proteinkomplexes, aber keine Vorlage für dessen Proteinbestandteile.",
+          "C": "Bei der Reifung einer typischen miRNA werden aus einer gefalteten Vorläufer-RNA kurze RNA-Abschnitte freigesetzt. Ein Strang kann die Zielerkennung übernehmen.",
+          "D": "Eine veränderte Translation kann bei erhaltener DNA auftreten. Ein dauerhafter Verlust der Genfunktion lässt sich aus dem Proteinbefund nicht ableiten."
+        },
+        "references": [
+          {
+            "title": "Mechanisms of control of microRNA biogenesis · Zielerkennung und Regulation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2981492/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb23_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo1",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo1",
-        "lo2",
-        "lo4"
+        "lo4",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB23",
-      "stem": "Zwei Zellen mit weitgehend gleichem Genom bilden verschiedene Proteinmengen. Welche Aussagen zu möglichen Regulationsebenen sind richtig?",
+      "stem": "Die Abbildung vergleicht ein Gen in zwei Zelltypen mit gleicher DNA-Sequenz. Pro Zelle sind die Neubildung von Primärtranskript und Protein je Zeiteinheit sowie der Bestand zytosolischer mRNA erfasst. Jede Grösse ist auf ihren eigenen Wert in A bezogen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Jede Verringerung eines Proteins beweist eine Genmutation.",
+          "text": "Aus den Messwerten lässt sich der Methylierungszustand des Promotors in B eindeutig bestimmen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Proteinmenge kann sich auch bei unveränderter Transkriptionsrate verändern.",
+          "text": "Die geringere Proteinneubildung in B tritt trotz gleicher Transkriptionsrate auf.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Genregulation ist ausschliesslich ein Ein-Aus-Schalter ohne Abstufungen.",
+          "text": "Die Neubildung von Protein pro zytosolischer mRNA in B beträgt ein Viertel des Werts von A.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Zellen mit weitgehend gleichem Genom können verschiedene Transkriptome besitzen.",
+          "text": "Zelltypspezifische Expressionsprofile unterscheiden sich auch bei gleicher DNA-Sequenz in der Menge einzelner mRNAs.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Viele regulatorische Mechanismen sind möglich. B: Prozessierung, Translation und Abbau wirken zusätzlich. C: Expressionsstärken können fein reguliert werden. D: Unterschiedliche Gene werden verschieden stark exprimiert. Quelle: Originalunterlagen, PDF-S. 9,18,25–30.",
+      "explanation": "Für die Proteinproduktion pro verfügbarer mRNA zählt das Verhältnis von Proteinneubildung zu mRNA-Bestand. Gleiches Ablesen der DNA kann mit unterschiedlicher Proteinproduktion einhergehen. B bildet gleich viel neue RNA wie A, verfügt aber nur über die halbe zytosolische mRNA-Menge und erzeugt ein Viertel des neuen Proteins. Die relative Proteinneubildung pro mRNA beträgt deshalb 0,25 geteilt durch 0,50, also 0,50. Die Messwerte zeigen Produkte der Genexpression. Verschiedene Kombinationen von regulatorischen Faktoren und Chromatinzuständen können dieselbe Transkriptionsrate ergeben. Das Methylierungsmuster ist nicht erfasst. Der Unterschied entsteht im Modell auf Ebenen nach der Transkription. Dazu passen der kleinere zytosolische RNA-Bestand und eine kleinere Ausbeute pro Vorlage. Ein Viertel gilt für die gesamte Proteinneubildung pro Zelle. Bezogen auf die halbierte mRNA-Menge sind es 25 % ÷ 50 % = 0,5, also die Hälfte. Jeder Zelltyp kann die Verarbeitung, den Export und den Abbau von Transkripten unterschiedlich regulieren. Auch bei gemeinsamer DNA können dadurch unterschiedliche Transkriptprofile entstehen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB23",
-        "Mehrstufige Regulation"
+        "Mehrstufige Genregulation"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mehrstufige Regulation"
+        "Mehrstufige Genregulation"
       ],
-      "questionGoal": "Mehrstufige Regulation",
+      "questionGoal": "Normierte Messwerte zwischen Zelltypen vergleichen und die Proteinbildung pro mRNA berechnen",
       "structuredExplanation": {
-        "coreIdea": "Mehrstufige Regulation",
-        "correctReasoning": "Prozessierung, Translation und Abbau wirken zusätzlich. Unterschiedliche Gene werden verschieden stark exprimiert.",
+        "coreIdea": "Für die Proteinproduktion pro verfügbarer mRNA zählt das Verhältnis von Proteinneubildung zu mRNA-Bestand. Gleiches Ablesen der DNA kann mit unterschiedlicher Proteinproduktion einhergehen.",
+        "correctReasoning": "B bildet gleich viel neue RNA wie A, verfügt aber nur über die halbe zytosolische mRNA-Menge und erzeugt ein Viertel des neuen Proteins. Die relative Proteinneubildung pro mRNA beträgt deshalb 0,25 geteilt durch 0,50, also 0,50.",
         "wrongAnswerExplanations": {
-          "A": "Viele regulatorische Mechanismen sind möglich.",
-          "B": "Prozessierung, Translation und Abbau wirken zusätzlich.",
-          "C": "Expressionsstärken können fein reguliert werden.",
-          "D": "Unterschiedliche Gene werden verschieden stark exprimiert."
+          "A": "Die Messwerte zeigen Produkte der Genexpression. Verschiedene Kombinationen von regulatorischen Faktoren und Chromatinzuständen können dieselbe Transkriptionsrate ergeben. Das Methylierungsmuster ist nicht erfasst.",
+          "B": "Der Unterschied entsteht im Modell auf Ebenen nach der Transkription. Dazu passen der kleinere zytosolische RNA-Bestand und eine kleinere Ausbeute pro Vorlage.",
+          "C": "Ein Viertel gilt für die gesamte Proteinneubildung pro Zelle. Bezogen auf die halbierte mRNA-Menge sind es 25 % ÷ 50 % = 0,5, also die Hälfte.",
+          "D": "Jeder Zelltyp kann die Verarbeitung, den Export und den Abbau von Transkripten unterschiedlich regulieren. Auch bei gemeinsamer DNA können dadurch unterschiedliche Transkriptprofile entstehen."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          },
+          {
+            "title": "Mechanisms of control of microRNA biogenesis · Zielerkennung und Regulation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2981492/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8AAAAIECAIAAABZutDaAADBZklEQVR4nOzdB3hTVRsH8ORmNN17D7r33oOypyIu3IpbRHGhfO69UHEPxIUoKIqAyJQ92kL3onvv3aZp08x78z3phZCmaWm6wf/v8fGhyb25Nyfrvee85z1MhULBAAAAAACAkSFGuB0AAAAAACCABgAAAADQDXqgAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHbF02BhhPLW0dTS3tCoZi1I9gZWHm7GA3rifFqK5r7OoWqP7ksNnuMxwN9PVVt0ik0vKqOqlMprrF2NDAzcWRxWIx/hukMllFdb1YIhl+M4JJsNkEh80xNja0NDflcjjjcvQrq/27+IKa+ib1NznBJGY425uZGI9kd7mcrKypF4pE6jdampu6ONozrgqT9mpO4YFMjAzdXBwJAt1VurUbg8GwtbJwsLMZ3xcIYLwggIYps2PvkQ++2qxQjD6AvnvFte+9+MQ4/jKRJLn+y5/2HTmtusXczGTzp29GhgaobmlqaX/gmdcbmlpVt8RFBP/w6RumxkZDPaywT1RUWhka6MtmT8cgT1dt7V2P/u+diuq6ke/CZrMcbK0jQwJWLFuQEB06lqhlFO0/hSpr6u9/5vXOrm7VLUwm85lH7n76kbtG8r4tr669Z80rTS1tqltYLOLVZ1Y9dNeNjKvCpL2ak3aghqbW+558tam1XXXLzJiwHz95w9Dg0kU4DHYyOeOJl9f3icTqN85NiPr2w1fQdDA94ZoYYAKRJPnviZQb71/7+Q+/yQZ2rvynyOVkbUPzrgPHVj75yurn31WPY65uPp6uAT4e6rcoFIozqVndPb0j2T09u6Cto1P9FhtLi4To0PE+TYCpJJXJDp5I1oieGQxG9vni88XlU3RSAJeBABpgouQWlD7w9Our/vd2YWnFWDraryZyOXngWNLjL75f39jC+A8wMjSYNzOaxRrwTVtaUVNcVn3ZfcUS6cmUDLmcVL8xNNDHzcVxAs4UYMpU1zaey8gbfHu3oPfQ8WSKoqbipAAuAwE0wPjjC3pe/eDrFQ89dywpTSMAAgaDkZlXuOHbX0SDOpyuSglRodYW5uq3CHqFp89lXjYsqKlvzC8uU7+Fw2YvmBXL0+NOzJkCTI1T5zKb2y4lvagoFIoTKekNzf+VASu4siCABhh/jc1t+4+eEYn/EwHiKCgUisMnUjJyCxn/Ae4znEIDfdVvUSgUyWnZXfxLc1W1Ss8paG0fkL/h5GATEx40MacJMDX4gp7DJ1KG6mioqWtKSs2e9JMCuDxMIoQp89BdN9110zWX3ayji7/urU/Tcwo0bjczNZ4bH4W57dOBqbHR5+8+HxHkR/9J962SFCWXy3uEfaUVNX/s+fdMahZJXupzFfQKjyelJUSH6voKujja/bt9o4K6lBLDYrFMjA0Z0xVPj7tgVsyxM6kyuVx1Y3lVXVFZ1cyYsKH2Ekukpwblb0SFBjrZ207w+V6drri3zX/H+aLygpKKoe6VyeUHjyctXzwHUwlhukEADVOGp8e97GB0n0j07S9/De6q5Olxn3nk7oWzYyfyBGGkmEymkYG+uZmJ1nt9PFznJ0ave+vTPYdOqt9eXl0nkUj19Xk6NTRBECOsATd9RIcFOtrbVNc1qm7pEfadOpsZHxUy1PVDbX1TXtGA/A0eT29+YszVUchl8l2Jb5v/ApIkDx5PFvQKh9kmK185lRBjLzDdIICG6Yskye+37tq576jGDDwWi7jnluvuXnHtUMEHSZJp2QX/HD6ZnV/c0NwqlcoMDfSdHGwjQ/yXLZwVGuAzQf3WFEWl5xQ0t7Y3t3ZIJFL1u9o7+fuPJXH6ox97W+sAH4+U9Bz1WeccDicmLNDSwmyoB0/POd/YfKmcGUEQYYG+Tg7K/sj2zq607AJVlQ8WixUVGmBrbUnPV/v970PJaTkNTS1sNtvOxjI6LPDGa+ZNXCNoZaCvf/3iuYdPnlNPa5FKZaTu04OEfSKNprO0MIsND1ZFliRJpmafb7uY/MBkMl2dHYL9vZVVmbsF+46cPngsubKmvrunx8TYKMjX68Zr5i2cHateprq1vfPvg8cPnzpbXdsoFIkszEwDfDyuXzJXY7ORc3G0jwwNUA+glVkc6dkdXd3WlgPSo1Uycgtb2jrUb3F3cQwPvtDHP1ivsO/g8eQjp84WlVV2dHYrGAozExNPN+fEmLBlC2cNU0y3qbU9M7eQJEmN92FBScWmX/46m5knEotnONkvnpNw501LrAYmczMYjKKyqj2HTiSn5TS1tAlFIktzs9BAn5uumT8rNoLNZvEFPecy81SfBfU37eiM+mle9m0zWHF51b4jp9OzC6rrG7sFvQqFwsTI0NnRLjzIb+n8mWGBOn+CuroF+4+eOXQ8uaK6ni8QGOrre3nMWDgr9sal84a6+BxeW0dXWvZ5udrIxkhYmJlGhwfqcZWdF3I5eS4rr6OTr7pXn8dLiA4d3N1Lf6m2tl96T/L09OIiQ8bYi9/Q3HomNUv9FjtrSzsbq5yCkgFTCU+kRIUGYLwRphUE0DB9/X3oxMYtO9QHvmlL5iY8/chd9A/AYKUVNe9+9v3JsxnqCQPCPlFre2dWXtFPv/89f2bMi08+4OnmMu4nLCfJb3/ZceTUucF3nS8uf/rVD1Xn//Eba3/avufMuUu/HGw26+3/PX7PLcu0PnJLW8cr679WH+i0tbbY/NlbdCxSUlHz3Bsfq3pxDPR5X7//YkJ06MYtO77fuqtX2Kfaq6OLX1BS8duuAyuWLXzusXuHit4mgpGRAZfDVp83aGxkyOXqHI+2dXS98sHXGgV9gz71UhX0FYkln3+/LTktR7XByluv8/f2OJ6U9vanm6pq1bqBe/samlqPnD67IDH2nRfX2NtYkSS59/Dpdz//Qb30ck9vX01906ETKYkxYe+//OQoFjFhs1kLEmP2HTktFl9afaaqtuF8cfnchKjB20uk0lNnNfM34iKDba0shurD++CrzVW1Deq39/T21TU2n0hO//z73x6484ZV96wwMjQYvHteQekzr21QXdiYmRr/9OmbuYWlz735iSoDm9/dk1tQmp5zXr0ob1e34Isfft+2c796VNrT21dd17j38KnFc+LfeO7RlvbO59/+vKPrQnzGZrM+efO50QXQY3yal33bqKttaPro6y37j57RWNdD2Cdqam1Pyz7/w2+7ZsdFvvL0w17uI/oaIUnq3xMp73z2vfrJ9/T2Nbd1nDmX9cO2Xa+ufWTxnHhdA8SS8up1b34yfPftYGGBvj9//paehfL7s08k/uL731IyclX3OthZ/7Hpw8GVXqRS2debt59MyVDdYmttse2b902M3RhjkJyWU9fQrH5LTETQnPio4nc/F1+87lIoFCdT0h+44/pxXzYLYCwwiRCmqdSs/Pc//1E9+KNFhPi/tnbVUMsfJKVm3/PEy8eS0tSjZ3VyOfnvyZR71rySnH4pwJp8RoYGC2fFqvd+yeXkqbOZqt8MDeeLK9T7LxkMRrC/t9fQ1wB9IvFL73/1xQ+/DW7A/vhMtm3XgSdeXt84idPbyytr1VfUIwgi2N+bPSnLB1IU9cuOvY+/+L569DwguDmZ8sI7n7d3dm3csuPZNzaoR8/qD3LqbOZzb3zS1tE1inMID/J1dRoQeff09p0+q70WR219c25BqfotxkYG82fGDA6wpDLZlz/+/vSrH2qEleq6e3o/+27b4y++39w6oEt7KJU19a9/tFFj/iKTyQzy89Ln6dF/trR1PPPahh+27Rpcu5du0gPHklate2e8Cn5PxNMcSlr2+bsee2n3weMa0bM6uZw8dib1gWdezxzBRFgFpfh998EnX/lgqJOvbWhe9+anh0+dZfzHCPtEh44nq3eR8PS4C2fFJUSFuDo7qG9ZU9eUkn4pygeYDhBAw3RUWVP/yvqvmgcOYTMYDFdnh3dfWONor32gNiu/6Nk3Px7Jb3ZdY/O6Nz+Z2hL9M6PD6CwLlbyi0pp6LREeRVHJ6dnqkQqbzZqfGDNU9jBFUT/+tnv3gWNDXUXQklKzX3z3C/V1yydOWvb577buVO9StbW2nJ84SXNAk1KzP/hq8/BFUU6dzVi17p3Pvt8mkQ633k1qdv7vuw+NojCtrbVlXGSIxo0pGblaw/HMPM38DS83F40FWegX+ufte7788fehrrtUFArFsTOpr334taDnMr2VEomyo3FwqGdsaBAfeSFju1fY9/pHG4+ePjd8dfPs88UffPXT2GvRTMTTHEpBSfna1zcME6arq6pteHn9V3WNAzpQB8spKPnw683CvgHrsWvgC3q++OE3jRf9qldUWpmtlqpBJzvR6WcaqwVJZbL9R08P34YAkwwpHDDtdHTyX/9oY1FZlcbt5mYmbzz3aKCvp9a9uviCD77crBE9EwTh5uLo6erc1tl1vqhcvUuptqH5o69//vK9F6dqJr6ri0N0aODupuOqW1rbOzNyC308XDW27OR3p2blqwcr9jbWsUOXMxNLpFn5xfS/9bicAF9PawvzusaW0spqjayAU+cyt/99aNU9K8YYyEqksqOnU0sratRvpBSUVCYX9PTmF5alZChTaVV3sdmse1Zc6+flzpgUqs57nh7X19PNzsaqtqGppKJa/QJDLidTs/Lpf7NYhJebi7OjXW19c1lVrXq43N9dnaw1G3h4LBZr3szoHXuPqI8JVNc15heVaVxHSaTK9VPUu+WYTObs+MjBabLpOQXf/PynRsTP0+MG+npZmJuUVdZW1zWqv20Onzr7++6Dq1auGOY8RWKx1n56VxcHH88L78zdB44fPqnZXUoQhPsMR/cZTr29fXlFZfTT1PpQupqIp6kVX9Dz/hc/aQz10Fm5ft7ubDarrLK2pr5J/VgFJRU/btv96tpHhlmdXhX2qd5+re0d54srNHq4S8qrU9Jzb7xmHmOC6fP0WNNgKipFUceSUjWKOSZEh9rZWLJYrIWz4nb8c0Q9OyUrv7igpCI6LHAqThZACwTQML2IROKPvtly6mymxu08nt5zj66cNzN6qB33HzujUerOzMT4xacevG35YjpTIj3n/Lq3Pi2vqlNtkJyRezIlffniOeN18mwW64kH77j9+iWNLW0fb/yFL+hR3RXk5/X4/bdx2MpPnI21Bavf4rnxB08kq/JilVkcKRk3X7tAozhJcVl1Vc2ALrGo0ACXgfkAWsVGBL31v8f9vS/EqafPZr68/iv13jW5nPzzn8PLFs4aY3KhSCz+9pcdI9yYzWbdffO1D9114yRPCYqNCHpz3eoAH+UFmFQm++KH3776afvg6rOuzg5vPPfo3IQoFosllcm+3fLXZ99tVY91GppaG5vbdA2g+98Dnp6uzuqzo4R9ohPJGfSxVDfWNWjmb5iZGs+OjdBoLpFI/NPvf7erTf9iMBiBvp7rX34qNNCHfo6//Llvw8YtqpBdLid///vg0vkJI0zjJpSYdBPFhAVZmpvSycTb9xzSCP7sbaxef+7RpfMS6CfS1Nr+/uc/7vn3xPBjICMxCU9T5ejp1HOZA9bDMzTQX/PA7Q/deSM92iOVybbvPrT+y59UgZ1Codh/LOmW5YsGjw+oIwhiwayYF594UJUznZye89wbn6j3Xkuksqz8ouuXzBn558LPy+3L914cahJhSUXNxi1/9PQOSOKytjR/8uE7p0NBktb2rmNn0tWvRpR5Sokx9Fso0M/Tz9tddU1LTyX892RKZIg/phLCNIEUDphGSJL8afueP/85rDFEzmaz7r/t+jtuWjrUV2d3T+8/h06q/6hzOZynH7n7jhuWqPKMo0IDP3jlafVpc2KxZO/hU5cdFx45giDCg/wWz42PCQ/SmB5naW46f2b04rnxi+fGh11cViMixN9tYKpfXmGZxpQaOn+jR63bkq4rfNlyEGGBvp+//bwqemYwGLPiIj5581m7gf2d1bWNZ9WmEE00O2vLD155+rVnVxnoa07zn1Cebs4fvvoMHT3Tb487blg6eKaUqbHR288/vmBWLP0rzuVw7rxpiZ/3gGlSYolUI54bIQsz01lxEUwmU/3GtOz81oFZHNn5xc2tA1ZlC/Dx8B40LlFYWnl2YLTnYGf94atP02ElffIP3HH96ntvUU+1r65rPK02dXUoXA7noTtvTD24tfzsvn+3f/PQnTcunBNHf/qy84vLKmvVNzYxMnz3xSeWLZylugywt7F67yXlLYwxm9CnqU7YJ/rn3xPq3wZsNmvVPSseu+9WVa4Ul8O56+Zr7rllmfqL2NrekZx2mZU+YsODPnr1GfUZhwlRoatW3qxRA6ShuVV+sRzKSFhamM1PvPCtovGfn7fbvyeTNaJnHk/v2dUrZ0YPWX18MqVl51fW1GnkKQVdHGA0MzGenxit/oWvXJUwKV29EhHA1EIADdPIviOnv/5pu0bnFpPJXDpv5hMP3jFMyFhRXVdcUa1+i4+n6+C+nIhg//mJMeq35BeV118uhXHi2FpZaERUzW3tGbkD+tG7e3rPZgzI33BxtI8I9h/+kXk8vUfuuXlwsnhEsP/NyxaoH1Eml5/NyFdVMZtobZ1dW/7858DRpGFmaI27/rdQgsa0JAszk8GLkkSFBWrkxpibmmjE2TKZTOvMucsiCGJOfKSpyYD5r9V1TblqfdISqfTEwPwNFouYNzN6cKLR2cw8fvelIQ4mk7ls4SyNBCeCIG66dr76+cvlZFJqtkR6mYvG6xbNeuHJB+1trNhsVoCP5xvrVsf3J3BTFJWRWyBSqyXCYDDmJ8bMjo/QeAQjQ4OH77rZ1lpL2RCdTOjTVFdT31RYUql+ywwnhxXXLdDIzWCxWEvnzQzx946LCL7pmvmP3XfrG8+tjgwNGOaR9bic225YPLhCZZCvl7HRgJe1t7dPLB6H63m+oOetj7/TGMdgsYh7b73u1uWLGNOAWCI9cCxJ/XKFyWTOiY9Sz1OaHRdhM7BMUHVd49RO/gZQhwAapouMnIJ3PvthcEmmyBD/V595ePhM5ZLyakFPr/ot4UF+9IizOjablRAVSudR0Dq6uiuq6xlTRDmwmxhrovYjStfiUP/hL62oKa8a0OEXFxliZzOgF3mwGcogW0vNYIIgZsdHqh9ReflRUzfqSVe6Ikkqr7DsqVc/eO6NT9Srz04oPS4nyM9b42qKy+VohC9MJjM8yFdvYP4Mk8m0HpitQVGKUV9v+Hi6+g/M/BaJxSeS0lUP2NDUqh5PK8fcLcwHdxlKZbLcghL1gRp9nl5cRPDgIRp7G+sgXy/1W8qrajuHXUXc2Mjgxmvma13kSCqTl1bWql/OcTmcOQmRWmtK+njMGD6x4bIm9GlqqKiu05hQG+jr4WCrZb5yaKDPvq1f7vhhwxfvPv/SUw/df/v14RfX4NTKwsw02E9ZhlyDmakxb2C7SWVykhrrpaxEKv3ih9+OnNZMUp+fGDN8N8RkqqiuzRiYcWdhZjonIVL9lfVwdQm9OFhHk8pkB44lYSohTBMIoGFaqK5rfHn9V4PLh7m5OL7zwpph1kege8WqahvUsy0JgnB1cdCa7+Fob2NoeCl5QCyRDJ4zNJn8fdw1gozcglJVFgdFUSnpud1q1wZGhgbzZkYPM2OJ5uJkN9SaLC4OdhYDLy06Ovk9wjEF0ARBWFua29taX/rPxsrGysLU2EjrQhUkSe0+ePz1DRu1VtkbdzyenrWlltbQiBFZLMLR3mbw24bH42rkXQxbfGI4psZGc2dq1h5Jyznf1HIhZyMrv1j1b1pooK/7DCeNxxH09GpsZmigb29rPfiIBKFcR0b9/Ns7+a1tA0rUabC1thyqQqJQ2Kdx2WNkZODqrJkJQ9PT4/p4uGk0nU4m9GlqqKlvksoGTNx0n+FEEKM/eRVLCzONYQcam83mcAZMQ6Iokhpz1viOvUd+2bFPI/vc39vjtbWrpkPqM+14UrpG5lKwv5fG/GmeHnfx3HiNiD8rv6iwdMh1vwEmEyYRwtTr4gve2PCt+iohNAtz0/5ZX5fpxFIoFK0dXeq9YgqF4lxGXrfaHD6Vjq5umdrPpEKhaGxppShqqiammBobLZgVk5qdr/rBa25tz8wrotd56RH2paTnqD81D1enkIABPW1aWVmYDVVi2bB/zW31qYQisaRXOKb6UCZGhhs/eDk2InjwXSRJNra0JaVm//T73+qVVRQKxYGjSTHhQfes0L52zDjicjiGBloW19B40TlsjpG2zS57uaKTxJjwHyx3tajFdnUNzTkFJU4OtlKZ7FRKhnpyC4fNXjArZnBnsFgsVb+soi8F/9jz76ETyYOPmF84YElwkVjS1jlcKWsbSwuNvnkViVTa2zfgmkePwzHTFh3SzWtjbcFkMoevdjeMCX2a6iiK6ujkq58nk8k0NzUZl68FQwN9rQsGEQSTxRrnr53k9JxPvv1Vfb0eesWTN9et1khh0pVC+ZEd7YXjQB2d/COnz6kPLNArDQ1e/jAmPNDZ0a6i+lKqNL+7598TZyOCMZUQph4CaJhiYon0o41bTiSnadyuz+Ote+zeYcpuqBMNzElVKBT/nkz592TKSPbld/eM1w/D6CTGRths263qfZfJ5afOZt6wdK4el1teVVeqNmGLyWTOio2wMNNMTRlMj6vZaarCYrE0Bo5JkpIOW/x4LFgslrOD3R03Lp2TEPX4C++lZZ9X3SWVyXbtP7Zs4Sxz09GsYzxyBJOpnrejotFCLBah0SM4ETxmOAX7e6svVymWSE8kpy+Zm9DY3JZTcKH+IM3R3kZr3S6ZXK6R4NvT27d5+56RnIBUKhMO2/FvYmxkMGSJcYVG3RJ2v6EeSmseyMhN6NNUp1AoNBK76aWqGeOBzWZpvZplMpjK/42fypr6Nzd8q7ECjoE+b91j98VFarm41Wqo70KFgkHqXv5cq+yCkpLyAVNWFArFd1t3/vrXPo0tKUqhURtbOZUwOf3+268fajUAgEmDFA6YSiRJ/rx9z/bdhzQGHNls1oN33nDb9YtH+DhjiYAH/3BOMjcXR4185ZzzxfWNLf3LMeap52WamhjNTRjR4iNSqWyoNiEpUmN1dIJgak20GF/2NlYP3HED7+JSdrTKmoaauqaJPjSTyRzJWDyTqdknPRH09XnzE2M0Gjw9p6CxpTUrv0ijyEBUaOAoVg4fnrI+97DXS4YGvKHSLvpbckATyfsN9VATd2E29qepjql8YprPWSobn/o8ygcfQx7LCPEFPW9/+l1h6YB5kGw2677blt907XwdHkjZ0azlq4MklQkmYz9PuZw8dDxZI4+ZJKma+qbi8mqN/0orawZneVXVNqRgKiFMA+iBhql08Hjylz/+PrjsxrKFs9Y8cPvI57sYDBz7IwjCwdbaSC3XeRgO2lIqJ5My1W9O/JFTZ1VLRTS3dmSfL7G1tkxKzVEf6Azw9vD1HFBSbSidfMFQ1xRyOalRuY/NYo2xp3CE3Gc4mRgZqo8v94nEGh1m/wWx4UH2NtbqNYAbmlrSsgvOnMtUXy6Ex9Obnxit9dqGw2ZrzNvj6XGdHGxHsjQ6QRAmxtqTLi7b88rlcgwNBnROS2QyvmBAloUKRVEtbR1jubid0KepwcjAQD3bRKFQaNSAm87opc6PJ2mO4y1IjH1cly9S+olrrd5NkqRkPCrn1NSPtW6mVCbbd/TMtQsTJ7kUJoAGBNAwZTLzit7+9DuNHEc67+2Vpx8xMtSSjaoVk8m0tRqQakkQzOfX3D8Ja3qNl+iwwBlODqWVF1byk8pkJ1PS3Wc4FpdXXbacmVbNre18gUDrYh+Cnt6OrgHzwEyMjQxH3NpjQVGURjilYCjGXnbgiuPiZB8R4qexiMafe/6tb1IOO6i4OtmHBw2oQqCiz9PTmBBma235y5fvjEt3NYfDHqrH1MhA32rg5NSeHmF1XYPWki9iiaS4vGosAfSEPk11BEHYWltqBNC1DU0kSY5vBvwE+Wvv0V/+1Jw4GOTn9dqzj5jqchXR33Ov0FpiUiKVaWTKjc7pc1kNzQPWix2F7PPFhSWVw1cPBJhoSOGAqVHb0PTK+q80Vt7unyTn/M4Lay5bpk0dQRAerk7q03FIkiqvrtNYjYXW2t7ZP91+skeW+4dFh4wk7GwsZ8YMKFWWc75k35HT6pGuspxZTOgID1dd36g+TVBdeVVdF3/A9Ep7WyvTSVnP/HxxeffA3koum61TN+HVgcvhLEiM1Rs4sSwlI7d24Bo68VGhGqt8qxgbG2rkgPK7exqa2oaqUdPa3qn146DVMDPbBhfWkMnlZ85laf1AFZdX5xeVM8ZgQp+mBldne41xmLLKusFVNelkicdffO+Wh5578uUP3v/ix83b95zRcdGW8ZWSkbth4xaReEB062hv887zj1/2SoMgNHNXpDKZ1jpxPb3CLrWC3KMj6BEeOpE8ePlPXXXxBf+ePDvq1xpgXKAHGqZAV7fgzQ2b8ovKBteOePt/j40wS0Gdr6ebualJ28W6SAqF4vTZzPtuW66+7iD92/De5z/8te8om82yMjezs7FytLd59N5bVEsDjhflz9LALjxS2fk65PYsFmvhrNi/9h5R/WDXN7X8tuugepdSSICPu4tmObOh8Lt79hw6GRbop5EAIJFK/z2Zov5by2Qyg/y8xmu+1DByC0o3btmhEWlZWpg5O2iuZvJfEBni7+xop76wvAZjo+HqFXI5nPAg3wPHklQxhKBXeCI5LSY8UCNHubaheeUTr1TVNvB4enbWlnY2loE+nk89fJf6ihXaJrdpRxBEdFjAlj//UV9K5uiZ1JT03DnxkepbCnqEm375S/WRHJ0JfZoavNxn2FpbVNVeKmpZWlF9vqg8MTZcY8uKqrozqdmdXd2qW+IjQwZvNjmq6xrf+Ehz4qCZifHrzz4aEXKZ5ZboOaAaU4rFYonWrKrs80WdA0euRqGgpOL8wGsqHk9vxbIFg5c0UqdQKA6dSFZfF0ahUBxPSrvvtuWYSghTCAE0TIHMvKKkQYvfstmsxXPiSYo6kZw+wsfhsNl+Xm6WFmYers6Bvp7qO+YXl/2wbdfaR+9Rz6HMzC06mZJB5wE3t3U0t3V09/RMRG1UNoulEYVIpTKNqXsaAv08fTxd0y8uLiCXk73ySymYbDZrfmKMaknhkfhr39Fgf68VyxaqhxoHjyUfPJ6kvpmxoUFCdOgYJ8/JSTKvqGzwdEySosRiSUcnP/t88ZFT5wan60SE+NvZWDH+e+xtrWIjgocJoD1dLy1rrFVsRLC1pZmqHJ5Cofhjz+GY8OD5iZcK15AkuWv/MTpXRCxWljyvrmt0sB1QCl1XYUG+Ph6u2ecvVQvhd/e89N4Xbz+/RnXo+saWdz77/uBxLcXmdDVpT9PRziYqNFA9gBb0Cr/6abuPp6uN1aX1FEUi8dadB9SjZ4IgEqJHOjQ0/hMHP/lOoy4yT4+79tF7lsyNH8kjcNgsC/MBOTliifTfEynzZ0arf9sUl1dt3LJDPUF/FEiS/PdEssaXgLe7y7OPrtTo6RjMzsbq+bc/U7/8pqcS3jI9FlaE/yYE0DAVtE30lsvJbbsObNt1YOQPY2ig//X6l+gCojddM/9sZp5qgppcTm769a+a+qZVK1cE+3nJ5OSxM6nrv/ypXW0ZCCaTuWhOvIujHWO8cbkcjQXtyqvrMnIK5iZEVdU2NLd1xEeGaMSs5qYm8xNjMvOKtI5LOtrZxIRrKWc2jF5h3yvrvy6pqLn31utcHO1b2jq27tz/47bdGlOjIkP9QwN8dHx+Wo711sebdN3L1NhoxbULpsnSaJOMxVIWvt194LjW4XImkzk7PmL43lMfT9fZcZF//nNYdUtHF/+pVz948I4bb7t+kYOdTVuHctX077fuUh8xNzEyvPGaeWNpcysL89tvXFJYWqEeTtU2ND+49nV/b3dXZ8dOfnfO+ZLxWiJn0p4mm826edmCwyfP8tXqxyen5zy09o0nH7pzZkw4l8MuLq/e+POfe4+cUt/RzsZy4ew4xqSTymRf/bj96JlL9RBpZibG2fnFeYPG91SYDOaiObFL582k34feHi4EQah/7ew7ctrY2HD1vbc4O9i1tHXsPXz6u61/adSHGYWmlvZT5zIHnAmTOW9m9OAlYwdLiArpnxNyqfgdphLClEMADVeJhbNjZx+JUK/9LJeT+46c3nfkNF0DeHAHsIer0103XTMRk4QM9HnmpiY19ZcKtHV2dd//9OtsFksmlydEhYYG+AyeJTknPvLn7XuaB9Y9pUX1zzLU9TT6ROJNv/y16Ze/OGy2nCQHX7SYmRo/fNfNI5+vOY4Iglhx3YJoHa8KribKnJwZToMTmejXZXZcxPDDAnpc7gN33JCcnqM+kYDf3fPxt798/O0velyOnCQ1ZpUxmcwl8xLiIkPGeObXL55zKiXjwLEBQxlyOZlXWJantpoJi0WYm5qoX7KOwmQ+zajQgJuXzd+8/R/1aDIrv/i+p15jsQgWwRqc6s1iEbdct8jHYwZj0jW3th88njS4YkZzW8fug8eH2ZHJZDraW9MBtHIUKNjfxNiQr5bfLJPLf/lz76879nE5bKlMrvre4LDZww+jDe9sZp5GzUoLM9N5M6NHMvxlZ2M1b2Z0SUWN+pcYphLC1MIkQrhKGBkavPjkA76eAxaDpcnk8sHf+2Ymxi8+8eDgRZLHhZmJifeg31SFQkGfBl/Qo7Xf0WOGU6i2bGweT2/BoMrBw7M0N1OfESWTX/oVVNHjch6779b4qLGGU6NAEMQ182c+/cjd/83uZ5qluWliTJjWehf+3u4+HpefCRDo67nusfuMjbRc/0ikssGhVWiAz9pV94y9ZKGRocErzzw8fIotk8m8Zn7izcsWjL0E8qQ9TS6H88SDd8yJjxh8l3KxIW0TJWfHRTx0541XRKWOoQT5es6K1fKUFQqFRK2cvIOd9cpbl4166USRSHzweJJGG4YGeGv9xh6MIIhFs+M0xmQwlRCmFgJouHp4url89f6LI5kRaG1pvv6VpxaPLE1wFNhs1g1L5g6VXc0X9KjPwVLR1+ctnhM3OKYcppzZUGbHRbz01ENaYw4aT4/71MN3P3TXTZP/229iZPjkQ3d8/MazE70A4TRHEMSchCiTQYtms1jE/BHXK7zpmnlvP79Go7ScVpEhAZ+/8z+ncZqy6eJov3H9S9cuSNR6XcfT4z5wx/XrX3nKcGClXiaDyRpVtv2kPU0rC/MNrz+7bOGsy0aKBEEsnB37wavPjHye4vSkr8979tF7AodNuHdzcfj87ecDfYbbZnjFFdXZ+QNW2eSw2YvnJoy8lrO/j7tGtcT+VQnTmlvbR31WAGOBFA64qvh6um395r1f/ty7def+wTXyVL25zz660svdZULPZGZM2BvrVq//4sfBKRmknOwTaemBVtbAjghycrCtrKlXvzE2IniocmZDIQjmvbde5+0+493PfzhfXK7R/ezv7f7CEw/MiY+cuIX3mEwmi0WwWSwOh83hcHh6XDMTY1dnh5jwoGsWJNr/JycODubv7e7r5Zaala9+o7WFeUL0gJqGl8mEWbYgxN/7683bDw5a4I1ma21x983LHrzzxhEG5SPkYGfzzfqXktNyduw9kplX2NzawWQq+yljwoPvuHFpRLDf4Gx+gmCO7oJtMp+mjZXFF+8+v+dQzKZfdmjkDKi4z3B6+K6bblm+aHJWIJpoHq7OP3z8+vqvfjpwVLOT2ECfd/2SOU8/fLejvc2OfwaUWRw5iqKOnUnVSOZxcrDVafjLQF//2gWzTp8dsNhQZU1DcnruLdctHN2JAYzFpbrxAFcTsUSamVeYmVtY19jc09vH5XAszEz8fdwTosIms/JRV7fg2Jm07Pzirm4Bq3+xBn8f9/jI0KEKXTc2t96z5pWSiurBEyWHOUpyes7Da99Ur1m7YtmCj994lsViyeVkRm7B6XNZTS3tdHwzMzosMiRgEtbuhknW1tGVkp5TWFrZ0tYhlkgN9Hn2ttZhgT5xkSGGA5fqnBwURW3Y+MuXP/6u+pUxNND/Zv3L6gU0pvPTJEkyt7A0NSu/qqaB/nCZmRi7uThGhgaE+HtflZ+gssra40lpZVW1vcI+EyPDQF/PeTOjx2vUAuAqgx5ouDrx9LgJUaEJUVNTXkrF3NRkxbIFK5YtGOH2WfnFNQ0D5tm4uTgG+3mN+gTYbFZsRHBsRPCoHwGuFNaW5tcvmXv9krkTepTzxeW//LnX2NjQ1srCxsrS1trS3tbK3tZKY81tmqCnV72PRk+Pa2ZqfEU8TbpCRXiQX3iQlkUWr1Ze7i4TPTQHcNVAAA0wXQh6hH/s+VdViY8WFxE8ktRPgMnRxRfsO3JafbiDyWQ+dt+tz6+5XyMjSNArVF+Lnk5/t7bEmxkArgaYRAgwLUhlsh+27UpOy1G/0cTIcP6smInLVAbQlaWFmcHABX3653Jl1De1qN8olcl+3bFPY96Y+wxHa4vLLJkBAHBFQA80wNSgKGrbzgM19U0W5iZ9InFSak72+SKNmlyRof7jvsw4wFg42dt6uDlrTI0tLK247ZHn5ydGO9nbykmyobk1Pft8aWWt+jxCNps1b+D6dgAAVy4E0ABTprq+8btfdw41kdfI0ODum5dNyfQvgKGYGBvefv2SrLxikXhAKca6xuaf//hnmHbz83JfPDcBDQsAVwcMDQNM0WevvyjHMPfeeM28WXFaFjgAmFrXLJh5101LdSpDYWVh9r/H70P5QgC4aqAHGmDKWFuYs1iEXE5q3M5iETdeM/9/j993dVSZhauMHpf7/Jr7zUyNv/t1p/psQq2YTGagr+eb61ZHh/13l20HgKsPAmiAKWNnY2VhZtra3qm6xcjQIDLE/44bly6cHTvyZa4dbK1X3nqdakidyWCGBPiMfQllgKHo6/OefuTum66d//fBE6fPZRaWVGpE0soBFiuLiBD/6xbNXjArRmuROwCAKxcWUgGYShRFtbZ3dfK75XK5mamxnY3VyONmgOmjo5PfyRf0icRMpnLBFGtLi/Fd+BAAYFpBAA0AAAAAoANMIgQAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdsHXZGABginV2dReUVnV0djOYDFNjQycHWy8356k+qf86mVze1Nxe09As6BGKpVI9DsfCzMTV2d7OxpIg0E0DQ6IoqrquqbSyViqTO9pZB3i78Xh6w7/TUjLyW1o7LMxNZ0aH8PS4aFyYKgigYcLJ5PJNv+5OzylUKBhsFuuumxfPnxl1Rbd7j7CvuKw6xN+Ly+Uwprf2Tv6H32xtbu3Q43JW33tzeJDPWB6ttb3rw29+bW3v0udxH7/vlmB/z8lsPbFY8sfeo//8e0Yklqhu9Pdy2/D6k4yp09Le+eHXv7Z18PX19dbcf0uQr8fkHLe2oWXDxq18Qa+JseHaR+5wn+HImHQURRWUVh0+eS4rv6Sru0fjXiaTaWtlMTMmZOm8OHsbq8k/vf+CnPOlG3/ZyeVyn111p6uz/fAby2TyjLyilIz8mromoUisx+U4O9jGhgfERQQNH7aOcd+htLR1bvp1d1pOIUVR9C12NpYP3LYsPip4qOuu0orajVt29gpFt1+/kMtBAANTCe8/mHCNzW0ZOUVtHXz6zxPJmXERQQb6vCux6UmKOpue9+vOgxbmpgE+7lzGdA+gSZLq4gvaO/l6elyJVDrGR6MoqrP/0fR5eqN4tLG0HkVRf+0/8de+4yR54beWZmNlrvp3V3dPW3uXgqHgcjlO9jYcNpskyYamNpFEwmQwLS1MLc1NdT3nkbeJgT5PKpUxJgtJkh18QRdfIJPLZXI5Y9JV1Tb+tH1v9vlSVfSjQaFQNLd1/LXv+KET525bPn/5olmcsUU8gh5hc2uHgqHgsNnODrYcDpuiqIbmtj6RmMFgmJka21pZMP5L2jv5v+48WNfYamZidNn3QG1Dy8YtO/OKyhUKherG6rqmM6k5Hq5Oq1fe5O/tNhH7DqVb0PvFT39m55cwGAxDA56hvn57V3dza8dnP/whkcm0drJIpbIDx1MEPUJnB5v5MyMxuAFTCwE0TLis/JL2rm7Vn6UVteVV9aPrvJxyx06nf7n5T5KkLMzGPxS76o2l9do6+KfPZdPRs6W5aWJMqJ21hUQqc3VxUG1z6mzWD9v2UAqFs4PN2/971MbKvFco+vT730sqaplM5p03LrrjhkX40R0Xyel532zZ2cUX0H+yWSwPV0dvdxdrS3M9PY6wT9zQ3JZXWEZfNvcK+37+c39rB//+25aNZcw9Lafw8x+2kyRlY2X+/ouP2dtaicSSrzf/lVdUzmAwli9KfOTuG/47r2+vUPTDtj3F5TUj2bi2oWX9V1uq65pUt7BYhOpatKK6fv1Xvzz/+D0BPu7ju+8wjidn5BWWMZnMWbGhj95zk6mJUXpO4Rc//tnR1f3HnqP+Xm72tpqjFgWllenZhSwWsSAx2tb6v3WxBNMQAmiYWD3CvnNZ5ymKMjTgOTnYlpTX9PaJktJyA3zdWVfgT51YKlVQl/pgpj8DA96SeXGCHiGbzXK0s7lyW6+to4sv6GUwGDw97uqVN8VHBTOmByMD/Wvmx/cKRRw2297GkvEfkJpd8OVPfwp6hMqfEDZrVkzYrdfNd3Gy09hMKpWdPpf92+7DzW0dJEkdPJ7iYGt1/eJZU3TWVxV+d883W3ampOepdwkPpU8k3vLnPjoCNjTgLV80a8ncWGtL87aOrkMnz/3z72lhn7i9k//T9r0vP3W/hZnJeO07jJ5eYUpGPklSdtaWd9yw2NTEiMFgRAT7Xjs/YevOg02t7TkFpRoBtFgs2X80ubdP5ObiMDsu/L9zpQTTFgJomFgV1fWVNQ0MBsPawnzR7JjquiaJRJqVX9zU0u5kP8Xx3H+BsaHBzdfMZVz5RBIpSZEMBsPEyHBwrDaFjI0Mb1k2n/Gf0djc9vMf++jo2chA/6G7rp+fGKX1YpjL5SyYFe3jOeODr3+trGmQy8l9R5IignydHPDBH5OKmoZvfv6rqKx6hNunZhdk9WdK6OvrrV5587yZkfTt1pbm99y81N3F8Ysf/+jp7SutrD11NuvGpXPGa99htHbwG1vaGQyGs6Ot3cW+ZIIg/L3dDPR5vX2ikoraRXNi1d9XuUXlOQVlLBaxcFa0euIWwFRBAA0TiKSoc5nnhX3KDEUPV8fwIB8HW6uq2saW9s7s8yUIoGHkFBTF6O9rY7NZHLb2L67ZceH+Xm50DrS5mbEywjPUf+bhO1Q50Oi1Gvsneu/RpNqGFmV8zOHcvWLpgsSo4VvV2cF25YqlH23cKuwTN7V2nM3Kv8VhlNcb0aH+H7/2FJ0DbWVhpozqeHqP379ClQN91b++fSLxviNJOw+c6OntU0acTKaiP9d8mF3EYsmplCxJf3Z+XHhQYkyoxgaxEYHl1XV//nOMJKnTqTnzEiLp/uAx7ju8Tr5ALFFOBbY0M2GxWarbzUyN9fS4vX2izq5umUzOupjw0ycS7z+a3CcSe7k5zxp0GgBTAgE0TKD2Tn52QSmdIhni72VlYRbs71lV20iSVHJa3pz4CGNDg7EfpbahJSO3qKa+qae3j8Nh29lYBvt5Bvt5ap2xRJJke2e3TC7ncjiWFqYsghD2idJzis6XVHR19+hxufY2lhHBvj4eLiwWS6N6Wp9Y0tMrpH+spDJZc2sHl8vp/y03Vd9YJJbkFpQVlFa2tnfJ5XIjQwN7W6uwQG9PN+fBHXWq8+Fw2Fbmysdpbe9KSsstr66XSKWmRobeHi6x4YFmpspwcPC+bR18OUnSz6WvT3QiJauorIrJJLzdlT8zFuamqsdnEYS5qbHW+fIURdU10m3Y3D+/nmtvaxke5OPr6XrZNBuRWJKVX3K+uKKjq5vJZNrZKHcM9HEfdesN9Rz53b1Uf6AgJ8nWji56ypShgb65qbFMLu/o7JaTJItFuDrbqxf3YLFYdHc1vU19UyuLRViZm6neGyNpw+FbQPUIyhY2Mxkqx1end6lGC6fnFJ4vruzkd3M4bDdnh8TY0JEXtRj1cbU/Wn1zctqFtIGoUL9Fs6JHErOGBniHBvokp+VSFJWZW3zNvHhDA/1RtL+JsaGRoX5NfXNWfvGew6dVaTPB/p6BPh7DPyOdPpVj3GsiWp4uuPHNlp31Ta30nzaW5kvmxe3593R3f2rTUJraOir6xwB5etyZ0SGDj84iiPjI4MOn0rr4gvrGlsrahrBAn7HvOzy5XE71Z3Pp6XGZardz2Cy6YaUyOUkqR5xomXnF+cUVbDZryby4y34kASYHAmiYQPlFFU3943TWVub+3m4sgogO9T96Ok3YJy6vri8pr4kM8RvL4ze1tP/85/6zGflyta9aBoOxY++xGU5296y4JjY8QOMHvq2D/9L6jc2tHW4uDm8+93BxWfVP2/c1t3Wob/PHniMBvu6P3H2jx8XSYDK5/MvNO1KzClTbFJVVr3l5A4PBcLC1eveF1fSMFplcfvRM+u+7D7d3Xig5orL1r4M+njPuu/XaID9Prefj7GDz1v9WFRRX/vDbHjrZl3bo5Lmf/9x/y3Xzly9M1PgBa2nrfPH9b9o6+J6uTo/de/OmbX+XXJxRdDIlc//R5NeffYjDZr/ywbcNzW16etz/PXZ3XESQxolV1Tb+8teBjNwijeoWf/x9xN/b7aE7r/f2cNHa+AqFIiU9b/Of+xqa2tRv37nveICv+6q7b3TXsfW0amrtePH9b5RVny9qbe96/p2v6H8vmh3zxIO3NjS1vfLBt518gZGhwavPPKC1kFx9Y+srH27q4gtMjA3fWPuQr5fryNtw+KGS1o6ul97f2NLWaaDPe/GJeyOCfcf+LqWRFHX6bNavfx1Sf3+eOpu9Y9+xW5bNDw3wHuasxnLcYaTnFHb2Twg2NOAtnRc/wvplXC4nPiIwK7/Y0dY62M9TvcNUp/Yvq6r7dceB7IJSzffqP0ddnezvvnlJbETg4Gc0ik/lqPeauJZXZm7UNjQ0Kz9rLBYRGxH0wO3Lenr69vx7evi9qmsb6Qjb0tx0qDp3djaWjrZWXXxBn0hSWlmnCoLHsu/w2Gw2QSgjZ40mUkbN/UVdWBcjaXoizYFjKRKJ1N/LLX7QNxjAVLnKB7xgCokl0rOZ+XK58vsx0MedDpI8XZ1cnZVlE/pE4qS0XPU+Bl0VlFS+/MG3Z1JzNL6CaTX1zR998+vO/SeGOoRCoTielPHp99s1omdlj6xCkV9U8cFXv9TWN4/8fEiK2nXg5MYtOwf/4tKPWVRW/e7nP5/LPD/UI5w+m/3V5h3q0TNN0CPcvH3fpq27xWr1j9WJJdIft+9VRR40e1ury1ZtO5uZ/8oH36ZmFWhEJPQJny+pfOvTHzPzirU+neNJGR9v+k0jela13nodW2/KjboNJ+hdSpLkn/8c/eyHPwa/P4V94l93Htyx//gwH58xfjq06hOJcwrK6HEAF0c7T1enke+bEBXy82evffHOs3fetNjI8EL388jbn6Ko40kZr364KSOvePB7VRnq1Td9+M3W7X8f0ajmNrpP5Vg+yxPR8ipMJtPL3fmVp+5/Yc3KkYxCUBRV39RGh6RWlmYmxoZaNzPQ59n1z39VKBQ1F6ttjGXfyzI1NtTjKEeK+IJe9RQUQY9QKlNmjJibGHMuDiWlZRcUlVVzOZyl8+NGmCICMAnQAw0TpbahmS6xxNPjxkYE0sP0xkaGMWEBRWXVFEXlFJQ2NLWNbkJYTX3TZz9sb25VxhY8PW5CdEh8ZJCdtWWfSFxYVnX4ZGpDc5tEKvvt78OmJkaLZscMfoTm1o7te46IJVIXR7uFs6P9vZQd5OXV9QeOp9CzHuubWvcdTV618kYWQRBMpperM0lS7R386nrlj4SJsaGnqxNBEJbmpnr9X/Ql5TV7Dp2Sy0mCyfT3cV+QGDXDyY6nx23v7E5OzzuZkimWSAW9wj/+OeLjOcN8UEpGawefPh8zE6Ol8+PDA31YBJFfUrH/aHJrexdFUYdPpjrYWt+wZNbgvqv6ptb6plZjI4PrFiZGBvu2d/L//vd0XGSQPk+PnuylVWlF7be/7KLXv+ByOPGRQQnRIfY2lr1C0Zm0nONJGSKxpJMv+PH3fxztrOnfSBWJRHo6NYfuf1qQGBXk52nA06uqbdx/LLmkopY+pX+OnFl9780jbL2h6PP0Qv29unuEgh5hRU09SVI8Pa6PxwwOh81kMt1cHNTHf8dimDYc9WOO5V16JjV3x95jMpkyHLQ0N106Ny4k0IvNYpWU1+w/nlLX0JKcljsRxx1Ge38ODB3G+XjM0BoHD4XL5Qy/bs7w7Z+ZV7xp62468VdPj5sYHZIQFWxtad7d05uZV3L0TBodeP2595iRkcHyRYmqhx3dp3LUn+UJanmal6sydI4I8R1qDsBgiv4xHDpCtTQz1Rsiv4jZP0jIZDIVCkXnxdKEY9n3sqwszKwszPiC3vrGlk6+wNrywqTAqtrGPpGYIAhPNye6B7pb0Hvw2FmpTBbs5xkdFjDCxweYBAigYUJQFJWRU9TdH5w52dv4el4YMadrFe05fLqjs7u9szs9t3AUAbRUqvylpPs+rSzMnnroNvVx8wAf94WJ0V///FdKRr5EIv1r3/FAH3cHO2uNBxFLpASTOTchYtXdN6o6V7w9XOIigz746he6smxuUVlHZ7eNlTmLxbrzpsUMBuOfw2e++3U3pVC4OTu89OR9quVgKIpKzyns7o9Wo8L8n111lyq8mOFkHxbo7eXm9N3WvyVSWXV9c1FZdXyk5kCkRKJcl8TZ0fZ/q+/2uNi35+vlOjM65KNvthaX18hJ8sCx5OhQf61FDJSzqe5bMSs2jP4zMtT/sm246+BJukyvibHhmvtWqK/+Fezv6e/t9vXmv/pE4tqGlpNns269br5G4M5kMmMjAh+/b4WqdpWHq1NkiN8H3/yaW1DGYDCUabtd3daWl2+9YViamz776F10L9QHX/8qIiUWZiZPP3z7RFSB1bUNJ+5d2tXd8/ehU+L+t4Srs/3/HrtHNYDu4zEjMTbs8x/+SMsuGPfjDq+lrUPYJ+qvlsB0d3EY9xl7Q7V/V3fP738fpqNnS3PTJx+8NUrtpQkL9Jk/M/Ljb7dV1jZKZbJd+08E+rjT6UOj+1SO+rM8cS1PG0XtfFJO9gqV7cZkMs1MjIa62iQIwtRYea+if5xh7PtelpmJUWiAd0VNQ31T68HjZ++4cRGHza5taDlwLIUkKVtrC1WGUkpmfmlVrZ4e99oFCeMyZwZgvCCFAyaEoEeoXKBVoWAymZEhfqZqw39O9jb+XsplqyiKSsnIH6aLdChlVXWZucq8Aj097v23LxucdWpmavzQndfP6A/NG1vaz2bma30cZ0fblSuu0RiaNDc1Xjovjs427hb00hmfl6VQKOoaWxQKBcFkhgX6aHTOEQSRGBPm4zGD/pWtqK7XunibibHhY/ferIqeafY2Vo/cfSM9kN3c1pmarT0DxMdjhnpCOU+PO/yKFZW1jbmFyjCXzWLdvnzhzJhQjXhoZnQIPeleOfErr1g46KfRwc7q/tuWaVR+NTM1vnZePN2pzBf0dHSNtEdqOtC1DSfuXZpXVE5X3jUy0H/wjuUa6afmpsar7r7BxdFuQj8dg3ULeunhdT0uV+us1glq/6z8Ynoqm/IZ3bZMPXqmubk4rLn/Fvoz0tbJP56UQX++RvepHPVneeJaftSkMrlqxdDhr1eVPf1MZZCs2n4s+14WQRBL5sbOcLIjSerPvcfWvvH5Gxu+f/7dr6rrm9hs1rKFM10cbenJx4eOn5XLyUAf9/CgEWVXA0waBNAwIYrLa2oblCmwxkYGkSF+6sEZh8OOjwzi9ifAVdU2FpZW6fTIFEVlnS/p6e8a8erv8tS6mbWlWVxEEJPJ7N++VKQtezg0wNvaUlkMS4OTvY1Rf5UAuZzsGyLtWBOTSeeoUApFYUnl4GRlA329m5fNe/7xe7794Pk7b9S+Hl5MWIDWFXG93C48TYqisrU9F+WQuqeLTtHe+eKKnv5LF0d764RoLYuScNjKl8nczMTT1cljhiM1KPE0PMjXYdBSYcrsWCd7IyNlR5FMLqdfpivCKNpwgt6lJEVl55fQoaqft1uAtreErbXFnLhwoj9qGa/jXpZQJKbXwWGxiLFktujU/iRJZuaV0Kksvh4zYsK1D+J7ebjQa+soFIrcovILEwlG96kc1V4T2vKjplBQpPzCJ5fDYQ8zaMBmXXg3qVLMx7LvSDjYWT/76F1ebs4URVVU16flFHYLeg0NeCtXXLN8USJ9uNOpOZW1Dfr6etfOT1BVbunpFZ46l7397yM79h3LKyyfknXsAZDCAROCJMmzWfn0ALSXm7Ob2mLLtADl2KVVdV2TuD+VNiLYd+SlnaQyeVlFLZ2Z5+HmZDhE1whBEO4zHDlstlQma2pp5wt6NH7yWSzCbYhhaAN9Hn0+CoVCPrJvZyaD4ebskJSWq1AoktJyu3uEi+fEhgf5qLq3CYKIGrbkCIfDVraDtuxGFosVGuB1LCldLicbm9v53ZrPhSCYTvY2Ix9SJ0myrKqOng3m6eo0VFmoiGDfX794XevDsliEh4uj1rv09Dh0GERRI2296UDXNpy4d6lQKKIvPplMZoC3m9ZKFwRBBPi6Gxjo04Ps43Lcyz6pAcMmQ4zoUxS1fc+Rvw+eUtBVuwdhMph337xk+aD1CIdq/+4eYV2jsuw0k8kMCfBSRVEaWAQRHuh95FSqWCJt6+hqbeu0MDMZ3adydHtNaMuPGkUpSMWFV4056HJLHZNJMPtfVMV47DtCHjMcP3j58dScwsKSSolU5mBrFR8ZrEpRa2nvPHwqlSSp0ADvkAAv+t11Ji33h9/2qMry9Kfjuzy68iZvd+3FggAmDnKgYfw1tXTkF1VcKLcUHjj4F8LCzCQ8yLemvlmhUOQXl9c1tqhKnl2WsE/UfjGt4vS5nNzzyjwErcRSKT0Rvk8k7u7u1Zi0zmazjfs7SgdjMpn0D7liJOvk9iMIIjYi8PCp1Oa2DkqhyC0syy0s43I43u7OoYHeMWEBri4OwxeONTLQdxy6XJqNlYUBjyfoFQpFok6+QGORWy6Ho1N2YJ9I3NHfhkwm08nBdqgTG67Pic02NtZ+ROJi6ymb78pZ9lzXNpy4d6lQJOJ3KztQ2WyWxgutzsbS3MTIQCOAHq9Ph1Z63AvdwxRFyaRDXhrJZHJlX/UQHx0mk6m1y3Co9hf2ifgC5VQKDps9fD1BexsrQwN9sUQqFkvpRhjdp3J0e01oy48aQTBZzAunqjVtTKX/s6p8yejqcmPcd+R4PL3ZsWGzLya+q1AUdTIlq7ahxdCAd828+AtzSfNLNv68U9ArJAjC3taSJKnWts7i8poPv/71xSfvU1UdBZgcCKBh/OUUlLZ1dNG9TSeSM1O1zXbid/fQ8066ugSp2QWuzvYj7PyTSmWqqSpdfEHXCOZ9kyQp6l/1Sh3BZLKHXr9jFFyd7R+447qvf/5Lta6BVCY7X1J5vqRy265/HWyt4iKDFiRG07l9g+nz9Oi8Ea0MDfTpTnG5nKQncg14LgRTp9UZpDI53YbM/sTrke84ca035XRtw4l7l/aJJHQuKYfNHqrDla5rMfje8fp0aGVibMju7zqVSGTdPUMu3mFgwLO2MKPHN1QUCgVf0DPMEP9Q7S/sE9P5G1wO28RouPcqj6dHh1lyklSlRozuUzmKvSa05UeNIAj2xXX+JDIZRVFDfc1KZXL6cpfDYo9937Frbu04diadoqjIED+6snuPsG/X/hOCXqGhAe/RlTfNjY8gKeqff0//+tehxpb2HXuPrX3kjuErvQCMLwTQMM76ROKzmfn0L6WcJAvLLpPiTCkUZzPyF8+J1ZiONhRlpX1dMu3oQ+i6y+jMjA5xcbDddfBkSka+etegQqFoaG77a9/x/UeTb1g6+7brFgz+oletLDB0liHzwnPR1htED6GOEElSqjK0V1kcPBY6teHEvUtJOUlHn0ymcgxnqO3ZLGJwws+EfjpsLM319fWkMhlJUY0t7VojKoIgblk2/5Zlmot1t7Z3vfLBt6pV9Ebe/iRF0p3ZTII5TGvQzaV16GN0n0pd95qe30tcLkdfX3lRoVAo+vqGK5Eh7BPTTUZvP8Z9x4iiqGPJGY0t7SZGhtfMT6BbuKKqvry6rn+uSOCs2DCi39J58dnnS7PySwpKKuubWkc+kgkwdgigYZxV1jSUV9frtEtdY8v54gpV+arhKesK9weaLBax9pE75iZEMqYTFye7px++/ZG7b8jKK07PLcotLGvr4KuGs0ViyZ//HOVyOLcsm6cRfJDUhbBJK6lMTo+isgiCnn85FiwWoVo9m+7eu+op23ak+TjjYCzvUtWELUqhGObVUU9RHZfjXpa1lbmNpXl3/8oXJeU1Upl8vOZcDqN/QboLs/SGny6mbJD+y0KmsjObNfZPpU57Tc/vJYIgzE0vdEx0dfcM9QGgKKqr+0KXuWpYYyz7jlF9Y+uJ5EyKoqLD/H37C54oA+ia+j6RRJn97+OmunTk6XH9vFyzz5d2C3prG3RIBQQYOwTQMJ4oikrNLugVKnMMHO2sn3749mEWjmrr6Prku987OrslUtmZtNzY8MCRDMBxOGx9nnKCDkUp6DLG05CBPm9mTOjMmFCKomobWjJyi5LScsv7K16RJHX0dNqs2FCN3EexWCoRD1kEqkfYJ1UNZI8q6UIdl8M26G9DRX+xuWEGZ68wQ0fJMqmy33TSTmQs71IDfZ6+HrdLec7DlTGRyi7lDIzLcS/L1NjQ38etrErZC1hWXV9b3zzUMu/jyFBfn46WpDL58CUvhX0iumYOh8020BbJjeJTOfK9puf3Eqs/V/jCKidd3X0isdZEc4VC0dzWSV8b2Flbjn3fsSAp6siZtJa2TuWSUvPi6cQeiqJa+69euFyOeglFgiCsLMyY/Xt18EdUchRgvFwVv5owbXTyBZl5xfSXabC/p6+Xq5O9zVD/Bfp6BPleWBqgsLSKLnx7WUaGBnSyh0KhKKuun1YdqBRFdfIF6ov0EgTh6my/Ytm8j1574vbrF9Jj0J18QX2j5lh2n0jc0t451CM3NreJxMpoyczUeIS5LsMw0OdZmF9ow/qmtqHme/UI+37YtueH3/45lpQ+wnrYU0KZ3dKf36JgKLSun6ws5tArlEqVheEmx1jepYYG+pYWyrooJEXV1DUNNX+rky8YHFBO6KeDIIj4iCCj/iiK391z5EzaJFQQMzLUNzdTBkxyOVk9dGvQaxnSuRY8Pa76Z2R0n0pd95q230suDrZ0XfbW9i5+/8pWg3ULepta2i/WJrIfl31Hrbqu6dTZbIVCERcZ5O3uTN+ouDhWpsyVH5i5xGazlFVALq5FBTBpEEDDeCooqWxsVn6Z6vP0osMChq87QVcapleI5Xf3nM3KH36uN02Py/F0c6IDppLyGrrElfaTKa38ZceB40kZlTUN4/VLP1Q1p6q6xpfe33j7o688+crHNfXKGmQaOGz2rNgwuu+EJCnJoGBOLJHmF1dobQGpVJaVX0KnS7q7OJoN3ak/QiwWy8vdma7dWlFd136xJpSGppb2EymZuw6c+GbLzsraxolrvTHicNj0O00mI4VDJGtW1zVNZgA9lnepgb6el6sz3fOXV1ROr8A3WFFp9eC7JvrToVrrRKFQnEzJPJsx4UuBGBsb0uvIKAs8F5bRo1uDyeTyzLxiOsaysbKwtjAb9adydHtN7ffSMGY42dNLzHR2C0rKa7RuU1XXRC8/bmJk6DHDaVz2HR2SJP89ca69k29pbrpkbpwq04zZXx9T+Ta4mKijIrs4hXHsuW0AOkEADeNGKpWlZOTTC0A42lmPpDCnf38XNf3rmJZd2DmCqesEQUQG+9FlVju6uv85fEZrYNTTK/xt17/b9xzZ8O22Tzb9Nor1DrUf/WJdJ2WFO7WOW54et7W9s1dZcqs3PbdIaxzcI7zQCaq1ngBddLamvwCwhryi8uzzpfSPdEx4gOpHZSyC/Tzp7JrGlvbT57IHnzBJUSnpeXQVAhtLc3r5tAlqvTFS1qPoXy5OJpdrXeWxvZOfnJY7TIr5uBvLu1S5b6ifQf98rIqahjOpOYN3bGnrPHombfAznehPB5fLWXHtXHoddWGfeNPWv1PS8y573dvJF2zbfaipVXlprSsWQUSHBtCX2WVVdSdTMrVull9UkZqlrPbDZDJDA7zoNKfRfSpHt9fUfi8Nw9rSLMDHne7CP3wqdXBHskgsOXTyHJ0O5OXm7KxWWmQs+45OeXV9ckYek8mcGROintB8IVWjvwYivco6jaKojq5uRf/7xLJ/VA1g0iCAhnFT39RKLyvIZDLDg3zUl+8eipmpcWSIL91tU9/USi8ufVneHi7h/cvkKhSK40kZW3bs11jQS9gn+vnP/bmF5fQ3b0J0iPk4rTysHNDsP1uhSKzei2xlYRbgq/yloSjqn8NnMnKLNHbs6RX+ffAU3WVoZ2Op9ZemubXjm593asQZBaWV3/6yix6b9vGYERroPS5PxN3FkV5qmCSpHXuPHU/KUE8Rpijq9LnsA8fPUv0LGsdFBNEdURPUemNkYmToYGdNvx+OJWUUlVWr39vJF3y/bQ+9FvRkGsu71NfTNTxIua9MJt+689Cps1nqYVxnV/e3v+4aakxgoj8d7jMc779tGV1ysYsv+Gjj1q9//osexB+M393z177jz7z+6ZFTafQQih6Xo2sOUrC/p5+nKx3Gbd156PDJVI109rzC8q827xD0KuMqWyuL2fHhdE7/6D6Vo/4sT+H30jBYLNbchAg68aawtOrH3/9RT6wXiyXbdv17rn9RcZ4ed0FilHrZ/rHsOwoyufzg8bNdfIG1pdni2bEaA5iuTvb6PD2SpApLq1Sd0FKprKR//RoTY0ONxe0FPcKjp9P2H03efyy5oLRyLCcGoBUmEcK4ycwrpqufGhroayzfPRSiv3vp4PGzgh6hTCY/k5qbEBmsdek1dTw97u3XL6yorm9obpOT5O6Dp7LzS2fGhMxwUg71VtU2nknLqWu4MITq5+W6eHbMeE2SMzI04HDYEom0pr7pt93/hgX6SKXSyFB/Y0ODpXPisvJKOrq6u/iC97/6JSrELyzQ28LMRCaT1zQ0n0nNpZeX43DYS+bGDfXDWVBSue6tL+clRHq5O8vl8tzC8qS0XLqDx9zU+M4bF4/XYh8cDnvFtfNKKmrqGlt7+0Sf//jH6XPZMRGBFmYm3f0dbxm5RfSAuIeb05K5cePSgMO03hifS3xEYHp2oVQma+/kv/3pT/MTI/08XWUkWVZZdyY1p6Or28jQgMthj2SIY7yM5V3K0+PetnxBWVVdc2uHoFf48abfzqTmRIcFGBroV9U2Hk/OaG7toMtT0AM+43XcEZoZHaJgMDb9sosv6JVIZQePnz2elOHr5Rro4+5oZ8PT4/YK+1rbuwrKqopKq+gVSWmuzvaP3HWDrheBxoYGd928uK6ppaOzu7dP9OXmP0+czYwLD7SyNO/pFWafL03NLqDzX5Xtdv0CN+cLS59y2OxRfCpHt9fUfi8Nz9/bbf7MyL2Hz1D9V5gVNQ1zEyIcbK07OvmnzmWXlNdQCgWTyUyICh68AvlY9tVVSXnNuazzBJM5Jy58cL18LzdnV2f7wtKqs5n5kSF+M6NDSIo6kZJ5vli5aFeAj7vGQlRtHV2b/9jX1d9rvnxRYoC38qIIYBwhgIbx0dMrTM0qoEfJ3V0cXC/+hl2Wq7O9j8eM9JxCBoNRXFZdUdswkm86V2f7tavu/OS73xqa2pQZrvVN1fVa5iB6uTuvuX/FUEtVj4KTvY25qXFza4dcTh44lnLgWIqJkaGdjZWfl6u3h8vdNy/5ftuePpFYIpEmpeUmpeVq7M5iEdctmLkgMWrwI+vpccMCvLPySzr5gr/2H9e419TEaNU9Nwb7X5hzOS5cnOyefOi2Tzf93tjSTpJURl5xRl6x5jaOdmvuv8XGynyiW2+MjxwbEZSRV3wyJUuhUAh6hbsPntrNOKW619CAd++t15zNyJ/MAHqM71L3GY5PPHDLZ99vb+vgy+VkSkZ+ilrCMYtFLJkbV1ReXaGtZOREfzoIgpgdG+Zsb/PT9r05BWUUpcwDzi0oyy0YcgTJwsxkydy45YsSR1dDJsDb/ckHbv3ypx3tnXySpLQeS/kq33LtglnR6jeO7lM56s/yVH0vDY/DZt9xw6K2jq6zmecVCkV1XdPm7fs0tgnx97r31msHd16MZV+dSKWyA8dSBD1CRzvrBYnRgy8tTIwNb752bm19c09v30cbt/6177icJGvqm0iSsrW2WLFs3iQUVQRQhxQOGB8lFbX0TwVBEFFh/kb9Oakjoc/Ti4sIpJfz6BH2paTnjXBHPy/X915Yfc38eIP+vEMNJkaGK5bNe/PZh+nun/HiYGd1+/KFhgaXjiiSSNo7lVWrCIJYOCv6pSfv8/WcQc/PU8dkMmc42a195I77b1+mtVofwWQunhu75v4VVv3zn1RYLCIyxO+d/60aYZ1snQR4u7/z/KPzE6PoufbqeHrcJXNi333hUS+3CxPhJ7T1xkifp/f4fStuv2Hh4OXZ3Vwcnn985fyESDpTaJKN5V0aFujz9v8ejYsM0lhAxMhAf+WKa265bt7gt9m4HHeE3Gc4vrnukXeeX5UYEzrUIppsNsvHw+XBO5d/8/7/7r55yVgqMEaF+r/3wuo5ceGD36tsFis6LODd51cvWzhTY9x/dJ/KsXyWp+R76bJMjA3XrrrzjhsWDf6AGOjzblw6+8UnVmp884zLviN3vqQyPbeQIIi58REOdtqXN48JC1jzwC2WFqYymby0sraypoEkKfcZjs8/ds84fk0BjJByovdItwWYlgQ9wryi8pr6JkFvH5tFmBobuc1wDPB20/oDNi4am9vSsguVVeeYDAtTk5jwQPUBR7pebFFZVXNbp0gkYbNZ1pZmfp6uXu7Og+f/Nbd2vLR+Y3Nrhz5P74U1K6NC/ftE4ozcoqq6RolEZmNlHhrgTVchmFDtnfycgrL6xhaRWGKgz3NysAkN8B6XvGddW2+MhH2i7PySqvomoVBkYmzo7+UW4OM+jmt0D9bU2v7S+xtb2joN9HkvPnEvnVk+vu/S2vrm7ILSlrZOgsl0crCJCvUf+UszOZ8OsVhSVl1fVdvYxReIJVKeHtfU2MjGytzf2029au+4aOvoyi+qqGtq6esT83h6jnbWIf5e9LzGYej0qRzjXlP1vTQSgh5hTkFpdV2TsE9Ef9LDArxH2Bc+ln2HR1HUqXPZhaVVhvq8ZQtnDh+O87t70rIL65pa2MpqQi7hgd5j7PwGGB0E0ABTaXAAjdfjytLU0v7ie9+0dnQZGvBeevK+sECfqT4jAACYcEjhAAAYPZlMTheFYDIJjSUeAADgaoUAGgBg9JSVKPpLQHA5bLrgFwAAXPXQXwIAoLNeoYjLYcvk8pMpmUK6zqCZyVgmyQEAwBUEATQAgG4oivp158GDx1KUq3tcXNPB38uVXtwRAACuegigAQB0I5ZIa+ubVaEzXQB4cA01AAC4WiGABphKZv0rpIjFEhaL5eHqhBfjikCSpJODjaBXKBJJjAz1QwO8ly2cOV7LzQAAwPSHMnYAAAAAADrAgCMAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADogK3LxgAAVx6Kok6n5TMYjFnRQQSBXgOYDAqFokckZTAYxvpcJpOJRge8664yCKAB4Cp3KjXvo6+3MBgM5hP3zY4JmerTgf+Enj5pTQufwWDMsDMzMdCb6tOB/wS86yYTOmMA4CpXWlFL/6O4rGaqzwX+K0QS2YV/iC/8AwDvuqsJAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdsHXZGADgCrbxQOFr+7qm+iwAACbQ0feWoH0nAXqgAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAlQinDEVR67/86e9DJxQKhrGhwdsvPJ4QFXrZXT7+9tcdew8rFIyE6NDP3lrHuHpRFPX15j+27txPUYphNmOzWHp6HCsLM1dnx8gQ/8Vz4s3NTKaktaUy2esfbTx2JlWhYHDYrLWPrlyxbAFj/NTUNz35ygdNLW23Ll/03Op7h984t6B03VufdHX36HQIFkG8/PRD1y2aPbYzZTS1tj/x0vs19c08Pe67L6yZFRehsQFf0JOZW5QQHcrT447xWAAAMBEqquueee2jptYOBkP5u7n+laeiwwKH2Z6iqJyCkj2HTuQUlLZ3dBEE4WhvExsedNO1810c7Yc/1lj2nSoIoKeMQqHo6hY0NrcpAw4GY8M3W7w3zLC2NB9+r25BD71LZxefcbUT9Agbm9sUiuECaFp5Vd25zPztfx/66Juf1z1234plC9ls1iS3dlVtw/GkNHp7BoOx+8CxJXPjjQwNGOMkv6isoLhcoVD4eLhedmOZTNbU2t7FF+h0CIIg+kRixpjJ5fKWts6mljZ9Hk8klqjfRZLkwePJGzZusbW2jAkPZCCABgCYfiiK2n3weG5hKUlSDAZDaGQokUiH2b6LL3j/ix//2ndUKpOpbqyqbUhKzf5h2+4nH77zvtuWczmccd93CiGFY7rIyi/66fe/SZKc6hOZjlgswtjIwMTIcPB/+jwek8lUbdnS1vnKB1//+tc+ilJ+5ieztU+dzWxubVf9mXO+JK+obLwenKKo1Kx8sURqa20Z4ONx2e1ZbJaxofYWG/yfxsXGhNqx98ial94vr6pjXP6yCAAApsa5rPxtOw/Q0fNl8QU969769LfdB9UjYPV73//8x69/+kMuJ8d336mFHujpgiSprTv3x0eGJMaGT/W5TDueri5bv3nP3sZK673dPb0ZOYW/7z549Mw5uZwUiyXfbP4jPMgvJMB70lqbL+g5cvIsSVImRoaebs5Z+cXdPb37j5yJCQtkscYhPO3kd2flFzEYDF8vNwc7m8tuHxbom7Lvl5E88tEzqU+/+iG/P9kjwMcjLjJ47GdrbGR4983XdvK7ORy2+wwn9btEYsnwOTkAADC1CkoqXn7/y7aOrpFsTFHUlj/+OXrm3DDbyOTy77fuDPL3WpAYM177Tjn0QE8jXXzBJ5t+HeFbFlRMjY3mJ0Z/88FLj99/O92Z2tTavuvA0eE7mMe3tc8XlxeUVDAYDAc769tuWKLP4zEYjNPnMmrqm8bl8StrGmrqmwiCiA0PGse84dKKmnc+/Y6Onu2sLd9ct3pcss3MTIxXrVzx4pMPPrf6Xi93l/E4UwAAmAwnktMfee6tssraEW5fWVO/Y+8R9R5iYyODmTFhESH+HPalXlpBr3Dz738LeoTjte+UQwA9LbDZLIJQvhZI5Bg1Lofz0J03hgT40H+mZRd0DpEBPO6tTZLk4ZNnBb3Kz3agr+fs2Ag3FwcGg1HX2HL6XCZjPGTlFQl6hCbGhmFBvuPygPQlxNuffqfMpmAwDPR56x6/b/gJIgAAcBXr7un98OufH/3fOzp1/ZxIyahrbFb96ers8PvGD7Z/+8Hunz759K11xkaXJgJl5xfnF5eN175TDikc00JUSAClUKRm5Y9XakFZZe2J5LTi8mq+oIfL4cxwso+LDImLDNbjaum8lMpkza3tcjnJYrFsrS21dnCqb2NnY6n1cXQ97rgzNTGKDg3MyitSKBSt7R0dXXyt0wTHvbWbWtrPpGYxGAwOm50QFWpvaxUfGVJYWimXkweOJt2wdJ6ZifFYHl8kEp/Lyqcoys3Z0d1lQEbEqEmk0s++30rH9ywWsfKW6268Zt4w2+v0ysrlZFNrm0wmJwjCxsrcQF+/Pz29Q9gn6uIL6FmhYqm0pr5Jn6fH4bDtbawnMw8bAADUCXqEuw4c/fG3v6tqG3RqGZFInJyWo0qVJgji1uWLg/296H8vmZdw4NiZA8eS6Ht7hH1nM3LjIoLpPqyx7DsdIICeFkyMje6/4/o1L77f3smnUwt8PF1trCxG8VDVdY3rv/zp3xMpMrlc/favN//h4+G67vF7F82O03j/VdbU3/XYiy1tnWYmxj988npshJYs2PKqursff6m1vdPC3HTzZ29FBPuN/bjjjiAIM9MLoapcTmnUf5iI1qadzcyrqVNerzva20SGBrBYrPmJMX/+c1jQK8wvLsvOL56bEDXqB2cwGA3NrcVlVcrM5iBfrUX6RuHPfw5v23WQ/uaanxiz5sHbh5rjPIpXtqm17c7VL1bVNujzeF+998LiufFSmeyFdz8/cupSoltmbuHi21czGAw3F4ffNq53drAbl+cFAAC6yi8u+/Crn+lxVBqLRbAIltaJferau/gV1cphTJqJsWFcZJDqF4Gnx50VF3H41Fk6SUOhUOQXlkkkUn193hj3nQ6mSyAPUaEBK2+5ju6Hy8ov2rx9zyhSC9Kyz9/12Iv7jpzWiHVoJRXVa15av3HLjnGfzTpVx9VAUVRdYzPdwclhswyG/piNS2vTRCLxvydS6G+Z6LBAOhAM9PP09XJTXjT39u0/emaMT7ygpKKto5Onx40Jv/TlMhbJ6Tmfbtoq7r/A8Pd2f/WZR4bqI58mrywAAEwaHk/vyYfuDA++fMZgQ1Orer1Uc1MTextr9Q1cnRwM+icFXdi+uZXf0zv2facD9EBPFyyCde+t153LzEvJyB1dakFJRfVzb35Cpy4Z6POuWZC4dG6Cs6Ndr7AvI7fg992HqmobxGLJZ99ts7Iwu+36xeN15lN13MFq6ptS0nPpf9vbWluZm01ca6uUVtbS9TEM9HmL58TTQbm5qcnC2bGZeYUkSSWlZlfW1Ht7zBjdkyJJ8mxGnkQqc3V2GEkBu8uqrmt8c8Om1vZOBoNhbWn+2rOr3FwcJ/qVJZhEsJ83SZKNzW3F5dUMBsPC3DTI15PFImytLfV5emN/XgAAMHZ21pavPbtqdnxkamb+ZTdu6+hSXz3AzMRY4/vc3MyEx9NT9W13dQu6BT10Ta2x7DsdIICeRiwtzNY+ek/p/2pGkVoglki//umPypp6Onb86LVn5sRHqu6NDgu8dfmil9778uDxZJFY/M3Pf0aHBQ4VNulkqo47WBdf8MFXm+n8LYIgZsdHDJ/tMJbWVqEo6nhSWnuncpkVD1fncLXMltlxkT/99ndTa3tTa9vxpLRRB9CdfEFuYamygJ2nm73tWL84BD3Cdz/7vrBUWTCEx9Nbu+qemdFhk/DKstmsZ1bdzWAwNm/f8/pHGymK8vN02/TRq+O40AwAAIwFm81aMjdh3WP3erg6j7DkRWdXt1xt/NZAn6c3cBqVgT5PfYqLRCLrFvSOfd/pACkc00t0WODA1IKR1ojIKyw9kZLOYDD0ebyXnnxQPdahWVmYv7r2EV9P5SJ21XUN/55IGZcTnpzjkhQp6Ont4gs0/mvv7Kqpb0pOz/n8+2033P/MviOn6fwNX0+3W5cvumy2w6hbW6WT333sTCpFUUwmc25ClKW5qeouD1eniBB/uub0wRPJui4KqFJWVVtb38RiEbERY52LKZXJNm7548hpZSIyi0XcddPSW69fNN3eUQAAMMn0eXrXLEj8feMH36x/ycPVeeQ7CnqF6qsFc7kc1sBfXjabpce9NMFGJpf3CkVj33c6QA/09EIQxMDUggPxkaGXTS2gKOr0uUy6mm+wv9fcmdqnrDna2SyaE19cXk2S1OlzWffcsszQQFkeYdQm7bjlVXXzVzwywo1dHO3efv6xkdQzHl1rq8vKKy6trKFHmuYlRKmH7Hpc7tJ5CUdPnxNLpEWllek5BYvmxDF0l5lb2CPsMzM1HnsBu3/+PfXT73vofOVZsRFPP3z3UBH5VL2jAABg8oUH+YUHadYGuCyKojRmGRIEQbAGBMFMBpPJvHQLRSnk/TNqxrLvNIEe6GmHTi2wslDm79KpBXS66jAkEmluQSl9JRfk62liZKh1M4IgAnw86Ou5mvpGOvFgLKbquEPh6XFvWDp369fvxYQHTVxrq8jl5L8nU+gUrmA/Lz9vd40NosOD6KyGPpF47+FTEqlUxyfE6BOJ0rLPKwvYuTi6jy31JTOv6IOvNgv7lJfvXu4ur61dNUyKy3R7ZQEAYBqiBq4sSxBMJpOpfovyb7VbFAwFpaDGvu90gB7o6YhOLfjix9/kcpJe7GPdY/cOsyJ0d4+wubWd/vc/h08lpWUPtaVILKHLKfQI+9o7+TOcxrTs3KQdV5/H8/ZwYV9cl4iUk+2d/MaWNopSfpZ4etyZMeEzo8MWzIpxdVauYDKhra1SU994LjOPHmZaNDtucOerrZXFrLiI4vJqhUJxLjOvvKpO11mA9Y2tJRXVTCYzPMjP1MSIMVoNTa1vfLSxqaWNnr332tpVwy8QOFXvKAAAuIKwBiZdUJRCPSuDLj9H/1LTCCaTffHndSz7TgcIoKejQakFyhoRs+IihtpeLJH09PbR/25t7xxJH6pcJu/r74wci0k7rouj3Q+fvKE+95aiqOS0nHc++76gpEIskVZU165YtsDF0W4SWlslKTW7obmVHmbadeD40TOXihyrtHXwmUymQqFoae88evqcn5ebTnXo8orK2tq7eHp6MeGBoy5gJ+wTffDV5pyCkv7EEs5TD905+3LPbqreUQAAcKUgCEJff0DdDIqiqIsLo1y4RRkDX7qFxSI4/WsOjGXfaQIB9DSlXiOC393zyaatvl5udKbBYPJ+Oj0+pVCoz34dnak6Lv3ZS4wN3/zZm0+/+lFKRm5VbePa1zd0dnXfveLaUQSaOrU2rVfYd+hkCp1PLJPLM3ILhj8ERVGHTqTccePSkRf6IEnyXGaeTC53crD1H5QfMvIH+fG33XsPn1IoFMp1nq5ffNfNl2+iKXxlAQDgSmFibER3EtF/SiRSmZxUH42VSGQSyaX0RTabbXyx+NJY9p0OEEBPX+qpBdnnlakFax+9R+uWrP4lg+hcgk/efO6ma+aP+8koFMrBlck/7vAc7GzWv/LUo/97p7C0sk8kfv/LH/V5ercsH7KyxLi0Nq2gpCK/qEynQ5RV1aZm5V+3aPYIt2/v5OcVKg8R4ONha23JGJVDJ1K+3bKDzrKIjwp59tF7tC7VPt1eWQAAmP7MTIy5HLb4Ypjb29fXP9vn0rSZHqFQqtYdY6DPU02/Gcu+0wEC6OlrcGrBUHPj9LgcIwPlZRlJUo3NyjzX0VHmH2kGyReIJTJSbSRlfI87Fu4znF595pE1L63v6OL39Pat/+onJwe7uEgtq5GPV2vT3clHTp2jC1K6uTh+/Mazw3RXNzS1rn19Q1Nru1gs2Xfk9MLZcSMJYZVLtFTU1Dc2s9ms2Iig0RWwKyipeP+LH+kq9G4ujq8/+6iVhflIdpwOrywAAExztlYW+vo8VRDM7+4R9omsLS/90LR38EUi5aq3NEtzU+OLs9LHsu90gCoc05p6jQh+d8+n323t6tZSTtjUxNjG2uLCYvFFZbpWeyCYBJOhnOiqUAxZI6aL302v/DyOxx0vCdGhD911I13OuaWt861PNjU0KVOTJ6i1lUdp7zx1NoO+2kiICo0I9nOf4TTUfzERQbERFwL69JyC4rKqkZwMRVEZdAE7E+PQgNEUsGtt73xzw7fVdY30hf5rax/x619dfCSmySsLAADTmb2ttYXZpQUQOvkCejkzGkVRxeVVYsml4GGGk4O5qcnY950OEEBPd+qLfeScLzlySstMNX2eXrCfF13tJSu/uLyqbqhHS885/+HXP+/cf7SgpEJVglFZvbz/8aUymWrNTA1FZVWqy8TxOu54IQjinluWzY69MDGuoKRi069/je4oI2ltBoORlpVPf84NDfQXzIoZvmQHl8NZMi9Bn8ejVy7992SK+qyIofSJxGk55xUKhfsMJ1cXnUuLiETiDd9sOdtfJITL4ax54Pb5iTEj333iXtmBRYoAAOAKZmVp5q1W06lX2Hfk9Dl6dpCyoJOg93hSumpom8UiokIDVIsLjmXf6QAB9HRHpxZEhwbSF2TqC8erbzMnIYou1tvc2r55+57BwS69jvwnm7Z+8cNvT73y4TOvbejsutC9ytPTMzVWlkiTSGXni8sGh3dNre0HjiUNvn2Mxx1HZibGTz1yl11/ojBFUX/tPXIiSbmK3kS0tlgiPXg8mX6m7jOcQgJ8LvuwkSH+Hq5OdIfusTOpLSMoalHX2FJeWctkMiOC/YcqwzwUiqK27jqwc/9RhULBZDJvWDp35a3LdJpbOXGvLHGxKn5/faIhEoYAAOBKoMflzo6PVI9r/z5wfMuf//SJRC1tHf0FoIpVd1lbmKvnRo5l3+kAAfQVQD21YChhAT6z+xdbVigUO/cdVS2ZoSLoEX7w5eaU9Bz6Su7aBTNtrC5kGpmbGdPrfSgUir/2HcvILRycCXC+uHzcjzu+QgN8HrrrJvqjKOgVfvb9trEncmhVUV2XkaOsucFkMmfHRagv3z0Ua0vzuQlRdIduRXVdcpqyNYaXV1ja1tmlz9OLDgvQta7IieSML374TSJV9geHB/ute/w+A32dFwicoFdWn6dHd0ILeoXqY3MAAHAlmhsf5eV2qSNZ0Ct8/aON/rNuilpy19ad+1U9ygwGY05ClMYSBGPZd8phEuGVQb1GhNYN9PV5Tz50R35RWVVtg0wu/37rzjPnMpctnOXt4dqfgFG578jpsspaeuOIYP/bb1iiCsv0uNzFc+OPnUkVS6RNLW0Prn1jxbKFEcF+Mpk8r7B07+FTzW0dZibGenqclrbOcTzu+CII4vYblySn55xITlclcrzyzMNc3ctGDt/aJ1MyWju6lInCxkZzBy7fPcy5LUiM2bbrQGdXt0Qq23fk9DXzE4YJauVy8mxmnlxOznBy8B1x4jKNJMm9h0928S90Bjc0ttzz+Esj3z000HfD62sn7pU1VU675opIcWlFzaffbU2MCRdLJPNmRpuZGOv0NAEAYDpwtLdZfd+tL777hXony+BfzxlO9g/ccYPGL/JY9p1yCKCvDOo1IobaxtfT7bO31j3z+obKmnoGg1FcXl1cXj14s5AA7/dfflKjLNriOfEnkzN2HzyuUCi6+ILvt+78Xu1eEyPD59fcf+hE8uAAeozHHV9mJsZPP3J3UWllc1sHnciREBW6eG78OLZ2V7fgyKlzdDaLv7f7yKNbXy+3sACfY0lp/atqFxaUVET1J4po1dbZdb5o9AXs1GupNLd1NLd1jHxfS3OzCX1lPVydbKzMa+qbpDLZrzv2/bpjn7mZyQxH+4gQ/5GfJAAATB/LF81paev45NutIrGWvEdlurOF2WtrV2ld0GAs+04tpHBcVYkcESH+279df88ty4yNtBQbNzczeey+W7d88bZPfyeiOkMD/fdeeuKph+80M9XsCPT3dv96/Us3L5uvsUj9uBx33IUF+tx/xw0Tl8iRc76kpEJZRoPFIuYnxtC54yNhaKC/eG4Cp381cn53z4FjycNsXFxW1dDcymaz4iKDp/aae9xfWTcXxycevEM9q7uvT9R0cdlwAAC44rDZrFX3rPj6/Rf9vd01QgUWi4iPDPnpszeH6sway75T69IaMHA16eILUjJyS8qru7oFbDbb0tzU39s9OizQ6HKr+Ah6hKfPZRaXVwl6hBZmJpEhAVFhASMvQjzq48I0N76vbFVtw9EzqfWNzUwG09rKYtHsuAlNbtu09Z89h04wGIxGyraJsp+4AwEATLmj7y2xMTO0tRhp/844kspkWXlFGbmFre2dLIJwsLeJiwj293YfSYLfWPadEgigAeAqhwAaAP47pjCA/k+ZpnE9AAAAAMD0hAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAdsXTYGALiCrb7Gf9Xdy6f6LOA/oaWzt5UvZDAYWFQZJv9dB5MAPdAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6YOuyMQDAFWzjgcLX9nVN9VnAf8jR95ZM9SkAwIRADzQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADrAS4bRGUdTXm//YunM/RSmG2YzNYunpcawszFydHSND/BfPiTc3M9H6aOu//OnvQycUCoaxocHbLzyeEBV62RP4+Ntfd+w9rFAwEqJDP3tr3fDbS2Wy1z/aeOxMqkLB4LBZax9duWLZAsYYNLW2P/HS+zX1zTw97rsvrJkVF8GYUrkFpeve+qSru0envVgE8fLTD123aPbYT4Av6MnMLUqIDuXpcRlXporquideXt/WwTc1NvzwtWfCg/ym+owApp2Gptas/CKKoobfzNLCLDoskMvhaNxOUVROQcmeQydyCkrbO7oIgnC0t4kND7rp2vkujvYTeeIA/xUIoKc7QY+wsblNoRgugKaVV9Wdy8zf/vehj775ed1j961YtpDNZqlvoFAouroFjc1tysCUwdjwzRbvDTOsLc2Hf9huQQ+9S2cX/7LnUFXbcDwpjd6ewWDsPnBsydx4I0MDxmjJ5fKWts6mljZ9Hk8kljCmmkwma2pt7+ILdNqLIIg+kXiMhyZJ8uDx5A0bt9haW8aEBzKu2ABapnxNO1raOkUisVQqm+rTAZiO9h05/c5n31/2mz86LPCnz97UCKC7+IL3v/jxr31HpbJLn6+q2oak1Owftu1+8uE777tt+eCYGwB0ggD6isFiEQb6PCaDOfgumZwUSySqr9qWts5XPvhaJJbce+t1BDFklk5WftFPv//93OqVLNaAOHssTp3NbG5tV/2Zc74kr6gsPjKEcbVgsVnGhgaknBzJxn1isXxkW47Ejr1HXnj3c7mctLWyHK/HBIBpiCTJsqrakfSbDMYX9Kx769NDJ5KHuvf9z38UCkVPPHiHRg8LAOgEAfQVw9PVZes379nbWGm9t7unNyOn8PfdB4+eOSeXk2Kx5JvNf4QH+YUEeA/1gCRJbd25Pz4yJDE2fFzOkC/oOXLyLElSJkaGnm7OWfnF3T29+4+ciQkLHHWMbmxkePfN13byuzkctvsMJ8ZUCwv0Tdn3y0i2PHom9elXP+T3J3sE+HjERQaP8dAisWT4TB4AuDoI+8S19U2j2JGiqC1//HP0zLlhtpHJ5d9v3Rnk77UgMWYM5wjwX4cA+iphamw0PzE6MTbs8+9/+3rzdrmcbGpt33XgaKCvxzDBaxdf8MmmX3293C6byDES54vLC0oqGAyGg531bTcsKSqrFonFp89l1NQ3jTr2NTMxXrVyBeNKU1pR886n39HRs5215ZvrViPvEABGiC8QNLVeSITTSWVN/Y69R9QHvoyNDEICfERiSV5BqUwup28U9Ao3//53dGigibEhXhSA0UEAfVXhcjgP3XljUlp2Zm4hg8FIyy7o5Au0BsdsNouiFBRFjVciB0mSh0+eFfQKGQxGoK/n7NgINxeHwtLKusaW0+cyp0Pn8aTp4gve/vS78qo6BoNhoM9b9/h90WGBU31SAHDFaGpp7+JfmqnsZG9ra6M9ccvH05Wt9tV9IiWjrrFZ9aers8NX770YGuhDUdQ//5568b3Pe3r76Luy84vzi8suO48cAIaCAHoc9Hf3tslkcj0u187GksVidXTyD55Izs4v7hb0Ghnq+/t4LFuQ6GBno9qlTyQ6npR+LjOvtb3TQJ/n5+V+zYKZzg52Yz8ZUxOj6NDArLwihULR2t7R0cXXGkBHhQRQCkVqVv54JXI0tbSfSc1iMBgcNjshKtTe1io+MqSwtFIuJw8cTbph6TwzE+OxtC1BEDZW5gb6+tOwzdVJpNLPvt96+lwmnba+8pbrbrxmHn0XRVGt7V19IhGDwTA00Le1HjKVmSTJlrYOsUTKZDKtLc2FfSJhn6iLL6BzIsVSaU19kz5Pj8Nh29tYayQyUhRVXF59+mxmWVVtt6CXy+XMcLKLjwyNDg/U4w4371DYJ0pOy0nLPl/f1CKTyU1NjFydHRNjw4L9vIa/uBr1EQFAq/qmlt6+C5Eum816+pG7br9hyWXbSiQSJ6flkOSFwh0EQdy6fHGwvxf97yXzEg4cO3PgWBJ9b4+w72xGblxE8DDzZABgGAigx0FjS+sdj75QU98U4OOx+bM3T5/L2vDNlua2jktb7Dv65Y+/v/Tkg7cuX8RisU6fzXz1w28qqpU9lCqff7/t2dUr7711+RgndhAEYWZ6IVSVy6mhKleYGBvdf8f1a158v72TTydy+Hi62lhZjPq4ZzPzauqUSXuO9jaRoQEsFmt+Ysyf/xwW9Arzi8uy84vnJkSN4mGbWtvuXP1iVW2DPo/31XsvLJ4bPw3bXN2f/xzetusg/Rs2PzFmzYO3q8923/TLjh9+261QKPy9PX758h27IXqVSipqVq55ubmtw8zUeNNHr/6wbdeRU5eSGjNzCxffvprBYLi5OPy2cb36NUBeYelH32w5k5qlMXnxyx+3+3q6Prt65eI58YN/L6Uy2Y69Rz77bltTi+ao8YaNW8KCfF9Y88BQOdyjOyIADIWiqPKqWlUcbMDjOTuO6Dq/vYuv/hVnYmwYFxmk+vTx9Liz4iIOnzpLf1QVCkV+YZlEItXX5+G1ABgF/LCNJ4VC8fMf/7z8/pcDIjnVsP4n3x07k7b38KnVz7+rEcnRSWnrv9z896ETYzwHiqLqGpvprkoOm2Uw9JdjVGjAyluuo2PHrPyizdv3kOQoS0aIROJ/T6TQJZOiwwLpkC7Qz9PXy03Z1dHbt//omXGsRzHd2lwlOT3n001bxf0XLf7e7q8+84h6vztBEPMTY4z7i/pV1TZk5RcN9Tgp6bltnV307EMfD9eRHJqiqJ37j9695uUTyelam7q4vPqJl9Z//v1v6pWt6N7uTb/89er6rwdHz/TDZuYWPrLurcMnz47XEQFgGHKSLK+qU5XgMDUxdrC1HkmLNTS1qlfYNDc1sbcZsKOrk4MB79IvQkNzK7+nF68FwOigB3o8VdbUl1fVyeTyID+vO25YEujnKZeT+4+e/m3XIZFYLOgVvvv5D0Jhn6BXGB7ke+dN1/h7u/f2ifYdOf3X3iN9IrFILN62c//8mdFal0EZoZr6ppT0XPrf9rbWVuZmQ23JIlj33nrducy8lIzcMSZylFbW0uGggT5v8Zx4Oig3NzVZODs2M6+QJKmk1OzKmnpvjxmMq7HNadV1jW9u2NTa3slgMKwtzV97dpWbi6PGNgG+Hj6eruk5BSKx+Mipc4tmxw3u/Bb2iU4kp5EkxWIpA24zE+NgP2+SJBub24rLqxkMhoW5aZCvJ4tF2Fpb6vP06L1OJGe8/tFGetqiPo+3bOGsa+YnONjZdHZ1nzybsWPvkc6ubrFE+vXm7Wamxvfffr3qcNn5xT/+tlsqkxEEER0WcMt1i7w9Zhjo85pa2g8eS9p98HifSNzFF3z54+9hQb7q6UCjPiIADKNb0NvQ3Kr608rCLCu/6JNvfy2rqhVLJMoy8GFBNyydO3hiSVtHl3q9eTMTY9X3A83czITH06Nnqii7GLoF3YKeoSo7AcDwEECPJzppdcWyhW+uW62a3RwR7KfP433z858URVVU1zGZzFuuW/jGc5c2iA0PcrSz+eibn+VysqKmvrK2IWK0wVwXX/DBV5urahvo/s7Z8RHDx4WWFmZrH72n9H81Y0nkoCjqeFJae6dymRUPV+fw4EsLy82Oi/zpt7+bWtubWtuOJ6VNRAA95W1OE/QI3/3s+8JSZRESHk9v7ap7ZkaHDd7M1NhobkJ0Zp5ygbHUrLzqugZPNxeNbUoqqs8XKx/HxtIiMSaczWY9s+puBoOxefue1z/aSFGUn6fbpo9eVV+epq2j6/MftqmKfnzw6jPzE6NV9ybGht987YKnX/2osLRCLJF++8uO6LDAAB8P+rU7lpTa0dXdn3AS/dnb/zM1NqL38vFwnRUbHuTv9caGb8ViSXF5dWZe4ZK5CWM8IgAMr5Pf3dqmvA6nZZ8vzn6lWPVneVVdclrOD9t2PXz3zY+uXKGegNHZ1S1XG0U00OfpDVxuyUCfp37FLpHIugXogQYYJaRwjDP3GU5PPXynem0gFou1aE6cKi/Z08356UfuUt+AIIiFs2KtLZVhq1DYp3UkXTnUTpGCnt4uvkDjv/bOrpr6puT0nM+/33bD/c/sO3KaHvvz9XS7dfmiy6afRocFDkzk+FvXRI5OfvexM6kURTGZzLkJUZbmpqq7PFydIkL86ZrTB08k67qA35S3+QhJZbKNW/44clqZpsxiEXfdtPTW6xdp3VJ5VRMXQTdRY0vb2cw8jQ0oStlb39WtbKjwYL/BfdhanTqbWVBcTvcEv/jUg+qxLM3f2/39l5+065+22NjctnP/UXqJYIpS0IPFBEHMio1QRc+qs71u0ezwQN/+CxVJflG5amHhUR8RAIZX19jSI7wwg3Aogl7hZ99vfXn9V71qWwp6heprr3C5HNbA7382m6XHvTQlQyaX9wqVc5oBYBTQAz3O4iKDXQZN+LC1sjQ3Nens7+eLCQ9ysrfV2MDUxMjCzKSppU1OkqIh1nwur6qbv+KREZ6Gi6Pd288/NpLawwRBDEzkOBAfGapTIkdWXnFpZQ09PjgvIUo9ZNfjcpfOSzh6+pxYIi0qrUzPKVg0J45x5bT5CP3z76mfft9D5wHPio14+uG7h6k+4eXuHOzvfexMqlxOHj117uZr56tKi9AL4pxMyaAoisvhLJwdxxvBet1yOXkqJUPSvyZ2eJDvwlnaWzg0wHvp/Jmbt+9RKBQp6bntnXwbKwsmU3mxQQfuadnnb7t+kfrJKIvIGho8eu8td918TYCPh6uzI/3ijuWIl306AP9xdQ3NQ03+VkeS1K4DxxzsrJ955G4Wi0VRlMZkA4IgCNaAAJrJYDKZl26hKIX8YmVoANAVeqDHE0EQAd4egzt92WwWHQkRBOHr6aplA9aFjgGFgkGNavlWFZ4e94alc7d+/V5MeNAId6ETOawslNnSdCIHncg7EnI5+e/JFDrxLtjPy8/bXWOD6PAguhu1TyTee/iURCplXF1tnplX9MFXm4V9yo4cL3eX19auGj5txkBff8GsGLrLP7ewtKRCee2hUlRWVdKf6OzsaBcdFjCSE+jkd5dV1Sp/HZnMhOiwoVZGYLFYs2LD6UmljS1tdY0t9C7+3u5MpnJ9+P1Hz9z/1Ot/HzyhPlBAEMS8mdHXL5nr6eaiGvwdyxEBYBgURZVUVGsM19jbWs+bGTU/McbBbsCkQLmc3L77EL18FR0Qq99LEEz6o62i/FvtFgVDQSkwLgQwSuiBHk9cDttCLYFh8NcWQTCNjbREG8rwbuA33WD6PJ63hwubfeElI+Vkeye/saWN/qrl6XFnxoTPjA5bMCvG1dlB1zOnEzm++PE3uZykl1ZZ99i9I1lapaa+8Vx/HgKbzVo0O87QQH9QT7DFrLiI4vJqhUJxLjOvvKpufHNhJ7TNL6uhqfWNjzbSGSAW5qavrV3l5a6Z0zxYXESwg611bUNzJ19wKiUjxN+bju8pijqZnE5P8YmLDHZUK2I9DEFPb0d/Aroel+PhOtyCNTOcHEyMDPtE4r4+UXNrO90Ii+bEbf/7UG1DM0VRyek5yek5PD1uSIBPYkzYglmxfl5ug98GYzkiAAxDKpOLJVIeT48u5mNnbbnu8ftuWDqXHtQSicTf/vLX15u3iyUXeiJa2juPnk4N9PXsnxc+oJuAohTqGR10zSL10JxgMtUXYQEAnSCAHk8sFktj0oYGJoPJIkb5heXiaPfDJ2+oz5hWRjxpOe989n1BiXKqVkV17YplCwYnM4zEoEQOZUWOWXERl90xKTWbnjDOZDB3HTh+9MylcsUqbR18JpOpUCj6v+vP+Xm5jWNh4Alt8+EJ+0QffLU5p6CEDiWfeujO2SNoMeVL6WQfFRpAx6zHk9LuWbHMsr/7v6Or+0xqtkKhMDTQXzArdoRrQwp6hZL+oVs9Lnf4zm9DA31DQwNGW4dMLhdeXKbB19Pt5acffum9Lzu6+Kp5malZ+alZ+R9/+6urs8PSeQm3XLdI/cJgjEcEgKHw9LifvbXu49fXtrR11DY029lYqXeI6OvzHrv/1pqGpr/2HqFvUSgUWflFYonEQF9fX39AzQ2KoqiLxaQv3KKMny/dwmIRHLUq9QCgE6RwjDMmY6ydmiNHEERibPjmz96MjwzpLy3cuPb1DVv/2j+62VrqiRz87p5PNm29bCJHr7Dv0MkUOvdXJpdn5BYcT0of/F9+UdnFKWvUoRMpdL2OK7TNVUiS/PG33XsPn6Jn4N16/eK7br52hBcGF/Kb+ytMlVXV5vfPxqMzOipr6ulZj6EB3iM/E7p5mcRl+pOUGc/9Z6jMWlEb7b12QeKO7z+6/YYlGqtFKhSKqtqGb37+c9k9T2zYuEXV6TX2IwLAMFgsloOdTWxE8ODhRD0ud15ClPpcwLaOLnqBbhNjI/UMDYlEKhtYoF0ikUkufor7hw3ZdFl6ABgFBNBXPAc7m/WvPOXfn3zcJxK//+WPO/cdHd1DqVfkyD6vTORQL4o0WEFJRX5RmU6HKKuqTc3KZ1z5Dp1I+XbLDln/FJz4qJBnH71nJBP+VCJC/N36fxp7evuOnDpH9juRlC7sEzGZzDnxURZmWvJStGKz2XQXO0VqziLSQFIUfcIEweSq/QAzGAxvjxkbXl977sCv3374yq3LFznZ26r/Egv7RF/9tP37rTvpuHlcjggAo2Nhbqo+TVkskdK9GGYmxlzOpVHl3r4+jTknPUKhVG3WoIE+b+z17wH+s5DCcTVwn+H06jOPrHlpfUcXv6e3b/1XPzk52A219rJOiRzDzESkKOrIqXN0GVE3F8eP33iW7r3WqqGpde3rG5pa28Viyb4jp0dYX2LaKiipeP+LH+lkZTcXx9effdTK4tIKIyNha2WREBVaVFbFYDBSs/Ja2joUCsbZDOUKOGamxnPjI0ee5WJiZEjHphKpdPhCgYIeIT3ZkcvhmGjLCzcyNFi2cNayhbMoiiqtrDmRnL7/yJn84jKSpORy8s9/Di9fPGeGk/04HhEA1JVW1BxPSmtqbWtqaW9p74yPDF732H0a3wZSqUx93jOXw6bTvWytLPT1eaqRIn53j7BPpL74UXsHXyS6VN/D0txU6/wQABgJ9EBfJRKiQx+660a687ilrfOtTzY1NF1ay2rUiRyffreVrkk8WEt756mzGfQklYSo0IhgP/cZTkP9FxMRFBtxIaBPzyko7g8cr1Ct7Z1vbvi2uq6R7vJ5be0jfv0rluuEXtabjilr6ptzC0vTcwpqG5qUS6D7XlgCfYRMTYxsrJS/kVKZvKisapgEnsqa+m6BcukTA32eekU5iqJa2zvVl+PuL13itvreW3dt/uTJh+6k31et7Z3lVXXjckQA0Kq0suajb37+8be/DxxLyswtPJmSOTjnrbKmQX3FQStLc2MjZSaGva21+shVJ19AL6ql+pgXl1eJJZcC6BlODuam6IEGGCUE0FcJgiDuuWXZ7NgLk9gKSio2/frX8MPrI0nkyDlfcuSUlnmBDAYjLSuf/nbun/EWM/yMNy6Hs2Regj5PWdGsraPr35MpV+iyGiKReMM3W+gFULgczpoHbp+fGDO6hwr08/TxdFU+plh8KiXz0IlksUTKZrMWJMaorzKoMlTJEHNTE19PZcCtUCiS03OGWlpMKpOdSE6nizc72dvS9bCKyqpuf/T5oDkrlt75WEmFsnyeBi6Hs3zRHOv+/nWSJOlf37EcEQCG4enmrB4El5RX/33ohPq3ZWNz6+6Dx1S3MJnM0AAfesluK0szb7XJvr3CviOnz6kujLsFvceT0lV1OVgsIio0QH1hQgDQCQLoq4eZifFTj9xFr/1GUdRfe4+cSEofxePQiRzRoYH046h3daiIJdKDx5UBH51AEhLgc9mHjQzxp0ueKRSKY2dSW0Zcanr6oChq664DO/cfVSgUTCbzhqVzV966bNQVRfqX9b6w7syhE8mnz2Yql++2spgZo2UN8P6aU4RaLapLA7gsFmt+Ygx9cZJfWLb74HGtu5/LyKPXSmQymTNjwugfaQN9XkNTS3dPb3sn/3hSmtarGr5AIOqPm1U1N8ZyRAAYxgxH+9DAS1+nUpns002/fvnj713dApIkz2XmrXlpfW5BqWoDS3PTBYkx9NeIHpc7Oz5SPSb++8DxLX/+0ycStbR19JcMurQkuLWF+cjXCgCAwRBAX1VCA3weuusm+gu0f63XbWNP5NCqorouI6eAjo1Ua1MPz9rSfG5CFD01raK6Ljkth3GlOZGc8cUPv11YgS/Yb93j92ms26cTevVsuunaO/l0RnVEsP9QZbz1eXp0J7SgV6g+DkvPYowI8aN/bj/e+Mv2vw9prMeekpH74ntf0PnKzg621y+ZS//i2ttaRYcpf0RJktq8fc/xZM0rrq5uwfdbd/G7lWkYLk72Xm4uYzwiAAxDX593+w1L1ScM9PT2ffTNltD5t3rGXrfioefSss+r7mIymdcumBXk76W6ZW58lOpDSn9XvP7RRv9ZN0UtuWvrzv3qaVpzEqJGUrQeAIaCSYRXFYIgbr9xSXJ6zon+SIhO5HjlmYe5uhf7VF9aZfC9J1MyWju6NLpRL3tuCxJjtu060NnVLZHK9h05fc38hLEEoJOMJMm9h0+q5sw1NLbc8/hLI989NNB3w+trNW709nAJ9vM6lpRG/6nH5SyaHTfUMuCmyin2XBEpLq2o+fS7rYkx4WKJZN7MaDMTYzMT42cfvaeiqq6ptb27p/eFdz/fffD44jnxDnbWXXzBmdTsI6fOicTKkQQDfd4TD96hStrmcjh33nTNqZSM5raO1vbO1f97d35i9MyYMFsrC4lUVlpRs+/IaXqddj0u586blqomJI36iAAwvMTYsFuXL9r8xx5SrYozSVIkQ3OAKDzY7/H7b1X/ene0t1l9360vvvsFPXmXNvg7fIaT/QN33DCK3wUAUEEAfbUxMzF++pG7i0orm9s66ESOhKjQxXPjx1KRQ+Ourm7BkVPn6OF+f2/3kc948/VyCwvwoePFzLzCgpKKqP5EkSuF+rJezW0dzW0dI9/X0txM+7Les2NPncukf+HoBVaGegQPVycbK/Oa+iapTPbrjn2/7thnbmYyw9E+IsSfwWBEhQauf+XpF979vKmlTS4nk9NyBvfxmxgZPr/m/luXL1K/MSzQ59nVK9/6ZFNPb59ILN535PS+I6c1dmSzWffetvyW6wbsOOojAsAwuBzO2kdXiiXS7XsOae2/oIUH+338+lqHQeuVLl80p6Wt45Nvt9JXsINZWZi9tnYVXfkUAEYNg6pXobBAn/vvuGHiEjlyzpeUVCjLaLBYylISpsZGI3xAQwP9xXMTOP2rkfO7ew4cSx7FWV1l4iKC7W0uzK6Ljwy1t7200qQGNxfHJx68Q31st69P1KS2Pvb8xOjt366/YelceokWdRw2e8Gs2N82rr/3tuUa0z0Jgrjt+sWbPnw1PNhv8EgCk8n08XD95M3nXnryocGVB0d3RAAYnomx4VvPP/bRa2u1ZllYmps99fBdW75421MtW0OFzWatumfF1++/6O/trl7Nnf7Gjo8M+emzN0fRpQIAGpQLLGveBgCTpVfY9+DaN5LTcowMDTZ+8PLchKjht6+qbTh6JrW+sZnJYFpbWSyaHTf4J7axufVsZl55VV1Pr9DQQN99hlN8VIizw2XWeKdrP2fkFtY1NPcKRVwO297OOiLYP8Tf+7JT9Ud3xEmzaes/ew6dUJ4nZdtE2U/16cB/yNH3ltiYGdpajLSXQYNUJssvLMvML2pp65BKZRZmpgE+HrERwSbGl6/fLJXJsvKKMnILW9s7WQThYG8TFxHs7+2O2QhXsZbO3la+cjrNWN51MEIIoAGmUmFp5co1Lze3dYQH+W7+7C3LoSduwqghgIYrNIAG0AkC6MmEFA6AqXTmXFZbZxe9rgqW1QUAALgiIIAGmDKt7Z37jpwmScrG0nzBrAvFXAEAAGCaQxUOgEnV0cnn8fQMDfSrahs++GpzbmHpxZqsM/BKAAAAXBEQQANMqgPHkl798Gs2my2RSOkpvK7ODg/ddSNqsgIAAFwpEEADTCobKwsOm6Mq0WppbvbSUw/5emKdEQAAgCsGAmiASeXtMWN+YnRRWRVBMEP8ve+9bXlYoC9eAwAAgCsIAmiASeXm4vjth6+g0QEAAK5cmPUPAAAAAKADBNAAAAAAADpAAA0AAAAAoAPkQAPAf8Xqa/xX3b18qs8C/luLKgPAVQk90AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpg67IxAMAVbOOBwtf2dU31WVx5WrbfO9WnAAAwvaAHGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAOC/vRIhRVHrv/zp70MnFAqGsaHB2y88nhAVetldPv721x17DysUjITo0M/eWjdZJ3vFUG8irQiCyWGzDQ30rSzMvNxcZsaEzYwJ5+lxGVOEL+jJzC1KiA4dr3Noam1/4qX3a+qbeXrcd19YMysugjG5auqbnnzlg6aWtluXL3pu9WVWhsstKF331idd3T06HYJFEC8//dB1i2ZPdFuN+6sD05ZUJktKzT56JrWotLK9k09RlJmpsaer86y4iIWz4kyMDYfasaGpNSu/iKKo4R/f0sIsOiyQy+FMwLkDAPyXAmiFQtHVLWhsblP+kDMYG77Z4r1hhrWl+fB7dQt66F06u/iTdaZXGFUTXdaps5k//Lbb0835xSceXDg7liAmdaCDJMmDx5M3bNxia20ZEx7IGKcQTS6Xt7R1NrW06fN4IrGEMenyi8oKissVCoWPh+tlN5bJZE2t7V18gU6HIAiiTyRmTGRbTdCrA9NTUlr2u5/9cL7/fau6saa+KbegdOf+YzOc7J9fc/+yhbO0fkXsO3L6nc++V99Rq+iwwJ8+exMBNABMsqswgNaQlV/00+9/P7d6JYvFmupzuUqwWISBPo/JYGrcLpOTYolE9YNXXlX31Ksfvrlu9W3XL57M09ux98gL734ul5O2VpaMqwVFUalZ+WKJ1MXRLsDH47Lbs9gsY0MDUk6O5MH7xGL5yLYcu6vy1YHBKIrasffImxu+FfQKh2qfmvqmtW983NLe+cDt12t8P5MkWVZVe9noGQBgqlz9ATRJUlt37o+PDEmMDZ/qc7lK+Ht7/PLlO1o79aUyWWlFzZY//9m1/5hEKusV9n2y6ddAX48AH89JOz2RWEJR4/+7a2xkePfN13byuzkctvsMJ8bk6uR3Z+UXMRgMXy83Bzuby24fFuibsu+XkTzy0TOpT7/6Ib8/2SPAxyMuMnhC22qCXh2YbrLziz/4avMw0TNNLJZ8/t02LzeXOfGR6rcL+8S19U0TfI4AAKN39QfQDAajiy/4ZNOvvl5ul03kgDHicjiBvp7vv/SUo53NZ99vk8vJxua2v/Ye9fNyn+REjnFnZmK8auWKqTp6ZU1DTX0TQRCx4UHjmDdcWlHzzqff0dGznbXlm+tWuzjaX+ltBVNOIpX+smNva3un+o0Odtb+3h4UReYVlrV3XsqU4wt6ftmxNzoswEBfX+1GQVPriBLGAACmxFUeQLPZLIpSUBSFRI5Jbva7V1x7PCktK79YoVCcy8pv7+TbWFlM6klcXbLyigQ9QhNjw7Ag3/F6zC6+4O1PvyuvqmMwGAb6vHWP3xcdFjheDw7/ZXUNzalZ51V/stmse2+9bt1j9xkZGjAYjPbOrlfWf73/6BlVhkZ+YVldY4t6cn9TS3sX/9IUWCd7W1sb7Tk/Pp6ubKTnAcCku8oD6KiQAEqhSM3KH69EjrLK2hPJacXl1XxBD5fDmeFkHxcZEhcZrMfV0ikolcmaW9vlcpLFYtlaW2rtOFTfxs7GUuvj6HpcFWGfKDktJy37fH1Ti0wmNzUxcnV2TIwNC/bzmuiMcAsz06iwwOzzJQqForW9o6Ormw6glX3SLa1yOanH5drZWAp6hX8fPJGRW0AwiZAAn+sWzbK1HvAzSVFUcXn16bOZZVW13YJeLpczw8kuPjI0Ojxw8HNvaesQ9om6+AL6h1ksldbUN+nz9Dgctr2NNZvNGkuryuVkU2ubTCYnCMLGylzVW6a6nX5GLBZL0CM8npSWmp3f1t6lz9NzcbKfGx8ZGug7+ARGSCQSn8vKpyjKzdnR3WV8skckUuln3289fS6TTmpfect1N14zb5jtx95Wur46cOUqLq9u7+xS/env7f74/bfT0TODwbCyMH/6kbuy8otUk5J7+/paWjvUA+j6ppbevj7632w26+lH7rr9hiWT+yQAAP7DAbSJsdH9d1y/5sX32zv5dCKHj6fr6LpCq+sa13/5078nUmRyufrtX2/+w8fDdd3j9y6aHaeRpVBZU3/XYy+2tHWamRj/8MnrsRFaskvLq+rufvyl1vZOC3PTzZ+9FRHsN/bj0nH5jr1HPvtuW1OL5jDoho1bwoJ8X1jzwLhkuw5FGTlZXmhnmZxU1Xaoa2y+bdX/Gpvbgvy83nlhzZsbNmblF9N37T54fMuf/2z54m1V1mxeYelH32w5k5qlMcXtyx+3+3q6Prt65eI58arnLpXJXnj38yOnzqk2y8wtXHz7agaD4ebi8NvG9c4OdmNp1abWtjtXv1hV26DP43313guL58bTtze2tN7x6As19U3+3u5bvnwnM7fwvc9/qG1oHnjCv8eEBb6x7tHR5YI3NLcWl1UpM5uDfM3NTBjj4c9/Dm/bdZAklTXC5ifGrHnw9qHqGIxLW+n06sD/27vv+CjK/A/gM7M1vZNGQgoJpJAKIfQORhAUBDvoeSoqpyee5x2e/eeBZz0s2BBRDhFFREBAekloCYQE0nuvm2STbJ+Z32t3YFnTJ5Xsft4v/kh2n2VmZ57MfveZ7/N9hrvCknK1Rmv8NTo8xNXZ0bSBxwhXHy8PYwDNMKzW5G+cYZi8whKuc+pvj0ilPt7oHgBwaxneaak9MSEqbOXyO7jxrUvpmVt27KFp3gUHLly++sBT/9x3+FSbGIKTnV+0Zt2GTVt/7PdSBr3bLk3Tn3/708sbPmkfPXMfTilXMh5/4Y3fT5zt371ts5VWhZL7WSgQtB99VyhVb334pTF65vj7enEj0AzD7Np/5ME1Lx1PvNjhUc3KK/rLug3//XK7Rnvzc3pozybLsrv2HXn+tffaRM/c2zmbkvbUP9bn5Bfz3VuCIK5l59fWy6QS8cSYcf2SSp54MfWDz7epDAXmQoMDXn7ucUd7u1uq58Ow9uDdC/d+u3Hz+6+tX/fMc088mDB7Spt+y7L6zDrjrxKJ2NHhZg/U0XReYakxwcPB3s7L3W0Qdx8AgLD0EWjD2hD69LtzKWlJyVd6l8iRnV/0t9ffLzZMCbe2kt4+d1rCrCk+3h4trYrkK9e+332wsKRcpVJ/+MX/XJ0d+7FkW6+3ezk9a/P23RqtlqKouOiw5XfMDw4cZW0lrayuO3D0zO4DxxRKVUOj/KPN30ePGztAEyvVas217HzuI9DZ0d7ZyaFNg/yi0vyiUkcHu0fuXTJz8oTK6trN23cvmDXFxlp/u/94YvKr72ziJrdZSaWL5k2/fc4UL48RsoamE2eTf9x7WNbQpFJrPtmyg/sf9N8FSSoiJJim9dMWs/KK9Nt1chg3drRAQLm7uVhJJX08qt0qLqvc+NV2hVIVHDDqniULxkeGCgSC9KzcbT/tv5adz73lrTv3vvH3J3nlz9A0fTY5Ta3R+vl49aSAXbeKSitef/dzboKXm4vTK88/4e/r3WHLfjxWPTw7YB6cHOydHLq6VVJZXVdq8j3Tw811pOfN2jJN8pbyqhrjr67OjpfSM9//7LvcwhKVWq2vIB497s6EWYNfDAcAwIICaG6pqrWrH8r5e3EvEjn0UdrXPxQUlxEE4enu9s4rz5mWW4qLDl+xeP66f3904FiiUqX69JudcdHhnYUjvPR6uwzDHD1zvr6hyXBrPu7DN//uYGfLvWpMoN/0+JhxoUGvvfuZSqXOyitKScu4bdYUYgAkJl85m3yF+zkqfKybcwdhuo211fp1z9xY9y5kztQ47vHa+ob/fvU/Y2mIt19+bs60608RBDEtPmbZwrl/ffmdjJx8lVrz2bc/xkWHh40JFAoFzz3xIEEQW3bsefWdTQzDhIz2//ydl42ZlwN9NhVKFUVRS2+f8/oLTxoTLaLCx9w2a8rT//h3kuFoJCWnVtXUe5vECt2SNcqvZOToC9iN9vd0dyX6Rt7c+taHX2bk6AN6qVSy9omHpsZFd9iyf49VT84OWAiapn89dKKm/nqSNEmSUyZEmn6TlzU21dTerOBx+WrW5X/dvFWVV1iaeCH1q//9/NiDy1avvNvKSjq4uw8AYBkpHJy46PA/JnL80sNEjrSMnONJF7lx0HXPPNqmWCk3IebltY+PHa2f/lJUWn7oeFK/7HCvt8swLHf3k6Ko6fGxxuiZQ1HUHfNnxITrKzmo1Or0zLxuV8rlS6PV7jl4/J9vbeRKwDo62C1dOKfDKWLR48bOmjLB+KuVlZT7LDx5NuVaVh733v/57KOm0TMnNDhg/UvPeBiSPSqqanftP9LDdzHQZzPI3/eFp1e1SVN2c3F6YNntErE+w7i+oamqtp7X/5lbWFJSVikQUPGx3cwZ7ZZGq9209YfDp/SJyAIB9cDShBVL5t9qPR/M3uFT57b9tN/4N+vp7nr3HXNNczxKK6qbW6/PIOyMvKX1wy+3vbTh45buWgIADASLGIHmAsc/JnL8Nnl8VLeJHAzDnDqXwg2FRoQGzZp6M9oz5e0xYv7MyVl5RTTNnDp36aHli7g8hF7ry3ZJkuAyBBiGuXD56j1L5ptWV9UvcmFjvXrV8geW3R42JtDPx7sXObU1dfUff/29VPKH2+4syypV6qqaurTM3PLK67dfhULByuV3xEV1UByNJMno8LHW7UaPdDr6ZFIyNwMpZtzYedMndbgPUWHBCXOmbtmxh2XZpItXelImbxDO5tSJUd4drXIS6Odjb2dbW9+g1WpbeX7ep1zJaG5VODrY9b2A3a+HTn79/R4uX3l6fOxfH3uws4h8qHo+mL1TZ1P+tf7jRnmzSYW7xSFBAaZtSsur2qwA3yGaZn7+7aiXh9tzjz+IhWYBYJBZSgDdu0QOtVpz5VoOl8g7buxoe1ubDptRFBU2JlAiFqnUmuKyijpZYx/DiL5slyTJ0OAArsbq/iOnZQ1N992VMGNSrHFYlKKo2TeSJXqnula2efsv3TaTiEUP37tkzZ/u6XD4WSCgAv182ofvssam3MKS6zd246Lt7Tp+7wKBYHp8zA97DimUqorq2tKK6m4D6IE+m0KhIDQ4sMMvJLY21lyoyjCspqPZeJ1RKJUXLl/VF7Dz9Q7oW2pQSlrm2x9v4WZ2BgX4vrL2iS4KegxVzwfzdvT0hRff/MD0JkzC7KmrVtxh+lfDMEx2flGbe0qe7m4hQX4kSWXmFhhrd3Dft3fsPjh/xqSI0ODBehMAABYWQBsTOTZu3q7T0dzSKi88taqLoYum5taqmjru519/P3nmwuXOWipVaq5MQXOrok7WOGpkn5Zz68t2KYqaP3PSjl8OlpRXMQyTeDE18WKqVCKODBszbWL03OnxIUH+Az1a4+HmMn1S7P13JcREhHQ2wi0R/2HevZG8uaXesEqZRCwK9OtqktCokV72tjYKpUqhUBoPVxcG+myKhKLOallQFCkQ6I+DPiS9UVugJ8oqarLzi0iSjBkX4mD/h2wcXsora157ZxNXlcXZyeGVtU8EBfh20X6oej6YsX2HT720/uP6hptrEE6Ji3rl+Sfa5MFrtDqVWiOVSrgqMR5uLi88/fCdCbO4r6BKpeqzb3/6ZMsOlVrDta+ukx05dT587OjhvtYpAAwvlhVAt0vk0FfkmD4ptrP2KrW6ueX6DfeaOlmblWk7pNPqFDfKt/VaH7c7drT/S399bN2/PzJ+VqnUmvOX0s9fSn/vs+/8fLwSZk9Zfsf8rkOoLvj5eD358ArbP441UhQlEgmdHOx9vNw9Rrh2+2EmoChJR4WH5S2takNlOolY3HXNYxtrKxsba6K2XqvTtd5Yc6ELA302KYoUCvv5DyotM7e2rkEqkUyMCe91fNCqUL798ZbUa9nc15Jn/3z/jM77/ND2fDBLDMP8sOfQm+9/wc2L4EyLj3nv1bWeI9rOi5VKxB++8cJ7r66trq0vKa/yGOHq5+NlfNbKSvrUIyuKyyt/2nuYe4Rl2UvpmSq1uk2uGgDAgLKsALpNIkdjU/P7n28bG+Tfpsi/kc6A1//PsKyOf53pft/uwrnTgvx9v9i26+CxRGO6IfdhU1hS/uk3O7fu3PvYg0vX/Om+DtdH7Jqdrc38GZP6Xv+OJMn2D9I0zd29JSmy6xV69dnehpiSZfWpEd1ubqjOZq/RNH0uJU2r0430cg8NDuj1f7J5++69v5/k5pWuWLLggWULu43Fh92xglsWTdPf/PDr2x9vMa6mRJLkgpmT17/0TBfXEIFA4OUxwqujGQUSsXj2lAl7D50wrtVSW9/Q3KJAAA0Ag8niAug2iRyXr+oTOdaufqjDlgKBgDLceRcKBe+//relt8/p951hWca4XkD/bjc4cNS7r6597W+rTyQlHztzIenilfKqGuO2WhXKj7/eIRGLn37knlvq1qdQKBRQhkmQNNP1Iik0w3DJAxRFig01Lro2CGezf9XJGtMycgmCCBsT2GaF8547eDzps60/cgdq8oTI51c/1JOvTMPuWMGtiabpLTv00bNSdT16Fgio5XfMf3nt420KBPHi7OQgEYuNAbRKrcFSPgAwyCwxgG6fyDExZlyHLSVika21Pj+PphnTmSt8sXodP6VSa+l2Jdj6a7vc9LVF86YvmjedYZicguLjiRf3Hz6dnpVL04xOR+/89ffFC2beUnmr9rY2XDSs1mgaGuVdtJQ3t3JT4sQiUWez3AboqA6OnPzisooqoVAQHzuudwXsrmXnr9+4mbtv7u/r/erzq107KshtBscKbkEMw+zYc+idT78xRs9CoeBP9935wpOruijenJNffOzMhcqa2srquuo62eTxES889XCbL/kajZYxuaSKRUJU4QCAQXYLDT0OfiIHl7nR2NT8wRfbGpo6iNUc7O1GuOlrO7Asm56Zq9Zcn7bSQxRJkYQ+S4Fl2c5uiDc0NnFzZfpxu9xHV02dzHRUhqKosaP9n1y14uct7z/z5/u5yhg1dbK8wlLiVuJgbzvCVR/kabS6zNzCLgo8FxSXNRmyU6ytpD1ZFqfvR3UwMQyTzBWws7eLCutNAbuaOtnr735WVFqhr8Ztb/fK2sdDgvx7+Nrhdazg1nTk1Pn1Gzdz33K56PmxB5a9uOaRrpc+ySkofufTbzZv/+W3o2dSrmScSEqpM8wqNlVQXG5MCNGXJHdxsrPFijwAMKgsNIBus7RK6tXswyf1q0u0YSWVRIQEcam6l9Kzuog1L6Ze/c8n3+zaf+Radr4x8UAsFgkM/79GqzWdPWMqM7fQOJ28X7abmVt47+oXx828O+H+p7Lz9WsmtyEWiRbPn8ktDUjTtErdfb3VweTkYD92tD7OY1k28WJqk7ylw2YarfZ44kXuHu5IT3cvDzfjUx1lVvfD2RxkCqXqQupVlmUDRo308705iaqHlErVu59uPZuSxp3xNX+6d860iT1/+cAdq87ODpiZ3IKS//vwS66UOGfKhKiVKxYpFKqGRnnbf01y47f90f4+zo4Oxldl5xX9cvC46Rfpiqqa3QeOGh8hSTIqbAxWgweAQWa5ATSXyMGt8cEwjOl4hmmbmVMmcOkBVTV1W3bsaR/s6keRm+Tvf75t41fbn/3Xf5575V1Zw/XBbKlEwuX5qTXaq1m57QdTK2vqfjt6pv3jfdmutZW0vLK6qbmlTtZ47MyFDkdwG+VypSFu7rbSxeATCARzpk20kurHqNIzcncfONZhs3PJadyKeiRJTp0YbfqJS5HXezXLsqaTC/t4NgdZaUV1XkEJSZKxEaE9SVAxxTDMtp9/27X/CMuyJEnemTBr5YpFvDLdB+5YdXZ2wJyoNZrPvv2RWwfe6OTZlEkLV46bdXf7fxMTHjyeeIFrNsrbMyp8jPFVGq32g8+/+2jz9w1Ncm5a7Zp1G65c0y9uz3Fxcpg7beItNZEDACyBRV90TBM5OhMdNmaGYRFjlmV37TtiXIrCSN7c+vZHW5IupnLzYxbOncplIOgHUx3t/A2LX7As+9O+o8lXMtrfYb9qWLO6H7fr6e4aF61P6aZpZsuOPccS9asxm2pokn+57WduZMh3pGeQfy+L2Q2cyRMiYyNDuM/O9zZ9u+OXg23WXU9KvvLPf2/kMqR9vNyX3DbL9OPTSirhhjnlLa1txtf7cjYHWVpGTq2swUoqiYsO4xscHE9M3vjV9uurOUaEvPD0w70oUDBAx6qLswNmI/Vq9u8nz/butVZW0nvvTDD90tjconjn061Rc1aMjr/j7j//7cLlq8anSJJcOHf6uNCg/thrAAAeLHESYWcVOTpsYGUlfebP96Vn5haWlGt1ui+37Tp9LmXRvOnBgX6GfImCfYdP5RboV84jCCI2IvTeO28zhjsSsXjBrMlHT59XqTWV1bWPrn3t7kXzYiNCtFpdWkbO3t9PVtXWO9rbSSSi6lpZf21XLBLdv/T2k0nJVbX1NXWyJ//+1pxpcVMnRru7Oqs12pz84n2HT+UUFHMTxe5fmtD3anT9ztHe7vnVD+UXllbW1DU1t/zjrf/uPnBswczJXh5uDY3y0+cvHz55jpuWZG0l/cuj97VJ7XWwtxOLxEpalZNf/MEX26ZNjFGp1bOnxjna2/XlbA4mnY4+m5Km09GjRnqN7XHiMoem6b2/nzDOvyyvqH7o6XU9f3lU+Nh3X13bx57fhS7ODq+3CbcshmEOHk8yTd7ga1p89IrF87f8sIemb95Ao2mGJtreT4uJCHn6kRXijirKAwAMKEsPoE0rcnTWZuxo/w/feOG5V9/l7khm5RVl5XWQWxwZFrz+pWfalBtbMHPyicTk3QeOsSzb0Cj/ctuuL02etbe1eXHNIwePJ7YPoPuy3ejwMc8/ufKN9z9vblEoVap9h0/tO3yqzauEQsGqexYvv2M+cUuaEBW+4V9//cdb/62srtXp6MQLqYkX9COdRLujt2Jx27cQ6DdyhKtTcVmlRqv97sd93/24z8nRfpS3Z2xkaB/P5qCplTVczex9ATvTmi9VtfWmKyd3y8Xp5g2ZgThWXZ8dMAMNjfKUK9c6LTzUA2KRaO3qlSq1Zseeg13Up4uJCHnv1bUd1ooGABhoFp3C0fNEjtjI0B2fbXho+aIO53o7Odo/9fCKrRvfHGMYnDNlY23173V/efax+9svWx0aHPDJhnXLFs3pcD2RvmyXoqh7liz4/D8vd7iSNkmSYwL93n/9b+ue+XMvVlEZNHOmxe34bMOdCbOkUkmbp0RC4dzp8ds3bVh1z+L25av8fb3/8uh9preAFQplpcla370+m4MmK7ewvKpGKBRMGh8xtKNr/X6suj07MNzVNTT2vfShvZ3NGy8+9c4raztcMNXFyfHZxx7YuvHN0bdeBhoAWAiyL+MEFqihUZ6UfCU7r6ihSS4UCl2cHEKDA+Kiw21tuimiJG9uPXUuJSuvUN7c6uxoPz4ybEJ0WM+L+/Zuu1zt5+QrGaXlVS2tSrFI6OnhFhsRGhkazJUfGRYqqmrOpqTlFZY2t7TaWFsFjBo5eUKkj5dH168qLCk/cvp8WUUVSZBurs7zZ0xq/0nc67Npgfr3WPXk7PSjz7f9uufgcX1fYtwrmVuo6vlwUb1j1VBtWqPVpmfkpqRnVtfWazRaZ0eHsDGB8bER9nb8ZtYOvmpZS02jvvjSCEcbd+ferxoDgF53a0IADQBmDgH08A2ghy8E0IBeZ96QwgEAAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB6EfBoDAAxjT94e+sSDi4d6LwAAYNjDCDQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOBByKcxAMDww7Is90NWbuG2XQeHenfAIrQqNa0qDUEQNlKxjZV4qHcHLKjXjfT2dIuLGOp9MX8IoAHAzFXX1nM/ZOcXZecXDfXuAAAMLEdbqce0WBzlAYUUDgAwcyO9Rgz1LgAADB6JWITDPdAwAg0AZu7h5QkkQVbW1Pl6jSBJcqh3BywEq9HSBEGIRQKCQK+Dwet1gf4+0yaE44gPNNKYHQgAAAAAAN1CCgcAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8CDk0xgAAAAAzBzDMEWllTkFJRqtztvDLSzYXyqVdNFeq9MlJadX19Q7OzlMjYuUSsSEuUMADQDmSavVJadlJiWnF5dWtipVErHIx8s9PiZsUuy4rj8JADruUTrdtayCpuaWro+PWCyKCBltY22FPmnJUq/mbPp2l1gsfv6J+/18PAfuYjUQF7rqWtnn3+2+kJrBMAz3iMcIlz/ds2jyhAiK6jhzISe/ZNPWXS2tynuXzBOLLCK2tIg3CQCWpqS8etPWXWmZeSzLGh8sKq08fT410G/kkyuXhgb7D+kOwvAja5R/svWn8srarps5O9q/+eIT/u0CaPRJy1Ena/xu14HSihpHe1utTtd14750jIHoVE3ylo1f77ycnk0QhI211MbKqq6hqaqm/sOvflBrtXOmTmj/Eo1G+9uxJHlzq4/XiDlTx3cWZJsZi3iTAGBRSsqrN3y89UpGrvFDRSC4ea3LLyrb8PG317ILhm4HYViqkzXKm1t791r0ScvR0qr86n97svKKB7pjDFCnOpaYnJaRS5LkjEnRX7370jf/feXVtY+6ODkolKof9hyprK5r/5JrOQUXL2cIBNTcaXHubs6EZcAINACYFYVStXXnvqLSSm74ZPH86bfNindzcaqtbzh44tyvh061KlR1ssavd+x96dlHnB3th3p/YdiorpEplKpevBB90nI0NjV/unVX0sU00yHhgegYA9Spmltak5LTaZrxcHO5784FDva2BEHERoxdOGfKtl0HKmvqUq/leLq7mr5EpVLvP5LYolD6+3rNmBRjIcPPCKABwNycv3ztkuHmo5WV5MmVy2ZPHc897ubi9NCyhABf742bf2huUeQUlJw8e+muhJlDvb8wPDAMU1pRzTD6qGjS+HFrHlku6CRQICnS2kpq+gj6pIXILy7/9JufMnOLeti+Lx1jgDpVTX1jhWGM2cfb3ePGWDJFUaHB/tZW0haFMju/ZP7MeNPOfyUzL/VarkBAzZseN8LVibAYlvJFAQAsgUqlPpl0Sa3R6qOcmHHTJka1aRAfG377nMkkSdI0c+p8apO8mwlhABzaEECzLEuSZJCfj4OdjX0n/+xsrE3DC/RJS6BQqnb+emTd+k+56Jki9bp+SV86xsB1KlmjXKVWEwTh4mgvEAqMjzs62EkMhTVkDU1a7c2sboVStf9IokKpCvD1nt5uN8wbAmgAMB+VtfX5xeUEQUgl4qlxkaJ2k8EFFDV5fISjgx1BEGUV1QUl+sYA3WppVdbUNeiLbIiEvt7uPb9PjT5p9lKv5vz1lQ++2bm/uUVBEMQIF6cH706wt7MZuI4xcJ1Kp9Nxt1kkErHpNwCRUMB9LdRodTRNGx9PSctKz8oXCgW3zZ7k7ORAWBIE0ABgPopKKrixFhcnh85KR3mMcPE25PAplOqcgtJB30cYlhrlzbJGOUEQtjbWnh5/yAHtGvqk2csvKS+v0tdmEQioKXGR6196KiZ8zIB2jIHrVEKhkKL0kbPOJErmfqUNJe0ENyJpgiCaWxW/HU1SqzXB/r6TY8cRFgYBNACYCYZhyipruau8q4tjZyNA1lZSjxEuBEGwLFtsmIID0K3qGlmrYQahq7ODs0NPp2ShT1oIfWJPgM+/nn3kH2tWeo5wHdCOMaCdysHORiISGb4xtpjOg5Q3t2q0+owRJ3s7kVjfgCCIC5evZeYWiUWihDmTuOmGFgVVOADATLAEUVlTz130XRwduIy99kiCcHN1IkmSZVluTBGgWxXVdRpDyqmXhxtFkb+fOH8xLbO8okar0znY2wYF+EyLixo7elSb1A70SUsQ5KcPnWMjx4qEPY2p+tIxBrRTuTo7ujo7NspbyiqqZY1yN5frkwILSyoUShVFUaP9R3Ij0E3ylgNHz2q02oiQ0XHRYYTlQQANAGaC1tEtrfocRJIkHe1tO5vCQ1GUg53+WdYwA2aQdxKGI5phSsqruBmEtfWNz7z8fnWtzPhseVVtRk7hvsNnpoyPePT+xcaYA33SQkSEjh7Mi9WAXugc7W2jwoLzi8vLKmsOHDt7313zRUJhSXn1b0eTaJpxd3OOCgvmWialpOcUlkgk4oVzp9jZWBOWBwE0AJgJjVan1mi4n9vUEWvDSiohSJJgWWN7gC6oVOqqmnrubvjVrHzuQZIkBRRlTBXlyh2UV9e9sPoB35Ee6JMwQBerAb3QURR126z45LTMotLKnXuPXryS6eJon11Q0iRvEQoFi+ZN9fV252pxHDx2VqejI0ODYsZ1n/BtlhBAA4CZYFmG1jHX54yLhF3USRAKKK7GFE1fbw/QBXlLa62s0fhroN/IJfOnTYgKdbC3bW5pTUnL/uXgydzCUpZl84vKNn338z/XrOIyU9Enod8vVgPdqbw83J5f/cDGr37ILSzNLyrjvi/aWEvvWTxv8fxp3OZOnU8tKCm3spIsnDPF5saq9c0trZeu5lRW1QmE1JiAUSHBfj3PaRmOzPm9AYBFYRiWZq9/TnRdhJUkKVKfIqi/uQnQrbr6xmbDIt4kSU6bGPX0w8vsbK/P3LKztZk5OWZ8ZMgX23YfO5PMGIaojyelLFkwHX0SBuJiNQgXusBR3m+/9PT51IyM7AK1Ruvl7jp5fMRIrxHcs9V1st9PnqdpJiosODIsiJvXePrCla+276mXNRl3bEyg7+qVS4MDfAkzhQAaAMwERZEC8vpgDGOYot4ZlmVYw2cKV7AJoGs+Xu6rVy7NLy5TqTX337XAGD0b2dpYrVqxsLisKrewlKaZxAtXZk8db2djjT4J/X6xGpxOJZVKZsRHz4iPbvM4wzAnki6VlFfbWEtvnz1ZnyVCECnp2Zu+2SVvaaUoytPdhaaZmlpZVl7xfz757p/PPBw4ypswRwigAcBMUBQlvLF0llqrZRims5ubGq1O/8lCECIBroHQPUcHu9lTxxtXS+6Qi5PD1LjI/KIyhmUrqutq6xoMATT6JPTzxWpoO1VVTf3R0xcZhhkfGTJubCBXDfrn/cflLa021tLVK5fOmhxLM8yvh05999PBiuq6H/ceXfv4feIble/MCepAA4CZEItFVlb64RCWZRWKrmadtypU3D1Nrj1Av/Dz8eRqiinVaq5wGPok9PvFagg7FcMwRxOTK6rr7G1tbp8zhQuL8wvL8or0C7VMjA6fHh9NUZRIKEyYPTl8bABBENeyC8oqawhzhAAaAMwERVFON1a4aGhq7iztj2GYhqbrVVGN018A+s7aSsoNDTIMq9Xp0CdhIC5WQ3ihK6uoOZ6YwjBMXHTo2MBR3IP5xWUKpZqiqLAx/sZZg1KJOCTIjyTJJnlLSXk1YY4QQAOAmRAY0u+4WTWyhqbOSp+yLFtVK+OWIfBw06/UBdAvtFodl5MqoCixYTk39Eno94vVUHUqmmEOn75QXStztLdNmD1ZJNLHygzD1NQ3siwrEgkdHeyMjSmKcnV2JA2vqm+8PrPQzCD/DwDMh6+Xu0QsUqk1NXUNjU3NHZb3b5K3VFbX6T+HBJS/r+dQ7CYMJ0qVesuOffnFZSRBThofflfCzM5STqvrZCq1vuCulVTi7HR9jBB9EjrUl44xJJ2qqLTy5NnLLMtOGj8uOMCHe5A1fG/k5im2KVonFApIimQZVm34ozA/GIEGAPMxaqSni5ODfmCmSZ6dV9xhm8LSSm5RDHtbm8BRIwd9H2GYEYuErUplZm5RRm5hUnJ6S6uyw2YqtSY5LYsruOvp7urq7Mg9jj4JHepLxxj8TkXT9KHj5+pkjS5ODrfNmiQQXJ/FSBKERKK/2cIyLH1jUSGO9sYURu5ujPlBAA0A5sPNxTFsjH7mik5H/37yfGNTc5sGSpX64Ilz3E3PIH8fH8OqWgBdEAgEESGjhYaIoaCkIiUts8NmyakZl9KzuAG/+Jhw46Ag+iT0+8Vq8DtVXlFZYnIaSZJTJ0YGmJSlo7hUDZLU6nRNhlrpHIZh6huaWEPCicuNuzFmBgE0AJgPgUAwa0qsrSF2ycgp3Pz9r82tCuOzKpX6fz8fOpeSzs1xmTttAlfEFKBrMePGcCsYq9WarTt/u3w12/RZhmGSLqZ99t1upVJNEESAr/f0+Cj0SRi4i9UgX+i0Ot2BY2cbGuVuLo4LZsQL/pjC5DfS00oqoWkmI6fQOAit0Wiz80tYlrW3s/H1vr6yvZlBDjQAmJXQYP85U8fv/f00w7JHzyTnF5fPmhLr5e5WL2s8ee5ydl4xw7IkSU6ZEDE+MmSodxaGBzcXp+V3zNn49U6lUl1T3/DGB19PjA6LCR9jb2dT39B0MTXj0tVsnU4fOjjY2z50d4Ixf4ODPgkd6kvHGMxOlZ1XfO7SVYokZ06K4b5Jmgry9/Hz8czIKTybkj4+MmRqXCTNMMeTUq5m6VcBDxsT4O15fQlDM4MAGgDMikgovO/O+bX1DWdTrrIsW1RauWXHvjZtIkODVq1YKMXwM/TY1IlRzS2KrT/ub1Wo1GrNqXOXT5273KaNk4PdkyuXto9X0Ceh3y9Wg9apNBrtb0eT5M2t3h5uc6fFtZ9Ba29ns2zhrJKyquYWxTubtv2075iOpovLKmmacXdzvnvRbKmhOLr5IbkSJwAA5kShVP3824m9h083tyjaVOpdMHPivUvmtV+NGaBb13IKtv98KC0zj5ssaCQSCSdEhjyw7DZ/Hy/0ScjJL3n1vS+b5C2O9ravv/B4kL/PAF2sBuFCdyk9e/1H3yhVmvvvnH/vnfM6LEHDMMyZC1e+3L6nXnazYl3AKO81D989NsiPMFMIoAHAbMmbW1Ov5RSVVrYqlNZW0pFeI6LDgp0Ns9cBeodhmIrquqtZ+dW1MoVSJZVKvD3cIkOD3N2c0SdhSC5WA3ehYxjm5LnLGTmFNlbSRfOmtslNaqOxqfnC5YzSymqhQBAU4BsTHmzed/kQQAMAAAAA8IAqHAAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAANFz/w9gvApkDiOwxQAAAABJRU5ErkJggg==",
+          "alt": "Der Wert jedes Merkmals im Zelltyp A beträgt 100 Prozent. Zelltyp B erreicht bei der RNA-Neubildung 100 Prozent, beim zytosolischen mRNA-Bestand 50 Prozent und bei der Proteinneubildung 25 Prozent."
         }
-      }
+      ]
     }
   ]
 }

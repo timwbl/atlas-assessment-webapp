@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.4.1`
+Aktuelle sichtbare WebApp-Version: `6.5.0`
+
+6.5.0 enthält 60 überarbeitete Übungssets für das Herbstsemester im 1. Studienjahr. Zu allen 1’200 Fragen gibt es Begründungen für jede Antwortoption. 115 Aufgaben enthalten eine Abbildung. Studierende im 1. Jahr sehen beim Start einen kurzen Hinweis. Sobald sie ihn schliessen, merkt sich ATLAS die Bestätigung für ihr Konto. Die bisherigen Versionskennungen bleiben für laufende Runden verfügbar.
 
 6.4.1 zeigt in der Semesterwahl und im Blockregister wieder das Studienjahr. Die Kurzansicht zeigt «3. Studienjahr · HS», die Auswahlliste und das Register zeigen «3. Studienjahr · 5. Semester (HS)». Kalenderjahre bleiben ausgeblendet.
 

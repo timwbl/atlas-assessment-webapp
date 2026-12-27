@@ -5,7 +5,7 @@
   "block": "Block 3",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVSW00_Einfuehrung_02. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Fachliche Einführung separat vom Organisations-/Literaturteil; letztere nicht abgefragt. Einführungsfragen auf Konzeptniveau; keine universelle Gleichsetzung aller Zelltypen oder spezifische Therapieempfehlung. Watermaze als kontrollbedürftiger Funktionsversuch eingeordnet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVSW00 · Grundprinzipien physiologischer Informationsverarbeitung. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -40,132 +40,148 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Welche Untersuchung richtet sich am unmittelbarsten auf eine physiologische Funktion?",
+      "stem": "Ein Team untersucht, wie die Membran einer Nervenzelle auf einen Strompuls reagiert. Welche Messung prüft diese Funktion direkt?",
       "options": [
         {
-          "text": "Wie ein definierter Ionenstrom die elektrische Antwort einer Zelle verändert.",
+          "text": "Verlauf der Membranspannung während des Pulses",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Welche Form eine Zelle im fixierten Schnitt besitzt.",
+          "text": "Dicke der Membran im fixierten Gewebeschnitt",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Welche Lage ein Organ im Präparat einnimmt.",
+          "text": "Abstand zwischen Zellkörper und Axonende",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Welche Färbung das Gewebe unter dem Mikroskop annimmt.",
+          "text": "Zahl der markierten Ionenkanäle pro Membranfläche",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Wie ein Organ in einer anatomischen Nomenklatur benannt wird.",
+          "text": "Fläche des Dendritenbaums in einer Rekonstruktion",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie untersucht einen dynamischen funktionellen Zusammenhang. B: Dies ist zunächst eine morphologische Beschreibung. C: Topographie ist zunächst eine Strukturfrage. D: Eine Färbeeigenschaft ist noch keine Funktionsanalyse. E: Benennung allein erklärt seine Funktion nicht. Quelle: Originalunterlagen, PDF-S. 2–4.",
+      "explanation": "Physiologie untersucht, wie sich biologische Systeme verhalten und wodurch sich ihre Funktion ändert. Der Strompuls ist die vorgegebene Änderung. Die zeitgleiche Spannungsmessung erfasst die Antwort der Zelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Physiologische Frage"
+        "Struktur und Funktion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Physiologische Frage"
+        "Struktur und Funktion"
       ],
-      "questionGoal": "Physiologische Frage",
+      "questionGoal": "Eine funktionelle Messung von einer anatomischen Beschreibung abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Physiologische Frage",
-        "correctReasoning": "Sie untersucht einen dynamischen funktionellen Zusammenhang.",
+        "coreIdea": "Physiologie untersucht, wie sich biologische Systeme verhalten und wodurch sich ihre Funktion ändert.",
+        "correctReasoning": "Der Strompuls ist die vorgegebene Änderung. Die zeitgleiche Spannungsmessung erfasst die Antwort der Zelle.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist zunächst eine morphologische Beschreibung.",
-          "C": "Topographie ist zunächst eine Strukturfrage.",
-          "D": "Eine Färbeeigenschaft ist noch keine Funktionsanalyse.",
-          "E": "Benennung allein erklärt seine Funktion nicht."
-        }
+          "B": "Die Dicke beeinflusst elektrische Eigenschaften, der Schnitt zeigt aber keinen Spannungsverlauf.",
+          "C": "Die Strecke ist für die Leitung relevant. Sie beschreibt die Geometrie der Zelle.",
+          "D": "Die Dichte lässt auf mögliche Stromwege schliessen. Wie viele Kanäle sich öffnen, bleibt offen.",
+          "E": "Die Oberfläche beeinflusst die Kapazität. Die tatsächliche Antwort auf den Puls muss gemessen werden."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 1.1 · Struktur und Funktion",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-1-overview-of-anatomy-and-physiology"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 1.2 · Organisationsebenen",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q02",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Warum kann eine Membran trotz einer Stoffkonzentrationsdifferenz den Austausch begrenzen?",
+      "stem": "Ein ungeladener Stoff diffundiert durch zwei gleich grosse Membranen. Bei derselben Konzentrationsdifferenz von 3 mmol/l ist seine anfängliche Nettotransportrate durch Membran M halb so gross wie durch N. Welcher Schluss folgt daraus?",
       "options": [
         {
-          "text": "Die Transportrate hängt auch von der Membranpermeabilität und verfügbaren Transportwegen ab.",
+          "text": "Die Permeabilität von M ist halb so gross wie die von N.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Konzentrationsdifferenz allein bestimmt unabhängig von der Membran den Fluss.",
+          "text": "Die Dicke von M ist doppelt so gross wie die von N.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein vorhandener Konzentrationsgradient erzwingt sofort gleiche Konzentrationen.",
+          "text": "Der Diffusionskoeffizient in M ist doppelt so gross wie in N.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle Stoffe besitzen in derselben Membran dieselbe Permeabilität.",
+          "text": "Der Konzentrationsausgleich ist bei M bereits erreicht.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Kanal transportiert seine Ionen immer gegen jede elektrochemische Triebkraft.",
+          "text": "Die Spannung über M halbiert die elektrische Triebkraft.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein Gradient allein garantiert keine freie Passage. B: Permeabilität und Transportwege beeinflussen ihn zusätzlich. C: Eine Barriere kann den Austausch verlangsamen. D: Ladung, Grösse und Transportwege unterscheiden sich. E: Passiver Fluss folgt der verfügbaren Triebkraft. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Bei passiver Diffusion ist die Transportrate das Produkt aus Permeabilität, Fläche und Konzentrationsunterschied. Fläche und Konzentrationsunterschied kürzen sich im Verhältnis der Raten. Es bleibt P(M)/P(N) = 0,5.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Membran und Transport"
+        "Membranpermeabilität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Membran und Transport"
+        "Membranpermeabilität"
       ],
-      "questionGoal": "Membran und Transport",
+      "questionGoal": "Bei festem Konzentrationsunterschied aus dem Fluss auf die Permeabilität schliessen",
       "structuredExplanation": {
-        "coreIdea": "Membran und Transport",
-        "correctReasoning": "Ein Gradient allein garantiert keine freie Passage.",
+        "coreIdea": "Bei passiver Diffusion ist die Transportrate das Produkt aus Permeabilität, Fläche und Konzentrationsunterschied.",
+        "correctReasoning": "Fläche und Konzentrationsunterschied kürzen sich im Verhältnis der Raten. Es bleibt P(M)/P(N) = 0,5.",
         "wrongAnswerExplanations": {
-          "B": "Permeabilität und Transportwege beeinflussen ihn zusätzlich.",
-          "C": "Eine Barriere kann den Austausch verlangsamen.",
-          "D": "Ladung, Grösse und Transportwege unterscheiden sich.",
-          "E": "Passiver Fluss folgt der verfügbaren Triebkraft."
-        }
+          "B": "Die doppelte Dicke wäre eine mögliche Erklärung. Auch die Löslichkeit im Membraninneren kann sich unterscheiden.",
+          "C": "Allein würde der grössere Diffusionskoeffizient die Rate erhöhen. Aus der Rate folgt sein Einzelwert nicht.",
+          "D": "Im Gleichgewicht verschwindet der Nettofluss. Hier wird ein messbarer Fluss bei bestehendem Unterschied verglichen.",
+          "E": "Der ungeladene Stoff erfährt im verwendeten Modell keine elektrische Kraft."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 3.1 · Zellmembran und Transport",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q03",
       "type": "KPRIM",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -173,54 +189,68 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «gemeinsame zelluläre Prinzipien physiologischer Funktionen».",
+      "stem": "Eine Nervenzelle und eine Immunzelle tragen denselben Ionenkanal, aber unterschiedliche weitere Membranproteine. Beurteile die Folgerungen.",
       "options": [
         {
-          "text": "Eine molekulare Funktionsänderung kann grundsätzlich keine Organfunktion beeinflussen.",
+          "text": "Um einen Funktionsverlust des Kanals auf Organebene zu bemerken, müsste sich zuerst die Zellform ändern.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Transportproteine verbinden molekulare Struktur mit Zellfunktion.",
+          "text": "Die Selektivität der Pore beeinflusst, welche Ionen den Strom durch den Kanal tragen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Alle Zellen haben deshalb identische Signalantworten.",
+          "text": "Bei gleicher Zahl offener Kanäle muss die Spannungsantwort in beiden Zellen gleich gross sein.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nur Nervenzellen besitzen Membranpotentiale.",
+          "text": "Ein stabiler Ruhewert der Immunzelle erfordert dieselbe Ausstattung mit Kanaltypen wie in der Nervenzelle.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Molekulare, zelluläre und Organismusebenen sind funktionell verknüpft. B: Ihre Eigenschaften bestimmen den Stoff- und Ladungsaustausch. C: Gemeinsame Prinzipien bedeuten keine identische Ausstattung. D: Auch andere Zelltypen können transmembrane Spannungen aufweisen. Quelle: Originalunterlagen, PDF-S. 3,7–8.",
+      "explanation": "Die Funktion eines Kanals hängt auch von den übrigen Stromwegen und den Ionengradienten der Zelle ab. Ein gemeinsamer Kanal ermöglicht einen ähnlichen Transportvorgang. Die elektrische Gesamtantwort ergibt sich erst aus dem jeweiligen Zellkontext. Ein veränderter Ionenstrom kann die Zellfunktion beeinflussen, bevor sich die Zellform sichtbar ändert. Die Porenstruktur bestimmt mit, welche Ionen die Membran passieren. Ionengradienten, weitere Leitfähigkeiten und die Membrankapazität beeinflussen die Antwort ebenfalls. Ein Ruhepotential kann auch mit anderen Kanaltypen entstehen. Entscheidend sind Ionengradienten und selektive Permeabilität.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Gemeinsame Zellprinzipien"
+        "Gemeinsame Membranprinzipien"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gemeinsame Zellprinzipien"
+        "Gemeinsame Membranprinzipien"
       ],
-      "questionGoal": "Gemeinsame Zellprinzipien",
+      "questionGoal": "Aus einem geteilten Kanaltyp auf Gemeinsamkeiten und Grenzen des Funktionsvergleichs schliessen",
       "structuredExplanation": {
-        "coreIdea": "Gemeinsame Zellprinzipien",
-        "correctReasoning": "Ihre Eigenschaften bestimmen den Stoff- und Ladungsaustausch.",
+        "coreIdea": "Die Funktion eines Kanals hängt auch von den übrigen Stromwegen und den Ionengradienten der Zelle ab.",
+        "correctReasoning": "Ein gemeinsamer Kanal ermöglicht einen ähnlichen Transportvorgang. Die elektrische Gesamtantwort ergibt sich erst aus dem jeweiligen Zellkontext.",
         "wrongAnswerExplanations": {
-          "A": "Molekulare, zelluläre und Organismusebenen sind funktionell verknüpft.",
-          "B": "Ihre Eigenschaften bestimmen den Stoff- und Ladungsaustausch.",
-          "C": "Gemeinsame Prinzipien bedeuten keine identische Ausstattung.",
-          "D": "Auch andere Zelltypen können transmembrane Spannungen aufweisen."
-        }
+          "A": "Ein veränderter Ionenstrom kann die Zellfunktion beeinflussen, bevor sich die Zellform sichtbar ändert.",
+          "B": "Die Porenstruktur bestimmt mit, welche Ionen die Membran passieren.",
+          "C": "Ionengradienten, weitere Leitfähigkeiten und die Membrankapazität beeinflussen die Antwort ebenfalls.",
+          "D": "Ein Ruhepotential kann auch mit anderen Kanaltypen entstehen. Entscheidend sind Ionengradienten und selektive Permeabilität."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 3.1 · Zellmembran und Transport",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 1.2 · Organisationsebenen",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
@@ -234,125 +264,137 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Eine Mikroelektrode befindet sich im Cytoplasma, die Referenz aussen. Das Gerät zeigt −65 mV. Was bedeutet dies bei Vm = innen−aussen?",
+      "stem": "Eine Mikroelektrode liegt innen, die Referenz aussen. Das Gerät zeigt für innen minus aussen −65 mV. Beide Messleitungen werden am Gerät vertauscht. Die Elektroden bleiben liegen. Was zeigt es jetzt an?",
       "options": [
         {
-          "text": "Die Messung zeigt direkt eine Stromstärke von 65 mA.",
+          "text": "−130 mV",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die gesamte Lösung im Zellinnern besteht aus negativen Ionen.",
+          "text": "−32,5 mV",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Zellinnere liegt um 65 mV positiver.",
+          "text": "−65 mV",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Das Zellinnere liegt um 65 mV negativer als die Referenz aussen.",
+          "text": "+65 mV",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Die Zelle besitzt keinen Spannungsunterschied.",
+          "text": "0 mV",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Millivolt sind Spannungs-, nicht Stromeinheiten. B: Eine Spannung erfordert keine solche vollständige Ladungszusammensetzung. C: Dies vertauscht das Vorzeichen. D: Das Vorzeichen folgt der angegebenen Differenz. E: −65 mV ist ein Spannungsunterschied. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "Eine Spannung ist die Differenz zweier Potentiale in einer festgelegten Reihenfolge. Aussen minus innen ist das Negative von innen minus aussen. Der Betrag bleibt gleich.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Membranpotential messen"
+        "Bezugspotential"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Membranpotential messen"
+        "Bezugspotential"
       ],
-      "questionGoal": "Membranpotential messen",
+      "questionGoal": "Die Polarität einer Spannungsmessung bei vertauschten Anschlüssen bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Membranpotential messen",
-        "correctReasoning": "Das Vorzeichen folgt der angegebenen Differenz.",
+        "coreIdea": "Eine Spannung ist die Differenz zweier Potentiale in einer festgelegten Reihenfolge.",
+        "correctReasoning": "Aussen minus innen ist das Negative von innen minus aussen. Der Betrag bleibt gleich.",
         "wrongAnswerExplanations": {
-          "A": "Millivolt sind Spannungs-, nicht Stromeinheiten.",
-          "B": "Eine Spannung erfordert keine solche vollständige Ladungszusammensetzung.",
-          "C": "Dies vertauscht das Vorzeichen.",
-          "E": "−65 mV ist ein Spannungsunterschied."
-        }
+          "A": "Das Vertauschen addiert keine zweite Spannungsquelle.",
+          "B": "Die Spannung verteilt sich durch das Vertauschen der Leitungen nicht auf zwei gleiche Hälften.",
+          "C": "Das physiologische Membranpotential bleibt so definiert. Das Gerät misst nun in der umgekehrten Richtung.",
+          "E": "Dazu müssten beide Eingänge dasselbe Potential erfassen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q05",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Nach einer Stimulation wird im Axon eine schnelle vorübergehende Änderung des Membranpotentials registriert. Welche Grösse wurde hier unmittelbar gemessen?",
+      "stem": "Im Axon steigt die intrazellulär gemessene Spannung gegen eine feste äussere Referenz von −70 auf +30 mV. Welche Angabe lässt sich aus diesen beiden Werten direkt gewinnen?",
       "options": [
         {
-          "text": "Eine elektrische Potentialdifferenz im Zeitverlauf",
+          "text": "Eine Depolarisation um 100 mV",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Stärke des Membranstroms als direkte Messgrösse.",
+          "text": "Ein mittlerer Einwärtsstrom von 100 pA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Anzahl gleichzeitig geöffneter Einzelkanäle ohne weitere Annahmen.",
+          "text": "Eine Zunahme der Leitfähigkeit um 100 nS",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Transmitterkonzentration im synaptischen Spalt.",
+          "text": "Ein Anstieg der Spannung um 40 mV",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die K+-Konzentration als unmittelbar abgelesener Messwert.",
+          "text": "Eine Schwelle für die Auslösung bei +30 mV",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das intrazelluläre Signal ist eine Spannungsänderung. B: Eine Spannungsregistrierung misst nicht unmittelbar Strom. C: V_m allein bestimmt diese Zahl nicht eindeutig. D: Dafür wäre ein anderer Messansatz nötig. E: Die Spannung hängt nicht nur von einer Konzentration ab. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Für die Spannungsänderung zählt der Endwert abzüglich des Ausgangswerts. Der Anstieg beträgt +30 mV − (−70 mV) = +100 mV. Die Kurve überschreitet dabei den Nullpunkt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Aktionspotential als Signal"
+        "Direkte Spannungsmessung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Aktionspotential als Signal"
+        "Direkte Spannungsmessung"
       ],
-      "questionGoal": "Aktionspotential als Signal",
+      "questionGoal": "Von einer Aktionspotentialkurve auf die direkt bestimmbare Grösse schliessen",
       "structuredExplanation": {
-        "coreIdea": "Aktionspotential als Signal",
-        "correctReasoning": "Das intrazelluläre Signal ist eine Spannungsänderung.",
+        "coreIdea": "Für die Spannungsänderung zählt der Endwert abzüglich des Ausgangswerts.",
+        "correctReasoning": "Der Anstieg beträgt +30 mV − (−70 mV) = +100 mV. Die Kurve überschreitet dabei den Nullpunkt.",
         "wrongAnswerExplanations": {
-          "B": "Eine Spannungsregistrierung misst nicht unmittelbar Strom.",
-          "C": "V_m allein bestimmt diese Zahl nicht eindeutig.",
-          "D": "Dafür wäre ein anderer Messansatz nötig.",
-          "E": "Die Spannung hängt nicht nur von einer Konzentration ab."
-        }
+          "B": "Für einen Strom wären weitere Daten etwa zu Kapazität, Dauer und Ionenleitfähigkeiten erforderlich.",
+          "C": "Dazu fehlen der Strom und die treibende Spannung für den betreffenden Kanaltyp.",
+          "D": "Die Differenz der Beträge verliert den Vorzeichenwechsel beim Durchgang durch null.",
+          "E": "Der Spitzenwert des Aktionspotentials ist von der Spannung zu unterscheiden, bei der es ausgelöst wird."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
@@ -366,313 +408,365 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Zum Thema «elektrische und chemische Schritte einer Synapse»: Beurteilen Sie die Signalfolge an der dargestellten chemischen Synapse.",
+      "stem": "Ein Aktionspotential erreicht die Endigung einer chemischen Synapse. Kurz darauf depolarisiert die Zielzelle um 1 mV, ohne ihre Schwelle zu erreichen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Der synaptische Spalt wird durch ein unverändert hindurchlaufendes intrazelluläres AP überbrückt.",
+          "text": "Die Verzögerung entspricht der Zeit, die dasselbe Aktionspotential für den Weg durch den synaptischen Spalt braucht.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Transmitter vermittelt im Spalt den chemischen Teil der Übertragung.",
+          "text": "Die Diffusion des freigesetzten Transmitters gehört zum chemischen Übertragungsschritt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Im präsynaptischen Axon läuft ein elektrisches Signal.",
+          "text": "Das am Endknöpfchen eintreffende Signal lässt sich als rasche Änderung der Membranspannung erfassen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "In der postsynaptischen Zelle entsteht wieder eine elektrische Antwort.",
+          "text": "Die unterschwellige Depolarisation der Zielzelle ist bereits eine elektrische Antwort.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Hier vermittelt ein chemisches Signal die Übertragung. B: Präsynaptische elektrische Aktivität wird chemisch auf die nächste Zelle übertragen. C: Die Folie zeigt dort ein Aktionspotential. D: Ein EPSP ist eine Membranpotentialänderung. Quelle: Originalunterlagen, PDF-S. 9–11.",
+      "explanation": "An einer chemischen Synapse wechselt das Signal beim Übergang zwischen den Zellen seine Form. Das elektrische Signal im Axon löst eine Transmitterfreisetzung aus. Die Zielzelle kann elektrisch antworten, ohne ein eigenes Aktionspotential zu bilden. Das Aktionspotential breitet sich an der präsynaptischen Membran aus. Im Spalt vermittelt ein Botenstoff die Übertragung. Der Transmitter gelangt von der Freisetzungsstelle zu Rezeptoren der Zielzelle. Die Endigung wird durch die Fortleitung des Aktionspotentials depolarisiert. Schon die Verschiebung des Membranpotentials ist ein Spannungssignal. Die Schwelle betrifft die Auslösung eines neuen Aktionspotentials.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Elektrisch und chemisch"
+        "Chemische Synapse"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Elektrisch und chemisch"
+        "Chemische Synapse"
       ],
-      "questionGoal": "Elektrisch und chemisch",
+      "questionGoal": "Die Folge elektrischer und chemischer Vorgänge an einer Synapse rekonstruieren",
       "structuredExplanation": {
-        "coreIdea": "Elektrisch und chemisch",
-        "correctReasoning": "Präsynaptische elektrische Aktivität wird chemisch auf die nächste Zelle übertragen. Die Folie zeigt dort ein Aktionspotential. Ein EPSP ist eine Membranpotentialänderung.",
+        "coreIdea": "An einer chemischen Synapse wechselt das Signal beim Übergang zwischen den Zellen seine Form.",
+        "correctReasoning": "Das elektrische Signal im Axon löst eine Transmitterfreisetzung aus. Die Zielzelle kann elektrisch antworten, ohne ein eigenes Aktionspotential zu bilden.",
         "wrongAnswerExplanations": {
-          "A": "Hier vermittelt ein chemisches Signal die Übertragung.",
-          "B": "Präsynaptische elektrische Aktivität wird chemisch auf die nächste Zelle übertragen.",
-          "C": "Die Folie zeigt dort ein Aktionspotential.",
-          "D": "Ein EPSP ist eine Membranpotentialänderung."
-        }
+          "A": "Das Aktionspotential breitet sich an der präsynaptischen Membran aus. Im Spalt vermittelt ein Botenstoff die Übertragung.",
+          "B": "Der Transmitter gelangt von der Freisetzungsstelle zu Rezeptoren der Zielzelle.",
+          "C": "Die Endigung wird durch die Fortleitung des Aktionspotentials depolarisiert.",
+          "D": "Schon die Verschiebung des Membranpotentials ist ein Spannungssignal. Die Schwelle betrifft die Auslösung eines neuen Aktionspotentials."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q07",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Wofür steht EPSP im gezeigten Neuronenpaar?",
+      "stem": "Nach einem präsynaptischen Impuls steigt die Spannung der Zielzelle kurz von −68 auf −66 mV. Die Synapse bringt die Zelle dabei näher an die Schwelle und erhöht ihre Entladungswahrscheinlichkeit. Welches Signal wurde erfasst?",
       "options": [
         {
-          "text": "Ein hemmendes postsynaptisches Potential.",
+          "text": "Ein inhibitorisches postsynaptisches Potential",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Das fortgeleitete präsynaptische Aktionspotential.",
+          "text": "Ein präsynaptisches Aktionspotential",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein erregender postsynaptischer Strom statt eines Potentials.",
+          "text": "Ein erregender postsynaptischer Strom",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Das Ruhepotential ohne synaptische Antwort.",
+          "text": "Eine Verschiebung des Ruhepotentials vor dem Impuls",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Erregendes postsynaptisches Potential",
+          "text": "Ein erregendes postsynaptisches Potential",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre IPSP. B: Das EPSP entsteht postsynaptisch und ist graduell. C: Strom und Spannung sind verschiedene Messgrössen. D: EPSP bezeichnet eine ausgelöste Änderung. E: Es ist die elektrische Antwort der empfangenden Zelle. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Ein EPSP ist eine erregende Änderung des postsynaptischen Membranpotentials. Gemessen werden +2 mV in der empfangenden Zelle. Die höhere Entladungswahrscheinlichkeit belegt die erregende Wirkung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "EPSP zuordnen"
+        "Erregendes postsynaptisches Potential"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "EPSP zuordnen"
+        "Erregendes postsynaptisches Potential"
       ],
-      "questionGoal": "EPSP zuordnen",
+      "questionGoal": "Ein erregendes Potential von einem synaptischen Strom unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "EPSP zuordnen",
-        "correctReasoning": "Es ist die elektrische Antwort der empfangenden Zelle.",
+        "coreIdea": "Ein EPSP ist eine erregende Änderung des postsynaptischen Membranpotentials.",
+        "correctReasoning": "Gemessen werden +2 mV in der empfangenden Zelle. Die höhere Entladungswahrscheinlichkeit belegt die erregende Wirkung.",
         "wrongAnswerExplanations": {
-          "A": "Dies wäre IPSP.",
-          "B": "Das EPSP entsteht postsynaptisch und ist graduell.",
-          "C": "Strom und Spannung sind verschiedene Messgrössen.",
-          "D": "EPSP bezeichnet eine ausgelöste Änderung."
-        }
+          "A": "Auch eine Depolarisation kann hemmend wirken. Hier erhöht die Synapse ausdrücklich die Entladungswahrscheinlichkeit.",
+          "B": "Die Ableitung stammt aus der empfangenden Zelle und zeigt dort eine kleine Spannungsänderung.",
+          "C": "Der Strom kann die Spannung verändern. Sein Messwert hätte eine Stromeinheit wie pA.",
+          "D": "Die Änderung tritt erst nach dem Impuls auf und klingt wieder ab."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "In der Abbildung hat ein präsynaptisches AP eine Skala von 60 mV, das EPSP eine Skala von 1 mV. Welcher Schluss ist gerechtfertigt?",
+      "stem": "Beide Kurven zeigen Änderungen gegenüber dem jeweiligen Ruhewert an einer erregenden chemischen Synapse. Welche Aussage über die beiden Maxima lässt sich aus der Abbildung ableiten?",
       "options": [
         {
-          "text": "Gleich hohe Druckkurven belegen gleiche Spannungsamplituden.",
+          "text": "Die beiden Maxima sind gleich gross und treten zeitgleich auf.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die dargestellten Spannungsantworten unterscheiden sich deutlich in der Grössenordnung.",
+          "text": "Im Axon ist der Ausschlag rund hundertmal grösser und erreicht sein Maximum früher.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die postsynaptische Antwort ist zwingend ein vollständiges AP.",
+          "text": "Im Dendriten ist der Ausschlag rund hundertmal grösser und erreicht sein Maximum später.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine kleinere EPSP-Amplitude beweist fehlende Signalwirkung.",
+          "text": "Im Axon ist der Ausschlag rund hundertmal grösser und erreicht sein Maximum später.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die beiden Skalierungen messen statt Spannung verschiedene Stromstärken.",
+          "text": "Im Dendriten ist der Ausschlag gleich gross und erreicht sein Maximum später.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Unterschiedliche Skalierungen verhindern diesen Schluss. B: Die jeweiligen Achsenskalierungen müssen berücksichtigt werden. C: Ein EPSP ist keine notwendige AP-Auslösung. D: Auch kleine Antworten können sich summieren. E: Beide Angaben in mV sind Spannungen. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Der vertikale Massstab kann sich zwischen zwei zeitgleich registrierten Signalen unterscheiden. Die Spitzen liegen bei 100 mV und 1 mV. Der Gipfel der Axonspur liegt links vom Gipfel der Dendritenspur.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Kurven vergleichen"
+        "Skalierung von Spannungskurven"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kurven vergleichen"
+        "Skalierung von Spannungskurven"
       ],
-      "questionGoal": "Kurven vergleichen",
+      "questionGoal": "Amplituden und zeitliche Lage aus unterschiedlich skalierten Spuren vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Kurven vergleichen",
-        "correctReasoning": "Die jeweiligen Achsenskalierungen müssen berücksichtigt werden.",
+        "coreIdea": "Der vertikale Massstab kann sich zwischen zwei zeitgleich registrierten Signalen unterscheiden.",
+        "correctReasoning": "Die Spitzen liegen bei 100 mV und 1 mV. Der Gipfel der Axonspur liegt links vom Gipfel der Dendritenspur.",
         "wrongAnswerExplanations": {
-          "A": "Unterschiedliche Skalierungen verhindern diesen Schluss.",
-          "C": "Ein EPSP ist keine notwendige AP-Auslösung.",
-          "D": "Auch kleine Antworten können sich summieren.",
-          "E": "Beide Angaben in mV sind Spannungen."
+          "A": "Sowohl der vertikale Massstab als auch die Zeitpunkte der Spitzen unterscheiden sich.",
+          "C": "Die Dendritenspur ist zeitlich verzögert, ihre Skala reicht jedoch nur bis 1 mV.",
+          "D": "Der Amplitudenvergleich stimmt. Die Axonspur erreicht ihren Gipfel bereits bei etwa 5 ms.",
+          "E": "Die gezeichneten Höhen wirken ähnlich, entsprechen auf den beiden Skalen aber verschiedenen Spannungsänderungen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Zwei Messspuren von 0 bis 30 ms. Der Ausschlag im Axon erreicht bei 5 ms die Marke 100 mV, jener im Dendriten bei etwa 9 ms die Marke 1 mV. Beide Achsen zeigen die Änderung gegenüber dem Ruhewert."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b3_kvsw00_q09",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «axonale Fortleitung und synaptische Übertragung».",
+      "stem": "In einem Modell erreicht jeder Impuls das präsynaptische Endknöpfchen. Das sonst messbare EPSP fehlt. Direkt angebotener Transmitter löst an der Zielzelle eine normale Antwort aus. Beurteile die Befunde.",
       "options": [
         {
-          "text": "Eine Störung der Synapse kann eine nachgeschaltete Antwort trotz ankommendem AP verändern.",
+          "text": "Eine Störung der Vesikelfusion erklärt den Ausfall des EPSP bei erhaltener Antwort auf direkt angebotenen Transmitter.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ausbreitung entlang eines Axons und Übertragung auf eine zweite Zelle sind unterschiedliche Schritte.",
+          "text": "Die Zielzelle besitzt noch funktionsfähige Rezeptoren für den angebotenen Transmitter.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Jeder Abschnitt eines Axons ist eine chemische Synapse.",
+          "text": "Der Ausfall lässt sich durch einen Leitungsblock unmittelbar vor dem Endknöpfchen erklären.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein ankommendes AP und eine postsynaptische Antwort sind dieselbe Messung am selben Ort.",
+          "text": "Die Reaktion auf direkt angebotenen Transmitter gibt Auskunft über den Füllstand der präsynaptischen Vesikel.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Übertragung ist ein eigener Funktionsschritt. B: Der erste betrifft eine Zellmembran, der zweite die Zellverbindung. C: Innerhalb des Axons erfolgt die Erregungsausbreitung elektrisch. D: Sie stammen aus verschiedenen Zellen beziehungsweise Kompartimenten. Quelle: Originalunterlagen, PDF-S. 10–11.",
+      "explanation": "Die Erregungsleitung bis zur Endigung und der Übergang zur nächsten Zelle lassen sich getrennt testen. Das Signal kommt an und die Zielzelle kann reagieren. Damit rückt die Bereitstellung des Transmitters an der Synapse in den Vordergrund. Der direkte Transmittertest umgeht die Freisetzung und lässt die Zielzelle trotz eines solchen Defekts antworten. Die erhaltene Antwort spricht gegen den Ausfall aller wirksamen Rezeptoren. Feinere Funktionsänderungen bleiben möglich. Dann hätte der Impuls das Endknöpfchen bei der Messung nicht erreicht. Der Test erfasst die Empfindlichkeit der Zielzelle. Den Inhalt der präsynaptischen Vesikel misst er nicht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Weiterleitung und Übertragung"
+        "Ort der Übertragungsstörung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Weiterleitung und Übertragung"
+        "Ort der Übertragungsstörung"
       ],
-      "questionGoal": "Weiterleitung und Übertragung",
+      "questionGoal": "Bei erhaltener axonaler Leitung und fehlender Zielantwort mögliche Störungen eingrenzen",
       "structuredExplanation": {
-        "coreIdea": "Weiterleitung und Übertragung",
-        "correctReasoning": "Die Übertragung ist ein eigener Funktionsschritt. Der erste betrifft eine Zellmembran, der zweite die Zellverbindung.",
+        "coreIdea": "Die Erregungsleitung bis zur Endigung und der Übergang zur nächsten Zelle lassen sich getrennt testen.",
+        "correctReasoning": "Das Signal kommt an und die Zielzelle kann reagieren. Damit rückt die Bereitstellung des Transmitters an der Synapse in den Vordergrund.",
         "wrongAnswerExplanations": {
-          "A": "Die Übertragung ist ein eigener Funktionsschritt.",
-          "B": "Der erste betrifft eine Zellmembran, der zweite die Zellverbindung.",
-          "C": "Innerhalb des Axons erfolgt die Erregungsausbreitung elektrisch.",
-          "D": "Sie stammen aus verschiedenen Zellen beziehungsweise Kompartimenten."
-        }
+          "A": "Der direkte Transmittertest umgeht die Freisetzung und lässt die Zielzelle trotz eines solchen Defekts antworten.",
+          "B": "Die erhaltene Antwort spricht gegen den Ausfall aller wirksamen Rezeptoren. Feinere Funktionsänderungen bleiben möglich.",
+          "C": "Dann hätte der Impuls das Endknöpfchen bei der Messung nicht erreicht.",
+          "D": "Der Test erfasst die Empfindlichkeit der Zielzelle. Den Inhalt der präsynaptischen Vesikel misst er nicht."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q10",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Was bezeichnet Transduktion in der dargestellten Sinneskette am besten?",
+      "stem": "Ein leichter Druck verformt die Endigung einer sensiblen Nervenfaser. Lokal entsteht ein kleines Sensorpotential, aber kein Aktionspotential. Welcher Schritt ist damit bereits gelungen?",
       "options": [
         {
-          "text": "Die Umwandlung eines Generatorpotentials in eine AP-Folge.",
+          "text": "Die Umkodierung des Sensorpotentials in eine Impulsfolge",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Fortleitung bereits ausgelöster APs im Axon.",
+          "text": "Die regenerative Fortleitung eines Impulses im Axon",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Umwandlung eines geeigneten Reizes in ein zelluläres Signal.",
+          "text": "Die Umwandlung der Verformung in ein elektrisches Signal",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die bewusste Interpretation des Signals im Cortex.",
+          "text": "Die Übertragung der Impulsfolge an der ersten zentralen Synapse",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Freisetzung eines Transmitters als einzige Definition jeder Sinnestransduktion.",
+          "text": "Die bewusste Zuordnung des Drucks zu einer Hautstelle",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wird hier Transformation genannt. B: Das ist Propagation. C: Ein Sensor übersetzt physikalische oder chemische Einwirkung. D: Dies ist Wahrnehmungsverarbeitung nach der Reizaufnahme. E: Transduktion beginnt mit der Umsetzung des Reizes in der Sensorzelle. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Bei der sensorischen Transduktion wird ein Reiz in eine Änderung des Membranpotentials übersetzt. Das lokale Sensorpotential zeigt, dass die Verformung bereits auf die Membran gewirkt hat. Es kann unterschwellig bleiben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Sensorische Transduktion"
+        "Transduktion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sensorische Transduktion"
+        "Transduktion"
       ],
-      "questionGoal": "Sensorische Transduktion",
+      "questionGoal": "Den ersten elektrischen Schritt eines mechanischen Reizes lokalisieren",
       "structuredExplanation": {
-        "coreIdea": "Sensorische Transduktion",
-        "correctReasoning": "Ein Sensor übersetzt physikalische oder chemische Einwirkung.",
+        "coreIdea": "Bei der sensorischen Transduktion wird ein Reiz in eine Änderung des Membranpotentials übersetzt.",
+        "correctReasoning": "Das lokale Sensorpotential zeigt, dass die Verformung bereits auf die Membran gewirkt hat. Es kann unterschwellig bleiben.",
         "wrongAnswerExplanations": {
-          "A": "Dies wird hier Transformation genannt.",
-          "B": "Das ist Propagation.",
-          "D": "Dies ist Wahrnehmungsverarbeitung nach der Reizaufnahme.",
-          "E": "Transduktion beginnt mit der Umsetzung des Reizes in der Sensorzelle."
-        }
+          "A": "Diese Transformation setzt eine ausreichende Erregung der auslösenden Membranstelle voraus.",
+          "B": "Für diese Art der Fortleitung fehlt hier das ausgelöste Aktionspotential.",
+          "D": "Die lokale Messung belegt keine Ankunft eines Impulses im Zentralnervensystem.",
+          "E": "Die Wahrnehmung erfordert nachgeschaltete Verarbeitung und lässt sich aus dem Sensorpotential allein nicht ablesen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 36.1 · Sensorische Kodierung",
+            "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     },
     {
@@ -686,321 +780,371 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «Sinnesmodalität und gemeinsame AP-Signalform».",
+      "stem": "Eine Hörbahn und eine Sehbahn zeigen für jeweils einen Reiz ähnliche Aktionspotentialfolgen. Beurteile die Interpretation.",
       "options": [
         {
-          "text": "Licht und Schall sind unterschiedliche adäquate Reizarten für entsprechende Sensoren.",
+          "text": "Licht und Schall führen in den jeweiligen Bahnen trotz ihrer unterschiedlichen physikalischen Natur zu ähnlich geformten Aktionspotentialen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Aus der gemeinsamen AP-Form folgt eine identische Wahrnehmung aller Sinne.",
+          "text": "Bei gleicher Impulsfrequenz entfällt der Beitrag der Zielregion zur Wahrnehmung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Verschiedene Sinnesbahnen können Aktionspotentiale als gemeinsame Signalform nutzen.",
+          "text": "In den Sinneszellen von Auge und Ohr gehen den Impulsen der afferenten Bahnen abgestufte lokale Spannungsänderungen voraus.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede sensorische Nervenfaser transportiert Lichtwellen bis ins Gehirn.",
+          "text": "Beide Impulsfolgen lassen auf dieselbe physikalische Reizstärke an den Sensoren schliessen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Ihre Aufnahme setzt unterschiedliche Transduktionsmechanismen voraus. B: Bahnen und Verarbeitungskontext unterscheiden sich. C: Die Signalform allein ist nicht die gesamte Modalitätsinformation. D: Nach der Umwandlung werden neuronale Signale weitergeleitet. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Verschiedene Sensoren nutzen für die Weiterleitung denselben Typ elektrischer Ereignisse. Die Sinnesmodalität hängt unter anderem davon ab, welche afferente Bahn das Gehirn erreicht. Licht und Schall wirken auf unterschiedliche Rezeptorsysteme. Erst nach der Umsetzung wird Information in Impulsen weitergeleitet. Die Projektion in unterschiedliche Netzwerke bleibt auch bei übereinstimmender Frequenz bedeutsam. Bei der Transduktion entsteht ein Sensorpotential. Es kann sich in seiner Amplitude verändern, auch wenn die späteren Aktionspotentiale eine ähnliche Form haben. Lichtintensität und Schalldruck haben verschiedene Messgrössen und werden unterschiedlich in Aktivität übersetzt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Sinnesmodalitäten"
+        "Gemeinsamer neuronaler Code"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sinnesmodalitäten"
+        "Gemeinsamer neuronaler Code"
       ],
-      "questionGoal": "Sinnesmodalitäten",
+      "questionGoal": "Unterschiedliche Reizarten trotz ähnlicher elektrischer Signale auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Sinnesmodalitäten",
-        "correctReasoning": "Ihre Aufnahme setzt unterschiedliche Transduktionsmechanismen voraus. Die Signalform allein ist nicht die gesamte Modalitätsinformation.",
+        "coreIdea": "Verschiedene Sensoren nutzen für die Weiterleitung denselben Typ elektrischer Ereignisse.",
+        "correctReasoning": "Die Sinnesmodalität hängt unter anderem davon ab, welche afferente Bahn das Gehirn erreicht.",
         "wrongAnswerExplanations": {
-          "A": "Ihre Aufnahme setzt unterschiedliche Transduktionsmechanismen voraus.",
-          "B": "Bahnen und Verarbeitungskontext unterscheiden sich.",
-          "C": "Die Signalform allein ist nicht die gesamte Modalitätsinformation.",
-          "D": "Nach der Umwandlung werden neuronale Signale weitergeleitet."
-        }
+          "A": "Licht und Schall wirken auf unterschiedliche Rezeptorsysteme. Erst nach der Umsetzung wird Information in Impulsen weitergeleitet.",
+          "B": "Die Projektion in unterschiedliche Netzwerke bleibt auch bei übereinstimmender Frequenz bedeutsam.",
+          "C": "Bei der Transduktion entsteht ein Sensorpotential. Es kann sich in seiner Amplitude verändern, auch wenn die späteren Aktionspotentiale eine ähnliche Form haben.",
+          "D": "Lichtintensität und Schalldruck haben verschiedene Messgrössen und werden unterschiedlich in Aktivität übersetzt."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 36.1 · Sensorische Kodierung",
+            "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Im Schema folgen auf Sensor und Transduktion Aktionspotentiale in der afferenten Bahn. Welcher Schritt ist mit Transformation hier gemeint?",
+      "stem": "In einer Modellfaser erzeugt Druck ein normales Sensorpotential. Dieses erreicht die Auslösezone in gewohnter Höhe, dort fehlen jedoch die sonst ausgelösten Impulse. Ein direkt dahinter erzeugter Impuls erreicht das Rückenmark. Welcher Schritt ist am ehesten gestört?",
       "options": [
         {
-          "text": "Die unmittelbare Öffnung eines mechanosensitiven Kanals durch Druck.",
+          "text": "Die Öffnung der druckempfindlichen Kanäle am Sensor",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die passive Ausbreitung eines schon bestehenden Generatorpotentials allein.",
+          "text": "Die passive Ausbreitung bis zur Auslösezone",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Fortleitung eines bereits vorhandenen APs im Axon.",
+          "text": "Die Fortleitung ab der geprüften Stelle hinter der Auslösezone",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Überführung der sensorischen elektrischen Antwort in ein AP-Muster.",
+          "text": "Die Umsetzung des Sensorpotentials in Nervenimpulse",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Die bewusste Zuordnung des Reizes zu einer Sinnesmodalität.",
+          "text": "Die synaptische Verarbeitung im Rückenmark",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies gehört zur Transduktion. B: Transformation bezeichnet hier die Umsetzung in APs. C: Das ist Propagation. D: Der Reiz wird für die neuronale Weiterleitung kodiert. E: Dies ist nachgeschaltete Verarbeitung. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Die Transformation verknüpft das abgestufte Sensorpotential mit der Auslösung von Aktionspotentialen. Das lokale Signal liegt an der Auslösezone vor, die entsprechende Impulsfolge bleibt aber aus. Das grenzt die Störung auf die Transformation ein.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Transformation zuordnen"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "application",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Transformation zuordnen"
-      ],
-      "questionGoal": "Transformation zuordnen",
-      "structuredExplanation": {
-        "coreIdea": "Transformation zuordnen",
-        "correctReasoning": "Der Reiz wird für die neuronale Weiterleitung kodiert.",
-        "wrongAnswerExplanations": {
-          "A": "Dies gehört zur Transduktion.",
-          "B": "Transformation bezeichnet hier die Umsetzung in APs.",
-          "C": "Das ist Propagation.",
-          "E": "Dies ist nachgeschaltete Verarbeitung."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b3_kvsw00_q13",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
-      "learningObjectiveIds": [
-        "lo2",
-        "lo5"
-      ],
-      "blockId": "block3",
-      "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «Membranproteinänderung und Zellfunktion».",
-      "options": [
-        {
-          "text": "Veränderte Kanalaktivität kann die Informationsverarbeitung einer Zelle beeinflussen.",
-          "correct": true,
-          "id": "A"
-        },
-        {
-          "text": "Ein Arzneimittel kann durch Eingriff in die Signalübertragung wirken.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Jede Kanalveränderung führt zwingend zu derselben Krankheit.",
-          "correct": false,
-          "id": "C"
-        },
-        {
-          "text": "Eine Proteinveränderung muss stets eine sichtbare Änderung der Organform erzeugen.",
-          "correct": false,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Ionenströme bestimmen elektrische Antworten mit. B: Die Folien nennen dies als allgemeines Wirkprinzip. C: Die Folgen hängen von Kanal, Zelle und Veränderung ab. D: Funktionelle Störungen können ohne solche sichtbaren Veränderungen bestehen. Quelle: Originalunterlagen, PDF-S. 15.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 3",
-        "KVSW00",
-        "Membranproteine und Krankheit"
+        "Transformation"
       ],
       "sourceReliability": "high",
       "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Membranproteine und Krankheit"
+        "Transformation"
       ],
-      "questionGoal": "Membranproteine und Krankheit",
+      "questionGoal": "Aus lokalen und distalen Ableitungen den Ort eines Signalausfalls ableiten",
       "structuredExplanation": {
-        "coreIdea": "Membranproteine und Krankheit",
-        "correctReasoning": "Ionenströme bestimmen elektrische Antworten mit. Die Folien nennen dies als allgemeines Wirkprinzip.",
+        "coreIdea": "Die Transformation verknüpft das abgestufte Sensorpotential mit der Auslösung von Aktionspotentialen.",
+        "correctReasoning": "Das lokale Signal liegt an der Auslösezone vor, die entsprechende Impulsfolge bleibt aber aus. Das grenzt die Störung auf die Transformation ein.",
         "wrongAnswerExplanations": {
-          "A": "Ionenströme bestimmen elektrische Antworten mit.",
-          "B": "Die Folien nennen dies als allgemeines Wirkprinzip.",
-          "C": "Die Folgen hängen von Kanal, Zelle und Veränderung ab.",
-          "D": "Funktionelle Störungen können ohne solche sichtbaren Veränderungen bestehen."
+          "A": "Ein Ausfall dieses frühen Schritts würde die Entstehung des normalen Sensorpotentials infrage stellen.",
+          "B": "Das Sensorpotential wird gerade dort mit seiner üblichen Höhe nachgewiesen.",
+          "C": "Ein dort erzeugter Impuls gelangt bis zum Rückenmark. Die nachgeschaltete Strecke kann also leiten.",
+          "E": "Eine Störung im Rückenmark erklärt nicht den unmittelbar gemessenen Ausfall der peripheren Impulsbildung."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 36.1 · Sensorische Kodierung",
+            "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b3_kvsw00_q13",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo5",
+      "learningObjectiveIds": [
+        "lo5",
+        "lo2"
+      ],
+      "blockId": "block3",
+      "lectureId": "KVSW00",
+      "stem": "Bei einer Person mit verminderter Schmerzempfindung öffnet ein spannungsabhängiger Na⁺-Kanal in sensiblen Neuronen bei gleicher Spannung seltener. Die Fasern wirken im Lichtmikroskop unauffällig. Beurteile die Aussagen.",
+      "options": [
+        {
+          "text": "Bei gleicher Triebkraft und unveränderten übrigen Strömen erschwert weniger Na⁺-Einstrom die Auslösung von Aktionspotentialen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Eine geringere Freisetzung erregender Transmitter an der nächsten Synapse schwächt dort die Erregungsübertragung ab.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Aus der verminderten Schmerzempfindung allein liesse sich der veränderte Na⁺-Kanal eindeutig bestimmen.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der unauffällige Faseraufbau spricht gegen eine veränderte Öffnungswahrscheinlichkeit der Kanäle.",
+          "correct": false,
+          "id": "D"
         }
+      ],
+      "explanation": "Ein Funktionsdefekt kann elektrische Signale verändern, obwohl die grobe Gewebestruktur erhalten bleibt. Ein kleinerer depolarisierender Strom kann die Impulsbildung erschweren. Auch spätere Schritte der Schmerzübertragung sind beeinflussbar. Bei seltenerer Öffnung stehen im Mittel weniger leitende Poren zur Verfügung. Das schwächt die regenerative Depolarisation. Weniger freigesetzter erregender Transmitter kann die Aktivierung der nächsten Nervenzelle verringern. Auch Störungen der Reizaufnahme oder der synaptischen Übertragung können die Wahrnehmung abschwächen. Die Lichtmikroskopie bildet die Schaltvorgänge einzelner Membranproteine nicht ab.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 3",
+        "KVSW00",
+        "Kanalopathie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "clinical_reasoning",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Kanalopathie"
+      ],
+      "questionGoal": "Eine veränderte Kanalaktivität mit der Verarbeitung von Schmerzreizen verknüpfen",
+      "structuredExplanation": {
+        "coreIdea": "Ein Funktionsdefekt kann elektrische Signale verändern, obwohl die grobe Gewebestruktur erhalten bleibt.",
+        "correctReasoning": "Ein kleinerer depolarisierender Strom kann die Impulsbildung erschweren. Auch spätere Schritte der Schmerzübertragung sind beeinflussbar.",
+        "wrongAnswerExplanations": {
+          "A": "Bei seltenerer Öffnung stehen im Mittel weniger leitende Poren zur Verfügung. Das schwächt die regenerative Depolarisation.",
+          "B": "Weniger freigesetzter erregender Transmitter kann die Aktivierung der nächsten Nervenzelle verringern.",
+          "C": "Auch Störungen der Reizaufnahme oder der synaptischen Übertragung können die Wahrnehmung abschwächen.",
+          "D": "Die Lichtmikroskopie bildet die Schaltvorgänge einzelner Membranproteine nicht ab."
+        },
+        "references": [
+          {
+            "title": "Cox et al. (2006) · SCN9A und Schmerzempfindung",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17167479/"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q14",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Eine behandelte Tiergruppe findet die versteckte Plattform schlechter. Welche zusätzliche Prüfung ist für eine spezifische Interpretation als Lernstörung besonders wichtig?",
+      "stem": "Eine Tiergruppe braucht länger, um eine versteckte Plattform im Wasserlabyrinth zu finden. Welche Zusatzprüfung grenzt eine grobe Störung des Sehens oder Schwimmens am besten von einer Störung des räumlichen Lernens ab?",
       "options": [
         {
-          "text": "Ob jede behandelte Gruppe zwingend dieselbe Testlatenz wie die Kontrolle hat.",
+          "text": "Die mittlere Schwimmgeschwindigkeit bei versteckter Plattform vergleichen",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ob die längere Suchzeit allein ohne motorische Kontrolle einen Gedächtnisverlust beweist.",
+          "text": "Die Aufenthaltsdauer im Zielquadranten nach Entfernen der Plattform vergleichen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ob ein geringeres Schwimmtempo durch die Auswertung grundsätzlich ignoriert werden darf.",
+          "text": "Die Zahl der Fehlwege zur versteckten Plattform über mehrere Tage verfolgen",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ob der Test ohne Kontrollbedingung spezifisch nur Lernen misst.",
+          "text": "Die Weglänge zur versteckten Plattform bei wechselnden Startorten vergleichen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ob Wahrnehmung, Schwimmfähigkeit und Motivation die Aufgabenleistung erklären könnten.",
+          "text": "Die Leistung bei deutlich markierter Plattform an wechselnden Orten vergleichen",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Eine Leistungsänderung muss erklärt, nicht per Definition ausgeschlossen werden. B: Andere Leistungsursachen sind möglich. C: Motorik kann die Suchleistung verfälschen. D: Kontrollen helfen andere Ursachen auszuschliessen. E: Die Verhaltensleistung hängt nicht ausschliesslich vom Gedächtnis ab. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "Die Suchzeit hängt von der Orientierung und von den Voraussetzungen für das Schwimmen und Erkennen des Ziels ab. Die Tiere können das sichtbare Ziel direkt ansteuern. Eine normale Leistung macht eine grobe Seh- oder Schwimmstörung als Erklärung weniger wahrscheinlich.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Watermaze-Experiment"
+        "Kontrolle im Wasserlabyrinth"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Watermaze-Experiment"
+        "Kontrolle im Wasserlabyrinth"
       ],
-      "questionGoal": "Watermaze-Experiment",
+      "questionGoal": "Eine ergänzende Aufgabe auswählen, die sensorische und motorische Erklärungen mitprüft",
       "structuredExplanation": {
-        "coreIdea": "Watermaze-Experiment",
-        "correctReasoning": "Die Verhaltensleistung hängt nicht ausschliesslich vom Gedächtnis ab.",
+        "coreIdea": "Die Suchzeit hängt von der Orientierung und von den Voraussetzungen für das Schwimmen und Erkennen des Ziels ab.",
+        "correctReasoning": "Die Tiere können das sichtbare Ziel direkt ansteuern. Eine normale Leistung macht eine grobe Seh- oder Schwimmstörung als Erklärung weniger wahrscheinlich.",
         "wrongAnswerExplanations": {
-          "A": "Eine Leistungsänderung muss erklärt, nicht per Definition ausgeschlossen werden.",
-          "B": "Andere Leistungsursachen sind möglich.",
-          "C": "Motorik kann die Suchleistung verfälschen.",
-          "D": "Kontrollen helfen andere Ursachen auszuschliessen."
-        }
+          "A": "Das prüft die Fortbewegung, aber nur indirekt, ob ein deutlich sichtbares Ziel gezielt angesteuert wird.",
+          "B": "Die räumliche Suchpräferenz ist aussagekräftig für die Erinnerung. Sie setzt ebenfalls intakte Wahrnehmung und Bewegung voraus.",
+          "C": "Die Lernkurve beschreibt den Leistungsverlauf. Dieselben sensorischen Hindernisse können jeden Durchgang beeinflussen.",
+          "D": "Das verringert den Einfluss einer festen Bewegungsroutine, prüft aber weiter die räumliche Orientierung."
+        },
+        "references": [
+          {
+            "title": "Vorhees und Williams (2006) · Morris-Wasserlabyrinth und Kontrollaufgaben",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17406317/"
+          },
+          {
+            "title": "Morris (1989) · NMDA-Rezeptoren und räumliches Lernen",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2552039/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q15",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Welche Schlussfolgerung trifft das dargestellte Lernexperiment am vorsichtigsten?",
+      "stem": "Nach Blockade eines Membranproteins verkürzt sich der Weg zur versteckten Plattform über die Lerntage kaum. In der Kontrollgruppe wird er kürzer. Beide Gruppen schwimmen gleich schnell und lösen eine Aufgabe mit sichtbarem Ziel gleich gut. Welcher Schluss ist am besten gestützt?",
       "options": [
         {
-          "text": "Die Manipulation beweist bereits ohne Kontrollen eine ausschliessliche Gedächtnisfunktion des Proteins.",
+          "text": "Das Protein speichert selbst die räumlichen Koordinaten des Ziels.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die verminderte Leistung beweist den vollständigen Verlust jedes Gedächtnisinhalts.",
+          "text": "Die Blockade beeinträchtigt den Abruf, während die Bildung der Erinnerung erhalten bleibt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Proteinwirkung muss ausschliesslich auf veränderter Organform beruhen.",
+          "text": "Die räumliche Leistung ist gleich, weil sich das Schwimmtempo nicht unterscheidet.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die manipulierte Membranfunktion kann für die beobachtete Lernaufgabe bedeutsam sein, sofern andere Leistungsursachen kontrolliert sind.",
+          "text": "Das Protein trägt unter diesen Bedingungen zur Verbesserung der räumlichen Suchleistung bei.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Eine unveränderte Schwimmgeschwindigkeit allein schliesst jede sensorische Störung aus.",
+          "text": "Der Befund lässt sich auf andere Gedächtnisleistungen mit derselben Effektgrösse übertragen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Andere Leistungsfaktoren können beitragen. B: Das Experiment prüft eine bestimmte Aufgabe. C: Membranfunktionsänderung kann ohne solche Formänderung wirken. D: Die Interpretation bleibt an Manipulation, Aufgabe und Kontrollen gebunden. E: Motorik- und Wahrnehmungskontrollen sind verschieden. Quelle: Originalunterlagen, PDF-S. 12–13.",
+      "explanation": "Kontrollaufgaben begrenzen alternative Erklärungen, ohne jede denkbare Ursache auszuschliessen. Der Unterschied über die Lerntage betrifft die versteckte Plattform. Die Kontrollbefunde schwächen eine Erklärung allein über Tempo oder allgemeines Zielerkennen ab.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Lernen und Zellfunktion"
+        "Schluss aus dem Lernexperiment"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Lernen und Zellfunktion"
+        "Schluss aus dem Lernexperiment"
       ],
-      "questionGoal": "Lernen und Zellfunktion",
+      "questionGoal": "Die Reichweite eines kontrollierten Befunds zum räumlichen Lernen begrenzen",
       "structuredExplanation": {
-        "coreIdea": "Lernen und Zellfunktion",
-        "correctReasoning": "Die Interpretation bleibt an Manipulation, Aufgabe und Kontrollen gebunden.",
+        "coreIdea": "Kontrollaufgaben begrenzen alternative Erklärungen, ohne jede denkbare Ursache auszuschliessen.",
+        "correctReasoning": "Der Unterschied über die Lerntage betrifft die versteckte Plattform. Die Kontrollbefunde schwächen eine Erklärung allein über Tempo oder allgemeines Zielerkennen ab.",
         "wrongAnswerExplanations": {
-          "A": "Andere Leistungsfaktoren können beitragen.",
-          "B": "Das Experiment prüft eine bestimmte Aufgabe.",
-          "C": "Membranfunktionsänderung kann ohne solche Formänderung wirken.",
-          "E": "Motorik- und Wahrnehmungskontrollen sind verschieden."
-        }
+          "A": "Aus der Beteiligung eines Proteins an einer Leistung folgt keine direkte Speicherung einer Ortsangabe im Molekül.",
+          "B": "Bei Blockade während der Lernphase sind Erwerb und späterer Abruf nicht getrennt geprüft.",
+          "C": "Bei gleichem Tempo bleibt ein längerer Weg ein Hinweis auf eine andere Suchstrategie oder Orientierung.",
+          "E": "Die Untersuchung liefert Daten zu einer räumlichen Aufgabe. Andere Leistungen brauchen eigene Vergleiche."
+        },
+        "references": [
+          {
+            "title": "Morris (1989) · NMDA-Rezeptoren und räumliches Lernen",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2552039/"
+          },
+          {
+            "title": "Vorhees und Williams (2006) · Morris-Wasserlabyrinth und Kontrollaufgaben",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17406317/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1008,54 +1152,68 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «molekulare Eingriffe und Verhaltensmessung».",
+      "stem": "Zwei Modelltiere finden ein Ziel im Wasserlabyrinth. Nach einer Kanalblockade braucht das erste 30 s bei 0,20 m/s, das Kontrolltier 20 s bei 0,30 m/s. Die Geschwindigkeiten sind Mittel über den ganzen Suchweg. Beurteile die Deutung.",
       "options": [
         {
-          "text": "Ein Vergleich mit geeigneten Kontrollbedingungen verbessert die Funktionszuordnung.",
+          "text": "Das Kontrolltier legt bis zum Ziel 6 m zurück.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Aus einer Verhaltensänderung ist das betroffene Molekül ohne weitere Untersuchung eindeutig ablesbar.",
+          "text": "Der Zeitunterschied weist die blockierte Pore als Ort der Gedächtnisspeicherung aus.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine physiologische Erklärung darf chemische oder physikalische Prozesse grundsätzlich nicht verwenden.",
+          "text": "Das erste Tier schwimmt im Mittel um 50 % langsamer als das Kontrolltier.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine molekulare Veränderung kann bis auf Organismusverhalten wirken.",
+          "text": "Auch die Wirkung eines Membranproteins auf die Motorik könnte eine Verhaltensmessung beeinflussen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Er grenzt alternative Erklärungen ein. B: Mehrere Mechanismen können dieselbe Leistung verändern. C: Physiologie baut gerade auch auf diesen Grundlagen auf. D: Zelluläre und systemische Ebenen sind funktionell verbunden. Quelle: Originalunterlagen, PDF-S. 2,13,15.",
+      "explanation": "Die Zeit bis zum Ziel ergibt sich aus Weglänge und mittlerer Geschwindigkeit. Die Wege sind je 6 m lang. Das unterschiedliche Tempo erklärt den Zeitunterschied, während der Beitrag des Gedächtnisses offenbleibt. 30 s × 0,20 m/s und 20 s × 0,30 m/s ergeben beide 6 m. Eine langsamere Fortbewegung reicht hier für denselben Befund aus. Die Messung lokalisiert keinen Speichermechanismus. Bezogen auf 0,30 m/s entspricht die Abnahme um 0,10 m/s einem Drittel. Um 50 % grösser ist die Suchzeit. Ein elektrisches Signal kann die Muskelaktivität ändern und damit die Zeit bis zum Ziel beeinflussen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Erklärungsebenen"
+        "Verhalten und Mechanismus"
       ],
       "sourceReliability": "high",
       "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Erklärungsebenen"
+        "Verhalten und Mechanismus"
       ],
-      "questionGoal": "Erklärungsebenen",
+      "questionGoal": "Aus Zeit, Geschwindigkeit und Distanz zwei Erklärungen für einen Leistungsunterschied trennen",
       "structuredExplanation": {
-        "coreIdea": "Erklärungsebenen",
-        "correctReasoning": "Er grenzt alternative Erklärungen ein. Zelluläre und systemische Ebenen sind funktionell verbunden.",
+        "coreIdea": "Die Zeit bis zum Ziel ergibt sich aus Weglänge und mittlerer Geschwindigkeit.",
+        "correctReasoning": "Die Wege sind je 6 m lang. Das unterschiedliche Tempo erklärt den Zeitunterschied, während der Beitrag des Gedächtnisses offenbleibt.",
         "wrongAnswerExplanations": {
-          "A": "Er grenzt alternative Erklärungen ein.",
-          "B": "Mehrere Mechanismen können dieselbe Leistung verändern.",
-          "C": "Physiologie baut gerade auch auf diesen Grundlagen auf.",
-          "D": "Zelluläre und systemische Ebenen sind funktionell verbunden."
-        }
+          "A": "30 s × 0,20 m/s und 20 s × 0,30 m/s ergeben beide 6 m.",
+          "B": "Eine langsamere Fortbewegung reicht hier für denselben Befund aus. Die Messung lokalisiert keinen Speichermechanismus.",
+          "C": "Bezogen auf 0,30 m/s entspricht die Abnahme um 0,10 m/s einem Drittel. Um 50 % grösser ist die Suchzeit.",
+          "D": "Ein elektrisches Signal kann die Muskelaktivität ändern und damit die Zeit bis zum Ziel beeinflussen."
+        },
+        "references": [
+          {
+            "title": "Vorhees und Williams (2006) · Morris-Wasserlabyrinth und Kontrollaufgaben",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/17406317/"
+          },
+          {
+            "title": "Morris (1989) · NMDA-Rezeptoren und räumliches Lernen",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/2552039/"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 1.1 · Struktur und Funktion",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-1-overview-of-anatomy-and-physiology"
+          }
+        ]
       }
     },
     {
@@ -1069,66 +1227,76 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Ein Membrankanal wird selektiv blockiert. Welche Grösse kann sich als direkte funktionelle Folge ändern?",
+      "stem": "Ein Teil der gerade leitenden K⁺-Kanäle einer Zelle wird selektiv verschlossen. Membranspannung und Ionenkonzentrationen sind im ersten Moment noch unverändert. Welche Änderung ist unmittelbar zu erwarten?",
       "options": [
         {
-          "text": "Die Zahl aller DNA-Basen der Zelle muss sich sofort ändern.",
+          "text": "Die elektrochemische Triebkraft für K⁺ sinkt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Konzentrationsgradient aller Ionen verschwindet augenblicklich.",
+          "text": "Das Gleichgewichtspotential für K⁺ verschiebt sich.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Leitfähigkeit der Membran für die vom Kanal getragenen Ionen.",
+          "text": "Die Leitfähigkeit der Membran für K⁺ nimmt ab.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jeder andere Kanal wird automatisch ebenfalls blockiert.",
+          "text": "Die Leitfähigkeit jedes verbleibenden offenen Kanals steigt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Leitfähigkeit bleibt definitionsgemäss unverändert, solange die Membranfläche gleich ist.",
+          "text": "Die Zahl der in die Membran eingebauten Kanäle sinkt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Kanalblockade verändert nicht notwendig die DNA. B: Vorhandene Gradienten werden nicht sofort vollständig beseitigt. C: Blockierte Kanäle vermindern diesen verfügbaren Transportweg. D: Die Blockade ist im Stamm selektiv. E: Die Zahl verfügbarer leitender Kanäle kann sich ändern. Quelle: Originalunterlagen, PDF-S. 7–8.",
+      "explanation": "Die Zahl verfügbarer leitender Poren bestimmt die Leitfähigkeit bei sonst gleichen Kanaleigenschaften mit. Der Verschluss beseitigt einen Teil der leitenden Wege. Bei gleicher Triebkraft sinkt dadurch der Betrag eines zuvor fliessenden K⁺-Stroms.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Kanalblockade als Eingriff"
+        "Selektiver Kanalblock"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kanalblockade als Eingriff"
+        "Selektiver Kanalblock"
       ],
-      "questionGoal": "Kanalblockade als Eingriff",
+      "questionGoal": "Den unmittelbaren Effekt einer Porenblockade von einer Änderung des Gradienten trennen",
       "structuredExplanation": {
-        "coreIdea": "Kanalblockade als Eingriff",
-        "correctReasoning": "Blockierte Kanäle vermindern diesen verfügbaren Transportweg.",
+        "coreIdea": "Die Zahl verfügbarer leitender Poren bestimmt die Leitfähigkeit bei sonst gleichen Kanaleigenschaften mit.",
+        "correctReasoning": "Der Verschluss beseitigt einen Teil der leitenden Wege. Bei gleicher Triebkraft sinkt dadurch der Betrag eines zuvor fliessenden K⁺-Stroms.",
         "wrongAnswerExplanations": {
-          "A": "Kanalblockade verändert nicht notwendig die DNA.",
-          "B": "Vorhandene Gradienten werden nicht sofort vollständig beseitigt.",
-          "D": "Die Blockade ist im Stamm selektiv.",
-          "E": "Die Zahl verfügbarer leitender Kanäle kann sich ändern."
-        }
+          "A": "Die Triebkraft hängt von Spannung und K⁺-Gradient ab. Beide sind für diesen Zeitpunkt vorgegeben.",
+          "B": "Die Porenzahl ändert das Verhältnis der K⁺-Konzentrationen in diesem Moment nicht.",
+          "D": "Ein geringeres Angebot an parallelen Stromwegen verändert die einzelne freie Pore nicht.",
+          "E": "Ein verschlossener Kanal kann in der Membran verbleiben. Geschlossen und ausgebaut sind verschiedene Zustände."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 3.1 · Zellmembran und Transport",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -1136,54 +1304,64 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «Spannung, Strom und unmittelbare Messgrössen».",
+      "stem": "Eine Elektrode erfasst die Spannung im Axon gegen die Aussenlösung. Die zweite Spur zeigt die Membranspannung der Zielzelle. Es liegen keine Strommessungen vor. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Membranpotential ist eine Spannungsdifferenz.",
+          "text": "Liegen beide Eingänge des ersten Messverstärkers im gleichen Potentialbereich des Aussenbads, erwartet man idealisiert 0 mV.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine elektrische Antwort erlaubt ohne Zusatzdaten das Zählen aller Transmittermoleküle.",
+          "text": "Die Höhe der zweiten Spur in mV gibt unmittelbar die Zahl freigesetzter Transmittermoleküle an.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Volt und ein Ampere bezeichnen dieselbe physikalische Grösse.",
+          "text": "Der Spitzenwert der ersten Spur genügt, um den Na⁺-Strom zu diesem Zeitpunkt zu berechnen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein AP ist ein zeitlicher Verlauf des Membranpotentials.",
+          "text": "Mit einer ausreichend schnellen Messung am Axon lässt sich die Dauer eines Aktionspotentials ermitteln.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie wird etwa in Millivolt angegeben. B: Die Zuordnung ist nicht eindeutig unmittelbar gegeben. C: Ampere bezeichnet Stromstärke. D: Es ist keine konstante Batterieanzeige. Quelle: Originalunterlagen, PDF-S. 8–11.",
+      "explanation": "Eine Spannungsableitung erfasst Potentialdifferenzen. Mehrere Ströme können zu demselben Verlauf beitragen. Die Zeitverläufe zeigen die elektrische Aktivität beider Zellen. Für einzelne Ströme oder Transmittermengen sind Zusatzinformationen nötig. Zwischen zwei Punkten gleichen Potentials besteht keine Spannung. Die Spannungsantwort hängt auch von Rezeptoren und elektrischen Eigenschaften der Zielzelle ab. Neben der treibenden Spannung fehlt insbesondere der Wert der momentanen Na⁺-Leitfähigkeit. Anhand der Zeitachse kann man etwa die Breite des Spannungsausschlags auf halber Höhe bestimmen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Messgrössen auseinanderhalten"
+        "Spannung und Strom"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Messgrössen auseinanderhalten"
+        "Spannung und Strom"
       ],
-      "questionGoal": "Messgrössen auseinanderhalten",
+      "questionGoal": "Gemessene Potentiale von abgeleiteten Strömen und chemischen Grössen trennen",
       "structuredExplanation": {
-        "coreIdea": "Messgrössen auseinanderhalten",
-        "correctReasoning": "Sie wird etwa in Millivolt angegeben. Es ist keine konstante Batterieanzeige.",
+        "coreIdea": "Eine Spannungsableitung erfasst Potentialdifferenzen. Mehrere Ströme können zu demselben Verlauf beitragen.",
+        "correctReasoning": "Die Zeitverläufe zeigen die elektrische Aktivität beider Zellen. Für einzelne Ströme oder Transmittermengen sind Zusatzinformationen nötig.",
         "wrongAnswerExplanations": {
-          "A": "Sie wird etwa in Millivolt angegeben.",
-          "B": "Die Zuordnung ist nicht eindeutig unmittelbar gegeben.",
-          "C": "Ampere bezeichnet Stromstärke.",
-          "D": "Es ist keine konstante Batterieanzeige."
-        }
+          "A": "Zwischen zwei Punkten gleichen Potentials besteht keine Spannung.",
+          "B": "Die Spannungsantwort hängt auch von Rezeptoren und elektrischen Eigenschaften der Zielzelle ab.",
+          "C": "Neben der treibenden Spannung fehlt insbesondere der Wert der momentanen Na⁺-Leitfähigkeit.",
+          "D": "Anhand der Zeitachse kann man etwa die Breite des Spannungsausschlags auf halber Höhe bestimmen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     },
     {
@@ -1197,66 +1375,72 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Zwei Sinnesbahnen führen ähnlich geformte APs. Welche Information bleibt zur Unterscheidung des Sinneseindrucks bedeutsam?",
+      "stem": "Zwei Aufzeichnungen aus verschiedenen Sinnessystemen stimmen in Impulszeiten und Amplituden überein. Die Beschriftung fehlt. Welche Zusatzinformation hilft am direktesten, die Sinnesmodalität zuzuordnen?",
       "options": [
         {
-          "text": "Die AP-Amplitude allein benennt jede Sinnesmodalität eindeutig.",
+          "text": "Die Dauer der absoluten Refraktärzeit der Faser",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Alle Sinnesbahnen erzeugen deshalb dieselbe Wahrnehmung.",
+          "text": "Die Leitungsgeschwindigkeit im gemessenen Axonabschnitt",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Welche Bahn und welche nachgeschalteten Netzwerke aktiv sind.",
+          "text": "Das Zielgebiet der aktivierten afferenten Bahn",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Nur die absolute Axonlänge legt unabhängig vom Zielgebiet die Modalität fest.",
+          "text": "Die Länge des erfassten Axonabschnitts",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Zahl der Spikes allein ersetzt jede Information über den aktivierten Sinnesweg.",
+          "text": "Die Zahl der Aktionspotentiale pro Zeitfenster",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die aktivierte Bahn ist wesentlich. B: Gemeinsame Signalform bedeutet nicht gemeinsame Modalität. C: Die Identität des aktivierten Systems trägt zur Modalität bei. D: Verschaltung und Zielgebiete sind wichtig. E: Muster und Bahn tragen gemeinsam Information. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Die Zuordnung eines Nervenimpulses zu einem Sinn hängt auch vom Verlauf und Ziel seiner Bahn ab. Eine Projektion etwa in das visuelle oder das auditorische System unterscheidet die verarbeiteten Modalitäten trotz ähnlicher Impulse.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Modalitätsinformation"
+        "Identität der Sinnesbahn"
       ],
       "sourceReliability": "high",
       "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Modalitätsinformation"
+        "Identität der Sinnesbahn"
       ],
-      "questionGoal": "Modalitätsinformation",
+      "questionGoal": "Die entscheidende Zusatzinformation zu einem anonymisierten Impulsmuster wählen",
       "structuredExplanation": {
-        "coreIdea": "Modalitätsinformation",
-        "correctReasoning": "Die Identität des aktivierten Systems trägt zur Modalität bei.",
+        "coreIdea": "Die Zuordnung eines Nervenimpulses zu einem Sinn hängt auch vom Verlauf und Ziel seiner Bahn ab.",
+        "correctReasoning": "Eine Projektion etwa in das visuelle oder das auditorische System unterscheidet die verarbeiteten Modalitäten trotz ähnlicher Impulse.",
         "wrongAnswerExplanations": {
-          "A": "Die aktivierte Bahn ist wesentlich.",
-          "B": "Gemeinsame Signalform bedeutet nicht gemeinsame Modalität.",
-          "D": "Verschaltung und Zielgebiete sind wichtig.",
-          "E": "Muster und Bahn tragen gemeinsam Information."
-        }
+          "A": "Sie begrenzt die maximal mögliche Entladungsrate und kennzeichnet keine bestimmte Sinnesqualität.",
+          "B": "Sie hängt unter anderem von Durchmesser und Myelinisierung ab. Verschiedene Systeme können ähnlich schnell leiten.",
+          "D": "Die Länge trägt zur Laufzeit bei. Aus ihr folgt keine Zuordnung zu Licht oder Schall.",
+          "E": "Sie ist hier bereits gleich. Die Rate kann innerhalb einer Bahn zur Intensitätskodierung beitragen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 36.1 · Sensorische Kodierung",
+            "url": "https://openstax.org/books/biology-2e/pages/36-1-sensory-processes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw00_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1264,54 +1448,68 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW00",
-      "stem": "Beurteilen Sie die Aussagen zum Thema «Verknüpfung von Zell- und Organismusfunktion».",
+      "stem": "Im Modell führt ein Reiz am motorischen Nerv normalerweise zur Muskelkontraktion. Nach einem Eingriff kommt das Aktionspotential weiter an der Nervenendigung an. Der Muskel bleibt ruhig, kontrahiert aber bei direkter elektrischer Reizung. Beurteile die Schlüsse.",
       "options": [
         {
-          "text": "Gemeinsame Zellprinzipien können sehr verschiedene Organfunktionen ermöglichen.",
+          "text": "Eine Störung der Transmitterfreisetzung wäre mit dem Befund vereinbar.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Reaktionen auf Information können auf verschiedenen biologischen Ebenen untersucht werden.",
+          "text": "Die direkte Muskelreizung zeigt, dass eine Kontraktion auch unter Umgehung der synaptischen Übertragung möglich ist.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Organfunktion ist vollständig unabhängig von Zellfunktion.",
+          "text": "Ein Aktionspotential an der Nervenendigung reicht für die normale Aktivierung der Rezeptoren auf der Muskelzelle aus.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine Untersuchung an einer Zellart beweist automatisch identische quantitative Werte in jeder anderen.",
+          "text": "Die Messungen grenzen den Eingriff eindeutig auf ein bestimmtes präsynaptisches Protein ein.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die konkrete Ausstattung und Vernetzung bestimmen die Nutzung. B: Die Vorlesung verbindet molekulare, zelluläre und Verhaltensbeispiele. C: Zellen bilden die funktionellen Bausteine des Organs. D: Generalisierung benötigt eine passende Grundlage. Quelle: Originalunterlagen, PDF-S. 3–5,15.",
+      "explanation": "Um eine Funktionsstörung einzugrenzen, kann man nacheinander verschiedene Abschnitte einer Signalkette überbrücken. Die Nervenleitung bis zur Endigung und die Kontraktionsfähigkeit bei direkter Reizung sind erhalten. Die Übertragung zwischen beiden bleibt zu prüfen. Das Aktionspotential könnte eintreffen, ohne dass die Endigung genügend Botenstoff freisetzt. Die direkte Auslösung prüft die nachgeschaltete Funktion und umgeht den Übergang vom Nerv auf den Muskel. Zwischen dem ankommenden Impuls und der Rezeptoraktivierung liegen die Freisetzung und der Weg des Transmitters. Neben der Freisetzung kommt etwa eine verminderte Empfindlichkeit der postsynaptischen Rezeptoren infrage.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW00",
-        "Von Zelle zu Organismus"
+        "Von der Zelle zur Organfunktion"
       ],
       "sourceReliability": "high",
       "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Von Zelle zu Organismus"
+        "Von der Zelle zur Organfunktion"
       ],
-      "questionGoal": "Von Zelle zu Organismus",
+      "questionGoal": "Aus zwei getrennten Funktionsprüfungen die Reichweite eines lokalen Befunds beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Von Zelle zu Organismus",
-        "correctReasoning": "Die konkrete Ausstattung und Vernetzung bestimmen die Nutzung. Die Vorlesung verbindet molekulare, zelluläre und Verhaltensbeispiele.",
+        "coreIdea": "Um eine Funktionsstörung einzugrenzen, kann man nacheinander verschiedene Abschnitte einer Signalkette überbrücken.",
+        "correctReasoning": "Die Nervenleitung bis zur Endigung und die Kontraktionsfähigkeit bei direkter Reizung sind erhalten. Die Übertragung zwischen beiden bleibt zu prüfen.",
         "wrongAnswerExplanations": {
-          "A": "Die konkrete Ausstattung und Vernetzung bestimmen die Nutzung.",
-          "B": "Die Vorlesung verbindet molekulare, zelluläre und Verhaltensbeispiele.",
-          "C": "Zellen bilden die funktionellen Bausteine des Organs.",
-          "D": "Generalisierung benötigt eine passende Grundlage."
-        }
+          "A": "Das Aktionspotential könnte eintreffen, ohne dass die Endigung genügend Botenstoff freisetzt.",
+          "B": "Die direkte Auslösung prüft die nachgeschaltete Funktion und umgeht den Übergang vom Nerv auf den Muskel.",
+          "C": "Zwischen dem ankommenden Impuls und der Rezeptoraktivierung liegen die Freisetzung und der Weg des Transmitters.",
+          "D": "Neben der Freisetzung kommt etwa eine verminderte Empfindlichkeit der postsynaptischen Rezeptoren infrage."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 1.2 · Organisationsebenen",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-2-structural-organization-of-the-human-body"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.5 · Synaptische Übertragung",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-5-communication-between-neurons"
+          }
+        ]
       }
     }
   ]

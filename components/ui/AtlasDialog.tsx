@@ -19,6 +19,8 @@ type Props = {
   className: string;
   label: string;
   onDismiss?: () => void;
+  /** Persist an explicit dismissal even if navigation interrupts its exit animation. */
+  onDismissStart?: () => void;
   onDismissMotion?: () => Animation | undefined;
   openingInput?: "keyboard" | "pointer";
   presentation?: "sheet" | "fullscreen";
@@ -38,7 +40,7 @@ type Drag = {
 };
 
 export function AtlasDialog({
-  children, className, label, onDismiss, onDismissMotion, openingInput, presentation = "sheet"
+  children, className, label, onDismiss, onDismissStart, onDismissMotion, openingInput, presentation = "sheet"
 }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
@@ -129,6 +131,7 @@ export function AtlasDialog({
 
   function dismiss(source: boolean | { detail: number } = true) {
     if (!dismissRef.current || finished.current) return;
+    if (!motion.current.closing) onDismissStart?.();
     const animate = typeof source === "boolean" ? source : source.detail > 0;
     if (!animate) {
       stopAnimations();
@@ -277,6 +280,7 @@ export function AtlasDialog({
     const threshold = Math.min(146, active.height * 0.34);
     const projected = active.current.y + releaseVelocity * 0.20;
     if (!cancelled && active.tracking && active.current.y > 10 && projected >= threshold) {
+      onDismissStart?.();
       settleSheet(active.current, { y: active.height, shade: 0 }, releaseVelocity, true);
     } else {
       settleSheet(active.current, { y: 0, shade: 1 }, active.tracking && !cancelled ? releaseVelocity : 0);

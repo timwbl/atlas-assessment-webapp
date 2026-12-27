@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB19_ZellzyklusMitose_2025_WK. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. n und c werden getrennt: Ploidie versus DNA-Menge. Die Reihenfolge der mitotischen Kernteilung wird gegenüber Cytokinese funktionell unterschieden. Rekombination muss nicht zwingend ein Crossing-over erzeugen. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB19 · Zellzyklus, Mitose und homologe Rekombination. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -36,125 +36,148 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Eine diploide Zelle hat die S-Phase beendet, aber noch keine Chromatiden getrennt. Welche Angabe passt?",
+      "stem": "Das Histogramm zeigt den DNA-Gehalt einer diploiden Zellpopulation. In G1 liegen die Zellen am Gipfel P. Eine Zelle am Gipfel Q steht noch vor der Trennung der Schwesterchromatiden. Welche Kombination aus Ploidie und DNA-Gehalt hat sie?",
       "options": [
         {
-          "text": "4n, 4c.",
+          "text": "4n, 4c",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "1n, 2c.",
+          "text": "1n, 2c",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "2n, 4c.",
+          "text": "2n, 4c",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "1n, 1c.",
+          "text": "1n, 1c",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "2n, 1c.",
+          "text": "2n, 2c",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: DNA-Verdoppelung allein verdoppelt die Ploidie nicht. B: Dies passt zu einem Produkt der ersten meiotischen Teilung. C: Die Ploidie bleibt diploid, die DNA-Menge ist verdoppelt. D: Dies entspricht einem haploiden Endprodukt nach Meiose II. E: Eine normale diploide G1-Zelle besitzt bereits 2c. Quelle: Originalunterlagen, PDF-S. 3,13.",
+      "explanation": "Die Zahl der Chromosomensätze wird in n, der DNA-Gehalt relativ zu einem einfachen, unverdoppelten Genom in c angegeben. Bei Q liegt doppelt so viel DNA vor wie bei P. Aus den 2c der G1-Phase sind durch die Replikation 4c geworden. Die beiden homologen Sätze bleiben erhalten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "DNA-Gehalt"
+        "DNA-Gehalt und Ploidie"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "DNA-Gehalt"
+        "DNA-Gehalt und Ploidie"
       ],
-      "questionGoal": "DNA-Gehalt",
+      "questionGoal": "Aus den Positionen der beiden Gipfel den DNA-Gehalt einer diploiden Zelle ableiten",
       "structuredExplanation": {
-        "coreIdea": "DNA-Gehalt",
-        "correctReasoning": "Die Ploidie bleibt diploid, die DNA-Menge ist verdoppelt.",
+        "coreIdea": "Die Zahl der Chromosomensätze wird in n, der DNA-Gehalt relativ zu einem einfachen, unverdoppelten Genom in c angegeben.",
+        "correctReasoning": "Bei Q liegt doppelt so viel DNA vor wie bei P. Aus den 2c der G1-Phase sind durch die Replikation 4c geworden. Die beiden homologen Sätze bleiben erhalten.",
         "wrongAnswerExplanations": {
-          "A": "DNA-Verdoppelung allein verdoppelt die Ploidie nicht.",
-          "B": "Dies passt zu einem Produkt der ersten meiotischen Teilung.",
-          "D": "Dies entspricht einem haploiden Endprodukt nach Meiose II.",
-          "E": "Eine normale diploide G1-Zelle besitzt bereits 2c."
+          "A": "Eine Verdopplung der Chromosomensätze wäre eine Tetraploidie. Hier hat sich jedes Chromosom in zwei verbundene Schwesterchromatiden verdoppelt.",
+          "B": "Dieser Zustand passt zu einem Produkt der ersten meiotischen Teilung. Die betrachtete Zelle ist noch diploid.",
+          "D": "Ein einfacher Satz mit unverdoppelten Chromosomen hätte die Hälfte der DNA einer diploiden G1-Zelle.",
+          "E": "Das ist die Kombination am ersten Gipfel. Sie berücksichtigt die Replikation zwischen G1 und G2 noch nicht."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · The Eukaryotic Cell Cycle",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9876/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Meiosis",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26840/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Histogramm der Zellzahl gegen den DNA-Gehalt pro Zelle. Der erste Gipfel P liegt bei 100, der zweite Gipfel Q bei 200 relativen Einheiten. Dazwischen liegen weniger Zellen."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb19_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo1"
+        "lo1",
+        "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Schwesterchromatiden bleiben bis zur Trennung eng verbunden. Welcher Proteinkomplex trägt dazu bei?",
+      "stem": "Die Chromosomen einer Zelle sind korrekt verdichtet. Die Schwesterchromatiden verlieren jedoch bereits vor der Anaphase ihren Zusammenhalt am Zentromer. Welcher Komplex ist unmittelbar für diesen Zusammenhalt zuständig?",
       "options": [
         {
-          "text": "Condensin.",
+          "text": "Condensin",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Spindelkontrollpunkt-Komplex.",
+          "text": "Kinetochor",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der Cdk-Cyclin-Komplex allein.",
+          "text": "Cyclin-Cdk-Komplex",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Cohesin.",
+          "text": "Cohesin",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Die Kernlamina.",
+          "text": "Kernlamina",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dieser Komplex fördert vor allem die Chromosomenkondensation. B: Er kontrolliert die Anheftung, ist aber keine Chromatidenklammer. C: Er reguliert den Zyklus statt strukturell zu klammern. D: Es hält die nach Replikation entstandenen Schwestern zusammen. E: Sie stabilisiert die Kernhülle, nicht die Schwesterbindung. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Ein Chromosom kann kondensiert sein und trotzdem den Zusammenhalt seiner Schwesterchromatiden verloren haben. Cohesin hält die replizierten Schwesterchromatiden zusammen. Der Zusammenhalt am Zentromer bleibt normalerweise bis zum Beginn der Anaphase bestehen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Cohesin"
+        "Schwesterchromatiden und Cohesin"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Cohesin"
+        "Schwesterchromatiden und Cohesin"
       ],
-      "questionGoal": "Cohesin",
+      "questionGoal": "Den Zusammenhalt der Schwestern von der Kondensation eines Chromosoms unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Cohesin",
-        "correctReasoning": "Es hält die nach Replikation entstandenen Schwestern zusammen.",
+        "coreIdea": "Ein Chromosom kann kondensiert sein und trotzdem den Zusammenhalt seiner Schwesterchromatiden verloren haben.",
+        "correctReasoning": "Cohesin hält die replizierten Schwesterchromatiden zusammen. Der Zusammenhalt am Zentromer bleibt normalerweise bis zum Beginn der Anaphase bestehen.",
         "wrongAnswerExplanations": {
-          "A": "Dieser Komplex fördert vor allem die Chromosomenkondensation.",
-          "B": "Er kontrolliert die Anheftung, ist aber keine Chromatidenklammer.",
-          "C": "Er reguliert den Zyklus statt strukturell zu klammern.",
-          "E": "Sie stabilisiert die Kernhülle, nicht die Schwesterbindung."
-        }
+          "A": "Condensin organisiert die Verdichtung des einzelnen Chromatids. Diese Funktion erscheint im Befund erhalten.",
+          "B": "Der Kinetochor verbindet ein Chromatid mit Spindelmikrotubuli. Die Verbindung der beiden Schwestern ist eine andere Aufgabe.",
+          "C": "Dieser Komplex reguliert die zeitliche Abfolge des Zellzyklus. Er bildet keine mechanische Klammer zwischen den Schwestern.",
+          "E": "Sie stabilisiert die innere Seite der Kernhülle. Ihre Auflösung kann die mitotische Spindel zugänglich machen, löst aber nicht die Kohäsion der Schwestern."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          }
+        ]
       }
     },
     {
@@ -168,59 +191,65 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Welche Beobachtung widerspricht der Vorstellung völlig ungeordneter Interphasechromosomen?",
+      "stem": "Im Interphasekern liegen die Signale für viele weit auseinanderliegende Abschnitte eines Chromosoms überwiegend in einem begrenzten Gebiet. Einzelne Abschnitte verschiedener Chromosomen erreichen denselben Nukleolus. Welche Deutung passt zu beiden Befunden?",
       "options": [
         {
-          "text": "Alle Chromosomen sind in der Interphase maximal mitotisch kondensiert.",
+          "text": "Ein Nukleolus entspricht jeweils dem gesamten Gebiet eines einzelnen Chromosoms.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jedes Chromosom ist homogen über das gesamte Kernvolumen verteilt.",
+          "text": "Die Chromosomen durchmischen sich gleichmässig im gesamten Kernvolumen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Chromosomen existieren nur zwischen Prophase und Telophase.",
+          "text": "Die räumliche Verteilung ist typisch für die mitotische Metaphase.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle homologen Chromosomen bilden dauerhaft meiotische Bivalente.",
+          "text": "Die gemeinsam lokalisierten Abschnitte belegen die Paarung homologer Chromosomen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Chromosomen nehmen räumliche Territorien im Zellkern ein.",
+          "text": "Chromosomen besitzen Territorien mit Kontakten zu gemeinsamen Kernbereichen.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Interphasechromatin besitzt eine andere Organisation. B: Territorien widersprechen dieser homogenen Verteilung. C: Die DNA bleibt auch in der Interphase organisiert. D: Dies ist keine allgemeine Interphaseneigenschaft. E: Dekondensation bedeutet keine vollständige räumliche Unordnung. Quelle: Originalunterlagen, PDF-S. 4.",
+      "explanation": "Auch wenig kondensierte Chromosomen besitzen eine räumliche Organisation im Kern. Die räumliche Häufung spricht für ein eigenes Territorium. Abschnitte mit Genen für ribosomale RNA können dennoch an einem gemeinsamen Nukleolus liegen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Interphase"
+        "Chromosomenterritorien"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Interphase"
+        "Chromosomenterritorien"
       ],
-      "questionGoal": "Interphase",
+      "questionGoal": "Aus räumlich begrenzten Signalen die Organisation von Interphasechromatin ableiten",
       "structuredExplanation": {
-        "coreIdea": "Interphase",
-        "correctReasoning": "Dekondensation bedeutet keine vollständige räumliche Unordnung.",
+        "coreIdea": "Auch wenig kondensierte Chromosomen besitzen eine räumliche Organisation im Kern.",
+        "correctReasoning": "Die räumliche Häufung spricht für ein eigenes Territorium. Abschnitte mit Genen für ribosomale RNA können dennoch an einem gemeinsamen Nukleolus liegen.",
         "wrongAnswerExplanations": {
-          "A": "Interphasechromatin besitzt eine andere Organisation.",
-          "B": "Territorien widersprechen dieser homogenen Verteilung.",
-          "C": "Die DNA bleibt auch in der Interphase organisiert.",
-          "D": "Dies ist keine allgemeine Interphaseneigenschaft."
-        }
+          "A": "Am selben Nukleolus liegen Abschnitte verschiedener Chromosomen. Er ist ein Ort der Ribosomenbildung.",
+          "B": "Eine gleichmässige Durchmischung erklärt die Häufung der Signale eines Chromosoms in einem bestimmten Gebiet nicht.",
+          "C": "In der Metaphase wären stark kondensierte Chromosomen an der Spindel zu erwarten. Der Befund betrifft einen Interphasekern.",
+          "D": "Mehrere verschiedene Chromosomen tragen Gene für ribosomale RNA. Ihre Nähe am Nukleolus ist kein Nachweis einer Paarung über homologe Abschnitte."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · The Global Structure of Chromosomes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26847/"
+          }
+        ]
       }
     },
     {
@@ -234,59 +263,65 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Die Cdk-Menge bleibt ungefähr gleich, ihre Aktivität schwankt jedoch. Welche Erklärung passt?",
+      "stem": "Die Menge einer Cdk bleibt während zweier Zellzyklen nahezu konstant. Ihre Aktivität steigt jeweils kurz vor der Mitose stark an und fällt am Ende wieder ab. Welcher Verlauf erklärt das am besten?",
       "options": [
         {
-          "text": "Periodische Cyclinbindung und zusätzliche regulatorische Modifikationen.",
+          "text": "Cyclinmenge und Phosphorylierung der Cdk ändern sich im Verlauf des Zyklus.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Cdk-Konzentration allein schwankt zwingend im gleichen Ausmass.",
+          "text": "Die gesamte Cdk wird vor der Mitose neu gebildet und am Ende der Mitose rasch abgebaut.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jede Bindung eines Cyclins hemmt die Cdk dauerhaft.",
+          "text": "Das passende Cyclin wird unmittelbar vor dem Aktivitätsanstieg abgebaut und erst nach der Mitose ersetzt.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die ATP-Konzentration ersetzt jede Cyclinregulation.",
+          "text": "Die Konzentration eines fest gebundenen Cdk-Inhibitors steigt und fällt parallel zur Kinaseaktivität.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Cdk sind unabhängig von Phosphorylierungen immer maximal aktiv.",
+          "text": "Die Cdk liegt durchgehend in derselben aktiven Form vor, während ihre Zielproteine wechseln.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Aktivität hängt nicht allein von der Cdk-Menge ab. B: Im Stamm bleibt sie ungefähr konstant. C: Cyclinbindung kann die Aktivierung ermöglichen. D: Regulatorische Proteinkontakte bleiben erforderlich. E: Zusätzliche Modifikationen können die Aktivität regulieren. Quelle: Originalunterlagen, PDF-S. 6–8.",
+      "explanation": "Die Konzentration einer Kinase und der Anteil ihrer aktiven Moleküle können sich unabhängig verändern. Mit dem Cyclin entsteht ein aktivierbarer Komplex. Regulatorische Phosphatgruppen steuern seine Aktivität, bis durch den Cyclinabbau der Partner verloren geht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Cdk-Regulation"
+        "Periodische Cdk-Aktivität"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Cdk-Regulation"
+        "Periodische Cdk-Aktivität"
       ],
-      "questionGoal": "Cdk-Regulation",
+      "questionGoal": "Bei gleichbleibender Enzymmenge eine schwankende Kinaseaktivität erklären",
       "structuredExplanation": {
-        "coreIdea": "Cdk-Regulation",
-        "correctReasoning": "Aktivität hängt nicht allein von der Cdk-Menge ab.",
+        "coreIdea": "Die Konzentration einer Kinase und der Anteil ihrer aktiven Moleküle können sich unabhängig verändern.",
+        "correctReasoning": "Mit dem Cyclin entsteht ein aktivierbarer Komplex. Regulatorische Phosphatgruppen steuern seine Aktivität, bis durch den Cyclinabbau der Partner verloren geht.",
         "wrongAnswerExplanations": {
-          "B": "Im Stamm bleibt sie ungefähr konstant.",
-          "C": "Cyclinbindung kann die Aktivierung ermöglichen.",
-          "D": "Regulatorische Proteinkontakte bleiben erforderlich.",
-          "E": "Zusätzliche Modifikationen können die Aktivität regulieren."
-        }
+          "B": "Eine starke Schwankung der gesamten Cdk-Menge widerspricht der Messung. Der regelmässig wechselnde Partner ist das Cyclin.",
+          "C": "Die zeitliche Zuordnung ist umgekehrt. Durch den Verlust des Cyclins sinkt die Aktivität des Komplexes.",
+          "D": "Eine zunehmende Hemmung würde bei sonst gleichen Bedingungen den Anstieg der Kinaseaktivität bremsen.",
+          "E": "Ein Wechsel der Substrate kann die Zellwirkung ändern. Er erklärt keine gemessene Schwankung der Aktivität der Kinase selbst."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Components of the Cell-Cycle Control System",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26824/"
+          }
+        ]
       }
     },
     {
@@ -300,35 +335,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Ein Cyclin wird ubiquitiniert und proteasomal abgebaut. Welche unmittelbare Folge passt?",
+      "stem": "Ein aktiver M-Cyclin-Cdk-Komplex verliert sein Cyclin durch Ubiquitinierung und proteasomalen Abbau. Die Cdk selbst bleibt erhalten. Was ändert sich unmittelbar?",
       "options": [
         {
-          "text": "Die Cyclin-abhängige Kinase bleibt ohne ihren Partner zwangsläufig voll aktiv.",
+          "text": "Die freie Cdk phosphoryliert ihre bisherigen Ziele mit derselben Rate weiter.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Aktivität des zugehörigen Cdk-Komplexes sinkt.",
+          "text": "Die Aktivität der Cdk gegenüber ihren mitotischen Zielproteinen sinkt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Das zugehörige Cyclingen wird dabei obligatorisch deletiert.",
+          "text": "Die bisher übertragenen Phosphatgruppen lösen sich beim Abbau des Cyclins von den Zielproteinen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle Origins werden unmittelbar erneut lizenziert.",
+          "text": "Das Proteasom überträgt die Ubiquitinmarkierung des Cyclins auf die Cdk.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Ubiquitinierung verdoppelt die Cyclinmenge.",
+          "text": "Die Cdk wechselt durch den Cyclinverlust direkt in ihre aktive S-Phasen-Form.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Partnerverlust senkt ihre Aktivität. B: Ein notwendiger regulatorischer Partner geht verloren. C: Proteinabbau ändert nicht automatisch das Gen. D: Cyclinabbau allein ist kein universeller Re-Lizenzierungsbeweis. E: Sie markiert hier den Abbau. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Die katalytische Untereinheit benötigt für ihre mitotische Aktivität einen regulatorischen Partner. Mit dem Abbau des M-Cyclins zerfällt der aktive Komplex. Die erhaltene Kinase kann später wieder an ein passendes Cyclin binden.",
       "trap": "",
       "tags": [
         "J1",
@@ -343,214 +378,242 @@
       "concepts": [
         "Cyclinabbau"
       ],
-      "questionGoal": "Cyclinabbau",
+      "questionGoal": "Die unmittelbare Wirkung der Proteolyse des regulatorischen Partners vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Cyclinabbau",
-        "correctReasoning": "Ein notwendiger regulatorischer Partner geht verloren.",
+        "coreIdea": "Die katalytische Untereinheit benötigt für ihre mitotische Aktivität einen regulatorischen Partner.",
+        "correctReasoning": "Mit dem Abbau des M-Cyclins zerfällt der aktive Komplex. Die erhaltene Kinase kann später wieder an ein passendes Cyclin binden.",
         "wrongAnswerExplanations": {
-          "A": "Der Partnerverlust senkt ihre Aktivität.",
-          "C": "Proteinabbau ändert nicht automatisch das Gen.",
-          "D": "Cyclinabbau allein ist kein universeller Re-Lizenzierungsbeweis.",
-          "E": "Sie markiert hier den Abbau."
-        }
+          "A": "Eine aktivierende Phosphorylierung kann den Verlust des erforderlichen Cyclins nicht ausgleichen.",
+          "C": "Der Verlust der Kinaseaktivität verhindert weitere Übertragungen durch diesen Komplex. Bereits gebundene Phosphatgruppen werden erst durch Phosphatasen abgespalten.",
+          "D": "Das Proteasom erkennt die Markierung und baut das markierte Protein ab. Eine Übertragung auf den Bindungspartner folgt daraus nicht.",
+          "E": "Dazu wären ein passender neuer Partner und die entsprechende Regulation erforderlich."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Components of the Cell-Cycle Control System",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26824/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "DNA-Schaden stabilisiert p53; anschliessend steigt p21. Wie kann dies den Eintritt in die S-Phase bremsen?",
+      "stem": "Nach einem DNA-Schaden in G1 steigen zuerst die p53- und dann die p21-Konzentration. Die Menge der G1/S-Cyclin-Cdk-Komplexe bleibt zunächst gleich. Ihre Aktivität fällt. Welcher Mechanismus erklärt diese Kombination?",
       "options": [
         {
-          "text": "p21 aktiviert den Cyclin-Cdk-Komplex zusätzlich.",
+          "text": "p21 stabilisiert p53, das als Kinase die Zielproteine der S-Phase phosphoryliert.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "p53 ersetzt direkt die Replikationshelicase.",
+          "text": "p53 veranlasst den raschen Abbau des gebundenen G1/S-Cyclins.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "p21 repariert jeden DNA-Bruch allein enzymatisch.",
+          "text": "p21 entfernt die hemmenden Phosphatgruppen von der gebundenen Cdk.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Kontrollpunkt erzwingt sofortige Chromatidentrennung.",
+          "text": "p53 blockiert die Bildung von p21 und verzögert damit den Replikationsbeginn.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "p21 hemmt Cyclin-Cdk-Komplexe.",
+          "text": "p53 fördert die Bildung von p21, das die vorhandenen G1/S-Cyclin-Cdk-Komplexe hemmt.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Es wirkt hier als Cdk-Inhibitor. B: Es reguliert unter anderem Genexpression. C: Seine hier relevante Funktion ist Zyklushemmung. D: Er bremst den S-Phasen-Eintritt. E: Damit wird der Zellzyklusübergang unterbrochen. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Ein Inhibitor kann einen bereits zusammengesetzten Kinasekomplex blockieren. Durch die Bindung von p21 sinkt die Phosphorylierung der für den S-Phasen-Eintritt benötigten Zielproteine. Der Zelle bleibt Zeit für die Reparatur.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "DNA-Schadenskontrolle"
+        "Schadensantwort über p53 und p21"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "DNA-Schadenskontrolle"
+        "Schadensantwort über p53 und p21"
       ],
-      "questionGoal": "DNA-Schadenskontrolle",
+      "questionGoal": "Aus der Abfolge dreier Befunde die Wirkung von p21 am Übergang in die S-Phase ableiten",
       "structuredExplanation": {
-        "coreIdea": "DNA-Schadenskontrolle",
-        "correctReasoning": "Damit wird der Zellzyklusübergang unterbrochen.",
+        "coreIdea": "Ein Inhibitor kann einen bereits zusammengesetzten Kinasekomplex blockieren.",
+        "correctReasoning": "Durch die Bindung von p21 sinkt die Phosphorylierung der für den S-Phasen-Eintritt benötigten Zielproteine. Der Zelle bleibt Zeit für die Reparatur.",
         "wrongAnswerExplanations": {
-          "A": "Es wirkt hier als Cdk-Inhibitor.",
-          "B": "Es reguliert unter anderem Genexpression.",
-          "C": "Seine hier relevante Funktion ist Zyklushemmung.",
-          "D": "Er bremst den S-Phasen-Eintritt."
-        }
+          "A": "p53 wirkt in dieser Kette als Transkriptionsfaktor. Der beobachtete Aktivitätsabfall betrifft die Cyclin-Cdk-Komplexe.",
+          "B": "Bei Verlust des gebundenen Cyclins würde auch die Menge des gemessenen Komplexes sinken.",
+          "C": "Der Verlust hemmender Phosphatgruppen würde die Aktivierung begünstigen. p21 wirkt hier durch Bindung.",
+          "D": "Die p21-Konzentration steigt nach der Stabilisierung von p53. p53 fördert die Expression von p21."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Intracellular Control of Cell-Cycle Events",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26856/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Warum wird nach Aktivierung eines Replikationsursprungs ein erneutes Lizenzieren im selben Zyklus verhindert?",
+      "stem": "In G1 entsteht am Replikationsursprung ein präreplikativer Komplex. Beim Eintritt in die S-Phase fördert die S-Cdk den Start und zugleich den Verlust von Lizenzierungsfaktoren am Ursprung. Welche Folge hat diese Kombination?",
       "options": [
         {
-          "text": "Damit jedes Origin unmittelbar mehrfach in derselben S-Phase feuert.",
+          "text": "Die laufenden Gabeln kommen nach dem Verlust der Lizenzierungsfaktoren am Ursprung zum Stillstand.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Damit die Schwesterchromatiden vor der Replikation getrennt werden.",
+          "text": "Der am Ursprung verbliebene ORC kann direkt eine zweite Replikationsrunde auslösen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Damit der Zellzyklus ohne DNA-Verdopplung zur Mitose übergeht.",
+          "text": "Der betreffende Ursprung wird bei allen nachfolgenden Zellteilungen übersprungen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Damit nur mütterliche Chromosomen repliziert werden.",
+          "text": "Die zweite Gabel desselben Ursprungs startet erst in der nächsten G1-Phase.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Damit jeder Genomabschnitt normalerweise nur einmal repliziert wird.",
+          "text": "Die begonnenen Gabeln laufen weiter, ein erneuter Start am selben Ort bleibt vorerst gesperrt.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Genau diese Überreplikation wird verhindert. B: Lizenzkontrolle betrifft Replikationsstarts. C: Einmalige vollständige Verdopplung bleibt erforderlich. D: Beide homologen Sätze müssen kopiert werden. E: Wiederholtes Starten könnte den DNA-Gehalt verfälschen. Quelle: Originalunterlagen, PDF-S. 10.",
+      "explanation": "Die Vorbereitung eines Ursprungs und seine Aktivierung finden in getrennten Zeitfenstern statt. Die S-Cdk koppelt die Aktivierung des vorbereiteten Ursprungs an die Blockade seiner erneuten Lizenzierung. So wird eine lokale Überreplikation vermieden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Replikationslizenzierung"
+        "Einmalige Replikation pro Zellzyklus"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Replikationslizenzierung"
+        "Einmalige Replikation pro Zellzyklus"
       ],
-      "questionGoal": "Replikationslizenzierung",
+      "questionGoal": "Die Doppelfunktion der S-Cdk bei Start und Schutz vor erneuter Replikation erklären",
       "structuredExplanation": {
-        "coreIdea": "Replikationslizenzierung",
-        "correctReasoning": "Wiederholtes Starten könnte den DNA-Gehalt verfälschen.",
+        "coreIdea": "Die Vorbereitung eines Ursprungs und seine Aktivierung finden in getrennten Zeitfenstern statt.",
+        "correctReasoning": "Die S-Cdk koppelt die Aktivierung des vorbereiteten Ursprungs an die Blockade seiner erneuten Lizenzierung. So wird eine lokale Überreplikation vermieden.",
         "wrongAnswerExplanations": {
-          "A": "Genau diese Überreplikation wird verhindert.",
-          "B": "Lizenzkontrolle betrifft Replikationsstarts.",
-          "C": "Einmalige vollständige Verdopplung bleibt erforderlich.",
-          "D": "Beide homologen Sätze müssen kopiert werden."
-        }
+          "A": "Die Gabeln verfügen nach dem Start über ihre eigene Replikationsmaschinerie. Die entfernten Faktoren betreffen die Vorbereitung eines weiteren Starts.",
+          "B": "Der Erkennungskomplex allein ersetzt die fehlende Vorbereitung durch weitere Lizenzierungsfaktoren nicht.",
+          "C": "Die Sperre ist an die Phase des Zellzyklus gebunden. In einem späteren Zyklus kann der Ursprung erneut vorbereitet werden.",
+          "D": "Die zwei gegenläufigen Gabeln können aus einem gemeinsamen Start hervorgehen. Sie entsprechen nicht zwei Replikationsrunden."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Intracellular Control of Cell-Cycle Events",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26856/"
+          },
+          {
+            "title": "Alberts et al. · Initiation und Abschluss der DNA-Replikation",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26826/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Chromosomen liegen in der Äquatorialebene und sind über ihre Kinetochoren an Spindelfasern gebunden. Welche Phase passt?",
+      "stem": "In einer menschlichen Zelle liegen alle verdoppelten Chromosomen in der Äquatorialebene. Die beiden Kinetochoren jedes Schwesterpaars sind zu entgegengesetzten Polen ausgerichtet. Die Zentromere der Schwestern sind noch verbunden. Welche Phase ist erreicht?",
       "options": [
         {
-          "text": "Telophase.",
+          "text": "Telophase",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "S-Phase.",
+          "text": "Prophase",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "G1-Phase.",
+          "text": "Prometaphase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Anaphase.",
+          "text": "Anaphase",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Metaphase.",
+          "text": "Metaphase",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Neue Kerne bilden sich um getrennte Chromosomensätze. B: Dort wird DNA repliziert. C: Sie liegt ausserhalb der Mitose. D: Die Schwesterchromatiden werden bereits getrennt. E: Die geordnete äquatoriale Ausrichtung ist kennzeichnend. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Die Ausrichtung an der Spindel geht der Trennung der Schwesterchromatiden voraus. Alle Chromosomen sind an der Äquatorialebene ausgerichtet. Die Kohäsion am Zentromer hält die Schwestern bis zum Anaphasebeginn zusammen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Mitosephase"
+        "Metaphase"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mitosephase"
+        "Metaphase"
       ],
-      "questionGoal": "Mitosephase",
+      "questionGoal": "Die Mitosephase aus Ausrichtung und Zusammenhalt der Chromatiden bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Mitosephase",
-        "correctReasoning": "Die geordnete äquatoriale Ausrichtung ist kennzeichnend.",
+        "coreIdea": "Die Ausrichtung an der Spindel geht der Trennung der Schwesterchromatiden voraus.",
+        "correctReasoning": "Alle Chromosomen sind an der Äquatorialebene ausgerichtet. Die Kohäsion am Zentromer hält die Schwestern bis zum Anaphasebeginn zusammen.",
         "wrongAnswerExplanations": {
-          "A": "Neue Kerne bilden sich um getrennte Chromosomensätze.",
-          "B": "Dort wird DNA repliziert.",
-          "C": "Sie liegt ausserhalb der Mitose.",
-          "D": "Die Schwesterchromatiden werden bereits getrennt."
-        }
+          "A": "In der Telophase befinden sich die getrennten Chromosomensätze bereits an den Polen.",
+          "B": "Die Chromosomen kondensieren erst. Die geordnete Ausrichtung an der Spindel steht noch aus.",
+          "C": "Die Spindel erfasst die Kinetochoren und die Chromosomen bewegen sich zur Äquatorialebene. Hier ist die Ausrichtung bereits erreicht.",
+          "D": "Sie beginnt mit dem Verlust des Zusammenhalts der Schwestern und ihrer Trennung."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          }
+        ]
       }
     },
     {
@@ -564,125 +627,142 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Eine Phosphorylierung destabilisiert Laminenkontakte; die Kernhülle löst sich auf. Welche Zuordnung passt?",
+      "stem": "Die Chromosomensätze einer menschlichen Zelle haben die Pole erreicht. Die Lamine bleiben entgegen dem üblichen Verlauf an ihren mitotischen Regulationsstellen phosphoryliert. Welcher Prozess wäre am unmittelbarsten erschwert?",
       "options": [
         {
-          "text": "Ein Vorgang bei der Kernhüllen-Neubildung in der Telophase.",
+          "text": "Die Auflösung der Kernlamina in der Prometaphase",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein unmittelbarer Schritt der DNA-Ligation in der S-Phase.",
+          "text": "Die Verdopplung der Kern-DNA in der S-Phase",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein obligatorischer Schritt der meiotischen DNA-Verdopplung zwischen I und II.",
+          "text": "Die Freisetzung der Schwesterchromatiden zu Beginn der Anaphase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein direkter Mechanismus der Schwesterchromatiden-Verknüpfung.",
+          "text": "Die Anheftung der Spindelfasern an die Kinetochoren",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Vorgang beim Übergang in die offene Mitose.",
+          "text": "Die erneute Zusammenlagerung der Lamine in der Telophase",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dort wird die Lamina wieder aufgebaut. B: Lamindynamik betrifft die Kernarchitektur. C: Dazwischen erfolgt keine reguläre S-Phase. D: Diese Bindung beruht vor allem auf Cohesin. E: Der Kernhüllenabbau ermöglicht Spindelkontakt zu Chromosomen. Quelle: Originalunterlagen, PDF-S. 11–12.",
+      "explanation": "Die Kernlamina wird beim Eintritt in die offene Mitose zerlegt und beim Austritt wieder aufgebaut. Die Entfernung der mitotischen Phosphatgruppen ermöglicht den erneuten Aufbau des Laminnetzes an den Tochterkernen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Kernhülle"
+        "Dynamik der Kernlamina"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kernhülle"
+        "Dynamik der Kernlamina"
       ],
-      "questionGoal": "Kernhülle",
+      "questionGoal": "Die Folge einer ausbleibenden Dephosphorylierung beim Mitoseaustritt vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Kernhülle",
-        "correctReasoning": "Der Kernhüllenabbau ermöglicht Spindelkontakt zu Chromosomen.",
+        "coreIdea": "Die Kernlamina wird beim Eintritt in die offene Mitose zerlegt und beim Austritt wieder aufgebaut.",
+        "correctReasoning": "Die Entfernung der mitotischen Phosphatgruppen ermöglicht den erneuten Aufbau des Laminnetzes an den Tochterkernen.",
         "wrongAnswerExplanations": {
-          "A": "Dort wird die Lamina wieder aufgebaut.",
-          "B": "Lamindynamik betrifft die Kernarchitektur.",
-          "C": "Dazwischen erfolgt keine reguläre S-Phase.",
-          "D": "Diese Bindung beruht vor allem auf Cohesin."
-        }
+          "A": "Die mitotische Phosphorylierung begünstigt die Auflösung. Dieser Schritt liegt schon zurück.",
+          "B": "Die DNA war bereits vor dem Beginn der Mitose verdoppelt. Der Befund betrifft den erneuten Kernaufbau.",
+          "C": "Der Zusammenhalt wird durch Cohesin vermittelt. Die Chromosomen haben sich hier schon getrennt.",
+          "D": "Die Spindel hat die Chromosomen bereits verteilt. Die Laminzusammenlagerung ist dafür kein unmittelbarer Bindungsschritt."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · The Nucleus during Mitosis",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9890/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Welche Trennung kennzeichnet die erste meiotische Teilung gegenüber der mitotischen Anaphase?",
+      "stem": "Eine Zelle mit 2n = 6 hat ihre DNA repliziert. Nach der folgenden Teilung enthält jeder der beiden Kerne je einen Vertreter jedes Chromosomenpaars mit zwei Chromatiden. Welcher Vorgang erklärt das Ergebnis?",
       "options": [
         {
-          "text": "Trennung aller Schwesterchromatiden wie in der Mitose.",
+          "text": "Die Schwestern jedes Chromosoms wurden wie in der mitotischen Anaphase getrennt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Erneute DNA-Verdopplung ohne Chromosomentrennung.",
+          "text": "Beide homologen Chromosomen eines Paars sind gemeinsam zu einem Pol gelangt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Trennung homologer Chromosomen bei zunächst verbundenen Schwesterchromatiden.",
+          "text": "Die homologen Chromosomen wurden in der ersten meiotischen Teilung getrennt.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Beibehaltung beider homologer Sätze in jeder Tochterzelle.",
+          "text": "Die Schwestern wurden in der zweiten meiotischen Teilung voneinander getrennt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Direkte Erzeugung von vier diploiden Tochterkernen.",
+          "text": "Die DNA wurde ohne Trennung der homologen Chromosomen erneut verdoppelt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Meiose I trennt zunächst Homologe. B: Dies ist keine erste meiotische Teilung. C: Damit wird die Ploidie reduziert. D: Die erste Teilung reduziert die Ploidie. E: Meiose erzeugt nach zwei Teilungen haploide Produkte. Quelle: Originalunterlagen, PDF-S. 13–14.",
+      "explanation": "Die Anzahl der Chromosomen pro Kern kann sinken, während die beiden Schwesterchromatiden eines Chromosoms noch verbunden sind. Aus den drei homologen Paaren erhält jeder Kern je einen Vertreter mit zwei Chromatiden. Das entspricht 1n und 2c.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Meiose I"
+        "Reduktionsteilung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Meiose I"
+        "Reduktionsteilung"
       ],
-      "questionGoal": "Meiose I",
+      "questionGoal": "Aus Chromosomenzahl und Chromatidenzahl die Trennung in Meiose I erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Meiose I",
-        "correctReasoning": "Damit wird die Ploidie reduziert.",
+        "coreIdea": "Die Anzahl der Chromosomen pro Kern kann sinken, während die beiden Schwesterchromatiden eines Chromosoms noch verbunden sind.",
+        "correctReasoning": "Aus den drei homologen Paaren erhält jeder Kern je einen Vertreter mit zwei Chromatiden. Das entspricht 1n und 2c.",
         "wrongAnswerExplanations": {
-          "A": "Meiose I trennt zunächst Homologe.",
-          "B": "Dies ist keine erste meiotische Teilung.",
-          "D": "Die erste Teilung reduziert die Ploidie.",
-          "E": "Meiose erzeugt nach zwei Teilungen haploide Produkte."
-        }
+          "A": "Dann enthielte jeder Tochterkern sechs Ein-Chromatid-Chromosomen.",
+          "B": "Eine solche Fehlverteilung würde für dieses Paar zu einer Über- und einer Unterzahl führen. Sie beschreibt keine reguläre Halbierung aller drei Paare.",
+          "D": "Danach hätte jedes der drei Chromosomen nur noch ein Chromatid.",
+          "E": "Eine weitere Synthese erhöht die DNA-Menge und erklärt nicht die Verteilung auf zwei Kerne mit halbierter Chromosomenzahl."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Meiosis",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26840/"
+          },
+          {
+            "title": "Cooper · The Cell · The Eukaryotic Cell Cycle",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9876/"
+          }
+        ]
       }
     },
     {
@@ -696,35 +776,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Ein Doppelstrangbruch wird anhand eines intakten Schwesterchromatids repariert. Welche Eigenschaft ermöglicht die genaue Wiederherstellung?",
+      "stem": "Nach der S-Phase fehlt an einem Doppelstrangbruch in einem Chromatid ein kurzer DNA-Abschnitt auf beiden Strängen. Das Schwesterchromatid ist unbeschädigt. Wie kann die ursprüngliche Sequenz wiederhergestellt werden?",
       "options": [
         {
-          "text": "Ligase kann jede fehlende Sequenz ohne Vorlage rekonstruieren.",
+          "text": "Die Ligase verbindet die Enden und leitet die fehlenden Basen aus deren Abstand ab.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jede Rekombination muss ausschliesslich zufällige Basen einfügen.",
+          "text": "Die Replikationsgabel kopiert den beschädigten Abschnitt erneut vom selben Chromatid.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Schwesterchromatid wird vollständig ohne Sequenzvergleich eingebaut.",
+          "text": "Die Enden werden durch direkten Austausch gegen das gesamte Schwesterchromatid ersetzt.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Proofreading einer Polymerase ersetzt jede Doppelstrangbruchvorlage.",
+          "text": "Die Korrekturfunktion der Polymerase rekonstruiert die verlorenen Basen aus den verbleibenden Enden.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die homologe Sequenz dient als Vorlage.",
+          "text": "Ein freies Ende paart sich mit der homologen Region des Schwesterchromatids und wird an ihr verlängert.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie synthetisiert die fehlende Information nicht. B: Homologie ermöglicht vorlagengestützte Wiederherstellung. C: Homologe Abschnitte vermitteln die Reparatur. D: Proofreading und homologe Reparatur sind verschieden. E: Die fehlende Information kann daraus rekonstruiert werden. Quelle: Originalunterlagen, PDF-S. 15–16.",
+      "explanation": "Für eine genaue Rekonstruktion muss die verlorene Basenfolge an anderer Stelle noch vorliegen. Die Basenpaarung richtet das beschädigte Ende an der intakten Kopie aus. Eine Polymerase kann die fehlenden Bausteine anhand dieser Vorlage ergänzen.",
       "trap": "",
       "tags": [
         "J1",
@@ -739,58 +819,68 @@
       "concepts": [
         "Homologe Reparatur"
       ],
-      "questionGoal": "Homologe Reparatur",
+      "questionGoal": "Die Herkunft fehlender Sequenzinformation bei einem Bruch nach der S-Phase erklären",
       "structuredExplanation": {
-        "coreIdea": "Homologe Reparatur",
-        "correctReasoning": "Die fehlende Information kann daraus rekonstruiert werden.",
+        "coreIdea": "Für eine genaue Rekonstruktion muss die verlorene Basenfolge an anderer Stelle noch vorliegen.",
+        "correctReasoning": "Die Basenpaarung richtet das beschädigte Ende an der intakten Kopie aus. Eine Polymerase kann die fehlenden Bausteine anhand dieser Vorlage ergänzen.",
         "wrongAnswerExplanations": {
-          "A": "Sie synthetisiert die fehlende Information nicht.",
-          "B": "Homologie ermöglicht vorlagengestützte Wiederherstellung.",
-          "C": "Homologe Abschnitte vermitteln die Reparatur.",
-          "D": "Proofreading und homologe Reparatur sind verschieden."
-        }
+          "A": "Die räumliche Distanz enthält keine Information über die frühere Reihenfolge der Basen. Die Ligase schliesst vorhandene Enden.",
+          "B": "Die Information fehlt dort auf beiden Strängen. Erneutes Ablesen desselben Bereichs würde keine intakte Vorlage liefern.",
+          "C": "Die passende Sequenz kann lokal als Matrize dienen. Ein Austausch des ganzen Chromatids ist dafür nicht nötig.",
+          "D": "Proofreading kann einen Fehleinbau am Kettenende erkennen. Es liefert keine fehlende Sequenzinformation."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Nach Bildung einer Heteroduplexregion wird eine Allelfehlpaarung repariert. Dabei wird Information eines Allels auf das andere übertragen. Was ist beschrieben?",
+      "stem": "Zu Beginn einer Meiose tragen zwei Chromatiden am betrachteten Ort die Variante M und zwei die Variante m. Nach der meiotischen Rekombination finden sich dreimal M und einmal m. Die flankierenden Marker sind unverändert. Welche Erklärung passt am besten?",
       "options": [
         {
-          "text": "Reziprokes Crossing-over als einzig mögliche Definition.",
+          "text": "Ein einzelnes reziprokes Crossing-over zwischen den flankierenden Markern",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Semikonservative Replikation ohne Allelumwandlung.",
+          "text": "Eine zusätzliche normale Replikation aller vier Chromatiden",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Unveränderte Segregation homologer Chromosomen.",
+          "text": "Eine zufällige Verteilung der intakten homologen Chromosomen auf die Teilungsprodukte",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Genkonversion.",
+          "text": "Eine lokale Genkonversion von m zu M bei unveränderten flankierenden Markern",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Nicht-homologe Endverknüpfung ohne Heteroduplexvorlage.",
+          "text": "Ein Verlust des gesamten Chromatids mit der Variante m",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Genkonversion ist eine nichtreziproke Informationsübertragung. B: Die beschriebene Fehlpaarungsreparatur verändert Allelinformation. C: Hier wird zuvor Sequenzinformation übertragen. D: Sie kann einen nichtreziproken Informationstransfer bewirken. E: Der Stamm beschreibt homologe Paarung und Korrektur. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Bei der Korrektur einer Fehlpaarung zwischen homologen Sequenzen kann die Information eines Allels lokal auf das andere übergehen. Die Reparatur übernimmt an einer Stelle die Information von M, ohne an anderer Stelle M in m umzuwandeln. So wird aus 2 zu 2 die Verteilung 3 zu 1.",
       "trap": "",
       "tags": [
         "J1",
@@ -800,204 +890,241 @@
         "Genkonversion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "Genkonversion"
       ],
-      "questionGoal": "Genkonversion",
+      "questionGoal": "Aus einer lokalen 3-zu-1-Verteilung bei gleichbleibenden flankierenden Markern auf Genkonversion schliessen",
       "structuredExplanation": {
-        "coreIdea": "Genkonversion",
-        "correctReasoning": "Sie kann einen nichtreziproken Informationstransfer bewirken.",
+        "coreIdea": "Bei der Korrektur einer Fehlpaarung zwischen homologen Sequenzen kann die Information eines Allels lokal auf das andere übergehen.",
+        "correctReasoning": "Die Reparatur übernimmt an einer Stelle die Information von M, ohne an anderer Stelle M in m umzuwandeln. So wird aus 2 zu 2 die Verteilung 3 zu 1.",
         "wrongAnswerExplanations": {
-          "A": "Genkonversion ist eine nichtreziproke Informationsübertragung.",
-          "B": "Die beschriebene Fehlpaarungsreparatur verändert Allelinformation.",
-          "C": "Hier wird zuvor Sequenzinformation übertragen.",
-          "E": "Der Stamm beschreibt homologe Paarung und Korrektur."
-        }
+          "A": "Ein reiner Austausch verändert die Kopplung der Marker, behält aber die Gesamtzahl der beiden Varianten über alle vier Chromatiden bei.",
+          "B": "Bei gleichmässiger Verdopplung bliebe das Verhältnis von M zu m gleich. Die Zahl der DNA-Moleküle würde steigen.",
+          "C": "Die Verteilung ändert die Zuordnung zu den Produkten. Über alle vier Chromatiden blieben zwei M und zwei m erhalten.",
+          "E": "Nach einem Verlust wären es noch drei Chromatiden, darunter weiterhin nur zwei mit M."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Meiosis",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26840/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "DNA-Gehalt, Ploidie und Teilungszustand werden getrennt protokolliert. Welche Aussagen sind richtig?",
+      "stem": "In einem Gewebe sind ruhende und proliferierende diploide Zellen vorhanden. Ein Befund gibt für jede einzelne Zelle nur die DNA-Menge an. Wie weit reicht seine Aussagekraft im normalen Zellzyklus?",
       "options": [
         {
-          "text": "Jede DNA-Verdoppelung verdoppelt automatisch die Zahl homologer Chromosomensätze.",
+          "text": "Eine Zelle mit 2c befindet sich damit nachweislich in der aktiven G1-Phase.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Austritt in G0 kann bei geeigneten Zellen reversibel sein.",
+          "text": "Bei bestimmten Zelltypen ist die Ruhephase mit einem DNA-Gehalt von 2c reversibel.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die S-Phase verdoppelt regulär die Ploidie von 2n auf 4n.",
+          "text": "Bei einem Messwert von 3c liegen drei vollständige Chromosomensätze vor.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle menschlichen Zelltypen teilen sich gleich schnell.",
+          "text": "Zwei Gewebe mit demselben Anteil an 2c-Zellen haben damit dieselbe Zellteilungsrate.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Schwesterchromatiden erhöhen zunächst den c-Wert. B: G0 bedeutet nicht zwangsläufig Zelltod. C: Sie verdoppelt die DNA-Menge, nicht die Zahl homologer Sätze. D: Differenzierungszustand und Gewebe beeinflussen die Teilungsaktivität. Quelle: Originalunterlagen, PDF-S. 3–5.",
+      "explanation": "Die DNA-Menge legt die Phase nicht für jede einzelne Zelle eindeutig fest. Sowohl ruhende als auch zyklisch aktive Zellen können 2c aufweisen. Ein zwischen 2c und 4c liegender Wert spricht dagegen während des regulären Zyklus für laufende Replikation. Auch eine aus G1 ausgeschiedene Zelle in G0 kann denselben DNA-Gehalt besitzen. Einige differenzierte Zellen können auf geeignete Signale erneut proliferieren. Der DNA-Gehalt schliesst diese Möglichkeit nicht aus. Während der S-Phase kann die DNA-Menge bereits auf 3c angestiegen sein, obwohl weiterhin zwei homologe Sätze vorliegen. Der relative Anteil sagt weder, wie lange einzelne Phasen dauern, noch wie viele der 2c-Zellen ruhen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Zellzyklusphasen"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "understanding",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Zellzyklusphasen"
-      ],
-      "questionGoal": "Zellzyklusphasen",
-      "structuredExplanation": {
-        "coreIdea": "Zellzyklusphasen",
-        "correctReasoning": "G0 bedeutet nicht zwangsläufig Zelltod.",
-        "wrongAnswerExplanations": {
-          "A": "Schwesterchromatiden erhöhen zunächst den c-Wert.",
-          "B": "G0 bedeutet nicht zwangsläufig Zelltod.",
-          "C": "Sie verdoppelt die DNA-Menge, nicht die Zahl homologer Sätze.",
-          "D": "Differenzierungszustand und Gewebe beeinflussen die Teilungsaktivität."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb19_q14",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
-      "learningObjectiveIds": [
-        "lo2"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB19",
-      "stem": "Ein Cyclin-Cdk-Komplex wird gebunden, phosphoryliert und durch einen Inhibitor reguliert. Welche Aussagen sind richtig?",
-      "options": [
-        {
-          "text": "Der Proteasomenabbau eines Cyclins fügt dessen Cdk eine Phosphatgruppe an.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Cyclinbindung ist nicht in jedem Fall allein ausreichend für volle Aktivität.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Phosphorylierung kann je nach Position aktivieren oder hemmen.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "p21 kann Cyclin-Cdk-Komplexe hemmen.",
-          "correct": true,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Proteolyse und Phosphorylierung sind verschiedene Prozesse. B: Phosphorylierung und Inhibitoren wirken zusätzlich. C: Die Modifikation besitzt keine universelle Wirkungsrichtung. D: Damit kann ein DNA-Schadensarrest unterstützt werden. Quelle: Originalunterlagen, PDF-S. 6–9.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB19",
-        "Regulationslogik"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "mechanism",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Regulationslogik"
-      ],
-      "questionGoal": "Regulationslogik",
-      "structuredExplanation": {
-        "coreIdea": "Regulationslogik",
-        "correctReasoning": "Phosphorylierung und Inhibitoren wirken zusätzlich. Die Modifikation besitzt keine universelle Wirkungsrichtung. Damit kann ein DNA-Schadensarrest unterstützt werden.",
-        "wrongAnswerExplanations": {
-          "A": "Proteolyse und Phosphorylierung sind verschiedene Prozesse.",
-          "B": "Phosphorylierung und Inhibitoren wirken zusätzlich.",
-          "C": "Die Modifikation besitzt keine universelle Wirkungsrichtung.",
-          "D": "Damit kann ein DNA-Schadensarrest unterstützt werden."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb19_q15",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
-      "learningObjectiveIds": [
-        "lo2"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB19",
-      "stem": "Ein Zellzykluskontrollpunkt reagiert auf DNA-Schäden. Welche Aussagen zu Arrest und Fehlverteilung sind richtig?",
-      "options": [
-        {
-          "text": "Ein Verlust von p53 garantiert eine fehlerfreie Chromosomenverteilung.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Ein DNA-Schadensarrest kann Reparatur vor weiterer Replikation ermöglichen.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Schwere nicht reparierbare Schäden können Apoptose auslösen.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Aneuploidie bezeichnet ausschliesslich die Vervielfachung kompletter homologer Chromosomensätze.",
-          "correct": false,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Wichtige Schutzfunktionen können vielmehr entfallen. B: Dies vermindert die Weitergabe von Schäden. C: p53 kann solche Programme unterstützen. D: Aneuploidie betrifft die Abweichung einzelner Chromosomenzahlen; ganze Sätze betreffen Polyploidie. Quelle: Originalunterlagen, PDF-S. 5,9.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB19",
-        "Kontrollpunkte"
+        "DNA-Profil und G0"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kontrollpunkte"
+        "DNA-Profil und G0"
       ],
-      "questionGoal": "Kontrollpunkte",
+      "questionGoal": "Die Grenzen einer Phasenzuordnung allein anhand des DNA-Gehalts beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Kontrollpunkte",
-        "correctReasoning": "Dies vermindert die Weitergabe von Schäden. p53 kann solche Programme unterstützen.",
+        "coreIdea": "Die DNA-Menge legt die Phase nicht für jede einzelne Zelle eindeutig fest.",
+        "correctReasoning": "Sowohl ruhende als auch zyklisch aktive Zellen können 2c aufweisen. Ein zwischen 2c und 4c liegender Wert spricht dagegen während des regulären Zyklus für laufende Replikation.",
         "wrongAnswerExplanations": {
-          "A": "Wichtige Schutzfunktionen können vielmehr entfallen.",
-          "B": "Dies vermindert die Weitergabe von Schäden.",
-          "C": "p53 kann solche Programme unterstützen.",
-          "D": "Aneuploidie betrifft die Abweichung einzelner Chromosomenzahlen; ganze Sätze betreffen Polyploidie."
+          "A": "Auch eine aus G1 ausgeschiedene Zelle in G0 kann denselben DNA-Gehalt besitzen.",
+          "B": "Einige differenzierte Zellen können auf geeignete Signale erneut proliferieren. Der DNA-Gehalt schliesst diese Möglichkeit nicht aus.",
+          "C": "Während der S-Phase kann die DNA-Menge bereits auf 3c angestiegen sein, obwohl weiterhin zwei homologe Sätze vorliegen.",
+          "D": "Der relative Anteil sagt weder, wie lange einzelne Phasen dauern, noch wie viele der 2c-Zellen ruhen."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · The Eukaryotic Cell Cycle",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9876/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb19_q14",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB19",
+      "stem": "Eine Cdk trägt eine aktivierende und eine hemmende Phosphatgruppe. Ihr Cyclin ist gebunden. Zunächst liegt kein Inhibitorprotein am Komplex vor. Beurteile mögliche Zustandsänderungen.",
+      "options": [
+        {
+          "text": "Beim proteasomalen Abbau des Cyclins wird dessen Ubiquitin auf die hemmende Phosphatstelle übertragen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die Bindung des Cyclins allein genügt in der beschriebenen Ausgangslage nicht für die volle Cdk-Aktivität.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Entfernt eine Phosphatase allein die hemmende Gruppe, steigt im beschriebenen Modell die Kinaseaktivität.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Nachträglich gebundenes p21 hemmt die Aktivität einer G1/S-Cdk.",
+          "correct": true,
+          "id": "D"
         }
+      ],
+      "explanation": "Die Aktivität eines Cyclin-Cdk-Komplexes hängt von den besetzten Regulationsstellen und von gebundenen Partnern ab. Das Entfernen einer Hemmung kann den Komplex aktivieren. Er bleibt jedoch durch Verlust des Cyclins oder durch Bindung eines Inhibitors regulierbar. Ubiquitin markiert hier das Cyclin für den Abbau. Die Phosphatgruppen der Cdk werden durch Kinasen und Phosphatasen reguliert. Die hemmende Phosphorylierung kann die Aktivität des bereits zusammengesetzten Komplexes begrenzen. Die aktivierende Modifikation bleibt erhalten. Entscheidend ist, an welcher Stelle die Phosphatgruppe entfernt wird. Das Inhibitorprotein wirkt am vorhandenen Cyclin-Cdk-Komplex. Eine Änderung der Cyclinmenge ist dafür nicht erforderlich.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB19",
+        "Aktivierung von Cyclin-Cdk-Komplexen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Aktivierung von Cyclin-Cdk-Komplexen"
+      ],
+      "questionGoal": "Getrennte Beiträge von Cyclin, aktivierender und hemmender Phosphorylierung beurteilen",
+      "structuredExplanation": {
+        "coreIdea": "Die Aktivität eines Cyclin-Cdk-Komplexes hängt von den besetzten Regulationsstellen und von gebundenen Partnern ab.",
+        "correctReasoning": "Das Entfernen einer Hemmung kann den Komplex aktivieren. Er bleibt jedoch durch Verlust des Cyclins oder durch Bindung eines Inhibitors regulierbar.",
+        "wrongAnswerExplanations": {
+          "A": "Ubiquitin markiert hier das Cyclin für den Abbau. Die Phosphatgruppen der Cdk werden durch Kinasen und Phosphatasen reguliert.",
+          "B": "Die hemmende Phosphorylierung kann die Aktivität des bereits zusammengesetzten Komplexes begrenzen.",
+          "C": "Die aktivierende Modifikation bleibt erhalten. Entscheidend ist, an welcher Stelle die Phosphatgruppe entfernt wird.",
+          "D": "Das Inhibitorprotein wirkt am vorhandenen Cyclin-Cdk-Komplex. Eine Änderung der Cyclinmenge ist dafür nicht erforderlich."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Components of the Cell-Cycle Control System",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26824/"
+          },
+          {
+            "title": "Alberts et al. · Intracellular Control of Cell-Cycle Events",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26856/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb19_q15",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2",
+        "lo1"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB19",
+      "stem": "Im Zellbefund eines Tumors fällt die p53-vermittelte Antwort auf DNA-Schäden aus. Bei einem Teil der Zellen fehlt zudem ein einzelnes Chromosom. Beurteile die Interpretation.",
+      "options": [
+        {
+          "text": "Bei der Chromosomenverteilung verankert p53 die Spindelfasern am Kinetochor.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein intakter G1-Arrest verschafft der Zelle Zeit zur Reparatur vor der Replikation.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Bei schweren Schäden gehört die Förderung der Apoptose zu den Funktionen von p53.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Der Verlust eines einzelnen Chromosoms aus dem diploiden Satz entspricht einem Wechsel zur Haploidie.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "Die Kontrolle vor der DNA-Synthese und die korrekte Verteilung der Chromosomen sichern verschiedene Schritte des Zellzyklus. Ein beeinträchtigter p53-Signalweg kann den Arrest abschwächen. Die fehlende Chromosomenkopie ist ein eigener Befund, der sich daraus allein nicht kausal erklären lässt. Die Anheftung erfolgt über Kinetochorproteine. Aus einer gestörten p53-Antwort und einem Verteilungsfehler folgt keine solche mechanische Funktion. Die Hemmung des S-Phasen-Eintritts verzögert das Kopieren der geschädigten DNA. Neben der reversiblen Pause ist bei ausgeprägtem Schaden ein Übergang in den programmierten Zelltod möglich. Es liegt eine Aneuploidie vor. Haploidie würde einen vollständigen einfachen Satz voraussetzen.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB19",
+        "DNA-Schadenskontrolle und Aneuploidie"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "clinical_reasoning",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "DNA-Schadenskontrolle und Aneuploidie"
+      ],
+      "questionGoal": "Einen gestörten G1-Arrest von einer späteren Chromosomenfehlverteilung unterscheiden",
+      "structuredExplanation": {
+        "coreIdea": "Die Kontrolle vor der DNA-Synthese und die korrekte Verteilung der Chromosomen sichern verschiedene Schritte des Zellzyklus.",
+        "correctReasoning": "Ein beeinträchtigter p53-Signalweg kann den Arrest abschwächen. Die fehlende Chromosomenkopie ist ein eigener Befund, der sich daraus allein nicht kausal erklären lässt.",
+        "wrongAnswerExplanations": {
+          "A": "Die Anheftung erfolgt über Kinetochorproteine. Aus einer gestörten p53-Antwort und einem Verteilungsfehler folgt keine solche mechanische Funktion.",
+          "B": "Die Hemmung des S-Phasen-Eintritts verzögert das Kopieren der geschädigten DNA.",
+          "C": "Neben der reversiblen Pause ist bei ausgeprägtem Schaden ein Übergang in den programmierten Zelltod möglich.",
+          "D": "Es liegt eine Aneuploidie vor. Haploidie würde einen vollständigen einfachen Satz voraussetzen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Intracellular Control of Cell-Cycle Events",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26856/"
+          },
+          {
+            "title": "Cooper · The Cell · The Eukaryotic Cell Cycle",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9876/"
+          }
+        ]
       }
     },
     {
@@ -1011,54 +1138,64 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Mitose und Cytokinese werden anhand ihrer zeitlichen Merkmale zugeordnet. Welche Aussagen sind richtig?",
+      "stem": "In einer menschlichen Zelle sind zwei neue Kernhüllen sichtbar. Eine Einschnürung des Zytoplasmas ist erkennbar, die Zelle aber noch nicht ganz geteilt. Beurteile den bisherigen Ablauf.",
       "options": [
         {
-          "text": "Die Prophase ist der reguläre Ort der gesamten Genomreplikation.",
+          "text": "Zu Beginn der Prophase musste die Zelle zunächst ihr Genom verdoppeln.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "In der Anaphase bewegen sich getrennte Schwesterchromatiden zu den Polen.",
+          "text": "Die getrennten Schwesterchromatiden bewegten sich während der Anaphase zu entgegengesetzten Polen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "In der Telophase müssen die Chromosomen dauerhaft maximal kondensiert bleiben.",
+          "text": "Für den Aufbau der neuen Kernhüllen ist eine weitere Verdichtung der Metaphasechromosomen erforderlich.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Cytokinese trennt das Cytoplasma der Tochterzellen.",
+          "text": "Die noch laufende Zytokinese verteilt das Zytoplasma auf zwei Tochterzellen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Diese erfolgt zuvor in der S-Phase. B: Dies verteilt die replizierte Information. C: Sie können wieder dekondensieren. D: Sie ergänzt die Kernteilung. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Die Verteilung der Chromosomen und die Trennung des Zellkörpers sind zeitlich überlappende Vorgänge. Die Chromosomen haben sich in der Anaphase getrennt. Die wieder entstehenden Kerne bei fortschreitender Einschnürung passen zur Telophase mit laufender Zytokinese. Die Replikation fand in der S-Phase der vorhergehenden Interphase statt. Mit dem Verlust der Kohäsion konnten die Schwestern getrennt und den beiden neuen Kernen zugeteilt werden. Beim Mitoseaustritt beginnen die Chromosomen wieder zu dekondensieren. Die Kernhülle entsteht um die getrennten Sätze. Der gemeinsame Zellkörper wird durch die fortschreitende Einschnürung getrennt. Zwei Kernhüllen allein belegen noch keine abgeschlossene Zellteilung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Mitosezuordnung"
+        "Mitose und Zytokinese"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mitosezuordnung"
+        "Mitose und Zytokinese"
       ],
-      "questionGoal": "Mitosezuordnung",
+      "questionGoal": "Unterschiedliche Zeitpunkte der Kernteilung und der Zelltrennung erkennen",
       "structuredExplanation": {
-        "coreIdea": "Mitosezuordnung",
-        "correctReasoning": "Dies verteilt die replizierte Information. Sie ergänzt die Kernteilung.",
+        "coreIdea": "Die Verteilung der Chromosomen und die Trennung des Zellkörpers sind zeitlich überlappende Vorgänge.",
+        "correctReasoning": "Die Chromosomen haben sich in der Anaphase getrennt. Die wieder entstehenden Kerne bei fortschreitender Einschnürung passen zur Telophase mit laufender Zytokinese.",
         "wrongAnswerExplanations": {
-          "A": "Diese erfolgt zuvor in der S-Phase.",
-          "B": "Dies verteilt die replizierte Information.",
-          "C": "Sie können wieder dekondensieren.",
-          "D": "Sie ergänzt die Kernteilung."
-        }
+          "A": "Die Replikation fand in der S-Phase der vorhergehenden Interphase statt.",
+          "B": "Mit dem Verlust der Kohäsion konnten die Schwestern getrennt und den beiden neuen Kernen zugeteilt werden.",
+          "C": "Beim Mitoseaustritt beginnen die Chromosomen wieder zu dekondensieren. Die Kernhülle entsteht um die getrennten Sätze.",
+          "D": "Der gemeinsame Zellkörper wird durch die fortschreitende Einschnürung getrennt. Zwei Kernhüllen allein belegen noch keine abgeschlossene Zellteilung."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          },
+          {
+            "title": "Cooper · The Cell · The Nucleus during Mitosis",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9890/"
+          }
+        ]
       }
     },
     {
@@ -1072,237 +1209,278 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Spindel und Kernhülle werden während einer offenen Mitose umgebaut. Welche Aussagen sind richtig?",
+      "stem": "Zwischen dem Zerfall der Kernhülle und ihrem Wiederaufbau werden die Chromosomen von der Spindel verteilt. Welche Zusammenhänge gelten bei einer offenen Mitose?",
       "options": [
         {
-          "text": "Spindelfasern bestehen aus Mikrotubuli.",
+          "text": "Die an Kinetochoren endenden Fasern der Spindel bestehen aus Mikrotubuli.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Der Kernhüllenabbau entsteht durch vollständigen Abbau aller Histone.",
+          "text": "Die Dephosphorylierung der Lamine leitet die Öffnung der Kernhülle in der Prometaphase ein.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der Kinetochor ist mit dem für die Chromatidenkohäsion zuständigen Cohesinring identisch.",
+          "text": "Der Cohesinring ist die direkte Andockstelle der Spindelmikrotubuli am Zentromer.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Wiederbildung der Kernhülle geht mit erneuter Zusammenlagerung ihrer Komponenten einher.",
+          "text": "Zum Aufbau der Tochterkernhüllen tragen in der Telophase Bestandteile der früheren Kernhülle bei.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Diese vermitteln Chromosomenbewegungen. B: Histone bleiben Bestandteil des Chromatins; Lamindynamik ist entscheidend. C: Er ist ein eigener Anheftungskomplex am Centromer. D: Dephosphorylierung kann dies begünstigen. Quelle: Originalunterlagen, PDF-S. 11–12.",
+      "explanation": "Mikrotubuli greifen an Kinetochoren an. Der Zusammenhalt der Schwestern und die Stabilität der Kernhülle beruhen auf anderen Proteinstrukturen. Die Spindel vermittelt die Bewegung der Chromosomen. Bei der Bildung der Tochterkerne lagern sich zuvor getrennte Bestandteile der Kernhülle wieder zusammen. Die Mikrotubuli stellen die mechanische Verbindung zwischen Chromosomen und Spindelapparat her. Die mitotische Phosphorylierung destabilisiert das Laminnetz. Die Entfernung dieser Phosphatgruppen fördert erst später seinen Aufbau. Cohesin verbindet die Schwestern. Die Mikrotubuli binden am eigenständigen Kinetochorkomplex. Die Bausteine werden beim Eintritt in die Mitose zerlegt oder umverteilt und können beim Austritt erneut zusammenlagern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Strukturumbau"
+        "Strukturumbau während der Mitose"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Strukturumbau"
+        "Strukturumbau während der Mitose"
       ],
-      "questionGoal": "Strukturumbau",
+      "questionGoal": "Spindelkontakte, Chromatidenkohäsion und Aufbau der Kernhülle auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Strukturumbau",
-        "correctReasoning": "Diese vermitteln Chromosomenbewegungen. Dephosphorylierung kann dies begünstigen.",
+        "coreIdea": "Mikrotubuli greifen an Kinetochoren an. Der Zusammenhalt der Schwestern und die Stabilität der Kernhülle beruhen auf anderen Proteinstrukturen.",
+        "correctReasoning": "Die Spindel vermittelt die Bewegung der Chromosomen. Bei der Bildung der Tochterkerne lagern sich zuvor getrennte Bestandteile der Kernhülle wieder zusammen.",
         "wrongAnswerExplanations": {
-          "A": "Diese vermitteln Chromosomenbewegungen.",
-          "B": "Histone bleiben Bestandteil des Chromatins; Lamindynamik ist entscheidend.",
-          "C": "Er ist ein eigener Anheftungskomplex am Centromer.",
-          "D": "Dephosphorylierung kann dies begünstigen."
-        }
+          "A": "Die Mikrotubuli stellen die mechanische Verbindung zwischen Chromosomen und Spindelapparat her.",
+          "B": "Die mitotische Phosphorylierung destabilisiert das Laminnetz. Die Entfernung dieser Phosphatgruppen fördert erst später seinen Aufbau.",
+          "C": "Cohesin verbindet die Schwestern. Die Mikrotubuli binden am eigenständigen Kinetochorkomplex.",
+          "D": "Die Bausteine werden beim Eintritt in die Mitose zerlegt oder umverteilt und können beim Austritt erneut zusammenlagern."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · The Nucleus during Mitosis",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9890/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Mitotische und meiotische Teilungen werden nach DNA-Replikation und Chromosomentrennung verglichen. Welche Aussagen sind richtig?",
+      "stem": "Aus einer diploiden Ausgangszelle entstehen in einer regulären Meiose vier haploide Produkte. Beurteile die Abfolge und den Vergleich mit der Mitose.",
       "options": [
         {
-          "text": "Einer Meiose gehen DNA-Replikation und anschliessend zwei Teilungen voraus.",
+          "text": "Auf die prämeiotische S-Phase folgen Meiose I und Meiose II ohne weitere Genomverdopplung dazwischen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Meiose II trennt primär homologe Paare wie Meiose I.",
+          "text": "In der zweiten meiotischen Anaphase trennen sich vor allem die mütterlichen und väterlichen Homologen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Crossing-over kann genetische Kombinationen verändern.",
+          "text": "Ein Crossing-over zwischen Nichtschwesterchromatiden kann die Kombination von Allelen auf einem Chromatid verändern.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die normale Mitose halbiert die Ploidie jeder Tochterzelle.",
+          "text": "Bei der normalen Mitose derselben Ausgangszelle reduziert sich der Chromosomensatz je Tochterkern ebenfalls auf 1n.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Zwischen beiden Teilungen erfolgt normalerweise keine erneute S-Phase. B: In Meiose II werden Schwesterchromatiden getrennt. C: Homologe Chromosomen tauschen Regionen aus. D: Sie erhält die Chromosomensatzzahl. Quelle: Originalunterlagen, PDF-S. 13–14.",
+      "explanation": "Eine einzige Verdopplung der DNA liefert das Material für die beiden meiotischen Teilungen. In der ersten Teilung trennen sich die Homologen, in der zweiten die Schwestern. Der Austausch von Abschnitten in der Prophase I kann neue Kombinationen erzeugen. Nach der ersten Teilung liegt jedes Chromosom noch mit zwei Chromatiden vor. Die zweite Teilung kann diese ohne erneute Replikation verteilen. Die homologen Chromosomen wurden bereits in der ersten Teilung getrennt. Nun trennen sich die Schwesterchromatiden. Der reziproke Austausch verbindet zuvor getrennte mütterliche und väterliche Abschnitte neu. Die mitotische Trennung der Schwestern verteilt Kopien beider homologer Sätze auf jeden Tochterkern. Die Ploidie bleibt bei 2n.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Mitose und Meiose"
+        "Meiose und Mitose"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mitose und Meiose"
+        "Meiose und Mitose"
       ],
-      "questionGoal": "Mitose und Meiose",
+      "questionGoal": "Replikationszahl, getrennte Einheiten und Ploidie in aufeinanderfolgenden Teilungen bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Mitose und Meiose",
-        "correctReasoning": "Zwischen beiden Teilungen erfolgt normalerweise keine erneute S-Phase. Homologe Chromosomen tauschen Regionen aus.",
+        "coreIdea": "Eine einzige Verdopplung der DNA liefert das Material für die beiden meiotischen Teilungen.",
+        "correctReasoning": "In der ersten Teilung trennen sich die Homologen, in der zweiten die Schwestern. Der Austausch von Abschnitten in der Prophase I kann neue Kombinationen erzeugen.",
         "wrongAnswerExplanations": {
-          "A": "Zwischen beiden Teilungen erfolgt normalerweise keine erneute S-Phase.",
-          "B": "In Meiose II werden Schwesterchromatiden getrennt.",
-          "C": "Homologe Chromosomen tauschen Regionen aus.",
-          "D": "Sie erhält die Chromosomensatzzahl."
-        }
+          "A": "Nach der ersten Teilung liegt jedes Chromosom noch mit zwei Chromatiden vor. Die zweite Teilung kann diese ohne erneute Replikation verteilen.",
+          "B": "Die homologen Chromosomen wurden bereits in der ersten Teilung getrennt. Nun trennen sich die Schwesterchromatiden.",
+          "C": "Der reziproke Austausch verbindet zuvor getrennte mütterliche und väterliche Abschnitte neu.",
+          "D": "Die mitotische Trennung der Schwestern verteilt Kopien beider homologer Sätze auf jeden Tochterkern. Die Ploidie bleibt bei 2n."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Meiosis",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26840/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Ein Doppelstrangbruch soll durch homologe Rekombination repariert werden. Welche Aussagen zu Vorlage und Strangaustausch sind richtig?",
+      "stem": "Eine Bruchstelle in einem Chromatid ist nach der Reparatur wieder intakt. Entlang der flankierenden Bereiche findet sich kein reziproker Austausch. Welche Aussagen zur homologen Rekombination passen dazu?",
       "options": [
         {
-          "text": "Jede homologe Reparatur muss mit einem Crossing-over enden.",
+          "text": "Der fehlende Austausch der flankierenden Bereiche schliesst eine homologe Reparatur aus.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Homologe Rekombination benötigt grundsätzlich völlig verschiedene Sequenzen.",
+          "text": "Sind die beiden DNA-Stücke gleich lang, ist die Bedingung für eine genaue Rekonstruktion erfüllt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "3′-Einzelstrangüberhänge können in homologe Doppelstrang-DNA eindringen.",
+          "text": "Ein freies einzelsträngiges 3′-Ende kann sich mit dem komplementären Strang der homologen Doppelhelix paaren.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Rad51 beziehungsweise RecA unterstützt den homologen Strangaustausch.",
+          "text": "Rad51 unterstützt in menschlichen Zellen die Suche nach Homologie und den Strangaustausch.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Auch Wege ohne reziproken Austausch existieren. B: Ähnlichkeit beziehungsweise Homologie ist zentral. C: Komplementäre Paarung ermöglicht die Reparatursynthese. D: Diese Proteine vermitteln die Sequenzinteraktion. Quelle: Originalunterlagen, PDF-S. 16–17.",
+      "explanation": "Die vorübergehende Paarung mit einer homologen Vorlage erlaubt lokale Reparatursynthese. Ein freies 3′-Ende kann die intakte Schwester als Vorlage nutzen. Der ergänzte Strang kann anschliessend wieder zum ursprünglichen Partner zurückkehren. Eine lokale Informationsübernahme kann ohne reziproken Austausch der angrenzenden Abschnitte enden. Gleiche Länge liefert keine passende Basenfolge. Entscheidend ist die Homologie, die eine korrekte Paarung ermöglicht. Die Paarung positioniert ein verlängerbares Ende an einer intakten Vorlage. Die Rekombinase fördert die Paarung des Einzelstrangs mit der entsprechenden Region der zweiten Doppelhelix.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Rekombinationsmechanismus"
+        "Homologe Rekombination und Reparatur"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Rekombinationsmechanismus"
+        "Homologe Rekombination und Reparatur"
       ],
-      "questionGoal": "Rekombinationsmechanismus",
+      "questionGoal": "Erklären, wie ein intaktes Schwesterchromatid fehlende Information liefern kann, ohne Chromosomenarme auszutauschen",
       "structuredExplanation": {
-        "coreIdea": "Rekombinationsmechanismus",
-        "correctReasoning": "Komplementäre Paarung ermöglicht die Reparatursynthese. Diese Proteine vermitteln die Sequenzinteraktion.",
+        "coreIdea": "Die vorübergehende Paarung mit einer homologen Vorlage erlaubt lokale Reparatursynthese.",
+        "correctReasoning": "Ein freies 3′-Ende kann die intakte Schwester als Vorlage nutzen. Der ergänzte Strang kann anschliessend wieder zum ursprünglichen Partner zurückkehren.",
         "wrongAnswerExplanations": {
-          "A": "Auch Wege ohne reziproken Austausch existieren.",
-          "B": "Ähnlichkeit beziehungsweise Homologie ist zentral.",
-          "C": "Komplementäre Paarung ermöglicht die Reparatursynthese.",
-          "D": "Diese Proteine vermitteln die Sequenzinteraktion."
-        }
+          "A": "Eine lokale Informationsübernahme kann ohne reziproken Austausch der angrenzenden Abschnitte enden.",
+          "B": "Gleiche Länge liefert keine passende Basenfolge. Entscheidend ist die Homologie, die eine korrekte Paarung ermöglicht.",
+          "C": "Die Paarung positioniert ein verlängerbares Ende an einer intakten Vorlage.",
+          "D": "Die Rekombinase fördert die Paarung des Einzelstrangs mit der entsprechenden Region der zweiten Doppelhelix."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb19_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB19",
-      "stem": "Homologe Chromatiden bilden eine Heteroduplexregion. Welche Aussagen zu Crossing-over und Genkonversion sind richtig?",
+      "stem": "Bei einer Meiose wechseln die flankierenden Marker zweier Nichtschwesterchromatiden wechselseitig ihre Kombination. Zusätzlich ändert sich an einem inneren Ort das Verhältnis zweier Allele über alle vier Chromatiden von 2 zu 2 auf 3 zu 1. Beurteile die Erklärungen.",
       "options": [
         {
-          "text": "Crossing-over kann grössere Regionen homologer Chromatiden reziprok austauschen.",
+          "text": "Die neue Kombination der flankierenden Marker lässt sich durch einen reziproken Austausch zwischen den Homologen erklären.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Genkonversion setzt voraus, dass beide Allele vorher identisch waren.",
+          "text": "Ein reziproker Austausch gleichartiger Abschnitte erklärt für sich genommen den Wechsel von zwei auf drei Kopien desselben Allels.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Mismatch-Reparatur in Heteroduplexen kann Genkonversion erzeugen.",
+          "text": "Die Reparatur einer Fehlpaarung im Heteroduplex erklärt die lokale Übernahme der Information eines Allels.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Genkonversion erfordert immer einen reziproken Austausch gleich grosser Chromosomenarme.",
+          "text": "Eine Genkonversion setzt den Erhalt der Kopplung zwischen den flankierenden Markern voraus.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies verändert die Kopplung elterlicher Allele. B: Sequenzunterschiede machen eine Konversion erkennbar. C: Die Korrektur kann lokale Allelinformation angleichen. D: Sie kann eine nichtreziproke Informationsübertragung sein. Quelle: Originalunterlagen, PDF-S. 14,17–18.",
+      "explanation": "Der Austausch von Chromosomenabschnitten und die lokale Korrektur eines Heteroduplexes können im selben Rekombinationsereignis auftreten. Der Wechsel der flankierenden Kombinationen passt zu einem Crossing-over. Die veränderte Allelzahl an einem einzelnen Ort spricht zusätzlich für eine Genkonversion. Bei einem Crossing-over wechseln die beteiligten Chromatiden die weiter aussen liegenden Abschnitte wechselseitig. Beim reinen Tausch geht jede abgegebene Variante auf das andere Chromatid über. Ihre Gesamtzahl bleibt dabei erhalten. Wird die ursprüngliche Variante eines Strangs anhand der anderen Variante korrigiert, kann aus einer 2-zu-2-Verteilung eine 3-zu-1-Verteilung entstehen. Ein Heteroduplex kann bei beiden Ausgängen entstehen. Genkonversion kann daher ein Crossing-over begleiten oder ohne dieses auftreten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB19",
-        "Rekombinationsfolgen"
+        "Crossing-over und Genkonversion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Rekombinationsfolgen"
+        "Crossing-over und Genkonversion"
       ],
-      "questionGoal": "Rekombinationsfolgen",
+      "questionGoal": "Lokale Informationsübernahme und reziproken Austausch anhand zweier unabhängiger Markerbefunde unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Rekombinationsfolgen",
-        "correctReasoning": "Dies verändert die Kopplung elterlicher Allele. Die Korrektur kann lokale Allelinformation angleichen.",
+        "coreIdea": "Der Austausch von Chromosomenabschnitten und die lokale Korrektur eines Heteroduplexes können im selben Rekombinationsereignis auftreten.",
+        "correctReasoning": "Der Wechsel der flankierenden Kombinationen passt zu einem Crossing-over. Die veränderte Allelzahl an einem einzelnen Ort spricht zusätzlich für eine Genkonversion.",
         "wrongAnswerExplanations": {
-          "A": "Dies verändert die Kopplung elterlicher Allele.",
-          "B": "Sequenzunterschiede machen eine Konversion erkennbar.",
-          "C": "Die Korrektur kann lokale Allelinformation angleichen.",
-          "D": "Sie kann eine nichtreziproke Informationsübertragung sein."
-        }
+          "A": "Bei einem Crossing-over wechseln die beteiligten Chromatiden die weiter aussen liegenden Abschnitte wechselseitig.",
+          "B": "Beim reinen Tausch geht jede abgegebene Variante auf das andere Chromatid über. Ihre Gesamtzahl bleibt dabei erhalten.",
+          "C": "Wird die ursprüngliche Variante eines Strangs anhand der anderen Variante korrigiert, kann aus einer 2-zu-2-Verteilung eine 3-zu-1-Verteilung entstehen.",
+          "D": "Ein Heteroduplex kann bei beiden Ausgängen entstehen. Genkonversion kann daher ein Crossing-over begleiten oder ohne dieses auftreten."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · General Recombination",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26898/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Meiosis",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26840/"
+          }
+        ]
       }
     }
   ]

@@ -5,90 +5,100 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. SJ1_HS2025_Block 4_FP-Molekularbiologie_Stand 23.10.2025. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Praktikumstheorie; Rechenwerte jeweils vollständig im Stamm gegeben. Transformationseffizienz nicht mit exakt aufgenommenen Plasmidmolekülen gleichgesetzt. Keine organisatorischen Prüfungsfragen.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · FPMOL · Fachpraktikum Molekularbiologie – Theorie. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
-      "text": "Restriktionsverdau und Fragmentmuster zirkulärer und linearer DNA auswerten."
+      "text": "Abschnitte ringförmiger und linearer DNA unterscheiden und die Längenbilanz eines Fragmentmusters beurteilen."
     },
     {
       "id": "lo2",
-      "text": "Agarosegelelektrophorese, Marker und DNA-Topologie erklären."
+      "text": "Ladung, Grösse und Topologie bei der Elektrophorese sowie die Aussagekraft von Markern, Signalen und Puffern erklären."
     },
     {
       "id": "lo3",
-      "text": "Transformation, Erholung und Antibiotikaselektion begründen."
+      "text": "Bei natürlicher Transformation Aufnahmefähigkeit, Genexpression und beobachtetes Merkmal unterscheiden."
     },
     {
       "id": "lo4",
-      "text": "Transformationseffizienz und Verdünnungen mit klaren Bezugsgrössen berechnen."
+      "text": "Die Bezugsgrössen von Effizienzangaben unterscheiden und Teilchenzahlen, Konzentrationen sowie Stichprobenanteile interpretieren."
     }
   ],
   "questions": [
     {
       "id": "j1_s1_b4_fpmol_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Ein reines ringförmiges Plasmid wird von einem Enzym an genau einer Stelle vollständig geschnitten. Welches Produkt entsteht?",
+      "stem": "Ein geometrisches Modell stellt die Doppelhelix eines Plasmids als eine einzige geschlossene Linie dar. Der Ring ist nun an einer Stelle offen. Kein Abschnitt fehlt. Welche Form hat die Linie jetzt?",
       "options": [
         {
-          "text": "Ein kleinerer geschlossener Ring ohne lineare DNA.",
+          "text": "Zwei offene Ketten mit je der Hälfte der ursprünglichen Länge",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Kein Produkt, weil ringförmige DNA nicht geschnitten werden kann.",
+          "text": "Zwei geschlossene Ringe mit je der halben ursprünglichen Länge",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Zwei halb so lange Fragmente.",
+          "text": "Eine offene Kette mit zwei Enden und der doppelten Länge",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein lineares Fragment in voller Plasmidlänge.",
+          "text": "Eine offene Kette mit zwei Enden und der ursprünglichen Länge",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Zwei Fragmente mit jeweils voller Plasmidlänge.",
+          "text": "Eine offene Kette mit vier Enden und der ursprünglichen Länge",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein einfacher Doppelstrangschnitt öffnet den Ring. B: Restriktionsenzyme können auch zirkuläre DNA schneiden. C: Dafür sind zwei entsprechend liegende Schnittstellen nötig. D: Ein Schnitt öffnet den Ring. E: Dafür wäre eine Verdopplung der DNA nötig. Quelle: Originalunterlagen, PDF-S. 4–5,9.",
+      "explanation": "Ein Ring besitzt keine freien Enden. Eine einzige Öffnung erzeugt zwei Enden derselben zusammenhängenden Kette. Vom einen Ende aus lässt sich der frühere Ring bis zum anderen Ende ohne Unterbrechung verfolgen. Weil kein Abschnitt verloren ging, bleibt die gesamte Länge erhalten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Zirkulärer Verdau"
+        "Ringform und freie Enden"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zirkulärer Verdau"
+        "Ringform und freie Enden"
       ],
-      "questionGoal": "Zirkulärer Verdau",
+      "questionGoal": "Eine einzelne Unterbrechung eines Ringmodells von einer Unterteilung in zwei Stücke unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Zirkulärer Verdau",
-        "correctReasoning": "Ein Schnitt öffnet den Ring.",
+        "coreIdea": "Ein Ring besitzt keine freien Enden. Eine einzige Öffnung erzeugt zwei Enden derselben zusammenhängenden Kette.",
+        "correctReasoning": "Vom einen Ende aus lässt sich der frühere Ring bis zum anderen Ende ohne Unterbrechung verfolgen. Weil kein Abschnitt verloren ging, bleibt die gesamte Länge erhalten.",
         "wrongAnswerExplanations": {
-          "A": "Ein einfacher Doppelstrangschnitt öffnet den Ring.",
-          "B": "Restriktionsenzyme können auch zirkuläre DNA schneiden.",
-          "C": "Dafür sind zwei entsprechend liegende Schnittstellen nötig.",
-          "E": "Dafür wäre eine Verdopplung der DNA nötig."
-        }
+          "A": "Die zwei neu entstandenen Enden gehören zum selben früheren Ring. Zwei getrennte offene Ketten hätten insgesamt vier Enden.",
+          "B": "Für zwei Ringe müssten zuvor nicht benachbarte Enden miteinander verbunden sein. Eine einzelne Öffnung bewirkt das nicht.",
+          "C": "Die räumliche Form ändert sich, doch es kommt kein zusätzlicher Abschnitt hinzu. Die Länge entlang der Kette bleibt erhalten.",
+          "E": "Vier freie Kettenenden würden im unverzweigten Modell zu zwei offenen Ketten gehören. Hier gibt es nur eine Öffnung."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          }
+        ]
       }
     },
     {
@@ -102,125 +112,145 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Ein 2958-bp-Plasmid wird vollständig verdaut. Es entstehen Fragmente von 1200 und 900 bp. Wie lang ist das dritte Fragment bei insgesamt drei Schnittstellen?",
+      "stem": "Auf einer DNA-Karte ist jeder Abschnitt entweder 400 oder 1000 Basenpaare lang. Im Mittel sind es genau 600 Basenpaare pro Abschnitt. Welcher Anteil der Abschnitte gehört zur kürzeren Klasse?",
       "options": [
         {
-          "text": "2958 bp.",
+          "text": "Ein Drittel",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "1758 bp.",
+          "text": "Vier Neuntel",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "2058 bp.",
+          "text": "Die Hälfte",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "858 bp.",
+          "text": "Zwei Drittel",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "300 bp.",
+          "text": "Fünf Neuntel",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das wäre die Gesamt-, nicht die fehlende Fragmentlänge. B: Dieser Wert zieht nur 1200 bp ab. C: Dieser Wert zieht nur 900 bp ab. D: Die Summe muss 2958 bp ergeben. E: Die Differenz der beiden bekannten Fragmente ist nicht der Rest. Quelle: Originalunterlagen, PDF-S. 5,9.",
+      "explanation": "Jeder Abschnitt hat im Mittelwert dasselbe Gewicht. Eine Länge von 400 liegt um 200 unter dem Mittelwert, eine Länge von 1000 um 400 darüber. Zwei Abweichungen von je −200 gleichen eine Abweichung von +400 aus. Auf zwei kurze Abschnitte kommt ein langer. Damit sind zwei von je drei Abschnitten kurz.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Fragmentbilanz"
+        "Mittlere Abschnittslänge und Häufigkeit"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Fragmentbilanz"
+        "Mittlere Abschnittslänge und Häufigkeit"
       ],
-      "questionGoal": "Fragmentbilanz",
+      "questionGoal": "Aus dem Mittelwert zweier möglicher Längen auf den Anteil der kürzeren Abschnitte schliessen",
       "structuredExplanation": {
-        "coreIdea": "Fragmentbilanz",
-        "correctReasoning": "Die Summe muss 2958 bp ergeben.",
+        "coreIdea": "Jeder Abschnitt hat im Mittelwert dasselbe Gewicht. Eine Länge von 400 liegt um 200 unter dem Mittelwert, eine Länge von 1000 um 400 darüber.",
+        "correctReasoning": "Zwei Abweichungen von je −200 gleichen eine Abweichung von +400 aus. Auf zwei kurze Abschnitte kommt ein langer. Damit sind zwei von je drei Abschnitten kurz.",
         "wrongAnswerExplanations": {
-          "A": "Das wäre die Gesamt-, nicht die fehlende Fragmentlänge.",
-          "B": "Dieser Wert zieht nur 1200 bp ab.",
-          "C": "Dieser Wert zieht nur 900 bp ab.",
-          "E": "Die Differenz der beiden bekannten Fragmente ist nicht der Rest."
-        }
+          "A": "Jeder lange Abschnitt liegt doppelt so weit über dem Mittelwert wie ein kurzer darunter. Daher entfällt ein Drittel der Abschnitte auf die längere Klasse.",
+          "B": "Zwei kurze und ein langer Abschnitt umfassen 1800 Basenpaare. Davon entfallen 800 auf die kurzen Abschnitte. Das ergibt vier Neuntel der Basenpaare, gefragt ist der Anteil der Abschnitte.",
+          "C": "Bei gleich vielen Abschnitten beider Längen wäre der Mittelwert (400 + 1000)/2 = 700 Basenpaare.",
+          "E": "Ein langer Abschnitt trägt 1000 von 1800 Basenpaaren einer Gruppe aus zwei kurzen und einem langen Abschnitt bei. Dieser Bruch beschreibt den Längenanteil der langen Abschnitte."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Ein lineares DNA-Molekül besitzt drei verschiedene Restriktionsstellen für ein Enzym. Wie viele Fragmente entstehen bei vollständigem Verdau?",
+      "stem": "Eine lineare und eine ringförmige DNA-Karte zeigen zusammen 14 Abschnitte. Die Zahl der gemeinsamen Grenzen zwischen benachbarten Abschnitten ist auf dem Ring um drei grösser als auf der Linie. Jede gemeinsame Grenze zählt einmal. Wie sind die Abschnitte verteilt?",
       "options": [
         {
-          "text": "Eines.",
+          "text": "5 auf der Linie und 9 auf dem Ring",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Vier.",
+          "text": "6 auf der Linie und 8 auf dem Ring",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Drei.",
+          "text": "7 auf der Linie und 7 auf dem Ring",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sechs.",
+          "text": "8 auf der Linie und 6 auf dem Ring",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Zwei.",
+          "text": "9 auf der Linie und 5 auf dem Ring",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das entspräche keinem Schnitt im Inneren. B: Für ein lineares Molekül ergeben n Schnitte n+1 Fragmente. C: Dies wäre beim Ring mit drei Schnittstellen die Anzahl. D: Jeder Doppelstrangschnitt verdoppelt nicht die Fragmentzahl. E: Drei getrennte Schnitte erzeugen mehr Teilstücke. Quelle: Originalunterlagen, PDF-S. 4,9.",
+      "explanation": "Bei n Abschnitten hat eine Linie n − 1 gemeinsame Grenzen, ein Ring dagegen n. Schon bei gleicher Abschnittszahl hat der Ring eine Grenze mehr. Eine der drei zusätzlichen Grenzen ergibt sich bereits aus der Ringform. Der Ring hat daher zwei Abschnitte mehr als die Linie. Sechs und acht ergeben zusammen 14 Abschnitte und führen zu fünf bzw. acht gemeinsamen Grenzen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Lineare DNA"
+        "Nachbarschaften auf Linie und Ring"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Lineare DNA"
+        "Nachbarschaften auf Linie und Ring"
       ],
-      "questionGoal": "Lineare DNA",
+      "questionGoal": "Aus der Gesamtzahl der Abschnitte und dem Unterschied der Grenzzahlen die Verteilung auf zwei Karten erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Lineare DNA",
-        "correctReasoning": "Für ein lineares Molekül ergeben n Schnitte n+1 Fragmente.",
+        "coreIdea": "Bei n Abschnitten hat eine Linie n − 1 gemeinsame Grenzen, ein Ring dagegen n. Schon bei gleicher Abschnittszahl hat der Ring eine Grenze mehr.",
+        "correctReasoning": "Eine der drei zusätzlichen Grenzen ergibt sich bereits aus der Ringform. Der Ring hat daher zwei Abschnitte mehr als die Linie. Sechs und acht ergeben zusammen 14 Abschnitte und führen zu fünf bzw. acht gemeinsamen Grenzen.",
         "wrongAnswerExplanations": {
-          "A": "Das entspräche keinem Schnitt im Inneren.",
-          "C": "Dies wäre beim Ring mit drei Schnittstellen die Anzahl.",
-          "D": "Jeder Doppelstrangschnitt verdoppelt nicht die Fragmentzahl.",
-          "E": "Drei getrennte Schnitte erzeugen mehr Teilstücke."
-        }
+          "A": "Die fünf Abschnitte der Linie haben vier gemeinsame Grenzen. Die beiden äusseren Enden trennen keine Nachbarn. Mit neun Grenzen auf dem Ring beträgt der Unterschied fünf.",
+          "C": "Bei gleich vielen Abschnitten ergeben sich sechs Grenzen auf der Linie und sieben auf dem Ring. Damit wäre der Unterschied nur eins.",
+          "D": "Bei dieser Vertauschung hat die Linie sieben gemeinsame Grenzen und der Ring sechs. Damit hätte die Linie eine Grenze mehr.",
+          "E": "Acht Grenzen auf der Linie und fünf auf dem Ring ergeben zwar den Unterschied drei. Die drei zusätzlichen Grenzen lägen aber auf der Linie."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          }
+        ]
       }
     },
     {
@@ -234,59 +264,77 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Weshalb wandert DNA im üblichen Agarosegel zur Anode?",
+      "stem": "Ein homogenes elektrisches Feld zeigt nach rechts. Betrachtet wird allein die elektrische Kraft auf ein DNA-Molekül bei annähernd neutralem pH. In welche Richtung zeigt diese Kraft und warum?",
       "options": [
         {
-          "text": "Die Desoxyribose trägt stets eine starke positive Nettoladung.",
+          "text": "Nach rechts, weil sich negative Ladungen entlang der Feldrichtung bewegen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Nur die Fragmentlänge legt ohne elektrische Ladung die Wanderrichtung fest.",
+          "text": "Nach rechts, weil die Desoxyribose eine positive Nettoladung trägt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der Farbstoff verleiht der DNA erst eine dauerhaft positive Nettoladung.",
+          "text": "Nach links, weil die Basen bei diesem pH die negative Nettoladung tragen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ihr Phosphatrückgrat trägt unter den Bedingungen negative Ladungen.",
+          "text": "Nach links, weil das Phosphatrückgrat negativ geladen ist.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "DNA wandert wegen ihrer Phosphatladung zur negativen Kathode.",
+          "text": "In keine Richtung, weil sich die Ladungen der beiden DNA-Stränge aufheben.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die negative Phosphatladung dominiert. B: Länge beeinflusst die Geschwindigkeit, die Ladung die Feldrichtung. C: Die DNA ist durch ihre Phosphatgruppen bereits negativ geladen. D: Das elektrische Feld zieht sie zur positiven Elektrode. E: Negativ geladene DNA wandert zur positiven Anode. Quelle: Originalunterlagen, PDF-S. 4,7,9.",
+      "explanation": "Die Phosphatgruppen der DNA tragen bei annähernd neutralem pH negative Ladungen. Für die elektrische Kraft gilt F = qE, wobei das Vorzeichen von q über die Richtung entscheidet. Das Feld ist in Richtung der Kraft auf eine positive Probeladung definiert. Wegen der negativen Nettoladung der DNA zeigt die elektrische Kraft entgegen der Feldrichtung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Wanderungsrichtung"
+        "Phosphatladung und Feldrichtung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wanderungsrichtung"
+        "Phosphatladung und Feldrichtung"
       ],
-      "questionGoal": "Wanderungsrichtung",
+      "questionGoal": "Aus dem Ladungsvorzeichen die Richtung der elektrischen Kraft bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Wanderungsrichtung",
-        "correctReasoning": "Das elektrische Feld zieht sie zur positiven Elektrode.",
+        "coreIdea": "Die Phosphatgruppen der DNA tragen bei annähernd neutralem pH negative Ladungen. Für die elektrische Kraft gilt F = qE, wobei das Vorzeichen von q über die Richtung entscheidet.",
+        "correctReasoning": "Das Feld ist in Richtung der Kraft auf eine positive Probeladung definiert. Wegen der negativen Nettoladung der DNA zeigt die elektrische Kraft entgegen der Feldrichtung.",
         "wrongAnswerExplanations": {
-          "A": "Die negative Phosphatladung dominiert.",
-          "B": "Länge beeinflusst die Geschwindigkeit, die Ladung die Feldrichtung.",
-          "C": "Die DNA ist durch ihre Phosphatgruppen bereits negativ geladen.",
-          "E": "Negativ geladene DNA wandert zur positiven Anode."
-        }
+          "A": "Die Feldrichtung gilt für die Kraft auf positive Ladungen. Für negative Ladungen kehrt sich das Vorzeichen in F = qE um.",
+          "B": "Die Zuckerreste geben dem Rückgrat keine entsprechende positive Ladung. Entscheidend sind die negativ geladenen Phosphate.",
+          "C": "Die Kraftrichtung stimmt. Bei annähernd neutralem pH tragen vor allem die Phosphatgruppen des Rückgrats zur negativen Nettoladung bei. Die Basen liegen überwiegend ungeladen vor.",
+          "E": "Die Stränge sind antiparallel ausgerichtet. Die Phosphatgruppen beider Rückgrate tragen dennoch Ladungen desselben Vorzeichens."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Phosphate Backbone",
+            "url": "https://www.genome.gov/genetics-glossary/Phosphate-Backbone"
+          },
+          {
+            "title": "OpenStax · University Physics 2, 5.4 · Elektrisches Feld und Kraftrichtung",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          },
+          {
+            "title": "Nucleic Acid Structural Energetics · Elektrische Ladung des Phosphatgerüsts, S. 2",
+            "url": "https://home.uchicago.edu/~jvieregg/pubs/EAC_review.pdf#page=2"
+          }
+        ]
       }
     },
     {
@@ -300,59 +348,73 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Zwei lineare DNA-Fragmente von 500 und 2000 bp werden im selben geeigneten Agarosegel getrennt. Welches wandert typischerweise weiter?",
+      "stem": "Zwei kugelförmige Modellteilchen tragen dieselbe negative Gesamtladung. Im selben homogenen elektrischen Feld bewegen sie sich mit jeweils konstanter Geschwindigkeit durch ein feinmaschiges Material. Im Modell ist die Bremskraft für jede Kugel proportional zu ihrer Geschwindigkeit. Weshalb ist die grössere Kugel langsamer?",
       "options": [
         {
-          "text": "Das 2000-bp-Fragment.",
+          "text": "Die geringere Ladung pro Fläche schwächt die elektrische Kraft auf die grössere Kugel.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Das Fragment mit mehr Restriktionsstellen, unabhängig von seiner Länge.",
+          "text": "Die grössere Kugel driftet langsamer, weil sie der Beschleunigung mehr Trägheit entgegensetzt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Nur das Fragment mit höherem GC-Gehalt, unabhängig von seiner Länge.",
+          "text": "Auf die grössere Kugel wirkt bei ihrer konstanten Geschwindigkeit eine grössere Bremskraft.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Das 500-bp-Fragment.",
+          "text": "Bei gleicher Geschwindigkeit würde das Material die grössere Kugel stärker bremsen.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Beide immer exakt gleich weit.",
+          "text": "Die gleiche Feldstärke bewirkt bei beiden Kugeln dieselbe elektrische Beweglichkeit.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Grössere lineare DNA wird stärker zurückgehalten. B: Nach Verdau werden die entstandenen Längen getrennt. C: Bei dieser Standardauswertung ist die Fragmentlänge massgebend. D: Kleinere lineare Fragmente passieren das Gelnetz gewöhnlich leichter. E: Die Grössendifferenz ist Grundlage der Trennung. Quelle: Originalunterlagen, PDF-S. 4–5,9.",
+      "explanation": "Bei konstanter Drift gleichen sich elektrische Kraft und bremsende Kraft aus. Wie schnell sich ein Teilchen bei diesem Gleichgewicht bewegt, hängt vom Widerstand des Materials gegen seine Bewegung ab. Die grössere Kugel erreicht das Gleichgewicht mit der elektrischen Kraft bereits bei geringerer Geschwindigkeit. Bei gleicher Geschwindigkeit wäre ihr Bewegungswiderstand grösser.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Grössentrennung"
+        "Grössenabhängige Beweglichkeit"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Grössentrennung"
+        "Grössenabhängige Beweglichkeit"
       ],
-      "questionGoal": "Grössentrennung",
+      "questionGoal": "Bei gleich grossen elektrischen Kräften den Einfluss des Bewegungswiderstands auf die Drift erklären",
       "structuredExplanation": {
-        "coreIdea": "Grössentrennung",
-        "correctReasoning": "Kleinere lineare Fragmente passieren das Gelnetz gewöhnlich leichter.",
+        "coreIdea": "Bei konstanter Drift gleichen sich elektrische Kraft und bremsende Kraft aus. Wie schnell sich ein Teilchen bei diesem Gleichgewicht bewegt, hängt vom Widerstand des Materials gegen seine Bewegung ab.",
+        "correctReasoning": "Die grössere Kugel erreicht das Gleichgewicht mit der elektrischen Kraft bereits bei geringerer Geschwindigkeit. Bei gleicher Geschwindigkeit wäre ihr Bewegungswiderstand grösser.",
         "wrongAnswerExplanations": {
-          "A": "Grössere lineare DNA wird stärker zurückgehalten.",
-          "B": "Nach Verdau werden die entstandenen Längen getrennt.",
-          "C": "Bei dieser Standardauswertung ist die Fragmentlänge massgebend.",
-          "E": "Die Grössendifferenz ist Grundlage der Trennung."
-        }
+          "A": "Im homogenen Feld zählt die Gesamtladung q. Verteilt sie sich auf eine grössere Oberfläche, bleibt die elektrische Kraft qE gleich gross.",
+          "B": "Die Masse beeinflusst die Beschleunigung bei einer gegebenen resultierenden Kraft. Bei konstanter Geschwindigkeit ist die resultierende Kraft für beide Kugeln null.",
+          "C": "Die Bremskraft gleicht jeweils die gleich grosse elektrische Kraft aus. Ein Unterschied der Kräfte im Gleichgewicht kann die verschiedenen Geschwindigkeiten daher nicht erklären.",
+          "E": "Die Beweglichkeit ergibt sich aus dem Verhältnis von Driftgeschwindigkeit zu Feldstärke. Bei gleicher Feldstärke hat die langsamere Kugel die geringere Beweglichkeit."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Electrophoresis · Grösse und Ladung",
+            "url": "https://www.genome.gov/genetics-glossary/Electrophoresis?id=56"
+          },
+          {
+            "title": "IUPAC · Gold Book · Electrophoretic mobility",
+            "url": "https://goldbook.iupac.org/terms/view/E02024"
+          },
+          {
+            "title": "OpenStax · University Physics 2, 5.4 · Elektrisches Feld und Kraftrichtung",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/5-4-electric-field"
+          }
+        ]
       }
     },
     {
@@ -366,59 +428,69 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Ein ungeschnittenes Plasmid zeigt mehrere Banden. Welche Erklärung muss vor der Annahme verschiedener Plasmidlängen bedacht werden?",
+      "stem": "In einem geometrischen Modell nimmt der räumliche Durchmesser eines DNA-Rings bei gleicher Verdrillung mit der Zahl der Basenpaare zu. Bei gleicher Basenpaarzahl verringert eine stärkere Verdrillung den Durchmesser. Ring X ist stärker verdrillt als Ring Y. Beide haben denselben Durchmesser. Was folgt im Modell?",
       "options": [
         {
-          "text": "Nur vollständig abgebaute DNA kann überhaupt Banden bilden.",
+          "text": "X enthält weniger Basenpaare als Y.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jede Bande beweist eine andere vollständige Genomsequenz.",
+          "text": "X enthält gleich viele Basenpaare wie Y.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Supercoiled, offenkreisförmige und andere Topologien wandern unterschiedlich.",
+          "text": "X enthält mehr Basenpaare als Y.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Das Plasmid hat zwingend seine Grösse verdoppelt.",
+          "text": "Ohne Zahlen zur Verdrillung bleibt offen, welcher Ring mehr Basenpaare enthält.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Der lineare Grössenmarker gilt ohne Einschränkung für jede Plasmidtopologie.",
+          "text": "Bei unterschiedlicher Verdrillung ist ein gleicher Durchmesser im Modell ausgeschlossen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Intakte DNA liefert ebenfalls Banden. B: Die Topologie allein kann das Muster verändern. C: Gleiche Basenzahl kann verschiedene Laufweiten ergeben. D: Eine neue Laufweite ist kein solcher Beweis. E: Die Längenabschätzung kann dadurch irreführend sein. Quelle: Originalunterlagen, PDF-S. 5,9.",
+      "explanation": "Die Verdrillung kann entlang der Kette weit entfernte Abschnitte räumlich zusammenbringen. Ein Vergleich der Durchmesser muss daher sowohl die Kettenlänge als auch die räumliche Form berücksichtigen. Bei gleicher Basenpaarzahl wäre X kompakter. Um im Modell trotzdem denselben Durchmesser wie Y zu erreichen, muss X eine längere Kette besitzen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Ungeschnittene DNA"
+        "Verdrillung und räumliche Ausdehnung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ungeschnittene DNA"
+        "Verdrillung und räumliche Ausdehnung"
       ],
-      "questionGoal": "Ungeschnittene DNA",
+      "questionGoal": "Unter zwei gegenläufigen Einflüssen auf den Durchmesser die Konturlängen zweier DNA-Ringe ordnen",
       "structuredExplanation": {
-        "coreIdea": "Ungeschnittene DNA",
-        "correctReasoning": "Gleiche Basenzahl kann verschiedene Laufweiten ergeben.",
+        "coreIdea": "Die Verdrillung kann entlang der Kette weit entfernte Abschnitte räumlich zusammenbringen. Ein Vergleich der Durchmesser muss daher sowohl die Kettenlänge als auch die räumliche Form berücksichtigen.",
+        "correctReasoning": "Bei gleicher Basenpaarzahl wäre X kompakter. Um im Modell trotzdem denselben Durchmesser wie Y zu erreichen, muss X eine längere Kette besitzen.",
         "wrongAnswerExplanations": {
-          "A": "Intakte DNA liefert ebenfalls Banden.",
-          "B": "Die Topologie allein kann das Muster verändern.",
-          "D": "Eine neue Laufweite ist kein solcher Beweis.",
-          "E": "Die Längenabschätzung kann dadurch irreführend sein."
-        }
+          "A": "Eine kürzere Kette und eine stärkere Verdrillung würden den Durchmesser von X beide verkleinern. X müsste dann kleiner sein als Y.",
+          "B": "Bei gleicher Kettenlänge müsste der stärker verdrillte Ring X den kleineren Durchmesser haben. Das widerspricht der Angabe.",
+          "D": "Die Stärke des Effekts entscheidet über die Grösse des nötigen Längenunterschieds. Seine Richtung folgt schon daraus, dass stärkere Verdrillung den Durchmesser verkleinert.",
+          "E": "Ein grösserer Ringdurchmesser infolge einer längeren Kette kann durch die kompaktere räumliche Form ausgeglichen werden. Die beiden Einflussgrössen dürfen sich gleichzeitig unterscheiden."
+        },
+        "references": [
+          {
+            "title": "DNA · Alternative Conformations and Biology · Räumliche Gestalt und Topologie",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK6545/?report=reader"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          }
+        ]
       }
     },
     {
@@ -432,125 +504,153 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Zu 10 µl Probe werden 2 µl eines 6×-Loadingpuffers gegeben. Welche Endkonzentration resultiert?",
+      "stem": "Zwei schematische Bilder zeigen auf derselben Skala je eine Farbmarke und ein separat gekennzeichnetes DNA-Signal. Vom Nullpunkt aus liegen sie im ersten Bild bei 8 und 6 Einheiten, im zweiten bei 12 und 9 Einheiten. Welche Aussage stützen die Bilder?",
       "options": [
         {
-          "text": "0,5×.",
+          "text": "Der Abstand zwischen Farbmarke und DNA-Signal ist in beiden Bildern gleich.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "6×.",
+          "text": "Das Verhältnis der Positionen belegt eine spezifische Bindung des Farbstoffs an DNA.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "1×.",
+          "text": "Das DNA-Signal liegt jeweils bei drei Vierteln der Strecke vom Nullpunkt zur Farbmarke.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "2×.",
+          "text": "Das zweite Bild zeigt eine um die Hälfte grössere Zahl von DNA-Molekülen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "1,2×.",
+          "text": "Der Abstand zwischen den Signalen beträgt ein Viertel der Strecke vom Nullpunkt zum DNA-Signal.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die eingesetzte Menge ergibt bei 12 µl genau 1×. B: Die Stammlösung wird durch die Probe verdünnt. C: 6 × 2/12 ergibt 1. D: Der Volumenanteil beträgt ein Sechstel, nicht ein Drittel. E: Dies ignoriert das Puffervolumen im Gesamtvolumen. Quelle: Originalunterlagen, PDF-S. 4,7.",
+      "explanation": "Die Farbmarke liefert einen räumlichen Bezugspunkt. Ein gleichbleibendes Verhältnis zweier Positionen kann auch bei unterschiedlichen Abständen auftreten. Im ersten Bild ergeben sich 6/8 und im zweiten 9/12. Beide Quotienten betragen 0,75. Das beschreibt die relative Lage der beiden Signale.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Loadingpuffer"
+        "Farbmarke als räumlicher Bezugspunkt"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Loadingpuffer"
+        "Farbmarke als räumlicher Bezugspunkt"
       ],
-      "questionGoal": "Loadingpuffer",
+      "questionGoal": "Eine übereinstimmende relative Position von einer spezifischen Zuordnung zur DNA unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Loadingpuffer",
-        "correctReasoning": "6 × 2/12 ergibt 1.",
+        "coreIdea": "Die Farbmarke liefert einen räumlichen Bezugspunkt. Ein gleichbleibendes Verhältnis zweier Positionen kann auch bei unterschiedlichen Abständen auftreten.",
+        "correctReasoning": "Im ersten Bild ergeben sich 6/8 und im zweiten 9/12. Beide Quotienten betragen 0,75. Das beschreibt die relative Lage der beiden Signale.",
         "wrongAnswerExplanations": {
-          "A": "Die eingesetzte Menge ergibt bei 12 µl genau 1×.",
-          "B": "Die Stammlösung wird durch die Probe verdünnt.",
-          "D": "Der Volumenanteil beträgt ein Sechstel, nicht ein Drittel.",
-          "E": "Dies ignoriert das Puffervolumen im Gesamtvolumen."
-        }
+          "A": "Der Abstand beträgt im ersten Bild 8 − 6 = 2 Einheiten und im zweiten 12 − 9 = 3 Einheiten.",
+          "B": "Die beiden Signale liegen an verschiedenen Positionen. Ein gleiches Zahlenverhältnis zwischen ihren Positionen ist kein Beleg für eine molekulare Bindung.",
+          "D": "Die Zahl 9 ist um die Hälfte grösser als 6. Beide Werte bezeichnen Koordinaten. Eine Beziehung zwischen Position und Molekülzahl ist nicht angegeben.",
+          "E": "Bezogen auf die Position des DNA-Signals betragen die Abstände 2/6 und 3/9, also jeweils ein Drittel. Ein Viertel ergibt sich bei Bezug auf die Position der Farbmarke."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Detection limit",
+            "url": "https://goldbook.iupac.org/terms/view/D01629"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Electrophoresis · Grösse und Ladung",
+            "url": "https://www.genome.gov/genetics-glossary/Electrophoresis?id=56"
+          },
+          {
+            "title": "MedlinePlus · How to Understand Your Lab Results · Grenzen positiver und negativer Befunde",
+            "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Was bedeutet bei der Plasmidtransformation «kompetente Bakterien»?",
+      "stem": "Eine Bakterienzelle befindet sich laut Lehrbuch in einem Zustand natürlicher Kompetenz. Welche Aussage beschreibt diesen Zustand?",
       "options": [
         {
-          "text": "Bakterien, die ausschliesslich durch Phagen vermehrt werden.",
+          "text": "Die Zelle hat bereits freie DNA aufgenommen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Bakterien, die sicher schon das gewünschte Plasmid besitzen.",
+          "text": "Die Zelle hat zusätzliche Erbinformation dauerhaft in ihr Genom übernommen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bakterien, die unter geeigneten Bedingungen fremde DNA aufnehmen können.",
+          "text": "Die Zelle ist zur Aufnahme frei vorliegender DNA fähig.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Zellen, die definitionsgemäss bereits eine phagenvermittelte Resistenz erhalten haben.",
+          "text": "Die Zelle bildet bereits ein Protein nach neu erworbener Erbinformation.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Zellen, deren Resistenz nie exprimiert werden muss.",
+          "text": "Die Zelle hat Erbinformation über einen Bakteriophagen erhalten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Transformation unterscheidet sich von phagenvermittelter Transduktion. B: Dies muss nach der Aufnahme geprüft beziehungsweise selektiert werden. C: Kompetenz betrifft die Aufnahmefähigkeit, nicht bereits den erfolgreichen Transfer. D: Kompetenz betrifft DNA-Aufnahme und beweist weder Transduktion noch Resistenz. E: Ein aufgenommenes Resistenzgen muss funktionell exprimiert sein. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Natürliche Kompetenz bezeichnet eine Fähigkeit der einzelnen Zelle. Der Begriff allein gibt keine Auskunft darüber, ob diese Fähigkeit bereits zum Tragen kam. Diese Aufnahmefähigkeit definiert den Zustand natürlicher Kompetenz. Ob eine Aufnahme erfolgt ist, bleibt offen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Kompetenz"
+        "Natürliche Kompetenz als Zellzustand"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kompetenz"
+        "Natürliche Kompetenz als Zellzustand"
       ],
-      "questionGoal": "Kompetenz",
+      "questionGoal": "Eine gegenwärtige Fähigkeit von einem früheren Ereignis oder einem bereits ausgeprägten Merkmal unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Kompetenz",
-        "correctReasoning": "Kompetenz betrifft die Aufnahmefähigkeit, nicht bereits den erfolgreichen Transfer.",
+        "coreIdea": "Natürliche Kompetenz bezeichnet eine Fähigkeit der einzelnen Zelle. Der Begriff allein gibt keine Auskunft darüber, ob diese Fähigkeit bereits zum Tragen kam.",
+        "correctReasoning": "Diese Aufnahmefähigkeit definiert den Zustand natürlicher Kompetenz. Ob eine Aufnahme erfolgt ist, bleibt offen.",
         "wrongAnswerExplanations": {
-          "A": "Transformation unterscheidet sich von phagenvermittelter Transduktion.",
-          "B": "Dies muss nach der Aufnahme geprüft beziehungsweise selektiert werden.",
-          "D": "Kompetenz betrifft DNA-Aufnahme und beweist weder Transduktion noch Resistenz.",
-          "E": "Ein aufgenommenes Resistenzgen muss funktionell exprimiert sein."
-        }
+          "A": "Eine Aufnahme wäre ein Ereignis in der Vorgeschichte der Zelle. Der beschriebene Zustand setzt ein solches Ereignis nicht voraus.",
+          "B": "Eine dauerhafte Veränderung des Genoms geht über die blosse Fähigkeit zur Aufnahme hinaus. Über eine solche Veränderung liegt keine Angabe vor.",
+          "D": "Die Bildung eines solchen Proteins wäre ein Hinweis auf die Expression eines erworbenen Gens. Aus dem beschriebenen Zustand folgt keine solche Expression.",
+          "E": "Die Übertragung durch einen Bakteriophagen heisst Transduktion. Sie beschreibt einen anderen Sachverhalt als die Fähigkeit zur Aufnahme freier DNA."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology · Kapitel 11, genetische Vielfalt und Vererbung",
+            "url": "https://openstax.org/books/microbiology/pages/11-summary"
+          },
+          {
+            "title": "Medical Microbiology · Genetics · Gliederung bakterieller Genome",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK7908/"
+          },
+          {
+            "title": "Begriffsbestimmung der natürlichen Kompetenz · Evolutionary stability of DNA uptake signal sequences in the Pasteurellaceae",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC384778/"
+          }
+        ]
       }
     },
     {
@@ -564,191 +664,241 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Warum folgt nach dem Aufnahmeverfahren zunächst Wachstum ohne Antibiotikum?",
+      "stem": "In einer Körperzelle liegt die reife mRNA für ein Enzym vor. Die erste Polypeptidkette ist erst zur Hälfte synthetisiert. Zum aktiven Zentrum gehören Aminosäuren nahe beiden Enden der Kette. Weshalb ist das Enzym noch nicht aktiv?",
       "options": [
         {
-          "text": "Damit alle nichttransformierten Zellen automatisch resistent werden.",
+          "text": "Die Codons für die zweite Kettenhälfte entstehen erst, wenn das Ribosom diesen Teil der mRNA erreicht.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Das Antibiotikum soll erst nach dem vollständigen Plasmidverlust wirken.",
+          "text": "Die reife mRNA muss noch gespleisst werden, bevor der zweite Teil der Kette entstehen kann.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Zellen können sich erholen und den Resistenzmarker exprimieren.",
+          "text": "Ein Teil der Aminosäuren, die durch Faltung das aktive Zentrum bilden, fehlt noch.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Erholung ersetzt die anschliessende Selektion vollständig.",
+          "text": "Das Ribosom verknüpft die beiden getrennt gebildeten Kettenhälften erst nach dem Ende der Translation.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Dabei wird das Plasmid zwingend aus allen Zellen entfernt.",
+          "text": "Die Faltung einer Polypeptidkette beginnt grundsätzlich erst nach ihrer Freisetzung vom Ribosom.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ohne Resistenzdeterminante entsteht keine solche garantierte Resistenz. B: Der Marker muss gerade erhalten bleiben. C: Sofortiger Selektionsdruck könnte erfolgreich transformierte Zellen noch beeinträchtigen. D: Ohne Selektion sind Transformanten nicht zuverlässig von anderen getrennt. E: Ziel ist das Überleben mit aufgenommenem Plasmid. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Bei der Translation werden Aminosäuren in der von der mRNA vorgegebenen Reihenfolge verknüpft. Durch die Faltung können weit voneinander entfernte Teile der Kette gemeinsam ein aktives Zentrum bilden. Die Aminosäuren nahe dem C-Terminus der vollständigen Kette sind noch nicht eingebaut. Erst wenn auch sie vorliegen, können beide Bereiche die notwendige räumliche Anordnung einnehmen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Erholungsphase"
+        "Von der reifen mRNA zum aktiven Protein"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Erholungsphase"
+        "Von der reifen mRNA zum aktiven Protein"
       ],
-      "questionGoal": "Erholungsphase",
+      "questionGoal": "Aus dem Stand der ersten Translation ableiten, weshalb die Enzymaktivität noch fehlen kann",
       "structuredExplanation": {
-        "coreIdea": "Erholungsphase",
-        "correctReasoning": "Sofortiger Selektionsdruck könnte erfolgreich transformierte Zellen noch beeinträchtigen.",
+        "coreIdea": "Bei der Translation werden Aminosäuren in der von der mRNA vorgegebenen Reihenfolge verknüpft. Durch die Faltung können weit voneinander entfernte Teile der Kette gemeinsam ein aktives Zentrum bilden.",
+        "correctReasoning": "Die Aminosäuren nahe dem C-Terminus der vollständigen Kette sind noch nicht eingebaut. Erst wenn auch sie vorliegen, können beide Bereiche die notwendige räumliche Anordnung einnehmen.",
         "wrongAnswerExplanations": {
-          "A": "Ohne Resistenzdeterminante entsteht keine solche garantierte Resistenz.",
-          "B": "Der Marker muss gerade erhalten bleiben.",
-          "D": "Ohne Selektion sind Transformanten nicht zuverlässig von anderen getrennt.",
-          "E": "Ziel ist das Überleben mit aufgenommenem Plasmid."
-        }
+          "A": "Die reife mRNA enthält bereits die Codons für die ganze Kette. Das Ribosom liest die vorhandene Sequenz ab.",
+          "B": "Die erforderliche RNA-Verarbeitung ist bei der reifen mRNA bereits abgeschlossen. Der Fortgang der Translation erfordert hier kein zusätzliches Spleissen.",
+          "D": "Die beschriebene Kette wächst fortlaufend durch Anfügen einzelner Aminosäuren. Ihre zweite Hälfte entsteht als Fortsetzung der ersten.",
+          "E": "Bereits gebildete Teile der Kette können sich während der Translation falten. Entscheidend ist hier, dass für das aktive Zentrum noch Aminosäuren am anderen Kettenende fehlen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          },
+          {
+            "title": "Folding at the birth of the nascent chain · Cotranslationale Faltung",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21111607/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Auf Ampicillin wachsen Kolonien nach Transformation mit einem Resistenzplasmid. Was ist zunächst nachgewiesen?",
+      "stem": "Ein fiktives Register enthält 40 bakterielle Befunde mit demselben Resistenzmerkmal. Bei 12 ist die mRNA eines bestimmten Gens ausdrücklich als vorhanden vermerkt, bei 8 als fehlend. Bei 20 fehlt der Eintrag zur mRNA. Zur Abstammung gibt es keine Angaben. Welche Aussage ist durch die Daten gedeckt?",
       "options": [
         {
-          "text": "Das Plasmid besitzt zwingend genau eine Restriktionsstelle.",
+          "text": "Der Anteil der Befunde mit dieser mRNA beträgt im gesamten Register 60 %.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jede Kolonie enthält garantiert das gewünschte Insert in korrekter Orientierung.",
+          "text": "Das betreffende Gen fehlt bei den acht Befunden ohne die zugehörige mRNA.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es wurden sicher gleich viele Plasmidmoleküle wie Kolonien aufgenommen.",
+          "text": "Die zwölf Befunde mit dieser mRNA gehen auf eine gemeinsame Vererbung des Merkmals zurück.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle ursprünglich eingesetzten Zellen nahmen ein Plasmid auf.",
+          "text": "Bei 70 % der Befunde war das betreffende Gen zum erfassten Zeitpunkt inaktiv.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Unter diesen Bedingungen haben sich selektionsfähige Zellen zu Kolonien entwickelt.",
+          "text": "Für den Anteil der Befunde mit dieser mRNA ergeben sich als Grenzen 30 % und 80 %.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Selektion sagt nichts über die Schnittstellenzahl. B: Resistenz bestätigt dies nicht. C: Mehrfachaufnahme und Zellteilung verhindern diesen direkten Schluss. D: Nichttransformierte Zellen können unter Selektion ausfallen. E: Die Identität und Struktur des Plasmids brauchen zusätzliche Kontrollen. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Das Resistenzmerkmal beschreibt den Phänotyp. Der mRNA-Eintrag belegt, dass das betreffende Gen transkribiert wurde. Ob es den Phänotyp erklärt, ist damit offen. Für Aussagen über dessen Vererbung wären zusätzliche Informationen zur Abstammung nötig. Mindestens 12 und höchstens 12 + 20 = 32 der 40 Befunde können die mRNA aufweisen. Das entspricht 30 bis 80 %. Wie das gemeinsame Merkmal entstanden ist oder vererbt wurde, bleibt offen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Ampicillin-Selektion"
+        "Phänotyp, Genexpression und Vererbung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ampicillin-Selektion"
+        "Phänotyp, Genexpression und Vererbung"
       ],
-      "questionGoal": "Ampicillin-Selektion",
+      "questionGoal": "Bei unvollständigen Angaben den belegten Anteil der Genexpression und die Grenzen einer Aussage zur Vererbung beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Ampicillin-Selektion",
-        "correctReasoning": "Die Identität und Struktur des Plasmids brauchen zusätzliche Kontrollen.",
+        "coreIdea": "Das Resistenzmerkmal beschreibt den Phänotyp. Der mRNA-Eintrag belegt, dass das betreffende Gen transkribiert wurde. Ob es den Phänotyp erklärt, ist damit offen. Für Aussagen über dessen Vererbung wären zusätzliche Informationen zur Abstammung nötig.",
+        "correctReasoning": "Mindestens 12 und höchstens 12 + 20 = 32 der 40 Befunde können die mRNA aufweisen. Das entspricht 30 bis 80 %. Wie das gemeinsame Merkmal entstanden ist oder vererbt wurde, bleibt offen.",
         "wrongAnswerExplanations": {
-          "A": "Selektion sagt nichts über die Schnittstellenzahl.",
-          "B": "Resistenz bestätigt dies nicht.",
-          "C": "Mehrfachaufnahme und Zellteilung verhindern diesen direkten Schluss.",
-          "D": "Nichttransformierte Zellen können unter Selektion ausfallen."
-        }
+          "A": "Unter den 20 Befunden mit vollständigen Angaben sind 12 positiv. Die 60 % gelten für diese Teilgruppe. Für die übrigen 20 ist der mRNA-Status offen.",
+          "B": "Auch bei vorhandenem Gen kann die zugehörige mRNA zum betrachteten Zeitpunkt fehlen. Aus dem RNA-Befund lässt sich daher kein Verlust des Gens ableiten.",
+          "C": "Das Auftreten derselben mRNA liefert keine Abstammungsinformation. Auch die gemeinsame phänotypische Einstufung belegt keine gemeinsame Vererbung.",
+          "D": "Die Rechnung 28/40 zählt die 20 fehlenden Angaben als negative Befunde. Ausserdem beschreibt das Vorkommen einer mRNA keinen exakten Zeitpunkt der Transkription."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · Regulation of Transcription in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9904/"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Analyzing and Interpreting Data · Bedeutung der Gruppenauswahl",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Nach Transformation mit 1 ng DNA wird ein Zehntel des Ansatzes ausplattiert. Es entstehen 80 Kolonien. Welche Effizienz ergibt sich unter idealisierten Annahmen in CFU/µg?",
+      "stem": "Ein fiktiver Bildbericht nennt für Gewebe X insgesamt 36 punktförmige Befunde in 18 g Gewebe. Für Gewebe Y sind es 30 Befunde in 10 000 mg. Wie verhalten sich die Befundzahlen pro Gramm zueinander?",
       "options": [
         {
-          "text": "8 CFU/µg.",
+          "text": "X hat pro Gramm 1,2-mal so viele Befunde wie Y.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "800 CFU/µg.",
+          "text": "X hat pro Gramm 1,5-mal so viele Befunde wie Y.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "80 CFU/µg.",
+          "text": "Y hat pro Gramm 1,8-mal so viele Befunde wie X.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "8 × 10⁴ CFU/µg.",
+          "text": "Beide Gewebe haben dieselbe Zahl von Befunden pro Gramm.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "8 × 10⁵ CFU/µg.",
+          "text": "Y hat pro Gramm 1,5-mal so viele Befunde wie X.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Verdünnung und DNA-Einheit wurden in falscher Richtung verrechnet. B: Dies ist nur die hochgerechnete Zellzahl ohne DNA-Normierung. C: Dies ist die gezählte Koloniezahl ohne beide Korrekturen. D: Dies vergisst die Korrektur für das ausplattierte Zehntel. E: 800 geschätzte Transformanten geteilt durch 0,001 µg ergeben 800000. Quelle: Originalunterlagen, PDF-S. 6,9–10.",
+      "explanation": "Eine Angabe pro Masse ist ein Quotient aus Zahl und zugehöriger Gesamtmasse. Für einen Vergleich müssen beide Massen in derselben Einheit vorliegen. 10 000 mg entsprechen 10 g. Für X ergeben sich 36/18 = 2 Befunde pro Gramm, für Y 30/10 = 3. Das Verhältnis Y zu X ist 3/2 = 1,5.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "CFU pro DNA-Menge"
+        "Ereigniszahl pro Masse"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "CFU pro DNA-Menge"
+        "Ereigniszahl pro Masse"
       ],
-      "questionGoal": "CFU pro DNA-Menge",
+      "questionGoal": "Massennormierte Zählwerte trotz verschiedener Gesamtmassen auf derselben Einheit vergleichen",
       "structuredExplanation": {
-        "coreIdea": "CFU pro DNA-Menge",
-        "correctReasoning": "800 geschätzte Transformanten geteilt durch 0,001 µg ergeben 800000.",
+        "coreIdea": "Eine Angabe pro Masse ist ein Quotient aus Zahl und zugehöriger Gesamtmasse. Für einen Vergleich müssen beide Massen in derselben Einheit vorliegen.",
+        "correctReasoning": "10 000 mg entsprechen 10 g. Für X ergeben sich 36/18 = 2 Befunde pro Gramm, für Y 30/10 = 3. Das Verhältnis Y zu X ist 3/2 = 1,5.",
         "wrongAnswerExplanations": {
-          "A": "Die Verdünnung und DNA-Einheit wurden in falscher Richtung verrechnet.",
-          "B": "Dies ist nur die hochgerechnete Zellzahl ohne DNA-Normierung.",
-          "C": "Dies ist die gezählte Koloniezahl ohne beide Korrekturen.",
-          "D": "Dies vergisst die Korrektur für das ausplattierte Zehntel."
-        }
+          "A": "36/30 = 1,2 vergleicht nur die absoluten Zahlen. Die zugehörigen Gewebemassen sind unterschiedlich.",
+          "B": "Für X ergeben sich 2 und für Y 3 Befunde pro Gramm. Der Faktor 1,5 beschreibt deshalb das umgekehrte Verhältnis.",
+          "C": "18/10 = 1,8 ist das Verhältnis der Massen. Hier müssen auch die verschieden grossen Zähler eingehen.",
+          "D": "Dazu müssten sich die Befundzahlen im gleichen Verhältnis wie die Massen verhalten. Die Quotienten 36/18 und 30/10 sind verschieden."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Number content · Anzahl pro Masse",
+            "url": "https://goldbook.iupac.org/terms/view/N04261"
+          },
+          {
+            "title": "NIST · SI Measurement System · Vorsätze für Einheiten",
+            "url": "https://www.nist.gov/document/sp304a-2017-simeasurementsystemchart-web-bwpdf#page=1"
+          },
+          {
+            "title": "NIST · Metric (SI) Prefixes · Milli und Mikro",
+            "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+          }
+        ]
       }
     },
     {
@@ -762,182 +912,230 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Ein Plasmid hat 2958 bp. Mit 660 g/mol pro bp und N_A = 6,02 × 10²³/mol: Wie viele Moleküle sind ungefähr in 1 ng enthalten?",
+      "stem": "Glucose hat näherungsweise die molare Masse 180 g/mol. Wie vielen Glucosemolekülen entsprechen 90 mg? Verwende für die Avogadro-Konstante 6,0 × 10²³ mol⁻¹.",
       "options": [
         {
-          "text": "3,1 × 10¹¹.",
+          "text": "3,0 × 10²³ Molekülen",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "2958.",
+          "text": "3,0 × 10¹⁷ Molekülen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "3,1 × 10⁵.",
+          "text": "6,0 × 10²³ Molekülen",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "2,0 × 10⁶.",
+          "text": "6,0 × 10²⁰ Molekülen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "3,1 × 10⁸.",
+          "text": "3,0 × 10²⁰ Molekülen",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre um den Faktor 1000 zu gross. B: Die Basenpaarzahl ist nicht die Anzahl Moleküle einer Masseprobe. C: Dies wäre um den Faktor 1000 zu klein. D: Dies ist näher an der molaren Masse als an der Molekülzahl. E: Masse durch molare Masse mal Avogadrozahl ergibt ungefähr diesen Wert. Quelle: Originalunterlagen, PDF-S. 9–10.",
+      "explanation": "Die Masse geteilt durch die molare Masse ergibt die Stoffmenge. Die Zahl der Moleküle erhält man durch Multiplikation mit der Avogadro-Konstante. 90 mg = 0,090 g. Die Stoffmenge beträgt 0,090 g ÷ 180 g/mol = 5,0 × 10⁻⁴ mol. Mit 6,0 × 10²³ mol⁻¹ ergeben sich 3,0 × 10²⁰ Moleküle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Molekülzahl"
+        "Stoffmenge und Molekülzahl"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Molekülzahl"
+        "Stoffmenge und Molekülzahl"
       ],
-      "questionGoal": "Molekülzahl",
+      "questionGoal": "Eine Masse über die molare Masse in eine Zahl von Molekülen umrechnen",
       "structuredExplanation": {
-        "coreIdea": "Molekülzahl",
-        "correctReasoning": "Masse durch molare Masse mal Avogadrozahl ergibt ungefähr diesen Wert.",
+        "coreIdea": "Die Masse geteilt durch die molare Masse ergibt die Stoffmenge. Die Zahl der Moleküle erhält man durch Multiplikation mit der Avogadro-Konstante.",
+        "correctReasoning": "90 mg = 0,090 g. Die Stoffmenge beträgt 0,090 g ÷ 180 g/mol = 5,0 × 10⁻⁴ mol. Mit 6,0 × 10²³ mol⁻¹ ergeben sich 3,0 × 10²⁰ Moleküle.",
         "wrongAnswerExplanations": {
-          "A": "Dies wäre um den Faktor 1000 zu gross.",
-          "B": "Die Basenpaarzahl ist nicht die Anzahl Moleküle einer Masseprobe.",
-          "C": "Dies wäre um den Faktor 1000 zu klein.",
-          "D": "Dies ist näher an der molaren Masse als an der Molekülzahl."
-        }
+          "A": "90/180 = 0,5 würde für 90 g gelten. Die angegebene Masse beträgt 90 mg, also ein Tausendstel davon.",
+          "B": "Das Ergebnis wäre um den Faktor 1000 zu klein. Es passte zu 90 µg. Gefragt sind 90 mg.",
+          "C": "Dies entspricht einem ganzen Mol Glucose, also rund 180 g. Die angegebene Masse entspricht einem Bruchteil davon.",
+          "D": "Diese Zahl erhält man bei einem Millimol Glucose. 90 mg entsprechen bei 180 g/mol nur einem halben Millimol."
+        },
+        "references": [
+          {
+            "title": "NIST · SI Units · Stoffmenge und Avogadro-Konstante",
+            "url": "https://www.nist.gov/pml/owm/si-units-amount-substance"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e · Kapitel 3, Masse und Stoffmenge",
+            "url": "https://openstax.org/books/chemistry-2e/pages/3-key-terms"
+          },
+          {
+            "title": "NIST · SI Measurement System · Vorsätze für Einheiten",
+            "url": "https://www.nist.gov/document/sp304a-2017-simeasurementsystemchart-web-bwpdf#page=1"
+          },
+          {
+            "title": "NIST · Metric (SI) Prefixes · Milli und Mikro",
+            "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Restriktionsmuster» treffen zu?",
+      "stem": "Die Karte einer ringförmigen DNA umfasst vier aufeinanderfolgende Abschnitte mit zusammen 1800 Basenpaaren. Im Längenbericht kommen die Werte 300, 500 und 700 Basenpaare vor. Jeder Wert ist mindestens einmal vertreten. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein partieller Verdau muss dasselbe Muster wie ein vollständiger Verdau ergeben.",
+          "text": "Der Mittelwert der vier Abschnittslängen beträgt 500 Basenpaare.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein vollständiger Restriktionsverdau verdoppelt die Summe der Fragmentlängen.",
+          "text": "Die längste Klasse umfasst mehr als die Hälfte der gesamten DNA.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bei vollständigem Verdau eines Rings entsprechen n verschiedene Schnittstellen n Fragmenten, sofern n mindestens 1 ist.",
+          "text": "Die kürzeste Längenklasse macht zusammen ein Drittel des Ringumfangs aus.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die sichtbare Bandenzahl entspricht unter allen Bedingungen exakt der Fragmentzahl.",
+          "text": "Die Längenangaben legen fest, ob die beiden gleich langen Abschnitte unmittelbar benachbart sind.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Ungeschnittene und intermediäre Produkte können zusätzliche Banden erzeugen. B: Schneiden vervielfältigt keine DNA. C: Dies gilt für n grösser als null. D: Gleich lange Fragmente können gemeinsam laufen. Quelle: Originalunterlagen, PDF-S. 4–5,9.",
+      "explanation": "Die Zahl verschiedener Längen kann kleiner sein als die Zahl der Abschnitte. Der Umfang des Rings entspricht der Summe aller Abschnittslängen. Jede der drei Längen einmal ergibt 1500 Basenpaare. Es bleiben 300 für den vierten Abschnitt. Die Längenliste legt die Reihenfolge der Abschnitte auf dem Ring nicht fest. Jeder Abschnitt zählt einzeln. Es ergeben sich 1800/4 = 450 Basenpaare. 500 wäre der ungewichtete Mittelwert der drei verschiedenen Längenklassen. Die Klasse mit 700 Basenpaaren kommt einmal vor. Die Hälfte des Umfangs wären 900 Basenpaare. Die Klasse mit 300 Basenpaaren kommt zweimal vor. Ihr Beitrag beträgt 600 von 1800 Basenpaaren, also ein Drittel. Die Häufigkeiten ergeben sich aus der Längenbilanz. Die Reihenfolge bleibt offen. Beide gleich langen Abschnitte können nebeneinander oder durch einen anderen Abschnitt getrennt liegen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Restriktionsmuster"
+        "Fragmentzahl und Längenklassen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Restriktionsmuster"
+        "Fragmentzahl und Längenklassen"
       ],
-      "questionGoal": "Restriktionsmuster",
+      "questionGoal": "Aus der Gesamtbilanz den Beitrag einer mehrfach vertretenen Länge zum Ringumfang berechnen",
       "structuredExplanation": {
-        "coreIdea": "Restriktionsmuster",
-        "correctReasoning": "Dies gilt für n grösser als null.",
+        "coreIdea": "Die Zahl verschiedener Längen kann kleiner sein als die Zahl der Abschnitte. Der Umfang des Rings entspricht der Summe aller Abschnittslängen.",
+        "correctReasoning": "Jede der drei Längen einmal ergibt 1500 Basenpaare. Es bleiben 300 für den vierten Abschnitt. Die Längenliste legt die Reihenfolge der Abschnitte auf dem Ring nicht fest.",
         "wrongAnswerExplanations": {
-          "A": "Ungeschnittene und intermediäre Produkte können zusätzliche Banden erzeugen.",
-          "B": "Schneiden vervielfältigt keine DNA.",
-          "C": "Dies gilt für n grösser als null.",
-          "D": "Gleich lange Fragmente können gemeinsam laufen."
-        }
+          "A": "Jeder Abschnitt zählt einzeln. Es ergeben sich 1800/4 = 450 Basenpaare. 500 wäre der ungewichtete Mittelwert der drei verschiedenen Längenklassen.",
+          "B": "Die Klasse mit 700 Basenpaaren kommt einmal vor. Die Hälfte des Umfangs wären 900 Basenpaare.",
+          "C": "Die Klasse mit 300 Basenpaaren kommt zweimal vor. Ihr Beitrag beträgt 600 von 1800 Basenpaaren, also ein Drittel.",
+          "D": "Die Häufigkeiten ergeben sich aus der Längenbilanz. Die Reihenfolge bleibt offen. Beide gleich langen Abschnitte können nebeneinander oder durch einen anderen Abschnitt getrennt liegen."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Gelauswertung» treffen zu?",
+      "stem": "Die Grafik zeigt drei optische Signale auf derselben Skala. Ab der gestrichelten Grenze gilt ein Befund als positiv. Der Bericht nennt eine gesuchte Substanz, lässt aber offen, welche Stoffe zum Signal beitragen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein Grössenmarker ermöglicht den Vergleich mit Fragmenten bekannter Länge.",
+          "text": "Bei P ist ein Beitrag der gesuchten Substanz mit der negativen Einstufung vereinbar.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei gleicher Fragmentlänge kann mehr DNA eine intensivere Bande erzeugen.",
+          "text": "Der Abstand zur Berichtsgrenze ist bei R dreimal so gross wie bei Q.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die Abwesenheit einer sichtbaren Bande beweist bei beliebiger Nachweisgrenze das vollständige Fehlen der DNA.",
+          "text": "Die gemeinsame positive Einstufung von Q und R belegt, dass dieselbe Substanz beide Signale verursacht.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Zwei gleich lange lineare Fragmente können als eine Bande erscheinen.",
+          "text": "Selbst wenn nur ein Stoff zu allen drei Signalen beiträgt, bleibt das Verhältnis der Molekülzahlen von R und P offen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Für lineare DNA erhält man daraus eine Grössenabschätzung. B: Die Signalintensität hängt von der DNA-Menge ab. C: Zu geringe Mengen können unentdeckt bleiben. D: Die Trennung löst ihre Herkunft nicht auf. Quelle: Originalunterlagen, PDF-S. 4–5,9.",
+      "explanation": "Die Berichtsgrenze legt fest, welche Signalwerte als positiv gelten. Weder die Identität der beteiligten Stoffe noch die Zuordnung von Signalhöhe und Molekülzahl ergibt sich aus dieser Einteilung. P liegt mit 1 unter der Grenze von 1,5. Q und R liegen um 0,5 bzw. 1,5 Einheiten darüber. Die Abstände zur Grenze stehen damit in einem anderen Verhältnis als die Signalhöhen ab null. P erreicht mit 1 die Berichtsgrenze von 1,5 nicht. Ein kleiner Beitrag der Substanz kann unter dieser Grenze bleiben. Ob die Substanz tatsächlich vorliegt, bleibt offen. Der Abstand zur Grenze beträgt für R genau 3 − 1,5 = 1,5 und für Q genau 2 − 1,5 = 0,5. Das Verhältnis der Abstände ist 3. Die Signalhöhen ab null stehen dagegen im Verhältnis 3 zu 2. Die beiden Signalhöhen erfüllen dasselbe Zahlenkriterium. Ohne Angaben zur Spezifität des Signals können auch unterschiedliche Stoffe zu positiven Befunden beitragen. Die Signalhöhen stehen im Verhältnis 3 zu 1. Für dasselbe Verhältnis der Molekülzahlen müsste das Signal direkt proportional zur Molekülzahl sein. Eine solche Beziehung ist nicht angegeben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Gelauswertung"
+        "Signalhöhe, Berichtsgrenze und Stoffidentität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gelauswertung"
+        "Signalhöhe, Berichtsgrenze und Stoffidentität"
       ],
-      "questionGoal": "Gelauswertung",
+      "questionGoal": "Den Abstand zur Berichtsgrenze berechnen und die Aussagekraft positiver sowie negativer Einstufungen beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Gelauswertung",
-        "correctReasoning": "Für lineare DNA erhält man daraus eine Grössenabschätzung. Die Signalintensität hängt von der DNA-Menge ab. Die Trennung löst ihre Herkunft nicht auf.",
+        "coreIdea": "Die Berichtsgrenze legt fest, welche Signalwerte als positiv gelten. Weder die Identität der beteiligten Stoffe noch die Zuordnung von Signalhöhe und Molekülzahl ergibt sich aus dieser Einteilung.",
+        "correctReasoning": "P liegt mit 1 unter der Grenze von 1,5. Q und R liegen um 0,5 bzw. 1,5 Einheiten darüber. Die Abstände zur Grenze stehen damit in einem anderen Verhältnis als die Signalhöhen ab null.",
         "wrongAnswerExplanations": {
-          "A": "Für lineare DNA erhält man daraus eine Grössenabschätzung.",
-          "B": "Die Signalintensität hängt von der DNA-Menge ab.",
-          "C": "Zu geringe Mengen können unentdeckt bleiben.",
-          "D": "Die Trennung löst ihre Herkunft nicht auf."
+          "A": "P erreicht mit 1 die Berichtsgrenze von 1,5 nicht. Ein kleiner Beitrag der Substanz kann unter dieser Grenze bleiben. Ob die Substanz tatsächlich vorliegt, bleibt offen.",
+          "B": "Der Abstand zur Grenze beträgt für R genau 3 − 1,5 = 1,5 und für Q genau 2 − 1,5 = 0,5. Das Verhältnis der Abstände ist 3. Die Signalhöhen ab null stehen dagegen im Verhältnis 3 zu 2.",
+          "C": "Die beiden Signalhöhen erfüllen dasselbe Zahlenkriterium. Ohne Angaben zur Spezifität des Signals können auch unterschiedliche Stoffe zu positiven Befunden beitragen.",
+          "D": "Die Signalhöhen stehen im Verhältnis 3 zu 1. Für dasselbe Verhältnis der Molekülzahlen müsste das Signal direkt proportional zur Molekülzahl sein. Eine solche Beziehung ist nicht angegeben."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Detection limit",
+            "url": "https://goldbook.iupac.org/terms/view/D01629"
+          },
+          {
+            "title": "MedlinePlus · How to Understand Your Lab Results · Grenzen positiver und negativer Befunde",
+            "url": "https://medlineplus.gov/lab-tests/how-to-understand-your-lab-results/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Electrophoresis · Grösse und Ladung",
+            "url": "https://www.genome.gov/genetics-glossary/Electrophoresis?id=56"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Balkengrafik in relativen Einheiten. P hat die Signalstärke 1, Q die Stärke 2 und R die Stärke 3. Die Berichtsgrenze liegt bei 1,5."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_fpmol_q15",
@@ -950,176 +1148,218 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Pufferfunktionen» treffen zu?",
+      "stem": "Zwei Flüssigkeiten haben anfänglich denselben pH-Wert. Eine ist farbig, die andere farblos. Über ihre Fähigkeit, Säure oder Base abzufangen, ist noch nichts bekannt. Beurteile die Aussagen zu den Eigenschaften eines Puffers.",
       "options": [
         {
-          "text": "Loadingfarbstoff dient allein als präziser DNA-Grössenmarker für jede Probe.",
+          "text": "Bei gleichem pH-Wert besitzen beide Flüssigkeiten dieselbe Pufferkapazität.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Dichteerhöhende Bestandteile helfen beim Beladen der Geltaschen.",
+          "text": "Bei einem Puffer beruht die Wirkung auf der Aufnahme und Abgabe von Protonen durch ein Säure-Base-Paar.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Mehr Loadingpuffer verbessert unabhängig von Konzentration und Bedingungen stets die Grössenauflösung.",
+          "text": "Wenn eine der beiden Flüssigkeiten eine höhere Dichte hat, besitzt sie auch die grössere Pufferkapazität.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Laufpuffer stellt geeignete Ionen- und pH-Bedingungen bereit.",
+          "text": "Der Farbunterschied erlaubt keine Rangfolge nach der Pufferkapazität.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Er verfolgt den Lauf, ersetzt aber keinen DNA-Marker. B: Die Probe sinkt dadurch besser in die Vertiefung. C: Abweichende Probenbedingungen können die Trennung stören. D: Er unterstützt den elektrischen Trennprozess. Quelle: Originalunterlagen, PDF-S. 4,7.",
+      "explanation": "Die Pufferwirkung beschreibt den Widerstand gegen eine Änderung des pH-Werts. Farbe und Dichte sind davon getrennte Eigenschaften. Ein Säure-Base-Paar kann Änderungen des pH-Werts abmildern. Die Pufferkapazität ist begrenzt und geht weder aus dem Anfangs-pH noch aus dem Farbeindruck allein hervor. Der pH-Wert beschreibt den momentanen Säuregrad. Zwei gleich saure Flüssigkeiten können sich in der verfügbaren Menge an Pufferkomponenten unterscheiden. Die basische Form kann Protonen binden, die saure Form kann Protonen abgeben. Damit werden Änderungen der freien Protonenkonzentration abgeschwächt. Die Dichte bezieht sich auf die gesamte Masse der Flüssigkeit pro Volumen. Auch gelöste Stoffe ohne Pufferwirkung können die Dichte erhöhen. Die Konzentration des Säure-Base-Paars geht daraus nicht hervor. Der Farbeindruck bestimmt die Menge wirksamer Pufferkomponenten nicht. Auch ein farbloses Säure-Base-Paar kann zur Pufferwirkung beitragen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Pufferfunktionen"
+        "Pufferwirkung und Farbe"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pufferfunktionen"
+        "Pufferwirkung und Farbe"
       ],
-      "questionGoal": "Pufferfunktionen",
+      "questionGoal": "Die Pufferkapazität vom pH-Wert, der Farbe und der Dichte einer Flüssigkeit abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Pufferfunktionen",
-        "correctReasoning": "Die Probe sinkt dadurch besser in die Vertiefung. Er unterstützt den elektrischen Trennprozess.",
+        "coreIdea": "Die Pufferwirkung beschreibt den Widerstand gegen eine Änderung des pH-Werts. Farbe und Dichte sind davon getrennte Eigenschaften.",
+        "correctReasoning": "Ein Säure-Base-Paar kann Änderungen des pH-Werts abmildern. Die Pufferkapazität ist begrenzt und geht weder aus dem Anfangs-pH noch aus dem Farbeindruck allein hervor.",
         "wrongAnswerExplanations": {
-          "A": "Er verfolgt den Lauf, ersetzt aber keinen DNA-Marker.",
-          "B": "Die Probe sinkt dadurch besser in die Vertiefung.",
-          "C": "Abweichende Probenbedingungen können die Trennung stören.",
-          "D": "Er unterstützt den elektrischen Trennprozess."
-        }
+          "A": "Der pH-Wert beschreibt den momentanen Säuregrad. Zwei gleich saure Flüssigkeiten können sich in der verfügbaren Menge an Pufferkomponenten unterscheiden.",
+          "B": "Die basische Form kann Protonen binden, die saure Form kann Protonen abgeben. Damit werden Änderungen der freien Protonenkonzentration abgeschwächt.",
+          "C": "Die Dichte bezieht sich auf die gesamte Masse der Flüssigkeit pro Volumen. Auch gelöste Stoffe ohne Pufferwirkung können die Dichte erhöhen. Die Konzentration des Säure-Base-Paars geht daraus nicht hervor.",
+          "D": "Der Farbeindruck bestimmt die Menge wirksamer Pufferkomponenten nicht. Auch ein farbloses Säure-Base-Paar kann zur Pufferwirkung beitragen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e 14.6 · Buffers · Pufferwirkung und Kapazität",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Transformation und Kontrolle» treffen zu?",
+      "stem": "Ein Archiv führt 30 Bakterienlinien mit dokumentierter natürlicher Transformation und 30 ohne entsprechenden Eintrag. Ein Merkmal tritt in der ersten Gruppe bei 18 Linien auf, in der zweiten bei 9. Bei einer Zelle aus der zweiten Gruppe sind natürliche Kompetenz und die mRNA eines Gens vermerkt, das mit dem Merkmal in Verbindung steht. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Jede auf Ampicillin gewachsene Kolonie ist bereits vollständig sequenzverifiziert.",
+          "text": "Kompetenz und mRNA zusammen belegen, dass die Linie dieses Gen durch natürliche Transformation erworben hat.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Plasmidaufnahme und dauerhafte erfolgreiche Transformation sind begrifflich immer identisch.",
+          "text": "Der mRNA-Eintrag reicht aus, um die betreffende Linie den neun Linien mit Merkmal in der zweiten Gruppe zuzuordnen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Kontrolle ohne Plasmid hilft, den Hintergrund auf Selektionsmedium zu beurteilen.",
+          "text": "Der Anteil der Linien mit Merkmal ist in der ersten Gruppe doppelt so hoch wie in der zweiten.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Wachstum ohne Antibiotikum kann die allgemeine Zellviabilität prüfen.",
+          "text": "Eine frühere, im Archiv nicht erfasste Transformation ist bei den Linien der zweiten Gruppe möglich.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Koloniewachstum ersetzt keine molekulare Identifikation. B: DNA muss erhalten bleiben und funktionell nutzbar sein. C: Unerwartetes Wachstum kann auf ein Selektions- oder Kontaminationsproblem hinweisen. D: Dies ist von Resistenzselektion zu unterscheiden. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Natürliche Kompetenz beschreibt die Fähigkeit zur Aufnahme freier DNA. Das Vorkommen einer mRNA gibt Auskunft über die Expression eines Gens. Beide Angaben lassen die Vorgeschichte der Zelle offen. In der ersten Gruppe tritt das Merkmal bei 60 % und in der zweiten bei 30 % der Linien auf. Dieser Unterschied klärt die Ursache im Einzelfall nicht. Die beschriebene Zelle kann eine mRNA enthalten, ohne dass bereits ein funktionsfähiges Protein vorliegt. Die Kompetenz beschreibt eine Fähigkeit, die mRNA belegt eine Transkription. Beide Angaben zusammen lassen offen, seit wann das Gen in der Linie vorhanden ist und wie es dorthin gelangte. Die mRNA kann bereits vorliegen, während die Bildung und Faltung eines Proteins noch ausstehen. Ausserdem ist nur ein Zusammenhang des Gens mit dem Merkmal beschrieben. Für die Zuordnung fehlt die Angabe zum Phänotyp der Linie. 18 von 30 ergeben 60 %, 9 von 30 ergeben 30 %. Das Verhältnis der Anteile beträgt 2, der Unterschied 30 Prozentpunkte. Die zweite Gruppe ist über einen fehlenden Eintrag definiert. Ohne Angaben zur Vollständigkeit des Archivs lässt sich ein früheres Ereignis nicht ausschliessen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Transformation und Kontrolle"
+        "Natürliche Kompetenz, Expression und Merkmal"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Transformation und Kontrolle"
+        "Natürliche Kompetenz, Expression und Merkmal"
       ],
-      "questionGoal": "Transformation und Kontrolle",
+      "questionGoal": "Angaben zur Vorgeschichte und zur gegenwärtigen Genexpression mit der Häufigkeit eines Merkmals in Beziehung setzen",
       "structuredExplanation": {
-        "coreIdea": "Transformation und Kontrolle",
-        "correctReasoning": "Unerwartetes Wachstum kann auf ein Selektions- oder Kontaminationsproblem hinweisen. Dies ist von Resistenzselektion zu unterscheiden.",
+        "coreIdea": "Natürliche Kompetenz beschreibt die Fähigkeit zur Aufnahme freier DNA. Das Vorkommen einer mRNA gibt Auskunft über die Expression eines Gens. Beide Angaben lassen die Vorgeschichte der Zelle offen.",
+        "correctReasoning": "In der ersten Gruppe tritt das Merkmal bei 60 % und in der zweiten bei 30 % der Linien auf. Dieser Unterschied klärt die Ursache im Einzelfall nicht. Die beschriebene Zelle kann eine mRNA enthalten, ohne dass bereits ein funktionsfähiges Protein vorliegt.",
         "wrongAnswerExplanations": {
-          "A": "Koloniewachstum ersetzt keine molekulare Identifikation.",
-          "B": "DNA muss erhalten bleiben und funktionell nutzbar sein.",
-          "C": "Unerwartetes Wachstum kann auf ein Selektions- oder Kontaminationsproblem hinweisen.",
-          "D": "Dies ist von Resistenzselektion zu unterscheiden."
-        }
+          "A": "Die Kompetenz beschreibt eine Fähigkeit, die mRNA belegt eine Transkription. Beide Angaben zusammen lassen offen, seit wann das Gen in der Linie vorhanden ist und wie es dorthin gelangte.",
+          "B": "Die mRNA kann bereits vorliegen, während die Bildung und Faltung eines Proteins noch ausstehen. Ausserdem ist nur ein Zusammenhang des Gens mit dem Merkmal beschrieben. Für die Zuordnung fehlt die Angabe zum Phänotyp der Linie.",
+          "C": "18 von 30 ergeben 60 %, 9 von 30 ergeben 30 %. Das Verhältnis der Anteile beträgt 2, der Unterschied 30 Prozentpunkte.",
+          "D": "Die zweite Gruppe ist über einen fehlenden Eintrag definiert. Ohne Angaben zur Vollständigkeit des Archivs lässt sich ein früheres Ereignis nicht ausschliessen."
+        },
+        "references": [
+          {
+            "title": "CDC · Field Epidemiology Manual · Analyzing and Interpreting Data · Bedeutung der Gruppenauswahl",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Begriffsbestimmung der natürlichen Kompetenz · Evolutionary stability of DNA uptake signal sequences in the Pasteurellaceae",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC384778/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q17",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Effizienzbegriffe» treffen zu?",
+      "stem": "Zwei fiktive Berichte zählen Zellen mit einem bestimmten Merkmal. Für X sind es 24 von 120 Zellen in 6 g Gewebe, für Y 30 von 300 Zellen in 5 g. Beurteile die Angaben pro Masse und als Anteil aller erfassten Zellen.",
       "options": [
         {
-          "text": "CFU pro µg DNA und Anteil transformierter Zellen sind verschiedene Grössen.",
+          "text": "Bezogen auf alle jeweils erfassten Zellen ist der Anteil mit Merkmal in X doppelt so hoch wie in Y.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein CFU/µg-Wert ist ohne weitere Angaben automatisch ein Prozentwert.",
+          "text": "Der Zahlenwert von vier Merkmalsträgern pro Gramm in X entspricht einem Anteil von vier Prozent.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der geschätzte Anteil transformierter Zellen benötigt eine passende Zahl lebensfähiger Ausgangszellen.",
+          "text": "In Y sind pro Gramm Gewebe sechs Zellen mit Merkmal angegeben.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Aus jeder selektierten Kolonie lässt sich exakt die Anzahl aufgenommener Plasmidmoleküle ablesen.",
+          "text": "Der gemeinsame Anteil über alle erfassten Zellen beträgt als Mittel der beiden Prozentwerte 15 %.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Der Nenner ist DNA-Masse beziehungsweise Zellzahl. B: Er ist eine massenbezogene Ausbeute, keine dimensionslose Fraktion. C: Die Bezugszellzahl muss definiert sein. D: Eine Zelle kann mehrere Moleküle aufgenommen haben. Quelle: Originalunterlagen, PDF-S. 6,9–10.",
+      "explanation": "Bei der Zahl pro Masse steht die Gewebemasse im Nenner. Beim Anteil ist es die Zahl aller erfassten Zellen der jeweiligen Gruppe. Die Rangfolge kann sich dabei ändern. In X sind es 24/6 = 4 Zellen pro Gramm und 24/120 = 20 %. In Y sind es 30/5 = 6 Zellen pro Gramm und 30/300 = 10 %. Der Anteil ist in X höher, die Zahl pro Masse in Y. In X tragen 24 von 120 Zellen das Merkmal, also 20 %. In Y sind es 30 von 300 und damit 10 %. Das Verhältnis der Anteile beträgt 2. Vier pro Gramm ist eine massenbezogene Grösse. Für den Anteil in X werden die 24 Merkmalsträger durch alle 120 erfassten Zellen geteilt. Das ergibt 20 %. Der Nenner für diese Angabe ist die Masse von 5 g. 30/5 ergibt sechs Zellen pro Gramm. Die Gruppen sind verschieden gross. Zusammen sind 54 von 420 Zellen Merkmalsträger. Das ergibt rund 12,9 %. Ein ungewichtetes Mittel würde beiden Gruppen dasselbe Gewicht geben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Effizienzbegriffe"
+        "Zählwert pro Masse und Anteil"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Effizienzbegriffe"
+        "Zählwert pro Masse und Anteil"
       ],
-      "questionGoal": "Effizienzbegriffe",
+      "questionGoal": "Zwei Effizienzangaben mit unterschiedlicher Bezugsgrösse vergleichen und einen scheinbaren Rangwechsel erklären",
       "structuredExplanation": {
-        "coreIdea": "Effizienzbegriffe",
-        "correctReasoning": "Der Nenner ist DNA-Masse beziehungsweise Zellzahl. Die Bezugszellzahl muss definiert sein.",
+        "coreIdea": "Bei der Zahl pro Masse steht die Gewebemasse im Nenner. Beim Anteil ist es die Zahl aller erfassten Zellen der jeweiligen Gruppe. Die Rangfolge kann sich dabei ändern.",
+        "correctReasoning": "In X sind es 24/6 = 4 Zellen pro Gramm und 24/120 = 20 %. In Y sind es 30/5 = 6 Zellen pro Gramm und 30/300 = 10 %. Der Anteil ist in X höher, die Zahl pro Masse in Y.",
         "wrongAnswerExplanations": {
-          "A": "Der Nenner ist DNA-Masse beziehungsweise Zellzahl.",
-          "B": "Er ist eine massenbezogene Ausbeute, keine dimensionslose Fraktion.",
-          "C": "Die Bezugszellzahl muss definiert sein.",
-          "D": "Eine Zelle kann mehrere Moleküle aufgenommen haben."
-        }
+          "A": "In X tragen 24 von 120 Zellen das Merkmal, also 20 %. In Y sind es 30 von 300 und damit 10 %. Das Verhältnis der Anteile beträgt 2.",
+          "B": "Vier pro Gramm ist eine massenbezogene Grösse. Für den Anteil in X werden die 24 Merkmalsträger durch alle 120 erfassten Zellen geteilt. Das ergibt 20 %.",
+          "C": "Der Nenner für diese Angabe ist die Masse von 5 g. 30/5 ergibt sechs Zellen pro Gramm.",
+          "D": "Die Gruppen sind verschieden gross. Zusammen sind 54 von 420 Zellen Merkmalsträger. Das ergibt rund 12,9 %. Ein ungewichtetes Mittel würde beiden Gruppen dasselbe Gewicht geben."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · Number content · Anzahl pro Masse",
+            "url": "https://goldbook.iupac.org/terms/view/N04261"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "NIST · SI Measurement System · Vorsätze für Einheiten",
+            "url": "https://www.nist.gov/document/sp304a-2017-simeasurementsystemchart-web-bwpdf#page=1"
+          }
+        ]
       }
     },
     {
@@ -1133,61 +1373,75 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Eine 1:1000 verdünnte Zellprobe liefert nach Ausplattieren von 0,1 ml 50 Kolonien. Welche Aussagen treffen unter idealen Zählbedingungen zu?",
+      "stem": "In zwei Darstellungen desselben fiktiven Blutbilds steht die Leukozytenkonzentration einmal als 6,4 × 10⁹/L und einmal als 6400/µL. Beurteile, ob diese Angaben zusammenpassen und welche Grössen sie beschreiben.",
       "options": [
         {
-          "text": "Die verdünnte Probe enthält geschätzt 500 CFU/ml.",
+          "text": "Beide Schreibweisen beschreiben dieselbe Leukozytenkonzentration.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Der Wert bezeichnet zwingend die Gesamtzahl aller lebenden und toten Zellen.",
+          "text": "Bei gleichmässiger Verteilung entsprechen 0,5 µL rechnerisch 12’800 Leukozyten.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Ausgangsprobe enthält geschätzt 5 × 10⁵ CFU/ml.",
+          "text": "Für eine Schätzung der gesamten zirkulierenden Leukozytenzahl wäre eine Angabe zum Blutvolumen nötig.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Ausgangsprobe enthält nur 50 CFU/ml.",
+          "text": "Der Wert 6400/µL beschreibt den prozentualen Anteil der Leukozyten an allen Blutzellen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: 50 Kolonien geteilt durch 0,1 ml ergeben 500. B: CFU erfasst kultivierbare kolonieformende Einheiten. C: Der Verdünnungsfaktor 1000 wird zurückgerechnet. D: Dies ignoriert Volumen und Verdünnung. Quelle: Originalunterlagen, PDF-S. 6,9.",
+      "explanation": "Eine Zellkonzentration ist eine Anzahl bezogen auf ein Volumen. Die Zahl pro Liter ist bei gleicher Konzentration eine Million Mal so gross wie die Zahl pro Mikroliter. Ein Liter entspricht 10⁶ µL. Daher sind 6,4 × 10⁹/L und 6400/µL gleichwertig. Eine Gesamtzahl im Kreislauf setzt zusätzlich das Blutvolumen voraus. 6,4 × 10⁹ geteilt durch 10⁶ ergibt 6,4 × 10³ und damit 6400 pro Mikroliter. Die Zahl wächst proportional zum Volumen. Ein halber Mikroliter entspricht daher 0,5 × 6400 = 3200 Leukozyten. Die Konzentration beschreibt einen Bezug auf eine Volumeneinheit. Für die Gesamtzahl müssen Konzentration und gesamtes Blutvolumen aufeinander bezogen werden. Im Nenner steht ein Volumen. Für einen Anteil an allen Blutzellen fehlte die zugehörige Gesamtzahl der Zellen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Zelltiter"
+        "Zellzahl und Bezugsvolumen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zelltiter"
+        "Zellzahl und Bezugsvolumen"
       ],
-      "questionGoal": "Zelltiter",
+      "questionGoal": "Zwei Angaben einer Zellkonzentration mit verschiedenen Volumeneinheiten vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Zelltiter",
-        "correctReasoning": "50 Kolonien geteilt durch 0,1 ml ergeben 500. Der Verdünnungsfaktor 1000 wird zurückgerechnet.",
+        "coreIdea": "Eine Zellkonzentration ist eine Anzahl bezogen auf ein Volumen. Die Zahl pro Liter ist bei gleicher Konzentration eine Million Mal so gross wie die Zahl pro Mikroliter.",
+        "correctReasoning": "Ein Liter entspricht 10⁶ µL. Daher sind 6,4 × 10⁹/L und 6400/µL gleichwertig. Eine Gesamtzahl im Kreislauf setzt zusätzlich das Blutvolumen voraus.",
         "wrongAnswerExplanations": {
-          "A": "50 Kolonien geteilt durch 0,1 ml ergeben 500.",
-          "B": "CFU erfasst kultivierbare kolonieformende Einheiten.",
-          "C": "Der Verdünnungsfaktor 1000 wird zurückgerechnet.",
-          "D": "Dies ignoriert Volumen und Verdünnung."
-        }
+          "A": "6,4 × 10⁹ geteilt durch 10⁶ ergibt 6,4 × 10³ und damit 6400 pro Mikroliter.",
+          "B": "Die Zahl wächst proportional zum Volumen. Ein halber Mikroliter entspricht daher 0,5 × 6400 = 3200 Leukozyten.",
+          "C": "Die Konzentration beschreibt einen Bezug auf eine Volumeneinheit. Für die Gesamtzahl müssen Konzentration und gesamtes Blutvolumen aufeinander bezogen werden.",
+          "D": "Im Nenner steht ein Volumen. Für einen Anteil an allen Blutzellen fehlte die zugehörige Gesamtzahl der Zellen."
+        },
+        "references": [
+          {
+            "title": "MedlinePlus · CBC blood test · Blutbild und Bezugsgrössen",
+            "url": "https://medlineplus.gov/ency/article/003642.htm"
+          },
+          {
+            "title": "NIST · SI Measurement System · Vorsätze für Einheiten",
+            "url": "https://www.nist.gov/document/sp304a-2017-simeasurementsystemchart-web-bwpdf#page=1"
+          },
+          {
+            "title": "NIST · Metric (SI) Prefixes · Milli und Mikro",
+            "url": "https://www.nist.gov/pml/owm/metric-si-prefixes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q19",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1195,116 +1449,148 @@
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Interpretationsgrenzen» treffen zu?",
+      "stem": "Ein Bericht ordnet DNA-Abschnitte nach ihrer Länge in Basenpaaren. Weder die genaue Basenfolge noch die Anzahl der Moleküle je Klasse wird mitgeteilt. Beurteile, welche Schlüsse aus der Darstellung möglich sind.",
       "options": [
         {
-          "text": "Jede zusätzliche Bande beweist zwangsläufig eine Kontamination.",
+          "text": "Bei zwei Abschnitten derselben Längenklasse stimmt der Anteil der G–C-Paare überein.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine einzelne Bande nach Verdau kann mehrere gleich lange Fragmente enthalten.",
+          "text": "Zwei DNA-Abschnitte von je 300 Basenpaaren gehören auch bei verschiedenen Basenfolgen zur selben Längenklasse.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Eine passende Kontrollprobe erleichtert die Interpretation eines unerwarteten Musters.",
+          "text": "Ein Abschnitt mit 450 Basenpaaren ist um 50 % länger als einer mit 300 Basenpaaren.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein Grössenmuster ersetzt stets eine vollständige Basensequenzanalyse.",
+          "text": "Bei drei dokumentierten Längenklassen enthält der Bericht Angaben zu genau drei einzelnen DNA-Molekülen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Partieller Verdau oder Topologie können ebenfalls beitragen. B: Komigration verringert die sichtbare Bandenzahl. C: Sie kann Fehlerquellen eingrenzen. D: Verschiedene Sequenzen können dasselbe Längenmuster ergeben. Quelle: Originalunterlagen, PDF-S. 4–5,9.",
+      "explanation": "Eine Längenklasse erfasst eine gemeinsame Zahl von Basenpaaren. Die Zahl der Moleküle, ihre Basenzusammensetzung und die genaue Reihenfolge der Basen bleiben offen. Mehrere Abschnitte können dieselbe Länge haben. Selbst der Anteil an G–C-Paaren kann bei gleicher Länge verschieden sein. Für die genaue Sequenz müsste zusätzlich die Reihenfolge der Basen bekannt sein. Bei je 300 Basenpaaren kann ein Abschnitt beispielsweise 120 und ein anderer 150 G–C-Paare enthalten. Beide sind gleich lang, die Anteile betragen aber 40 % und 50 %. Die Zuordnung richtet sich nach der Länge. Unterschiedliche Buchstabenfolgen können aus gleich vielen Positionen bestehen. Der Unterschied beträgt 150 Basenpaare. Bezogen auf die Vergleichslänge von 300 Basenpaaren sind das 150/300 = 0,5. Innerhalb einer Klasse können mehrere Moleküle derselben Länge liegen. Die Zahl der Klassen ist kein Zähler der einzelnen Moleküle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Interpretationsgrenzen"
+        "Längenübereinstimmung und Identität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Interpretationsgrenzen"
+        "Längenübereinstimmung und Identität"
       ],
-      "questionGoal": "Interpretationsgrenzen",
+      "questionGoal": "Die Aussage einer Grössenklasse von einer Identifikation über die Basenfolge abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Interpretationsgrenzen",
-        "correctReasoning": "Komigration verringert die sichtbare Bandenzahl. Sie kann Fehlerquellen eingrenzen.",
+        "coreIdea": "Eine Längenklasse erfasst eine gemeinsame Zahl von Basenpaaren. Die Zahl der Moleküle, ihre Basenzusammensetzung und die genaue Reihenfolge der Basen bleiben offen.",
+        "correctReasoning": "Mehrere Abschnitte können dieselbe Länge haben. Selbst der Anteil an G–C-Paaren kann bei gleicher Länge verschieden sein. Für die genaue Sequenz müsste zusätzlich die Reihenfolge der Basen bekannt sein.",
         "wrongAnswerExplanations": {
-          "A": "Partieller Verdau oder Topologie können ebenfalls beitragen.",
-          "B": "Komigration verringert die sichtbare Bandenzahl.",
-          "C": "Sie kann Fehlerquellen eingrenzen.",
-          "D": "Verschiedene Sequenzen können dasselbe Längenmuster ergeben."
-        }
+          "A": "Bei je 300 Basenpaaren kann ein Abschnitt beispielsweise 120 und ein anderer 150 G–C-Paare enthalten. Beide sind gleich lang, die Anteile betragen aber 40 % und 50 %.",
+          "B": "Die Zuordnung richtet sich nach der Länge. Unterschiedliche Buchstabenfolgen können aus gleich vielen Positionen bestehen.",
+          "C": "Der Unterschied beträgt 150 Basenpaare. Bezogen auf die Vergleichslänge von 300 Basenpaaren sind das 150/300 = 0,5.",
+          "D": "Innerhalb einer Klasse können mehrere Moleküle derselben Länge liegen. Die Zahl der Klassen ist kein Zähler der einzelnen Moleküle."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · The Structure and Function of DNA",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26821/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Sequencing",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Sequencing"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Electrophoresis · Grösse und Ladung",
+            "url": "https://www.genome.gov/genetics-glossary/Electrophoresis?id=56"
+          },
+          {
+            "title": "IUPAC · Gold Book · Detection limit",
+            "url": "https://goldbook.iupac.org/terms/view/D01629"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_fpmol_q20",
       "type": "KPRIM",
-      "difficulty": 4,
-      "difficultyLevel": "hard",
-      "learningObjectiveId": "lo3",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo3",
-        "lo4"
+        "lo4",
+        "lo3"
       ],
       "blockId": "block4",
       "lectureId": "FPMOL",
-      "stem": "Welche Aussagen zum Thema «Zählannahmen» treffen zu?",
+      "stem": "In einem fiktiven Stammbaum sind 100 Zellen aus vier Abstammungslinien erfasst. Alle 40 Zellen der ersten Linie tragen ein Merkmal. Die übrigen 60 Zellen gehören zu drei Linien ohne dieses Merkmal. Über die Häufigkeit der Linien ausserhalb des Archivs ist nichts bekannt. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Bei Vergleich zweier Versuche müssen DNA-Menge, Plattieranteil und Bedingungen berücksichtigt werden.",
+          "text": "Werden fünf weitere Zellen jeder Linie mit dem jeweiligen Linienmerkmal erfasst, sinkt der Anteil positiver Zellen auf 37,5 %.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Hochrechnung setzt eine repräsentative Verteilung im ausplattierten Aliquot voraus.",
+          "text": "Bei gleicher Gewichtung der vier Abstammungslinien beträgt der Anteil der Linien mit Merkmal 25 %.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Nach starker Zellvermehrung entspricht jede Kolonie zwingend einem ursprünglich unabhängigen Aufnahmeereignis.",
+          "text": "Die 40 positiven Zellen belegen 40 unabhängig voneinander aufgetretene Erwerbsereignisse.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine CFU kann grundsätzlich niemals aus einem Zellaggregat entstehen.",
+          "text": "Die Verteilung im Archiv legt den Anteil der Merkmalsträger in der gesamten Ursprungspopulation auf 40 % fest.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sonst sind rohe Koloniezahlen nicht direkt vergleichbar. B: Ungleichmässige Verteilung kann die Schätzung verzerren. C: Nachkommen eines Transformanten können mehrere Kolonien ergeben. D: Auch Aggregate können eine Kolonie bilden. Quelle: Originalunterlagen, PDF-S. 6,9–10.",
+      "explanation": "Eine Zelle, eine Abstammungslinie und das erstmalige Auftreten eines Merkmals sind verschiedene Zähleinheiten. Auch die Übertragung auf eine grössere Population hängt von der Zusammensetzung der erfassten Gruppe ab. Anfangs sind 40 % der Zellen und 25 % der Linien positiv. Bei einem Zuwachs um fünf Zellen je Linie tragen 45 von 120 Zellen das Merkmal. Verwandte Zellen können ein Merkmal vom selben Vorfahren geerbt haben. Für eine Aussage über die Gesamtpopulation fehlen Angaben zur Repräsentativität. Die positive Linie gewinnt fünf Zellen, alle vier Linien zusammen gewinnen 20. Damit ergibt sich 45/120 = 37,5 %. Der Anteil der positiven Linie an der Zellzahl sinkt trotz ihrer zusätzlichen Zellen. Das Merkmal ist in einer der vier Linien dokumentiert. Bei dieser Betrachtung ist die unterschiedliche Zahl an Zellen pro Linie unerheblich. Zellen derselben Linie können das Merkmal von einem gemeinsamen Vorfahren geerbt haben. Die Zahl positiver Nachkommen verrät nicht, wie oft das Merkmal ursprünglich entstand. Die Linie mit dem Merkmal könnte im Archiv stärker oder schwächer vertreten sein als in der Ursprungspopulation. Ohne Angaben zur Auswahl ist eine solche Festlegung nicht begründet.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "FPMOL",
-        "Zählannahmen"
+        "Beobachtungseinheit und Abstammung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zählannahmen"
+        "Beobachtungseinheit und Abstammung"
       ],
-      "questionGoal": "Zählannahmen",
+      "questionGoal": "Zwischen Zellzahl, Zahl unabhängiger Linien und repräsentativem Anteil unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Zählannahmen",
-        "correctReasoning": "Sonst sind rohe Koloniezahlen nicht direkt vergleichbar. Ungleichmässige Verteilung kann die Schätzung verzerren.",
+        "coreIdea": "Eine Zelle, eine Abstammungslinie und das erstmalige Auftreten eines Merkmals sind verschiedene Zähleinheiten. Auch die Übertragung auf eine grössere Population hängt von der Zusammensetzung der erfassten Gruppe ab.",
+        "correctReasoning": "Anfangs sind 40 % der Zellen und 25 % der Linien positiv. Bei einem Zuwachs um fünf Zellen je Linie tragen 45 von 120 Zellen das Merkmal. Verwandte Zellen können ein Merkmal vom selben Vorfahren geerbt haben. Für eine Aussage über die Gesamtpopulation fehlen Angaben zur Repräsentativität.",
         "wrongAnswerExplanations": {
-          "A": "Sonst sind rohe Koloniezahlen nicht direkt vergleichbar.",
-          "B": "Ungleichmässige Verteilung kann die Schätzung verzerren.",
-          "C": "Nachkommen eines Transformanten können mehrere Kolonien ergeben.",
-          "D": "Auch Aggregate können eine Kolonie bilden."
-        }
+          "A": "Die positive Linie gewinnt fünf Zellen, alle vier Linien zusammen gewinnen 20. Damit ergibt sich 45/120 = 37,5 %. Der Anteil der positiven Linie an der Zellzahl sinkt trotz ihrer zusätzlichen Zellen.",
+          "B": "Das Merkmal ist in einer der vier Linien dokumentiert. Bei dieser Betrachtung ist die unterschiedliche Zahl an Zellen pro Linie unerheblich.",
+          "C": "Zellen derselben Linie können das Merkmal von einem gemeinsamen Vorfahren geerbt haben. Die Zahl positiver Nachkommen verrät nicht, wie oft das Merkmal ursprünglich entstand.",
+          "D": "Die Linie mit dem Merkmal könnte im Archiv stärker oder schwächer vertreten sein als in der Ursprungspopulation. Ohne Angaben zur Auswahl ist eine solche Festlegung nicht begründet."
+        },
+        "references": [
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Analyzing and Interpreting Data · Bedeutung der Gruppenauswahl",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · An Overview of M Phase",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26931/"
+          }
+        ]
       }
     }
   ]

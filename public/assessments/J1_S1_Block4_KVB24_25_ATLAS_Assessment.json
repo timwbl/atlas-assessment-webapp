@@ -5,11 +5,11 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB24&25_Rekombinante DNA _2025_Albrecht. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Klassische Verfahren nach Quelle. cDNA-Bank als gewebespezifische mRNA-Auswahl formuliert, nicht gesamtes Transkriptom inklusive nicht-polyadenylierter RNA. Blau-weiss nur Insert-Kandidaten, kein Identitätsbeweis. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB24/25 · Rekombinante DNA. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
-      "text": "Restriktionsverdau, Ligation, Vektoren und Klonselektion erklären."
+      "text": "Restriktion, Ligation und die Funktion von Plasmiden unterscheiden sowie die Aussagekraft von Markern einordnen."
     },
     {
       "id": "lo2",
@@ -17,7 +17,7 @@
     },
     {
       "id": "lo3",
-      "text": "PCR, RT-PCR und Sanger-Sequenzierung mechanistisch erklären."
+      "text": "Die Informationsgehalte von PCR, RT-PCR und Sanger-Sequenzierung aus ihren Grundprinzipien erklären."
     },
     {
       "id": "lo4",
@@ -36,59 +36,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Was kennzeichnet ein klassisches Typ-II-Restriktionsenzym bei der DNA-Klonierung?",
+      "stem": "Bei einer linearen Doppelstrang-DNA liegen die Bruchstellen in wiederkehrenden Sequenzmotiven im Inneren des Moleküls. Welche Eigenschaft einer klassischen Typ-II-Restriktionsendonuklease erklärt dieses Muster?",
       "options": [
         {
-          "text": "Es entfernt Nucleotide nur vom freien DNA-Ende.",
+          "text": "Sie trägt vom freien Ende eines DNA-Strangs nacheinander Nukleotide ab.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Es verknüpft komplementäre DNA-Enden kovalent.",
+          "text": "Sie schliesst die Lücke im Rückgrat zwischen benachbarten Nukleotiden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es verlängert einen Primer anhand der Matrize.",
+          "text": "Sie ergänzt eine vorhandene Kette um komplementäre DNA-Bausteine.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es schneidet DNA an einer spezifischen Erkennungssequenz oder in deren Nähe.",
+          "text": "Sie spaltet das DNA-Rückgrat an oder nahe einer bestimmten Erkennungssequenz.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Es öffnet ausschliesslich Basenpaare ohne Rückgratschnitt.",
+          "text": "Sie trennt gegenüberliegende Basen unter Erhalt der kovalenten DNA-Stränge.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre eine Exonucleasefunktion. B: Dies übernimmt die Ligase. C: Dies ist eine Polymerasefunktion. D: Die Sequenzspezifität erlaubt reproduzierbare Restriktionsfragmente. E: Dies beschreibt eine Helicase. Quelle: Originalunterlagen, PDF-S. 4.",
+      "explanation": "Eine sequenzspezifische Endonuklease erkennt ein DNA-Motiv und spaltet das Zucker-Phosphat-Rückgrat an oder nahe diesem Motiv. Der wiederholte Bezug zum gleichen Motiv erklärt die Lage der Bruchstellen. Das Enzym wirkt innerhalb des DNA-Moleküls und kann dadurch Fragmente erzeugen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Restriktionsenzyme"
+        "Sequenzspezifische Endonuklease"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Restriktionsenzyme"
+        "Sequenzspezifische Endonuklease"
       ],
-      "questionGoal": "Restriktionsenzyme",
+      "questionGoal": "Die Spaltung innerhalb eines DNA-Strangs vom Abbau an einem freien Ende unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Restriktionsenzyme",
-        "correctReasoning": "Die Sequenzspezifität erlaubt reproduzierbare Restriktionsfragmente.",
+        "coreIdea": "Eine sequenzspezifische Endonuklease erkennt ein DNA-Motiv und spaltet das Zucker-Phosphat-Rückgrat an oder nahe diesem Motiv.",
+        "correctReasoning": "Der wiederholte Bezug zum gleichen Motiv erklärt die Lage der Bruchstellen. Das Enzym wirkt innerhalb des DNA-Moleküls und kann dadurch Fragmente erzeugen.",
         "wrongAnswerExplanations": {
-          "A": "Dies wäre eine Exonucleasefunktion.",
-          "B": "Dies übernimmt die Ligase.",
-          "C": "Dies ist eine Polymerasefunktion.",
-          "E": "Dies beschreibt eine Helicase."
-        }
+          "A": "Dieser Abbau von einem Ende her ist für Exonukleasen typisch. Die inneren, an ein Motiv gebundenen Bruchstellen sprechen für eine Endonuklease.",
+          "B": "Ein solcher Verschluss ist Aufgabe einer Ligase. Er beseitigt eine Unterbrechung des Rückgrats.",
+          "C": "Diese Leistung einer Polymerase verlängert die Kette. Daraus entstehen keine inneren Bruchstellen im bestehenden Strang.",
+          "E": "Die Trennung der Doppelhelix hebt die Basenpaarung auf. Jeder einzelne Strang bliebe bei diesem Vorgang durchgehend verbunden."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Restriction Enzyme",
+            "url": "https://www.genome.gov/genetics-glossary/Restriction-Enzyme"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -102,59 +112,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Komplementäre klebrige DNA-Enden paaren sich. Was fehlt für ein kovalent geschlossenes Rückgrat?",
+      "stem": "In einem DNA-Doppelstrang sind alle Basen korrekt gepaart. In einem Strang ist das Zucker-Phosphat-Rückgrat zwischen zwei direkt benachbarten Nukleotiden unterbrochen. Welche Änderung beschreibt die Wirkung einer DNA-Ligase?",
       "options": [
         {
-          "text": "DNA-Ligase muss Phosphodiesterbindungen zwischen den Enden herstellen.",
+          "text": "Die beiden benachbarten Nukleotide werden über eine Phosphodiesterbindung verknüpft.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Helicase muss die gepaarten Enden trennen.",
+          "text": "Die beiden einander gegenüberliegenden Basen werden durch eine Peptidbindung verbunden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Primase muss die vorhandenen DNA-Enden durch RNA ersetzen.",
+          "text": "Die gegenüberliegenden Basen bilden zusätzliche Wasserstoffbrücken über den Bruch hinweg.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine Polymerase muss die bereits passenden Basen austauschen.",
+          "text": "Die beiden DNA-Abschnitte erhalten ein zusätzliches komplementäres Nukleotid in der Lücke.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das Restriktionsenzym muss die geschlossene Stelle erneut schneiden.",
+          "text": "Die Base eines Nukleotids wird erneut an ihren Zucker gebunden.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Basenpaarung allein verschliesst das Zucker-Phosphat-Rückgrat nicht. B: Sie löst Paarung statt das Rückgrat zu schliessen. C: Ein neuer Primer ist für die Endligation nicht nötig. D: Das fehlende Rückgratschliessen übernimmt Ligase. E: Erneutes Schneiden macht die Verbindung wieder auf. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Wasserstoffbrücken verbinden die Basen gegenüberliegender Stränge. Phosphodiesterbindungen halten benachbarte Nukleotide innerhalb eines Strangs zusammen. Es fehlt kein Baustein, sondern die kovalente Verbindung im Rückgrat. Die Ligase schliesst diese Unterbrechung zwischen den benachbarten Nukleotiden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Ligation"
+        "Kovalente Verbindung und Basenpaarung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ligation"
+        "Kovalente Verbindung und Basenpaarung"
       ],
-      "questionGoal": "Ligation",
+      "questionGoal": "In einem DNA-Doppelstrang zwei verschiedene Arten des Zusammenhalts erkennen",
       "structuredExplanation": {
-        "coreIdea": "Ligation",
-        "correctReasoning": "Basenpaarung allein verschliesst das Zucker-Phosphat-Rückgrat nicht.",
+        "coreIdea": "Wasserstoffbrücken verbinden die Basen gegenüberliegender Stränge. Phosphodiesterbindungen halten benachbarte Nukleotide innerhalb eines Strangs zusammen.",
+        "correctReasoning": "Es fehlt kein Baustein, sondern die kovalente Verbindung im Rückgrat. Die Ligase schliesst diese Unterbrechung zwischen den benachbarten Nukleotiden.",
         "wrongAnswerExplanations": {
-          "B": "Sie löst Paarung statt das Rückgrat zu schliessen.",
-          "C": "Ein neuer Primer ist für die Endligation nicht nötig.",
-          "D": "Das fehlende Rückgratschliessen übernimmt Ligase.",
-          "E": "Erneutes Schneiden macht die Verbindung wieder auf."
-        }
+          "B": "Peptidbindungen verknüpfen Aminosäuren. Die korrekte Basenpaarung im Beispiel liegt bereits vor.",
+          "C": "Solche Kontakte betreffen die Paarung zwischen den Strängen. Sie stellen die durchgehende kovalente Verbindung im Einzelstrang nicht her.",
+          "D": "Alle Positionen sind besetzt. Bei einer echten Lücke mit fehlendem Baustein wäre zusätzlich eine Syntheseleistung nötig.",
+          "E": "Die Bindung zwischen Base und Zucker ist laut Angabe intakt. Die Unterbrechung liegt zwischen zwei Nukleotiden."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Hybridization",
+            "url": "https://www.genome.gov/genetics-glossary/hybridization"
+          }
+        ]
       }
     },
     {
@@ -168,191 +188,221 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Ein Plasmid gelangt in Bakterien und vermittelt Resistenz, geht aber bei weiterer Teilung verloren. Welche fehlende Vektorkomponente erklärt dies am direktesten?",
+      "stem": "Eine Übersicht unterscheidet die chromosomale DNA eines Bakteriums und ein ringförmiges Plasmid. Auf dem Plasmid sind ein Replikationsursprung und ein Markergen eingezeichnet. Was bedeutet diese Unterscheidung?",
       "options": [
         {
-          "text": "Ein eukaryotischer Promotor für das gewünschte Transgen.",
+          "text": "Der Replikationsursprung bezeichnet den Anfang der ersten Proteinsequenz des Plasmids.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein zusätzlicher lacZ-Farbmarker.",
+          "text": "Das Markergen bezeichnet die Stelle, an der jede Verdopplung des Plasmids beginnt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein im Wirt funktioneller Replikationsursprung.",
+          "text": "Der Replikationsursprung gehört zur Vervielfältigung der vom Chromosom getrennten Plasmid-DNA.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein Polyadenylierungssignal für eukaryotische mRNA.",
+          "text": "Die Ringform zeigt, dass das Plasmid im Chromosom als unterbrochener Abschnitt vorliegt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein zweiter Selektionsfarbstoff ohne Replikationsfunktion.",
+          "text": "Der Replikationsursprung gibt an, welches Merkmal das fertige Markerprotein aufweist.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Er ersetzt keinen im Bakterium funktionellen Origin. B: Screening allein gewährleistet keine Replikation. C: Ohne Replikation wird das Plasmid nicht zuverlässig vervielfältigt. D: Dies repliziert keine bakterielle Plasmid-DNA. E: Er behebt die fehlende Vervielfältigung nicht. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "Ein Plasmid ist ein vom Chromosom getrenntes DNA-Molekül. Eine Markereigenschaft und die Vervielfältigung des Moleküls sind verschiedene Funktionen. Ein Plasmid kann als eigene DNA-Einheit kopiert werden. Die Kennzeichnung des Ursprungs bezieht sich auf diesen Vorgang. Das Markergen hat eine davon getrennte Bedeutung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Vektorfunktionen"
+        "Plasmid und Chromosom"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Vektorfunktionen"
+        "Plasmid und Chromosom"
       ],
-      "questionGoal": "Vektorfunktionen",
+      "questionGoal": "Die eigenständige Vervielfältigung eines Plasmids vom Nachweis eines darauf liegenden Merkmals unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Vektorfunktionen",
-        "correctReasoning": "Ohne Replikation wird das Plasmid nicht zuverlässig vervielfältigt.",
+        "coreIdea": "Ein Plasmid ist ein vom Chromosom getrenntes DNA-Molekül. Eine Markereigenschaft und die Vervielfältigung des Moleküls sind verschiedene Funktionen.",
+        "correctReasoning": "Ein Plasmid kann als eigene DNA-Einheit kopiert werden. Die Kennzeichnung des Ursprungs bezieht sich auf diesen Vorgang. Das Markergen hat eine davon getrennte Bedeutung.",
         "wrongAnswerExplanations": {
-          "A": "Er ersetzt keinen im Bakterium funktionellen Origin.",
-          "B": "Screening allein gewährleistet keine Replikation.",
-          "D": "Dies repliziert keine bakterielle Plasmid-DNA.",
-          "E": "Er behebt die fehlende Vervielfältigung nicht."
-        }
+          "A": "Eine Proteinsequenz beginnt an einer Stelle der Translation. Der Replikationsursprung betrifft das Kopieren der DNA.",
+          "B": "Ein Marker steht für ein unterscheidbares Merkmal. Seine Bezeichnung enthält keine Aussage über den Beginn der DNA-Synthese.",
+          "D": "Die Übersicht zeigt zwei getrennte DNA-Moleküle. Eine ringförmige Darstellung belegt keine Eingliederung ins Chromosom.",
+          "E": "Die Information für ein Protein liegt in seinem codierenden Bereich. Der Beginn der DNA-Replikation legt die Eigenschaften des Proteins nicht fest."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Marker",
+            "url": "https://www.genome.gov/genetics-glossary/Marker?id=455"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Im beschriebenen lacZ-Screening wachsen auf Ampicillin und X-Gal weisse Kolonien. Was ist die beste erste Interpretation?",
+      "stem": "In einer archivierten Abbildung zum Blau-Weiss-Screening steht ein blaues Signal für die Aktivität eines Reporterproteins. Zwei Einträge zeigen beide kein blaues Signal. Welche Aussage über diese Einträge ist am besten begründet?",
       "options": [
         {
-          "text": "Sie enthalten sicher das richtige Insert in korrekter Orientierung.",
+          "text": "Die beiden Einträge weisen im Bereich des Reporters dieselbe Basenfolge auf.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie besitzen sicher keinen resistenztragenden Vektor.",
+          "text": "Die DNA des Reporters fehlt in beiden Einträgen als ganzer Abschnitt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ihr lacZ ist intakt und spaltet X-Gal besonders stark.",
+          "text": "Das Reporterprotein ist in beiden Einträgen in gleicher Menge vorhanden.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie beweisen allein bereits ein vollständig sequenzrichtiges Expressionsprodukt.",
+          "text": "Die beiden zugehörigen DNA-Moleküle stimmen in ihrer gesamten Länge überein.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie sind Kandidaten mit einem Insert, das lacZ unterbricht.",
+          "text": "Ob und wie sich die DNA der beiden Einträge unterscheidet, bleibt offen.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Farbe zeigt diese Details nicht. B: Unter wirksamer Selektion spricht Wachstum dagegen. C: Das würde blaue Färbung erwarten lassen. D: Das Screening ersetzt weder Sequenz- noch Funktionsprüfung. E: Resistenz selektiert Plasmidträger; Weiss weist auf unterbrochene Farbreaktion hin. Quelle: Originalunterlagen, PDF-S. 8–10.",
+      "explanation": "Ein Reporter liefert einen indirekten Hinweis auf eine bestimmte Funktion. Verschiedene DNA-Veränderungen können zum gleichen beobachteten Merkmal führen. Die Legende verbindet die Farbe mit einer Reporterfunktion. Ein ausbleibendes Signal grenzt die Funktion ein, liefert aber weder die Basenfolge noch die Ursache des Befunds.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Blau-Weiss-Screening"
+        "Aussagekraft eines Farbreporters"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Blau-Weiss-Screening"
+        "Aussagekraft eines Farbreporters"
       ],
-      "questionGoal": "Blau-Weiss-Screening",
+      "questionGoal": "Von einem indirekten Farbsignal auf die maximal begründbare Aussage zur DNA schliessen",
       "structuredExplanation": {
-        "coreIdea": "Blau-Weiss-Screening",
-        "correctReasoning": "Resistenz selektiert Plasmidträger; Weiss weist auf unterbrochene Farbreaktion hin.",
+        "coreIdea": "Ein Reporter liefert einen indirekten Hinweis auf eine bestimmte Funktion. Verschiedene DNA-Veränderungen können zum gleichen beobachteten Merkmal führen.",
+        "correctReasoning": "Die Legende verbindet die Farbe mit einer Reporterfunktion. Ein ausbleibendes Signal grenzt die Funktion ein, liefert aber weder die Basenfolge noch die Ursache des Befunds.",
         "wrongAnswerExplanations": {
-          "A": "Farbe zeigt diese Details nicht.",
-          "B": "Unter wirksamer Selektion spricht Wachstum dagegen.",
-          "C": "Das würde blaue Färbung erwarten lassen.",
-          "D": "Das Screening ersetzt weder Sequenz- noch Funktionsprüfung."
-        }
+          "A": "Verschiedene Ursachen können zum Ausbleiben der Aktivität führen. Eine übereinstimmende Farbe ist kein Sequenzvergleich.",
+          "B": "Eine fehlende Funktion kann auch bei erhaltener DNA auftreten. Der Befund bestimmt die Ausdehnung einer möglichen Veränderung nicht.",
+          "C": "Das Signal steht für Aktivität. Aus einem fehlenden Signal lässt sich die Menge eines möglicherweise inaktiven Proteins nicht bestimmen.",
+          "D": "Die Beobachtung liefert keine Längenangabe. Auch verschieden lange Moleküle können denselben Signalbefund ergeben."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Genes, Reporter",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh?Cmd=DetailsSearch&Db=mesh&Term=%22Genes%2C+Reporter%22%5BMeSH+Terms%5D"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Sequencing",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Sequencing"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Eine humane Proteinsequenz soll ohne Introns in Bakterien exprimiert werden. Welches Ausgangsmaterial eignet sich besonders?",
+      "stem": "Bei einem menschlichen Gen liegen zwei Exons im Genom weit auseinander. In einem DNA-Archiv grenzen dieselben Exons so aneinander wie in der reifen mRNA. Welche Herkunft des Archiveintrags erklärt diese Anordnung am besten?",
       "options": [
         {
-          "text": "Das Poly-A-Ende allein.",
+          "text": "Der Abschnitt enthält die nicht transkribierte Promotorregion des Gens.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Gemisch nur aus ribosomalen RNAs.",
+          "text": "Der Abschnitt entspricht einer Kopie der noch ungespleissten Prä-mRNA.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ausschliesslich die Promotor-DNA ohne kodierende Region.",
+          "text": "Die Abfolge im Archiv geht auf eine Deletion des Introns im Genom der Zellen zurück.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "cDNA aus der reifen mRNA eines exprimierenden Gewebes.",
+          "text": "Der Abschnitt ist eine cDNA-Kopie der gespleissten mRNA dieses Gens.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Ein zufälliges genomisches Fragment mit allen Introns.",
+          "text": "Der Abschnitt ist eine unveränderte Kopie der gesamten genomischen Region zwischen den Exons.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Es enthält nicht die kodierende Sequenz. B: Diese kodieren nicht das gesuchte Protein. C: Ein Promotor enthält nicht die vollständige Proteinsequenz. D: Reife mRNA liefert nach reverser Transkription eine intronfreie kodierende Vorlage. E: Bakterien spleissen humane prä-mRNA-Introns gewöhnlich nicht korrekt. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Eine cDNA kann die bereits gespleisste Form eines Transkripts abbilden. Entfernte Introns sind dann in der Kopie nicht vertreten. Beim Spleissen werden die beiden Exons verbunden. Eine DNA-Kopie der reifen RNA enthält deshalb die gemeinsame Grenze der Exons.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Genbanken"
+        "Genom und cDNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Genbanken"
+        "Genom und cDNA"
       ],
-      "questionGoal": "Genbanken",
+      "questionGoal": "Eine dokumentierte Exonverbindung in einer DNA-Sammlung ihrer biologischen Vorlage zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Genbanken",
-        "correctReasoning": "Reife mRNA liefert nach reverser Transkription eine intronfreie kodierende Vorlage.",
+        "coreIdea": "Eine cDNA kann die bereits gespleisste Form eines Transkripts abbilden. Entfernte Introns sind dann in der Kopie nicht vertreten.",
+        "correctReasoning": "Beim Spleissen werden die beiden Exons verbunden. Eine DNA-Kopie der reifen RNA enthält deshalb die gemeinsame Grenze der Exons.",
         "wrongAnswerExplanations": {
-          "A": "Es enthält nicht die kodierende Sequenz.",
-          "B": "Diese kodieren nicht das gesuchte Protein.",
-          "C": "Ein Promotor enthält nicht die vollständige Proteinsequenz.",
-          "E": "Bakterien spleissen humane prä-mRNA-Introns gewöhnlich nicht korrekt."
-        }
+          "A": "Der Promotor steuert die Transkription. Er enthält nicht die beobachtete Verbindungsstelle der beiden Exons.",
+          "B": "In der ungespleissten Vorläuferform liegt noch das Intron zwischen den beiden Exons.",
+          "C": "Laut Angabe ist das Intron im Genom vorhanden. Die abweichende Anordnung im Archiv kann aus der Reifung der RNA hervorgehen.",
+          "E": "Eine solche Kopie müsste auch den dazwischenliegenden Abschnitt enthalten. Die direkte Verbindung passt nicht zur genomischen Anordnung."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Gene Library",
+            "url": "https://ncbi.nlm.nih.gov/mesh/68015723"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
@@ -366,125 +416,149 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Kombination erzeugt aus polyadenylierter mRNA zunächst einen komplementären DNA-Strang?",
+      "stem": "Ein Archiv beschreibt eine Kopie, deren Vorlage eine menschliche mRNA war. Die Kopie besteht aus Desoxyribonukleotiden. Welcher Informationsfluss erklärt beide Angaben?",
       "options": [
         {
-          "text": "Oligo-dT, DNA-Ligase und dNTPs.",
+          "text": "RNA wird anhand einer DNA-Vorlage gebildet.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Oligo-dT, RNA-Polymerase und NTPs.",
+          "text": "Ein Protein dient als Vorlage für die ursprüngliche mRNA.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Reverse Transkriptase ohne jeden Primer.",
+          "text": "Ein RNA-Strang wird anhand der mRNA ergänzt.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Restriktionsenzym und DNA-Ligase ohne Polymerase.",
+          "text": "Die unprozessierte genomische DNA dient als Vorlage für eine identische DNA-Kopie.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Oligo-dT-Primer, reverse Transkriptase und dNTPs.",
+          "text": "DNA wird anhand einer RNA-Vorlage gebildet.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Ligase synthetisiert keinen komplementären DNA-Strang. B: Dies stellt keine reverse Transkription bereit. C: Auch diese DNA-Synthese benötigt einen Startprimer. D: Schneiden und Verbinden kopieren die RNA nicht. E: Der Primer paart mit Poly-A; die Polymerase synthetisiert DNA. Quelle: Originalunterlagen, PDF-S. 13–14.",
+      "explanation": "Bei der reversen Transkription dient RNA als Vorlage für DNA. Die stoffliche Zusammensetzung der Kopie und die Herkunft ihrer Sequenz sind zu unterscheiden. Die reverse Transkriptase bildet DNA komplementär zur RNA. Die mRNA bestimmt die Basenfolge, die Desoxyribonukleotide kennzeichnen das Produkt als DNA.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Reverse Transkription"
+        "Richtung des Informationsflusses"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reverse Transkription"
+        "Richtung des Informationsflusses"
       ],
-      "questionGoal": "Reverse Transkription",
+      "questionGoal": "Bei einer cDNA zwischen dem chemischen Produkt und der Vorlage für dessen Sequenz unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Reverse Transkription",
-        "correctReasoning": "Der Primer paart mit Poly-A; die Polymerase synthetisiert DNA.",
+        "coreIdea": "Bei der reversen Transkription dient RNA als Vorlage für DNA. Die stoffliche Zusammensetzung der Kopie und die Herkunft ihrer Sequenz sind zu unterscheiden.",
+        "correctReasoning": "Die reverse Transkriptase bildet DNA komplementär zur RNA. Die mRNA bestimmt die Basenfolge, die Desoxyribonukleotide kennzeichnen das Produkt als DNA.",
         "wrongAnswerExplanations": {
-          "A": "Ligase synthetisiert keinen komplementären DNA-Strang.",
-          "B": "Dies stellt keine reverse Transkription bereit.",
-          "C": "Auch diese DNA-Synthese benötigt einen Startprimer.",
-          "D": "Schneiden und Verbinden kopieren die RNA nicht."
-        }
+          "A": "Dies ist die Transkription. Ihr Produkt bestünde aus Ribonukleotiden, während der Archiveintrag DNA enthält.",
+          "B": "Aus der Aminosäurefolge ergibt sich wegen synonymer Codons keine eindeutige RNA-Folge. Eine direkte Rückübersetzung ist hier nicht beschrieben.",
+          "C": "Die Art der Vorlage stimmt. Ein komplementärer RNA-Strang enthielte jedoch Ribose und passt deshalb nicht zur angegebenen Zuckerart.",
+          "D": "Eine direkte Kopie des Genabschnitts hätte zwar die angegebene Zuckerart, ihre Vorlage wäre aber ebenfalls DNA."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · cDNA",
+            "url": "https://www.genome.gov/genetics-glossary/copy-DNA-cDNA"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Abfolge beschreibt einen PCR-Zyklus korrekt?",
+      "stem": "Ein vereinfachtes PCR-Schema zeigt dasselbe DNA-Molekül einmal als Doppelstrang und einmal als zwei getrennte, intakte Einzelstränge. Worin besteht die Bedeutung dieser Unterscheidung für das Kopierprinzip?",
       "options": [
         {
-          "text": "Primeranlagerung, Denaturierung, Elongation.",
+          "text": "Bei der Trennung verdoppelt sich die Zahl der in der DNA gebundenen Nukleotide.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Denaturierung, Elongation ohne Primer, Ligation.",
+          "text": "Beim Trennen werden die Phosphodiesterbindungen beider Stränge gespalten und die Basen neu sortiert.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Denaturierung, Primeranlagerung, Elongation.",
+          "text": "Jeder intakte Einzelstrang enthält die Information für die komplementäre Basenfolge.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Denaturierung, Reverse Transkription, Translation.",
+          "text": "Die beiden Einzelstränge müssen in derselben Leserichtung die identische Buchstabenfolge tragen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ligation, Primerabbau, Elongation.",
+          "text": "Die Einzelstränge entsprechen jetzt den beiden mRNAs des dargestellten DNA-Abschnitts.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die erneute Strangtrennung würde die Primerbindung zunächst lösen. B: Die PCR-Polymerase benötigt gebundene Primer. C: Strangtrennung ermöglicht Primerbindung und anschliessende DNA-Synthese. D: Diese Abfolge ist kein DNA-PCR-Zyklus. E: Ligation gehört nicht zum Standardzyklus; Primer werden benötigt. Quelle: Originalunterlagen, PDF-S. 17–18.",
+      "explanation": "Die beiden DNA-Stränge enthalten komplementäre Information. Ihre Trennung legt die Basen frei, während die Abfolge im jeweiligen Einzelstrang erhalten bleibt. Die Basen eines Strangs bestimmen durch die Paarungsregeln die gegenüberliegenden Basen. So kann jeder der beiden Stränge als eigene Vorlage verstanden werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "PCR-Zyklus"
+        "Basenpaarung bei der PCR"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "PCR-Zyklus"
+        "Basenpaarung bei der PCR"
       ],
-      "questionGoal": "PCR-Zyklus",
+      "questionGoal": "Die Bedeutung der reversiblen Strangtrennung für die Zahl verfügbarer Vorlagen erklären",
       "structuredExplanation": {
-        "coreIdea": "PCR-Zyklus",
-        "correctReasoning": "Strangtrennung ermöglicht Primerbindung und anschliessende DNA-Synthese.",
+        "coreIdea": "Die beiden DNA-Stränge enthalten komplementäre Information. Ihre Trennung legt die Basen frei, während die Abfolge im jeweiligen Einzelstrang erhalten bleibt.",
+        "correctReasoning": "Die Basen eines Strangs bestimmen durch die Paarungsregeln die gegenüberliegenden Basen. So kann jeder der beiden Stränge als eigene Vorlage verstanden werden.",
         "wrongAnswerExplanations": {
-          "A": "Die erneute Strangtrennung würde die Primerbindung zunächst lösen.",
-          "B": "Die PCR-Polymerase benötigt gebundene Primer.",
-          "D": "Diese Abfolge ist kein DNA-PCR-Zyklus.",
-          "E": "Ligation gehört nicht zum Standardzyklus; Primer werden benötigt."
-        }
+          "A": "Der Einzelstrangzustand verändert die Verteilung vorhandener Nukleotide auf zugängliche Stränge. Zusätzliche Nukleotide werden erst durch Synthese eingebaut.",
+          "B": "Die kovalenten Rückgrate sind im Schema intakt. Die Änderung betrifft die nichtkovalenten Kontakte zwischen den beiden Strängen.",
+          "D": "Die Stränge sind grundsätzlich antiparallel und komplementär. Daraus folgt für einen beliebigen DNA-Abschnitt keine identische Folge in gleicher Leserichtung.",
+          "E": "Der Zustand der Basenpaarung ändert die Zuckerart nicht. Die beiden getrennten Stränge bestehen weiterhin aus DNA."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Polymerase Chain Reaction",
+            "url": "https://www.genome.gov/genetics-glossary/Polymerase-Chain-Reaction-PCR"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Hybridization",
+            "url": "https://www.genome.gov/genetics-glossary/hybridization"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -498,125 +572,146 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Eine ideale PCR startet mit 100 doppelsträngigen Zielmolekülen. Welche Zahl ergibt sich bei vollständiger Verdopplung nach 5 Zyklen?",
+      "stem": "In einer idealisierten Mengenreihe zur PCR steigt die Zahl gleichartiger DNA-Doppelstränge von 100 auf 3’200. Das Modell erlaubt pro Schritt genau eine Verdopplung. Wie viele Verdopplungen liegen zwischen beiden Angaben?",
       "options": [
         {
-          "text": "2500.",
+          "text": "32 Verdopplungen",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "500.",
+          "text": "31 Verdopplungen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "3200.",
+          "text": "5 Verdopplungen",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "105.",
+          "text": "6 Verdopplungen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "1000.",
+          "text": "4 Verdopplungen",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Zyklenzahl wird nicht quadriert. B: Dies nimmt lineare statt exponentielle Zunahme an. C: 100 × 2⁵ ergibt 3200; reale Ausbeuten können geringer sein. D: Pro Zyklus kommt nicht bloss ein Molekül hinzu. E: Fünf Verdopplungen entsprechen dem Faktor 32, nicht 10. Quelle: Originalunterlagen, PDF-S. 17–18.",
+      "explanation": "Bei exponentiellem Wachstum zählt der Faktor zwischen End- und Ausgangsmenge. Nach n Verdopplungen beträgt er 2ⁿ. 3’200 ÷ 100 = 32 = 2⁵. Zur Kontrolle ergibt die Folge der Bestände 100, 200, 400, 800, 1’600 und 3’200, also fünf Übergänge.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Exponentielle Amplifikation"
+        "Ideales Verdopplungsmodell"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Exponentielle Amplifikation"
+        "Ideales Verdopplungsmodell"
       ],
-      "questionGoal": "Exponentielle Amplifikation",
+      "questionGoal": "Lineare und exponentielle Zunahme durch eine unabhängige Verhältnisrechnung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Exponentielle Amplifikation",
-        "correctReasoning": "100 × 2⁵ ergibt 3200; reale Ausbeuten können geringer sein.",
+        "coreIdea": "Bei exponentiellem Wachstum zählt der Faktor zwischen End- und Ausgangsmenge. Nach n Verdopplungen beträgt er 2ⁿ.",
+        "correctReasoning": "3’200 ÷ 100 = 32 = 2⁵. Zur Kontrolle ergibt die Folge der Bestände 100, 200, 400, 800, 1’600 und 3’200, also fünf Übergänge.",
         "wrongAnswerExplanations": {
-          "A": "Die Zyklenzahl wird nicht quadriert.",
-          "B": "Dies nimmt lineare statt exponentielle Zunahme an.",
-          "D": "Pro Zyklus kommt nicht bloss ein Molekül hinzu.",
-          "E": "Fünf Verdopplungen entsprechen dem Faktor 32, nicht 10."
-        }
+          "A": "3’200 geteilt durch 100 ergibt den gesamten Faktor 32. Die Zahl der Verdopplungen ist der Exponent zur Basis zwei.",
+          "B": "31 zusätzliche Pakete zu je 100 ergäben die richtige Differenz bei linearem Wachstum. Eine Verdopplung bezieht sich jeweils auf die aktuelle Gesamtmenge.",
+          "D": "Sechs Zahlen beschreiben die Reihe einschliesslich des Anfangsbestands. Zwischen ihnen liegen fünf Verdopplungen.",
+          "E": "Vier Verdopplungen ergeben den Faktor 16 und damit 1’600 Doppelstränge. Das entspricht erst der Hälfte des angegebenen Endwerts."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Polymerase Chain Reaction",
+            "url": "https://www.genome.gov/genetics-glossary/Polymerase-Chain-Reaction-PCR"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Ein RNA-Virus soll mit einer PCR nachgewiesen werden. Welcher zusätzliche Schritt ist vor der DNA-Amplifikation erforderlich?",
+      "stem": "Ein Bericht zur RT-PCR mit anschliessender Sequenzbestimmung beschreibt bei der ApoB-mRNA von Darmzellen ein U an einer Stelle, an der der codierende DNA-Strang ein C trägt. Bei der Leber-mRNA steht dort ein C. Wie sind die Befunde zu deuten?",
       "options": [
         {
-          "text": "Nur Denaturierung der RNA vor DNA-PCR ohne Umschreibung.",
+          "text": "Die Darmzellen unterscheiden sich von den Leberzellen in der Basenfolge des chromosomalen ApoB-Gens.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Umschreibung der RNA in cDNA.",
+          "text": "Das U im Darmtranskript lässt sich durch eine Veränderung der Basenfolge auf RNA-Ebene erklären.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Direkte Ligation der RNA an einen beliebigen DNA-Primer ohne Polymerase.",
+          "text": "Die Angabe U zeigt, dass die untersuchte cDNA an dieser Position Uracil statt Thymin enthält.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Translation der viralen RNA vor der Amplifikation.",
+          "text": "Die abweichende Base in der RNA ist eine Folge unterschiedlicher Ablesegeschwindigkeiten der Ribosomen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Austausch der DNA-Primer gegen beladene tRNAs.",
+          "text": "Die beiden RNA-Sequenzen geben die Konzentrationen der ApoB-Proteine in beiden Geweben an.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies erzeugt keine DNA-Matrize. B: Die PCR-DNA-Polymerase benötigt eine DNA-Vorlage. C: Die RNA-Sequenz wird dadurch nicht in DNA kopiert. D: Protein ist keine PCR-Vorlage. E: tRNAs sind kein Ersatz für PCR-Primer und cDNA. Quelle: Originalunterlagen, PDF-S. 13–19.",
+      "explanation": "Eine aus RNA abgeleitete DNA-Kopie kann Veränderungen des Transkripts wiedergeben. Ihr Informationsgehalt unterscheidet sich von dem einer direkten Genomangabe. Bei der reversen Transkription ist die RNA die Vorlage. Wenn das C der ApoB-mRNA im Darm zu U verändert wurde, ist dies in der zur RNA zurückgerechneten Sequenz des Befunds erkennbar.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "RT-PCR"
+        "RT-PCR und Transkriptvarianten"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RT-PCR"
+        "RT-PCR und Transkriptvarianten"
       ],
-      "questionGoal": "RT-PCR",
+      "questionGoal": "Ein transkriptspezifisches Signal von einer Aussage zur genomischen DNA unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "RT-PCR",
-        "correctReasoning": "Die PCR-DNA-Polymerase benötigt eine DNA-Vorlage.",
+        "coreIdea": "Eine aus RNA abgeleitete DNA-Kopie kann Veränderungen des Transkripts wiedergeben. Ihr Informationsgehalt unterscheidet sich von dem einer direkten Genomangabe.",
+        "correctReasoning": "Bei der reversen Transkription ist die RNA die Vorlage. Wenn das C der ApoB-mRNA im Darm zu U verändert wurde, ist dies in der zur RNA zurückgerechneten Sequenz des Befunds erkennbar.",
         "wrongAnswerExplanations": {
-          "A": "Dies erzeugt keine DNA-Matrize.",
-          "C": "Die RNA-Sequenz wird dadurch nicht in DNA kopiert.",
-          "D": "Protein ist keine PCR-Vorlage.",
-          "E": "tRNAs sind kein Ersatz für PCR-Primer und cDNA."
-        }
+          "A": "Die Angabe bezieht sich auf die RNA. Für ApoB ist gewebespezifisches RNA-Editing bekannt, das ohne Änderung der DNA auskommt.",
+          "C": "Der Bericht nennt die Base der ursprünglichen mRNA. Eine auf die RNA bezogene Schreibweise sagt nicht, dass die DNA-Kopie selbst ein U an dieser Stelle trägt.",
+          "D": "Eine veränderte Geschwindigkeit der Translation ändert die abgelesene Basensequenz der mRNA nicht.",
+          "E": "Eine Sequenzangabe beschreibt die Reihenfolge der Basen. Sie liefert keinen Messwert für die Proteinmenge."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · cDNA",
+            "url": "https://www.genome.gov/genetics-glossary/copy-DNA-cDNA"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Polymerase Chain Reaction",
+            "url": "https://www.genome.gov/genetics-glossary/Polymerase-Chain-Reaction-PCR"
+          },
+          {
+            "title": "NCBI Gene · APOB beim Menschen · Entstehung der Isoformen",
+            "url": "https://www.ncbi.nlm.nih.gov/gene/338"
+          }
+        ]
       }
     },
     {
@@ -630,191 +725,222 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Warum beendet ein eingebautes ddNTP die DNA-Verlängerung?",
+      "stem": "Ein DNA-Strang aus einem Sanger-Sequenzbefund endet mit einem Didesoxynukleotid. Die letzte Base kann noch mit der Vorlage paaren. Warum ist an diesem Ende keine weitere reguläre Phosphodiesterbindung möglich?",
       "options": [
         {
-          "text": "Ihm fehlt die freie 3′-OH-Gruppe für die nächste Verknüpfung.",
+          "text": "Am terminalen Zucker fehlt die freie 3′-OH-Gruppe.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ihm fehlt ausschliesslich die 2′-OH-Gruppe.",
+          "text": "Am terminalen Zucker fehlt die freie 2′-OH-Gruppe.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es besitzt keine Base für die Paarung.",
+          "text": "Am letzten Baustein fehlt die für die Paarung benötigte Base.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es entfernt den gesamten Primer vom Matrizenstrang.",
+          "text": "Die Base des letzten Bausteins ist nicht mehr an ihren Zucker gebunden.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Es blockiert durch einen zusätzlichen Phosphatrest jede Basenpaarung.",
+          "text": "Die Kette besitzt kein frei zugängliches 5′-Ende für die weitere Verlängerung.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein weiterer Nucleotideinbau am Kettenende wird dadurch verhindert. B: Auch normale DNA-Bausteine besitzen keine 2′-OH-Gruppe. C: ddNTPs enthalten definierte Basen. D: Es wird am wachsenden Ende eingebaut. E: Der entscheidende Defekt ist das fehlende 3′-OH. Quelle: Originalunterlagen, PDF-S. 23–24.",
+      "explanation": "Die Basenpaarung und die Fähigkeit zur Verlängerung beruhen auf unterschiedlichen Gruppen eines Nukleotids. Das 3′-OH des letzten Bausteins ist der Reaktionspartner für die nächste Phosphodiesterbindung. Ein Didesoxynukleotid beendet die Kette, obwohl es eine Base trägt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Sanger-Verfahren"
+        "Kettenabbruch und Zuckerstruktur"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sanger-Verfahren"
+        "Kettenabbruch und Zuckerstruktur"
       ],
-      "questionGoal": "Sanger-Verfahren",
+      "questionGoal": "Aus der chemischen Struktur eines terminalen Bausteins die fehlende Verlängerbarkeit erklären",
       "structuredExplanation": {
-        "coreIdea": "Sanger-Verfahren",
-        "correctReasoning": "Ein weiterer Nucleotideinbau am Kettenende wird dadurch verhindert.",
+        "coreIdea": "Die Basenpaarung und die Fähigkeit zur Verlängerung beruhen auf unterschiedlichen Gruppen eines Nukleotids.",
+        "correctReasoning": "Das 3′-OH des letzten Bausteins ist der Reaktionspartner für die nächste Phosphodiesterbindung. Ein Didesoxynukleotid beendet die Kette, obwohl es eine Base trägt.",
         "wrongAnswerExplanations": {
-          "B": "Auch normale DNA-Bausteine besitzen keine 2′-OH-Gruppe.",
-          "C": "ddNTPs enthalten definierte Basen.",
-          "D": "Es wird am wachsenden Ende eingebaut.",
-          "E": "Der entscheidende Defekt ist das fehlende 3′-OH."
-        }
+          "B": "Auch gewöhnliche DNA-Bausteine besitzen an der 2′-Position keine OH-Gruppe. Das allein kann den Abbruch daher nicht erklären.",
+          "C": "Die letzte Base ist vorhanden und kann laut Angabe paaren. Der Unterschied liegt am Zucker.",
+          "D": "Ein Didesoxynukleotid hat eine regulär gebundene Base. Der Abbruch beruht auf der fehlenden reaktiven Gruppe des Rückgrats.",
+          "E": "Ein DNA-Strang wächst am 3′-Ende. Der Zustand seines gegenüberliegenden 5′-Endes erklärt den Abbruch an dieser Position nicht."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genotyping and DNA Sequencing Methods · Prinzip des Kettenabbruchs",
+            "url": "https://www.genome.gov/sites/default/files/media/files/2024-10/Doheny_Colloqium_ASHG_NHGRI_FINAL.pdf#page=33"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Warum eignen sich mehrere variable Tandemrepeat-Loci für einen genetischen Fingerabdruck?",
+      "stem": "Zwei Allele desselben menschlichen Markers sind 148 und 164 Basenpaare lang. Ihre flankierenden Abschnitte stimmen überein. Die Länge variiert nur durch ganzzahlige Wiederholungen einer vier Basenpaare langen Einheit. Was folgt daraus?",
       "options": [
         {
-          "text": "Alle Personen besitzen an jedem Repeat-Locus dieselbe Allellänge.",
+          "text": "Die Allele unterscheiden sich um 16 Wiederholungen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein einzelner Marker identifiziert jeden Menschen ausnahmslos eindeutig.",
+          "text": "Das kürzere Allel enthält genau 37 Wiederholungen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ihre Allellängen unterscheiden sich zwischen Menschen und werden vererbt.",
+          "text": "Das längere Allel enthält vier Wiederholungen mehr als das kürzere.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Repeat-Längen ändern sich nach jeder Zellteilung vollständig zufällig.",
+          "text": "Die beiden Allele lassen sich wegen der identischen Randbereiche nicht unterscheiden.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Kinder übernehmen an autosomalen Markern ausschliesslich die mütterlichen Allele.",
+          "text": "Die beiden Längen reichen für eine eindeutige Zuordnung zu einer Person aus.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Gerade die Längenvariabilität ist nützlich. B: Mehrere Marker erhöhen die Unterscheidungskraft. C: Das kombinierte Muster ist dadurch stark individualisierend. D: Die Marker müssen ausreichend stabil und vererbbar sein. E: Gewöhnlich tragen beide Eltern ein Allel bei. Quelle: Originalunterlagen, PDF-S. 20–21.",
+      "explanation": "Bei konstanten Randabschnitten entspricht die Längendifferenz dem Produkt aus der Länge einer Wiederholung und dem Unterschied der Wiederholungszahlen. Bei der Differenz fallen die gleich langen Randbereiche weg. Es bleiben 164 − 148 = 16 Basenpaare. Bei vier Basenpaaren je Einheit sind dies vier zusätzliche Wiederholungen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Forensische Marker"
+        "Vererbung eines Längenpolymorphismus"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Forensische Marker"
+        "Vererbung eines Längenpolymorphismus"
       ],
-      "questionGoal": "Forensische Marker",
+      "questionGoal": "Die Zahl der Wiederholungseinheiten aus der Längendifferenz zweier Allele herleiten",
       "structuredExplanation": {
-        "coreIdea": "Forensische Marker",
-        "correctReasoning": "Das kombinierte Muster ist dadurch stark individualisierend.",
+        "coreIdea": "Bei konstanten Randabschnitten entspricht die Längendifferenz dem Produkt aus der Länge einer Wiederholung und dem Unterschied der Wiederholungszahlen.",
+        "correctReasoning": "Bei der Differenz fallen die gleich langen Randbereiche weg. Es bleiben 164 − 148 = 16 Basenpaare. Bei vier Basenpaaren je Einheit sind dies vier zusätzliche Wiederholungen.",
         "wrongAnswerExplanations": {
-          "A": "Gerade die Längenvariabilität ist nützlich.",
-          "B": "Mehrere Marker erhöhen die Unterscheidungskraft.",
-          "D": "Die Marker müssen ausreichend stabil und vererbbar sein.",
-          "E": "Gewöhnlich tragen beide Eltern ein Allel bei."
-        }
+          "A": "16 gibt die Differenz in Basenpaaren an. Eine ganze Wiederholung umfasst hier vier Basenpaare.",
+          "B": "148 ÷ 4 berücksichtigt die ebenfalls enthaltenen Randabschnitte nicht. Ihre Länge ist unbekannt, obwohl sie bei beiden Allelen gleich ist.",
+          "D": "Die unterschiedlichen Zahlen der Wiederholungen verursachen trotz gleicher Randbereiche einen messbaren Längenunterschied.",
+          "E": "Unterschiedliche Personen können dasselbe Allelpaar tragen. Die Aussagekraft steigt mit weiteren unabhängigen Markern."
+        },
+        "references": [
+          {
+            "title": "National Research Council · DNA Technology in Forensic Science · Genetic Basis of DNA Typing",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK234533/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Fingerprinting",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Fingerprinting"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Was misst ein klassischer Expressions-Microarray mit markierter cDNA am unmittelbarsten?",
+      "stem": "Ein normierter Expressions-Microarray zeigt für ein Gen in Gewebe X ein stärkeres Signal als in Gewebe Y. Die Signale stammen von Kopien der jeweiligen mRNAs. Auf welchen Unterschied weist dies am direktesten hin?",
       "options": [
         {
-          "text": "Die vollständige katalytische Aktivität jedes Enzyms.",
+          "text": "Auf eine höhere katalytische Aktivität des codierten Enzyms in X",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Reihenfolge aller Basen jedes Chromosoms.",
+          "text": "Auf eine grössere Zahl chromosomaler Genkopien in X",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Relative Häufigkeiten komplementärer Transkripte in den untersuchten Proben.",
+          "text": "Auf eine höhere relative Häufigkeit des zugehörigen Transkripts in X",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die exakte Zahl aktiver Ribosomen pro mRNA.",
+          "text": "Auf eine grössere Zahl gebundener Ribosomen pro mRNA in X",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die räumliche Faltung aller Proteine.",
+          "text": "Auf eine längere Aminosäurekette des entsprechenden Proteins in X",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: mRNA-Mengen erlauben keine direkte Aktivitätsmessung. B: Ein Expressionsarray ist keine vollständige Genomsequenzierung. C: Die aus mRNA erzeugte cDNA hybridisiert an passende Sonden. D: Transkripthäufigkeit ist keine Ribosomenbelegung. E: Hybridisierung misst keine Proteinstruktur. Quelle: Originalunterlagen, PDF-S. 27.",
+      "explanation": "Ein Expressionsarray erfasst über sequenzabhängige Bindung relative Unterschiede in der Häufigkeit von Transkripten. Mehr passende Kopien tragen zu einem höheren Signal bei. Der normierte Vergleich bezieht sich hier auf die mRNA des betreffenden Gens.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Expressions-Microarray"
+        "Expressionsprofil"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Expressions-Microarray"
+        "Expressionsprofil"
       ],
-      "questionGoal": "Expressions-Microarray",
+      "questionGoal": "Ein relatives Expressionssignal der richtigen biologischen Grösse zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Expressions-Microarray",
-        "correctReasoning": "Die aus mRNA erzeugte cDNA hybridisiert an passende Sonden.",
+        "coreIdea": "Ein Expressionsarray erfasst über sequenzabhängige Bindung relative Unterschiede in der Häufigkeit von Transkripten.",
+        "correctReasoning": "Mehr passende Kopien tragen zu einem höheren Signal bei. Der normierte Vergleich bezieht sich hier auf die mRNA des betreffenden Gens.",
         "wrongAnswerExplanations": {
-          "A": "mRNA-Mengen erlauben keine direkte Aktivitätsmessung.",
-          "B": "Ein Expressionsarray ist keine vollständige Genomsequenzierung.",
-          "D": "Transkripthäufigkeit ist keine Ribosomenbelegung.",
-          "E": "Hybridisierung misst keine Proteinstruktur."
-        }
+          "A": "Für die Enzymaktivität sind auch die Proteinmenge und der Aktivitätszustand des Proteins relevant. Beide gehen aus diesem Signal nicht direkt hervor.",
+          "B": "Ein Expressionsarray erfasst die Transkripte. Aus dem Signal folgt keine bestimmte Zahl genomischer Kopien.",
+          "D": "Die Zahl der Ribosomen pro Vorlage betrifft die Translation. Das Signal enthält keine direkte Information zur Ribosomenbesetzung.",
+          "E": "Die Signalstärke beschreibt die relative Menge passender Nukleinsäure. Daraus folgt keine bestimmte Proteinlänge."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Microarray Technology",
+            "url": "https://www.genome.gov/genetics-glossary/Microarray-Technology"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Hybridization",
+            "url": "https://www.genome.gov/genetics-glossary/hybridization"
+          }
+        ]
       }
     },
     {
@@ -828,115 +954,143 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zu Restriktion und Vektoren treffen zu?",
+      "stem": "Ein Modell unterscheidet die Enden von DNA-Fragmenten und die Bedeutung eines auf einem Plasmid verzeichneten Markers. Beurteile die strukturellen und funktionellen Aussagen.",
       "options": [
         {
-          "text": "Basenpaarung kohäsiver Enden verschliesst bereits alle Phosphodiesterbindungen.",
+          "text": "Werden überhängende Basen durch Wasserstoffbrücken zusammengehalten, ist damit auch das kovalente Rückgrat geschlossen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Antibiotikaresistenz allein beweist das Vorliegen des gewünschten Inserts.",
+          "text": "Das Vorkommen eines Markergens gibt die genaue Basenfolge eines benachbarten DNA-Abschnitts an.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jedes Restriktionsenzym erzeugt klebrige Enden.",
+          "text": "Bei zwei genau gegenüberliegenden Schnitten in beiden Strängen entsteht ein einzelsträngiger Überhang.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Selektionsmarker unterscheidet unter geeigneten Bedingungen transformierte von nichttransformierten Zellen.",
+          "text": "Die Aktivität eines Reporterproteins ist ein Beispiel für ein unterscheidbares Merkmal zweier Gruppen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dafür wird eine Ligationsreaktion benötigt. B: Auch ein leerer Vektor kann den Marker tragen. C: Es gibt auch Enzyme, die glatte Enden erzeugen. D: Ein Resistenzgen ermöglicht beispielsweise Wachstum auf passendem Antibiotikum. Quelle: Originalunterlagen, PDF-S. 4–9.",
+      "explanation": "Basenpaarung, kovalente Verknüpfung und ein beobachtbares Merkmal beschreiben unterschiedliche Eigenschaften eines DNA-Moleküls. Komplementäre Enden können ohne durchgehendes Rückgrat gepaart sein. Die Form der Enden hängt von der Lage der beiden Rückgratschnitte ab. Ein Marker kennzeichnet ein Merkmal, dessen Aussagekraft auf die zugehörige Funktion begrenzt ist. Die Basenpaarung vermittelt Kontakte zwischen Strängen. Die Phosphodiesterbindung innerhalb eines Strangs ist davon verschieden. Der Nachweis betrifft den Marker. Verschiedene Nachbarsequenzen sind mit derselben Markereigenschaft vereinbar. Bei einander gegenüberliegenden Schnitten entstehen glatte Enden. Einzelsträngige Überhänge sind nur eine mögliche Endform. Ein beobachtbares Merkmal liefert eine begrenzte Zusatzinformation. Es ersetzt die Bestimmung der Reihenfolge aller Basen nicht.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Klonierwerkzeuge"
+        "DNA-Struktur und Markereigenschaft"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Klonierwerkzeuge"
+        "DNA-Struktur und Markereigenschaft"
       ],
-      "questionGoal": "Klonierwerkzeuge",
+      "questionGoal": "Die Art eines DNA-Endes und die Bedeutung eines Markers unabhängig beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Klonierwerkzeuge",
-        "correctReasoning": "Ein Resistenzgen ermöglicht beispielsweise Wachstum auf passendem Antibiotikum.",
+        "coreIdea": "Basenpaarung, kovalente Verknüpfung und ein beobachtbares Merkmal beschreiben unterschiedliche Eigenschaften eines DNA-Moleküls.",
+        "correctReasoning": "Komplementäre Enden können ohne durchgehendes Rückgrat gepaart sein. Die Form der Enden hängt von der Lage der beiden Rückgratschnitte ab. Ein Marker kennzeichnet ein Merkmal, dessen Aussagekraft auf die zugehörige Funktion begrenzt ist.",
         "wrongAnswerExplanations": {
-          "A": "Dafür wird eine Ligationsreaktion benötigt.",
-          "B": "Auch ein leerer Vektor kann den Marker tragen.",
-          "C": "Es gibt auch Enzyme, die glatte Enden erzeugen.",
-          "D": "Ein Resistenzgen ermöglicht beispielsweise Wachstum auf passendem Antibiotikum."
-        }
+          "A": "Die Basenpaarung vermittelt Kontakte zwischen Strängen. Die Phosphodiesterbindung innerhalb eines Strangs ist davon verschieden.",
+          "B": "Der Nachweis betrifft den Marker. Verschiedene Nachbarsequenzen sind mit derselben Markereigenschaft vereinbar.",
+          "C": "Bei einander gegenüberliegenden Schnitten entstehen glatte Enden. Einzelsträngige Überhänge sind nur eine mögliche Endform.",
+          "D": "Ein beobachtbares Merkmal liefert eine begrenzte Zusatzinformation. Es ersetzt die Bestimmung der Reihenfolge aller Basen nicht."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Restriction Enzyme",
+            "url": "https://www.genome.gov/genetics-glossary/Restriction-Enzyme"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Marker",
+            "url": "https://www.genome.gov/genetics-glossary/Marker?id=455"
+          },
+          {
+            "title": "NLM · MeSH · Genes, Reporter",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh?Cmd=DetailsSearch&Db=mesh&Term=%22Genes%2C+Reporter%22%5BMeSH+Terms%5D"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zu genomischen und cDNA-Banken treffen zu?",
+      "stem": "In einer umfassenden genomischen DNA-Bank einer Person ist Gen G vertreten. In einer Sammlung von Kopien reifer mRNAs aus ihrem Herzgewebe fehlt der entsprechende Eintrag, in einer Sammlung aus der Leber ist er vorhanden. Beurteile die Schlüsse.",
       "options": [
         {
-          "text": "Eine genomische Bank ist grundsätzlich nicht auf gerade exprimierte Gene beschränkt.",
+          "text": "Ob G zur genomischen DNA gehört, hängt nicht von seiner Aktivität im Herzgewebe ab.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine cDNA-Bank bildet automatisch jede regulatorische Genomregion ab.",
+          "text": "Mit dem cDNA-Eintrag aus der Leber ist der nicht transkribierte Promotor von G in dieser Kopie enthalten.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine genomische Bank kann Introns und intergenische Regionen enthalten.",
+          "text": "Zum Umfang einer vollständigen genomischen Sammlung gehören Introns und Bereiche zwischen den Genen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Zusammensetzung einer cDNA-Bank hängt vom Gewebe und dessen Expressionszustand ab.",
+          "text": "Gewebespezifische Genaktivität bietet eine Erklärung für den Unterschied zwischen den beiden cDNA-Sammlungen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie wird aus genomischer DNA hergestellt. B: Nichttranskribierte Promotorbereiche sind gewöhnlich nicht enthalten. C: Sie stammt aus genomischer DNA. D: Nur vorhandene Transkripte liefern cDNA-Vorlagen. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Eine genomische Bank und eine cDNA-Bank bilden unterschiedliche Ausschnitte biologischer Information ab. Die genomische Bank repräsentiert DNA-Abschnitte unabhängig von der aktuellen Aktivität. Die cDNA-Sammlungen hängen von den im jeweiligen Gewebe erfassten Transkripten ab. Ein fehlender Eintrag ist daher kein Beleg für eine genomische Deletion. Ein Abschnitt des Genoms bleibt auch bei geringer Transkription vorhanden. Eine genomische Bank ist daher nicht auf die aktiven Gene des Gewebes beschränkt. Der cDNA-Eintrag geht auf reife RNA zurück. Ein Abschnitt vor der Transkriptionsstartstelle, der selbst nicht abgelesen wird, fehlt in dieser Vorlage. Die genomische DNA enthält auch bei der RNA-Reifung entfernte Abschnitte und Sequenzen ausserhalb der Gene. Die Gewebe können trotz gleicher DNA unterschiedliche RNA-Mengen enthalten. Auch die Vollständigkeit der Sammlung begrenzt die Aussage eines fehlenden Eintrags.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Bankvergleich"
+        "Gewebebezogene DNA-Sammlungen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Bankvergleich"
+        "Gewebebezogene DNA-Sammlungen"
       ],
-      "questionGoal": "Bankvergleich",
+      "questionGoal": "Den fehlenden Eintrag in einer cDNA-Bank von einem fehlenden genomischen Gen unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Bankvergleich",
-        "correctReasoning": "Sie wird aus genomischer DNA hergestellt. Sie stammt aus genomischer DNA. Nur vorhandene Transkripte liefern cDNA-Vorlagen.",
+        "coreIdea": "Eine genomische Bank und eine cDNA-Bank bilden unterschiedliche Ausschnitte biologischer Information ab.",
+        "correctReasoning": "Die genomische Bank repräsentiert DNA-Abschnitte unabhängig von der aktuellen Aktivität. Die cDNA-Sammlungen hängen von den im jeweiligen Gewebe erfassten Transkripten ab. Ein fehlender Eintrag ist daher kein Beleg für eine genomische Deletion.",
         "wrongAnswerExplanations": {
-          "A": "Sie wird aus genomischer DNA hergestellt.",
-          "B": "Nichttranskribierte Promotorbereiche sind gewöhnlich nicht enthalten.",
-          "C": "Sie stammt aus genomischer DNA.",
-          "D": "Nur vorhandene Transkripte liefern cDNA-Vorlagen."
-        }
+          "A": "Ein Abschnitt des Genoms bleibt auch bei geringer Transkription vorhanden. Eine genomische Bank ist daher nicht auf die aktiven Gene des Gewebes beschränkt.",
+          "B": "Der cDNA-Eintrag geht auf reife RNA zurück. Ein Abschnitt vor der Transkriptionsstartstelle, der selbst nicht abgelesen wird, fehlt in dieser Vorlage.",
+          "C": "Die genomische DNA enthält auch bei der RNA-Reifung entfernte Abschnitte und Sequenzen ausserhalb der Gene.",
+          "D": "Die Gewebe können trotz gleicher DNA unterschiedliche RNA-Mengen enthalten. Auch die Vollständigkeit der Sammlung begrenzt die Aussage eines fehlenden Eintrags."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Gene Library",
+            "url": "https://ncbi.nlm.nih.gov/mesh/68015723"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
@@ -950,298 +1104,371 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zur Hybridisierung treffen zu?",
+      "stem": "Ein Befund nennt zwei RNA-Grössen für dasselbe Gen. Ein zweiter Befund ordnet ein Nukleinsäuresignal bestimmten Zellen in einem Gewebeschnitt zu. Beurteile den Informationsgehalt der genannten Begriffe.",
       "options": [
         {
-          "text": "Northern-Blotting kann bestimmte RNA nachweisen.",
+          "text": "Eine Northern-Analyse gibt Aufschluss über die Grössen der beiden Transkripte.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "In-situ-Hybridisierung erfordert, dass jede Zelle vorher als Bakterienkolonie wächst.",
+          "text": "Die räumliche Lage des Signals im Gewebeschnitt gibt die vollständige Basenfolge des Transkripts an.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Southern-Blotting dient definitionsgemäss dem Protein-Nachweis.",
+          "text": "Eine klassische Southern-Analyse gibt die Masse des zugehörigen Proteins an.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine geeignete Sonde bindet sequenzkomplementäre Nukleinsäure.",
+          "text": "Die Bindung zwischen einer Nukleinsäuresonde und ihrer Zielsequenz beruht auf komplementärer Basenpaarung.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Eine komplementäre Sonde erkennt das RNA-Ziel. B: Sie kann Nukleinsäure direkt in Zellen oder Geweben lokalisieren. C: Klassisch weist es DNA nach; Proteine werden per Western-Blot untersucht. D: Basenpaarung bildet die Grundlage des Nachweises. Quelle: Originalunterlagen, PDF-S. 15.",
+      "explanation": "Komplementäre Nukleinsäuren können durch Basenpaarung einen Doppelstrang bilden. Je nach Befund bleiben unterschiedliche Zusatzinformationen erhalten. Northern-Befunde können die Grösse bestimmter RNAs zeigen. Eine In-situ-Hybridisierung erhält die räumliche Zuordnung im Gewebe. Die klassische Southern-Analyse bezieht sich auf DNA. Bei einer Northern-Analyse lässt sich RNA einer bestimmten Sequenz in verschiedenen Längenklassen erkennen. Der Ort zeigt, in welchen Zellen die erkannte Sequenz vorkommt. Er enthält keine Angabe über sämtliche Basen dieses Moleküls. Die Zielmoleküle dieser Analyse sind DNA-Fragmente. Die Proteinmasse ist eine andere Messgrösse. Eine passende Basenfolge vermittelt die Bindung eines Einzelstrangs an den anderen. Dieses Prinzip kann sowohl DNA als auch RNA betreffen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Hybridisierung"
+        "Hybridisierung und räumliche Information"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Hybridisierung"
+        "Hybridisierung und räumliche Information"
       ],
-      "questionGoal": "Hybridisierung",
+      "questionGoal": "Das Zielmolekül eines Hybridisierungsbefunds von seiner räumlichen Zuordnung trennen",
       "structuredExplanation": {
-        "coreIdea": "Hybridisierung",
-        "correctReasoning": "Eine komplementäre Sonde erkennt das RNA-Ziel. Basenpaarung bildet die Grundlage des Nachweises.",
+        "coreIdea": "Komplementäre Nukleinsäuren können durch Basenpaarung einen Doppelstrang bilden. Je nach Befund bleiben unterschiedliche Zusatzinformationen erhalten.",
+        "correctReasoning": "Northern-Befunde können die Grösse bestimmter RNAs zeigen. Eine In-situ-Hybridisierung erhält die räumliche Zuordnung im Gewebe. Die klassische Southern-Analyse bezieht sich auf DNA.",
         "wrongAnswerExplanations": {
-          "A": "Eine komplementäre Sonde erkennt das RNA-Ziel.",
-          "B": "Sie kann Nukleinsäure direkt in Zellen oder Geweben lokalisieren.",
-          "C": "Klassisch weist es DNA nach; Proteine werden per Western-Blot untersucht.",
-          "D": "Basenpaarung bildet die Grundlage des Nachweises."
-        }
+          "A": "Bei einer Northern-Analyse lässt sich RNA einer bestimmten Sequenz in verschiedenen Längenklassen erkennen.",
+          "B": "Der Ort zeigt, in welchen Zellen die erkannte Sequenz vorkommt. Er enthält keine Angabe über sämtliche Basen dieses Moleküls.",
+          "C": "Die Zielmoleküle dieser Analyse sind DNA-Fragmente. Die Proteinmasse ist eine andere Messgrösse.",
+          "D": "Eine passende Basenfolge vermittelt die Bindung eines Einzelstrangs an den anderen. Dieses Prinzip kann sowohl DNA als auch RNA betreffen."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Hybridization",
+            "url": "https://www.genome.gov/genetics-glossary/hybridization"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Northern Blot",
+            "url": "https://www.genome.gov/genetics-glossary/Northern-Blot"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Southern Blot",
+            "url": "https://www.genome.gov/genetics-glossary/Southern-Blot?id=459"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zur PCR treffen zu?",
+      "stem": "In einer fiktiven Studie haben 100 von 1’000 Personen eine unabhängig bestätigte Erkrankung. Ein PCR-basierter Befund für einen damit assoziierten menschlichen DNA-Abschnitt ist bei 90 Erkrankten und 30 Nichterkrankten positiv. Beurteile die Daten.",
       "options": [
         {
-          "text": "Die Orientierung und Lage zweier Primer legen die amplifizierte Zielregion fest.",
+          "text": "Der positive Befund bezieht sich zunächst auf den untersuchten DNA-Abschnitt.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Negativkontrolle ohne Vorlage hilft, Kontamination der Reagenzien zu erkennen.",
+          "text": "Unter den Personen mit positivem Befund sind in dieser Studie 75 % erkrankt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein positives Signal beweist ohne Kontrollen immer eine echte Infektion.",
+          "text": "Die Häufung des DNA-Merkmals bei Erkrankten beweist die ursächliche Rolle dieses Abschnitts.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine DNA-Polymerase ersetzt die Primer grundsätzlich durch de-novo-Initiation.",
+          "text": "Unter den Nichterkrankten haben 30 % einen positiven Befund.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Beide müssen zur Zielsequenz passend ausgerichtet sein. B: Eine Amplifikation darin ist ein Warnsignal. C: Kontamination und andere Fehler müssen berücksichtigt werden. D: PCR-DNA-Polymerasen verlängern vorhandene Primer. Quelle: Originalunterlagen, PDF-S. 17–19.",
+      "explanation": "Die Aussagekraft eines positiven Befunds hängt von der Bezugsgruppe und dem Zusammenhang zwischen Zielsequenz und Erkrankung ab. 90 Erkrankte und 30 Nichterkrankte ergeben 120 positive Befunde. Davon betreffen 90 eine erkrankte Person. Der Anteil 90 ÷ 120 = 75 % ist vom Anteil 90 ÷ 100 unter allen Erkrankten zu unterscheiden. Die PCR-basierte Aussage gilt für ein bestimmtes molekulares Merkmal. Dessen Beziehung zur Erkrankung ist eine weitergehende Frage. Der Nenner umfasst beide Gruppen mit positivem Befund. 90 von insgesamt 120 entsprechen 75 %. Der Zusammenhang ist zunächst statistisch. Ein mit einer Erkrankung assoziierter DNA-Abschnitt muss nicht selbst deren Ursache sein. Die 30 positiven Befunde beziehen sich auf 900 Nichterkrankte. 30 ÷ 900 ergibt rund 3,3 %.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "PCR-Spezifität"
+        "Aussagegrenzen eines PCR-Befunds"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "PCR-Spezifität"
+        "Aussagegrenzen eines PCR-Befunds"
       ],
-      "questionGoal": "PCR-Spezifität",
+      "questionGoal": "Zielspezifischen Nachweis, Anteil positiver Befunde und tatsächliche Erkrankung auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "PCR-Spezifität",
-        "correctReasoning": "Beide müssen zur Zielsequenz passend ausgerichtet sein. Eine Amplifikation darin ist ein Warnsignal.",
+        "coreIdea": "Die Aussagekraft eines positiven Befunds hängt von der Bezugsgruppe und dem Zusammenhang zwischen Zielsequenz und Erkrankung ab.",
+        "correctReasoning": "90 Erkrankte und 30 Nichterkrankte ergeben 120 positive Befunde. Davon betreffen 90 eine erkrankte Person. Der Anteil 90 ÷ 120 = 75 % ist vom Anteil 90 ÷ 100 unter allen Erkrankten zu unterscheiden.",
         "wrongAnswerExplanations": {
-          "A": "Beide müssen zur Zielsequenz passend ausgerichtet sein.",
-          "B": "Eine Amplifikation darin ist ein Warnsignal.",
-          "C": "Kontamination und andere Fehler müssen berücksichtigt werden.",
-          "D": "PCR-DNA-Polymerasen verlängern vorhandene Primer."
-        }
+          "A": "Die PCR-basierte Aussage gilt für ein bestimmtes molekulares Merkmal. Dessen Beziehung zur Erkrankung ist eine weitergehende Frage.",
+          "B": "Der Nenner umfasst beide Gruppen mit positivem Befund. 90 von insgesamt 120 entsprechen 75 %.",
+          "C": "Der Zusammenhang ist zunächst statistisch. Ein mit einer Erkrankung assoziierter DNA-Abschnitt muss nicht selbst deren Ursache sein.",
+          "D": "Die 30 positiven Befunde beziehen sich auf 900 Nichterkrankte. 30 ÷ 900 ergibt rund 3,3 %."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genetics Glossary · Polymerase Chain Reaction",
+            "url": "https://www.genome.gov/genetics-glossary/Polymerase-Chain-Reaction-PCR"
+          },
+          {
+            "title": "AHRQ · Berechnung von Sensitivität und positivem Vorhersagewert anhand einer Vierfeldertafel",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK98249/table/appendix.t1/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Sequencing",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Sequencing"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb24_25_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zur Sanger-Sequenzierung treffen zu?",
+      "stem": "Ein vereinfachter Sanger-Befund vermerkt an einer bestimmten Position ein C im neu gebildeten DNA-Strang. Die Signale unterscheiden die Endbasen von Ketten unterschiedlicher Länge. Beurteile die Interpretation.",
       "options": [
         {
-          "text": "Nach Grössentrennung liefern die Endbasen die Sequenz des neu synthetisierten Strangs.",
+          "text": "Die Position eines Signals und die Identität seiner Endbase tragen gemeinsam zur Sequenzinformation bei.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "ddNTPs verlängern den Strang besonders schnell über das Kettenende hinaus.",
+          "text": "Eine Kette mit einem terminalen Didesoxynukleotid kann über dessen freie 3′-OH-Gruppe weiterwachsen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Reaktion enthält normale dNTPs und einen kleineren Anteil von Kettenabbrechern.",
+          "text": "Der betreffende Kettenabbrecher kann dieselbe Base tragen wie ein regulärer DNA-Baustein.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Sequenz des neu synthetisierten Strangs ist stets identisch zur Matrize in gleicher Leserichtung.",
+          "text": "An der gegenüberliegenden Position der Matrize steht wegen des C-Signals ebenfalls ein C.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Vom kürzesten zum längsten Produkt liest man dessen 5′→3′-Folge. B: Ihr Einbau beendet die Verlängerung. C: Dadurch entstehen verschieden lange Produkte. D: Sie ist komplementär und antiparallel zur Matrize. Quelle: Originalunterlagen, PDF-S. 23–24.",
+      "explanation": "Die Endbase einer abgebrochenen Kette bezeichnet ein Nukleotid im neu gebildeten Strang. Die gegenüberliegende Matrizenbase ist dazu komplementär. Die Länge ordnet ein Signal einer Position zu, die Art der Endbase liefert den Buchstaben. Das C des neuen Strangs paart mit G. Der Zucker des Kettenabbrechers verhindert eine weitere reguläre Verlängerung. Eine Länge allein nennt noch keinen Buchstaben. Erst die zugeordnete Endbase macht eine Aussage zur Basenfolge möglich. Die für eine solche Verknüpfung erforderliche Gruppe fehlt. Gerade dies erklärt das Ende der betreffenden Kette. Das entscheidende chemische Merkmal betrifft den Zucker. Cytosin kann daher die letzte Base einer beendeten Kette bilden. Gegenüber C paart im regulären DNA-Doppelstrang G. Die Buchstaben beider Stränge sind an dieser Stelle komplementär.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Sequenzierprodukte"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "analysis",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Sequenzierprodukte"
-      ],
-      "questionGoal": "Sequenzierprodukte",
-      "structuredExplanation": {
-        "coreIdea": "Sequenzierprodukte",
-        "correctReasoning": "Vom kürzesten zum längsten Produkt liest man dessen 5′→3′-Folge. Dadurch entstehen verschieden lange Produkte.",
-        "wrongAnswerExplanations": {
-          "A": "Vom kürzesten zum längsten Produkt liest man dessen 5′→3′-Folge.",
-          "B": "Ihr Einbau beendet die Verlängerung.",
-          "C": "Dadurch entstehen verschieden lange Produkte.",
-          "D": "Sie ist komplementär und antiparallel zur Matrize."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb24_25_q18",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo4",
-      "learningObjectiveIds": [
-        "lo4"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zu PCR und Fragmentanalyse treffen zu?",
-      "options": [
-        {
-          "text": "Ein Kind erhält an einem autosomalen Marker beide Allele ausschliesslich vom Vater.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Mehrere unabhängige Marker erhöhen die Aussagekraft eines Abstammungsvergleichs.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Jede Punktmutation muss die PCR-Produktlänge verändern.",
-          "correct": false,
-          "id": "C"
-        },
-        {
-          "text": "Eine Mutation kann eine Restriktionsstelle erzeugen oder beseitigen.",
-          "correct": true,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Im üblichen diploiden Fall stammt je eines von jedem Elternteil. B: Zufällige Übereinstimmungen werden dadurch weniger wahrscheinlich. C: Viele Basenaustausche ändern die Länge nicht. D: Dadurch ändert sich nach Verdau das Fragmentmuster. Quelle: Originalunterlagen, PDF-S. 19–21.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB24/25",
-        "Diagnostische Interpretation"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "analysis",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Diagnostische Interpretation"
-      ],
-      "questionGoal": "Diagnostische Interpretation",
-      "structuredExplanation": {
-        "coreIdea": "Diagnostische Interpretation",
-        "correctReasoning": "Zufällige Übereinstimmungen werden dadurch weniger wahrscheinlich. Dadurch ändert sich nach Verdau das Fragmentmuster.",
-        "wrongAnswerExplanations": {
-          "A": "Im üblichen diploiden Fall stammt je eines von jedem Elternteil.",
-          "B": "Zufällige Übereinstimmungen werden dadurch weniger wahrscheinlich.",
-          "C": "Viele Basenaustausche ändern die Länge nicht.",
-          "D": "Dadurch ändert sich nach Verdau das Fragmentmuster."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb24_25_q19",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo4",
-      "learningObjectiveIds": [
-        "lo4"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB24/25",
-      "stem": "Welche Aussagen zur RNA-Interferenz treffen zu?",
-      "options": [
-        {
-          "text": "Ein Knock-down ist definitionsgemäss eine vollständige Deletion des genomischen Gens.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Eine passende kleine RNA kann RISC zur Ziel-mRNA führen.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Verminderte Zielproteinbildung kann Hinweise auf die Genfunktion liefern.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Eine siRNA erkennt ihr Ziel gewöhnlich durch Bindung an die Aminosäuresequenz des Proteins.",
-          "correct": false,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Er bezeichnet eine verminderte Expression, keine notwendige DNA-Deletion. B: Sequenzkomplementarität vermittelt die Zielerkennung. C: Der resultierende Phänotyp muss dennoch kritisch interpretiert werden. D: Die Zielsteuerung erfolgt über Nukleinsäurekomplementarität. Quelle: Originalunterlagen, PDF-S. 25–29.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB24/25",
-        "RNAi als Werkzeug"
+        "Sequenzinformation beim Kettenabbruch"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RNAi als Werkzeug"
+        "Sequenzinformation beim Kettenabbruch"
       ],
-      "questionGoal": "RNAi als Werkzeug",
+      "questionGoal": "Die Baseninformation eines markierten Endes von der Information zur Vorlage und zur Länge trennen",
       "structuredExplanation": {
-        "coreIdea": "RNAi als Werkzeug",
-        "correctReasoning": "Sequenzkomplementarität vermittelt die Zielerkennung. Der resultierende Phänotyp muss dennoch kritisch interpretiert werden.",
+        "coreIdea": "Die Endbase einer abgebrochenen Kette bezeichnet ein Nukleotid im neu gebildeten Strang. Die gegenüberliegende Matrizenbase ist dazu komplementär.",
+        "correctReasoning": "Die Länge ordnet ein Signal einer Position zu, die Art der Endbase liefert den Buchstaben. Das C des neuen Strangs paart mit G. Der Zucker des Kettenabbrechers verhindert eine weitere reguläre Verlängerung.",
         "wrongAnswerExplanations": {
-          "A": "Er bezeichnet eine verminderte Expression, keine notwendige DNA-Deletion.",
-          "B": "Sequenzkomplementarität vermittelt die Zielerkennung.",
-          "C": "Der resultierende Phänotyp muss dennoch kritisch interpretiert werden.",
-          "D": "Die Zielsteuerung erfolgt über Nukleinsäurekomplementarität."
+          "A": "Eine Länge allein nennt noch keinen Buchstaben. Erst die zugeordnete Endbase macht eine Aussage zur Basenfolge möglich.",
+          "B": "Die für eine solche Verknüpfung erforderliche Gruppe fehlt. Gerade dies erklärt das Ende der betreffenden Kette.",
+          "C": "Das entscheidende chemische Merkmal betrifft den Zucker. Cytosin kann daher die letzte Base einer beendeten Kette bilden.",
+          "D": "Gegenüber C paart im regulären DNA-Doppelstrang G. Die Buchstaben beider Stränge sind an dieser Stelle komplementär."
+        },
+        "references": [
+          {
+            "title": "NHGRI · Genotyping and DNA Sequencing Methods · Prinzip des Kettenabbruchs",
+            "url": "https://www.genome.gov/sites/default/files/media/files/2024-10/Doheny_Colloqium_ASHG_NHGRI_FINAL.pdf#page=33"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Sequencing",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Sequencing"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb24_25_q18",
+      "type": "KPRIM",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB24/25",
+      "stem": "Die Tabelle zeigt die Wiederholungszahlen zweier Marker. Für den Familienvergleich gelten reguläre Vererbung, keine Neumutationen und fehlerfreie Zuordnung. Betrachte zusätzlich die mögliche Wirkung eines einzelnen Basenaustauschs auf einen DNA-Abschnitt.",
+      "options": [
+        {
+          "text": "Beim Marker M muss das Kind die Wiederholungszahl 11 vom Vater erhalten haben.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Mit Marker N lässt sich einer der beiden bei M noch möglichen Väter ausschliessen.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Ein einzelner Austausch einer Base gegen eine andere verlängert den betrachteten DNA-Abschnitt um ein Basenpaar.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Ein solcher Basenaustausch kann die Zahl der erkannten Restriktionsstellen eines DNA-Abschnitts verändern.",
+          "correct": true,
+          "id": "D"
         }
+      ],
+      "explanation": "An einem autosomalen Marker ist je ein Allel mütterlich und väterlich. Die unveränderte Gesamtlänge eines DNA-Abschnitts schliesst Unterschiede in seiner Basenfolge nicht aus. Vom zweiten Elternteil müssen bei M das Allel 14 und bei N das Allel 12 stammen. Die Angaben zu X passen nur zum ersten Marker. Die Angaben zu Y passen zu beiden Markern. Ein Austausch kann ein Erkennungsmotiv ändern, obwohl die Zahl der Basen gleich bleibt. Die Mutter trägt 11, aber keine 14. Ihr Beitrag bei M ist daher 11, der väterliche Beitrag 14. Beide tragen bei M die benötigte 14. Bei N ist 6 der mütterliche Beitrag und 12 der väterliche. Nur Y besitzt dort die 12. Die Vereinbarkeit ist kein individueller Identitätsbeweis. Der Austausch ersetzt eine Base an einer vorhandenen Position. Die Zahl der Basenpaare bleibt gleich. Die Erkennung hängt von der Basenfolge ab. Durch den Austausch kann ein Motiv fehlen oder neu vorliegen, ohne dass sich die Gesamtlänge ändert.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB24/25",
+        "Vererbung und Fragmentlänge"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Vererbung und Fragmentlänge"
+      ],
+      "questionGoal": "Zwei Marker unabhängig auf Vereinbarkeit prüfen und einen längenneutralen Basenaustausch von einem veränderten Fragmentmuster unterscheiden",
+      "structuredExplanation": {
+        "coreIdea": "An einem autosomalen Marker ist je ein Allel mütterlich und väterlich. Die unveränderte Gesamtlänge eines DNA-Abschnitts schliesst Unterschiede in seiner Basenfolge nicht aus.",
+        "correctReasoning": "Vom zweiten Elternteil müssen bei M das Allel 14 und bei N das Allel 12 stammen. Die Angaben zu X passen nur zum ersten Marker. Die Angaben zu Y passen zu beiden Markern. Ein Austausch kann ein Erkennungsmotiv ändern, obwohl die Zahl der Basen gleich bleibt.",
+        "wrongAnswerExplanations": {
+          "A": "Die Mutter trägt 11, aber keine 14. Ihr Beitrag bei M ist daher 11, der väterliche Beitrag 14.",
+          "B": "Beide tragen bei M die benötigte 14. Bei N ist 6 der mütterliche Beitrag und 12 der väterliche. Nur Y besitzt dort die 12. Die Vereinbarkeit ist kein individueller Identitätsbeweis.",
+          "C": "Der Austausch ersetzt eine Base an einer vorhandenen Position. Die Zahl der Basenpaare bleibt gleich.",
+          "D": "Die Erkennung hängt von der Basenfolge ab. Durch den Austausch kann ein Motiv fehlen oder neu vorliegen, ohne dass sich die Gesamtlänge ändert."
+        },
+        "references": [
+          {
+            "title": "National Research Council · DNA Technology in Forensic Science · Genetic Basis of DNA Typing",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK234533/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Fingerprinting",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Fingerprinting"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Restriction Enzyme",
+            "url": "https://www.genome.gov/genetics-glossary/Restriction-Enzyme"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAA8AAAAJhCAIAAAABg04zAAD2aUlEQVR4nOzdd3wT5R8H8NwladO99967QMsoe28EWQKi4sY9we1PceEWF4igIoIiCMreexa69957rzTzLr9XepBek7Q03YXP++Uf9rimlxvPfe+57/N9CIVCwQEAAAAAgM4hO7keAAAAAAAggAYAAAAA0A16oAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHTA02Vl4JRXVpeWVyk4ii7vC2tLcxdH+8G1KyVSaVZuoVQmUy0xMTL0cHXicrn9ul0DS31jU15BCa2gVUtsrSydHGy79mm5BcV1DY2qH/X4PE9XZwMDQZc3r0nYnJNfRNG05hGsrWvILypVndWW5mZuzg6cwUNt+wkO4WBnbWdj1d/bBTDg5BWW1NY3qH7k83iebk6GBgZ9vyXVNXWFJeVab6amxkYerk4k2W4HX1lFdVmF9huxuamJh6sTp7/J5VR2fmGzSKxaItDX93J31uPz+3W7oCchgNbNnoMnP/vhN4Wi6wH0A0vmfvLm8x00DQNQaXnVoy+/V1xaoVoyOjx06zfvm5kY9+t2DSzXohKee+tTkbi1xXz8/oX/e3V1F441RVEfb9h67Oxl1RIrC/Pfv/twaLBflzcvPiXjiVfWNTQJNY/gsbOXX//oW/pWbL1w9pQNH64dRE9Hpy5Grv3ga7mcYn4kCGLtM6teePz+/t6uOx9N04mpWU4ONtaWFv29LXB7FEV9+v2vh05eUC2xMDf97Zt1w4cG9f3uO3L60tuf/qBqdth8Pd12/Pixo7323geKoj774bc9B09o/deZk8b88s37nP5WW9/w0rtfJKZmqpb4eLru/PGT9r4UDEaDKYwDAIABIiM7/9k31z+xZl15ZXV/bwvcUcoqqrLzitr71+ra+tTMnL7dIgAt0AMNAAA6qKqp3bx97869hxuahDZW6HuGHtYobI5NSh8fEab1X3MLiotKyrHTod8hgAYAgE6hKGrf4dNf/rSdndAF0LMUCkVMYqpYIhXo62n+a1JaVqPwZioaQD9CCgcAAHSKVCo7cOI8omfobZk5+WUVVVrOQJnsRlwyRWnJnAboY+iB1s3jKxetXDTntqtV19at/eCbG3HJasvNzUwmjxkxuEYQcjgcVyf747s2KejWoZNcLtfUxKhfNwp0M2pYyOVDv6uGrbOP4KK5U2dNHqtaU0+PP4hGEHI4nAWzJk2bMIo9Ir875UoAoN9VVNWmZ+W5uziqLa+sqk3PzuunjQJoAwG0bgT6elpfKrE1i0Q/bf8nKj5F83dffvKB6RMjOIMNSZLmpib9vRXQLTwe18LMVOs/6evp6evd5qweyPT4fD0zFIcCGMS4XNLQQNDY1Mz8KJZIYhJTp0+MUOtvys4rZPdMCwT6CpqWSFtLrAL0GQTQPYyiqC079u09dEqt1B2XSz649J4HlswlSVIupyJjE6uqa1X/amluNio8RLNCZFZuQUpGjuqjuFzuiKFBmgVu6xoar0UnSCRS1RIXJ/uwkAC11ZqEzUfPXD55/mpqZk51Tb2CozA3NfX2cBk/ati86RM6KK8jbBZduRHHLmlpZWkeERbK4+nQTymXU9diEqpr6lRLDASCsSOHGhmqlyClKOp6bHJFVevQfoG+/ujhQ9h93k3C5svX48QSCfMjQRDDQvyZAtvVNXV7j5w+fTEyK7egWSQ2NTH2dHOeOm7U/JkTba0tO95IqUx2+XrcyQvXklIzS8urGpqEFE3r8/nmZiZO9rahgb6zJo8JCw3Q6R0CTdM34pL/PXImKj65rLJaQSsc7W3ChwQunjs1PDRQ19cRUpnsyo34/cfOxSWnVVbVcgiOi6P9mBFDlt4z3d/b47a/np6dd/jkxaj4lILi0praeqlczuNyTYwMbawt/L09Jo4OnzYhQvOIqL4F+9blaG8zYmgws0lnLl0/cPx8YmpGVU2dQF/f3tZ67Iih986eHOzv3ZlvdOFq9OFTl+KS06pq6hS0wtnRbtzIYcsWzPTxdNW8CowMDcaMGMKuXFtYUhabmKZagSAIf28PXy+39v5iambu/mNnL1+PKy2vFIpEVhbmQ4P9Fs2ZOiEinMfjql1NJEkOC/Z3drTT+lHMuXrgxLnYxLTisgqpVGZkaODsaDd8SOC86ROGBvn11OumLh+4nrru8gpLElIypDJ5FeujlEXiJdIL12Kycgs7+GTm/EnNzD165tKN2OS8opLGRmUOq4W5qZe7c0R46NxpEzpZejy3oPjwqYs34pJz8ouU+0Em53JJM1NjJ3vbYH/vGRNHR4R3tl3qziZRFBUZm1RZVcP8SBCEu4tjaKAvU7/s0MkLR09fzskvqm9sNDUxDvH3WThnyvSJEewWvqKq5r+jZ06cv5pXUCIUiSzNzYL8vBbMmqy2Ws+eDLrq8i2jC0iCDA3wvRqdwBS2UygUcUnpTUKR2qvO+JSMJqFI9aOnq3NNbV1Z5+rAdKd5L62oio5PoaibtTL5fP6oYcFWlubJ6dmbt/9zNTpBJBa7OTvMnDT2/kWzOl/VMTUzNzMnXy1acHGy19p0dLm1EYnEV6MTGm/VMCUIws/b3c/LvbauYdvfBw6eOF9WUWVlaT46PPSBJXOZ0xg6g+hOSWPQtPfwqbfX/9AkvPkYrTJ32vjP//cyU3aXoqh3Pvvxjz2HVP/q5GC744dPmHBBhaKoNz7+9q9/j6mWcLnkB2ufWbVsvtqHHzp54aV3PxezbvnvvPzEkw8sZn/U0TOXP/vht9yCYq1HzczE+NH771394BJjI0PNf80rLFm2+rVu1oFuaBQ+/sr7V6LiVUsc7W3+3vy5ZtF7kUj8xJoPzl2JUi2xs7HcuXE9O0BMz85b+fSbqnaTJMkv33t58dxp/x49+9n3v5ZqS56zt7F6/blHFs2d2l5+Qkxi6nufb4pLTu/gouDxuFPHjXrn5Sc0N/v42SuadaCfeGDxFxu37T92TiaXa37U3Gnj337xcc37EEVRq9d+pFkH2sTY8KMNW85cuq6ZAmhoIHjs/nufe3RFezfOqpraz374bd/h0x331ni5u7zz0uNTx49Sa4slUunqtR+dunBNtWT2lLE/ff5OWlbee19sjIxJ0txp+nr85ffOXvvsqg5eXySnZ3/4zc9XbsRrloM1NTZ65pFlj69c9Nuu/z759hfV57s42u/a/Bk7uNlz8GQn60DX1jd8t/WvnXsPs58GGVwuOXPSmPfXPFVeVfPwC/+rrr0ZJvJ43K/XrVk0Z6rmp2Vk53+8Ycu5q1FaMzKZU+XNFx719mhzXeuqmweup667P/459PZ67VV7VRxsrf/++XNPN2e15cnpWV9u2n7ucpTmVcAwNBAsmjP1xSdXOthat/fhtXUNX/20/e/9J9iXmBqSJIcG+72/5inN7oOe3aQmYfNjr7x/+XqcaslD993zwdpnzly6/uE3m3MLStTW53LJaeMjPnrzOQdba4qiDp648PG3W0vLKzW3f/yoYevffsHVyaE3TgaKop59c31n6kB385bRGX/sOcSuA63H5z+0dN7uAydUteodbK3/+PFjdrMvlkifeq21FSIIYtmCmVduxBUUl922DnTPNu/mZia/frOuSdi8Zt3XFbeeoxiTx4746fN3mkXih55/p+M60DGJqc+8/klRaZuKIh6uTps+e1uz66E7rU1pRdUDz7ylSn0hCOKV1Q/eN3/Gy//7gt0yMJf879991JmOD8Agwh4WGZO4/ttfNKPn8CGB/3tltSrc5HK540YOEwj0VStUVdcmp2er/VZtfUNKRptqlxRFRyekqgIFBk3TkTGJquhZ2SaamY5gNYhSmez7X/566d3P22sKmVn0Nvy889k315dVDNaSrnI5/d3Wv17/8But0bOytmhl9duf/vDPoVNa//XyjbjVaz6MTWrtyGznr1DHz1154tV1mTkFt92kkvLKp9/4+J9Dp7TepOVyav+xc4+/ui47T9l7d1vp2XmPvvz+yfPXtDagzSLxxm27P//xN4m09UxQqaiqefGdz//699ht33Vm5xW+8M5new+f7swmXb4e9/CL/7sWnah1p0mksu17Dr7/xaZmUWuPEduVqPjHX1l3KTJWa1jW0CT8ctPvH2/YIu2h97PlldUv/+/LrTv3aUbPzMV15PSl1Ws/6uQIuUuRsQ8+//ZpbQ8z7FPlwefeuXyjNczSVS8duD5DUdSf+44uW/36yfPX2gtVmbN3x97Dy1e/fj02SesK5ZXVz765ftvfBzqInpnGMCYhdfWaDy9dj+3tTdL809v3HHz2zfWa0TNzdh0/d+WNj76tqqnd9PueV9//UjN6Zj7k/NXoNe9/Xcl6P9n3J0N/3TJcnOztWY8rynrPGbnsFcorq7NyWxteA4F+aIAPQRC3/eTeaN5z8ove+2KTWvRMEERIgI8B6+benrzCkrfX/6AWPTvYWn/+7sua8WuPtzYSqfST77ZejU5QW+7saO+EqV46bZCNZhvIcvKL3vn0B813Se4ujh+/8ZzalM4hAd6OdjaqHyVSWWRsoloYUVBcVqhR7TI9O0/VN8aorWuIS0pnL/HzcvNyc2H+n6bpbbv2f//LX+wIWyuFQnH6YuT/Pv+xoeVV5qDz39EzP/62q+NbS7NIvOn33flFpWrLC0vKPvhqc3uRt6a0rLyN23az5zbX6sjpSzEJqR2vk5CS+db676tqtNwv2Roam97/clPHoTZF0XsOnLwUqd6ASqTSb7f8eeFaDKdzGpuav//lr7xCLXEAW05+8esffas1DlBRKBSHTl08eb6131olOT177bqvC0tau440yeXUzr1H/j16htNtTcLm977YdOrCtY7voLFJaZ/98GvHURrTdfTquq86E2oXlpStXfd1UlqW7pvcWweuz9A0vXPvkfe+2FRX3zopfQey8wqffXP9NY2bulQm+3brnxcjO7sfSiuqPvjqZ83LvAc3SdOlyNjPfvit4zPn/NWo1Ws/2rBlZ8fNVGRs4l//HlO7HfTZydCPtwwLc1N25pWy4EZ8Mns/pGfllVe2Bqw2VhbebV/batUbzbtEIvvxt12aDxgmRoZjhg+5beJWVU3tO5/+wO6fVmZyWph9/Obzo4eH9nZro1Aojp65fPT0ZbXGkCCIiLAQM1NMMNxZCKB7RnVN3XtfbErNzNVsEd5f85TmA6Wjne2QtplGCSkZNXX17CXJ6dkNjU1qv1hcVlFQ3ObGkFtQnFfU2koSBDF6+BBjo5vv8W/EJW/ctlutvRbo6w0fEjRj0mgPVye1x/cT56/+9e9RzmBD0/SVqHimxdfX44cE+EybEBHg48Hlqp/heYUlar1TNE3/c/BUWlabY8fn8UIDfeZMHTdr8tihQX7s1wWM67GJJWUdxY5sRoYGEeEhMyeN8fV002xbI2MSd+490vHLcZlczgyvIUnSw9Vp2oSIiaPDzc3UUyMamoQHT5xTe0cRn5xx8OR5dltJEISrk/30iRHzpk8YO2KotaW52ucUFpdFJ6iPglWTnp3HhL8kSbq7OE4eOyIiPMRQo/yFWCw5dPKC2s24WST6dstOzRBHINAfMTRo5qQxgb5eTCarVCbLyi3sfqbZv0fOnDh3VW0hSZLeHi4zJo0eo7xkbr6Jzi0o0dpFrVJb1/DZ97+p3c9IkvRyd5k5SZlDqZbDWlBc9sWP27oQZPTSgeszkTFJX2/+QzOmdHG0nzpu5KQxwzXHJJSWV/7v841qYV9yevbR05fU9oOzg93E0eHzpk+YOm6ks4OdWjuWlpW75+AJzWuqpzZJU15hibBZ+aZFoK83NMhv1uSxgb6eau2PcvRLTKJYrBy5weWS/t7u0ydG+Hm5ayRa0MfPXVa7HfTZydCPtwwelxsW4s/eG0mpmbV1Dcz/0zQdm5SmGvfSkqnibG2h/q3V9FLzLhKLtb5qcHd19PN273iTmkWi9d/9ev5qNHuhqbHRe6+unjFpdN+0Ntl5hZpPCMZGBqM7Ef2DCgYR9gCRSPzFxt/VrgcmGljz1ENTxo3U/BUejzt25NCDJ8+rYp38otLcgmLV4AOKojSzNVr6FYQp6TnM4C1GbHJ6fUNrnG1qbBQRHspcAyKR+Ne//lMb9BPs7/3p2y8ODfZjopPtuw99uel3VdqJXE799d/R2VPHtpeEN5ARBDF+VNjbLz0W5Kd8YqEo6vCpi+9+tpHdZy+XU7GJacsXzFRlQldW1x47e5n9aszB1vqL916ZNGa4akl6dt7zb33KzqiprWsoKi3XrLKkhiTJGRNHv7dmNTPAkabpk+ev/e+LjewGUS6n9h05s3DOlNvucw9Xx3dfXj1l3EgmuCyrqH7zk2/V+ndTMnKra+tUI01pmj508kJNbevNWI/Pf/bRZc8+slxVT6ahUfjhN5t3/XdcdXuWU1RmTgFN07dtTJ0d7N54/tE508Yx7XhGdv7aD7+JbluCJjO3oLqmjv0SJiou5VKk+kv2sSOGfvTGc6qRANeiE9797EfNh9IuqKyu3bX/mNoNw8HW+r01T82eMpY5E0orqtZ/+8v+42dvW2L28GnlIDb2EnNTkzdffGzZ/JnMcbkRl7T2g2+YcXWMy1Hx567cmD9zUue3ubcPnK4mjxmx9av3pDLZpt93xydnqJabmRi/+vRDzGtfA4G+ve3NE6++sWnjtr/VGh87G8s3nnt04ZypzI5qFol+23Xgx193qdJemWFVP23f88Frz6gig+j41GrWfjAzMX5/7dMLZ09RDRaUymR//3d8/Xe/qD6HpuljZy6vXDyXncHcg5vUnojwkHVrn2baH6lM9t3WP3/4dZdmM+7u4vj+mqcmjx3B5XKlMtlPv/+z4ecd7POzuLSipKxSdTvos5Oh328ZQf7exoYGqp2fX1RWUFJm1fJs0CwSs3MwCIIYEuSnf7uiWL3avDNIJYI5yqOGhVhZmHWwslQm+/G33XsPtykzoAwVnll176zJ/dLa8Hk8OUUpFAp3F6dAX89O/hagB7oHUBT16679uw+o93bweNxHli1YsWh2e43XsBB/G6vW3o6GRmFsYprqx6qautS2CdC3/pzyKVw1FlgskUZGt8n98HRz9r0VgqRk5KglOTna23z+7ktMU8i0wo+uWPD0qqXscet5hSWdf1E4oESEhXz70WvM3YvJNZ83fQJT+YS9WnllNTuttqFR6O7i6OflbmqsHO7N43GffXQZu3ltyYpxXzRnKrvrRSKVduYt8KQx4V+89zITPTNN7czJY75492XLto1sQVFpZHRixx9lZWH++buvzJg0WnWw7G2t1jy9Sm2QU01tHbv7QSSWGAj0hwb52VpbMv1hk8eOeOqhpexqjKYmRisXzbU0b90khUJRUVVz235fKwvzL99/5d7Zk1WBha+X2+vPPaI2arChUVjPepeiDG7OXWEHKBwOJzTQ5+t1a9jjaCPCQ7/7+A3N0TxdEJuYppbUaGps9PGbz8+bPkH1HOVga/3JW8olHX9UfWPTgWPn2LGOHp//0pMPrLh3luq4jBga/Nk7L7HnuBaLJQdPnL/tO3G2Xj1wXeDsaDdj0uip40ay/xxTNXxUWPDMyWNmTh4zYXS4qjrKlRtxkTFtTmlrS/Ov3l+zdP4M1Y4yNDB4etXSd15+kv3iQqFQHD97RTUmhKbp4tJy9jdyc3GYNGY4u8nS4/PvXzR71bL5RAszE2N/b3dPN+f6hjZXaE9tUnu8PVw+f/dlVfujx+evuHe25glsZmL84evPTpsQwZx7LRs/K8C3TQkdsUTKjmL77GTo91uGp5uzAyu5sb6xUbXbS8oqc/KLNBKgb/OBvdq86/H5j9+/MPLojqyrh47v2vj4/QunTxrdweOKQsH5e//xn//Yy36mUj4LPbzsoaX3aI5u7+3WZnR46IHt32ZdO3j92M7/vfLkgpmTNN9jQAfQA91dh05e+PHXXWqdWwRBzJ4y7vnHVnTQY+HqaB/k56VKIaVp+nps8qpl85mKvHmFJe3lPKVl5VXX1jOvGssqqtgvpwiCGDEsyML8Zrnfq9EJ7FaAIIh50yeo5ZOQJLlo7tT/jp1VRRhyOXUpMnbpPdMHV21ggb7eg0vnsdsR5ttFhIX89td/7HCtWSSWyGSquTZ8PF03f/Eu8//VNcqKSFo7HqwszblcZQlC5kc5RYk6fNHPRGlPPrBEs/rymBFDZ04aza6vIpPLI2OTOqgQwuFwJo4ODx+iXlvAxdHew9WJnd4nlcvZ89waGRq8+cJjt764qLCk3NTEWLNSh7mZidrAF+Z9dMemTRgVEaaesefr6eru4hiX3JqXL5XJhM2tI2tr6uoTWF2YTNbNoysWqo0T4HA4AT4eDyyeu/77XzT78DqPpumo+GRRy3tzlanjR00cE662prGR4RMrF1+LTmDnWarJzitMazuPg5+3+4JZk9TumuGhgVPHj9r1X+shTkzNKiop63xFjl49cL1NKpMdPX2ZnQlDkuT9i+ZMiAhTW5Npfy7fiN1/7JxqYVVN3cnz14YE+jJ7lSDbREkZ2flbdux97P6F7IKeXC73yQcW3zNjoqO9jdaqLz27SZpa2vyxak2Hpbmps4Od2sPbiGHBEWEh7CUWZqYerk7sfn2ZTMbe1D47Gfr9lmFlYebj6aqqFyGXU1FxycsXKONF5fgf1kOFrbWlj2e7pSpVeq9553A498yY8MYLjzGPMUF+3kFrb1O84tzVqM9/3MbOIOLxuKuWzX/64fu01l7s1dbGw9Vp/dsvMOs42Fo/+eCS235fUINkl26Jikv+aMNWtb40DoczfEjguy8/0fFcfQYGgjEj2uQbpWfnqkY0J6VlscMgPq/1UaeotDz/VtJzSkYOe9iioYFg7IhhzGdKZbL45HR257SBQH/0rewONgdbmxB/H/aSrNyCmluZZ4OFpYWZ1tdP1lYWBgZtbioyuZw9qyKblaV5kJ+X6s5E03R+Uelf/x594tV1//v8R3YYp1AoG9mON8nb0zXIz0tzOY/HnTRmhNqMPLkFxY0a9VtUuFxSa6VwQwOBadtigjRFt1e2wtDAwM/Lnd1jXdfQePL81bfX/7DiqTfUxoPL5VTHXVc8Hnf4kEDNdt/YyEjtJaaCVshYu66qpk5tkl4HO5vhQwK1/pVxo4Z1/Er0tqQyeUZOAbsfTo/PnzR2uNabvZ+Xm9ZDppKelac2MiEsJEBzC5U5WiOGsi/b6tr67LzW/jOd9OyB6wMVlTXxKW2ekawtzWdNHqM1+hTo682fMclA0KbHNyoumSn3S5Kkm5MDyYqhxRLpxm27x85/+L4n1n639c+ouGSms83C3DTQ17O9mok9uElatQy9UA+v9fT4Ji0dnyoEQYSF+KslHhAEYdO2cjBNK1SvGfvsZBgItww9Pl+tEjOTk0bTdHR8Cjsz28vN2e52df17tXk3MTZcOGfqbSdWUyktr/r4my2qlG7muN87e8qapx9q70N6r7UhCGLGpNGaFSdBJ+iB7jplGZpPf9CsQuDh6vTRG891psj8iKFBFmamqgzdsoqa1MwcN2cHqUwWk5iqStsyMzEeN2rY0TOXmaatsUmYmpE7YmiwstP61pAUhquTsleb+f+GxqbS8jZhipGhAfvtmApJKmcBIIjWouBVNXUVlTUd1GQdgCzMlJ0ymssNBPp8Xtu4U6HoYMSeRCpNTMm8Gp0Qn5yRmJZZUlbZ5RfiHi6O7T1EuSv/yVgsae3prK6tEwpF7d3+lbOT2Gg5HATB0ddv8+1omqba/3bMPeNKVHxsYlpCSmZWbsFta4m0R19Pz9ZafU6floc9rtpM2oq2O7yquk5tlJ6jnY1aYoCKnY2lva11B13CtyUUNrM7rpQhvrGhu4v2zBB9fT0/L4+zl6O0HnSapnMLitn5lMoBlK6OWoMwJwdbIyMDVX+eWCLpTn2MHjxwfaCotFxtn7s6Obg43Uxk0uTr5WZjZc6u5ltUWl5b38BcPsOHBtpaWapVURCLJVei4pkqtibGhqEBvmNGDJk2YVSAj6fWw9Gzm6RJINC3sdLy+lstNuJySScHW80tFAj02C0wE8P18ckwQG4Zwf7eJkaGqqSv4tLy7PwifX29BFbNik4mQPdq825nY+WjS4l3zfq2CoVCLJa0l4XSq62Nvh4/LES3GcFAEwLoLqqta3j/y580s+IsLcxaBpF01Imllq98Nfpmsy6WSG7EJc+YOLq6tj4ts/XFjZOD7dxp4y9ei2G6uimKjklKW7l4TkOjMCYpTe3xVNWIi8VSduIp8/l/7z/Onp5DJTGlTT0dkVhSebvCar1HoWxYdG7UjAwNtLanJEl0cmaylIyc7bsPnjh/Va20Z3s6bn0IgrC2smivRqmZxhtYYbO4g7sgn88zNdE+YQFPI+tD696rrqn7+8Dxf4+cSc/O77jih2r7O84v5PN4qmIvajoea9UoFErb1t81NTHWLN/BMDQQdHMaeYlU2sRKIFHePPh883ZKNZEkaWtjqRbKtEkqra5tG+UorkUlqOXaMqpr62Wy1q+pUChKyiu6MLyvxw9cz153WlXV1KlVurC1tjAxaveNnKmxkZVFm2hV2Cyuqatnpsvx9/a4b8HMH3/TMhqP0djUfPlG3OUbcV/99EeQn9dDS+ctmDWJPVdlj2+SJj0+38hQyxWqdrj5PL6xttU6yN3qs5NhgNwyPFyd7G2tVVvSKGxOTMk0MzFSvXe9mQAd6KPTpdSzzbvy/LGy1Nplo5Ozl2+cuxI9Z+q4Pm5tDA0N2CW3oWsQQHeFWCL9YtPvZy9fV1tuIBCsfWaV1rIbWpkYGY4KD7kWc3MeCoVCEZuY1tAkzM4rZHds+3t7hIUEODnYNtyqSJDekgZdWFLOfsoU6OuNGzVM1RDL5HK1OTUam5p/27W/MxsmlcqE7acT9JT2btYKBaeDPtT28Pk8zVCSmSH2tvcQsUS6advun7bv0Sll8LZ3JvY7NTU8Hk8tW1FB0x1k+nJJLq+dTyPJ2996z1y63plSXDp9Oy6Xq6enPVAmNaoHssnlFN220oWeHr+9P8fj8dr7K51E0wq1Hctr0d76Hb+TVcuMVA4vO3fl+LkrndmSuvpGXSPU3jhwPXvdaSWRStU+ysjQsIMN4/P5apeDXC4Xi282X1wu9+lVS2vrG/7cd6TjbHiaphNTM1/7cMPf+0+sf/uFAB+PXtokTSRBaL3e1f4El0vy+V287fbGycA2QG4ZamnQNE3fiEs2NjasqW3QNQG6V5v3Dh77O0/YLPr1r39Hh4eqRi71TWvTQScCdB468HVGUdS2Xft3/XtMrdwVj8d97P57ly2YqcPeVw5xCzVhTYWaW1CcX1ialJrVdOtS53LJ8NAAWxtL9oymRaXlhcVlcUlp7IdRBzubnprFnla0m0fbk5QdXlqucIpSZiHo+mHKSkJd6nmjKGrz9j3fbf2zveaVx+P6eLqOHBbMfponCA5B3Oby6WC6BAVHoXb+EAShWbW6zQqcLvUrttSZfu2Dbzq479rZWI6PCGNGqXe+A4YgONz2BlR1uKlM1Sf2EqlU1l5TT8kpds9KFxAEofZd5C3aW7/jM787fbRqAxn768D17HWnFY/LVTsHaLrDwFehnndEkG0uB2Mjww/WPvPj+rfCQgM6vkxu5ivHJ7/07ufskvk9vknaTrPbX6EE0YkD1JcnQw/pwVuGZhp0enau2rSRXu4utm3Hi/d9825kKOjaqx410fGp+4+f7ePWRiDQ62bHBKAHuiuOnrn8/S9/aZbdmDd9wnOPLr9toVA1ft7ubi6OqhmJausbYhJToxNSVK/nTE2Mg/y89Pj84UMCD5w4x0RdjU3C+JSMa9EJ7CBsSJCvg13rSxk+j6c2TEqgr+fsaKe1m1YNSZJqQ9N6g0KhHkQyKIqS6J7Spwyfu9ScJaZmbd9zUG1SX309fmigb0R4yNAg/7DQABsri31HTsckpqpuqbe9XyoUitq6+vZaQJlMptbZIxDod7lrqgMNjcLvf/lLbYJMglCmMI4ZPiQsNCAsJMDTzamotGL56tfZw2E7EUCrB6adZGRowOfz2FWWGhqbmkVirdmlQpGok5PGtUdPj29k2KajSCKT1bFKp7PRNF1eWd3BfcuwbeINSZKOdjbtpbKoYU8+2o8HrmevO62MjAz19Pjsa6q+USinqPYSFSQSKTNPkIoen6+a2obB43HnThs/e8rY1Mycw6cunb18IzUzp4MO6ZSMnL/+Pfb6c4/03ib1md47GdgGzi1DLQ26oLisuLT1lSxBEEM7nQDdS807My5F5y/WUhZw9YNLfvh1l2q2dplcvn33ocljR2pmB/Vea8Pn8dvr/oDOQwqHbqITUj/85me1RDFl+fSw4HdeerILzauVhdnwIYGqAFoup46duVxS3lrAztnBzq2l7E5wgI+ZqQlTS18up06cv1rIys/j83jjR4Wxw3cDgb5a8qidjdX27z8aODOk0AqF1qxfiVTWmRJCPbMNNH383JWKqjbZe2OGD/nojefYk8oy/XOaE592/OElZZXCZu1xYVVNnVrxFnNTE0PWqP+ekpiWqTaduL2N1ftrn1ZNINI6zk/RJqjqTHda19haWxoaCNjRSUl5ZU1dvdYdVV5ZXVrR2RkftTI2NFArbtrYKMwrLA4PVa8JyCR9pmXlthdAEwRhZ90mQ5okidefe2ThnCmcwXPg+uC6s7WyMBDos/v8Sssr6+ob2YXn2Kpq6qpr21yDluamWl9qkySprBfm5/3asw+XV1ZfjUqIjE2MSUjNyM5XC5IUCsXVqIQ+2KQ+0DdX8cC5ZXi4OjnYtaZBUxTNfuQzNBCEdC4Bulebdz6fp2ufjbWl+fq3Xpw4OjyvsGTb3wdUfzErr3DXf0fXPL2KfTR7tbXh8bidyf2DjuERRAcFxaXvfPqDZnlmL3eXj954TjUFl05Ikhw7cii7XlJkbGJ+UWtkHODjYdnSars527s42qmWX4tOKCxprVhkY20xLNif/ckmJkZqhXXr6hvZz/Fqo30rqmo6Myqly5QZFmov7pXlgbW8VmtsEtZ2r9Ox8yQSaVJaFrvptLIwf+OFR9WaV6aXVC2sum1ORU5+ETPZtaaM7Hy1+kQOdtYmHdY97Jq0zFxVOhBzvj2y4l72BCIMYbNILVOii/35nWBrbaE2fqW0vJI9ixDbuSvRavOi6YoprMH+OjK5/OK1GK1BZFpWXmJqVnsf1TKDrjP7PT5F0Vl5hVovnIqqmvyi0i6XR+ipA9ez152yX07jvNB83LC3tVY7xIXFZRnZ+e19bExim7kGWyYlcWXaPbUtLywpU9X6tLOxunf25PVvvXB816bIozteenIluyFtmYWuprc3qW/0zVU8cG4ZLWnQ7aY421pbdLL8Ra8277dNJVJjamz0/pqnp45XziO7cvEcZwc7tfnGk9Ky+6y16fJQY2BDAN1ZtfUN677crOoqVrG2NP/wtWfYCcq6CvbzdrS3aTPE6tYV0lJqN4hpJS3MTIN8vbSuxrzzcm37AkiZSRbiz35Mb2gSnr18XfPyKygue+j5d8KmL/cdu2Dc/IeXPP7q+19sYper7BE8Hk/Q9v2gWCzROiA6Nim1hjX5dq8SS6RqPcFGhgIrC/VyVFKZLCElQ23XKTi3SVArr6o5cPycZj3XJmHz0TOX2W+fSZIcGuyna/7PbdE0XV3bJo2EJAmtT3rp2Xlqg7vpdkpld5+ludnQoDYPexKpbNvuA+Vt31Az1dB37j1827m1O0aS5MhhQWoDwk5djLxyQ1kBja2hUbh5+z+qV6ta+Xt7sGfGUSgUF65Gq0VazAnzybdbx96zynfM/OEzVsx74PnVaz+MbVszp28OXI9fd2qBhdaEECsLs9CANnWCG5qEu/Yf09rDXVld+8+hU+zLgc/jTRwdzqQTxCWlP/XaR/MeeH74jBW+Y+aPnvvQ/z7/UXOWNVtry0eWLQjwcW9vV/TgJvWxPruKB84tQ4/PH9Z2S9i83F3be2/Ql827roNS7GytRg4LYv7f19NtyT3T2MFxaUXVtr8PqOX19V5rw8zZqdP2gyYE0J0VnZB66Xqs2kIejztz0hiKps9evtHJ/y5FxqqVI7W3tR4apH3wn5mJiWpyEC6XO3yolnkrmM0YN3KYZvWAiPBQdmlShULx9/4TZy9HsdehKGrf4dNMR6lYrCweeS06saauwahziVadx+dxLdu2XGKJ9PjZK2o3sLSs3E2/7+lg+F3PIkhCLcOvorr2RlwyewlN04dPXjx5/hp7oUKh6GAgmmqdHf8cPna2zaBpiqJ2/Xf8UmSbmW8tzExHaUzp1yPUKgPI5dTFyFi1+CMrt+Cn3/9R2+cyWbsD+7qJJMnZU8aqjXaKSUh97cMN7FFflyJjn3trPbuOWJcNC/H382oTWtXVN771yXenL7YW0ikqKX/tw2+OntFSsYvNy91FbWK2xLTMrTv3qd35ouNTz11RXmhyOVVWWR2XnJ6Ska1TPb6eOnA9e93xuOrVYOQUpfbdmcZq1pSxailtx85c3rLzX7WsZWGz6MuNv8e1vdn7eLpOHH1znkiBQC86ITUuOb2sspr53UuRsacvRmpuW219g9pcHhbmJr2xSX2vz67igXPLYNKgNZe3JED76nVuuEivNu/dQZLk0nume7m5sBceP3tZ7am+z1ob6BrkQHeatqHrcjm1c9+RnfuOdP5jjAwNfvz0rWnjR7UeAx533KiwA8fPq+XwaaZtBPl5WVmYaU4qYWmuTKTW/Ft+3u4TRw/ffeCEakl1bd2L73722IqFyxbMcLS3rayu/X33gS079rFvIabGRgvnTOnx3lAul+vr5UqSJPtB/9DJCyYmRk+vWuriaF9eWX3wxIWfd/xTUtatnFedGBsaqvXliMWS9d9tlclkC2ZN4nK5SWnZf/xz6NDJC+wJa5jX1mpjjLSqb2xau+7r1MycFffOdnKwLSwp+/Wv/Tv+Oax2n4sIDwlkldzqKSRJujrb87hc9ql14Ng5Y0ODp1fd52BnXVhSvv/Yue27D6iNT2LCLJlM1skS2roKC/WfMDr80MkLqiUKheL0xcjrsYnDggPMTI1zC4rTsnK7M4M3m7WlxfKFs1Iystm7vaC47LFX3gv09XR3caqpq49LStec6UCTkaHBojlTr0YnqM4HuZza/Mc/+UWlqx9aEhrgI5NTpy9Gfvr9r+zMk5Z5v8a4tj9tR+8duJ697ghCmYHKXtLYJDx14VpooK9Q2ByfkhEWGsDcuUeFhUwcHX741EXVmhKp7OvN29Oycp94YFFogI+coq7HJP247e8rN+LZ26avx1+1bL5qIioPV6fxo4axG7GGJuHrH21Iy8pdNGeqm7MDSZK1dQ0XrkX/tP0ftSIValWJemqT+lhfXsUD55ahlgbdJgFaY8bH/mreu8PVyWHl4jkffvOzak82NAm37twXFhpgdms4Zt+0NtBlCKAHhKFBfrY2lprZ1YG+XuxhK04Odm7OjpoBtK+Xm9Y5OfX19B5dce/lG3HsT66rb/zqp+1f/bRdX48vpyjNYmqzpowdPXwIpxeEhwaamhixiyq0DEA++MeeQ3p8nlQmVz2i8Hk8zceJ3sB03h85dYn958ora9Z+8M2bn3zHNFhaf1FZ5b4lBbC9ppx5R0bTdEOTcMPPOzf8vJPP48kpSvMxzNrS/NEV96rN3tdTQgN87W2t2anYUpls298Htu85xCXJDnZyXX1js0jcS1tlaGDw/GPLE1Iy1DqYG5uaL1yLZi8xEAj4PK7ae9guWDBz0vkrUUdOX2IvlMuphJTMBNaUEFwuaWFm2nHW9fSJERNPhrOrscrl1KGTFw6dvMD0FGruVS9355WL5nRysoweP3A9eN0RBOFgZ80e2ERR9MZtu7fs2EfRtIWZ6bbvPmAGYxgZGrzw+IqktKz8ota3CnI5deD4uQPHzzEhnebFRRDE/JmTF86efNtG7JvNO77ZvENfWUGckCjLIKpfVrbWlkvnTWcv6alN6nt9dhUPnFsGkwadltU6oRirAnSbjtt+ad57xPyZk/YfOxvDGv4RGZN47MxldjHcvmltoGuQwjEguLCm4Fbh83jhbcthmhobqaXxMf0TY4YPba8ASLC/99pnHjYx1vKvEqlMM3lxaJDfK6sf7HguiS4L8feeEKHlNahCoWDfAh3tbR66b56uQzS6bNqEiFBtKTRyOcVuXp0cbNkjbBQKRUZOvrT9EsVmJsYrF89hd9fJ5K2RiopAoP/coytGDL2ZG9fjPN2c5s+cqLkzaZpmt7xGhgZBfl7srLjS8spenY0yyM/7f6+utrTQPoM3w9BA8NKTK33bZl90LXPP2MjwnZefCNf2oob1ycScqeMXz5vWcXagsZHhmy886u/dZqsYMrlc835mbmry5vOPaX3E7ZsD14PXHUmSIQE++hoVZGVyOU3TYomEnaAZ5OetHF2tLV1V7eJiEAQxfWLE2y89pjaJYLC/suaGWs4PQyKViSVSzctKX4//1ENLhoW0SbXvwU3qY315FQ+QW4ZmNWiGt4eLrbVVvzfvPcLGymLVsvnsXSeWSLf9fYA9a33ftDbQNQigBwSBvt7YEUPV2kdLC9NAv5sJ0AySJMOHBKrdvUxNjCLCQzr48EVzpnz4+nNqlby0Gj4k6NuPXnNmJY30LAMDwatPPaiW1KXGw9Xx2w9fD/braJ2eZWNl8e5LT7DHRGsK9vf+9Zt1MyeNYS9MzchlVxJURyh7Pd99+UmtN36GgUDw2jOrHl42v/f6Obhc7pMPLO54dkxzU5MPXntm7TOr2OF+VW1de5UxesqsyWM3fvqWj6f2AfX2NlafvfPS/Qtnq5Xiapkxpyt/ztXJYdOnb82dNl7rG22Bvt6jKxZ8+s6LRm1DJYJDaBZM9fZw/WH9m2p1b7SysbL49J0XZ05uc+b08YHr2esuIjw0qJ2PkkiltW1HOE0eO2LL1+8NC/a/7YglPT7/gSVzv163xtpSywQZC2dPWf/2C3Y2lrfdPCaOfPXphx5evkDrZdVTm9SX+vgqHiC3jCA/L7U0aKYCdCcToHu3ee8h0yZEjAprc/tOzczZc+AEO4OoD1ob6BoE0APF8CFBluZteuNcnRw0s+78vT2s2rZrXu4uHdf0IUlyybxpe7Z8uWTeNKO2hdlV7GwsX33qoe3ff9TbT65e7i5bv3rv3tmTNRPmDA0EKxbO2vXT56OH98pwug4MHxq09ev3xgwfonnHNTE2XP3Qkr82fRrk5xURHipgFXMoq6w6f7VNvoEakiQfXDpv23cfqk1zxdwJQgJ8ftuw7skHl/RSnrGKlaX51+vWPHb/vZoTz3K55MTR4X///NmyBTMDfDydWOcbU5Jcp8lvu2DcyGH/bduw/q0Xxo0aZmVhzuNxjY0MQwN9Xn3qoUM7flg4Z4paCTYmmOB2tYKpo73txk/f2v7dRwtnT3F1stfj8/X1+B6ujsvvnfX3z1+sW/uM5rglUjn/nJY/5+/tsWPjJ68/94ha5S8VgUB/3vQJu3/+Yt70Cf1+4HrwulPepN9+ccTQIM0AVKFQaCbbDAv2//vnzz5958UgPy+tES2Pxx0dHrr16/c+fuO59kY+kSS5YNbkvb98vXLRHFWGqCZ9Pf60CRE7f/zkmYeXdZCS2yOb1Mf68ioeILcMT1dn9tRgzLka7N+pCtB90Lz3CDMT40eWL2D398vl1K7/jmXk5PdxawNd0JrKBneDyuraKzfiUjJyyiurxRKpoYHAwc5mWLDf6OFD2msoe0lmTsGZS9czcwuahM2mxkbB/t5Txo3svc7vzqAoKi4p/WJkTF5hiUwut7Y0D/T1mjZ+lNoTS9c+OTYx7eyVqPyiEj0+38nBdkJEWFhIQB+nqRWVlJ++GJmSkVPf2GRmYuzm4jBl3MjuVGDsA7V1DQ+/9L/o+BTVkmB/7+3ff2Rr3anOSF3RNP3lpu3f//KXqmE0MjTY+OnbU8e32/knlkijE1Ki41MKS8oam5r1+HxLc+W7o7EjhrV3t+vHA9dT151UJrsem3QpMrakrFIml5ubmfh4uI4KCwnw8WgvvqFpOiMn/1p0QkZOQV19o0KhsDQ38/NyGztyqJd7Z7NamSqQ16ITktKyikormoTNCoXC0MDA3tbSz8sjIjxUp3r8PbVJd/BVPHBuGQO2ee9LfdDaQOchgAaAPkXT9N5DpyJjk+xsrGytLGxtLO1srJzsbW2sLDRjr7KK6oeefzslI0e1ZMzwIVu/fl/rtIXtSUrL2r77oImJkZ21pa21lZ2NlYOdtYOdtWZZX5qm//f5xm1/H1AtsbQw+23DB1qnLQQAgLsWqnAAQF/LyCn4e/9x9usvU2Ojn7/837hRw9TWLCwpZQ+pYeqmGxnqVhuktq7h0MkL7OwCgiCeefi+1597RC1kb2gSpmXlspeYGhuxK+MCAAAgBxoA+hpJkk4ONmpDAxuFzUfOXFKbIKCiquaHX3axZzjjcskhQb66pr5YWZqrZY4qFIqzl6OKSsvZC6Uy2R97DqkNuvJ0c7Lp7zFkAAAw0KAHGgD6Wmigr1q5ZYVCsXPv4ZT0nDEjhpibGjcJRdn5hZevx6mVZLa1sowI13mMqbODnZeHi9o0EykZ2cuefH3q+JHODnZyiiouq7gRm5SRU8Ae/87jcaeMG9lLxbABAGDwQgANAH0tyM9r6vhRf+8/zl5IUXRUfHJUfJuJdtXrNE8bpzYpd2eYmhgtXzArJiFNJG4zf3VhSRk73VlTgI/nzMljdf1zAABwx0MZOwDoa/p6ei8+cX9nKpuyRYSFPLXqvq5V/ZszbdzKRbN1+l1rS/PXnn3YwbZNIS0AAABU4QCAflNYUvb+Fz+dvhTZ3oS6Knp8/oJZk994/hE7bXPIdZJIJN78xz8//7H3thODEwQR7O+9bu3TI4cFd/nPAQDAHQxl7ACg31AUdSMuef/xczdik3ILiiVSGftf9fh8TzensSOHLp47LTRQy3y8XVBQXPrf0bMXrkWnpOeoRdIkSdpZW4YPCbxnxsRpE0ZpFrkDAABgIIAGgAFBLqcqa2pr6xqkUhmfzzM1MbKzsepgPrnuq66pq6lraBaJCUI5YYqNlaVO5aUBAOCuhQAaAAAAAEAHGEQIAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADpAAA0AAAAAoAME0AAAAAAAOkAADQAAAACgAwTQAAAAAAA6QAANAAAAAKADBNAAAAAAADrg6bIyQHfJ5PLNf/x7Iy5FoeDwuNyVi2dOHTfiTtqtFVW1n2/8o6Kq1kCg9+zDS0MDvTv/u0UlFV9s2lFb32hsaPDC48v8vd16aqsKisu/3LSjrqHJ1MTolSdXeLo5cfpVs0i8YcuutKx8DoczLNj3uUeW8vnttkUHT17ce+gsrVBwOBwnB5u1T620tDBrb+UrNxK2/nVALqeMjQxeeny5r5drVU3d5xt3lFVU6+vxn161OCzEj9Mn+mufd+cM7I7eO3uBUV5V8/mPf1RW1xkY6D/3yNIQf6/B0oa3d270xjmD8xD6DAJo6FMlZZVRcamV1XXMj2cvR48ODzE0ENwxh4Gm6Zq6hqqaOgOBvkQq1el35RRVXVtfU9cglkhlcnkPbhVFUdV1DbV1DTK5vGc/uWsE+npWlmZVNcrTIC0rr7a+0dbaQuuaUqksJjG9orqW+VEkFucXl7UXQNM0nZyRU15Zo1AozEyNra3MW747XdtyRPT19XQ9IoNxn3fnDOyO3jt7Qe3IGhoIpFLZIGrD2zs3euOcwXkIfQYpHNCnYhLTq2rrVT9mZBdk5RbhGNxtSJIM8HZnep1r6xrLKqrbW7Oiuja/sEz1Y7NIkpqZR9O01pVFYkl2XrGipa/a083RzNS4dzYf4O6FNhyAgR5o6DuNwuZrMUk0TRsZCpwd7dKz8puaRZeuxwf5e3JJPMvdXdxdHM1NjSur65rFkryi0vYyDXILSmrqGjgcjoW5aUNjE0XRqZl5EqnMQKCvuXJ1bUNpRRWHw+FyyWA/L+akMjQUzJoyuqFRyONxnexte/+bAfQKY0ODOVPHNAlFfB7PwdaqX/Yy2nAAFQTQ0Hey84py8os5HI6NpcWMiaPyCkslEmlMYlppeZWzAyKbu4uNlbmzo11ldR1N05m5hRRNaz5EKVMy0nOkMhlJkhMjhl2MjKuurS8oLqusqnV1ttf8zMKS8voGIYfDMTMx9rqVc2xiZLh4zuQ++U4AvcjE2GjpvKn9u4vRhgOooNsP+ghF09eik4TNYg6H4+XuFBbi52hnzYyMiU1Kx2G42+jr8f293QiCaBlvV9bYqAx81TQJRRk5BUzf2/AhAU72NsqUj/rGnIISzZWVgXhOAZNJ6eRgY2tt2SffA+BugTYcgA090NBHqmrqYpMzlOcclzsk0Mfa0jw00Du3oISi6MvXEyaNCTcxMtT6ixRFVdXUy+RyPT7fytKMS5LCZtGNuNSk9Oza+kZ9PT0HW6vwUH8/L1cul6v+i7X1MlmnxqaQBGFuZqI5FEYkliSlZadl51dU1jSLJcqUAAOBg41VSKB3oI+72l/USiSWxCSmJ6VlV9fWEwRhb2sVFuIX7OfZmd/VlUgsuRGXkpSWU1NXz+fzPFwcx0cMdbBVPqh0RkFxeVR8an5RaWNTM5/Ps7e1Cg3wDg3w1loig6Koyuo6OUUxx6W5WXT2SkxqZi5BkL6eLhNGDe2gVgaTBu3n6SrQ1xOJJVXVdZU1deZmJmrrlJRVlpQrUzLsbC09XB39vN0S07LlciopLXtCxFCybY+1RCrLyitSKBQEQfh5uRka6KudP1yStDAzEWjL/dD1uw+ufd61M5Cm6fyispjEtIKSclXaQGigd7Cf1233CZtMLq+uqZdTFJdLWpmb6enxO17H2sJc9fldvvY198CNuJTk9JyaugY+n+9sbzN6RIibkz1JkjV1Dc0iMUkQFuamWvOCunCMemSbOzj6yjPZ3FSgr9f9re2bNrybeu8bAXQHzj/oI4mp2aUtwZCNtUWgrweXJEcODTx14bqwWZyVV5SelT98SIDWX6ysrnvr001lFdUero7r1jyRlpn3665DZZVthp39vf9kkL/nkw8sVL24ZzJi3/1sc1FpRWc2jySIFx5fNmPiKNWSJqHov2Pnj565UlvfqLk+8S/h4er48H1z29tsDoejUCiu3Ej4bfeh4tJK9vK9h84E+XuufmBhD5Y2o2j6wtWYP/45xt4z56/G7jl0eum8qUODfDv+9dLyqm27D1+NSpRTFHv5noOn3ZztH1wyJyIsSC1gLa+seXP9xsrqOm9352dWLd6887/0lrJ0HA7n3JXow6cuv/fq4x1n5rg5O1iamxaXVTY2NRcWl/t4uKitkJFb2CQUcTgcHw8XMxOjQB93fT2+WCLNzCtsaBSqBdy1dQ0lZcoTTE+PH+Djrtraqpr6dz77qbisUl9f77VnHhgdHtL97z6Q9zmPFZZ1+QzMzC38Y8+R2OQMimozXvPvA6fcnR0eWDwrIjxY6z7RVFxa+c5nP9XUNRgbGb778qNai68VlVS88/nm2roGUxOj91953N/HvZvXvgpF0+euRO/Ye6y8soa9fNf+k1PGDX9wyexf/jxw7moMj8d99amVEyOGdf8YdX+b21NRXfvW+k3llTWGBoI3n18VHurf/a3tmza8y3r7GwF0B8486AtiifRqdKJcrmwEg/087WyUr9e93Z3dXRyZqsCXrsdTbZtITQqF4sylqG+27FK7Gyl7yxSKxNTsz37YXlDUWrGhO6pr69d/v+3Pf49rjZ6ZjcnJL/7yp53RCWlaV6BbtvarzX+qxS6qrf2057aWoqjdB05t2Pq35p4RNov/2Ht0z+EzHeze5PSctz/76WJknNpdipFfVPbFxj/2Hj7b3ieIJdJfdh1URXIMBztrqw57oDkcjqW5KZPKLKeozLxCtdoaMpk8KS2bpmk+nxfs50WSpJuzA/OZZRXVxWXqe7WwpLyuQXmwrMxN3V0cOv7T3f/uA3+fd+0MpGn6zKWodz/fHJWQphY9M/KKSj/fuGPXfyf7slZd16595hh998tuteiZOeVOnI/86qc/G5q05A71yDHqy/aq+1vbN234gPpGAN2EHmjoCwXFZcysGQJ9vYjwYObdpYmx0ahhQUxVsrjkjOLSSq0jw1TKKqp37T8plkhdneynTxwZ6KPsAsnKKzpy5gozNrGotOLQqcurH1rIDEfT1+MH+3vZtz9cXS6nMnMLmLRsM1NjJidbdd+NS85kMg1CA7wnjQlzc7Y30NdvahZl5haevngjO19ZLq2hUXjwxMUgXw/NxACJRHohMo7D4djbWk0bPyIkwNtQoJ9bUHL49OX0bGVeb1FpxYGTF59etbj7FUguRsbvOXiaSVaxsjCbPXn0kGAfHpebnpV/+MyVwuLyy9fj2/vd/KLSDVt3MYXkBPp6Y0cOGTM8xN7GqlkkTsnMPXEusrisUiKV/fnfCTNTY3YPvUpRaUVRaYWJseE908cPD/Wvqqn77/iF0cND2nshrsLn8wJ93COjk2iFIq+gVCyRslNoauoacguVuc7mpsaersqbtJWFmbuLQ3FZpVAoSs8uCPLzVK1M03R2XrGkpTium4uDlfltYvfuf/cBu8/rG5q6cwZGJ6Rt3vFvY1Oz8grS1xs/csjYEaE2Vhb1jU3RCemnLl5vaBRKZbLdB08bGxvOnzGe0yd0vfYZFyLjVMfI0tx05uSIsGA/PT1+Vm7hsbPXsvKK4pIzmCz83jhGXdvmrun+1vZNGz6gvhFANyGAhl5H03RUXGp9S1eus4Otv/fN97McDic81H//iQvVNfVVNfU34lM6bnzFEilJEJPHhq9+YKGpiRGz0NfLdfTwkM9+2J6QmsXhcOJTM6tr6plZOcxMjV947L72Po2iqL8PnEpKy+ZwOAYC/UeWzQu+9XI5r6jsSlSiQqEgCWL2lNFP3L+AnbgZ6OsxbfyI73/ZzUQneYWlVTX1zo5achUIgogID3724SWW5qbMEi935+FDAj7b+Ed8S3SuTJytrbex0j6HSCfV1jf+d+y8WKKcMsPdxeG1Zx5U9b/6ebmNjxj27da/r8cma/1dqVQZCTE9lNaW5i8+voz9XjjIz3P6+JE/bvvnSlSiRCL959CZYD9Px5aRfGoMBPrPPrxkwq034MOHBnZy4308XA0NBE3NotKKqpraBnYAnVdYUl2jLBnu6mRv03JA+XxekJ/n1ahEWqFIzsiZN22s6rjI5VRGbiFzyAJ9PbQm2vbgdx8s+1zXM7C2vvGv/04w0bOVhdkLj903gvWxw4L9po4b/tVPO3MKSqQy2b7DZ4P9PPtmhkVdr33lA1ht/b9HzjHHyMvdec1T97s53zxGPh4uEyKG/fLngRMXrmutKd4jx6gL29w1PXVG9UEbPnC+EUD3IYUDel1Do/B6XArdMrpr+JAAs1v3EqYtDvTxYBroK1GJDdpKMbC5ONk9tGSO6m7EsDAzmT1lNDOgpL6hqYY1UUt7aJo+eeH6P4fOyCmKx+MunTd18rjhqn9Ny8pjkgHsba0WzJigGY0ZGRpMnziKifbEUmmTUBlwaHK0t35k2TxV7MIwNzOZO2WMfstn1jU0Vtcqixx3R0JqVl5hKVOq4rEV89WyFyzMTFY/cK+rk/a7WmZuYXS8MgVFX1/vkeXzNLMqzc1MHr9/gVvLTbGkvOpqdKLWz/HzcmOnPwr09dob4aTGycGGCY7rG4XsbHWaplNa6j0TBBHQkvrMLPfxdDEyMlB2UBWWVte1Huja+sbill83NDTw9XTtzJ/uzncfLPtc1zMwJjEtu6VzVLlty+axo2eGh6vjc48sZRJFKmvqzlyKam9Smx6n67UflZDGHCNzU+PVD9yrip4ZRoYGjyyfFxrg3avHqKfaq4711Nb2TRs+QL4RQPchgIZel5aVX1CsTPUzMTYcPiSAPeaDz+eNGR6ix1fey3MLSlIycjv+qKFBvjYt8zOrcXawNTZUxlVyOcXUyujYjbiUbbsPM11EMyaMunf2RPZb1NmTR//8+ZtvPr/qkeX3ONhrL6dgaXFzFDxNK2TtJOGFhfir0kLYXJ0djI2Vw9VlcnljO8F3J1E0HZuYLpUpUxcCfD2CfJV3MjV2NpaTRoeRGq+qaZqOSUpnNsCnpWNS65+wsTIfHR5CEETL+hkijd2rrHrhrayn0YXtNzc19mjJoZRKZTkFxaporFkkScvKUygUhgb67BGBTnY2TE5OdV1DboEyPGIUlVYw2ep2NpZMtbuOdee7D6J9rtMZSFFUdEI6k/Dg7+U2KixI62f6eLmOGRHK5PjGp2bV3coY6W06XfsyuTwmIY3JnR0W4ufn7ab5iybGRjMnR6iezXr8GPVge9WBHtzavmnDB8g3Aug+BNDQuyiKuhqTyLxI9fFw8WhJZmULUr59U97jxS0pmx1UneNySQ9XR61jrg0NBEyPjkKhkN9ubFNaZt6m7fuYnpIRwwJX3TdHLRAhSdLBznr8qKFjR4RqTU+UyeRFJRVSZlMVCgWt0Lq1Xq5OWrdWX5+vCr5vu7UdEwpFzI2NIAitqdjM1wny9zRsuWGzSWXyzOwCZuJrLw9nI40Sfqpf93Rz4vOUu7e0vIrpm2+7AuHsYNu1sfBcLjfA153LJRUKRXZekWrUWnlVDfMC18bSwsXRTrW+qYkRU6xDKpWlZOSqAu6cgmJxyx3Uy82pMzN4d+e7D5Z9rusZWN8oLCwpZ77XkCAfI42Nv/mxJBkW7Mv8emV1bYXG+LzeoOu1X9/QVFCs/C5cLjkkwIfZk5p8PV00C//11DHqqfaqYz21tX3Thg+QbwTQI5ADDb2rtLw6MVWZZ8zlkhFhwZoDyyzNTcNC/POLyhQKRWJaVmFJeXtZlTwez6Sl20wTQRDMjUrBtLvtKyqp+P63PRVVtS23T9enHlxkYtzmBasmmqYra+pKy6qKyysLi8vzCktzCkraS9tos7Um2reWvLW17QXfnScUierqlV2APB7XQVtfI8PWysLU2FBtm4XNoqpbr48vXIuLT1ImxWollkqZzrxmkbi+vkmtyLEen9+d+q9ebs7GRob1DU1FZZV1DY1MPm5WbmF9o/J7ebo5WbDK1ZGkco7uE+cjlUnP2flCkdjEyFAmk2dkF9AKBY/LDfLr1LTw3fnug2Wf63oGCptFTBTC5/E6rj/oYGttZGgglkjFYqnq6/QqXa/9hkZhfUt5DYG+nq1NuxnGJkZG1pZmTGm2Hj9GPdJe3VZPbW3ftOED5BsB9AgE0NC74pIzKquV0SrBIc5ejo7UNrKqrr6R4HAUHE5tbUNkbLK7i4PWbhuSINg1brugprb+x9//yW2Zx87e1uqZhxczxZi0kkpll6MSzl6OTsvKv2243Btb2xnNIolEquwZ4vN47XUZMqWRNf9VKpU1i8SqIsq1dbfPxqYoSiRRf1VKkkR3ZjRwsLWyt7Gsb2iqrW0oLa+2sbKgKOVUKRRFc7nKfly1+SY8XR0tzEwqq+tKyqsqqmpNjAzrGhoLS5QJ0GamrTN4d6w7332w7HNdz0Bhs5jpO9Tj80w7fKoUCPSZKEpOUX3z6lz37yKStZRk4fF4hgLtXZhMoR4DjX/tsWPUJy1AT21t37ThA+QbAfQIBNDQi5pF4qvRicx7eTlFpWTeJj2OViiuRiXOnBShNuyppzZmy5/7E1KUg99NTYyeenBhB6PN8gpLN277JzkjV2sPkYW5qaerY0pGbr8n3lFyim7ZQoJQ9g+1txqPS2q+xZZTlNZCvx2gFQqtv0JwtNcC6wwTY0Mvd+f07IJmsSS/uDQ00LuuoYkZymZqbOTt7qy2vo21MqmjsrquoVGYV1ji5eZUWl7NjMRysrfp4Imop777HbDPtaJoijnbCZLo4HsxX7ynXqH0EoqiFcpw7nYIZZjbe8eoD/T21vZ9Gz649j/czRBAQy/KyS/OyivS6VcKS8pbJmpWnxKsm2Qy+c59xy5dj1coFAJ9vVX3zR05TPsYKWa+t683/6nacpIgbG0sXZ3sne1tXJ3sfbxcXJ3sC4vL3/nsp34PoPl8HhPK0ApFB6mHNK2gFOo3GC5JkqQyeuByyVeeXDF5bGsdkr5EkmSgj8eJc5FyisrKLaJouqC4jOnxcrK/OWSQTb9losHYpAw5RWXkFE4aE55TUNwsEhME4evletvi093/7nfAPteKx1VuHZOz1PEkKcqv1vLqnFB2hPdAJ6vygaS7uQxt8PVuHiNKTjGvC7SSa/vXgXyMNPX21vZ9Gz649j/czRBAQ2+haToyNpmZitnJ3ualJ5Z3MLqrsrr265//qq6pl0hlF6/HR4QFd6aUbydRNL3/+IVDpy4zWQEL50yaMWFkB5t99MwVpgeUyyWnjB2+dN5UzTLPMrmcGcHWcufvt044QwOBgb5eLYcjk3ZU0EMqa30rqsLn85j31zStqKyu4/QfDzdHM1Pj6tr6gpLyxkZhZk5hs0jSUmjCTXMIEUmS/t7uBgL9ZpE4v7C0uVmUkVNIKxT6+nqBPh6dfHHcne9+Z+xzTUYGBkyXuVQm77gYmbBZxNSO4PN4mgMl29V+lCyTyqgeLYdnZmJsINBvbGoWS6U17UwmyuFwRCKxat6ZQXGMNPXq1vZLGz649j/czVCFA3pLTV1DdEIa81I4NNDb38fd2cG2vf+C/b1C/G/WZE3JyGUKuPaU81didu0/KZPJCYKYMm740rlT1NJq2eobhTGJ6cxmjxoW9PRDi7ROklLX0CRpKWTGvMfm9BMjQwMrS2UZAYqm8wtL2yvKW1PXoBkSGRsZMq9ZFQpFZl5RN8fOd4etlQVTe66yqraiqjY9RzkGX0+PH+irPSB2dbKztlRWB6uoqi0sqSgoUp4t1hZmbi6dncShO9/9ztjnmoyNDCzMleM15XIqr/3vxRQNZEYFCPT1bvumniSUmEdNrXMyKy+6JqG0JWW5p1iYmdjbKN9dUBSdmaM+S7xKaWV1ZU3dIDpGmnp1a/ulDR9c+x/uZgigobckp+eUlCmHtxsI9EcOC+q4NgKfpywmqt9SG6uuvvFqTGJPTdAQk5j+y18HmL7AsBC/R+6bp7XumEqTsLm2pRYBSRBDg3y1rkzTdFpWnlisfPmrUCh7Sjj9xNBA38fdhSAIhUKRkJrFzCGnKTUjT/Of9PX43h7OTHCTnpXPlDDTKjkjZ/ueI2cuReXkF3f8cr9rDAT6vp6uBEE0CUXpOflFLVtiZW6qNkGJimVLDjqHw2kUClMycpkx+67O9tYWWmruatWd735n7HNNJiZGzA5XFnhOyWT6HTXJ5PLohDQmrLG1trRpeZLpAJ/PY659mYwSNqt3yTPyCkt7NoA2EOgH+3sxxygmMU0zSmaef65GJWl+zYF8jDT16tb2Sxs+uPY/3M0QQEOvkEplV6ISmckmnOxtOjM5XGBL9wZz/74em1LTicHXt5WdX7zp973MFBt+3m7PPLzYnFUTTStCOUSK6TDjNAlFWu8BmbmFpy5cZzpmFMrxK9r71foASZLDhwYYGiij/Oz84osts4urKa+sOXVRy5TFyt8NDWByJKpr6w+cuKg1iGlsEv657/iu/Se//Gnn15v/7JGZxjS3xN/bTY/Pk8nlUfFpzNx4bi4O7QXEXC432N+LyyVFYmlCSqawWcTM4N35YiDd+e53xj7XxCXJkUODmAAoM7fw3JVoraslpmZHxijrMBDKJ0wftWn2tFcjaZk8UiaXZ+cVae6Tqpq6y9fjmXGZPYUkydHDQywtlB2ZBUVlew6eZsoYs0VGJ528EKn5+mggHyNNvbe1/dWGD679D3czBNDQK4pKK5gpqQiCCAvxY0/92h5zM5PhQ/yZjoei0or4lHbLf3ZSWUX197/sLi5Tzsfh6eb0ypMrOlMo1MTY0KrlvqtQKM5ejS5qmc6DLT4l8+vNf6qS8yiKlvRo55mu/L3dw0KUU93KZPIde4+dvxrDjlFqaut/+mNfTkvlPk2+Xq5hLdPkKhSKM5eift9zWG1YpLBZtG334fiW0iUkSY4dOYRdlbkHubs4WJiZKhSK2MT0ZpGYVM5R4tlBQOzt7mxiZEjTdGxyBkXRnZ/Bu0e++52xzzWFBnoHeLszWRw79h47cS5SLTU5ISXrh9/2NLSUWLaztpw4Juy2SeemxkaOLfk5CoXi9KWo1Mw89r/W1DVs2bmfGXLQs9xdHKaNG0GSJK1QHDt77ctNO3Lyb0512dAo3LX/5Iatf7f39mAgH6M+29p+bMMH1/6HuxYGEUKviE5IY+p3GhkaqE392h6ypQPs6JmrDY1CmUx+MTJ+7PDQjtMtOkDR9O6DpzNyCpgf6xub1n/3e8e/4mBv/e5LjzJz1WbmKrvKCovL3/38p6njRni6OXG5ZEVVbXR8alxKplxOKUeKk4RcTskpqpvTcXeTQF9v2fxpmbmFZRXVDU3Crzb/eTEybuSwICNDg9yCkjOXo8oqqpkCC0xnktrvLl8wPTuvqLisUk5R/x49H5uYMW7UEDdn5av83IKSi9fjCltmdFNOW+3jPnPiqC6Xd+2YpYWZi5NdWWU1kyZrZGTg59VRQOxgZ+VoZ1PX0MSUr+rkDN499d3vjH2uycTIcOXimYXKuoD1Tc2i73/bffZq9OiwYGsri8YmYWxSRmRssqSlK1e5BxZMY6Zh75hyqufw4BuxKVKZrKqm7sNvfp06fniAt7uMojJzCi9GxlXX1hsbGerxeT3y0kmFS5ILZk7IzC2MSUynafpKVOK16CRzMxM9Pr+mroE5Li1TYCozslpePQ2OY6Spl7a2H9vwwbX/4a6FABp6XmOTMDImmXkn6+nq6N6JuyzD3cXBz8vtRlwKM+F2dkFxkK9nlzeDmduZUV1TX11zmynTmGIaJEnOnjw6MTU7IVXZvVFZXbdr/0m1NS3MTR++b25UfOrFyDiappVzUNN0ZybA6yWebk7PP7p0w5ZdldV1cjl1JSrxSlSi6l+5XHLW5NGpWXnZ2spRubs4vLL6/q9//pOZOjuvqDSvZUyeGh9Pl+ceWaI573FP0ePz/L3douJTmVfq9jZWTLdle4wMDXy9XFVVaTs5g3cPfvc7YJ9rFeTr+cKj933/656qmjqKouOTM+OT1fsRjQwFq5bOndZ+KRs1EeEhUQlp567EKBSKhibhv0fP/8s53+bT7ptzNSqxZwNopkP0pSeWb9q+T9kc0TStULD/hKW56ZJ5Uw6dvFRSXkUSpNrA4oF8jDT1+Nb2exs+uPY/3J3w0AY9Lz27gGnsSJIcMSzQuCUDsjMMBPqjw4OZ6bsahc1XbiT0y+GxtDB79an7J40O05xIzECgP3NSxBfvPDd9wsjQQG9mvonEtOyq/i63NCzY78PXnho9PERtCgxjQ4OHlsxZes8UzQkjVAJ83D954+k5U8cYatSMY17BL5k3Zd2rTzDdP72EJElfz9Yqzt4ezh2/MlZWj/b10OMr62R1fgbvnv3ug32ft2fE0MBP3nh60ugwfY0yZDwud+SwoI9ff3re9HGd3+EGAv1nH16y/N7pmlNbe7g6vv7sQ1PHDmfe+/c4a0vzN5576K0XHh4zPMTK0ozLJQ0E+p6ujssWTPv6/ZciwoKZDGiSJHg87iA6Rpp6dmsHQhs+uPY/3IWUg5T7exsABqiikor41MzS8mq5XG5qYuTqZD8k0Nukw1mO+11BUVlsckZ5ZQ1JEM6OtiOGBlp1unumoVGYkJqVX1Ta0NTM45JmJsYebk5Bvh5ab2B3mO589zt1n1dW1yamZheWljc3iwUCfSd7myGBPp2c61ErYbMoNjE9t6hUKBSZmhgF+ngE+XWU6d7bikor3lq/qaqmztjI8H8vPxrs7zWQj1FpRdVb6zeVV9YYGgjefH5VeEuW8IDd2h50530juDMggAYAgDtNUUkFl0va2lh20FOenJHzwde/NDY1W1uaf/T6U65OdpwBrLS86s1PNlZU1xoZCt564eFhwX79vUUAdzXkQAMAwB2FpukT5yP3HjlrZCCYM3XMg0vnaIbRNE0npGQJW+pA21iZm+ueQ9/HZDI5UxSFIEhmzkgA6EfIgQYAgDsKSZJ2tpbKqXmaRZdvJDAD0dSkZxccO3uVVigIggjy8+x8mm9/Uc5+2lICRY/PMzZSzyYHgD6GABoAAO40gb4e1i2Z6MVllZ/+8PvpSzfqG5qYjufSiqo9h05/8t02ppq7nY3llLHDB2wdtCahSCqVCZtF565EC1tmVLUwN73t/DUA0NvwGggAAO40bk7286aP2/7PEbmcyiss/eqnPwmC0OPzKJqWy1unDjU1Nnp02bz2Jo3vdzRN/7H36NHTV5Sz29ya8TTQx70LRRsBoGchgAYAgDsNSZILZk0wMjL4c9/x6lplDXiFQsGeNJQgCC83p8fvXxAa6M0ZqMQSaUFRmSp0Zgok61RDEAB6CapwAADAHauhUXglKiE+JbO4tLKpWUQShLmpiZuL/cihgWEh/v1YRK8zGpuE2/85mpKRKxJJjI0Mhgb5zps+ztbaor+3CwAQQAMAAAAA6AKvgQAAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdIAAGgAAAABABwigAQAAAAB0gAAaAAAAAEAHCKABAAAAAHSAABoAAAAAQAcIoAEAAAAAdMDTZWWAnvfLn//+vGMvTSvYC0mSeGLl4sdXLtRcn6bprTv3/fLXf5q/8vSqpQ8vW9BLB0kilTY3iy3MTbu5DvSZI6cvffj1z3KKYn708XDd8OFaW2tLrSunZeW+9cn3hSXl7IUeLo6fvPW8t4crh8P5Y8+hH37bxZx1BMFZvmDWS0+uJMm+64OgafqLjdv2Hj6taDnxSZJY+8zDS+ZN49xxJFLpGx99d+l6rNZ/JUmCz+Pp8fmGBgJLC1NPV+dpEyIiwkN5PG6fb+kd7sLV6P99sVHYLFYtCfT1/PK9V2ysLDRXpmn65z/2bvv7AEXTzBKSJJbeM/2lJx7o1UODs2UgiE/OeP2jDdW19aolbs72X72/xs3Zob1foSjq2y1/7tp/jGnQlPEol/vkg4sfWd5bN/EehwAa+hNN041NwpKySoXqGrrl0vXYlYtmGxgI1JaLJZJL12OLSyvUlhME0djU3Esbefl63Fc//TFjUsQzDy/r8jrQx5pF4tKKSrn8ZgBtbmqs9tClkpGd/8Lbn6dkZLMXujjav/bsw0z0zOFwmpqb2SdqQ2MTp8/V1jeWlFUy/0+SZHOziHMnUig4NbV1peU3v2nHznBu/Lpr/+jhoR+89oyfl3vvb91dZGRYSHho4O4DJ1SnfUVV9W+79r/61INcrnpMHJ2Q8vOOvRVVNaolvp5ui+dO6+0HG5wtA0GQn9e4kcNa+sJuPj6VV1Zv33PwrRce0zxVGPEpGTv3HS6vbD1hwkL850wdxxk8kMIBA1RmTn45qy1WKauozsot7LPNyMjOf/bN9Q89/050QkoH4ddt14EBKye/6MV31aNnJwfbDR+uHT40qP+2CzqLeXx9/JV1yelZ2Gs9SKCv98zD93m6OauWUBS9c++RazGJamvW1jd8s3knO3o2EAiee2y5h6vTQDsiOFt6A4/HfWT5gkBfT/Z+3nvoVExiqtb1RSLxr3/9x46eTYwNn31kuZ2NFWfwQAANA1RFVW16Vp7m8vTsvIrq2r7Zhp37jtz78EsHT5yXyeXdWQcGrLzCkhff+TwxNZO90NHe5ut1a0aFhfTfdoHOcguK3//ip+qaOuy7HuTl7vLMw/cJ9PVUS6pr6zZs3sHezzStjKqvRMWxf3HutHGzJ48dsMcCZ0uPc3KwffaRZYasl8ZVNXWbt+8VantRdv5a9KkLkaofCYKYP2PSpLHDOYMKUjhggBJLJNEJKdMnRrDTTGmajklIk0ikfbABNE1n5xU2Cpu7uQ4MWAXFpS+9+0VsUhp7ob2N1VfvvTp2xFC1lX08XBfMmqTKgQ4O8Onbjb2r+Xm5+3nfTM+gKEoskVbV1GZkF4jErem5HA4nKj7l+Lmr9y+a3U+beWe6Z8aE81ejDxw/p1pyIz75990HVWMAYhPTftv1nypXSjl4wNXp2UeWaybg9Q2cLf1l+sTRc6aN/+fgSdWS81ejT5y7unDOFPZqtXUNW3fua2LdNz3dnFc/tERfr/U5bVBAAA0DC5dLUpQyiUqhUMQnZzQJRaYmRqp/bRKK4pPTVQl5qpUBdFVUUv7Ke19GxSezF9rZWH75/qvjI8I01582IWLahAjs575HEMT0iRGvPfuw2pDN4tKKj7/devjUBVUjIJPLz1y6vmjuVHaPKXSToYHBc48uj0tKKyguY5bI5dT2PQfHjhw6KiykrqHxm593sN/FM4kfPp43Bw/0MZwt/Uigr/f0qqVRccl5hSXMEpFY/POOvaOHD7G3bc3N2HfkdHR8a2qHvh5/9YNL2JlCgwUCaBhACILw83JPy8pjBiJk5xWWlFeYmnioVigpr8gtKGb+nyRJPy/31MxczQGITDdVWUW1RHqzr5rL5drbWqk94NI0XVZRJb7Vn83lcu1srAT6ejRNl1fVNDeLGpuE7A9vaGzKyS9imglba8vKmrqO17G3tVa75dM0nZSWdfbyjbzC0obGJmMjAy931/ERw4YE+mqt5yCXU6UVlTLZzeQQI0MDOxurJmHz/uPnrkUlKDiKoUH+98yYMLjyxgaCkrKKV9778lp0m1ROGyuLz959edIY7a8R6xoaa+samGNNEISpsZGVpTnzT8wJIxLd7A1VHXq5nLoRl3z28vXisgqFguPqZD9pzPDhQ4I6HlYlkUqvxyRduBZTXFZBEBxXJ4dpEyKGBvkSBNFzO+BO4ORg+/Ebz1VW1VyNTlAtzCssrqtvZN+t++zSk0il0Qmp12MS84pKGxuFtII2NjR0crAdEuQ7dsQwdkdAe5iNvBgZm51XWN/QxOfzHGythwT5TRwd3l5tn54999oT6Ov55IOLP/jqZ6lMxiypqqn7evMfG9e/9feB42r1UqZPHL1g1iTOAIOzpW/OFj8v98fuX/jh162nSkpG9l//Hn3xifuZCy23oHj7nkPsjMfJY0cOwBOmMxBAwwBCEIS/t0dxaUV9S4mDmrqGlIwcf+/WADo1I1dVKMfEyNDf2yMtK09rAF1T1/DEmnUJKTdzW60szLd998GwYH/2OvUNTU+9/nFMws1HYXMzk982rBsxNLihSfjcm+sj2w6UUSgUG7ft3rhtN4fDGT4kaMNHa19976uO1/nt23UWZq23vYSUjM9++O3S9Vi1XvMvN/0+cljQG889qjlkraS8YsVTb+QXlTI/zp856c0XHn31va+uRMUzS/47enb7noO/f/fhABysM2CVVVSvWfeNah8yrCzMP337xWnjR7X3W3/9e/STb39RnWyP37/wf6+uZm4JaicMc+jzC0vf+3JTTEIq+/zcuG338CGBH7z2TLC/t9a/cjUq4eMNW+JTMtr+1t9Txo1864XHu/3V7zQW5qaTx424FpOo2l31jcJmkXrOZW9fejRNHzt75YuN2zJzCrRup42VxVMPLV21bH57XeM0TZ+5fOO7rX/GJaWr6hiomJuZ3L9w9uoHl6ie2VR68Nzr2JJ50y9eiz1+7opqSWRM4v++2BgZnchO3nB1sn/+sRWGBgacgQdnS9+cLYvmTj17+fqZSzeYHymK/vPfo9MnRgT7e1MUtX3PIaaPiWFvY/Xso8uMDAfiCXNbGEQIA4uzo52DnTXz/1KZLCo+RXU7oWk6Kj5F9VzraG/j4mTPGSROnLv6yEv/O381WjPnhKbpa9GJD7/0v31HTnf8IWKJ5OMNW9UiPztrS0sLs17Y5DtTRVXNax9+feFaNHuhpYXZ+rdfmDl5TE/9ldMXr6964d3o+BS1pzuapq/HJj375vqM7HzN3zp44vyTaz+IYyUpMSiKPnn+2mOvvJ+Vqz0+u5uZmhi36ZtXKPXlpUfT9I5/Dr/07uftRc8cDqeyunb99798+t0vqvddbM0i0frvfl295oOYhFTN6Fn59qO+ceO23Q8+/3ZqZm4vnXu3ZWxk+PxjKxxsrdmd9PuPnSurrFYt0ePzn3xwMbsUw0CDs6UPzhYzE+PnH1vBLhZeWl65dec+sUQam5j239Ezqr/F43Efum/+kEBfzuCEABoGFnNTY19WMdek1Mzaugbm/+sbmhLTWqsl+Hq5mXXirehAcCUq/o2Pv2WnCWqqq29c9+Xmi9diOljnWlTC8bNX1Prsx4wYamJk2HMbeyerqat//aMNqq4RhrmZycdvPNeD9UdzCore/3JTdW275SCy8wq37T5A3ZrhhREVl/z+l5tUZ7uWj80vUss5AYqiUjNy2UGnQKDPztTqg0svNil9w5adzbdei7dHLqd27DtykDUUjyGVyb766Y+fd/wjkd7sGmhPQkrm82+t7yBM7/K510mhgT6PrFjQwWv9yWNHLJk3nTNQ4Wzps7MlLCRg5eI5XG5rhHn83JUT565s/fPfSlYRreFDAlcumt2X01H1LKRwwMDC5XKHhfgfOnmBuSnmF5UVlJQxLy4LissKbr1R5XLJsJCAXtoGHpfr5uxQ39BYUV1bw5payc7GkknJcHdx0Ofr3XYdLqm809TWN2zYvINdIdXSwmzZ/JlDgnxLK6p2/XssPftmtb7q2rrvtv4ZHODNTvxga2gSqi0xMzEePTx08DZAfamhSfjuZz9ej01SW25mYqyaLaVHMOcDj8cdN3LYrCljTYwML1+P++/YWXaMdS0qobyy2tHelvmxWSTa/Mc/7DiPJJVn+KI5U6wszVMzc/7+73hpRVUPbuSd4Wp0wtEzl9hLHGytTU2Mmf/vg0uPw+EcOnlBFROQJDliaNCsKWNdHO2YdM99h0+ruo3FYskfew9PGTeSnYlx8vy1Hf8cZveOOznYLr1neoCPZ0Nj07GzV85fjVLlSKRl5X32w28bPlxr3M4zcxfOvc4jSXLFwtmXIuPUXuAwHO1tXnzi/vY2bCDA2dJnZwuXy31wybwLV6NjEm/WOGpsan770x/Ycz+Zm5o89+gKzaykQQQBNAw4wX7eJkaGTBp0fWNjUloWk7ucnJ5d19DIrGNiZBTk55Wc3mbyi55ibGT49bo1NE1/tGHLlh37VOPGHll+73OPLlet1pl1lHV8rkSzi8nbWlt+9/Hr40YOY36cO3XcM2+sV9WCiEvOuHw9bt70CR1snp2N5T3TJ1pamMcnpzc2CX16NPi7gxWXVmhOYNnykFa6advuz955sQerbgn09V577pFHl9/LdNfdM2Oir5f7J99uVSUgVdfWl1fVqG5LqRm5kazIXhmp3Dvrf6+uZlID504bP3/GpGfe+DhNW2X0u4FEIq2ta2AeFKUyWWOTsKi04sK16N0HTtTV32wTmAtwZFiwsZFBn116IrEkLat1HHOAj8eP699iD2G8d/aU1Ws/VA20yMopSM3KVW1DbX3Dr3/9xy6UGxEe8s0Ha10cbyan3Td/xm+7Dnz2w2+qgn3nrtw4cf7qojlTe+rc04mFmelLT65Mzcxh9yNyOBw+j/f4/Qu7ll3d43C2DISzxc7G6tlHlr/0v89VMwSzX6+RJLlk3jTVhTBIIYCGAcfd1dHR3oYJoOVyKiouecW9swmCExWfrOqJcbS3dXdx6qUAugdJZbJTF6+pEh8Jgrhv/owxw4eoVnC0t332kfuee+tT5iYqEovPXLo+a/LY9t6T2tlYbvrsnZHDgpkfhc2iQTr8YkA5eubypLHDO7jN6Gp8RNgDi+eoDiJJktMnRvy+e39uwc3qTlKZtL6hdTLwqPgUdiDo5+X2/GMr2EfW18vt2UeWr/3wG7FYwrnLKBSKLTv3bdm577ZrujjazZs+QRVn98GlV9/YJLsVajC5zknpWbbWFqqXQg621m+/+HhyeraTva2Lk72zgx27HMeN2GT2JD72NlbvvPSkKnq+2ZO3dG56du5f/x5jlogl0v1Hz86aPKa9gXq6nnu6CgsJmDp+1K7/bm4Pw9vD5Z6ZkwbCqzCcLQPnbJk0dvj8GZP+/Peo5kB/Py+3R++/GbUPXv1/ugOosbIw8/F0U/2YmplbVVNXXVufkpGjWujn5WY9GF791NQ2sOdTNDEyHDdqmNptJiTA183ZQfVjamZubX27ibCTx45k564geu4aHo+rr8dX/SgSizf+9req5EI3kSQ5ZsRQtTuWqYmRlUXrqBqKolWBF0VRyenZqkRegiAmjh7uaG+j9rEjhwW7skIrUCMQ6D/98H2qoj19c+kZCPStLFobooqqmsdefm/2/c9+8u3Wc1eimKkiRoWFPLri3pmTxwT6erKjZ5qmr9yIY78uHx8RrtmJq6+nt3DOVLNbeSnKumCZuUUlFT1y7nVBcnr2+avqKRzZeUWHT17kDB44W/rgbNHX01v9kJYCzwYCwdMP3+fq1HrpDVIIoGHA0ePzw0ICVLe64tKKnIKivMKSotLy1gTo0IBB8fBaXasM/VU/GhkasIexM8xMjNjVZCuramrqWn+Fjc/jjRkxZFB88YHMQCB4+6Unnn1kOXuMS3p2/s9/7FW9uOwOPo+reZT1+HwDA33VjwqF8j+GSCwpr2otZcDlkgG+HpqdeVaW5kxmLWgyMTZ87dmHV9w7u48vPT0+f+Lo4Xr81ocxiqKT07M3btv9wLNvDZ1637wHnl//3S8xiamaI7FEYkl6TmuJAy6XDB+ivVnzdHVmP1DVNzTmF5X0yLmnq4ZG4YYtO0rLK9WWS2WyLTv3JqVlcQYDnC19c7ZwmCkGH1zC7q3gcDizJo8ZyNO8dx5SOGAgCvLzUqVBNwqb45PT+Tx+461xPCbGygTo7v8VZZ9fd9qGTqhvbGJPPF7X0PTmx98JBG1qwSoUylLzqh9FYgn7xs9mINDHnCndJNDXe/WpBx9dvqCyuu7khWuqF+gKheLfI6cnjQmfPnF0N/8En8/XfDNAEgSP2yY2Ur3WlEikqqkNmBsYu7ux9WN5XEtWZycwTI2NJo8b8czD9wX5effLpTdn2riTF66ePH9N85/EEmlccnpccvqm3/cE+Xk98/B9s6eMU4XIzSIxO29HX0/PztpS658wNjKwNG8tVSmRStvrKdf13NPV7gMnzl/RMoKQ6enY8PPODgY4DgQ4W/rybGGMjxjmaG+jygkR6OvNnjquv6Z571kIoGEg8nB1UqVB0zQdGZPE43JVA9Ud7WzZL147Q/kUrdEKKDgKmu7dAFoqldGK1vH1IrFYrZSsJplcLmx586tJT4+PinXdoa/Hf+nJBx5fuYiZmfKx+xe+8fG3qqzihibh97/uGhLkZ9tOHNNJJEHw+epNK0GSZDtTCSo4CopViI1sobkaQRBq8d/dY+zIoeNH3ZxfnWjZvQYCfQszU0d7Gz8vd62JTH126Zmbmnz2zkumxlv2Hz/HnlKEjabpxNTM59/+dOWiuW+/9Bjz0pymaXbxDS6X5LN6stm4JKnH6sNTKDjSW1MkdvPc00lCSsbPO/7p4C3N2cvX9x46tWrZfE6/wtkyEM6WtlgfSNw5c6oigIaByNrS3MfTTVX+6UZsEkG2XnP+3u7svMPOUIbPGrGyMruLNaFob+DxuAS77egEWtEmnGrzaVyuQL/15RroRI/Pf/6xFU8+uFjVBThr8pjDpy6w+w7jk9O3/X3g1ace5Lbtg9EJQSjvQZ1fn8vl8nmtNzw5RammoGdTKBRisZbldzyCIIYF+z/z8H067dW+vPRsrS2/+WDtI8vv3X3wxKkL10rK1DMcGHI5teu/o0F+XvcvUqaa8LhtEvHlcprdZc4mk1PsfyJJor2N0fXc67wmYfO3W/5kfzUejzt2xNDYxDRVjT+JVLb5j39GDAvux7lUcLYMhLPlLoEAGgYiHo8bFhKgqgbNdEW3ZgrqngCtoBWasbJMJhf1ck0DU2MjdmeAh6vT1+te7Tj6JwiivR5QgiQ1Owygk7zcnZffO5udrmpsZPjkA0uiE1JVlbwpit6598iEiLCIcGWJ375hIBCYmrT2bkqlsqoaLVMbtCxvUzsMBs6lR5Lk0GC/ocF+H772TFJa9sXImOuxiXHJGewi8UyIefjUBSaANjIyZM8hKpFKSzRyixmNTcKK6tZq1gYC/b4fQr37wImzl9vMQBQeGvjV+2s2/f73b7sOqIbAFhSXfbf1z6/ef3VwjW/G2QJdgJsxDII0aDYTY6NAv9t3bxAEhyTINi9nm9WnCmtoEjLD5HuPtaW5pbmZKh5qEjbr6+mpjUqWymQVlTVWFma3TQu7Y958DRwjhgbNnzHx990HVRk+1bV1327908/bvb05NXqcHp/n4tiakkTTdHJaNkVRar3gFdW1eYXah45Bv196NE1X1dQRBGFjZTEkyHdIkC+Hs5yiqMTUrJ937D186oIqW6O0/OaEOHp8nreHy5lL15lzryVXLXHFwtkCffVEnfTsvLKK1mGmVhbm7i6OfXnQk9Oz1IbYWpibvvzkA/a2Vk+sXBwZk8QePnjy/NV/j555YPFczuCBswW6AL33MKDToDWXOzvYuTnf/ubB4/H0WfchiVRawSp0wIiKS25v0D2DmUpQhaIo9qTBnVnHytLcz7t1ZvKauvpzV6LVPuTy9bjpy1b7jbt3yJT7Zi5/+p1Pf9B8bGCQBHnnpI8NDDwed9V9891d2qTUX42K373/hOax7iXKzssgXz6vtTvj0vXYnPxitdVOnr9WVHKzEA3cVt9ceifPX73vibXj5j/sN/besOnLX/vwm2ZR66woXC53aLDf84+tYHcYq7JESJIcNSzEQND6ev1KVHx0QoranxA2i3YfOMF+1B8W7O9gp148ofcIm0XfbvlTVQSJeQ24ctEcZiJGZ0e75x9bwR44KJHKfvp9T1rWzQS8QQFnC3QBAmgYoKwtzX29WqtBt02Abn3v2R5DAwF7Nbmc2nf4NHv2rCtR8T9u+7u9QT8M9itgZiC/ruvo6+lNmzBKlelIUfSvf/176kKkaoXaOuVUZI1NzTRNV9fWJadnEwRhPKjefg52Pp6uDyyex04KksupX/76l113vLeFDwl0dmyd6yuvsGT997+wT9cLV6N/+n13b6fs30n65tIzNTFOyczJKyxh5n67FBm358BJdsU6mqbjktLqG1tnAmeX2ggPDQhgpQvX1Na//8Wm5PTW3lyRSPz9L38dP3ul9S8aGy2eN01fr++Gk/5z8OTpi637jcPhDAn0fWT5AtUbkmkTRt07azL7ASOvsOSHX3exnyUGOJwt0AVI4YABisfjDgsOOHjiZhp0awXokIDODPDicbmBvp5Hz1xWvZq/Gp2w8pk3Z08Zp6/Pj0tKP3s5SjXfqVYkSZqxZj1QKBT7j501NBAQhDIl8aUnH7AwM+3MOpNGDx8S5Hf91kTNVTV1z7z5yeQxw8NDAyVS6dEzl9nzKTrYWi+9Z3p3RrBBFyyeN/XomcuqWZ05HE5JWeX3v/z19bo1fZPK6e7iOG/6hB9/260620+cu5qZUzBz0hgbK4vk9Ozj566wJ3yGzuiDSy80wGfcyGGHTl5gfhSJxe99uenI6UsR4aEW5ib1DU0xCamXrsdKpDeTH7hccuKY4apft7I0f2zFvakZOarpVFIzc+974rXpk0YH+ng0NAnPXLqemJqlasQIglgwezLT9ds3UjJyNv/xj2r7W4pnG7/wxEp2UT99Pb2nVi29EZecnt06c82xM5fHjwpbtmAmZ5DA2QK6QgANgykN2tTEuJPju0lSeaPavudQRVXr4JuUjBx2t6JAoO/p6tRBR6Onm7OBQF91b6uoqvl2y04mveTxlYuYHNnbrmNlaf7ykw8899an1bU30zHFYsnRM5ePnrms9uf0+PxH779Xcyoy6G3WlhaPr1yYkpHNnhbu9MXIA8fPrVjYOjdH7yFJ8qH75l+JSoiOb32Dn1tQ/NP2PaofCYLw8XDNLyphRzPQgT649AwMBC88fn9yepaqzK1cTl2+EXf5RpzW9YcE+S2eO429ZNaUscnp2Zv/+Ef1Nqy+semfgye1/vqEiLBXVj/YZ93PwmbRd1v/LCguUy0hSXLJPdMmRNwsKaji7uL43KPLX/9og+oKEkukP/72d3hogLeHK2cwwNkCukIKBwymNGhnBzvXTleADg3weWjpPHZqKZuBQPDykw/MmDS6g6zi0EBfH08trb+wWdRw651sZ9YZHxH20RvPdlwBgM/jPXb/wkeW34u6Qv1iyrgRU8aNZC8RS6Sbft+TnVfYNxvgYGv95f9eCQnw0fqvJEnOnTb++cdW8No5n0GrPrj0An09v3p/jYfr7QdmBPp6ffr2i/a2bSZk0ePzX3nqwZeffKDjdx0kSc6eMvbrdWtsrFqnWe5t+46cPnn+KntJkJ/Xkw8sYZeyUZk9ddycaePZS3Lyi374dRd7kqABDmcL6AQBNAymNGh/b4/OJEAzuFzu0w/f987LT6jdckiSHBbs/9Pn7zz10BK1IYBqbK0t//fKas34WCqVqYLjzqzD4XDumTFx1+bP5k4brznEniAIPy/37z5+/Y3nH9H8V+gbhgYGTzywWK2KWW5B8abf94jbqc7b43w8XX/dsG7ZgplqM9/aWFmseXrV1+teNWHlC0En9cGlN3JY8N+bP3942XxzUxOtK1iYmz6xctGOHz/W+gJNX0/vxSdW7v75i3nTJxgI1OuBEATh7eHy2Tsv/rD+zb6ciDQ1M/en3/ewX3cYGxm+8PgKJ4fWZH02gb7esw8v83B1Yi88fOrS4dOXOIMHzhboPKKbkzQCDHy19Q0XrkanZuZKpDIHO+vhQwKHBvl1vrepWSS6fD0uLjmjobHJ2MjQ09VpVHiIq5ODruswSiuqIqMTs/IK6hua+HyevY1VeGjgkCA/XStbwx2soLj0/JXoguIyPp/n7+0+ccxwrZN7g0764NITNotuxCWnZGRXVtVKZDJmdu4gP6+w0IBOJtNX19RdjU7IyM6va2jkkqSDvY1yIwN90T70MZwtcFsIoAEAAAAAdIAUDgAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABT5eVe4ZCoZBTdN//XQAAAAC4M/C4JEEQ/fbX+/jv1TWJSqoaKVrRx38XAAAAAO4YBMFxsTUzMxLc+SkcCoWiGNEzAAAAAHSPQsEprmzg9JM+DaD7sacdAAAAAO4wCoXirhhE6GxjiigaAAAAALqDxyUdrU37q3OW6PvIHYMIAQAAAGDwDiLshwAaAAAAAGDwQh1oAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAd8Dh3upz8ovrGJs3lBIdwtLextbZs7xcpisrJL25qbtb6uy6OdlaW5j29saB+CCqqa2tq60iSa2Nlbm1p0Rs7SCKVZuUWSmUyPT7f28NFX0+v+5/ZLBLl5BfL5ZSbs4OFuWnXPoSiqNyC4kZhs4WZqbuLY/e36s4gFMtyShvktMLN1tjSRNC1D6FoOqe0sVEktTTWd7fv4gFqT02jOL+iSaFQ9OCHl9c2l9Q06/FIb0czfT63Rz7zbtCdK1EkEpdVVgubRVxuL7Y/tXUN+UWlCo6iBy/z8srq0vIqPp/XUw3aXaI7Z4tUJiuvrG5obDIQCJwcbHtpt+NsGVDu8ABaIpV+8PXPpy5c0/qvKxfN+eSt57lc7XejkvLKR19+L7egWPOfSJL89O0X7180u6e3F5QoirpwLebPfUeuRifU1TcyO4UglA88U8aNfHDJvEBfzx7cU9EJqU+8sq6+sWn4kKDfvl3X/YaPpunN2/du2LKDIIiv3n918dxpXfucqPiUJ9d8WF1bd8+MiT988kZ7J+pdhaYVmw6lfL0vniA4G54au3S8V9c+50Z65WPfnKtqEC8Y7b7p+fFcssfexdG04ucjqRv+S+BwOK8sCl2zeChJEt38zJpG8dPfX7ycUuZqY7znnRnudiZd/qjE3Oq9l3PlFG1tKnh4up+5sT7nztW1KzGvsOTv/cdOX7yRmZMvk8uZhQRB2Flbjh05dNm9s0YNC+6pi5Gm6S07933/y18cDufFJ+5/ZfWDZLdPxdq6huff+vRKVLyLo/2uzZ+5OTt0+aOS0rL+PXpGLpdbWVg8dN88c9Oun3h36tkilclOX4z869+jN+KSG5tudrcJBPphwf7LF86aO218D0bSOFsGmjs8gO5YUnpWbX1De/0KGdkFFVU1fb5Rd7uKqpoPv/754MnzcjnFXq5QKIpLK/7Yc2jf4dNPPbT06YfvE+j3TMMUHZ/SKGwmCCIs1N/MxLj7H3glKv733Qcoiubxun6Xrayu/WrT9urauu5vz53kckrZtpNpFK3gcbselVbUiT7fE1fVIOb0giax7Hp6hULBMTHgj/C17X70TNH01mOpkenl3d+24irh679ci86q4nA4Xg6mi8d53tkBtK5Xokgk3rJz30+/72loEqr9k0KhKKus3nv49P7j5+ZMHf/uK0862Fp3fwubhKKouGSFQmFibDh8SFD3o2eKon7569/rcUnd37aSsoq3PvkuJjGNw+F4ujkvmjPlzg6gu9Bul1ZUvff5xuPnrlAUzV4uFkuuRMVfi0ncfeDEJ28+7+nm3CNbiLNloLmrc6ALisvyC0u1/hNN0/HJ6c2iXrnFQnvKK6tfeOezlj6PNtEzm7BZ9O3WnR9v2CKWSLu/J5tFouuxSTRNC/T1I8JCu38DS83MffezH6tquhX4NgmbP96w5Wq0shcTVFIKat/6LbKyvltXZZNI9sHO6CupZb20YwsqmrJK6zkcjouNsb9Ld7O8aFrx17msnw6nyClFNz9KLKW+2hsfk62Mnu8Gul6JwmbR/77Y+NVP2zWjZza5nDpw/NzqNR/kF2m/d+iksKQ0O7+Qw+E4O9j5ebt389Nomv57/4ktO/Z10H52klgi/ebnHbFJ6Zy7Qxfa7ZKyihfe+vTI6Utq0bMKTdOXImOffv3j7DzlIe4+nC0DzV3dA93Q2JSUlhU+JFDzn8QSSVxymkLR3ZsWdJ5EKt2wZefl63HMjzwed/LYEYvnTvP1dJNTVHxy+l//Ho1NSlcoFHI59ee+I97uLquWze/mHi4qqUjPzuNwOA521gG+Ht38tOT0rBff+Twzp6A7H1Lf2PT+Fz/tO3IGpx9bUl7Ncz9ezCiu79a+FUrf3X5976Wc3ruyY7Orqlv6tkM8LG3MDLrzUTSt2Hk284OdUULxzUSC7th1LrNXv/iAouuVSNP0b7v27zl4UhUMebm7LJk3bVRYiI2VhbBZlJyeve/I6ciYRCY2jUlM+/Drnzd8uNbYyLA72xmXnFFdqzylg/19bLqXY03T9F//Hfv4my3CZhGn23bvP/7vXdMEdaHdFonEX2/ecS0mkfnR1Nho8bxps6aMtbO2LC2vOnLm0v6jZ5knseT07PXf/dr9UwVnywB0VwfQFEXfiE9euXiu5iub0vKqzJyeeWqETkpIyTh86iLTZBsIBK8/98jDy+arDk2gr+c9MyZ+8t0vf+47IpdTEqls+55DU8ePcna0684eTkzLrKpW9joE+nra2Vh156NOXbj21vrvS8oqu/MhBcWlb3z03cXImLvk1tVJJ6IL3/g1sri6o67B28qvaFy79dqFxJLe27VSOXU1pUxOKTNMxgTY87hdf6HRLJF/vz9x48Fksay7vYkcDicyrfybfxN75KMGvi5ciZm5BTv3KhsW5tF96T3T337pCXbGQrC/98I5U/7cd+SzH35jUl3PXblx7OyVJfO6OMKBSZ+9FpUgl1M8Hnf08JDuZHyJROIffvt78/Y9PfJe7nps0ndb/+yRjxr4utZuX7gWc+jkBaaVdrCz2fDh2rEjhjL/5O3hOj4ibO608Wve/7qoVJl5de7KjaNnLi+9Z3p3thNnywB0VwfQHA4nLTO3sqZWM5stPTu/sqa2nzbqbkTT9Pmr0bV1DcyPS+6Z9tB989TuKMZGhmufWZWdW3j5hrKXOreg+EZccncCaIqirkYlSGUyHo87ZvgQPT6/a5/T0CjcuO3vX/78TyTuenYBRVHHzl756JsthSW9lV0wGDU0S7/fn7T1WGqzpOu9sBRNH71RuG5HVEGlloI8Pai8VpSQpxw4YWNmEOrZ9eex9KK6/22/cSGxlO6JYL+0RvjBzuiyWi0Fhe4wXb4ST1+MLC6rYP5/8tgR77682tTESG0dPT7/wSXz6uobN2zZKZdTYon08KkLc6eOMzDoYimYisqaxLRM5dliaRES4Nu1D2kZrpO/7qufLkbG0rT2XAKdlFZUfbRhS1llNedO1+WzpVkk2rX/WJNQeUEZCARvvfCYKnpWGTdy2AevPfPy/76ob2wSS6S79x+fPjGiO0nkOFsGoLsugGZGnqmerUvKKrNzC9UCaJqmYxJSJaznbxNjQ2GzuEeaJ9BKTlFpmXnMA72psdHcqeO1hrMWZqbzpk+IjFW+SJXJ5cnp2QtmTepy4nJVTV1CivIGZm5qMiTIrwufIJdTx89d+WbzH2lZyjwQpvvK1tpS1/6M1Mzcbzb/ceL8VVXyop2NZX2DsuXl3K3kFH0sqvDLf+JSC28mJvK4hJ25oa790CkFtV/+E3c8ulCVRmxnYVDfJO2N7tjUgtriKuXm+TqZudl2ZUBqbZNk69HUX46n1TZJmCUmBnw9HlndePNHXYml1Nd7E6KzlCekjZmAzyNLqu/ASLo7V6JIJL4WncA070aGBisXz9WMnhlcLnfhnKl7D59mqjNl5hRU1tS6OnWxzEVaVi6zed6erq5O9l34hNr6hl//+u+3XftV1YpMjA35fH5NS1pIF4gl0m9/3hnbMnDQ2tKcz+eXlnfrldrA1M12OzUzLyZBuYs4HE74kICp40dpXW3imPCp40ftO3KaSeRITMkcHxHW5W3G2TIA3XWDCC3MzTxcnVQ/NjWL4pLVx0k0CUUJKRmqd+hcLhka6Nv90fTQAZlMLhTdTN0zNBDYWLebDuhof7PEpkKhqKmr706qQ0Z2flFLd6+Xu4ubi853QbFE+ur7Xz79+seqVtjYyPDVpx56fOUinWL6PQdOLFj14pHTl5jomcslZ00e+9X7a0x7oiTIICWWUi/+dPmJDedV0bOxAf+1pUOfnBNAEjpciX+fz5r77pHD1wuY6JlLEnNGuH771FhTo56v0krTisj0CpFUThCcUf52Bno6d09kFtff897RL/fGq6JnLwfTTc9PGOrV9YIPuy9k776QrVBwDPV5ry4e4tnTRa8Hgm5eiTV1DQXFN1/7KMdCeHc0FsLGylwV7DYJm2vrbkauuqJp+npskkgsIQhi1LBgA4HO5VCycgsWPvLyN5t3qKJnTzfn7z95c2hQ1zuz/zl08p9DJxUKhYFA8PKTD3iy7pV3jO6327GJabX1ypelJElOGTeyvcctfT296RMjmD67RmHz5RtxXe6Dw9kyMN11AbRAnx8S4EPcugcrO5sTU9X6+YrLKnLyi1Q/mhgZBXh7EBwE0L2Ix+Oq6mVKZLKmWwU1NUmkUoq62XcoEOirDqWuaJqOulXAbviQQFNj7Y1gB+RyeVllNdMmEgQxLNj/9+8+fP6xFXyebpFTVW2dSHwzYLKxsli39ukfP32zgyl+7gZyii6vbWYSGAiCE+ZtvfO1qS/eG8rXMau4ql4skt7M/bAxE3y0auRPL0ywNe/W2L72NDRLozIqu1PArlEkrb3V06zHI++f7L3v3Znjg7tex/dGRsXX++LFMookiPsney8Y7d7Vy2VA6+aVaGxs+OCSeUvmTQsJ8HFzcjA27miwF8EhVGGWQqF8jO/aNjc0CaMTUpUF7Iy6WMCukRW+6/H5y++dtfvnL8aNHNadgp7f/rxTLJGSJLli4az5MyfdkTe9bp4tcjkVk5jK/LqpsVFogE8HK/t7e1hamDHdPXHJ6ap2Xlc4Wwamuy6Fg8MhhgT6HjhxXnzrVM7MyS+vrGZXm0/NzKm5lYzL9Ek4O3bl/Rp0Hp/H83Z3OX0xUqFQNDYJoxNTtVZHoSjqRlyyRCpjemp9PFy7nL/RLBJfj0tSKBSGBoIRQ7tVgdXJwfbpVUuXzZ/Z5WxIpt990Zypzz26vJvDIu8wztZGz94TvHySt6F+1xsrQ33eknGeL9wb4mLTi536ueWN2bcK2Pk5K++aXUMSxCh/2zVLhowJsCdJQiztYqpJeW3zBzujS2uUz6IRAbYv3huq141haoNC165EMxPjx+5f2MmVa+sbVC/6DQ0E5mZdzGrNKyhhqps5O9r7eLp27UOYTtCRw4JeXv3g6HBlFc4uJ32VV1Z/tGFLaYWyyuGoYcHPPbqcz7/Dw4OunS31DY3Me8uWF9qmzg4dNdfWlub2ttbMCVNcWlFTV29k2JWnd5wtA9MdfoVo5eXhYmNpoRqqVVZRk56VpwqgmY5JqUwZojH8vN273EpCJ5EkOXnciL/+PVrf2CSXU3/sOTR+VFiAj/q71GsxifuPnWV6fextrUcPD+3yHi4sKc9qqVvkaG/j3+FL2/a3mQj08Zw5acziedO6MwOLtYX5oysWPLhknrdH1++jdxiC4AS6Ws4a7rp0vJdZN9ItrM0Ej88KWDXNz8ep6xFtJ8VnVzGpF0M8razNuvIoJdDjTRvmPD/CbWKoY3cqeNys+rwv4UaGcmCck5XRu/eH25obNIlam7U7SU9diZ0RGZOUX1TC/L+bi4O1ZRdLfSekZNQ1KPuPQwN9uvYhAn39qeNHzps+YUJEeHcqeDBZDRu27IyKT2Haw7deetzW2pIZJHfn6ebZ0ihsrqi6WWDA1tqy4/cVRkYGquqEDY3C6pp6ly51xuFsGZjuxgDa1srSw9VJFUCLJZLYpNRpE0YxfZD1Dcri0KqVuVwyLCSgB2f6hfaMGBq0eN40Zi6o3ILiJ9d88Ppzj8yYNJoZTSiWSP89cvqrTduZ6SH5PN4Di+f6erp1eX8mpGQwhVaC/b1tbbqSL2FoYPDemqe6f0CXzp+xlDOj+59zJzES8D94aET3P2fZRO9lEzl9QCKjLqeUyykFn0uOCbDvWosR6Grx7dNje2R79l7K2X0+i0l9XrNkSJi3DefO1VNX4m1VVNVs232A6eXl8bhTxo3sWnFfiVR6JSpeLqf4PF5EeGjXJgYP8PH4et0aTk/498jpPQdvpj6/svrBYcH+nDtXN8+WBmVVjZuvr81MjQ077L3mkqSlxc1RBxKplMmc1hXOlgHrbgygBQK9IUE+qlK7CoUiJjGtWSRmmsL8otIC1hRTJkZGQX5epeV3y/Rd/UiPz1/z9Co5Rf2176hMLs8tKH7qtY+sLc1dnR0UtCK3sFg1VkYg0F/94JInHljc5bwLuZy6Gn2zAmtEeGiXC9gBMMpqm5PylY92tubdKmDXI6IzK7/cGyeSKlOfl030WjzOE4ep+yRS6Q+/7opLull+wcfDdfaULj7tlFdWJ6dnK/PyrS06TqLtAzGJqV9v3iEWS0iSvG/+jIVzpvTv9gxwDU1CaUsOYUt4YNjxozJBEKYmxgRBKBQKmUzWtTlucLYMWHdjAE0QxJAgP4G+vqr6Y05+cXFZhZ+XcibV5Ixs5s0aw9Hexs3ZEQF03zA1Mfro9WdnTBz95cbfmeooVTV17OlVCYKICAtZ88yqUWEh3flDlTW1SanKAnaW5mZDu1TADoAtJb+2rCXb2M/F3Nla5wGpPaiiTvThn9FMrbqRfravLBqiz7/DU5/7gFxObdmxb+few8xUhQYCweqHlnbtdbxymE1GblmFstCyn5e7s6Mtp/9UVNV88u1WplbdiKFBLz5xv2owN2gllkipW8U0DA0NbjuKXVVfhaJpibQrGeo4WwasuzQzwdfTjZ12VlNbl5qRy4xRi45PUdXiZRq4Lme5QdemU/nx111J6a1ZNGwtY5kzft99kJl/u8vSMnOZeRO83V26XMYVoLWAXVq5SConCSLC39ZI0G8vNCQy6pt/EyLTlOe2o5XhuyuVqc84TN0kl1M/7/hnw5adquHLKxfNvmfGhK59Gk3TkbGJYomyx3fksGBDg347QBKp9Lutf16PTWam03vrRWXqc39tzGBBySmavll6pTOFO1TrKBQK+tZE8Z2Hs2Uguxt7oFtmqbDydGtNg5ZIZdEJKfNnTqyurU/JyGmTAB0a0M3xGaDDQJafd2zZsZe5SzGTAoT4+zg62FJyKju/MC0zTyqTicTiA8fPXbkR9/6ap+fPnNiFLA5mnGiTUKQsYDc0yNgIEQZ0S51QciNTWcDO1Ig/3Kc/OxT3Xc7ZdS6LVigM9LivLh4y3OdOTn3uG2KJ9Idf/9r4225mZDlBEHOnTXj5qQe73FNb39DEFLAzNTbSWmuoz/x39Ozf+0/QNC0Q6L/85APhoQH9uDGDBa2gFZybAfRta9KTJEkQrUUPuzCxKM6WgewuDaANBPqhgb4Xrt1Mg1YOKUvNrG9oyissYSavZ5gYGQX6In2wL1AUtXn7ns3b/5HJlVV7BQL9Vffd89RDS22sWmdUycjO/3LT78fPXaEouqqm7p3PfjA0EMyYNFrXv9UkFN2IVRawM1ZWYA3sTgE7AGUOWFljbqlyeJCbrUkflPtoT2x21Rd74pslyplc7pvovWScF45ONzU0Cj/5duuu/ceY15It0fP4j994rju1PnIKipmJDF2dHbzdXfrrGMUlpX/103aRWEwQxNJ7pi+aO7W/tmRw4XG5qrhZfmtGgvbQNK2atYAkiS50xuFsGcju0tCBJMmhLWnQqiX5hSUFxWWJqZmNTa0TBTva27q7OPbTNt5dElIzt+85yETPRoYGH6x95u0XH2dHz8rEGy+37z5+Y/WDS5hmqK6+8ZufdzCphDopLCnNzldWYHWyt/X3Via+A3RHTGZlnVCZ3TjU08rKVOcp5Xos9XlnNDPP+Qhf21cXhQr08OqsW4pLK55/a/3OfUdUU4QuvWf6Z+++ZGHerdkcYxPT6luG2QwJ9LVqmWWj71VW137y7VamPvHwIYEvPbGSmTAPbovP53NvlZiUSKW3nUlHlfdMcAie7uVWcLYMZHdpD7RyDLWnq7WluSqLo66hMT45PSo+hRkjwvD3dreyQAJ0r6Np+sipS6rimgvnTFlyzzStHcMCfb3nHl2RlpV75tINJpX53JUby++dpdOfi0vOqK5VTngREuBta93PBRNgsJPIqKup5RSt0OeTowPt+qXkpVRO/XAg6Wqq8u2ZmZHe/ZO9qxrEVQ03B0mriKWUSHKzP0wmp3PKGhqalXd3Ppf0dUZD10ZsUtprH3yTmpmrqhH0+MqFLz/5QHcmS2LCqWvRCRRF6+vxu1zArpukMtnG3/6+FpPITCKz/N5Z1bX1TJPIJpZIVDPnyWTKskgNLb1LfB6vOzO/DHZGhgLVURM2q19imoTNIibI1tPjG+lY9BBnywB39wbQamnQcjl18sK1guKytgnQ/kiA7gNNQlF8cjrTypibmiycPaWDunKmJkZL75lx5Ua8WCKVyeVXo+KXzJve+cMklcmuRbUWsMPxhW4qrRamFCif/WzNDULc++d5TCiWx2ZXMRmW9ULpSz9due2vFFQ23ffxSeb/Ha0MY39c2vubOXie509feu+LjeWVNarBGK89+8iDS+Z1v7koLa9Ky1IG5TZWlsH+/ZNjI2wWxSWnM5NR1zc2vfr+V7f9lcKSshVPv8H8v4OdzY1jOzl3KzMTE8Gt9PeGxiapVGZg0O5ZoVAoaupuPpnw+TwzE93q8+BsGeDu0hQOVRo0uwbN5etxeYXK1DSGibFRoC+SCPtCk1DIzGnCzO3kcru5rP283M1Nb84NWVxWIRTpUFyzsqo2MU1ZwM7awnwICthBtyXdKmAX4GLh1K8F7KD7KIravufgmnVfq6JnR3ub7z9+45HlC3rkYTs5PbusZbpsfx8PJ/v+HG8KXWNqYqyambi2vqHju49ILFGVYTUyNND1hTbOlgHu7g2gNdOgpTIZO3/Dyd5WNb839Co5Rclk8psPNgb6enq3qQJmYKCvepEqFktlrHnXbys1K5ep6u3t6XrbSB2gYzStuJpaJpYppyyJ8Lcz1L973+ndASiK2rrz3482bFXNYh0a6PPbhg+mTYjokc9XliSLSRRLpCRJjgoL7mY2CPQLMxMjB7ubxW0qq2tV03tp1dDYxEydq3zpbW2p09hTnC0D313d3KulQavx80ICdB/h8/mqmlANjUJV4l17JBIpM5suh8PR19fjdaIYJ4Om6esxic0i5cDzkUODO56FFeC2qhvF0ZnK5zFTQ354/9WM43NJb0dTsfQ2NQEUCkVeeWOjSPnAKeBzPR1MeS3DoWzNcSEoG4c//z361U/bxS3tD0EQ0yaM+uStFxxsrXvqMNXU1cckpCrPFmOjsJB+qxnH5/G83F1UTWh7FApFflFJY5PyWUKgr+fp5szk/tq2Hdt9t9HX1/P1cjt3JUqhUNTWNWbnFXl7tJsRXlBcVnlrbI+nu4vZrRennYGzZeC7qwNotTRoNi6XDEcF6L5iamxka2PJzI1SUVWTnpXX8RRfmbkFqud+OxsrY8POjsxoaBKqKrCOGBqEAnbQTblljXnlylPR3c7Ey7FbxRm6w9iA/83q208r3SSSPfzVmYtJyhbPydpo+9opLjZdL8d2h7l8Pe6Ljb83i8S3Cm7MePeVJ7tTrk5TbkFxXlGJstyhi4OXuzOnnxgbGX753iu3Xa1J2PzYK+9fvh7HFKT69Zt1znhl1/LueviQwN93HxSLJSKx+PKNuGkTRmkdDErT9LXohPrGJmWkxeOOGBqkUxYQzpaB7+5N4WDSoIcE+WmdilOZAO2HCtB9dyDCQwOYAyFsFv1z6FRz+4llwmbR3kOnmWnYdW2V8gtLs/OUBeycHe18PN167hvAXSoqs7K+pYBdmI+NlQn6cQersorqz374raalEgVBEIvnTlu39umejZ6V5Q4T0hoalYUshgX7W5r3W71w6KbQAF+3W/PXnr4YmdVyT9FUXFZx6OQFZnC8o53NqGHBOv0VnC0D310dQJMkOSTQl50GreLsYOfmjArQfXcgpk8YbXdrFtmT56/+vvsge0J1FalMtmXH3jOXrjM/ujjaTxwd3vk/FJ+cXtdSgTUkwMfGCnW7oFvEUupaajmtUAj43NEBdiR5m2nJYOAmb+w7wowt5nA4o8KC33zhMSPDHp6gVCyRXotJUE77p68XER6K11+Dl4Od9fSJEUyPT35R6frvfq2tU86jxCZsFn258ff07Hzmx0ljR7i7OHX+T+BsGRTu6hQOJg3axsqcXb2O4eflhh6CvhTs77V0/vSN23ZTFC2Ryj7/YVt6Vt4TDywO8PFQ3Wmycgs2bNl56OQFJrbm83gPLp3X+ZluJFLplah4uZzi83j9VYEV7iRFVU2pLQXs7CwMglzv6sTQQa2guOzfo2dUI8jjktIn3vtoZ37R1MT4+09eHzG0Uz2LxaXlaZnKLDVba0tMcDuokSS5ZN60w6cuMjNKnr4Y+fQbH//vldWqw5qTX/TJt7+cvHCV6X52cbR/YPFcnfI3cLYMCnd7AG1va+Xp5qwWQLckQAeiQnBf4nK5Tz64JDOn8NjZyy2zPMj/OXTqv2NnPVydXB3tuTxuYXFZZm6BqluaJMlFc6euXDSn8x055ZXVyenZygJ2VhahgT69+W3grpCYV1NepxxiFehq4WSNZOLB6tL1WPZIGDFrjHLHSJJkF27qWFJaVkWVctrUAB9PRxSwG+S8PVxffGLl2+u/Z+ZJuRQZO3flcwG+Ho52thXVNSkZOcxQVOX4S4H+84+t0PWRCWfLoHC3B9ACfWU16PNXo9kTcpoYGwX4evTrdt2NLMxMP3vnRUMDwYET55hAWS6nMnMKMnMK1Nbk83grF8954/lHdXrNmpqRy8z77evp6uyAAnbQ7QJ2KWUSGa0sYBdgh3mzBymKoqLjU7UmjPUgmqavRidIpDJlAbvwEMybfQdYOHtyXX3jFxu3CZuVI3ZkcnlCSmZCys1EIIaBQPDqUw/eN3+GTp+Ms2WwuNsDaFU1aGZQGgMJ0P3FytL8y/dfmTx2xKbf96Rl5TJzZWkcL9/nH1sxZdxInXIwlDU1YxPFEglBEKPCQgwEWhLfATqvqkEcm618HjM31gv37rcCdtBNUqms6tYsTr2nurY+PjlDWUXY1Dgs2L+3/xz0AS6X+/jKhf7e7p9v3BaXdHNmRxWSJIP8vNY+s2rSmOG65rvjbBksCHbPK8AAQVFUYmpWZExiTn4RUwbIwtzUx8N1zIghvp5uGH8DAAADAUVR8SkZLTMZlwibRYYGAjdnh9HDh4SFBCAR9M6GABoAAAAAQAd3dRk7AAAAAABdIYAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAdIIAGAAAAANABAmgAAAAAAB0ggAYAAAAA0AECaAAAAAAAHSCABgAAAADQAQJoAAAAAAAd8Dh9TqFQyCm67/8uAAAAANwZeFySIIh+++t9/PfqmkQlVY0UrejjvwsAAAAAdwyC4LjYmpkZCe78FA6FQlGM6BkAAAAAukeh4BRXNnD6SZ8G0P3Y0w4AAAAAdxiFQnFXDCJ0tjFFFA0AAAAA3cHjko7Wpv3VOUv0feSOQYQAAAAAMHgHEfZDAA0AAAAAMHihDjQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAACADhBAAwAAAADoAAE0AAAAAIAOEEADAAAAAOgAATQAAAAAgA4QQAMAAAAA6AABNAAAAPy/vfsAj6Ja+wC+M9uz6b333gkJoSNNBbECYkPF3q79Xsu9tns/e29YUVFERERRAaVLh/Tee+/ZJNt3Zr5ndsIa08ikk/x/j88jJFuGs7Nn3jnnPe8BAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8CASTA/Kzq7yylqaoc0/sbZU+Hl7kORgtxA6vb64rEpvMJh/Ymdj7evlPsYHC/yo1Jra+ia9wWBvZ+NkbycSCUe9BdvaOyqq6xgBM8ITQG8w1NY3qdRqS4XC1dlBKpGM6mFOd0aKrm1Rd6j1ljKRk61cIROP+lvoDFRxrVJnoKRiYaC7jVQ8CiebSmsoresw0oyPs6W9lYzXc9U6Y0ObuktjEApJJxuZk4185Mczlag1mtKKGqOR8vF0s7O15vVcvcHQ0NTS0dkll8k83JzH6Ns6Wn1LTw1NLXUNzWKxKNDPi9dh0zTd3Nre0qYkScLV2dHGynJUjudCNz79tjnekIjFfD+4sTj/NRptfVOLSq0RCoVODraO9nYjP54pZroE0EnpOfc/+ZJKrTH/xMHO9pPX/zN7ZvQgz6qpa7z1wWfqGpvNP7nikos2vvL0GB8sDEltfeO2n//Ye+h4UVml0UhxP7S1sZodF33z2lXzZsUKhaMTSdM0/dm3O9/f9J1AIHjozhsevXv94Pddfen0+r0HT3z/yx+pmXnmk9BSYTEjKnTNqmUrl8yXy/mFTdCTWmfcfbbih2OlyYWNKq2R+6FEREb52q9ZELBmgb+1xahd8JILmza8dVip0icEO33zr6UjD6Bpmvnot9y3dmYQhOCde+atXRAwlGeV13dsPVJ8IK26sFppoLrHBQhC4GJrMT/S9YaLgmaHOQt5nqVTD03Tn3z94zufbSEI4s3nH1t92bKhPEtvMBw8dua7n/Ymped0dqm5H8pk0rjI0OuuvvSyZQtGMX4aed/SV1t7xz+efuVkcoaXu+u2T1718XQbymGkZOZu2bH7+Nm0hqZW7odCIenr5XHJRXNuuGbl9Bw2Gud+OyUz785HX1B2dsXHRHz57gsjP82Gd/6XV9V+v+v3g8eSikorDMbu7pQgCBdH+3mzYtdddWnijMjRurZe6KZLAN1XS1v7B19sCwv2x032BcdopL7/5Y83Nm5uamnr9at2Zefvh08cOHb66hVLn37odieHUbhp7lJpktNzGIaxsrSIj4nge4XLLy579tWNp1IyGYb5+8uqj51OPX4m7cvvdj3/+D3xsREjP9RpKLW46ekvz6aXNv+9dQV6I51S3JxS3Lz1cNErt8+OD3IalbdLLmrsVBsIQhAf5GQzGnH5idz6r/bnUzQjEhJDebxaZ/xkd+7G37I71H/NjHEYRlDfpt5xrPTnk2WrZvk8vz7ezV4hmMZOJmds3v4LRdFDn5Wqa2x+7rWNfxw5SZ27LeFotbqTyRmnU7O2/7Lvpaf+4e/jOSpHOMK+pS+KojZ999PZ9OyhP6WtveP1jzZv++n3nnOtppeiS8qrNn5VtWXH7ntuufau9atl0mk0Yzb+/XZKRm6nSk0QRFx06KiEJXzPf41G+9m3Oz/e/ENHl6rXrxiGqW9q+XH3wV1/HFm5dMEzj97l5uw48iO80E3rIYqTSRk/7Tk40UcB/Oj0+nc+2/LMKx/2jZ7NjEbqh1/3/fO/b7e1d4y8fatq60oqqgQCgaebS0igL6/npmTk3v7I8yeTM3r1wmYMw6TnFGx45Llf9/058kOdbg6l12x480haSe/ouaes8ta73/0zqaBx5G+n0hpO5zfSDCOXiGaHuZDkkELeQeRWtj395ZkmpXboB/Cfr86+viO9b/Tck5Fifj5VfvtbR8obOgXTVV5R2TOvftjc2j70p9TWNz749Ct7Dh7vFT2b0TR9/EzavU+8WFLOdggT27f0e3jf79r32Zad5hm582pubXv4mde+3v5rr+i5p44u1Zsfb3721Q97TuFObePfb6s1mrNp2TRNy6TS2XHRI7+V4nv+q9SaZ1/f+ObHX/eNnnsyGqlf/jhy9+P/raiuG+ERTgHTdwSam6rbtPXneQkzgvy9J/pYYKi+//mPjzf/wHX3JEnGRYVdd9Ul0eHBIqGwsLTix90HDp9I4q4fh0+c/XTLj4/fe/MI55vScwpb2pQCgSAyNMiJTx5YeVXtUy+9Z+5ohEJydlz0mlXLIsOCGIbJyiva9vPvKZl5NE23tXc88+qHdrbW82fNGMmhTis5Fa1Pfnmmvq17kt3dweKGxUEXRbnbW0nr2zT7Uqu2HSluV+kFAkF1s+qFb5O/eHSxs+2IUoSrm1UFVewFyc3eItzbfoTHn13e+sCHxwpr2FNrKGia2fR7/vdHiym6+6Ie6G597cKA2aEuzrbyLo0hu6L1x+Olp/IajBT7gJTi5he2JL9/33xL+ejngk9yOQXFD/3ntaLSyqE/RaPRvvXJltOpWdxfrS0Vq1ctu3TJPBdH+7qG5j2Hju/ae5iLLXIKSl5+74t3/vdPS4XFCI9z2H1LXzRNf/fz7y++/dnQw1x2MOLTbw+dSOL+KhGLly1MvGrFkiA/b4qm8grLdvy2/0RSutFIURT9w6/7A3y97rzpmpHHdpPchPTb1bWNBSXlbN/i4hgW7DfO5z9N019u2/XDr/vNt44Bvl5rVi1LjItycrBTqTU5BSU79xw8k5rFXVtTs/L/99ano/IVuKBN6wCa+6p88s2OF596AMu5Lgg5BSUffvW9VsdGRVKJ+J5brn1gwzpzIlpwgM+li+d9s+O3l9/bpNZoKYr+cfeByy9eFB7sP+x31BsMp5MzjUZKJBLOiY8a+lyw3mD45JsdeUVl3F8VFvLH7ll/63VXSsTd0Ux4sP+Vly5+f9N3H321XW8wNLe2v75xc0iA76iknUx5Kq3hjR0ZFedGWBdFu79xxxxv5+55zwB3m3kRrlfM9v3HxuMldewsRFpJ8+6zFRsuDh3Jm2aWtTQp2egkwsfe1X5Esfi+lKonvzhT0zLYYE8vhTXt3xws5IJjkZBYtzDw2Rtn2lpKzQ+I8nNYPd9/y8Gil7aldmrYO8xD6TV7kyrXLhxSXvWUceDo6adffr+2vonXs46eTv1t/1FuxNHNxemd//1zXkIs96tAP+8Fs+MuW7bg8effqq5rEAgER04m7T10Yu3ly0dynMPuW/rSaLQffPn9J1//wPWNQ5Sckfvz3sPcP9naUvHc4/esvXy5OT4ODfS7bPmCz7bsfPuTb7Q6vcFo3PLj7osvmuPn7SGYuiaq387KL2puYW/Ow4P9XZwcxvn8Lyqr/PbHPVxwLBIJ116+/N8P32lrbWV+QGRo4NUrl2zduefVD77kFgYcOZn0++GTa1YNKa96qprit5LnxTDMb/uPHj53Cw6TmdFIfbtzT00dOxcvFJK3XX/1Q3fe0GsZh0gkvHH1ymsuW8r9tb6x5eiplJG8aWNTa1Z+kUAgcLK3iwoLHvoT84vK9h85xV2cJGLxI3fddPsNV5t7YY5MKnnwjutvXL2Su2hl5BTsPnB0JEc7ffyZVXcks5b7c3yw09t3zTVHz2Yzg5yevi7OQsoOExgpZm9SZZcprBweiqZP5tbrjbRISMwLd5EMN9zpUOtf/C717veO8oqe2etiWk11c/dTlsZ6Pr8+vmf0zJGIhLcsD753VQSXUa01UL+eqVDrulcCTXkdnapX3v/i3ide4hs9qzWabbt+71KxkYFcJnv6wdvN0bPZ/Fkz/vuv+7jkVK1Ov33XH+0dnRPSt/RSWFJxx2MvvL/pO17Rs9FI/bz3EPdPEArJDddftWbVsl6jyxKx+PYbrr50yTzur1W19WfOjdBPVRPSb1MUdSo5U28wiETCufExvd5uHM7/g8fO1NR3J7ktnpfwzCN394yeORKxeP2aVXevX8Pd6Wl1+t0Hjmo0Q00/m5KmewDNrQnY+OX3jc3dS49h0iqvqjly7lYnJiLkrvWr++1oJGLxNSuX2tqw33+appMzcnV6HteVXvKLy7jOKNDf29vDdehPPJmU0XguS3tuQswN16zsN5NEKpHcuu4KH0/2lY1Gavf+Y8rOrmEf7TShM1A/nyzj4kIbheRfa2M9HPtfLTc/wjXar3s4p6hWyTdm7alZqc0obWFrWVpKYwOGs4DGSNG/nam44rm97+3K4g5eJCQ8HIa0zk+tM57MradN13WFTLR+afBApUWEJLl6vr+3c/f1r6C6nRs1n9rY786BY9fc9sgHX2zTaNmLukgkdHcd6srRvKLy1Mx87s8zY8KWLkjs92GL5s40/yqnoCQrlw1/x79vMWtTdrz58dfX3P7on6dSaJqdfLeytLC3sxnKcxuaWpIzcrk/e7g6X71icb8dlEwquXjRHKmE7WmNRiqnoIR7o6lqQvrt5tb2TNO5ZGttFRMRMs7nv0ajPZ2SyX2sCgv5jasvs7bqv1MSCoVXr1zq5d59rhaVVja1DrgSaTpAAM3KyC38ZsdvU7tfmAKS0nNqG9jrjUQsvv6qSweZMgsO8Llm5dIl8xOWzE/wdHPW6YY57kjT9Nm0bI1WRxBE4oxIuaz3gN9A9AZDWnY+d0aJRaIrLlk0UJckEAh8vdxnzYji/lxQWlHMJ3Fzeqpo6Ewp6h5iWRTlnhjiMtAjrS0kaxb4L5vhsTTWIy7QyWAc/nc8v7q9qom9Rga42fi69B6eOS+tnnro4xN3vvNnnimLmq2HJRf/a23sXSvDSOL8ixFbO7WVpnc3ZXsrwrxtB3mwk43M26l7PF6lNbR16gRTmlanf+z5N+594sX84nJzrbHH7rn5jhuHmrCblpXfpmRTfUiSXDJ/1kDfVqlEsnzRbK4YRadKfSIpfdhXjWH3LWbFZZVXb3jk7U+2tCu7B8L9fTzff+mp2IghDWZ3qlTWVpbcvyU8OMBr4Ajewd7WnOLY0dk10Lq6KWCi+u3Ckorq2nou89jH6/xlB0f3/G9t76isYd+9OwM7cLAMbCcHW/PNXpdK3dY+fZcpIwe6G0XRW3fuuWhuwszosIn9PGAgFEWdTmHzBdnxEjenwQt421pb/fdf9428MTu6VCmZeQzDWFsqeBWZUqk09U3saKVAILC3s44MDRrkwUKhMCIkgCRJmqY7OruKy6tmxoSP/OCnsOyK1sZ2dlRVIiIvnukpkwyYTUGSxPqlweuXDn9+nEPTTFJBU6eGLWCXEOI0jMLSRopuaFNzQ8gEIZgR4PjcjfGzw1w2/Z43lKdbySW3LAvJKG0pqG53tpVZyQc7AIIgzBVCGEYwZeOdc4xGY31TCxf3EAQRGxHyn0fuTIyL+nLbrqE9nUrNYteEcanA0WGDfVtDA/3s7Wxq65u4OgwarU5hIR/PvsWss0f4wk67Xbb08XtvsbWx+nr7L0N5emig366v3jFt3lFJksJBVgF1dHbpz9UDtrG2IoZwv3eBmpB+m5sm5QrYxceEW1sqxvn8t7S0WL9mVVZeUUFJhbODnaXlYOsCCQFhPlcZhk2CFUxj030RoVlDU+tHX23HqtJJq03ZUXyudJS/t6fryJZZDFF5ZS1Xr8rT3ZVXqRad3qA+txbexsrK1vo8RT0d7GyEpo6YoujC0gqapqf8Uvdho2kmu7yV2z3Ezkoa7j0eay7VOuPZggaGEVhIRbOCnUdSwM7TUXH/5ZHXXRTIJWcPkY1CcueKod7et3Xqas9lS1tIRXaK6VK+18PN+d5b1q674hJeO1woOzq58T/2jLK19nQbcEJDIBA42tu6OjtyqRc1dY2t7crhBdDD7lt6IUly1oyIR+5eP2cmW/uMVxo0N6YeERI4yAOMRurE2XStlp3EkErEMRHBU7hrmpB+W63Rnk3PZhjGQi5LiB1RLfDhnf82Vpa333D1EB/cpuwwJ1hbyGVcquS0NX0DaDtb63ZlZ8/7pyMnk37d9+f1V6+Y0OOC/rW2dTQ0smMDBEH4+3hKz5X0r6qt3//n6cLSitY2pZWlwt/Hc8n8WSEBPqPSy2fmFnKLbKLDgxztB5s074URMPS5WmNisei8dfQIk+569Y3N0/y2fnAGii6p6+BayMXWwrx5dZfGcDC9Oq24ua5VTZKEu4NifoTrnDDXQcanh66yqYurN+fhqAgbVshOEIJwb/tL473XLgiwGeOI9nR+g7kCtK+LleNU39+bJInwIP9LLpq7etWyYexA0alSNzZ3p3I6O9oPPgKnUMjN9eY6OlUtrUpzSuj49C1mMql06YJZq5YvXDh75kgqeAyCpunf9h/9ac8h7q8hgb5Tu87mhPTbVbUNXPqHu6tT6KDpE2N0/vNyJjW7orp79baPl9vwTt0pY5oG0ARBXLNyydHTqT0LJWp1+k+3/Dh7ZvTULtNzgWpsaVWfW/Dr5uJIkmReUdmbH3195GRSr0GX1zd+ddHchH/ed0tEyIiqd+n0+pPJGUYjJRaJZs+M5lVMWiwSymTdQZJaox1kkwKOsqPLSHXvfdDW3qnT6y3kUzzoGbZOjaHJlL9hWs8nUchEbV26T/fkfnOwsNeOJB/8kh3obv34mtjLE31EwhHdUGWUNnNL8aJ87V3shvPRKGTi/96cIBh7je2aL/blaw2milRCYukMjylfB9pCLn/u8XuG/fSOzi6trjtN3Mba0mLQ0TshSdrbWXN/1un1XOb0ePYtZmFBfm+98LhgbNA0nZ1f/MW2Xb/t+5PrYO1srR+9e/0IK6xNchPSb2fmFnJL8SJDA52d7Mf//B+6xubWr7b/wp0PIpFwyfxZqAM9Tbk5O929fs1/XvmgZ/hVXFa1aetPzz5297DryMAYaVey3RN3t21nY7330PF/v/xBv7VTjEbqwNHTmbmFLz71wIol84f9jg1NLTkFJeyyCUe7wdMi+1LI5Y523bfmLa3tlTX1gwxT0TSdV1xmXo2k0+v1BuOwpoWnBY3OyG2PwmYGW0jqW9WPfnrqdD5bnbev4tqOf3x4PKO05Z9rYhSyYX6pjRR9MpfdnUQkJOaEuQ67gN040Bmod3/OTCtu5v4a7GG7MsFnog9qsuvoUun13aGSlcJCOOjkFUEQ1laWBEEwDGMwGIa3Od9I+pYx1dza9sbGr0srqitq6uoams2dkpe76/+euG/ZwtmCKW38+22jkTplWtsjEglnz4yezIGHTq//4Itt6dndxWqC/LxXnKtvOG1N2WSmoVi1fOFFc/82JsQwzE97Dp04mz5xBwX96+xScff6JEFm5hU9/dL7XPQsEYtnRIauWr7w4ovmeHu4mhe4NDa3/vO/b+87cmrYDZpXWFZvShoJCfD1dHfm9VypVBIeEsAdTKdKfeDP09S5gYq+auubzqT8VV3VYDQy56YRoS+dgTIXNtbqjY991h09E4TAz9VqZYL3FbN9Y/wdxOeGnA0U/eme3Nd+SNeZBmWHoUmpySpjzwR7K9mMgMk7Amek6E92syPx3FaFFlLRfasi+pbHhl60Oj11LgyysJCfd5GcuWIGRdPDK5E5kr5lTLW0KQ8cPX0yOaOmrtEcGnp7sNHz4nnjMX8ysca/325qbcvOYwvY2dvaxA6rgN34MBqpz7bs/PbH3dxWhXKZ7O6b1w4veWkqmaYpHBxLhcV9G65Nz843L7xlJ2U6uz78clt0WJDD9E7umWw0Wh2XYEbR9Lc/7uFqzq9cuuDxe2/29/HkHkNR1B9HTr383qayyhpu0Pq1D78MDfL19uBdGIim6TNpWVqdzrRGJ5LvxBxJkvMTZ2z+/peOLhV7V7b30NIFifMT+0kfpChq6097i8v/SiWi2H1zhxnqTQc6A2Xey/poVh23mjDc2+7f18ctjnE3Dx/mV7W9tC1tf2o1zTAUzXxzsHBmkNMVs32H8Y55le3cDiZB7jY+/AvYjQ8jRX+8O/etnRk6A9sgQpK4aUnQFXOG8++dbigj9Vfmq+j810TzYxiGoc9tfTxufcuYam5tN2fKmVXW1N/+6PNz4mOeeeSuEebFTXLj32/nF5VxO5gE+noN4zo1PoxG6tMtO9757FudaaJGKCRvvGbF5RcvnOjjmnjTegRaIBDERoTcuPqyXiswkjNyt+36A2WhJxWDwcgt0aBpmoue77pp9VsvPG6Onrm6QiuXzv/8redCArrjhsLSyu2/7BvGR6ns6OKKTFkpLIZXnCg2ImTuuc3Mmlvb//nft4+cTO71GL3B8OmWHz/bspO7rTf/K4Tk5E0SmHAGI21erKNn/yxIDHXe/PiSZTM8e06+h3rZbXxgwbpFAdx4okpr3PR7fluXbjgF7Aobu7RsAbtZIc6Ww80DGVNaPfXWzoxXt6dp9OwlnCAElyf6PL4mVirGiXR+NDty2H1GnbcmN0mSBPFXGS+uLuE49y1jx9He9t+P3Ln9s9d//ea9z9589pZrr7CzZRO+KYo+fibt1oeePZWcKZjSxrPf5grYdak0bAG72AhLxSS6lTLT6vTvfLbljY1fc5VYCIK4bNnCR+5ZP0jdw+ljWo9Ac73hTWsuO3IqOeXcnkzc/dbXP/y6aM7MwVeTwASalxB7/23XcbsA9BIS4PvYvTc/8uzrKrWGpumDx87evPZyZ0d+izNKK2u4YWxvT7dAX69hHKHCQn7fhmszcgrqGtmE1Kra+jsefX75ojkrlswL8PXU6Q15RWU7dx9MSs+haZqrysfNhIhFImIEVdKmGxc7+bM3xvebqGApFz+2OiajtCW3kl2jk13RmlrUtHTGX3dcQ9GlNZzJb2QY9tUSgp1GUsBujHSo9f/7NmXrkSIj1V1kelWiz8u3JY51rY8pQyQUmuNm85qwgZhqlnU/hiSJYZS/GHnfMnZCAnzNow8CgWDFkvm333DVk//37snkDIFAUNfQ9NzrGz9/67lJO1Y6cuPZb3epNElpbAE7S4VFfEz4JKwP2NGpeundz7ft+p3bgcEUPS948ckHxrrWx4Vi0n1g48/Jwe7+W9dZ/b10UU1d40ebt/OtqQljRywWmXMTZVLJuisvGeQ7PDchJiqsu7hpVU19aUU137dLy8pXmopMxYQHOwxta9y+4qLCnnv8HvPOulqd/td9f9735EuXXHffFTc/9MT/3jmTmsX1ws89fo+Lc3dyrVQikYin+53tIMQismeW6pIYj1j/AfOSPRwUqxJ9zg1CG1KKm8yT9UNU2dhVXMcWsPN0UIR6jUfNaV6qm7vuff/oN4cKuehZSBLrFga+eedceyvc/A+VWCwWnsuY1+n15y1GZs57JgSEiH8BjVHpW8aNv4/nmy88FnVupWNBSfnPew9P7enZceu3q2rrSirYWuAers6hgZMu26qmrvEfT7/87c49XPQsFJJrL1/+6jMPc5MSgAC626K5My9fvqjX2pF9R04fOHoGZ8kkoWAX93T/2dHeLjJ0sOL/1paKmIgQ7gPtUquravsv0TAQnV5/OiWTomipRDzsIlOcVcsXbnzl6UC/AceZosODPn3z2fjYCN25uzUba0vMjg1CJhaKhN2ngkhIzA51GaREHUkScYGOXN4FwwiKajr4zrmnlTS3dLBZoVF+DsMrYDd2Uoub1r926EBaDfdvkojIe1dFYOyZL4WFzPwdV6l7ZwD3pVJruCBbIhErFIMVjR7TvmXceLm73rruCq5ABEXRf55K6ejq3qZnqhqffjs9p7Cljb05jwoLdHacXKuT07Lzb33omYPHz3af6mLx3evXYOy5Fwx0saQSyV3rV59KyeRm1jgarfbzrTv7rqiACWFlqRCLRBTVXZHUatD9TkmS9HB15kpNURTd1s52UkNX19CcX1xmmp2wjwwd6aKZ+bNm7Nr87ve7/vjl9yPZBcXc3bxUIo4KC157xfKrLl2ssJAXlVYqO7uvSU4OdlN4s9yRk0lE5kRkmUTkbHueoNbZVi6Xijo17PIXpUqnM1BDrwmtN1Kncuu5AnZzwweL1McZTTO7z1b8e/PZhrbuMmpWcvFT62bcsjxk8hzkhcLGykp2LvRht63WG+TyAeNahmFaz/UnYrHIxkoxgX3LuEmIjXBxcqgy7ddYVVvf0tpuaz1JV9OOlrHut/UGw+nkvwrYjdFWOMNA0/Seg8efe31jQ1N3lVgrS4t/3b9h/ZpVk+cgJwkE0N0C/bzvvPGa59/4uGft9FbT3SFMBk4OtjKZlEuqGUo3Zd6qkCvcweu9cgpK6k0JcKFBfh6uo1BkysbK8q6bVt9102qdXt/Q1ELTjIujfc/dVqvrGjpNgzokSfr7eEzCZLjJQyETmfIT2O8mMYSTQSxkl31xf2aXH/IZgG5s12SWs1cRR2t5bICjYHKgaHrz/sIXt6V2me4KuEyVV25LvHjm5EqovVBYW1na2lhxmaxtyg6VRjPITsgara65tZ37s8JC7nCubPBE9S3jw8bK0tHelgugtTq9srNLMA2Mab/d1NyWlc8WsHO0s42ZNAXsKIr6Zsdvr7z/ZZdKzf3E3dXppaf+MeVLgA8PAui/XLli8cFjZw4ePzvMtoSx5OzoYGtt1a5kcwc7u9TmncMG0tWl5mIlgiB47ZbEFplKzdLq9CRJJsZFDnIpHQapRNLv+pvs/GJursNCLvPxdB/Fd5x6LOViT8fuYT+dgVKe21RlIGodW6WM+7NcIhKLeFzk8irba1vYC2Swh42306RYN0PR9Cd78l47V3CDTaX1d3j77rkRPsPZwwxMcZLCzcUpv7icDWta2tqVnY7nNuvuq6Ozy7x/k4ujPa/VVGPatwxDc2tbXmFZSUXVwtkze5Yz6td0nhUbi347r7isroG9lQr09/ZydxFMAhRFff7tT69/tJkruMFlqrz+7KNTu3bhSGCg6y82Vpb333adk8OkWycEXH0lcxfW0tpeUVU3SLNQFFVWWcMF0DKpxM2Zx9hha7syNTOPS6SOiwobduM3NLWcTM44kZR+JjVr8P1+OzpVx8+mcetyXJwcBkm8A1PeMxnpa88NKhsoOruidfB1gbWtavNIrZeTpXmDlfOiaeZ0foNaZ2QL2IU6W0gnfriBppkth4pe/yHdXK7ukplemx9fjOh5JKRSSXCADzf/3tbeWVI+2Jrjypr6pua27gV2vl42fDIZRqtvGTmapt/4aPPMi6+//t4nn3v9o76V2nrpUmta27s7MalEMoWLMIxPv03T9NnULLVGSxDErNjIyVDvi6bprT/tffPjv8rVLV80e9PbLyB6HgQC6L+ZGR123VWXmFdkw+Qhl0njY8LNe0QdOZk8yErwljZlRm4h92dHe9vzDq70VFZZU15dKxAIfLzcAnz5lTzrKTkj9+YH/r3urn+tu/tfuw8cG+SR2QXFOfnsvr7cwnw3Z6dhv+k0ERfoyNVoYxjBsay6ZtMiv37RNHMqt15r2oNQLCRj/B2GXoeuQ61PLmxiGDa9eFaI82QoYHcsp+7V79O4jRiFJHH9RYHv3zffzZ5fGi70QpJkfEw4l/Sl0WpPJKUPtP8cTdOnUzK5BAaRSJgQG8ErK3S0+paRM68S6V4XeDJ58D3Js/KKzBmxHq7O5goVU8/49NsdXSpzLfCE2IjJkLN34mz66xs3cwPqQiG57spL3vnfv3iNPU1DE/+xTSpCofDma6/ALdckRJLkwtlxXAEdhmF+23+Um3Lt174/TxWWdP82JiLEw41HrmFqZn6HaV3IjMhQe9vhXyf8fTy5dTZGI3XkRLJmgNWoao3m6+2/tpvKWiks5KuWL8RCjfMK9bIL9+6eKcqtbNtztmKgRxbUtP+RUsXlPbs7WMQF8rjIlTd0lnAF7BwtQzwmfl/S+lb1y9vSWjq58SHB2gUB/3fLLBR7HhXRYcE+5ya4Dh47U1zOFhfrq6a+8bf9R7mpLXcXp8QZkbzeZbT6llERHR5kLqKXnJHbcyeEXtqUHd/u3KPRsj0YQRBz4qOn8Aj0+PTbFVV1JaZzzNPdJcjfRzDR6htbXv3gS27RF0EQqy9b9sI/753Cn/JoQQDdm5uz4323rpsMUyrQS0RIwPxZ3buqVtc1vPTu5+ZkxJ6S0rPf3/Qdt+mowkJ+9YolQ68upNXpT6dm0jQtk0pmz4weycCAj6er+U7sRFLa4f4mSY1GatPWn/f/eYr766wZkYkzo4b9jtOHjUKyZoG/VMx+Onoj/c7PWSdy2OVNvTQpNS9vS6toZMcLCUKwdIanvxuPCff0kmZu58IYfwcn2wnuEGia+eZQYWYZu9BNIBDMDnX59/Vxikm5LeKFyM3Fcfmi2dyIbEV13cvvfdF2LmPBTKXWvLFxc0FJ993aRfMSfL08hv4Wo9i3jIoAX+/ZM6O5Pys7u9785JuaOnZP6V7UGs2bH319yrSRCrekbNXyhRN+8GNnfPrtjJwCLviOCgtycrCd+OSNnXu4FY0CgSAxLvKpB29XWEyukp2T08Rn9U1CS+fPWrl0/o7fDkz0gcDfyOWyu25anZSeU9fQJBAIjpxM3vDws4/cddNFcxO4u3+9wbBr7+HXPvyK20SK3WVj/qz5id37sg5FTV1DfhE7dO3saB8e7D+SD8BCLl+9atnJ5EyNVtvZpX7m1Q80Wu3lFy/iyqmakinr3v1s687dBw1Gdkbe0d72/g3rcNM/RJfN8tmbVLkvlU1XrWtV3/3en/deFnHDkiA7Syn3gPSS5he+TT6Z210C3NvZ6uZlwT33+h6czkCdyG0wUoxYSM4Ndxn6E8dIZWPnzhNl1Lls77Ti5nmP/jSUJ9ooJBsfWDgr5IIp+DAhSJJcs2rZ7gPHuEqmB4+duffJF5999G5zJ1BaUf3Su5v2Hz3FDT97ubvetPoyXoOOo9i3jAqZVHLbdVedTsnkcjNSMnLvfPyFfz9855wewX12fvHrH351+Fy+nFgkunXdFWFBfoKpaxz6bZ1efzI5w2ikxCLRZKgFXllT/9PeQ+ZtydOzCxZdddtQnmhtZfn+S08kxPKbh5lKEED3Qy6X3X3z2rNp2ZU1/QxrwQSKjQx58h8bnnnlQ66Sf0ZO4W2PPO/p5uzv4ykkybzistp6NrbmhAb6Pn7vzRZyHnfS2fnFjc3sIF9YkL/7iItMLVuYuGLJvJ/2HmIYpqGp9eFnXn/9w82hQX4Ssai2vim/uMy81aVcJnvs3ptn8ZwRns5sFJJnb4yvblZx23Q3KbX/3Zry/i/ZoV62tgpJZVNXQXU7tzkfV7jjX2tjw/jsI1jfps6uYAMLJ1tZtN/E73FwNLu+spEdsuJoDRSX2H1eJEHwLeM4PQX6eT90543/fvl9bp+U42fSLrvxgbBgP3cX58aW1tzCUnNpAplM+o/br+cbBI9u3zIqZkSFPnznTf97+1Mu8zUzt+iGe5/09fLw9/HoTjOoqDLHVWxe7FWX3HLt5VN4+Hl8+u2GppacAjZ52tHBLjq8e4vHCXT8bBpXoJCj1emHuAczSZLm02N6QgDdv7Agv1uvu/Lldzdxd5kweVy9YomQFL7w5sdNLWzkRNN0ZU1931udyNDAN59/LMCX38roUymZOr2BLTI1M0rWo5L08FjI5f9++I5OlerA0TNsAWKGqa5rqK7rvS2irY3Vfx6+c+3ly6f8lWl0BXnYfPzgwkc/PZlc2H3X1NalO5XXp3lNofY1c/kNm+VWtNW3spVQgz1svSa6gB1F08lFjeb7ARgjV69Y3K7sfH3jV9yKOoPRmJlblJnbPbX9V8x0z/prr7iY1yuPet8yKkiSvOGaFQJC8Mp7X3ArIymKLimv4tJze5JJJXfceM2Dd1zPazziAjXW/XZeYVl9I3srFezv7ek2wQXsKIpKycjjtokBvnDBHtDay5fPisOI4KRDkuRVKxZv//T1q1Yslsm65+t7srZU3H3zmi0fvsh3MShbuyOHrd1hY20ZFxk6Kkfr4uTwwUtP/fO+W/stjyiTSlYsmffDZ29cd9WlEz6RdyEK8bTd+sSyp9bN6HeTbZGQWBLrse3p5TcuCeJVQ4OmmTP5DRo9W8BudqiLXDLBAw06A92kxJaoY04oFN5x49Wb3no+Ljqsb1REkmRUWNAnr//nrvWr+a70HYu+ZVQIhcL1a1Zt/eiV5Ytmi0X9nOcikXBufMxX7/7vX/ffOh2i57Hut9la4GlZWp2OIIjEuCh5f5ew8aTXG5pbu8syAl/sXse8nwQwOdTUNR49nZJbWNrc2i4Ukk72dtHhwRfNjeeKdUwq7R2dx8+kpWXnN7e0UTRtZ2MdFuS/YPYML3fXiT60qUClNRzPqU8paqppVhko2tpCEuxhc1G0e7DnxFfPgAsORVEZuYUnzqaXV9Wq1BrTNhluc+Jj4qLCpnCRnLLKmmOnU/NLyrlqDPZ2NsH+3vNnzQj08xZMV+i3YRAIoAEAAAAAeEAKBwAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAACCABgAAAAAYGxiBBgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHkSCcccwjJGix/99AQAAAGBqEAlJgiAm7N3H+f3auzS1zZ0UzYzz+wIAAADAlEEQAi9nGxuFbOqncDAMU4PoGQAAAABGhmEENU0dggkyrgH0BI60AwAAAMAUwzDMtFhE6OlkjSgaAAAAAEZCJCTdHa0nanCWGP/IHYsIAQAAAODCXUQ4AQE0AAAAAMCFC3WgAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPAg4vNggG4Hjp7d8uPvNMMMvUXsba2feGC9m7OjQCBobm1/beOW+sYWqUR87y2r46JCuMcM9PMh6lSp84vKY8KDJBKx+YcjfM1xQ9P0tzv/OHDsbL+NShACoVAok0hsrC3dnB2iwgLiY8KsLBVjekj9tieMhQvlLL3QVdc2vv7RljZlp6WF/ME71oUG+oxF+zc2t7228ZvG5ja5THL/rWujwwMFk15tfdMbH3/b3KokCEF8TNg9668Ri4caHiRl5H36zU86vUEqFd9786idveh/YJJDAA3DodbqmlvbeQXQjIChjDT3Z4qi29o7mlvbpVKJTq83P2agn58XRdOnkjK/+XGvvZ1NRIi/RCAe+WuOvy6Vuqml/bwPy8gt+v3IaWsrxapl86+6dJGlQj7qRzJIe8JYuIDO0tHV0amqb2xhBIxYJPJydxGLRTRN19Q3qTVagUBga2Pl4mg/im9npKiWNmVre4dWpzcYjWPU/jRNt5peTS6TXiifppODnbOjfX5xhUAgSMnIr7u42dvTdShPpCjqxNmMmvomgUAQ6Ovp6+XW87fKjq6GplZGwEjEYk93Z7FIRNF0TV2TRst+vva21k4Odv28JvofuBAggIYRIQlCKpOQBHHeR1rIpCR5/ocNz8GjSe9/uZ2iaHtbG8GFjyRJmVTSs1EZRmAwGg2Gvy75HZ2qrT/9kZ1f8shd17s4jWaQMfXaEyats+m5736+jaJoZ0e7l5+6z83FUaPVffjljsy8YoFAcMXFC+666SqSRKrhmBOLRfMSos+kZuv0hpZ2ZWZe8RAD6Iam1qz8EtMsGZEwI9zW2rLnb48nZXz01Y80w7i7OL745L0uTvZqtea9Td/nFpYRBHHNyos2rFvV9/NF/wMXBATQMCJ2ttYvPnHPELtaMwsL2aVL5nR0qkQioYer88g/A61ez9DM+LzXOPD3dn/hn3fZ2Vj1+rlao62ua0zLLvzj8On6phaBQJCZV/zWp1ufuG+9vd1oRrqDtCeMhQvxLJ1K0P4CgSAi2M/Dzbm0ooai6LPpuUsXJMhl0vM2XUZuUWNzKztdYG05KzZ8VO520P/ABQEBNEwAK4XF6pWLp957jTULuSzY3zvY33vZgoSNm388nZLNMEx2ful3u/bfddNVYhG+zheqqXSWXojQ/lzCTEJsWFllLcMwxWVVlTX1IQHdOeID0Wh1p1NzKIrNzQsN9PHx/Fv+BsDUhisuwIXHwc7mHxvWajS69JxChmH+PJU2LyE6NiJ4oo8LgJ9ZseFvPvsQlwPtaG8rEAjkMun9G9aYc6CRvzFuSJKcFRux99Cpjk5VR6cqNasgyM9r8PavqK4vKq1kIwmRcE58tEwq6fWA+QkxQb5eXA60vZ21abBf/uDt68w50Ph84cKFABomAEVRza1Kg9EoJEk7GyvZECYKOWqNtl3ZyS1elMukdjZW7cpOtVbX2aXiEg70BkN9Y4tEIjZdj22EQmHf96JouqVVqTcYSIKwVFhYWw1Yy8JgNLa0Ko0UNdBxVtY0JGfkVVTXdXapxWKRq7NDdFhgdFjg0BewD5utjdWNqy8pr6pt7+jqUqkPn0iJCPHvdxBao9Vl55fkl1Q0NrWqtTpuJNvNySEqPDA8yFcoFPZ8cGubcvD2HEkLmD8LiVjsYG8jJEmVWpOUnpddUNKm7JRKJG7ODjOjQ0MCvPu+0SDYl21T9kwQHwRJEFxY1tbeQdG0SCh0sLfp227mQ+UebyGX9X2pljalRqsjCcLG2lJhIR+Vlhn8G8H3NZta2o0UxbW2Wq05fDI1r6iMIMhgf6+FibHnTfvp+3kpO7pOJmfml1R0qTQWMqm/j8f8WTE914FptbqkjLzs/JLW9g6ZVOLr7T4/IWaQHH1rK4WlQl5RXZ+alb9r39EulUYsErk5O0SHB0aGBJz3e6TR6pLSc3MKSlvbO8Risaer05yEKB8PV5IkW9s71BotSRB2ttbnTUUYSvvTNF1Vy7V/vUqjZU9XF4e4qJDQQF/h+fIWNFpdalZBdn5JS5uSIAhXZ/aJkSH+5z3Px/kT9/VyCwnwSUrPpRkmJTN/1bJ5g5T6oWk6OSNP2akSCAQerk7RYf0UG7GxtpRIxAP1P/a2bEg9nv3PCNsHoCcE0DABmluV/3n145r6JqlU8q/7bpozM2ooz6qubXxt4zfF5dVcvt0/br82Pibs/S9/OJOaY35MXlH5A/9+QyAQmNes9H0vmqK/2Pbr0dNpAoFgTnzUE/etH6hMW3JG3usbt2h1emcHuxf+eWfPCcq6huavtu8+lZxlpKieT/nh14M+nq7r16ycHRcx1oMrwX7eM6NDDx5PFggEOQWlzS3tbi5slUCzLpXm59//3HvoZJuys+/TiZ8IP2/3W6+9LD4mjPuJwWg8b3uOpAWaWtqffuWj+sYWP2/3Fx6/M7+o/Ittv3HJ3Gbf79ofEep/101XB/h4DLEdWto6nnn1k+q6xqE8mCSIB+9YF+Tv9exrn7a0KeUy6RP3r581I6LXw4pKq55/6/OOThVBEDdcffH1V13c69/S2qZ87o3PSitq5HLpUw/cYm7D4bXMeb8Rw3jNhqbWp17e2NTSHujred8tqz/59ucCU40FgUBw5GTK7gMnnnvsDk+3wfKtzZ+Xv4/Hc4/enpZV+M2Pe1valOYHHDye/P2uAxuuW7Vs4SwhSaZmFXz89c5eH8S2n/fdtHrFqmXz+g0Wi8qqvvlhT1pOIZcGYPb9Lwd8Pd1uWn3p7JmR/X6PKJo+cjJly4+/NzS1/u3tdu1fMj9+/ZoVm7b+cuRUqkgkfOyeGxfNnjHIP3Mo7V9WWfv1jj3JGXm9j/Pn/eHBfnfccGVwgHe/r8wwzMmkzC+3/1ZTx9apMPvxt0MRof5333S1/wDn+YR84nKZdG58VFpWgZGiKqrrSsprYiMHnNfq6FQlZeQyDEMQxMyoUEf73tHnZOt/Rt4+AD1hdTNcGKpqG8zRs52N1UN3rBti2N2XWCyaMzNSImaD5sLSypqGv13YzCiKSkrL1erYKlRhwb7uLk7mX+UUlP771Y+PnUnv1XdzKqrrX9/4zY+7D1P9/XYUicWiuKgQkYiNS1ralGWVtT1/29KmfPn9r7b+9Ee/Vy/u0l5aUfPGx9+mZObzfesRtgDDMIeOJ7/92bZe0TM7rMUwWXklr37wdWV1vWDMuDo5+JhWvmp1+oLSSpr+W1QkEAhKKmpUag13qEWlVfo+w9tVdY0NpoN3dXLw83Yf03NjhK+p1ek3bfvVHCtw3FwcHYY83sYwzK/7j3+4eUfP6JnT0aX6fOuupLTco6fTXnl/c9/bGJVa+9X23UdOpfb6OU3Th44nP/PaJ8mZ+b2iUk55dd1rG7ds+3l/z3pzHIqitv9y4L1N23tFz1yhun1/nnnz460dXezI6Kg4lZL1n1c/PnMu2fdv/wqGyS4o/e/bm/r9EtGm8/zNT7b2ip7N5/krA5znE/iJR4cHujizcapao0vKyO371TArKK2srmU/boWFPLHPfc5k7n9G/o0AwAg0XBgqaxre+GhLd/Rsa/3g7dcmmoYMSYII8vWiKLq5pb28uo6bEQ709SRJ0sHORjrw9h/hwX7uLo7l1XXtys6s3GI/r78CILOmlvbsglKBQCARi2fHRZrnBCuq6975fFt9Ixs8yaSSebNi5sZHuTo5qDXa3KKyfUfO1NQ36fSGrT/vs7G2vHhR4lg2jMDb081KYdGm7NQbjOXVdXMTontGGOk5RVxqY3RY4EVz43w8XeVSaZdaU1RWdfBYUklFDcMwHZ2qX/cdiwj2k8mkQ2zPkbdAfWPLtl37tTq9t4fr8kWzwoP8hCRZXF6959DJ0ooadrahrvG3Ayfuvvnq806OCwQCqUQcGRrg6uww0AOMRqqorFKlZtMubawt3V0c5TJpZGhAenYhzTD5xRU6vaHnLD9FUblFZeZoqbqusU3Zwe0BZJZXVK7RsPPRIf7etufqpYzFuTHy16yua6yua7SytLh8+YL46NDm1vaf/zg6Jz5qKDUWODV1TVW1DRRFB/p6XnLR7ABfT4qijp/N+P3IaZ1Or1Jrv9j2q0arU2m0IYE+Ky6a4+fjrtHojp1NP3gsSavT63T6vYdOJcSE90yXSsnM/2TLT51davYTlEoWzIqZlxDt5GCn7OxKySw4cOxsR6dKbzBs//WgpaXFFRcv6Hk8R8+k//DrQS5px97W+pLFs+MiQyQScXFZ1e+HTxeXV6fnFBJDqK05FIUllR9/vZOLAiVi8dz4qHmzYtycHbpUmmNn0w8dT9Zoda3tHZu++8XD1anXSajT6Y+eSWfvspwdli1IiAoLtJBJyyprdx88UVDCpg5X1zX+sv/Yvbes7nmeT+wn7uxoHxsRXFPXxDBMek5Rm7Kz37CSoqjTKdkaU0pGkL9Xr/miSd7/jPwbAYAAGi4AlTUNr3+0peRc9PzQ7deaJ9yFQuEN11wiEAh+2Xfs029+ohnGz8v96Qdv7TdjtScHO5vYyODy6jqKopMy8pYvSuzbdeYWljWYyjO5uziGB/txP9Tr2Ss6N57kaG/70B3rZkaHmp8SEeK/fMGsD7/acTI5S6fT7/jtUGSIv7vrX0PXo87a0sLSkg2gGYbhjpZTXl1/MjmLYRiSIFYsmXPnDVf2TFMJD/ZbtiDh/U3buat7eVVdc6vS0915KO05Ki2g1elJglg8b+bdN11tDqqCA7znxEe9+sHXXA3gjLyillals2M/+yz0YmNt+eDt1w70W4qivv/lQLapVK1cJt2wblVkaABXtMtCLutSa2pqG5ta2r09XMxPae/oKq9ir9+cNmVnVU1DzwBaq9XlFpTSDCMWi2Iig7noZyzOjdF6TXZl3q1rFp7LZIiPDT9vq/7tMAwGgiCWzo+/e/3V5mzv0CBfqUS847dDNMNU1zUSBLFsQcJdN11lfkBkqL+zg93XO/ZQFF1d11hb32T+rNuUnd/9vI+Lnh3sbB68/dqEHoc0IzJk6fz4Nz/+trSyVm8w7Nx9ODLE35zq0Nqm/GnPEW5qKMDX8/F7bjDnVgX5eS2cPWPT1l/2HT07yNApj3+43rBz7xFueyNrK8UDt66ZmxBtHmqNDg8MD/b78Msdao22sqbhyKnUay9f2msgliCI2TMj7791jTnfN8DXMz4m7NWN32SY4svs/NLWNqU5j3zCP3EhSc6NjzpyMkWl1tbWN+UVlc+fFdN/+WfT91QoJOfFR/fqcid5/zPybwQAUjhgpLpU6i+2/frKB18P8t+7n3/PzfQNQ2V1vTl6tre1fviOdX3TVYe53nxGuMKC7ZdLyqsra3rPohoMxrNpOdwQV0xEkHlxSVFZVUoGO+EolUo2XLeqZ9/NsbWxuuOGK7n0gNqG5lMpWYKxJBGLLc6F/h2m1Tyc/OLy9g52zMzV2eHKixf2TfJWWMiXL0rkrkxavb5LxYYyQzFaLeDl4XLzmpW9VnDa2VitWDKHG+xXdnS19kkY4Ium6f1Hz+747ZCRokQi4dpVSxfPj+8+AHcXN1c2Jm7v6KowDXeZ1dQ1NTW3caccQRBanb64vLpnQNbY3FZhOmcc7GyCfD1Ht2V6Gq3XDAnw6ZmlLZNK+hZMGJyHq9P1V13cc62kkCRnz4yytLTg/urp7tzrASRJJs6IsLNhA0eNVtfU+tcum6lZ+SWmqQb237VuVc/omePn7f7AhrXc2GdTa/uh48nm9k/OzOdub2ytLe++6apepdMUFvIN163qd0HbMJRW1mbksmGuSCi87orl8xNje8XH82fFLEiM5c60lMx8lal4SE/uro4b1q3qtVrO1sbqsiVzuSHV9o7OlraOSfWJB/p5+Xmztys6veFsWk6/iRCZecWNpu+ICztiHdTrt5O//xn5NwIAOdAwImwPm86mPw7y38nkTGVX1zBevLK6/rUe0fNDd17X90I7bAG+ntxFoqNTxU019lTX0MztaquwkCXOiOCGGGmaTs0u6DT19UGmYaR+X9nJwXbOzCiCIEyPL+RmOccIKSTNFSSMxr+ucysWz/n0taee+sctG667nAsT+7K3s+auGTTNGIaWkjuKLRAbEezkwJYt68XTzdnSFIQZjRS3Zn8kktJzv9q+mxvwvnhh4lUrFpnnyq2tFKGBvtzwam5RWc/4uLi8Wq3RSsTiBYmxcpmUYZjC0qqezVtSUc3N6Qf4eHBjh2NxbozWaxIEERLoPcL4IDossG8xDXtba+tzVRqiQgL6ThdYKuTcPRJF0TrTmDE3J5CSWcDdnYYG+CTG9X9LHBTgzaUkMQyTkVfc3sH2IQajMTUzn8t8nREVEhLYT6FiK0vFJYtnD5LBNXTZ+SWdXJUJN6d5s7rzo3oSi0Rz46PsbK0DfT0DfDzoPknScVGh7n9f2svx9nTj7j0MRiP3EU+eT9xKYTE7rjunOaewrM6ULNGTVqs7nZLNfQqxEcEufbKnJnn/MyrfCAAE0DBJ1TW0vLbxGy4j1sHO5uE7r0sYoLscHiuFBbdvFlewyXwN42TmFbe0s8Ofvl7uAb7dc8d6g7GopJIxFdEL8PNUDJAoQpKkv48HF9fWNTRzIzHjjCRJNxfHBYmx8xKi+00jNhiM1bWN3WvjGGaI+w6OVgsIhaSft3u/1RUs5DJuBJphGGOf1WO85BeVf/T1Tm5gPmFG+C3Xrux5yeRSM7kwq7is2jx2aDAY84rLaYaxtbacGR3KBYg1dY2t7d3DhBRNZ+WVGI2UUEjGRgZzRzsW58ZovSZJEp5uziOpCUMShJ9PP5+XSEhyg4skQfh4ufZ9gFAo7F48wJ5i3eeYslNVVdvAxTExEUF9KwB2P5ck4yKDuY+sqaWt0bReUNnRVVnDPlcoJGPCggbaPCjY32vkJckoiioqq+IOO9DXc6AXnBkd+s17z733f4/dc/M1Nn/fyFooJAO8PfptealUbA4fzef55PnE46JCHExlm5ua23JMS0F6qqipLyqr4r6tc+Kj+vYwk7z/GXn7ACAHGkbKxtry/ltWOw2aqCoSCvnmARv0hm927NHpDdxfxSLRWKyPjosK2fXH0ZY2ZXlVXXlVXZQpNZYbXzmbnktRNEkQCTFh5kqoKrWm+VxSwdHT6RnZvcetzbR6PTc8o9ZolcquXuvPRhFlpMwFIiQDF82labqptb2uvrmmoamqpqG8qq60snbo06Zmo9UCIpHI6tzUfy8EQXAXNoa7Tg5XdW3j+1/+wM0yB/t737P+mr4VbQN8PBztbWvqm2obmhubWq0U7CG1KTsrTRkdHm5O/t7uzo529U0trcqOqrpGbomYsqOryDQrYmNlyY1hj9G5MVqvKRGLuX/asIlEIhurv4WG3QgW+3+SUMj7iYO7f/13KrWGi2nEItHgVcPcnB0VFnKtTq/V6rmm6OhUKU3lNWRSibPTgN2OlULhaG9T19AsGAG1RstVHSEIwtPdZaD1rIPEYex5btV/y5PnzvOe4ePk+cQ93JwiQwMOn0gxUtTZtJxFc+LMN59c+WduQsDf2z3Y3+u8rzbZ+p+Rtw8AAmgYKZFQ6O3h6m1KOBtFNMOYo2e2aENTy/e79j9853VD33JlKDzdnEMDfU4kZarUmtSs/IhgP+6SVlnbwOWN2NpY9cyx0+sN3AZpbJjV3tF2bkhyEBRFaXRjmMKhMxhUGo155rrXb/V6w4nkzMMnUvKLK4ZxueprtFqAJAgRn61S+GptU364eQdX18/V2eG+W1f3u5eHg51NgI9HTX1TR2dXSUVNgCmbubKmvqWtgyCIYH9vGxurQF/PrPwSrVZfUl7NzYFU1zY2mCa1fTxd3c5NXo/FuTFqrU0SI9zZRygkB7k9Y0NMwblwcAhUai2XvyERi8wZIP2SyaTc6l4jRXET8Sq1xmDqGUQikYVswLXCUolYPvBvh0hvMHLtT5gSfobxCnzP88nziZtSU6K5pXiFpVU19U3mOhudXerkjDx2gaApCX6QnVYmb/8z4vYBwCJCmNRsrS0XJMZyV6DTqTl/mrY+GUUSiXj2zEiRSMgwTFpWoXkRXnp2odI0vhIS4O3RY4TMSFH9FqwdBM0wfJ/CS7uys0vFBtAEQfTaRaW8qu4/r378xkffJmfk9b162dlaz4wO5Vu2aRK2QF9qjfazrbsyc9kSAdZWinvWXx3s3/8mF2KxKDo8SCgkKYrOLSyjaFZxWbVGq5NIxMEB3kKSDA3yFYtEbBp0SaXeFLrlFZerNVqCIKJCA83DcmPRMqP4mgQbBI7IaFWFM+XAUNzsAkESQuFgYTdBCHoN01IUzQiGMDNBsMHrSI+Tos3r58b0fm9yfuLhwX5ept6vTdmZnl1g/nlBSQWXReNoZzMzOmSgp0/y/mfk7QOAmzCYpNh6z7etDQ/xNw0PF+gNhh2/HQoL8utZbmzkIkMC3JwdqmrZsqAlFTUzo0M7VerkzHyaYURCYWJcZM+sWSFJkiTb7QqF5KN3Xb94Xnc9hwlUWdOgMgXQUonYt8c8QENT61ufbOUqZ3MjYc5O9t4erp6uTt4erkEBXt4erlU1Df959WNeaxwnYQv0YjAYv935+/GzGQzDyKSSW669bPCyLSGBPjZWlq3tHaUVNR2dKrlMml9czjCMnbWVjwfbnr6ebna2Vg1NrVW1DW3KThtryxxTATtLhUVEqL952HUsWmbyt/bwiITsv4yb2e+7SUpPNM1wISzBDhmyIaxYIuKeSxkpnb57VWJfxkF/O0RCIWnePXGIG8VPpU/cxkqRMCO8pKKGpumk9LxLLppjqZBTNH06NYfrNKLCAgbKzZu2/Q9MKwigYTISi0W3rF2ZGBcpEAjWXbm8pKJG2dFVU9/0w28H/7Fh7UA7bw+Do4NtdHhQVW2jWqNNzsybERlcXlnLFclycbKPCgvodVTcvDBNM1xp2IllMBrTsgu5VD8HextzPS+apvceOsmVCRMKySXz4teuWurp3jvZ1GA0cqUnGAEzpFG9ydcCvVA0veuPo78dOEFRtFBIXr3yoosXzhr8KW7ODl4eLq3tHfVNrTV1jQ52NpWm9W2e7s7cojFHexsvd5eGptZWZUdlbYOLTs/VvPNwdfR2dxnTlpnkrT1sCrmcW+ClNxh71l7sS6XWcJVYxCKRhWmtoY2VpVwm7exSa/X61gG2uGOr5mm03CTSSEjE3VkijKnYHE3TY73sbFJ94mytz9jw3w+dalN2lrK9Ym1kaEDjufLPMqlkTnx0v4s4p23/A9MNVqHCZESSpHmRWXiw36WLZ3OXruNnM04kZYziG7G1bOMiuXKkOfml7R1dqdkF3B7OUWGBzo5/S5y1VFhw9VzZ7Z3Lq8dnUGoQZRW1maYitVwRMXNVOGWnKjWrgJslT5wRce/N1/S9enH1j3WG7kTzIS7Ym2wt0MufJ1O37dpvMBgJglgyP37tZUvMI4gDkUklkSH+BEGo1ZqC0sry6ro2ZSdb5SrAm8v6lUjEoQE+bDVorT6/uLygtLKtnX1AeLBfz3WQY9Eyk7y1h81SIbezZfduNBqp8qq6QXY8qa5r5Gb/ZVIJ1xR2NlauTmzeOUXRRaVVAz23rqmlZ9np4bGQy+xNlSgYdqcYdme+fh/WqVJ//u2uz7f+cvB40ggrl0+2T9zH0y0kgC0UyE0D0jSdXVDKbZ/u5eESHtS9graXadv/wHSDABomOyFJrlo2P9C0wEun03//y8G+i+tHku4Y5OfFVd2va2zOKSjNyCliGEYukybGdZd/NpNKxIF+nlwyaEFxBVeKq185haVf/7Dn0PHk0oqawSeph02j1e3cc5irrWZlabF43kxzsNilUreZqhyQBBEbEdzvykuapvOLy7VadpqbYdgRnaG056RqgV5Sswo2ffcLt8YoLipkw7WrhrLklCTJiBB/C7mUZpic/NLcwjK93iCTSoL9vbl7NpIkgwK8ZTIJwzC5hWVJ6blGipJKxNFhgT3HI8eiZSZza4+ElZXC18utu8BzbhGXxN+XwWhMyczngiRnR3sne/b+kNuDnSAIhmFSs/L7jZIpmj6VnD3Qyw6dUCgM8vficqlLyquaW/sPjusamg+fTNm55/DGzT+WmtatDttk+8RNw8xR3atEcgpb2zvOpuUYKYokiMQZEQMtrJye/Q9MQwig4QLgYGdz7eVL5XK2I66qbdix+1CvsQeS6D6T2dpnPKufWSrkCTHhJEGoNbqDx5OrTZvEero7h/RZeUaSZHx0GFd8tKVN+cu+Y9yqsl46u1Rbd/6xbdf+Nz7+9q1Ptg4+ST08Gq3u6x17TiRncqu75s+KMddT49bHcEtkGPZipul3lK6orOrA0bNcWzHsOhtqKO05eVqgl5KKmo82/8htbhIS6HPfrattbdgxzqHw9nB1NVW5KiytPJuWwzCMva21V4/0DG8PFwdbNp0jv7gizbSaysnRjtuFZ0xbZtK29ggJ2dyACKlpdUFRWdWRkyn9Piwrr+RMag53hsdGBHHhGkmSc+KjuIHhyur6H349yO3p3dOZlOz9R8+MrApit+iwQK60c21D89HTaX2/ShRNn0zK5NJFnB3suFvxYZuEn3h0WCBXaqamtjE1s4Ar/2xrY5VgKqLf71OmYf8D0xMCaLgwJMSGL0qcwY08HTmVeiaNvbKasdthmIYlVBptz/p3Q0GSZFx0iI2NFcMwyem5XSo1QRDxMWH9jq8EB3jHmQrbMQxz6Hjy5h9291oEo1Jrvtq+O8NUAoIkyXmzYuyGHMkNRXNr+95DJ5/4vw9++eMYt7o8IsT/+qsu7lmVycrSgtsEgWGYw6dSuFuCnjJyi976ZKs5iZDdJe7vjTZIe054C/RV39jy/qbtNfXsP9Pfx+PRu67nVXjb1toyJIC9WWpt76gy7Tnv7eHSc+9lextrH9OIqU6nV6nZEe4Qf2+uhce6ZSZha4+K6PDAMNMtn9FIbfnx931HzlB/D7Myc4s/+PKHDlPJZxdH+0Vz48zhmq+X27L5CdwWSL8fPv3GR1tKTQvduCrR23btf+fz7zu7RqFomqnOsQdXyJKi6B9+PXjoeHLP46Rp+ujptD2HTtEMQxLEnJlRIy9XP9k+cUcH2xmRbKkNlUa7++CJVtOu42FBvtwS235Nt/4Hpi0sIoQLg1gsumbl4qyCkpq6Jo1Gt23X/iB/L5dzOcqWCguxWKQzLfDa+tMfMyJD9Hp9fGz4EKvle3u4Bvt7nUnN4XYds7K0iI8O63d8RSaVXHfl8pLy6pr6JiNF/bT3z7SswvmJMdwCvrLK2mNn06tMNZ64y8wlixKHsfCoqrbhyRc/EJJ/5e8yAsZgWnGl0mh7DslEhPg/ePu1jqbZbTP2+GPCisqqaZquqml45rWPl85P8PfxEArJxua2lIy89Nwio5FiV7SThNFIGSmq10aMg7Tn+LTA0FE0vf3Xg4WlldxflZ1dL7+3efCnuLk6PvPwbb22JDxwNElvysgk2QRon54LVcViUXiQ76mkTO70EAmFpuJ3vbOrx6JlJltrjxYrhcWNqy+pqmtoaVV2qTXvf7n98KmUOXGRjg52nV2qtOzCM2k53NbfMqlk3ZXL/Lzczc8VkuSVlywsKqvisnJPJmedTsm2tbGSiMWt7R3chygUkqbEADbYHUm5MrFYtOayJQUlFVW1jV1qzbubvj96Oi1xZqS9rbWyoyspIy85I4+bDQvw87x08ZyRN/5k+8TZVSIzIw8eT1Kptdzws0QsnpsQPchK7mnV/8B0hgAaLhie7s6rVy7+6OudBoOxvLL2571/3nb95dwycE83Zzsbq/rGFqOR2nPw5J6DJ60tFa7OjmEDLHPpJ9UvLiolI5+raBHo68nlaPbL18vt0btveOvTrTWmkZXy6rpyU1mGXoL8vR7YsGZ4+wnr9AZuKHQQFnLZxYsS112xrNfuwVxEuGLxnKy8kkzTevmmlvZtu/b3eoydrfWt116WnJF37Ew6TdMl5dUUTZtzvgdvz3FoAV60PYagWlqVLQPkqpr1XfIf6OvpcG7jOrlcGtRnc7VAPy8LCzm3oM3e1nqgwtJj0TKTrbVHS0Sw/4O3Xfv+Fz80t7ZTFJ2RU5SR03tjOYWF7Ja1ly3rU0rF1sbq4Tuv++jrnexNL03TDGPeaJ37gNasWvLb/uO1Dc0k8VcpuuHx9nR98I51b3/yXW1DM0XRyZn5yZn5vR/j4frAhrXOg27IOnST7RMP9PUK8PHkOhNuk0Lzpq39mm79D0xbuDODC8miOXHxpt3gaIY5cOxsalZ3eX93V8frrliusPhr7zGNTtfMZxl+VFgAt1mdUEgmxkUMXuE/LMj3pSfvXbl0Lle+oxdrS8WaVUteeOxOc125USEUkpYKCx9P1wWJsfffuuaT156866ar+kbPHHs7m8fuueGiOXF9N4CQy6SXXDT79f88sHzhrOjwQG4ni6z8kuYeZaHO254T0gJjx8nBzt+7e4zT3tbaw7V30QAPF0dzeOTv4+Ha376GY9cyU6y1zRJiw1968t6L5sSxU/Z/JxIKZ82IePGJe1ctn9/vHtqO9rZPPnDz0w/eOjc+ysHeRigk5TKpv7f7uiuXvfX8w7PjIrmbJJIkRKKR7oESEez/f0/cs3RBQt/jlEkll140+8Un7wnyO/+O1hfoJ26pkM+eGcl1FARBzIwO7Zng1C/0PzAdsBmlE30MAKOjtr7pbFpuQ3OrgGDzVhPjIkd315W+OjpVmXnFFdV1HV1qkZC0sbL08/GICPbr97I3IaprGzPyiuoaWoxGo7WVwtvDNSY8cJDdd/m25+RvgYkyFi0zVVu7qaUtK6+kqq5BrdbKZFIPV6eY8KB+d18fouq6xqdf/qi5td1SYfHsI7dFDjpiOnTNre3pOUXVtQ0arc5CLvN0d46NCB553vMU/sTR/8AUhgAaAAAuGNW1jUIh6exk3+/INCensPS/b23q7FI72tv+3xP3jPWNNABMQ8iBBgCACwNN0/v+PPPjnsMKuWzl0rnr167sG0bTNJ2ZW8xtce/kYGs7QJoTAMBIIAcaAAAuDCRJujjbEwTRpdacSMrklpH1UlBS+fthtrQcQRARIf6WCnYPcACA0YUAGgAALhjhwX6OprTjmvqmVz7YfPB4ErePCU3TdY3NP/x28KX3vuJqDLs42S+ZF48qZgAwFpADDQAAFwyapnfuOfL1jj1GY/f2dQRBSMQiiqbNP+FKVTywYc38xNiJO1IAmMoQQAMAwIXEYDQeOJa0decfLW391PwmCCLAx+OOG66MDg+ciKMDgGkBATQAAFx4OjpVJ5MzM3KLauqautQakiBsra18vFxnxYbHRYX23NweAGDUIYAGAAAAAOABiwgBAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAAQAANAAAAADA2MAINAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAACABwTQAAAAAAA8IIAGAAAAAOABATQAAAAAAA8IoAEAAAAAeEAADQAAAADAAwJoAAAAAAAeEEADAAAAAPCAABoAAAAAgAcE0AAAAAAAPCCABgAAAADgAQE0AAAAAAAPCKABAAAAAHhAAA0AAAAAwAMCaAAAAAAAHhBAAwAAAADwgAAaAAAAAIAHBNAAAAAAADwggAYAAAAA4AEBNAAAAAAADwigAQAAAAB4QAANAAAAAMADAmgAAAAAAB4QQAMAAAAA8IAAGgAAAABAMHT/D5OvDZcNpw/PAAAAAElFTkSuQmCC",
+          "alt": "Autosomal vererbte unabhängige Marker M und N. Mutter bei M 8 und 11, bei N 6 und 9. Kind bei M 11 und 14, bei N 6 und 12. X bei M 12 und 14, bei N 10 und 13. Y bei M 10 und 14, bei N 9 und 12."
+        }
+      ]
+    },
+    {
+      "id": "j1_s1_b4_kvb24_25_q19",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB24/25",
+      "stem": "In einer Entwicklungsphase ist eine regulatorische RNA an einer Ziel-mRNA nachweisbar. Die Menge des zugehörigen Proteins sinkt, zugleich ändert sich eine Eigenschaft der Zellen. Beurteile die Aussagekraft dieser Beobachtungen.",
+      "options": [
+        {
+          "text": "Mit dem Rückgang der Proteinmenge ist der Verlust der codierenden DNA in beiden Genkopien nachgewiesen.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Bei RISC vermittelt eine kurze RNA durch Basenpaarung die Erkennung einer Ziel-mRNA.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Die gemeinsame Veränderung gibt einen Hinweis auf die Funktion des Proteins und lässt weitere Ursachen zu.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Der Rückgang der Proteinmenge ist ein Mass für die Abnahme neu begonnener Transkripte.",
+          "correct": false,
+          "id": "D"
+        }
+      ],
+      "explanation": "RNA-Interferenz kann die Expression auf RNA-Ebene herabsetzen. Das gemeinsame Auftreten mehrerer Änderungen belegt für sich allein keine eindeutige Ursache. Eine kurze RNA kann die Erkennung eines Transkripts vermitteln. Eine geringere Proteinmenge kann mit der beobachteten Eigenschaft zusammenhängen. Genverlust oder eine ausschliessliche Ursache sind aus diesen Angaben nicht ableitbar. Der Befund betrifft die Expression. Die Regulation einer vorhandenen mRNA ist mit fortbestehender genomischer DNA vereinbar. Die kurze RNA vermittelt einen sequenzabhängigen Kontakt zum Zieltranskript. Der beteiligte Komplex kann die Nutzung oder Stabilität dieser RNA beeinflussen. Andere Vorgänge derselben Entwicklungsphase können gleichzeitig wirken. Die Daten begründen eine Hypothese über den Zusammenhang, keinen eindeutigen Beweis. Eine geringere Nutzung vorhandener mRNAs oder ihr beschleunigter Abbau kann ebenfalls die Proteinmenge senken. Die Transkriptionsrate ist hier nicht gemessen.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB24/25",
+        "RNA-Interferenz und Kausalität"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "RNA-Interferenz und Kausalität"
+      ],
+      "questionGoal": "Die Aussage einer veränderten Proteinmenge über Genfunktion und DNA-Zustand begrenzen",
+      "structuredExplanation": {
+        "coreIdea": "RNA-Interferenz kann die Expression auf RNA-Ebene herabsetzen. Das gemeinsame Auftreten mehrerer Änderungen belegt für sich allein keine eindeutige Ursache.",
+        "correctReasoning": "Eine kurze RNA kann die Erkennung eines Transkripts vermitteln. Eine geringere Proteinmenge kann mit der beobachteten Eigenschaft zusammenhängen. Genverlust oder eine ausschliessliche Ursache sind aus diesen Angaben nicht ableitbar.",
+        "wrongAnswerExplanations": {
+          "A": "Der Befund betrifft die Expression. Die Regulation einer vorhandenen mRNA ist mit fortbestehender genomischer DNA vereinbar.",
+          "B": "Die kurze RNA vermittelt einen sequenzabhängigen Kontakt zum Zieltranskript. Der beteiligte Komplex kann die Nutzung oder Stabilität dieser RNA beeinflussen.",
+          "C": "Andere Vorgänge derselben Entwicklungsphase können gleichzeitig wirken. Die Daten begründen eine Hypothese über den Zusammenhang, keinen eindeutigen Beweis.",
+          "D": "Eine geringere Nutzung vorhandener mRNAs oder ihr beschleunigter Abbau kann ebenfalls die Proteinmenge senken. Die Transkriptionsrate ist hier nicht gemessen."
+        },
+        "references": [
+          {
+            "title": "Mechanisms of control of microRNA biogenesis · Zielerkennung und Regulation",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2981492/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · Posttranscriptional Controls",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26890/"
+          }
+        ]
       }
     },
     {
@@ -1249,63 +1476,85 @@
       "type": "KPRIM",
       "difficulty": 4,
       "difficultyLevel": "hard",
-      "learningObjectiveId": "lo1",
+      "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo1",
         "lo2",
         "lo3",
+        "lo1",
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB24/25",
-      "stem": "Welche Zuordnungen von Methode und Zweck treffen zu?",
+      "stem": "Ein Archiv unterscheidet Einträge zu einer gewebespezifischen cDNA, einem in Plasmidform dokumentierten DNA-Klon und einer gesonderten Sequenzangabe. Beurteile, welche Information in den jeweiligen Begriffen steckt.",
       "options": [
         {
-          "text": "RT und cDNA: Untersuchung RNA-basierter Genexpression mit DNA-Verfahren.",
+          "text": "Der cDNA-Eintrag zu einem Transkript ist ein Hinweis auf die Genexpression im Herkunftsgewebe.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Sanger-Sequenzierung: direkte Basenfolge allein aus zufälligen Restriktionsfragmenten ohne spezifische Kettenabbrüche.",
+          "text": "Die Längen der Restriktionsfragmente geben die vollständige Reihenfolge der Basen zwischen den Bruchstellen an.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Plasmidklonierung: Vermehrung eines DNA-Fragments in Wirtszellen.",
+          "text": "Die Bezeichnung Plasmidklon ist mit der Vervielfältigung eines DNA-Abschnitts als Teil einer extrachromosomalen DNA vereinbar.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Blau-Weiss-Screening: sichere Bestimmung sämtlicher Basen des Inserts.",
+          "text": "Das Farbsignal eines Reporters bestätigt die Reihenfolge jeder Base im benachbarten Abschnitt ebenso direkt wie ein Sequenzbefund.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Umschreibung stellt DNA als Arbeitsmaterial bereit. B: Die Sanger-Methode liest gezielt erzeugte Kettenabbruchprodukte und ist von reiner Restriktionsmusteranalyse zu unterscheiden. C: Das Insert wird mit dem geeigneten Vektor vervielfältigt. D: Es ist ein Vorab-Screening, keine Sequenzierung. Quelle: Originalunterlagen, PDF-S. 8–29.",
+      "explanation": "Die Herkunft einer Kopie, ihre molekulare Form und die Kenntnis ihrer Basenfolge sind getrennte Angaben. Die cDNA kann ein Transkript des Gewebes repräsentieren. Bei einer Plasmidklonierung wird ein DNA-Abschnitt als Teil einer eigenen DNA-Einheit vervielfältigt. Ein Marker oder eine Längenangabe allein ersetzt keine Sequenzinformation. Die Vorlage der cDNA war RNA. Ein passender Eintrag spricht für ein in der Sammlung vertretenes Transkript, ohne die Proteinmenge festzulegen. Die Längen geben Abstände zwischen Grenzen wieder. Unterschiedliche Basenfolgen können dieselben Abstände aufweisen. Ein Plasmid ist eine eigenständige DNA-Einheit. Die Bezeichnung des Klons betrifft die Kopien des DNA-Abschnitts und besagt noch nichts über dessen Proteinprodukt. Das Reportersignal informiert über eine Funktion. Die Basenreihenfolge ist eine andere Information und lässt sich aus dem Signal nicht eindeutig ableiten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB24/25",
-        "Methodenwahl"
+        "Reichweite molekularer Befunde"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Methodenwahl"
+        "Reichweite molekularer Befunde"
       ],
-      "questionGoal": "Methodenwahl",
+      "questionGoal": "Archiv-, Marker- und Sequenzangaben der jeweils belegten Information zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Methodenwahl",
-        "correctReasoning": "Die Umschreibung stellt DNA als Arbeitsmaterial bereit. Das Insert wird mit dem geeigneten Vektor vervielfältigt.",
+        "coreIdea": "Die Herkunft einer Kopie, ihre molekulare Form und die Kenntnis ihrer Basenfolge sind getrennte Angaben.",
+        "correctReasoning": "Die cDNA kann ein Transkript des Gewebes repräsentieren. Bei einer Plasmidklonierung wird ein DNA-Abschnitt als Teil einer eigenen DNA-Einheit vervielfältigt. Ein Marker oder eine Längenangabe allein ersetzt keine Sequenzinformation.",
         "wrongAnswerExplanations": {
-          "A": "Die Umschreibung stellt DNA als Arbeitsmaterial bereit.",
-          "B": "Die Sanger-Methode liest gezielt erzeugte Kettenabbruchprodukte und ist von reiner Restriktionsmusteranalyse zu unterscheiden.",
-          "C": "Das Insert wird mit dem geeigneten Vektor vervielfältigt.",
-          "D": "Es ist ein Vorab-Screening, keine Sequenzierung."
-        }
+          "A": "Die Vorlage der cDNA war RNA. Ein passender Eintrag spricht für ein in der Sammlung vertretenes Transkript, ohne die Proteinmenge festzulegen.",
+          "B": "Die Längen geben Abstände zwischen Grenzen wieder. Unterschiedliche Basenfolgen können dieselben Abstände aufweisen.",
+          "C": "Ein Plasmid ist eine eigenständige DNA-Einheit. Die Bezeichnung des Klons betrifft die Kopien des DNA-Abschnitts und besagt noch nichts über dessen Proteinprodukt.",
+          "D": "Das Reportersignal informiert über eine Funktion. Die Basenreihenfolge ist eine andere Information und lässt sich aus dem Signal nicht eindeutig ableiten."
+        },
+        "references": [
+          {
+            "title": "NLM · MeSH · Gene Library",
+            "url": "https://ncbi.nlm.nih.gov/mesh/68015723"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · cDNA",
+            "url": "https://www.genome.gov/genetics-glossary/copy-DNA-cDNA"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · DNA Sequencing",
+            "url": "https://www.genome.gov/genetics-glossary/DNA-Sequencing"
+          },
+          {
+            "title": "NLM · MeSH · Genes, Reporter",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh?Cmd=DetailsSearch&Db=mesh&Term=%22Genes%2C+Reporter%22%5BMeSH+Terms%5D"
+          }
+        ]
       }
     }
   ]

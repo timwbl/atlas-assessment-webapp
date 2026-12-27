@@ -5,7 +5,7 @@
   "block": "Block 3",
   "subject": "Physiologie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVSW01_Membran und Transport. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Offizielle Block3-Lernziele KV01 abgeglichen. Molalität korrekt auf kg Lösungsmittel bezogen. Elektrochemische statt ausschliesslich chemische Triebkraft für Ionen; Aquaporinvorkommen und Gasspezifität nicht pauschal für alle Typen behauptet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVSW01 · Membranen und Transport. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -28,67 +28,73 @@
     {
       "id": "j1_s1_b3_kvsw01_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Warum bilden Phospholipide in Wasser eine Doppelschicht?",
+      "stem": "Ein geschlossenes Vesikel aus Phospholipiden enthält Wasser und ist von Wasser umgeben. Wie ordnen sich die Lipide in seiner intakten Doppelschicht an?",
       "options": [
         {
-          "text": "Nur eine kovalente Verbindung aller Lipide kann eine Membran bilden.",
+          "text": "Die Köpfe beider Schichten zeigen zum Innenraum des Vesikels.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Alle Teile des Phospholipids sind gleich gut wasserlöslich.",
+          "text": "Die Köpfe zeigen zur Umgebung, die Ketten zur Flüssigkeit im Vesikel.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ihre hydrophilen Köpfe und hydrophoben Schwänze begünstigen diese Anordnung.",
+          "text": "Die Köpfe zeigen zu den wässrigen Räumen, die Ketten zur Membranmitte.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Schwänze tragen die höchste freie Wasserlöslichkeit.",
+          "text": "Die Köpfe treffen sich in der Membranmitte, die Ketten zeigen zum Wasser.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Köpfe sind hydrophob und liegen deshalb bevorzugt im Wasser.",
+          "text": "Die Köpfe und Ketten liegen in beiden Schichten parallel zur Wasseroberfläche.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Doppelschicht entsteht überwiegend durch nichtkovalente Wechselwirkungen. B: Gerade die Amphiphilie ist entscheidend. C: Der hydrophobe Kern wird vom Wasser abgeschirmt. D: Die Fettsäurereste bilden den hydrophoben Bereich. E: Die polaren Köpfe sind hydrophil. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Phospholipide besitzen eine polare Kopfgruppe und unpolare Kohlenwasserstoffketten. In beiden Schichten liegen die polaren Köpfe am Wasser. Die Ketten bilden dazwischen den hydrophoben Kern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Doppelschicht"
+        "Amphiphilie"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Doppelschicht"
+        "Amphiphilie"
       ],
-      "questionGoal": "Doppelschicht",
+      "questionGoal": "Die Orientierung beider Lipidschichten aus dem Kontakt zu Wasser ableiten",
       "structuredExplanation": {
-        "coreIdea": "Doppelschicht",
-        "correctReasoning": "Der hydrophobe Kern wird vom Wasser abgeschirmt.",
+        "coreIdea": "Phospholipide besitzen eine polare Kopfgruppe und unpolare Kohlenwasserstoffketten.",
+        "correctReasoning": "In beiden Schichten liegen die polaren Köpfe am Wasser. Die Ketten bilden dazwischen den hydrophoben Kern.",
         "wrongAnswerExplanations": {
-          "A": "Die Doppelschicht entsteht überwiegend durch nichtkovalente Wechselwirkungen.",
-          "B": "Gerade die Amphiphilie ist entscheidend.",
-          "D": "Die Fettsäurereste bilden den hydrophoben Bereich.",
-          "E": "Die polaren Köpfe sind hydrophil."
-        }
+          "A": "Die äussere Schicht grenzt an das Wasser der Umgebung. Dort liegen die Köpfe aussen.",
+          "B": "Damit lägen die unpolaren Ketten der inneren Schicht direkt im Wasser.",
+          "D": "Diese Anordnung würde auf beiden Seiten unpolare Ketten dem Wasser aussetzen.",
+          "E": "So ergäbe sich keine durchgehende Abschirmung der unpolaren Ketten durch die Kopfgruppen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.1 · Aufbau und Fluidität biologischer Membranen",
+            "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+          }
+        ]
       }
     },
     {
@@ -102,35 +108,35 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche ideale Osmolarität hat eine 100-mmol/l-NaCl-Lösung bei vollständiger Dissoziation?",
+      "stem": "Eine ideale Lösung enthält 80 mmol/l NaCl und 40 mmol/l Glucose. NaCl zerfällt in Na⁺ und Cl⁻, Glucose bleibt undissoziiert. Welche Osmolarität ergibt sich?",
       "options": [
         {
-          "text": "100 mosmol/l.",
+          "text": "120 mOsm/l",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "200 mol/l.",
+          "text": "160 mOsm/l",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "200 mosmol/l.",
+          "text": "200 mOsm/l",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "300 mosmol/l.",
+          "text": "240 mOsm/l",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "50 mosmol/l.",
+          "text": "40 mOsm/l",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies berücksichtigt die Dissoziation nicht. B: Die Vorsilbe milli darf nicht entfallen. C: Jede Formeleinheit liefert zwei gelöste Ionen. D: NaCl liefert nicht drei Teilchen pro Formeleinheit. E: Die Teilchenzahl steigt statt zu sinken. Quelle: Originalunterlagen, PDF-S. 4.",
+      "explanation": "Für die ideale Osmolarität zählt jedes frei gelöste Teilchen. NaCl liefert 2 × 80 mOsm/l. Hinzu kommen 40 mOsm/l aus Glucose, zusammen 200 mOsm/l.",
       "trap": "",
       "tags": [
         "J1",
@@ -145,82 +151,94 @@
       "concepts": [
         "Osmolarität"
       ],
-      "questionGoal": "Osmolarität",
+      "questionGoal": "Die Teilchenbeiträge eines Salzes und eines ungeladenen Stoffes addieren",
       "structuredExplanation": {
-        "coreIdea": "Osmolarität",
-        "correctReasoning": "Jede Formeleinheit liefert zwei gelöste Ionen.",
+        "coreIdea": "Für die ideale Osmolarität zählt jedes frei gelöste Teilchen.",
+        "correctReasoning": "NaCl liefert 2 × 80 mOsm/l. Hinzu kommen 40 mOsm/l aus Glucose, zusammen 200 mOsm/l.",
         "wrongAnswerExplanations": {
-          "A": "Dies berücksichtigt die Dissoziation nicht.",
-          "B": "Die Vorsilbe milli darf nicht entfallen.",
-          "D": "NaCl liefert nicht drei Teilchen pro Formeleinheit.",
-          "E": "Die Teilchenzahl steigt statt zu sinken."
-        }
+          "A": "Die Summe der angegebenen Stoffmengenkonzentrationen behandelt jede NaCl-Einheit als ein Teilchen.",
+          "B": "Das ist allein der Beitrag der Na⁺- und Cl⁻-Ionen. Auch ungeladene Glucose trägt zur Osmolarität bei.",
+          "D": "Bei diesem Wert wurde auch die Glucose wie ein in zwei Teilchen zerfallendes Salz behandelt.",
+          "E": "Die entgegengesetzten Ladungen von Na⁺ und Cl⁻ gleichen sich elektrisch aus. Ihre osmotischen Beiträge addieren sich."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 11.4 · Molalität und osmotischer Druck",
+            "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q03",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Wodurch unterscheidet sich Molalität von Molarität?",
+      "stem": "Eine geschlossene Lösung dehnt sich beim Erwärmen um 10 % ihres Ausgangsvolumens aus. Weder Stoffmenge noch Lösungsmittelmasse ändern sich. Wie verändern sich Molarität und Molalität?",
       "options": [
         {
-          "text": "Molarität ist die Stoffmenge pro Kilogramm Lösungsmittel.",
+          "text": "Die Molarität bleibt gleich, die Molalität sinkt um etwa 9,1 %.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Molalität ist grundsätzlich identisch mit Osmolarität.",
+          "text": "Die Molarität sinkt um genau 10 %, die Molalität bleibt gleich.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Molalität zählt ausschliesslich elektrische Ladungen.",
+          "text": "Beide Grössen sinken um etwa 9,1 %.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Molarität enthält immer die Anzahl dissoziierter Teilchen als zusätzlichen Faktor.",
+          "text": "Beide Grössen bleiben wegen der konstanten Stoffmenge gleich.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Molalität bezieht die Stoffmenge auf die Masse des Lösungsmittels, Molarität auf das Lösungsvolumen.",
+          "text": "Die Molarität sinkt um etwa 9,1 %, die Molalität bleibt gleich.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Das ist die Molalität. B: Dissoziation und Bezugsgrösse unterscheiden sich. C: Dies entspricht nicht ihrer Definition. D: Das kennzeichnet idealisierte Osmolarität. E: Die unterschiedlichen Nenner machen die Begriffe verschieden. Quelle: Originalunterlagen, PDF-S. 4.",
+      "explanation": "Die Molarität bezieht sich auf das Lösungsvolumen, die Molalität auf die Masse des Lösungsmittels. Für die Molarität gilt c₂/c₁ = V₁/V₂ = 1/1,10. Für die Molalität sind Zähler und Nenner unverändert.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Molalität"
+        "Molalität und Molarität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Molalität"
+        "Molalität und Molarität"
       ],
-      "questionGoal": "Molalität",
+      "questionGoal": "Die Folgen einer Volumenzunahme bei unveränderten Stoffmengen bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Molalität",
-        "correctReasoning": "Die unterschiedlichen Nenner machen die Begriffe verschieden.",
+        "coreIdea": "Die Molarität bezieht sich auf das Lösungsvolumen, die Molalität auf die Masse des Lösungsmittels.",
+        "correctReasoning": "Für die Molarität gilt c₂/c₁ = V₁/V₂ = 1/1,10. Für die Molalität sind Zähler und Nenner unverändert.",
         "wrongAnswerExplanations": {
-          "A": "Das ist die Molalität.",
-          "B": "Dissoziation und Bezugsgrösse unterscheiden sich.",
-          "C": "Dies entspricht nicht ihrer Definition.",
-          "D": "Das kennzeichnet idealisierte Osmolarität."
-        }
+          "A": "Das vertauscht den veränderlichen Volumenbezug mit dem konstanten Massenbezug.",
+          "B": "Der neue Nenner ist das 1,10-Fache. Der Kehrwert von 1,10 ist rund 0,909 und nicht 0,90.",
+          "C": "Die Masse des Lösungsmittels bleibt erhalten. Die Volumenzunahme betrifft nur die Molarität.",
+          "D": "Auch bei festem Zähler kann sich ein Quotient durch seinen Nenner ändern."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 11.4 · Molalität und osmotischer Druck",
+            "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+          }
+        ]
       }
     },
     {
@@ -234,35 +252,35 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Bei unverändertem Diffusionskoeffizienten und Konzentrationsgradienten wird die Austauschfläche verdoppelt. Wie ändert sich der gesamte Diffusionsfluss?",
+      "stem": "Durch eine Fläche von 2 cm² diffundieren netto 6 nmol pro Sekunde. Die Fläche wird verdoppelt. Konzentrationsgradient und Diffusionskoeffizient bleiben gleich. Wie gross sind nun Gesamttransportrate und Flussdichte?",
       "options": [
         {
-          "text": "Er halbiert sich.",
+          "text": "3 nmol/s und 0,75 nmol/(s·cm²)",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Er verdoppelt sich.",
+          "text": "12 nmol/s und 3 nmol/(s·cm²)",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Er vervierfacht sich.",
+          "text": "24 nmol/s und 6 nmol/(s·cm²)",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Er wechselt zwingend die Richtung.",
+          "text": "12 nmol/s und 6 nmol/(s·cm²)",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Er bleibt unverändert.",
+          "text": "6 nmol/s und 1,5 nmol/(s·cm²)",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Fläche steht nicht im Nenner. B: Im ersten Fickschen Gesetz ist der Gesamtfluss proportional zur Fläche. C: Es besteht hier eine lineare, keine quadratische Abhängigkeit. D: Die Richtung bestimmt der Gradient, nicht die Flächenvergrösserung. E: Die Flussdichte bleibt gleich, nicht der Gesamtfluss. Quelle: Originalunterlagen, PDF-S. 5.",
+      "explanation": "Die Flussdichte ist die pro Zeit und Fläche übertragene Stoffmenge. Die Rate verdoppelt sich von 6 auf 12 nmol/s. Verteilt auf 4 cm² ergeben sich unverändert 3 nmol/(s·cm²).",
       "trap": "",
       "tags": [
         "J1",
@@ -277,82 +295,98 @@
       "concepts": [
         "Ficksches Gesetz"
       ],
-      "questionGoal": "Ficksches Gesetz",
+      "questionGoal": "Gesamttransportrate und Flussdichte bei grösserer Fläche auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Ficksches Gesetz",
-        "correctReasoning": "Im ersten Fickschen Gesetz ist der Gesamtfluss proportional zur Fläche.",
+        "coreIdea": "Die Flussdichte ist die pro Zeit und Fläche übertragene Stoffmenge.",
+        "correctReasoning": "Die Rate verdoppelt sich von 6 auf 12 nmol/s. Verteilt auf 4 cm² ergeben sich unverändert 3 nmol/(s·cm²).",
         "wrongAnswerExplanations": {
-          "A": "Die Fläche steht nicht im Nenner.",
-          "C": "Es besteht hier eine lineare, keine quadratische Abhängigkeit.",
-          "D": "Die Richtung bestimmt der Gradient, nicht die Flächenvergrösserung.",
-          "E": "Die Flussdichte bleibt gleich, nicht der Gesamtfluss."
-        }
+          "A": "Eine grössere Fläche bietet mehr parallele Diffusionswege. Die Transportrate nimmt zu.",
+          "C": "Hier wurden die grössere Fläche und eine zusätzliche Verdopplung der Flussdichte kombiniert. Der lokale Gradient bleibt jedoch gleich.",
+          "D": "Die neue Rate wurde durch die alte Fläche geteilt. Der neue Nenner ist 4 cm².",
+          "E": "Eine unveränderte Gesamtrate würde bei grösserer Fläche einen geringeren lokalen Fluss erfordern."
+        },
+        "references": [
+          {
+            "title": "OpenStax · College Physics 2e, 12.7 · Molekularer Transport",
+            "url": "https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Eine Membran wird bei gleichbleibendem D und Verteilungskoeffizienten doppelt so dick. Was geschieht im einfachen Membranmodell mit P?",
+      "stem": "Zwei homogene Modellmembranen werden für denselben Stoff verglichen. In der zweiten ist der Diffusionskoeffizient halb so gross, der Membran-Wasser-Verteilungskoeffizient dreimal so gross und die Schicht doppelt so dick. Wie gross ist P₂/P₁?",
       "options": [
         {
-          "text": "P bleibt gleich, weil nur die Fläche zählt.",
+          "text": "0,25",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "P vervierfacht sich.",
+          "text": "0,50",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "P halbiert sich.",
+          "text": "0,75",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "P verdoppelt sich.",
+          "text": "1,50",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "P wird zwangsläufig negativ.",
+          "text": "3,00",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dicke und Fläche sind verschiedene Faktoren. B: Das Modell enthält keine positive quadratische Dickenabhängigkeit. C: P = Dβ/d ist umgekehrt proportional zur Dicke. D: Die Dicke steht im Nenner. E: Eine positive Dicke erzeugt keine negative Permeabilität. Quelle: Originalunterlagen, PDF-S. 6.",
+      "explanation": "Für die homogene Membran gilt P = D · β / d mit Diffusionskoeffizient D, Verteilungskoeffizient β und Dicke d. Das Produkt der Änderungen im Zähler ergibt 0,5 × 3. Die Division durch den Dickenfaktor 2 ergibt 0,75.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Permeabilität"
+        "Permeabilitätskoeffizient"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Permeabilität"
+        "Permeabilitätskoeffizient"
       ],
-      "questionGoal": "Permeabilität",
+      "questionGoal": "Dicke, Verteilung und Diffusion gemeinsam in die Permeabilität einsetzen",
       "structuredExplanation": {
-        "coreIdea": "Permeabilität",
-        "correctReasoning": "P = Dβ/d ist umgekehrt proportional zur Dicke.",
+        "coreIdea": "Für die homogene Membran gilt P = D · β / d mit Diffusionskoeffizient D, Verteilungskoeffizient β und Dicke d.",
+        "correctReasoning": "Das Produkt der Änderungen im Zähler ergibt 0,5 × 3. Die Division durch den Dickenfaktor 2 ergibt 0,75.",
         "wrongAnswerExplanations": {
-          "A": "Dicke und Fläche sind verschiedene Faktoren.",
-          "B": "Das Modell enthält keine positive quadratische Dickenabhängigkeit.",
-          "D": "Die Dicke steht im Nenner.",
-          "E": "Eine positive Dicke erzeugt keine negative Permeabilität."
-        }
+          "A": "Die Halbierung von D und die doppelte Dicke ergeben diesen Faktor, wenn der veränderte Verteilungskoeffizient fehlt.",
+          "B": "Der Faktor berücksichtigt nur eine der beiden Halbierungen und lässt den günstigeren Eintritt in die Membran ausser Acht.",
+          "D": "Der Faktor 1,5 beschreibt die Änderung von D · β. Die längere Diffusionsstrecke ist noch zu berücksichtigen.",
+          "E": "Bei einer Multiplikation mit der Dicke ergäbe sich 3. Eine dickere Schicht mindert jedoch bei sonst gleichen Bedingungen die Permeabilität."
+        },
+        "references": [
+          {
+            "title": "Physics-Based Method for Modeling Passive Membrane Permeability · Gleichung 1",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756154/"
+          },
+          {
+            "title": "OpenStax · College Physics 2e, 12.7 · Molekularer Transport",
+            "url": "https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes"
+          }
+        ]
       }
     },
     {
@@ -366,35 +400,35 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Substanz durchquert eine reine Lipiddoppelschicht ohne Transportprotein typischerweise besonders gut?",
+      "stem": "Sauerstoff diffundiert durch eine reine Lipiddoppelschicht der Fläche A, Glucose durch eine gleich aufgebaute Schicht der Fläche 2A. Für beide Stoffe ist die anfängliche Konzentrationsdifferenz gleich gross. Pro Sekunde treten netto mehr O₂-Moleküle als Glucosemoleküle über. Was folgt für das Verhältnis der Permeabilitäten P(O₂)/P(Glucose)?",
       "options": [
         {
-          "text": "Sauerstoff.",
+          "text": "Das Verhältnis ist grösser als 2.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Glucose.",
+          "text": "Das Verhältnis beträgt genau 2.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein grosses geladenes Protein.",
+          "text": "Das Verhältnis liegt zwischen 1 und 2.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein hydratisiertes Calciumion.",
+          "text": "Das Verhältnis beträgt genau 1.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein hydratisiertes Natriumion.",
+          "text": "Das Verhältnis ist kleiner als 1.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das kleine unpolare Molekül löst sich vergleichsweise gut im hydrophoben Kern. B: Das grössere polare Molekül hat geringe Lipidpermeabilität. C: Grösse und Ladungen verhindern freien Bilayerdurchtritt. D: Die doppelte Ladung begünstigt keine freie Lipidpassage. E: Ladung und Hydrathülle erschweren den direkten Durchtritt. Quelle: Originalunterlagen, PDF-S. 7.",
+      "explanation": "Die Transportrate durch eine Membran hängt von der Permeabilität, der Austauschfläche und der Konzentrationsdifferenz ab. Bei halber Fläche würde die doppelte Permeabilität die Transportraten gerade ausgleichen. Der höhere O₂-Transport erfordert daher ein Verhältnis über 2. Sauerstoff ist klein und unpolar. Die polaren OH-Gruppen der Glucose erschweren ihren Eintritt in den Lipidkern.",
       "trap": "",
       "tags": [
         "J1",
@@ -404,87 +438,111 @@
         "Lipidpermeabilität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Lipidpermeabilität"
       ],
-      "questionGoal": "Lipidpermeabilität",
+      "questionGoal": "Aus verschieden grossen Austauschflächen und der Reihenfolge der Transportraten auf eine Untergrenze für das Verhältnis der Permeabilitäten schliessen",
       "structuredExplanation": {
-        "coreIdea": "Lipidpermeabilität",
-        "correctReasoning": "Das kleine unpolare Molekül löst sich vergleichsweise gut im hydrophoben Kern.",
+        "coreIdea": "Die Transportrate durch eine Membran hängt von der Permeabilität, der Austauschfläche und der Konzentrationsdifferenz ab.",
+        "correctReasoning": "Bei halber Fläche würde die doppelte Permeabilität die Transportraten gerade ausgleichen. Der höhere O₂-Transport erfordert daher ein Verhältnis über 2. Sauerstoff ist klein und unpolar. Die polaren OH-Gruppen der Glucose erschweren ihren Eintritt in den Lipidkern.",
         "wrongAnswerExplanations": {
-          "B": "Das grössere polare Molekül hat geringe Lipidpermeabilität.",
-          "C": "Grösse und Ladungen verhindern freien Bilayerdurchtritt.",
-          "D": "Die doppelte Ladung begünstigt keine freie Lipidpassage.",
-          "E": "Ladung und Hydrathülle erschweren den direkten Durchtritt."
-        }
+          "B": "Die doppelte Permeabilität würde die halb so grosse Fläche ausgleichen. Dann träten von beiden Stoffen gleich viele Moleküle pro Sekunde über.",
+          "C": "Bei diesem Verhältnis wäre die Rate für O₂ trotz der höheren Permeabilität noch kleiner als die Rate für Glucose.",
+          "D": "Bei gleicher Permeabilität und gleicher Konzentrationsdifferenz entscheidet die Fläche. Durch die grössere Fläche träte mehr Glucose über.",
+          "E": "Dann wären für O₂ sowohl die Austauschfläche als auch die Permeabilität kleiner. Das widerspräche der höheren Transportrate."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 3.1 · Zellmembran und Transport",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+          },
+          {
+            "title": "OpenStax · College Physics 2e, 12.7 · Molekularer Transport",
+            "url": "https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Was treibt den passiven Ionenfluss durch einen offenen selektiven Kanal?",
+      "stem": "Ein offener Kanal leitet nur K⁺. Die K⁺-Konzentration ist innen höher als aussen. Bei −80 mV ist der Nettostrom null. Die Konzentrationen bleiben gleich. In welche Richtung bewegt sich K⁺ netto bei −60 mV und bei −100 mV? Alle Spannungen gelten innen gegenüber aussen.",
       "options": [
         {
-          "text": "Die Bindung eines Substrats erzwingt immer Transport gegen jede Triebkraft.",
+          "text": "Bei −60 mV nach innen, bei −100 mV nach aussen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine obligatorische ATP-Spaltung bei jedem einzelnen Ionendurchtritt.",
+          "text": "Bei beiden Spannungen nach aussen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ausschliesslich die Konzentrationsdifferenz unabhängig von jeder Spannung.",
+          "text": "Bei beiden Spannungen nach innen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nur der elektrische Gradient ohne jede Konzentrationsabhängigkeit.",
+          "text": "Bei −60 mV kein Nettostrom, bei −100 mV nach innen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Der elektrochemische Gradient des betreffenden Ions.",
+          "text": "Bei −60 mV nach aussen, bei −100 mV nach innen.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein Kanal ist keine unbegrenzt aktive Pumpe. B: Dies kennzeichnet keinen passiven Kanalfluss. C: Bei geladenen Teilchen ist auch die Spannung relevant. D: Beide Beiträge bilden zusammen den elektrochemischen Gradienten. E: Chemische und elektrische Beiträge wirken gemeinsam. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Bei unveränderten Konzentrationen wechselt der passive K⁺-Strom am K⁺-Gleichgewichtspotential die Richtung. Bei −60 mV ist die elektrische Anziehung nach innen schwächer als bei −80 mV. Das Konzentrationsgefälle setzt sich durch. Bei −100 mV überwiegt die elektrische Anziehung und K⁺ strömt ein.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Kanaltreibkraft"
+        "Elektrochemische Triebkraft"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kanaltreibkraft"
+        "Elektrochemische Triebkraft"
       ],
-      "questionGoal": "Kanaltreibkraft",
+      "questionGoal": "Die Richtung eines K⁺-Nettostroms bei zwei Abweichungen vom Gleichgewicht vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Kanaltreibkraft",
-        "correctReasoning": "Chemische und elektrische Beiträge wirken gemeinsam.",
+        "coreIdea": "Bei unveränderten Konzentrationen wechselt der passive K⁺-Strom am K⁺-Gleichgewichtspotential die Richtung.",
+        "correctReasoning": "Bei −60 mV ist die elektrische Anziehung nach innen schwächer als bei −80 mV. Das Konzentrationsgefälle setzt sich durch. Bei −100 mV überwiegt die elektrische Anziehung und K⁺ strömt ein.",
         "wrongAnswerExplanations": {
-          "A": "Ein Kanal ist keine unbegrenzt aktive Pumpe.",
-          "B": "Dies kennzeichnet keinen passiven Kanalfluss.",
-          "C": "Bei geladenen Teilchen ist auch die Spannung relevant.",
-          "D": "Beide Beiträge bilden zusammen den elektrochemischen Gradienten."
-        }
+          "A": "Mit stärker negativer Innenspannung nimmt die Anziehung der K⁺-Ionen nach innen zu. Die beiden Richtungen sind vertauscht.",
+          "B": "Das Konzentrationsgefälle treibt K⁺ nach aussen. Bei −100 mV überwiegt jedoch die elektrische Anziehung nach innen.",
+          "C": "Beide Spannungen sind innen negativ. Bei −60 mV reicht die elektrische Anziehung aber nicht aus, um den chemischen Antrieb nach aussen auszugleichen.",
+          "D": "Nur bei −80 mV gleichen sich die beiden Antriebe aus. Die weniger negative Spannung begünstigt den Ausstrom."
+        },
+        "references": [
+          {
+            "title": "Gerstner et al. · Neuronal Dynamics, 2.1 · Gleichgewichtspotential",
+            "url": "https://neuronaldynamics.epfl.ch/online/Ch2.S1.html"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
@@ -498,60 +556,72 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Warum kann der Transport über einen Carrier bei hoher Substratkonzentration sättigen?",
+      "stem": "Ein Carrier transportiert einen ungeladenen Stoff. Bei verschiedenen Aussenkonzentrationen wird die anfängliche Aufnahme gemessen. Innen ist die Konzentration zu Beginn jeweils nahezu null. Welche Erklärung passt am besten zum Verlauf der Messkurve?",
       "options": [
         {
-          "text": "Die Transportgeschwindigkeit muss unbegrenzt proportional zur Substratkonzentration bleiben.",
+          "text": "Die Konzentrationsdifferenz verschwindet bei hohen Aussenwerten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine beliebig hohe Substratkonzentration erzeugt unmittelbar unbegrenzt viele neue Carrier.",
+          "text": "Der Transport folgt im gesamten Bereich einer direkten Proportionalität.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jede Carrierbindung hebt den gesamten Konzentrationsgradienten sofort auf.",
+          "text": "Die Bindungsstellen verlieren bei hoher Konzentration den Kontakt zum Substrat.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sättigung beweist, dass der Transporter das Substrat überhaupt nicht bindet.",
+          "text": "Das System erreicht ein Gleichgewicht mit gleich grossen Hin- und Rückflüssen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Bindungsstellen und Umschlaggeschwindigkeit sind begrenzt.",
+          "text": "Die meisten Carrier arbeiten bereits nahe ihrem maximalen Umsatz.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Bei endlichen Bindungsstellen und begrenztem Umsatz kann ein Maximaltransport erreicht werden. B: Die Zahl funktionsfähiger Transporter steigt nicht automatisch und unbegrenzt mit der Substratkonzentration. C: Die Bindung einzelner Moleküle beseitigt den makroskopischen Gradienten nicht notwendig. D: Gerade Bindung und begrenzter Transportzyklus ermöglichen Sättigung. E: Sind die Carrier weitgehend ausgelastet, steigt die Rate kaum weiter. Quelle: Originalunterlagen, PDF-S. 10.",
+      "explanation": "Eine begrenzte Zahl von Bindungsstellen und die Dauer des Transportzyklus begrenzen die Aufnahmerate. Bei 10 mmol/l werden etwa 91 pmol/min aufgenommen, bei 20 mmol/l etwa 95 pmol/min. Mehr Substrat beschleunigt den begrenzenden Transportzyklus kaum.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Carrier-Sättigung"
+        "Carriersättigung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Carrier-Sättigung"
+        "Carriersättigung"
       ],
-      "questionGoal": "Carrier-Sättigung",
+      "questionGoal": "Aus einer Konzentrationsreihe einen begrenzten Transportumsatz erkennen",
       "structuredExplanation": {
-        "coreIdea": "Carrier-Sättigung",
-        "correctReasoning": "Sind die Carrier weitgehend ausgelastet, steigt die Rate kaum weiter.",
+        "coreIdea": "Eine begrenzte Zahl von Bindungsstellen und die Dauer des Transportzyklus begrenzen die Aufnahmerate.",
+        "correctReasoning": "Bei 10 mmol/l werden etwa 91 pmol/min aufgenommen, bei 20 mmol/l etwa 95 pmol/min. Mehr Substrat beschleunigt den begrenzenden Transportzyklus kaum.",
         "wrongAnswerExplanations": {
-          "A": "Bei endlichen Bindungsstellen und begrenztem Umsatz kann ein Maximaltransport erreicht werden.",
-          "B": "Die Zahl funktionsfähiger Transporter steigt nicht automatisch und unbegrenzt mit der Substratkonzentration.",
-          "C": "Die Bindung einzelner Moleküle beseitigt den makroskopischen Gradienten nicht notwendig.",
-          "D": "Gerade Bindung und begrenzter Transportzyklus ermöglichen Sättigung."
+          "A": "Innen bleibt die Anfangskonzentration niedrig. Der Konzentrationsunterschied nimmt daher zu.",
+          "B": "Bei einer Verdopplung von 10 auf 20 mmol/l müsste dann auch die Rate auf das Doppelte steigen.",
+          "C": "Bei fehlender Bindung wäre der Carriertransport stark vermindert. Die hohe Rate bleibt jedoch erhalten.",
+          "D": "Die Aufnahme bleibt deutlich positiv. Der kleine Steigungswert betrifft die Änderung der Rate und nicht den Nettofluss selbst."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Anfängliche Aufnahme bei 1, 5, 10, 15 und 20 mmol/l aussen. Die Messwerte liegen bei rund 50, 83, 91, 94 und 95 pmol/min."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b3_kvsw01_q09",
@@ -564,35 +634,35 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Glucose wird gegen ihren Gradienten zusammen mit Na+ aufgenommen. Der Na+-Gradient wurde durch eine ATPase aufgebaut. Wie ist der Glucosetransport einzuordnen?",
+      "stem": "Eine Zelle nimmt Glucose gegen deren Konzentrationsgefälle zusammen mit Na⁺ auf. Eine räumlich getrennte ATPase hält das Na⁺-Gefälle aufrecht. Der Glucosecarrier spaltet kein ATP. Was treibt seinen Transportzyklus an?",
       "options": [
         {
-          "text": "Einfache Diffusion direkt durch die Lipide.",
+          "text": "Die Diffusion von Glucose in Richtung ihrer höheren Konzentration",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sekundäraktiv.",
+          "text": "Der energetisch günstige Na⁺-Einstrom über denselben Carrier",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Osmose.",
+          "text": "Der Wassereinstrom durch benachbarte Aquaporine",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Primäraktiv durch direkte ATP-Spaltung am Glucosecarrier.",
+          "text": "Die ATP-Hydrolyse im Glucosecarrier bei jeder Glucosebindung",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Elektrochemisches Gleichgewicht ohne Energiefluss.",
+          "text": "Ein Gleichgewicht des Na⁺ ohne verbleibende Triebkraft",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Glucose wird gekoppelt gegen ihren Gradienten transportiert. B: Die Energie stammt unmittelbar aus dem Na+-Gradienten und mittelbar aus ATP. C: Dabei wird Wasser bewegt, nicht die gekoppelte Glucoseaufnahme. D: Die beschriebene Kopplung nutzt den Ionengradienten. E: Der gekoppelte Transport nutzt gespeicherte freie Energie. Quelle: Originalunterlagen, PDF-S. 10–12.",
+      "explanation": "Sekundäraktiver Transport nutzt die freie Energie eines elektrochemischen Gradienten. Der Na⁺-Einstrom liefert die freie Energie für den Transport der Glucose gegen ihr Gefälle. Die ATPase erneuert den Na⁺-Gradienten.",
       "trap": "",
       "tags": [
         "J1",
@@ -602,87 +672,103 @@
         "Sekundäraktiver Symport"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Sekundäraktiver Symport"
       ],
-      "questionGoal": "Sekundäraktiver Symport",
+      "questionGoal": "Die unmittelbare Energiequelle einer Glucoseaufnahme gegen den Gradienten bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Sekundäraktiver Symport",
-        "correctReasoning": "Die Energie stammt unmittelbar aus dem Na+-Gradienten und mittelbar aus ATP.",
+        "coreIdea": "Sekundäraktiver Transport nutzt die freie Energie eines elektrochemischen Gradienten.",
+        "correctReasoning": "Der Na⁺-Einstrom liefert die freie Energie für den Transport der Glucose gegen ihr Gefälle. Die ATPase erneuert den Na⁺-Gradienten.",
         "wrongAnswerExplanations": {
-          "A": "Glucose wird gekoppelt gegen ihren Gradienten transportiert.",
-          "C": "Dabei wird Wasser bewegt, nicht die gekoppelte Glucoseaufnahme.",
-          "D": "Die beschriebene Kopplung nutzt den Ionengradienten.",
-          "E": "Der gekoppelte Transport nutzt gespeicherte freie Energie."
-        }
+          "A": "Bei passiver Diffusion würde die ungeladene Glucose dem Konzentrationsgefälle folgen.",
+          "C": "Ein Wasserfluss durch andere Poren liefert in diesem Modell keine direkte Kopplung an den Glucosecarrier.",
+          "D": "Das ATP wird an der getrennten Pumpe eingesetzt. Die Aufnahme ist deshalb sekundäraktiv.",
+          "E": "Im elektrochemischen Gleichgewicht könnte Na⁺ keine freie Energie für die Anreicherung der Glucose liefern."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Transportbilanz besitzt die Na+/K+-ATPase pro Zyklus im üblichen Modell?",
+      "stem": "Die Na⁺/K⁺-ATPase befördert im üblichen Vorwärtsbetrieb insgesamt 15 pmol Na⁺ nach aussen. Welche K⁺-Menge und welche Nettobewegung positiver Elementarladungen gehören zu diesen Zyklen?",
       "options": [
         {
-          "text": "Zwei Na+ nach aussen und drei K+ nach innen.",
+          "text": "10 pmol K⁺ nach aussen, netto 25 pmol Ladungen nach aussen",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Drei Na+ nach aussen und zwei K+ nach innen.",
+          "text": "10 pmol K⁺ nach innen, netto 5 pmol Ladungen nach aussen",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Je ein Na+ und K+ nach aussen ohne ATP.",
+          "text": "15 pmol K⁺ nach innen, netto kein Ladungstransport",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Drei K+ nach aussen und zwei Na+ nach innen.",
+          "text": "10 pmol K⁺ nach innen, netto 5 pmol Ladungen nach innen",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Drei Na+ und zwei K+ gemeinsam nach innen.",
+          "text": "22,5 pmol K⁺ nach innen, netto 7,5 pmol Ladungen nach innen",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies vertauscht die Stöchiometrie. B: Dabei wird netto eine positive Ladung nach aussen verschoben. C: Dies beschreibt weder Stöchiometrie noch Energiequelle. D: Ionen und Richtungen sind vertauscht. E: Natrium wird im üblichen Vorwärtsbetrieb hinausgepumpt. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Pro ATP werden drei Na⁺ nach aussen und zwei K⁺ nach innen transportiert. 15 pmol Na⁺ entsprechen 5 pmol Pumpzyklen. Dabei gelangen 10 pmol K⁺ hinein. Die Differenz von 5 pmol positiven Ladungen fliesst nach aussen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Na-K-ATPase"
+        "Elektrogene Na⁺/K⁺-ATPase"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Na-K-ATPase"
+        "Elektrogene Na⁺/K⁺-ATPase"
       ],
-      "questionGoal": "Na-K-ATPase",
+      "questionGoal": "Aus einer gemessenen Na⁺-Menge K⁺-Transport und Nettoladung berechnen",
       "structuredExplanation": {
-        "coreIdea": "Na-K-ATPase",
-        "correctReasoning": "Dabei wird netto eine positive Ladung nach aussen verschoben.",
+        "coreIdea": "Pro ATP werden drei Na⁺ nach aussen und zwei K⁺ nach innen transportiert.",
+        "correctReasoning": "15 pmol Na⁺ entsprechen 5 pmol Pumpzyklen. Dabei gelangen 10 pmol K⁺ hinein. Die Differenz von 5 pmol positiven Ladungen fliesst nach aussen.",
         "wrongAnswerExplanations": {
-          "A": "Dies vertauscht die Stöchiometrie.",
-          "C": "Dies beschreibt weder Stöchiometrie noch Energiequelle.",
-          "D": "Ionen und Richtungen sind vertauscht.",
-          "E": "Natrium wird im üblichen Vorwärtsbetrieb hinausgepumpt."
-        }
+          "A": "Der K⁺-Transport erfolgt nach innen. Die beiden Beiträge zum Ladungstransport haben verschiedene Vorzeichen.",
+          "C": "Dies entspräche einem elektroneutralen Austausch im Verhältnis 1 zu 1.",
+          "D": "Die Mengen stimmen. Es verlassen jedoch mehr positive Ladungen die Zelle, als in sie eintreten.",
+          "E": "Hier wurde die Zahl der Na⁺- und K⁺-Ionen pro Zyklus vertauscht."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
@@ -696,59 +782,69 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Eine nur für Wasser permeable Membran trennt 100 von 300 mosmol/l nichtpermeierender Teilchen. Anfänglich sind die Drücke gleich. Wohin fliesst netto Wasser?",
+      "stem": "Eine nur für Wasser durchlässige Membran trennt 100 von 300 mOsm/l nicht permeierender Teilchen. Temperatur und hydrostatischer Druck sind zunächst gleich. Wohin fliesst Wasser netto und wo müsste man einen Überdruck aufbauen, um den Fluss zu stoppen?",
       "options": [
         {
-          "text": "Zur Seite mit 100 mosmol/l.",
+          "text": "Zu 100 mOsm/l, Überdruck bei 100 mOsm/l",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Wasser fliesst stets zur Seite mit weniger Gesamtteilchen pro Volumen.",
+          "text": "Zu 100 mOsm/l, Überdruck bei 300 mOsm/l",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Es gibt unabhängig von Druck und Konzentration nie Nettofluss.",
+          "text": "Kein Nettofluss, da die hydrostatischen Drücke gleich sind",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Zur verdünnteren Seite, weil der höhere osmotische Druck auf der konzentrierten Seite Wasser immer hinausdrückt.",
+          "text": "Zu 300 mOsm/l, Überdruck bei 100 mOsm/l",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Zur Seite mit 300 mosmol/l.",
+          "text": "Zu 300 mOsm/l, Überdruck bei 300 mOsm/l",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies wäre entgegen der anfänglichen osmotischen Triebkraft. B: Hier bestimmt gerade die höhere wirksame Osmolarität die Richtung. C: Wasser kann die Membran passieren und eine Triebkraft liegt vor. D: Ohne entgegengesetzten hydrostatischen Druck fliesst Wasser netto zur höheren Konzentration nichtpermeierender Teilchen. E: Die höhere Konzentration wirksamer gelöster Teilchen senkt dort das Wasserpotential. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "Bei gleichem hydrostatischem Druck fliesst Wasser netto zur Seite mit der höheren wirksamen Teilchenkonzentration. Die höhere Konzentration nicht permeierender Teilchen begünstigt den Wassereinstrom. Ein Überdruck auf dieser Seite wirkt ihm entgegen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Osmose"
+        "Osmose und Gegendruck"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Osmose"
+        "Osmose und Gegendruck"
       ],
-      "questionGoal": "Osmose",
+      "questionGoal": "Flussrichtung und Lage des kompensierenden Überdrucks zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Osmose",
-        "correctReasoning": "Die höhere Konzentration wirksamer gelöster Teilchen senkt dort das Wasserpotential.",
+        "coreIdea": "Bei gleichem hydrostatischem Druck fliesst Wasser netto zur Seite mit der höheren wirksamen Teilchenkonzentration.",
+        "correctReasoning": "Die höhere Konzentration nicht permeierender Teilchen begünstigt den Wassereinstrom. Ein Überdruck auf dieser Seite wirkt ihm entgegen.",
         "wrongAnswerExplanations": {
-          "A": "Dies wäre entgegen der anfänglichen osmotischen Triebkraft.",
-          "B": "Hier bestimmt gerade die höhere wirksame Osmolarität die Richtung.",
-          "C": "Wasser kann die Membran passieren und eine Triebkraft liegt vor.",
-          "D": "Ohne entgegengesetzten hydrostatischen Druck fliesst Wasser netto zur höheren Konzentration nichtpermeierender Teilchen."
-        }
+          "A": "Die verdünntere Seite liefert zunächst Wasser. Die angegebene Richtung ist vertauscht.",
+          "B": "Der Ort für den Gegendruck stimmt, die anfängliche Wasserbewegung verläuft aber zur konzentrierteren Seite.",
+          "C": "Auch bei gleichem mechanischem Druck besteht eine osmotische Differenz.",
+          "D": "Ein Überdruck auf der verdünnteren Seite würde das Wasser zusätzlich zur konzentrierteren Seite treiben."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 11.4 · Molalität und osmotischer Druck",
+            "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
@@ -762,181 +858,219 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Oozyten mit exprimiertem Wasserkanal schwellen in hypotoner Lösung schneller als Kontrolloozyten. Welche Folgerung stützt dies unmittelbar?",
+      "stem": "Oozyten gleicher Oberfläche haben anfangs dieselbe innere Osmolarität und denselben hydrostatischen Druck. In derselben hypotonen Lösung schwellen Zellen mit einem zusätzlichen Wasserkanal anfangs viermal so schnell wie Kontrollzellen. Was stützt der Befund direkt?",
       "options": [
         {
-          "text": "Das Protein pumpt Wasser zwingend unter ATP-Verbrauch.",
+          "text": "Für den Wassereinstrom wird viermal so viel ATP verbraucht.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Das exprimierte Protein erhöht die Wasserpermeabilität.",
+          "text": "Die Membranen mit zusätzlichem Kanal sind für Wasser durchlässiger.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Alle Kontrolloozyten sind völlig wasserundurchlässig.",
+          "text": "Die Zellen mit Kanal erreichen das Vierfache des Endvolumens.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Osmolaritätsunterschied wird durch das Protein grundsätzlich bedeutungslos.",
+          "text": "Der zusätzliche Kanal vervierfacht den anfänglichen osmotischen Druckunterschied.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Es ist dadurch ein selektiver Natriumkanal bewiesen.",
+          "text": "Die Kontrollzellen besitzen keinen Weg für den Wasserdurchtritt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Beschleunigter passiver Fluss erfordert keine Pumpe. B: Der Vergleich prüft die funktionelle Wasserleitfähigkeit. C: Sie können eine geringere, aber vorhandene Permeabilität besitzen. D: Er liefert weiterhin die osmotische Triebkraft. E: Schwellung allein zeigt dies nicht. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Bei gleicher osmotischer Triebkraft und Fläche zeigt die anfängliche Volumenzunahme die Wasserpermeabilität an. Die Zellen haben zu Beginn dieselbe Triebkraft und Oberfläche. Der höhere Einstrom belegt einen leichteren Wasserdurchtritt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Aquaporinexperiment"
+        "Aquaporinbefund"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Aquaporinexperiment"
+        "Aquaporinbefund"
       ],
-      "questionGoal": "Aquaporinexperiment",
+      "questionGoal": "Die Reichweite einer Messung der Schwellgeschwindigkeit beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Aquaporinexperiment",
-        "correctReasoning": "Der Vergleich prüft die funktionelle Wasserleitfähigkeit.",
+        "coreIdea": "Bei gleicher osmotischer Triebkraft und Fläche zeigt die anfängliche Volumenzunahme die Wasserpermeabilität an.",
+        "correctReasoning": "Die Zellen haben zu Beginn dieselbe Triebkraft und Oberfläche. Der höhere Einstrom belegt einen leichteren Wasserdurchtritt.",
         "wrongAnswerExplanations": {
-          "A": "Beschleunigter passiver Fluss erfordert keine Pumpe.",
-          "C": "Sie können eine geringere, aber vorhandene Permeabilität besitzen.",
-          "D": "Er liefert weiterhin die osmotische Triebkraft.",
-          "E": "Schwellung allein zeigt dies nicht."
-        }
+          "A": "Die Schwellung misst keine ATP-Hydrolyse. Wasser kann passiv durch den Kanal strömen.",
+          "C": "Aus der Anfangsgeschwindigkeit folgt kein entsprechender Unterschied der Endvolumina.",
+          "D": "Die anfänglichen Osmolaritäten sind vorgegeben. Die Porenzahl verändert den Transportweg.",
+          "E": "Auch die Kontrollzellen schwellen, nur langsamer. Es besteht daher eine endliche Wasserpermeabilität."
+        },
+        "references": [
+          {
+            "title": "Preston et al. (1992) · Wasserpermeabilität durch CHIP28",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1373524/"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Membran und Lösungen» treffen zu?",
+      "stem": "Eine Membran enthält Phospholipide, Cholesterin und Transportproteine. Auf beiden Seiten bleiben die Ionenkonzentrationen zeitlich konstant. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Membranlipide können sich lateral bewegen.",
+          "text": "In einer flüssigen Membran sind Phospholipide innerhalb derselben Membranhälfte seitlich beweglich.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Intrazelluläre und extrazelluläre Ionenzusammensetzung müssen im Ruhefall identisch sein.",
+          "text": "Zeitlich konstante Werte schliessen ein Konzentrationsgefälle für Na⁺ zwischen innen und aussen aus.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Cholesterin hat unter jeder Temperatur ausschliesslich dieselbe fluiditätssteigernde Wirkung.",
+          "text": "Beim Abkühlen erleichtert Cholesterin die regelmässige, dichte Packung der Fettsäureketten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "100 mmol/l ideal vollständig dissoziiertes NaCl entsprechen 100 mosmol/l.",
+          "text": "Im idealen Modell liefern 50 mmol/l CaCl₂ bei Zerfall in seine Ionen einen Beitrag von 100 mOsm/l.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Doppelschicht besitzt eine flüssige Komponente. B: Membranen und Transport halten Unterschiede aufrecht. C: Seine Wirkung hängt unter anderem von Temperatur und Lipidumgebung ab. D: Die zwei Ionen ergeben ideal etwa 200 mosmol/l. Quelle: Originalunterlagen, PDF-S. 3–4.",
+      "explanation": "Die Beweglichkeit der Lipide in der Membranebene ist von der Passage gelöster Stoffe durch die Membran zu unterscheiden. Die Lipide können sich seitlich verteilen, während selektive Transportwege und Pumpen Konzentrationsunterschiede erhalten. Die Lipide sind im flüssigen Zustand lateral beweglich. Dafür müssen ihre polaren Köpfe den Membrankern nicht durchqueren. Ein stationärer Zustand lässt unterschiedliche Werte auf beiden Seiten zu, etwa durch einen Ausgleich von Leckstrom und Pumpentransport. Bei niedrigen Temperaturen stört Cholesterin die enge Packung und kann so ein Erstarren der Membran verzögern. Eine Formeleinheit ergibt ein Ca²⁺ und zwei Cl⁻. Die drei Teilchen liefern zusammen 150 mOsm/l.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Membran und Lösungen"
+        "Membranfluidität und Teilchenzahl"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Membran und Lösungen"
+        "Membranfluidität und Teilchenzahl"
       ],
-      "questionGoal": "Membran und Lösungen",
+      "questionGoal": "Laterale Beweglichkeit von Durchlässigkeit und Konzentrationsausgleich trennen",
       "structuredExplanation": {
-        "coreIdea": "Membran und Lösungen",
-        "correctReasoning": "Die Doppelschicht besitzt eine flüssige Komponente.",
+        "coreIdea": "Die Beweglichkeit der Lipide in der Membranebene ist von der Passage gelöster Stoffe durch die Membran zu unterscheiden.",
+        "correctReasoning": "Die Lipide können sich seitlich verteilen, während selektive Transportwege und Pumpen Konzentrationsunterschiede erhalten.",
         "wrongAnswerExplanations": {
-          "A": "Die Doppelschicht besitzt eine flüssige Komponente.",
-          "B": "Membranen und Transport halten Unterschiede aufrecht.",
-          "C": "Seine Wirkung hängt unter anderem von Temperatur und Lipidumgebung ab.",
-          "D": "Die zwei Ionen ergeben ideal etwa 200 mosmol/l."
-        }
+          "A": "Die Lipide sind im flüssigen Zustand lateral beweglich. Dafür müssen ihre polaren Köpfe den Membrankern nicht durchqueren.",
+          "B": "Ein stationärer Zustand lässt unterschiedliche Werte auf beiden Seiten zu, etwa durch einen Ausgleich von Leckstrom und Pumpentransport.",
+          "C": "Bei niedrigen Temperaturen stört Cholesterin die enge Packung und kann so ein Erstarren der Membran verzögern.",
+          "D": "Eine Formeleinheit ergibt ein Ca²⁺ und zwei Cl⁻. Die drei Teilchen liefern zusammen 150 mOsm/l."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.1 · Aufbau und Fluidität biologischer Membranen",
+            "url": "https://openstax.org/books/biology-2e/pages/5-1-components-and-structure"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 11.4 · Molalität und osmotischer Druck",
+            "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Diffusion» treffen zu?",
+      "stem": "Ein ungeladener Stoff passiert eine homogene Membran durch einfache Diffusion. Betrachte die folgenden Änderungen jeweils getrennt.",
       "options": [
         {
-          "text": "Höhere Lipidlöslichkeit kann die Bilayerpermeabilität erhöhen.",
+          "text": "Ein doppelt so hoher Membran-Wasser-Verteilungskoeffizient verdoppelt bei gleichem D und gleicher Dicke die Permeabilität.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei gleicher Permeabilität wird der Gesamtfluss durch eine grössere Fläche zwingend kleiner.",
+          "text": "Bei konstanter Permeabilität verdoppelt eine doppelte Fläche bei halbierter Konzentrationsdifferenz die gesamte Transportrate.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bei gleichen Konzentrationen bestehen weiterhin gegenläufige mikroskopische Bewegungen.",
+          "text": "Auch bei gleicher Konzentration auf beiden Seiten wechseln einzelne Moleküle durch die Membran von einer Seite zur anderen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Diffusion beruht auf thermischer Molekularbewegung.",
+          "text": "Die zufällige thermische Bewegung der Moleküle reicht als Grundlage der Diffusion aus.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies geht im einfachen Modell in den Verteilungskoeffizienten ein. B: Er nimmt bei gleichem Gradienten zu. C: Nur der Nettofluss kann verschwinden. D: Ein Gradient führt daraus zu einem Nettofluss. Quelle: Originalunterlagen, PDF-S. 5–6.",
+      "explanation": "Der Nettofluss ist die Differenz zweier gegenläufiger Teilchenflüsse. Ein besserer Eintritt in die Lipidphase begünstigt die Permeation. Auch im Gleichgewicht bewegen sich einzelne Teilchen. Im Modell P = D · β / d geht der Verteilungskoeffizient β linear ein. Die beiden Faktoren ergeben 2 × ½ = 1. Die Gesamtrate bleibt gleich. Im Gleichgewicht sind die gegenläufigen mittleren Flüsse gleich gross. Für die Teilchenbewegung bedeutet das keinen Stillstand. Bei einer ungleichen Verteilung starten mehr Teilchen auf der konzentrierteren Seite. Dadurch entsteht trotz zufälliger Bewegung eine Nettorichtung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Diffusion"
+        "Mikroskopische Diffusion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Diffusion"
+        "Mikroskopische Diffusion"
       ],
-      "questionGoal": "Diffusion",
+      "questionGoal": "Auslösende Bewegung, Nettotransport und Membranwiderstand getrennt bewerten",
       "structuredExplanation": {
-        "coreIdea": "Diffusion",
-        "correctReasoning": "Dies geht im einfachen Modell in den Verteilungskoeffizienten ein. Nur der Nettofluss kann verschwinden. Ein Gradient führt daraus zu einem Nettofluss.",
+        "coreIdea": "Der Nettofluss ist die Differenz zweier gegenläufiger Teilchenflüsse.",
+        "correctReasoning": "Ein besserer Eintritt in die Lipidphase begünstigt die Permeation. Auch im Gleichgewicht bewegen sich einzelne Teilchen.",
         "wrongAnswerExplanations": {
-          "A": "Dies geht im einfachen Modell in den Verteilungskoeffizienten ein.",
-          "B": "Er nimmt bei gleichem Gradienten zu.",
-          "C": "Nur der Nettofluss kann verschwinden.",
-          "D": "Ein Gradient führt daraus zu einem Nettofluss."
-        }
+          "A": "Im Modell P = D · β / d geht der Verteilungskoeffizient β linear ein.",
+          "B": "Die beiden Faktoren ergeben 2 × ½ = 1. Die Gesamtrate bleibt gleich.",
+          "C": "Im Gleichgewicht sind die gegenläufigen mittleren Flüsse gleich gross. Für die Teilchenbewegung bedeutet das keinen Stillstand.",
+          "D": "Bei einer ungleichen Verteilung starten mehr Teilchen auf der konzentrierteren Seite. Dadurch entsteht trotz zufälliger Bewegung eine Nettorichtung."
+        },
+        "references": [
+          {
+            "title": "Physics-Based Method for Modeling Passive Membrane Permeability · Gleichung 1",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6756154/"
+          },
+          {
+            "title": "OpenStax · College Physics 2e, 12.7 · Molekularer Transport",
+            "url": "https://openstax.org/books/college-physics-2e/pages/12-7-molecular-transport-phenomena-diffusion-osmosis-and-related-processes"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
@@ -950,30 +1084,30 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Transportklassen» treffen zu?",
+      "stem": "Für verschiedene Membranproteine sind die Bewegungsrichtungen und die jeweiligen Energiequellen bekannt. Beurteile die Zuordnungen.",
       "options": [
         {
-          "text": "Ein Antiporter transportiert gekoppelte Substrate in entgegengesetzte Richtungen.",
+          "text": "Die Kopplung von Na⁺-Einstrom und Ca²⁺-Ausstrom über dasselbe Protein ist ein Antiport.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Jeder Symporter spaltet direkt ATP.",
+          "text": "Die gemeinsame Aufnahme von Na⁺ und Glucose mithilfe des Na⁺-Gefälles ist primäraktiver Transport.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Passive Kanäle bauen ohne andere Energiequelle beliebig grosse elektrochemische Gradienten auf.",
+          "text": "Ein geöffneter passiver Ionenkanal kann sein Ion netto gegen dessen elektrochemische Triebkraft transportieren.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Erleichterte Diffusion über einen Uniporter kann passiv sein.",
+          "text": "Ein Transporter, der Glucose ohne Kopplung an einen zweiten Stoff durch erleichterte Diffusion befördert, ist ein passiver Uniporter.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies unterscheidet ihn vom Symporter. B: Viele Symporter nutzen gekoppelte Gradienten. C: Sie dissipieren die verfügbare Triebkraft. D: Ein Carrier ist nicht automatisch aktiv. Quelle: Originalunterlagen, PDF-S. 9–12.",
+      "explanation": "Symport und Antiport geben die relative Richtung an. Für die energetische Einordnung zählt die Kopplung an einen antreibenden Prozess. Ein Antiporter kann einen Ionengradienten nutzen, während ein Uniporter ein Substrat passiv transportieren kann. Die beiden transportierten Ionenarten bewegen sich durch dasselbe Protein in entgegengesetzte Richtungen. Der Symporter bezieht Energie aus dem Na⁺-Gefälle. Das ist bei Glucoseanreicherung ein sekundäraktiver Vorgang. Ein Ion kann sich passiv gegen seinen Konzentrationsgradienten bewegen, wenn das elektrische Feld überwiegt. Die gesamte elektrochemische Triebkraft muss den Nettofluss begünstigen. Die erleichterte Diffusion nutzt ein Protein, aber keine zusätzliche Energiequelle.",
       "trap": "",
       "tags": [
         "J1",
@@ -983,86 +1117,35 @@
         "Transportklassen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Transportklassen"
       ],
-      "questionGoal": "Transportklassen",
+      "questionGoal": "Transportrichtung und Energiekopplung unabhängig klassifizieren",
       "structuredExplanation": {
-        "coreIdea": "Transportklassen",
-        "correctReasoning": "Dies unterscheidet ihn vom Symporter. Ein Carrier ist nicht automatisch aktiv.",
+        "coreIdea": "Symport und Antiport geben die relative Richtung an. Für die energetische Einordnung zählt die Kopplung an einen antreibenden Prozess.",
+        "correctReasoning": "Ein Antiporter kann einen Ionengradienten nutzen, während ein Uniporter ein Substrat passiv transportieren kann.",
         "wrongAnswerExplanations": {
-          "A": "Dies unterscheidet ihn vom Symporter.",
-          "B": "Viele Symporter nutzen gekoppelte Gradienten.",
-          "C": "Sie dissipieren die verfügbare Triebkraft.",
-          "D": "Ein Carrier ist nicht automatisch aktiv."
-        }
+          "A": "Die beiden transportierten Ionenarten bewegen sich durch dasselbe Protein in entgegengesetzte Richtungen.",
+          "B": "Der Symporter bezieht Energie aus dem Na⁺-Gefälle. Das ist bei Glucoseanreicherung ein sekundäraktiver Vorgang.",
+          "C": "Ein Ion kann sich passiv gegen seinen Konzentrationsgradienten bewegen, wenn das elektrische Feld überwiegt. Die gesamte elektrochemische Triebkraft muss den Nettofluss begünstigen.",
+          "D": "Die erleichterte Diffusion nutzt ein Protein, aber keine zusätzliche Energiequelle."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q16",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
-      "learningObjectiveIds": [
-        "lo3"
-      ],
-      "blockId": "block3",
-      "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Selektivität» treffen zu?",
-      "options": [
-        {
-          "text": "Alle gleich geladenen Ionen müssen denselben Kanal gleich gut passieren.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Carrier-Selektivität hängt mit der Substratbindung zusammen.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Kanalproteine können Ionen unterschiedlich gut passieren lassen.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Die Na+/K+-ATPase arbeitet im üblichen Vorwärtszyklus elektroneutral.",
-          "correct": false,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Grösse, Hydratation und spezifische Bindung unterscheiden sich. B: Bindungsaffinität beeinflusst die Transportauswahl. C: Interaktionen im Selektivitätsfilter sind entscheidend. D: Drei positive Ladungen hinaus und zwei hinein ergeben einen Nettoladungstransfer. Quelle: Originalunterlagen, PDF-S. 9–11.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 3",
-        "KVSW01",
-        "Selektivität"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "analysis",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Selektivität"
-      ],
-      "questionGoal": "Selektivität",
-      "structuredExplanation": {
-        "coreIdea": "Selektivität",
-        "correctReasoning": "Bindungsaffinität beeinflusst die Transportauswahl. Interaktionen im Selektivitätsfilter sind entscheidend.",
-        "wrongAnswerExplanations": {
-          "A": "Grösse, Hydratation und spezifische Bindung unterscheiden sich.",
-          "B": "Bindungsaffinität beeinflusst die Transportauswahl.",
-          "C": "Interaktionen im Selektivitätsfilter sind entscheidend.",
-          "D": "Drei positive Ladungen hinaus und zwei hinein ergeben einen Nettoladungstransfer."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b3_kvsw01_q17",
       "type": "KPRIM",
       "difficulty": 4,
       "difficultyLevel": "hard",
@@ -1072,91 +1155,178 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Gradientenenergie» treffen zu?",
+      "stem": "Ein Labor vergleicht die Selektivität eines Ionenkanals mit der eines Carriers und einer Pumpe. Beurteile die Deutungen.",
       "options": [
         {
-          "text": "ATP-getriebene Pumpen können elektrochemische Gradienten aufbauen.",
-          "correct": true,
+          "text": "Unter vergleichbaren Triebkräften lässt die gleiche Ladung von Na⁺ und K⁺ auf gleich gute Passage durch einen K⁺-Kanal schliessen.",
+          "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Ausfall einer Pumpe kann längerfristig auch gekoppelte Carrier beeinträchtigen.",
+          "text": "Binden zwei Substrate an dieselbe Stelle eines Carriers, so hängt ihr Anteil am Transport auch von ihrer Bindungsstärke ab.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sekundäraktiver Transport ist energiefrei, weil am Carrier kein ATP gespalten wird.",
-          "correct": false,
+          "text": "Ist die elektrochemische Triebkraft für K⁺ null, fliesst auch durch einen offenen K⁺-Kanal kein K⁺-Nettostrom.",
+          "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede unmittelbar nach Pumpenhemmung beobachtete Spannung muss sofort null sein.",
+          "text": "Die Na⁺/K⁺-ATPase überträgt im Vorwärtszyklus netto eine positive Ladung nach innen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie koppeln Transport an Energiezufuhr. B: Deren antreibender Gradient kann abnehmen. C: Er verbraucht die freie Energie eines gekoppelten Gradienten. D: Vorhandene Gradienten verschwinden nicht augenblicklich vollständig. Quelle: Originalunterlagen, PDF-S. 11–12.",
+      "explanation": "Poren und Bindungsstellen erkennen Substrate über unterschiedliche molekulare Wechselwirkungen. Bei einer Pore kann die Passung im Selektivitätsfilter, bei einem Carrier die Bindung an eine bestimmte Stelle entscheidend sein. Die Ladung stimmt überein. Ionengrösse, Hydrathülle und Wechselwirkungen im Filter unterscheiden sich dennoch. Verändert sich die Besetzung der gemeinsamen Bindungsstelle, ändern sich unter sonst gleichen Bedingungen die Anteile der beiden Substrate am Umsatz. Eine durchlässige Pore eröffnet einen Weg. Erst die Triebkraft legt Richtung und Grösse des resultierenden Stroms mit fest. Drei Na⁺ verlassen die Zelle, zwei K⁺ gelangen hinein. Die Nettobewegung positiver Ladung ist nach aussen gerichtet.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Gradientenenergie"
+        "Selektivität und Kopplung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gradientenenergie"
+        "Selektivität und Kopplung"
       ],
-      "questionGoal": "Gradientenenergie",
+      "questionGoal": "Porenselektivität, Substratbindung und Ladungsbilanz auseinanderhalten",
       "structuredExplanation": {
-        "coreIdea": "Gradientenenergie",
-        "correctReasoning": "Sie koppeln Transport an Energiezufuhr. Deren antreibender Gradient kann abnehmen.",
+        "coreIdea": "Poren und Bindungsstellen erkennen Substrate über unterschiedliche molekulare Wechselwirkungen.",
+        "correctReasoning": "Bei einer Pore kann die Passung im Selektivitätsfilter, bei einem Carrier die Bindung an eine bestimmte Stelle entscheidend sein.",
         "wrongAnswerExplanations": {
-          "A": "Sie koppeln Transport an Energiezufuhr.",
-          "B": "Deren antreibender Gradient kann abnehmen.",
-          "C": "Er verbraucht die freie Energie eines gekoppelten Gradienten.",
-          "D": "Vorhandene Gradienten verschwinden nicht augenblicklich vollständig."
+          "A": "Die Ladung stimmt überein. Ionengrösse, Hydrathülle und Wechselwirkungen im Filter unterscheiden sich dennoch.",
+          "B": "Verändert sich die Besetzung der gemeinsamen Bindungsstelle, ändern sich unter sonst gleichen Bedingungen die Anteile der beiden Substrate am Umsatz.",
+          "C": "Eine durchlässige Pore eröffnet einen Weg. Erst die Triebkraft legt Richtung und Grösse des resultierenden Stroms mit fest.",
+          "D": "Drei Na⁺ verlassen die Zelle, zwei K⁺ gelangen hinein. Die Nettobewegung positiver Ladung ist nach aussen gerichtet."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b3_kvsw01_q17",
+      "type": "KPRIM",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3",
+        "lo2"
+      ],
+      "blockId": "block3",
+      "lectureId": "KVSW01",
+      "stem": "Eine Zelle hält Na⁺ innen niedrig. Ein Na⁺/Ca²⁺-Austauscher nutzt den Na⁺-Einstrom, um Ca²⁺ nach aussen zu befördern. Die Na⁺/K⁺-ATPase fällt aus, während ein Na⁺-Leck bestehen bleibt. Beurteile die Folgen.",
+      "options": [
+        {
+          "text": "Vor dem Ausfall arbeitete die Pumpe unter ATP-Verbrauch dem passiven Na⁺-Einstrom entgegen.",
+          "correct": true,
+          "id": "A"
+        },
+        {
+          "text": "Bei festem äusserem Na⁺, unveränderter Spannung und unveränderten Ca²⁺-Konzentrationen schwächt ein Anstieg des inneren Na⁺ die Triebkraft für die Ca²⁺-Ausschleusung.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Der Austauscher kann nach Verlust der Na⁺-Triebkraft weiterhin Ca²⁺ gegen dessen elektrochemischen Gradienten ausschleusen, weil er kein ATP benötigt.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Der Wegfall des Pumpenstroms erzwingt im selben Moment eine Membranspannung von 0 mV.",
+          "correct": false,
+          "id": "D"
         }
+      ],
+      "explanation": "Der zuvor aufgebaute Na⁺-Gradient speichert freie Energie und kann nach einem Pumpenausfall vorübergehend weiterwirken. Die Pumpe fehlt als Erneuerer des Gradienten. Bei kleiner werdender Na⁺-Triebkraft kann die Ca²⁺-Ausschleusung nachlassen. Indem sie Na⁺ hinausbefördert, kann die Pumpe die niedrige Konzentration im Zellinneren erhalten. Bei gleichbleibendem äusserem Na⁺ liefert der Einstrom weniger freie Energie, wenn die Na⁺-Konzentrationen einander näherkommen. Auch ohne eigene ATP-Spaltung ist die Ausschleusung gegen einen Gradienten auf die Energie des gekoppelten Na⁺-Transports angewiesen. Die gespeicherten Konzentrationsunterschiede und die Membranladung verschwinden nicht schlagartig. Eine Änderung des Pumpenstroms kann den weiteren Spannungsverlauf beeinflussen.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 3",
+        "KVSW01",
+        "Energie im Ionengradienten"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Energie im Ionengradienten"
+      ],
+      "questionGoal": "Die zeitlich getrennten Folgen eines Pumpenausfalls für einen gekoppelten Stofftransport vorhersagen",
+      "structuredExplanation": {
+        "coreIdea": "Der zuvor aufgebaute Na⁺-Gradient speichert freie Energie und kann nach einem Pumpenausfall vorübergehend weiterwirken.",
+        "correctReasoning": "Die Pumpe fehlt als Erneuerer des Gradienten. Bei kleiner werdender Na⁺-Triebkraft kann die Ca²⁺-Ausschleusung nachlassen.",
+        "wrongAnswerExplanations": {
+          "A": "Indem sie Na⁺ hinausbefördert, kann die Pumpe die niedrige Konzentration im Zellinneren erhalten.",
+          "B": "Bei gleichbleibendem äusserem Na⁺ liefert der Einstrom weniger freie Energie, wenn die Na⁺-Konzentrationen einander näherkommen.",
+          "C": "Auch ohne eigene ATP-Spaltung ist die Ausschleusung gegen einen Gradienten auf die Energie des gekoppelten Na⁺-Transports angewiesen.",
+          "D": "Die gespeicherten Konzentrationsunterschiede und die Membranladung verschwinden nicht schlagartig. Eine Änderung des Pumpenstroms kann den weiteren Spannungsverlauf beeinflussen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 12.4 · Membran- und Aktionspotential",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/12-4-the-action-potential"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b3_kvsw01_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo4"
+        "lo4",
+        "lo1"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Osmotischer Druck» treffen zu?",
+      "stem": "Eine Membran lässt nur Wasser passieren. Links liegen 0,10 mol/l Glucose vor, rechts 0,06 mol/l NaCl mit idealer Dissoziation. Für alle Lösungen gilt das ideale Modell bei 300 K. Verwende R = 8,31 J/(mol·K). Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Bei gleicher Teilchenkonzentration erzeugen grössere Moleküle im idealen Modell stets mehr osmotischen Druck.",
+          "text": "Der osmotische Druck der Glucoselösung stiege beim Ersatz durch gleich viele deutlich grössere ungeladene Einzelmoleküle im gleichen Volumen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Onkotischer Druck bezeichnet ausschliesslich den Druck frei gelöster Natriumionen.",
+          "text": "Der Beitrag der gelösten Na⁺-Ionen wird in der Physiologie als onkotischer Druck bezeichnet.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Im idealen Modell gilt π = cRT für die wirksame Teilchenkonzentration.",
+          "text": "Die osmotischen Drücke unterscheiden sich um rund 50 kPa.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein entgegengesetzter hydrostatischer Druck kann den Netto-Wasserfluss ausgleichen.",
+          "text": "Ein höherer hydrostatischer Druck rechts wirkt dem osmotisch bedingten Wassereinstrom von links entgegen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Molekülgrösse ist darin nicht der bestimmende Faktor. B: Er bezeichnet den kolloidosmotischen Beitrag, insbesondere von Proteinen. C: Temperatur und Teilchenzahl bestimmen den Druck. D: Im Gleichgewicht kompensieren sich die Triebkräfte. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "Im idealen Modell entspricht die osmotische Druckdifferenz dem Produkt aus wirksamer Teilchenkonzentrationsdifferenz, Gaskonstante und absoluter Temperatur. Rechts liegen 120, links 100 mOsm/l vor. Rechts kann ein hydrostatischer Überdruck von rund 50 kPa den anfänglichen osmotischen Wasserstrom stoppen. Bei gleicher Teilchenzahl, gleichem Volumen und gleicher Temperatur ändert die Molekülgrösse den idealen Wert nicht. Der onkotische Druck bezeichnet den kolloidosmotischen Beitrag grosser Moleküle, insbesondere der Plasmaproteine. 0,12 − 0,10 = 0,02 Osm/l entsprechen 20 mol wirksamen Teilchen pro m³. Damit ergeben sich 20 × 8,31 × 300 Pa = 49 860 Pa. Wasser strömt bei gleichem mechanischem Druck zur grösseren Teilchenkonzentration rechts. Ein genügend grosser Überdruck rechts wirkt dem entgegen.",
       "trap": "",
       "tags": [
         "J1",
@@ -1166,21 +1336,35 @@
         "Osmotischer Druck"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Osmotischer Druck"
       ],
-      "questionGoal": "Osmotischer Druck",
+      "questionGoal": "Aus Mischungen wirksamer Teilchen die Druckdifferenz und ihren Ausgleich bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Osmotischer Druck",
-        "correctReasoning": "Temperatur und Teilchenzahl bestimmen den Druck. Im Gleichgewicht kompensieren sich die Triebkräfte.",
+        "coreIdea": "Im idealen Modell entspricht die osmotische Druckdifferenz dem Produkt aus wirksamer Teilchenkonzentrationsdifferenz, Gaskonstante und absoluter Temperatur.",
+        "correctReasoning": "Rechts liegen 120, links 100 mOsm/l vor. Rechts kann ein hydrostatischer Überdruck von rund 50 kPa den anfänglichen osmotischen Wasserstrom stoppen.",
         "wrongAnswerExplanations": {
-          "A": "Die Molekülgrösse ist darin nicht der bestimmende Faktor.",
-          "B": "Er bezeichnet den kolloidosmotischen Beitrag, insbesondere von Proteinen.",
-          "C": "Temperatur und Teilchenzahl bestimmen den Druck.",
-          "D": "Im Gleichgewicht kompensieren sich die Triebkräfte."
-        }
+          "A": "Bei gleicher Teilchenzahl, gleichem Volumen und gleicher Temperatur ändert die Molekülgrösse den idealen Wert nicht.",
+          "B": "Der onkotische Druck bezeichnet den kolloidosmotischen Beitrag grosser Moleküle, insbesondere der Plasmaproteine.",
+          "C": "0,12 − 0,10 = 0,02 Osm/l entsprechen 20 mol wirksamen Teilchen pro m³. Damit ergeben sich 20 × 8,31 × 300 Pa = 49 860 Pa.",
+          "D": "Wasser strömt bei gleichem mechanischem Druck zur grösseren Teilchenkonzentration rechts. Ein genügend grosser Überdruck rechts wirkt dem entgegen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 11.4 · Molalität und osmotischer Druck",
+            "url": "https://openstax.org/books/chemistry-2e/pages/11-4-colligative-properties"
+          },
+          {
+            "title": "Osmotic pressure of the serum proteins · Kolloidosmotischer Druck",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/345945/"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
@@ -1194,54 +1378,64 @@
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Wasserkanäle» treffen zu?",
+      "stem": "Zwei sonst gleiche Modellvesikel unterscheiden sich nur in der Anzahl ihrer offenen Aquaporine. Nicht permeierende gelöste Stoffe und gleiche Druckbedingungen bestimmen den Wasseraustausch. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Mehr Wasserpermeabilität kann die Geschwindigkeit einer Volumenänderung erhöhen.",
+          "text": "Im gleichen hypertonen Bad schrumpft anfangs das Vesikel mit mehr offenen Aquaporinen schneller.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Aquaporine ermöglichen einen schnellen passiven Wassertransport.",
+          "text": "Bei einer Umkehr des osmotischen Gefälles wechselt der Nettofluss durch die vorhandenen Kanäle seine Richtung.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein Aquaporin transportiert Wasser unabhängig von jeder osmotischen oder Druckdifferenz dauerhaft netto in dieselbe Richtung.",
+          "text": "Wenn das Wasserpotential beidseits ausgeglichen ist, erzeugen zusätzliche offene Aquaporine einen neuen Nettofluss.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Wasserkanal muss für alle Kationen gleich gut leitend sein.",
+          "text": "Im Vesikel mit zusätzlichen Aquaporinen steigt die Na⁺-Leitfähigkeit im selben Verhältnis wie die Wasserpermeabilität.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Gleichgewichtslage wird nicht allein durch den Kanal bestimmt. B: Die Triebkraft liefern Wasserpotentialunterschiede. C: Die Richtung folgt der aktuellen Triebkraft. D: Wasser- und Ionenselektivität sind zu unterscheiden. Quelle: Originalunterlagen, PDF-S. 13–14.",
+      "explanation": "Aquaporine erhöhen die Durchlässigkeit für Wasser. Die Richtung des Nettoflusses hängt von der Differenz des Wasserpotentials ab. Mehr offene Wasserkanäle können das Erreichen des Gleichgewichts beschleunigen, ohne dessen Lage zu verschieben. In einem hypertonen Bad erlaubt die höhere Permeabilität einen rascheren Ausstrom. Wasser passiert die Kanäle passiv. Die Richtung passt sich der resultierenden Triebkraft an. Bei fehlender Triebkraft erhöht eine grössere Durchlässigkeit zwar die Austauschmöglichkeit, aber nicht den Nettofluss. Wasserkanäle haben andere Selektivitätseigenschaften als Na⁺-Kanäle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Wasserkanäle"
+        "Wasserkanäle und Gleichgewicht"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wasserkanäle"
+        "Wasserkanäle und Gleichgewicht"
       ],
-      "questionGoal": "Wasserkanäle",
+      "questionGoal": "Schnelligkeit des Wassertransports von der Lage des Gleichgewichts unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Wasserkanäle",
-        "correctReasoning": "Die Gleichgewichtslage wird nicht allein durch den Kanal bestimmt. Die Triebkraft liefern Wasserpotentialunterschiede.",
+        "coreIdea": "Aquaporine erhöhen die Durchlässigkeit für Wasser. Die Richtung des Nettoflusses hängt von der Differenz des Wasserpotentials ab.",
+        "correctReasoning": "Mehr offene Wasserkanäle können das Erreichen des Gleichgewichts beschleunigen, ohne dessen Lage zu verschieben.",
         "wrongAnswerExplanations": {
-          "A": "Die Gleichgewichtslage wird nicht allein durch den Kanal bestimmt.",
-          "B": "Die Triebkraft liefern Wasserpotentialunterschiede.",
-          "C": "Die Richtung folgt der aktuellen Triebkraft.",
-          "D": "Wasser- und Ionenselektivität sind zu unterscheiden."
-        }
+          "A": "In einem hypertonen Bad erlaubt die höhere Permeabilität einen rascheren Ausstrom.",
+          "B": "Wasser passiert die Kanäle passiv. Die Richtung passt sich der resultierenden Triebkraft an.",
+          "C": "Bei fehlender Triebkraft erhöht eine grössere Durchlässigkeit zwar die Austauschmöglichkeit, aber nicht den Nettofluss.",
+          "D": "Wasserkanäle haben andere Selektivitätseigenschaften als Na⁺-Kanäle."
+        },
+        "references": [
+          {
+            "title": "Preston et al. (1992) · Wasserpermeabilität durch CHIP28",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/1373524/"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          }
+        ]
       }
     },
     {
@@ -1249,63 +1443,77 @@
       "type": "KPRIM",
       "difficulty": 4,
       "difficultyLevel": "hard",
-      "learningObjectiveId": "lo1",
+      "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
+        "lo3",
         "lo1",
         "lo2",
-        "lo3",
         "lo4"
       ],
       "blockId": "block3",
       "lectureId": "KVSW01",
-      "stem": "Welche Aussagen zum Thema «Kompartimente erhalten» treffen zu?",
+      "stem": "Bei konstantem Zellvolumen zählt man in einem vereinfachten Modell pro Sekunde genau 30 000 Na⁺-Durchtritte durch Leckkanäle, alle nach innen. Eine ATPase befördert ebenso viele hinaus. Weitere Na⁺-Wege fehlen. Beurteile die Bilanz.",
       "options": [
         {
-          "text": "Passiver und aktiver Transport können gleichzeitig an derselben Membran stattfinden.",
+          "text": "Passiver und primäraktiver Transport tragen gleichzeitig zur beobachteten Na⁺-Bilanz bei.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein stationärer Zustand beweist, dass keinerlei Teilchen mehr transportiert werden.",
+          "text": "Bei der angegebenen Bilanz passieren pro Sekunde insgesamt 30 000 Na⁺ die Zellmembran, wenn man beide Richtungen zusammenzählt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Selektive Permeabilität ermöglicht unterschiedliche Zusammensetzungen benachbarter Kompartimente.",
+          "text": "Bei anfangs niedrigerer Na⁺-Konzentration innen und konstantem Aussenwert bleibt der Konzentrationsunterschied erhalten.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Eine Membran muss für sämtliche Stoffe absolut undurchlässig sein, damit eine Zelle funktioniert.",
+          "text": "Bei dieser Na⁺-Bilanz würde eine wasserdurchlässige Membran zu einer fortlaufenden Volumenzunahme führen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Pumpen und Leckwege wirken nebeneinander. B: Ausgeglichene gegenläufige Flüsse sind möglich. C: Unterschiedliche Transportwege tragen dazu bei. D: Kontrollierter Stoffaustausch ist erforderlich. Quelle: Originalunterlagen, PDF-S. 3–14.",
+      "explanation": "Stationäre Konzentrationen sind mit einem fortlaufenden Austausch vereinbar, sofern sich Zufluss und Abfluss ausgleichen. Die Na⁺-Bilanz ist null. Der aktive Rücktransport verbraucht dabei weiter Energie. Der Leckstrom folgt der elektrochemischen Triebkraft, der Pumpentransport ist an ATP-Hydrolyse gekoppelt. Beide Richtungen umfassen je 30 000 Durchtritte. Das ergibt 60 000 Durchtritte pro Sekunde bei einem Nettotransport von null. Die Pumpe kann den passiven Einstrom laufend ausgleichen. Der Stoffunterschied zwischen den Räumen muss sich dabei nicht verringern. Auch eine wasserdurchlässige Membran ist mit konstantem Volumen vereinbar, wenn sich die auf Wasser wirkenden Triebkräfte ausgleichen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 3",
         "KVSW01",
-        "Kompartimente erhalten"
+        "Stationärer Stoffaustausch"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kompartimente erhalten"
+        "Stationärer Stoffaustausch"
       ],
-      "questionGoal": "Kompartimente erhalten",
+      "questionGoal": "Aus gegenläufigen Flüssen auf stationäre Konzentrationen und Energiebedarf schliessen",
       "structuredExplanation": {
-        "coreIdea": "Kompartimente erhalten",
-        "correctReasoning": "Pumpen und Leckwege wirken nebeneinander. Unterschiedliche Transportwege tragen dazu bei.",
+        "coreIdea": "Stationäre Konzentrationen sind mit einem fortlaufenden Austausch vereinbar, sofern sich Zufluss und Abfluss ausgleichen.",
+        "correctReasoning": "Die Na⁺-Bilanz ist null. Der aktive Rücktransport verbraucht dabei weiter Energie.",
         "wrongAnswerExplanations": {
-          "A": "Pumpen und Leckwege wirken nebeneinander.",
-          "B": "Ausgeglichene gegenläufige Flüsse sind möglich.",
-          "C": "Unterschiedliche Transportwege tragen dazu bei.",
-          "D": "Kontrollierter Stoffaustausch ist erforderlich."
-        }
+          "A": "Der Leckstrom folgt der elektrochemischen Triebkraft, der Pumpentransport ist an ATP-Hydrolyse gekoppelt.",
+          "B": "Beide Richtungen umfassen je 30 000 Durchtritte. Das ergibt 60 000 Durchtritte pro Sekunde bei einem Nettotransport von null.",
+          "C": "Die Pumpe kann den passiven Einstrom laufend ausgleichen. Der Stoffunterschied zwischen den Räumen muss sich dabei nicht verringern.",
+          "D": "Auch eine wasserdurchlässige Membran ist mit konstantem Volumen vereinbar, wenn sich die auf Wasser wirkenden Triebkräfte ausgleichen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e, 5.3 · Aktiver und gekoppelter Transport",
+            "url": "https://openstax.org/books/biology-2e/pages/5-3-active-transport"
+          },
+          {
+            "title": "OpenStax · Biology 2e, 5.2 · Diffusion und Osmose",
+            "url": "https://openstax.org/books/biology-2e/pages/5-2-passive-transport"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 3.1 · Zellmembran und Transport",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/3-1-the-cell-membrane"
+          }
+        ]
       }
     }
   ]

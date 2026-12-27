@@ -5,7 +5,7 @@
   "block": "Block 1",
   "subject": "Chemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVC13 - Thermodynamik. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Die Gesamtbilanz von Bindungsspaltung und Bindungsbildung wird erläutert; Bindungsbruch wird nicht als energieerzeugender Einzelvorgang dargestellt. Die Aufgaben prüfen chemische Aussagen und typische Verwechslungen; numerische Beispiele nennen ihre Modellannahmen. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVC13 · Thermodynamik I. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -24,67 +24,73 @@
     {
       "id": "j1_s1_b1_kvc13_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Welche Systembeschreibung passt zum menschlichen Organismus bei Ernährung, Atmung und Wärmeabgabe?",
+      "stem": "Eine Person atmet während einer Messung in einer Kammer. Die Körpermasse bleibt konstant, obwohl Sauerstoff aufgenommen und CO₂ abgegeben wird. Welche Einordnung der Person als System ist richtig begründet?",
       "options": [
         {
           "id": "A",
-          "text": "Ein System ohne definierbare Umgebung.",
+          "text": "Isoliert, weil die Körpermasse konstant bleibt.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Adiabatisches System mit Stoff-, aber definitionsgemäss ohne Wärmeabgabe.",
+          "text": "Adiabatisch, weil gleich viel Masse ein- und austritt.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Isoliertes System ohne jeden Austausch.",
+          "text": "Offen, weil die Person Körperwärme abgibt.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Geschlossenes System mit Energie-, aber ohne Stoffaustausch.",
+          "text": "Geschlossen, weil der Nettomassenstrom null ist.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Offenes System mit Stoff- und Energieaustausch.",
+          "text": "Offen, weil Atemgase die Körpergrenze passieren.",
           "correct": true
         }
       ],
-      "explanation": "A: Die Systemgrenze kann sinnvoll um den Körper gelegt werden; die Umgebung ist beschreibbar. B: Der lebende Organismus gibt auch Wärme ab; adiabatisch ist hier keine passende Gesamtbeschreibung. C: Der Organismus gibt Wärme und Stoffe ab und ist nicht isoliert. D: Atmung und Ernährung sind Stoffaustausch und widersprechen geschlossen. E: Nahrung, Atemgase und Ausscheidung sind Stoffflüsse; Wärme und Arbeit übertragen zusätzlich Energie. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Für die Einordnung zählen die Ströme über die Systemgrenze. Sauerstoff tritt ein und CO₂ tritt aus. Diese Stoffströme machen den Körper auch bei unveränderter Masse zu einem offenen System.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Offenes System"
+        "Systemgrenze"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Offenes System"
+        "Systemgrenze"
       ],
-      "questionGoal": "Offenes System",
+      "questionGoal": "Einen ausgeglichenen Massenstrom von einer geschlossenen Systemgrenze unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Offenes System",
-        "correctReasoning": "Nahrung, Atemgase und Ausscheidung sind Stoffflüsse; Wärme und Arbeit übertragen zusätzlich Energie.",
+        "coreIdea": "Für die Einordnung zählen die Ströme über die Systemgrenze.",
+        "correctReasoning": "Sauerstoff tritt ein und CO₂ tritt aus. Diese Stoffströme machen den Körper auch bei unveränderter Masse zu einem offenen System.",
         "wrongAnswerExplanations": {
-          "A": "Die Systemgrenze kann sinnvoll um den Körper gelegt werden; die Umgebung ist beschreibbar.",
-          "B": "Der lebende Organismus gibt auch Wärme ab; adiabatisch ist hier keine passende Gesamtbeschreibung.",
-          "C": "Der Organismus gibt Wärme und Stoffe ab und ist nicht isoliert.",
-          "D": "Atmung und Ernährung sind Stoffaustausch und widersprechen geschlossen."
-        }
+          "A": "Auch bei konstanter Masse passieren Gase die Grenze. Isolation würde zusätzlich den Energieaustausch ausschliessen.",
+          "B": "Adiabatisch beschreibt fehlenden Wärmetransport. Die Massenbilanz sagt darüber nichts aus.",
+          "C": "Auch ein geschlossenes System kann Wärme abgeben. Ob ein System offen ist, entscheidet der Austausch von Stoffen.",
+          "D": "Gleiche Zu- und Abflüsse gleichen sich in der Bilanz aus. Jeder für sich ist Stoffaustausch."
+        },
+        "references": [
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          }
+        ]
       }
     },
     {
@@ -98,35 +104,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Was darf ein geschlossenes, aber nicht isoliertes System über seine Grenze austauschen?",
+      "stem": "Ein Gas befindet sich unter einem dichten, reibungsfrei beweglichen Kolben. Die Wände und der Kolben sind wärmeisoliert. Von aussen wird der Kolben hineingedrückt. Wie lässt sich die Energieaufnahme des Gases erklären?",
       "options": [
         {
           "id": "A",
-          "text": "Weder Energie noch Materie.",
+          "text": "Die Wärmeisolierung hält die innere Energie bei der Kompression konstant.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Energie, aber keine Materie.",
+          "text": "Beim Hineindrücken des Kolbens wird Arbeit am Gas verrichtet.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Nur Protonen, aber keine anderen Atome.",
+          "text": "Die Erwärmung des Gases weist auf Wärmefluss durch die Wand hin.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Materie, aber keine Energie.",
+          "text": "Die steigende Teilchendichte zeigt einen Stoffzustrom über den Kolben an.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Immer beliebige Materie und Energie.",
+          "text": "Bei der Kompression gibt das Gas mechanische Energie an den Kolben ab.",
           "correct": false
         }
       ],
-      "explanation": "A: Dies beschreibt ein isoliertes und nicht bloss geschlossenes System. B: Geschlossen beschreibt den Ausschluss von Stoffaustausch; Wärme und Arbeit können weiterhin auftreten. C: Geschlossen schliesst auch den Austausch von Protonen als Materie aus. D: Geschlossen verbietet gerade den Materieaustausch, nicht den Energieaustausch. E: Beliebiger Stoffaustausch wäre die Beschreibung eines offenen Systems. Quelle: Originalunterlagen, PDF-S. 3.",
+      "explanation": "Eine wärmeisolierende Grenze kann Arbeit übertragen. Die Kompression überträgt Energie durch Kraft entlang eines Wegs. Dabei tritt weder Gas noch Wärme über die Grenze.",
       "trap": "",
       "tags": [
         "J1",
@@ -136,21 +142,31 @@
         "Geschlossenes System"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Geschlossenes System"
       ],
-      "questionGoal": "Geschlossenes System",
+      "questionGoal": "Die Wirkung einer beweglichen, wärmeisolierten Systemgrenze erklären",
       "structuredExplanation": {
-        "coreIdea": "Geschlossenes System",
-        "correctReasoning": "Geschlossen beschreibt den Ausschluss von Stoffaustausch; Wärme und Arbeit können weiterhin auftreten.",
+        "coreIdea": "Eine wärmeisolierende Grenze kann Arbeit übertragen.",
+        "correctReasoning": "Die Kompression überträgt Energie durch Kraft entlang eines Wegs. Dabei tritt weder Gas noch Wärme über die Grenze.",
         "wrongAnswerExplanations": {
-          "A": "Dies beschreibt ein isoliertes und nicht bloss geschlossenes System.",
-          "C": "Geschlossen schliesst auch den Austausch von Protonen als Materie aus.",
-          "D": "Geschlossen verbietet gerade den Materieaustausch, nicht den Energieaustausch.",
-          "E": "Beliebiger Stoffaustausch wäre die Beschreibung eines offenen Systems."
-        }
+          "A": "Für konstante innere Energie müsste auch die Nettoarbeit null sein. Die äussere Kraft verschiebt den Kolben.",
+          "C": "Auch mechanische Arbeit kann die Temperatur erhöhen. Das Modell schliesst Wärmedurchgang aus.",
+          "D": "Die vorhandenen Teilchen verteilen sich bei der Kompression auf weniger Volumen.",
+          "E": "Bei der Kompression zeigt die Verschiebung entgegen der Kraft, die das Gas auf den Kolben ausübt. Die Arbeit am Gas ist positiv."
+        },
+        "references": [
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
@@ -165,323 +181,363 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Ein System nimmt 80 J Wärme auf und verrichtet 30 J Arbeit an der Umgebung. Mit ΔU=q+w und w als Arbeit am System gilt welche Bilanz?",
+      "stem": "Ein geschlossenes System gibt 30 J Wärme ab. Gleichzeitig nimmt seine innere Energie um 50 J zu. Welche Arbeit wurde insgesamt übertragen?",
       "options": [
         {
           "id": "A",
-          "text": "ΔU=−50 J.",
+          "text": "20 J vom System an die Umgebung",
           "correct": false
         },
         {
           "id": "B",
-          "text": "ΔU=−110 J.",
+          "text": "80 J vom System an die Umgebung",
           "correct": false
         },
         {
           "id": "C",
-          "text": "ΔU=+110 J.",
+          "text": "20 J von der Umgebung an das System",
           "correct": false
         },
         {
           "id": "D",
-          "text": "ΔU=+50 J.",
+          "text": "80 J von der Umgebung an das System",
           "correct": true
         },
         {
           "id": "E",
-          "text": "ΔU=+30 J.",
+          "text": "50 J von der Umgebung an das System",
           "correct": false
         }
       ],
-      "explanation": "A: Das System gewinnt netto 50 J und verliert nicht 50 J. B: Beide Energieflüsse wurden hier mit negativem Vorzeichen behandelt, obwohl Wärme aufgenommen wird. C: 110 J addiert die vom System verrichtete Arbeit mit falschem Vorzeichen als Aufnahme. D: q=+80 J, w=−30 J, daher ΔU=50 J; Arbeitsrichtung und Vorzeichen müssen zusammenpassen. E: 30 J ist nur die abgegebene Arbeit; die aufgenommene Wärme fehlt in dieser Bilanz. Quelle: Originalunterlagen, PDF-S. 4,7–8.",
+      "explanation": "In der Bilanz ΔU = Q + W ist Arbeit am System positiv. Die abgegebene Wärme zählt als Q = −30 J. Aus W = ΔU − Q folgen 50 J − (−30 J) = +80 J. Die Umgebung arbeitet am System.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Erster Hauptsatz"
+        "Vorzeichen der Arbeit"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Erster Hauptsatz"
+        "Vorzeichen der Arbeit"
       ],
-      "questionGoal": "Erster Hauptsatz",
+      "questionGoal": "Aus gemessener Energieänderung und Wärmeabgabe die Arbeitsrichtung erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Erster Hauptsatz",
-        "correctReasoning": "q=+80 J, w=−30 J, daher ΔU=50 J; Arbeitsrichtung und Vorzeichen müssen zusammenpassen.",
+        "coreIdea": "In der Bilanz ΔU = Q + W ist Arbeit am System positiv.",
+        "correctReasoning": "Die abgegebene Wärme zählt als Q = −30 J. Aus W = ΔU − Q folgen 50 J − (−30 J) = +80 J. Die Umgebung arbeitet am System.",
         "wrongAnswerExplanations": {
-          "A": "Das System gewinnt netto 50 J und verliert nicht 50 J.",
-          "B": "Beide Energieflüsse wurden hier mit negativem Vorzeichen behandelt, obwohl Wärme aufgenommen wird.",
-          "C": "110 J addiert die vom System verrichtete Arbeit mit falschem Vorzeichen als Aufnahme.",
-          "E": "30 J ist nur die abgegebene Arbeit; die aufgenommene Wärme fehlt in dieser Bilanz."
-        }
+          "A": "Wenn sowohl Arbeit als auch Wärme nach aussen fliessen, sinkt die innere Energie um 50 J.",
+          "B": "Diese Richtung ergäbe zusammen mit der Wärmeabgabe einen Verlust von 110 J.",
+          "C": "Die zugeführte Arbeit wäre kleiner als die abgegebene Wärme. Die innere Energie nähme um 10 J ab.",
+          "E": "Von der zugeführten Arbeit gehen 30 J als Wärme ab. Es blieben nur 20 J für die Zunahme der inneren Energie."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Warum ist die Änderung der inneren Energie bei gleichen Anfangs- und Endzuständen unabhängig vom gewählten Prozessweg?",
+      "stem": "Ein geschlossenes System gelangt auf zwei Wegen zwischen denselben Zuständen. Auf dem ersten Weg nimmt es 90 J Wärme auf und leistet 40 J Arbeit. Auf dem zweiten leistet es 70 J Arbeit. Wie viel Wärme nimmt es dann netto auf?",
       "options": [
         {
           "id": "A",
-          "text": "Bei allen Wegen wird ausschliesslich Wärme und niemals Arbeit übertragen.",
+          "text": "90 J",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Wärme und Arbeit sind beide unveränderliche Stoffeigenschaften.",
+          "text": "60 J",
           "correct": false
         },
         {
           "id": "C",
-          "text": "U ist eine Zustandsfunktion, auch wenn Wärme und Arbeit einzeln wegabhängig sind.",
+          "text": "120 J",
           "correct": true
         },
         {
           "id": "D",
-          "text": "Jeder Prozess muss dieselbe Dauer haben.",
+          "text": "50 J",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Die innere Energie ist definitionsgemäss immer null.",
+          "text": "200 J",
           "correct": false
         }
       ],
-      "explanation": "A: Bei verschiedenen Wegen können unterschiedliche Arbeits- und Wärmeanteile auftreten. B: Wärme und Arbeit sind wegabhängige Übertragungsarten, nicht feste Zustandseigenschaften. C: Nur die Summe q+w legt ΔU fest; die Aufteilung kann zwischen verschiedenen Wegen variieren. D: Die Dauer eines Prozesses definiert keine Zustandsfunktion. E: U muss nicht null sein; relevant ist die Differenz der Zustände. Quelle: Originalunterlagen, PDF-S. 5–8.",
+      "explanation": "Identische Anfangs- und Endzustände legen ΔU fest. Die Aufteilung auf Wärme und Arbeit kann sich ändern. Auf dem ersten Weg steigt U um 90 J − 40 J = 50 J. Auf dem zweiten muss die Wärme diese 50 J und die nach aussen übertragenen 70 J decken.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Zustandsfunktion"
+        "Wegunabhängigkeit"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zustandsfunktion"
+        "Wegunabhängigkeit"
       ],
-      "questionGoal": "Zustandsfunktion",
+      "questionGoal": "Den zusätzlichen Wärmeaustausch bei einem alternativen Prozessweg ableiten",
       "structuredExplanation": {
-        "coreIdea": "Zustandsfunktion",
-        "correctReasoning": "Nur die Summe q+w legt ΔU fest; die Aufteilung kann zwischen verschiedenen Wegen variieren.",
+        "coreIdea": "Identische Anfangs- und Endzustände legen ΔU fest. Die Aufteilung auf Wärme und Arbeit kann sich ändern.",
+        "correctReasoning": "Auf dem ersten Weg steigt U um 90 J − 40 J = 50 J. Auf dem zweiten muss die Wärme diese 50 J und die nach aussen übertragenen 70 J decken.",
         "wrongAnswerExplanations": {
-          "A": "Bei verschiedenen Wegen können unterschiedliche Arbeits- und Wärmeanteile auftreten.",
-          "B": "Wärme und Arbeit sind wegabhängige Übertragungsarten, nicht feste Zustandseigenschaften.",
-          "D": "Die Dauer eines Prozesses definiert keine Zustandsfunktion.",
-          "E": "U muss nicht null sein; relevant ist die Differenz der Zustände."
-        }
+          "A": "Die Wärme wäre nur dann gleich, wenn auch die Arbeit auf beiden Wegen gleich wäre.",
+          "B": "Die zusätzlich abgegebene Arbeit von 30 J muss durch mehr zugeführte Wärme ausgeglichen werden.",
+          "D": "Das ist die gemeinsame Zunahme von U. Die Arbeitsabgabe auf dem zweiten Weg fehlt.",
+          "E": "Hier geht die erste Arbeitsabgabe als Aufnahme ein. Das System leistet die Arbeit selbst, deshalb ist ihr Beitrag zu ΔU negativ."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Welche Gleichung definiert die Enthalpie?",
+      "stem": "Ein geschlossenes System expandiert bei konstantem Druck von 100 kPa um 0,40 L. Seine innere Energie nimmt um 60 J zu. Wie gross ist die Enthalpieänderung?",
       "options": [
         {
           "id": "A",
-          "text": "H=U−pV.",
+          "text": "+20 J",
           "correct": false
         },
         {
           "id": "B",
-          "text": "H=pV/U.",
+          "text": "+60 J",
           "correct": false
         },
         {
           "id": "C",
-          "text": "H=U+pV.",
+          "text": "+100 J",
           "correct": true
         },
         {
           "id": "D",
-          "text": "H=TS−G.",
+          "text": "+40 J",
           "correct": false
         },
         {
           "id": "E",
-          "text": "H=q/T.",
+          "text": "+60,04 J",
           "correct": false
         }
       ],
-      "explanation": "A: Der pV-Term wird bei H zu U addiert, nicht subtrahiert. B: pV/U ist ein Verhältnis und hat nicht die benötigte Energieeinheit von H. C: Enthalpie ergänzt die innere Energie um den pV-Term. D: Aus G=H−TS folgt H=G+TS, nicht TS−G. E: q/T besitzt die Dimension einer Entropie und definiert nicht H. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Bei konstantem Druck folgt aus H = U + pV die Beziehung ΔH = ΔU + pΔV. 1 kPa · L entspricht 1 J. Der Term pΔV beträgt 100 × 0,40 J = 40 J. Zusammen mit ΔU = +60 J ergibt das +100 J.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Enthalpiedefinition"
+        "Druck-Volumen-Term"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Enthalpiedefinition"
+        "Druck-Volumen-Term"
       ],
-      "questionGoal": "Enthalpiedefinition",
+      "questionGoal": "Aus einer Volumenänderung die Differenz zwischen ΔH und ΔU bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Enthalpiedefinition",
-        "correctReasoning": "Enthalpie ergänzt die innere Energie um den pV-Term.",
+        "coreIdea": "Bei konstantem Druck folgt aus H = U + pV die Beziehung ΔH = ΔU + pΔV.",
+        "correctReasoning": "1 kPa · L entspricht 1 J. Der Term pΔV beträgt 100 × 0,40 J = 40 J. Zusammen mit ΔU = +60 J ergibt das +100 J.",
         "wrongAnswerExplanations": {
-          "A": "Der pV-Term wird bei H zu U addiert, nicht subtrahiert.",
-          "B": "pV/U ist ein Verhältnis und hat nicht die benötigte Energieeinheit von H.",
-          "D": "Aus G=H−TS folgt H=G+TS, nicht TS−G.",
-          "E": "q/T besitzt die Dimension einer Entropie und definiert nicht H."
-        }
+          "A": "Mit −pΔV berechnet man die Volumenarbeit am System. In der Differenz H − U steht der Term pV mit positivem Vorzeichen.",
+          "B": "Bei unverändertem Druck kann sich pV mit dem Volumen ändern. Hier steigt es um 40 J.",
+          "D": "Das ist die Änderung von pV allein. Zur Bilanz gehört auch die Änderung der inneren Energie.",
+          "E": "Bei Umrechnung von Litern in Kubikmeter müssen auch die Kilopascal in Pascal umgerechnet werden."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "IUPAC · Gold Book · Enthalpie",
+            "url": "https://goldbook.iupac.org/terms/view/E02141"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Unter welchen Bedingungen kann die bei konstantem Druck aufgenommene Wärme mit ΔH gleichgesetzt werden?",
+      "stem": "Eine geschlossene elektrochemische Zelle gibt bei konstantem Druck 120 J Wärme ab und liefert 30 J elektrische Arbeit an einen Verbraucher. Daneben tritt nur Volumenarbeit auf. Anfangs- und Enddruck entsprechen dem konstanten Aussendruck. Wie gross ist ΔH?",
       "options": [
         {
           "id": "A",
-          "text": "Bei ausschliesslicher pV-Arbeit und geeigneter geschlossener Systembilanz.",
+          "text": "−150 J",
           "correct": true
         },
         {
           "id": "B",
-          "text": "Unabhängig davon, ob Druck und Stoffmenge beliebig wechseln.",
+          "text": "−90 J",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Nur wenn Temperatur und Enthalpie exakt null sind.",
+          "text": "+90 J",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Bei beliebiger zusätzlicher elektrischer Arbeit ohne Korrektur.",
+          "text": "−120 J",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Nur wenn keine chemische Reaktion stattfinden darf.",
+          "text": "+150 J",
           "correct": false
         }
       ],
-      "explanation": "A: Die Gleichsetzung qₚ=ΔH setzt voraus, dass keine weitere Arbeitsform die Energiebilanz verändert. B: Ohne konstanten Druck und passende Systemgrenze fehlt die angegebene Gleichsetzungsbedingung. C: Die Gleichsetzung benötigt keinen Nullwert von Temperatur oder Enthalpie. D: Zusätzliche elektrische Arbeit muss in der Wärme-/Energiebilanz eigens berücksichtigt werden. E: Auch Reaktionen können bei konstantem Druck mit qₚ=ΔH bilanziert werden. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Beim Übergang von ΔU zu ΔH hebt sich die Volumenarbeit auf. Andere Arbeitsformen bleiben in der Bilanz. ΔU = Q − pΔV + Wₑₗ. Nach Addition von pΔV bleiben Q = −120 J und Wₑₗ = −30 J. Beide Energieflüsse verlassen die Zelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Konstanter Druck"
+        "Nichtmechanische Arbeit"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Konstanter Druck"
+        "Nichtmechanische Arbeit"
       ],
-      "questionGoal": "Konstanter Druck",
+      "questionGoal": "Eine zusätzliche elektrische Arbeitsabgabe in die Wärmebilanz einbeziehen",
       "structuredExplanation": {
-        "coreIdea": "Konstanter Druck",
-        "correctReasoning": "Die Gleichsetzung qₚ=ΔH setzt voraus, dass keine weitere Arbeitsform die Energiebilanz verändert.",
+        "coreIdea": "Beim Übergang von ΔU zu ΔH hebt sich die Volumenarbeit auf. Andere Arbeitsformen bleiben in der Bilanz.",
+        "correctReasoning": "ΔU = Q − pΔV + Wₑₗ. Nach Addition von pΔV bleiben Q = −120 J und Wₑₗ = −30 J. Beide Energieflüsse verlassen die Zelle.",
         "wrongAnswerExplanations": {
-          "B": "Ohne konstanten Druck und passende Systemgrenze fehlt die angegebene Gleichsetzungsbedingung.",
-          "C": "Die Gleichsetzung benötigt keinen Nullwert von Temperatur oder Enthalpie.",
-          "D": "Zusätzliche elektrische Arbeit muss in der Wärme-/Energiebilanz eigens berücksichtigt werden.",
-          "E": "Auch Reaktionen können bei konstantem Druck mit qₚ=ΔH bilanziert werden."
-        }
+          "B": "Dieser Wert würde eine elektrische Arbeitsaufnahme von 30 J voraussetzen. Die Zelle liefert Energie an den Verbraucher.",
+          "C": "Die Wärme wurde als Aufnahme gezählt, obwohl sie aus der Zelle abfliesst.",
+          "D": "Die Gleichsetzung ΔH = Q bei konstantem Druck setzt hier voraus, dass ausser Volumenarbeit keine Arbeit übertragen wird.",
+          "E": "Dieser Betrag mit positivem Vorzeichen beschreibt die Energieaufnahme der Umgebung durch Wärme und elektrische Arbeit."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Welche Aussage zur Spaltung und Bildung chemischer Bindungen ist richtig?",
+      "stem": "Für eine Gasreaktion betrachtet man einen gedachten Weg über getrennte Atome. Das Trennen der Edukte erfordert 680 kJ pro mol Umsatz. Die Gesamtreaktion gibt bei konstantem Druck 240 kJ pro mol ab. Weitere Beiträge entfallen. Welchen Beitrag liefert die Bildung der Produktbindungen?",
       "options": [
         {
           "id": "A",
-          "text": "Das Vorzeichen einer Reaktion wird nur durch die Zahl gebrochener Bindungen festgelegt.",
+          "text": "−440 kJ/mol",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Die Produkte können für die Reaktionsenthalpie ignoriert werden.",
+          "text": "+440 kJ/mol",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Bindungsspaltung benötigt Energie; Bindungsbildung kann Energie freisetzen.",
+          "text": "−920 kJ/mol",
           "correct": true
         },
         {
           "id": "D",
-          "text": "Jeder isolierte Bindungsbruch setzt definitionsgemäss Energie frei.",
+          "text": "+920 kJ/mol",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Bindungsbildung ist grundsätzlich endotherm.",
+          "text": "−240 kJ/mol",
           "correct": false
         }
       ],
-      "explanation": "A: Auch die neu gebildeten Bindungen bestimmen die Reaktionsenthalpie. B: Ohne Produktbindungen lässt sich die Nettobilanz nicht bestimmen. C: Die Nettobilanz berücksichtigt Energie zum Brechen und die bei Bildung neuer Wechselwirkungen freiwerdende Energie. D: Ein isolierter Bindungsbruch benötigt Energie; Freisetzung ergibt sich erst aus der Gesamtbilanz. E: Bindungsbildung kann Energie freisetzen und ist nicht grundsätzlich endotherm. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Auf dem Weg über einzelne Atome addieren sich die positive Spaltungsenthalpie und die negative Bildungsenthalpie der Bindungen. Damit nach dem Aufwand von 680 kJ/mol noch 240 kJ/mol frei werden, müssen bei der Bindungsbildung 920 kJ/mol abgegeben werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Bindungsenthalpie"
+        "Bindungsspaltung und Bindungsbildung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Bindungsenthalpie"
+        "Bindungsspaltung und Bindungsbildung"
       ],
-      "questionGoal": "Bindungsenthalpie",
+      "questionGoal": "Aus gemessener Gesamtenthalpie auf die Bindungsbildung schliessen",
       "structuredExplanation": {
-        "coreIdea": "Bindungsenthalpie",
-        "correctReasoning": "Die Nettobilanz berücksichtigt Energie zum Brechen und die bei Bildung neuer Wechselwirkungen freiwerdende Energie.",
+        "coreIdea": "Auf dem Weg über einzelne Atome addieren sich die positive Spaltungsenthalpie und die negative Bildungsenthalpie der Bindungen.",
+        "correctReasoning": "Damit nach dem Aufwand von 680 kJ/mol noch 240 kJ/mol frei werden, müssen bei der Bindungsbildung 920 kJ/mol abgegeben werden.",
         "wrongAnswerExplanations": {
-          "A": "Auch die neu gebildeten Bindungen bestimmen die Reaktionsenthalpie.",
-          "B": "Ohne Produktbindungen lässt sich die Nettobilanz nicht bestimmen.",
-          "D": "Ein isolierter Bindungsbruch benötigt Energie; Freisetzung ergibt sich erst aus der Gesamtbilanz.",
-          "E": "Bindungsbildung kann Energie freisetzen und ist nicht grundsätzlich endotherm."
-        }
+          "A": "Bei dieser Freisetzung blieben 680 − 440 = +240 kJ/mol. Die Reaktion würde Wärme aufnehmen.",
+          "B": "Ein positiver Beitrag würde den Aufwand für die Spaltung weiter erhöhen.",
+          "D": "Der Betrag passt, doch die Bindungsbildung aus getrennten Atomen senkt die Enthalpie.",
+          "E": "Die gemessene Gesamtenthalpie enthält bereits den Aufwand für die Spaltung der Eduktbindungen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 7.5 · Bindungsenergien",
+            "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
@@ -495,59 +551,65 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Für A→B gilt ΔH=+30 kJ/mol, für B→C ΔH=−50 kJ/mol. Welche Enthalpie ergibt sich für A→C bei gleicher stöchiometrischer Bezugsmenge?",
+      "stem": "Für X → Y gilt ΔH = +18 kJ/mol, für Z → Y gilt ΔH = +42 kJ/mol. Alle Werte beziehen sich auf dieselben Zustandsbedingungen und einen Umsatz von je einem Mol. Wie gross ist ΔH für X → Z?",
       "options": [
         {
           "id": "A",
-          "text": "−20 kJ/mol.",
+          "text": "−24 kJ/mol",
           "correct": true
         },
         {
           "id": "B",
-          "text": "+20 kJ/mol.",
+          "text": "+24 kJ/mol",
           "correct": false
         },
         {
           "id": "C",
-          "text": "+80 kJ/mol.",
+          "text": "+60 kJ/mol",
           "correct": false
         },
         {
           "id": "D",
-          "text": "−1.67 kJ/mol.",
+          "text": "−60 kJ/mol",
           "correct": false
         },
         {
           "id": "E",
-          "text": "−80 kJ/mol.",
+          "text": "−42 kJ/mol",
           "correct": false
         }
       ],
-      "explanation": "A: Zustandsfunktionsänderungen addieren sich: +30−50=−20 kJ/mol. B: Das Vorzeichen der Summe ist negativ, weil −50 den Beitrag +30 überwiegt. C: 80 kJ/mol addiert Beträge statt der vorzeichenbehafteten Beiträge. D: Eine Division der beiden Enthalpien liefert keine addierte Gesamtenthalpie. E: −80 kJ/mol behandelt auch den endothermen Schritt fälschlich als negativ. Quelle: Originalunterlagen, PDF-S. 12–13.",
+      "explanation": "Beim Addieren von Teilreaktionen muss jedes Zwischenprodukt auf beiden Seiten der Summe in derselben Menge stehen. Der zweite Schritt muss als Y → Z laufen. Sein Beitrag beträgt −42 kJ/mol. Mit +18 kJ/mol für die Bildung von Y ergibt das −24 kJ/mol.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Hesssche Addition"
+        "Satz von Hess"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Hesssche Addition"
+        "Satz von Hess"
       ],
-      "questionGoal": "Hesssche Addition",
+      "questionGoal": "Einen rückwärts angegebenen Teilschritt vor der Addition ausrichten",
       "structuredExplanation": {
-        "coreIdea": "Hesssche Addition",
-        "correctReasoning": "Zustandsfunktionsänderungen addieren sich: +30−50=−20 kJ/mol.",
+        "coreIdea": "Beim Addieren von Teilreaktionen muss jedes Zwischenprodukt auf beiden Seiten der Summe in derselben Menge stehen.",
+        "correctReasoning": "Der zweite Schritt muss als Y → Z laufen. Sein Beitrag beträgt −42 kJ/mol. Mit +18 kJ/mol für die Bildung von Y ergibt das −24 kJ/mol.",
         "wrongAnswerExplanations": {
-          "B": "Das Vorzeichen der Summe ist negativ, weil −50 den Beitrag +30 überwiegt.",
-          "C": "80 kJ/mol addiert Beträge statt der vorzeichenbehafteten Beiträge.",
-          "D": "Eine Division der beiden Enthalpien liefert keine addierte Gesamtenthalpie.",
-          "E": "−80 kJ/mol behandelt auch den endothermen Schritt fälschlich als negativ."
-        }
+          "B": "Dieser Wert gehört zur Gegenrichtung Z → X, in der zuerst Z und dann Y umgesetzt wird.",
+          "C": "Beide angegebenen Schritte erzeugen Y. Unverändert addiert beschreiben sie die Bildung von zwei Mol Y.",
+          "D": "Beide Schritte wären umgekehrt worden. Für den gesuchten Weg muss X zunächst Y bilden.",
+          "E": "Damit ist nur Y → Z erfasst. Der Weg beginnt schon bei X."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
@@ -561,126 +623,148 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Für A→B gilt ΔH=−100 kJ/mol. Was gilt für B→A mit derselben Bezugsmenge?",
+      "stem": "Bei der Umsetzung von 2 mol X zu 2 mol Y werden bei konstantem Druck 100 kJ Wärme frei. Es tritt nur Volumenarbeit auf. Wie gross ist ΔH für die Rückreaktion von 0,50 mol Y zu X unter denselben Bedingungen?",
       "options": [
         {
           "id": "A",
-          "text": "−50 kJ/mol.",
+          "text": "−25 kJ",
           "correct": false
         },
         {
           "id": "B",
-          "text": "+50 kJ/mol.",
+          "text": "+50 kJ",
           "correct": false
         },
         {
           "id": "C",
-          "text": "+100 kJ/mol.",
+          "text": "+25 kJ",
           "correct": true
         },
         {
           "id": "D",
-          "text": "−100 kJ/mol.",
+          "text": "−50 kJ",
           "correct": false
         },
         {
           "id": "E",
-          "text": "0 kJ/mol.",
+          "text": "+100 kJ",
           "correct": false
         }
       ],
-      "explanation": "A: Neben falschem Vorzeichen wurde hier der Betrag ohne stöchiometrischen Anlass halbiert. B: Halbierung wäre eine Änderung des stöchiometrischen Faktors, nicht die reine Umkehr. C: Umkehr derselben Zustandsänderung kehrt das Vorzeichen um, nicht den Betrag. D: Beim Umkehren muss sich das Vorzeichen ändern. E: Gleiche Beträge mit entgegengesetztem Vorzeichen ergeben sich nur beim Hin-und-zurück-Zyklus als Summe null. Quelle: Originalunterlagen, PDF-S. 12–13.",
+      "explanation": "Die Reaktionsumkehr wechselt das Vorzeichen der Enthalpieänderung. Der Betrag skaliert mit dem Umsatz. Die Umkehr für 2 mol benötigt 100 kJ. Für 0,50 mol ist ein Viertel davon nötig, also +25 kJ.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Reaktionsumkehr"
+        "Reaktionsumkehr und Bezugsmenge"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reaktionsumkehr"
+        "Reaktionsumkehr und Bezugsmenge"
       ],
-      "questionGoal": "Reaktionsumkehr",
+      "questionGoal": "Vorzeichenwechsel und Stoffmengenfaktor getrennt anwenden",
       "structuredExplanation": {
-        "coreIdea": "Reaktionsumkehr",
-        "correctReasoning": "Umkehr derselben Zustandsänderung kehrt das Vorzeichen um, nicht den Betrag.",
+        "coreIdea": "Die Reaktionsumkehr wechselt das Vorzeichen der Enthalpieänderung. Der Betrag skaliert mit dem Umsatz.",
+        "correctReasoning": "Die Umkehr für 2 mol benötigt 100 kJ. Für 0,50 mol ist ein Viertel davon nötig, also +25 kJ.",
         "wrongAnswerExplanations": {
-          "A": "Neben falschem Vorzeichen wurde hier der Betrag ohne stöchiometrischen Anlass halbiert.",
-          "B": "Halbierung wäre eine Änderung des stöchiometrischen Faktors, nicht die reine Umkehr.",
-          "D": "Beim Umkehren muss sich das Vorzeichen ändern.",
-          "E": "Gleiche Beträge mit entgegengesetztem Vorzeichen ergeben sich nur beim Hin-und-zurück-Zyklus als Summe null."
-        }
+          "A": "Der Mengenfaktor stimmt. Das negative Vorzeichen gehört zur Bildung von Y.",
+          "B": "50 kJ werden für die Rückreaktion eines ganzen Mols Y benötigt. Hier wird ein halbes Mol umgesetzt.",
+          "D": "Das wäre die Enthalpieänderung für die Hinreaktion von 1 mol X.",
+          "E": "Das Vorzeichen berücksichtigt die Umkehr, der Betrag gilt noch für 2 mol."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Die vollständige Oxidation eines Brennstoffs ist exotherm. Welche Beziehung zwischen Edukt- und Produktenthalpie passt dazu?",
+      "stem": "Die Abbildung zeigt für einen Modellbrennstoff zwei mögliche Endzustände bei gleicher Temperatur. Wie verändert sich bei 2 mol Brennstoff die an die Umgebung abgegebene Wärme, wenn das entstehende Wasser flüssig statt gasförmig vorliegt? Der Druck ist konstant und es tritt nur Volumenarbeit auf.",
       "options": [
         {
           "id": "A",
-          "text": "Das Vorzeichen kann allein aus der Reaktionsgeschwindigkeit abgelesen werden.",
+          "text": "Sie nimmt um 50 kJ zu.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Die Produkte besitzen bei den betrachteten Zuständen niedrigere Enthalpie.",
+          "text": "Sie nimmt um 100 kJ zu.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Die Produkte müssen höhere Enthalpie besitzen.",
+          "text": "Sie nimmt um 400 kJ zu.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Die Eduktenthalpie ist definitionsgemäss null.",
+          "text": "Sie nimmt um 100 kJ ab.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Die Enthalpien sind gleich, weil Atome erhalten bleiben.",
+          "text": "Sie nimmt um 500 kJ zu.",
           "correct": false
         }
       ],
-      "explanation": "A: Reaktionsgeschwindigkeit betrifft Kinetik und bestimmt nicht das Vorzeichen von ΔH. B: ΔH=HProdukte−HEdukte<0; Massenerhaltung bedeutet nicht gleiche Enthalpie. C: Höhere Produktenthalpie entspräche ΔH>0 und damit endotherm. D: Die Eduktenthalpie ist nicht allgemein null; Bezugswerte ändern nicht die reale Differenz. E: Atomerhaltung erzwingt keine Gleichheit der Bindungs- und Zustandsenergien. Quelle: Originalunterlagen, PDF-S. 14–16.",
+      "explanation": "Für den Vergleich zweier Reaktionswege mit gleichen Edukten genügt die Enthalpiedifferenz ihrer Endzustände. Bei der Kondensation sinkt die Produktenthalpie um weitere 50 kJ pro Mol Brennstoff. Für 2 mol werden deshalb zusätzlich 100 kJ frei.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Verbrennungsenergie"
+        "Enthalpiediagramm"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Verbrennungsenergie"
+        "Enthalpiediagramm"
       ],
-      "questionGoal": "Verbrennungsenergie",
+      "questionGoal": "Die zusätzliche Wärmeabgabe bei Änderung des Produktzustands ablesen",
       "structuredExplanation": {
-        "coreIdea": "Verbrennungsenergie",
-        "correctReasoning": "ΔH=HProdukte−HEdukte<0; Massenerhaltung bedeutet nicht gleiche Enthalpie.",
+        "coreIdea": "Für den Vergleich zweier Reaktionswege mit gleichen Edukten genügt die Enthalpiedifferenz ihrer Endzustände.",
+        "correctReasoning": "Bei der Kondensation sinkt die Produktenthalpie um weitere 50 kJ pro Mol Brennstoff. Für 2 mol werden deshalb zusätzlich 100 kJ frei.",
         "wrongAnswerExplanations": {
-          "A": "Reaktionsgeschwindigkeit betrifft Kinetik und bestimmt nicht das Vorzeichen von ΔH.",
-          "C": "Höhere Produktenthalpie entspräche ΔH>0 und damit endotherm.",
-          "D": "Die Eduktenthalpie ist nicht allgemein null; Bezugswerte ändern nicht die reale Differenz.",
-          "E": "Atomerhaltung erzwingt keine Gleichheit der Bindungs- und Zustandsenergien."
+          "A": "Die Differenz von 50 kJ gilt je Mol Brennstoff. Es reagieren zwei Mol.",
+          "C": "400 kJ sind die gesamte Wärmeabgabe bei Bildung von Wasserdampf für 2 mol Brennstoff.",
+          "D": "Die Enthalpie des Systems sinkt stärker. Für die Umgebung bedeutet das eine grössere Wärmeaufnahme.",
+          "E": "500 kJ sind die gesamte abgegebene Wärme bei flüssigem Produktwasser. 400 kJ wären auch ohne Kondensation abgegeben worden."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 7.5 · Bindungsenergien",
+            "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Relative Enthalpie in kJ pro mol Brennstoff. Die Edukte liegen bei null, die Produkte mit Wasserdampf bei −200 und jene mit flüssigem Wasser bei −250."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b1_kvc13_q11",
@@ -693,132 +777,148 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Welche Zuordnung trifft die behandelte Unterscheidung zwischen Energiespeicher und kurzfristigem Energieüberträger?",
+      "stem": "Ein Muskel verbraucht bei gleichbleibender Arbeit pro Sekunde ein Drittel seines anfänglichen ATP-Vorrats. Zunächst gleicht die Neubildung den Verbrauch aus. Dann sinkt ihre Rate für sechs Sekunden um 25 % des bisherigen Werts. Der Verbrauch bleibt gleich. Wie viel ATP bleibt im Modell nach diesen sechs Sekunden übrig?",
       "options": [
         {
           "id": "A",
-          "text": "Triacylglyceride liefern definitionsgemäss keine Oxidationsenergie.",
+          "text": "0 % des Anfangsvorrats",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Triacylglyceride als Speicher, ATP als kurzfristiger Überträger.",
+          "text": "50 % des Anfangsvorrats",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Beide sind ausschliesslich genetische Informationsträger.",
+          "text": "75 % des Anfangsvorrats",
           "correct": false
         },
         {
           "id": "D",
-          "text": "ATP und Fett sind dieselbe Molekülklasse mit identischem Grundgerüst.",
+          "text": "25 % des Anfangsvorrats",
           "correct": false
         },
         {
           "id": "E",
-          "text": "ATP als langfristiger Hauptspeicher, Triacylglyceride nur als Enzymcofaktor.",
+          "text": "100 % des Anfangsvorrats",
           "correct": false
         }
       ],
-      "explanation": "A: Die Oxidation von Fettsäuren kann erhebliche Energie verfügbar machen. B: Fette speichern grosse Energiemengen; ATP koppelt kurzfristig energieliefernde und energieverbrauchende Prozesse. C: Fette und ATP erfüllen energetische Rollen und sind nicht beide ausschliesslich genetische Träger. D: ATP ist ein Nukleotid, TAG ein Glycerintriester; ihre Gerüste sind verschieden. E: ATP ist kein mengenmässiger Haupt-Langzeitspeicher, während TAG als grosser Speicher dient. Quelle: Originalunterlagen, PDF-S. 16–18.",
+      "explanation": "Die Differenz zwischen Neubildung und Verbrauch bestimmt, wie rasch der Vorrat abnimmt. Pro Sekunde fehlt ein Viertel von einem Drittel des Anfangsvorrats, also ein Zwölftel. In sechs Sekunden fehlen sechs Zwölftel. Die andere Hälfte bleibt erhalten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Speicher und Überträger"
+        "ATP-Umsatz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Speicher und Überträger"
+        "ATP-Umsatz"
       ],
-      "questionGoal": "Speicher und Überträger",
+      "questionGoal": "Die verbleibende ATP-Menge bei vorübergehend verminderter Neubildung berechnen",
       "structuredExplanation": {
-        "coreIdea": "Speicher und Überträger",
-        "correctReasoning": "Fette speichern grosse Energiemengen; ATP koppelt kurzfristig energieliefernde und energieverbrauchende Prozesse.",
+        "coreIdea": "Die Differenz zwischen Neubildung und Verbrauch bestimmt, wie rasch der Vorrat abnimmt.",
+        "correctReasoning": "Pro Sekunde fehlt ein Viertel von einem Drittel des Anfangsvorrats, also ein Zwölftel. In sechs Sekunden fehlen sechs Zwölftel. Die andere Hälfte bleibt erhalten.",
         "wrongAnswerExplanations": {
-          "A": "Die Oxidation von Fettsäuren kann erhebliche Energie verfügbar machen.",
-          "C": "Fette und ATP erfüllen energetische Rollen und sind nicht beide ausschliesslich genetische Träger.",
-          "D": "ATP ist ein Nukleotid, TAG ein Glycerintriester; ihre Gerüste sind verschieden.",
-          "E": "ATP ist kein mengenmässiger Haupt-Langzeitspeicher, während TAG als grosser Speicher dient."
-        }
+          "A": "Ohne jede Neubildung wäre der Vorrat nach drei Sekunden erschöpft. Hier läuft die Bildung mit drei Vierteln der ursprünglichen Rate weiter.",
+          "C": "Auf 75 % sinkt die Bildungsrate. Der Bestand erreicht diesen Anteil nach drei Sekunden und nimmt anschliessend weiter ab.",
+          "D": "Das ist der Anteil, um den die Bildungsrate sinkt. Für die Restmenge muss man den gesamten Fehlbetrag vom Anfangsvorrat abziehen.",
+          "E": "Dieser Bestand bliebe bei ausgeglichenen Raten erhalten. Während der sechs Sekunden wird jedoch mehr ATP verbraucht als neu gebildet."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell, 2. Auflage · Metabolic Energy",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9903/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Welcher Energiebetrag entspricht 1.00 kcal?",
+      "stem": "Ein Messgerät meldet eine Energie von 2,000 kcal. Der Export verwendet Kilojoule. Welcher Wert muss dort stehen, wenn 1 cal = 4,184 J gilt?",
       "options": [
         {
           "id": "A",
-          "text": "0.239 kJ.",
+          "text": "0,478 kJ",
           "correct": false
         },
         {
           "id": "B",
-          "text": "4.184 J.",
+          "text": "0,008368 kJ",
           "correct": false
         },
         {
           "id": "C",
-          "text": "4.184 kJ.",
+          "text": "8,368 kJ",
           "correct": true
         },
         {
           "id": "D",
-          "text": "4184 kJ.",
+          "text": "8’368 kJ",
           "correct": false
         },
         {
           "id": "E",
-          "text": "1000 kJ.",
+          "text": "4,184 kJ",
           "correct": false
         }
       ],
-      "explanation": "A: 0.239 ist ungefähr der inverse Umrechnungsfaktor kcal pro kJ, nicht kJ pro kcal. B: 4.184 J entspricht einer cal, nicht einer kcal. C: Eine thermochemische Kilokalorie entspricht 4184 J; bei Umrechnung zwischen J und kJ ist der Faktor 1000 zu beachten. D: 4184 J entsprechen 4.184 kJ; hier fehlt die Division durch 1000. E: Eine kcal ist ungefähr 4.2 kJ und nicht 1000 kJ. Quelle: Originalunterlagen, PDF-S. 14–16.",
+      "explanation": "Die Vorsilbe Kilo verändert beide Energieeinheiten um denselben Faktor. 2,000 kcal sind 2’000 cal. Das ergibt 8’368 J oder 8,368 kJ.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Energieeinheit"
+        "Thermochemische Kalorie"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Energieeinheit"
+        "Thermochemische Kalorie"
       ],
-      "questionGoal": "Energieeinheit",
+      "questionGoal": "Eine Energieangabe zwischen kcal und kJ umrechnen",
       "structuredExplanation": {
-        "coreIdea": "Energieeinheit",
-        "correctReasoning": "Eine thermochemische Kilokalorie entspricht 4184 J; bei Umrechnung zwischen J und kJ ist der Faktor 1000 zu beachten.",
+        "coreIdea": "Die Vorsilbe Kilo verändert beide Energieeinheiten um denselben Faktor.",
+        "correctReasoning": "2,000 kcal sind 2’000 cal. Das ergibt 8’368 J oder 8,368 kJ.",
         "wrongAnswerExplanations": {
-          "A": "0.239 ist ungefähr der inverse Umrechnungsfaktor kcal pro kJ, nicht kJ pro kcal.",
-          "B": "4.184 J entspricht einer cal, nicht einer kcal.",
-          "D": "4184 J entsprechen 4.184 kJ; hier fehlt die Division durch 1000.",
-          "E": "Eine kcal ist ungefähr 4.2 kJ und nicht 1000 kJ."
-        }
+          "A": "Die Division durch 4,184 dient der Umrechnung von kJ in kcal. Hier ist die andere Richtung gefragt.",
+          "B": "Das wäre die Umrechnung von 2 cal. Die Eingabe beträgt 2 kcal.",
+          "D": "8’368 ist der Zahlenwert in Joule. Für Kilojoule muss er durch tausend geteilt werden.",
+          "E": "Der Faktor gilt für eine Kilokalorie. Das Gerät meldet den doppelten Betrag."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, Anhang C · Einheiten und Umrechnung",
+            "url": "https://openstax.org/books/chemistry-2e/pages/c-units-and-conversion-factors"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.1 · Wärme und Energie",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -826,61 +926,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Stöchiometriefaktor, Bindungsbilanz, Isoliertes System, Konstanter Druck.",
+      "stem": "In einem gasdichten Kolben reagieren H₂ und O₂ bei konstantem Aussendruck zu flüssigem Wasser. Die Wand leitet Wärme. Bei gleicher Anfangs- und Endtemperatur ist das Endvolumen kleiner. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein isoliertes System kann beliebig Wärme mit der Umgebung austauschen.",
+          "text": "Der gasdichte Abschluss macht den Kolbeninhalt zu einem isolierten System.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Bindungsspaltung benötigt Energie; Bindungsbildung kann Energie freisetzen.",
+          "text": "Für die Zerlegung von einem Mol O₂ in gasförmige Atome ist Energie nötig.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei konstantem Druck und ausschliesslicher pV-Arbeit gilt q=ΔU unabhängig von einer Volumenänderung.",
+          "text": "Die Volumenarbeit am Kolbeninhalt hat ein negatives Vorzeichen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Verdopplung aller Koeffizienten einer thermochemischen Gleichung verdoppelt auch das zugehörige ΔH.",
+          "text": "Bei doppeltem Umsatz unter gleichen Bedingungen verdoppelt sich die gesamte Enthalpieänderung.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Ein ideal isoliertes System tauscht weder Materie noch Energie mit der Umgebung aus. Die Systemgrenze verhindert beide Austauscharten. B: Die Gesamtbilanz bestimmt die Reaktionsenthalpie. C: Bei diesen Bedingungen gilt qₚ=ΔH; ΔU kann sich wegen pΔV unterscheiden. D: Enthalpie ist eine extensive Grösse. Quelle: Originalunterlagen, PDF-S. 3, 9, 11–13.",
+      "explanation": "Die Energiebilanz bezieht sich auf den gesamten Kolbeninhalt. Die Bindungsspaltung erfordert Energie. Der Umsatz bestimmt die gesamte Enthalpieänderung, während der Kolben bei der Kontraktion Arbeit am System verrichtet. Die Wand lässt Wärme durch und der Kolben bewegt sich. Der Inhalt ist geschlossen, aber energetisch mit der Umgebung verbunden. Die O=O-Bindung muss getrennt werden. Dieser Teilschritt kostet Energie, selbst wenn die Gesamtreaktion exotherm ist. Das Volumen nimmt ab. Für positiven Aussendruck und ΔV < 0 ist W = −pΔV positiv. Pro Mol Wasser bleibt der Beitrag gleich. Die Summe über die doppelte Stoffmenge ist doppelt so gross.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Stöchiometriefaktor"
+        "Thermochemische Gleichung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Stöchiometriefaktor"
+        "Thermochemische Gleichung"
       ],
-      "questionGoal": "Stöchiometriefaktor",
+      "questionGoal": "Systemgrenze, Volumenarbeit und Umsatz bei der Wasserbildung abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Stöchiometriefaktor",
-        "correctReasoning": "Die Gesamtbilanz bestimmt die Reaktionsenthalpie. Enthalpie ist eine extensive Grösse.",
+        "coreIdea": "Die Energiebilanz bezieht sich auf den gesamten Kolbeninhalt.",
+        "correctReasoning": "Die Bindungsspaltung erfordert Energie. Der Umsatz bestimmt die gesamte Enthalpieänderung, während der Kolben bei der Kontraktion Arbeit am System verrichtet.",
         "wrongAnswerExplanations": {
-          "A": "Ein ideal isoliertes System tauscht weder Materie noch Energie mit der Umgebung aus. Die Systemgrenze verhindert beide Austauscharten.",
-          "B": "Die Gesamtbilanz bestimmt die Reaktionsenthalpie.",
-          "C": "Bei diesen Bedingungen gilt qₚ=ΔH; ΔU kann sich wegen pΔV unterscheiden.",
-          "D": "Enthalpie ist eine extensive Grösse."
-        }
+          "A": "Die Wand lässt Wärme durch und der Kolben bewegt sich. Der Inhalt ist geschlossen, aber energetisch mit der Umgebung verbunden.",
+          "B": "Die O=O-Bindung muss getrennt werden. Dieser Teilschritt kostet Energie, selbst wenn die Gesamtreaktion exotherm ist.",
+          "C": "Das Volumen nimmt ab. Für positiven Aussendruck und ΔV < 0 ist W = −pΔV positiv.",
+          "D": "Pro Mol Wasser bleibt der Beitrag gleich. Die Summe über die doppelte Stoffmenge ist doppelt so gross."
+        },
+        "references": [
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 7.5 · Bindungsenergien",
+            "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -888,30 +1002,30 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Bindungsbilanz, Schrittweiser Abbau, Erster Hauptsatz, Exotherme Reaktion.",
+      "stem": "Eine Gasreaktion bei konstantem Druck setzt pro Mol Umsatz 70 kJ Wärme frei. Ein Modellweg über freie Atome kostet zur Spaltung der Eduktbindungen 140 kJ/mol. Es gibt nur Volumenarbeit und keine Phasenwechsel. Beurteile das Modell.",
       "options": [
         {
-          "text": "Energie wird bei chemischen Reaktionen umgewandelt, aber nicht erzeugt oder vernichtet.",
+          "text": "Für die Bilanz von Reaktionssystem und Umgebung zusammen bleibt die Gesamtenergie erhalten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Für eine exotherme Reaktion ist die Reaktionsenthalpie unter der üblichen Systemkonvention negativ.",
+          "text": "Auch bei gleicher Anfangs- und Endtemperatur gibt die Reaktion Wärme an die Umgebung ab.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bindungsspaltung benötigt Energie; Bindungsbildung kann Energie freisetzen.",
+          "text": "Die Bildung der Produktbindungen trägt −210 kJ/mol zur Bilanz bei.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Viele enzymatische Zwischenschritte erzeugen zusätzlich unbegrenzte Reaktionsenthalpie.",
+          "text": "Ein katalysierter Weg zwischen denselben Zuständen hat einen geringeren Betrag von ΔH.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Gesamtenergiebilanz bleibt erhalten. B: Das System gibt Wärme ab. C: Die Gesamtbilanz bestimmt die Reaktionsenthalpie. D: Ein vielstufiger Abbau besitzt bei gleichen Anfangs- und Endzuständen dieselbe Gesamtenthalpie wie ein direkter Weg. Der Weg verändert die Zustandsdifferenz nicht. Quelle: Originalunterlagen, PDF-S. 8–13.",
+      "explanation": "Ein exothermer Gesamtumsatz kann energieaufwendige Teilschritte enthalten. Die Produkte liegen energetisch tiefer. Die Energieabgabe bei der Bindungsbildung übersteigt den Spaltungsaufwand um 70 kJ/mol. Die Energie, die das System als Wärme oder Arbeit abgibt, wird der Umgebung übertragen. Die gemeinsame Grenze soll keinen weiteren Austausch zulassen. Die Stoffe ändern sich. Tiefere Produktenthalpien ermöglichen eine Wärmeabgabe auch bei unveränderter Temperatur. Für die Summe −70 kJ/mol muss der Bindungsbeitrag den Spaltungsaufwand von +140 kJ/mol überkompensieren. Es gilt −70 − 140 = −210. Ein Katalysator ändert die Barriere auf dem Reaktionsweg. Die Enthalpien der Anfangs- und Endzustände bleiben gleich.",
       "trap": "",
       "tags": [
         "J1",
@@ -921,28 +1035,38 @@
         "Bindungsbilanz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Bindungsbilanz"
       ],
-      "questionGoal": "Bindungsbilanz",
+      "questionGoal": "Einen exothermen Gesamtumsatz von Teilschritten und Aktivierung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Bindungsbilanz",
-        "correctReasoning": "Die Gesamtenergiebilanz bleibt erhalten. Das System gibt Wärme ab. Die Gesamtbilanz bestimmt die Reaktionsenthalpie.",
+        "coreIdea": "Ein exothermer Gesamtumsatz kann energieaufwendige Teilschritte enthalten.",
+        "correctReasoning": "Die Produkte liegen energetisch tiefer. Die Energieabgabe bei der Bindungsbildung übersteigt den Spaltungsaufwand um 70 kJ/mol.",
         "wrongAnswerExplanations": {
-          "A": "Die Gesamtenergiebilanz bleibt erhalten.",
-          "B": "Das System gibt Wärme ab.",
-          "C": "Die Gesamtbilanz bestimmt die Reaktionsenthalpie.",
-          "D": "Ein vielstufiger Abbau besitzt bei gleichen Anfangs- und Endzuständen dieselbe Gesamtenthalpie wie ein direkter Weg. Der Weg verändert die Zustandsdifferenz nicht."
-        }
+          "A": "Die Energie, die das System als Wärme oder Arbeit abgibt, wird der Umgebung übertragen. Die gemeinsame Grenze soll keinen weiteren Austausch zulassen.",
+          "B": "Die Stoffe ändern sich. Tiefere Produktenthalpien ermöglichen eine Wärmeabgabe auch bei unveränderter Temperatur.",
+          "C": "Für die Summe −70 kJ/mol muss der Bindungsbeitrag den Spaltungsaufwand von +140 kJ/mol überkompensieren. Es gilt −70 − 140 = −210.",
+          "D": "Ein Katalysator ändert die Barriere auf dem Reaktionsweg. Die Enthalpien der Anfangs- und Endzustände bleiben gleich."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 7.5 · Bindungsenergien",
+            "url": "https://openstax.org/books/chemistry-2e/pages/7-5-strengths-of-ionic-and-covalent-bonds"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -951,61 +1075,79 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Schrittweiser Abbau, Fettabbau, Wärme und Arbeit, Endotherme Reaktion.",
+      "stem": "Zwei Modellwege oxidieren je 1 mol Stearinsäure (C₁₈H₃₆O₂) mit O₂ zu CO₂ und flüssigem Wasser. Edukte und Produkte haben jeweils dieselben Zustände. Ein Weg verläuft in mehreren Schritten. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Endotherm bedeutet zwingend, dass jede Reaktion augenblicklich spontan läuft.",
+          "text": "Ein endothermer Teilschritt schliesst eine exotherme Gesamtreaktion aus.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Viele enzymatische Zwischenschritte erzeugen zusätzlich unbegrenzte Reaktionsenthalpie.",
+          "text": "Eine Aufteilung auf mehr Zwischenprodukte vergrössert den Betrag der Gesamtenthalpieänderung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bei vollständiger Oxidation gelangt der Kohlenstoff des Fetts vor allem in CO2.",
+          "text": "Bei jedem der beiden Wege entstehen 18 mol CO₂.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Wärme ist eine chemische Substanz, die im System verbraucht wird.",
+          "text": "Aus gleicher Enthalpieänderung folgt gleiche Wärmeabgabe auch bei unterschiedlicher zusätzlicher elektrischer Arbeit.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Eine endotherme Reaktion nimmt unter passenden Randbedingungen Wärme aus der Umgebung auf. Enthalpie und Spontaneität sind verschieden. B: Ein vielstufiger Abbau besitzt bei gleichen Anfangs- und Endzuständen dieselbe Gesamtenthalpie wie ein direkter Weg. Der Weg verändert die Zustandsdifferenz nicht. C: Masse wird in Reaktionsprodukte überführt. D: Wärme und Arbeit sind Energieübertragungsarten und keine im System gespeicherten Stoffe. Die Begriffe beschreiben Übertragung über Systemgrenzen. Quelle: Originalunterlagen, PDF-S. 4, 9–10, 12–16.",
+      "explanation": "Bei der Oxidation bleibt die Zahl der Atome jedes Elements erhalten. Der Kohlenstoff findet sich im CO₂ wieder. Die Energie kann auf unterschiedliche Weise übertragen werden, obwohl die gesamte Enthalpieänderung festliegt. Andere Schritte können mehr Enthalpie freisetzen, als der endotherme Schritt aufnimmt. Entscheidend ist die Summe. Zwischenprodukte werden gebildet und wieder verbraucht. Bei gleichen Zuständen der Edukte und Produkte heben sich ihre Beiträge auf. Ein Mol Stearinsäure enthält 18 mol Kohlenstoffatome. Jedes CO₂-Molekül enthält genau eines davon. Elektrische Arbeit trägt neben der Wärme zur Energiebilanz bei. Bei konstantem Druck kann das System mehr elektrische Arbeit leisten und dafür weniger Wärme abgeben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Schrittweiser Abbau"
+        "Schrittweise Oxidation"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Schrittweiser Abbau"
+        "Schrittweise Oxidation"
       ],
-      "questionGoal": "Schrittweiser Abbau",
+      "questionGoal": "Stoff- und Energiebilanz bei der Oxidation eines Fetts getrennt prüfen",
       "structuredExplanation": {
-        "coreIdea": "Schrittweiser Abbau",
-        "correctReasoning": "Masse wird in Reaktionsprodukte überführt.",
+        "coreIdea": "Bei der Oxidation bleibt die Zahl der Atome jedes Elements erhalten.",
+        "correctReasoning": "Der Kohlenstoff findet sich im CO₂ wieder. Die Energie kann auf unterschiedliche Weise übertragen werden, obwohl die gesamte Enthalpieänderung festliegt.",
         "wrongAnswerExplanations": {
-          "A": "Eine endotherme Reaktion nimmt unter passenden Randbedingungen Wärme aus der Umgebung auf. Enthalpie und Spontaneität sind verschieden.",
-          "B": "Ein vielstufiger Abbau besitzt bei gleichen Anfangs- und Endzuständen dieselbe Gesamtenthalpie wie ein direkter Weg. Der Weg verändert die Zustandsdifferenz nicht.",
-          "C": "Masse wird in Reaktionsprodukte überführt.",
-          "D": "Wärme und Arbeit sind Energieübertragungsarten und keine im System gespeicherten Stoffe. Die Begriffe beschreiben Übertragung über Systemgrenzen."
-        }
+          "A": "Andere Schritte können mehr Enthalpie freisetzen, als der endotherme Schritt aufnimmt. Entscheidend ist die Summe.",
+          "B": "Zwischenprodukte werden gebildet und wieder verbraucht. Bei gleichen Zuständen der Edukte und Produkte heben sich ihre Beiträge auf.",
+          "C": "Ein Mol Stearinsäure enthält 18 mol Kohlenstoffatome. Jedes CO₂-Molekül enthält genau eines davon.",
+          "D": "Elektrische Arbeit trägt neben der Wärme zur Energiebilanz bei. Bei konstantem Druck kann das System mehr elektrische Arbeit leisten und dafür weniger Wärme abgeben."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "Cooper · The Cell, 2. Auflage · Metabolic Energy",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9903/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.1 · Wärme und Energie",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics"
+          },
+          {
+            "title": "Meerman und Brown · Massenbilanz beim Fettabbau, BMJ 2014",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25516540/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1013,54 +1155,68 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Fettabbau, Speicher und Überträger, Zustandsfunktion, Satz von Hess.",
+      "stem": "Ein Modell beschreibt den Abbau von 10 kg Fett mit 29 kg O₂. Als einzige Endprodukte entstehen 28 kg CO₂ und Wasser. Die Energie wird schrittweise über gekoppelte Reaktionen nutzbar. Welche Aussagen treffen zu?",
       "options": [
         {
-          "text": "Die Änderung einer Zustandsfunktion hängt zwangsläufig vom Reaktionsweg ab.",
+          "text": "Bei einer Verbrennungsenthalpie von −40 kJ pro Gramm Fett beträgt der gesamte Enthalpieumsatz −1’560 MJ.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Summe von Teilreaktionsenthalpien ergibt die Enthalpie der Gesamtreaktion.",
+          "text": "Bei der Addition der Teilreaktionen darf man ein Zwischenprodukt kürzen, wenn Menge und Zustand auf beiden Seiten übereinstimmen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "ATP ist der mengenmässige Haupt-Langzeitenergiespeicher des Organismus.",
+          "text": "Aus dem gesamten ATP-Umsatz lässt sich direkt auf die anfänglich gespeicherte ATP-Menge schliessen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bei vollständiger Oxidation gelangt der Kohlenstoff des Fetts vor allem in CO2.",
+          "text": "Zur angegebenen Massenbilanz gehören 11 kg gebildetes Wasser.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Änderung einer Zustandsfunktion hängt nur von Anfangs- und Endzustand ab. Wegunabhängigkeit ist ihr Kennzeichen. B: Die Enthalpie ist eine Zustandsfunktion. C: Triacylglyceride sind langfristige Energiespeicher, ATP dient wesentlich dem kurzfristigen Energietransfer. Speicherung und Kopplung erfüllen unterschiedliche Rollen. D: Masse wird in Reaktionsprodukte überführt. Quelle: Originalunterlagen, PDF-S. 6, 12–18.",
+      "explanation": "Der eingeatmete Sauerstoff gehört zur Stoffbilanz. Bei der Energiebilanz zählt auch der Zustand der Produkte. Die fehlenden 11 kg entfallen auf Wasser. Für die Summe der Teilenthalpien müssen sämtliche Zwischenprodukte in passenden Zuständen herausfallen. Die Angabe bezieht sich auf die Fettmasse. 10’000 g Fett ergeben −400’000 kJ, also −400 MJ. Wer die Sauerstoffmasse einrechnet, wendet den Wert auf das gesamte Gemisch an. Der Beitrag für seine Bildung wird durch den entsprechenden Verbrauch ausgeglichen. Bei einem Phasenwechsel wäre eine zusätzliche Bilanz nötig. Dieselben Trägermoleküle können regeneriert werden. Ein kleiner Vorrat kann während des Abbaus mehrfach umgesetzt werden. In die Bilanz gehen 10 kg Fett und 29 kg Sauerstoff ein. Nach Abzug von 28 kg CO₂ bleiben 11 kg Wasser.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Fettabbau"
+        "Fettabbau und Massenerhaltung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Fettabbau"
+        "Fettabbau und Massenerhaltung"
       ],
-      "questionGoal": "Fettabbau",
+      "questionGoal": "Eine erweiterte Bilanz mit Sauerstoffaufnahme, Zwischenprodukten und ATP-Umsatz prüfen",
       "structuredExplanation": {
-        "coreIdea": "Fettabbau",
-        "correctReasoning": "Die Enthalpie ist eine Zustandsfunktion. Masse wird in Reaktionsprodukte überführt.",
+        "coreIdea": "Der eingeatmete Sauerstoff gehört zur Stoffbilanz. Bei der Energiebilanz zählt auch der Zustand der Produkte.",
+        "correctReasoning": "Die fehlenden 11 kg entfallen auf Wasser. Für die Summe der Teilenthalpien müssen sämtliche Zwischenprodukte in passenden Zuständen herausfallen.",
         "wrongAnswerExplanations": {
-          "A": "Die Änderung einer Zustandsfunktion hängt nur von Anfangs- und Endzustand ab. Wegunabhängigkeit ist ihr Kennzeichen.",
-          "B": "Die Enthalpie ist eine Zustandsfunktion.",
-          "C": "Triacylglyceride sind langfristige Energiespeicher, ATP dient wesentlich dem kurzfristigen Energietransfer. Speicherung und Kopplung erfüllen unterschiedliche Rollen.",
-          "D": "Masse wird in Reaktionsprodukte überführt."
-        }
+          "A": "Die Angabe bezieht sich auf die Fettmasse. 10’000 g Fett ergeben −400’000 kJ, also −400 MJ. Wer die Sauerstoffmasse einrechnet, wendet den Wert auf das gesamte Gemisch an.",
+          "B": "Der Beitrag für seine Bildung wird durch den entsprechenden Verbrauch ausgeglichen. Bei einem Phasenwechsel wäre eine zusätzliche Bilanz nötig.",
+          "C": "Dieselben Trägermoleküle können regeneriert werden. Ein kleiner Vorrat kann während des Abbaus mehrfach umgesetzt werden.",
+          "D": "In die Bilanz gehen 10 kg Fett und 29 kg Sauerstoff ein. Nach Abzug von 28 kg CO₂ bleiben 11 kg Wasser."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell, 2. Auflage · Metabolic Energy",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9903/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "Meerman und Brown · Massenbilanz beim Fettabbau, BMJ 2014",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/25516540/"
+          }
+        ]
       }
     },
     {
@@ -1075,54 +1231,68 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Speicher und Überträger, Kalorie, Enthalpie, Reaktionsumkehr.",
+      "stem": "Ein Muskelmodell protokolliert den ATP-Umsatz und die Energieabgabe. Die Wärme wird in Kilokalorien gemessen. Beurteile die folgenden Einträge.",
       "options": [
         {
-          "text": "Triacylglyceride sind langfristige Energiespeicher, ATP dient wesentlich dem kurzfristigen Energietransfer.",
+          "text": "Bei gleichem ATP-Vorrat erlaubt eine schnellere Regeneration einen höheren dauerhaften ATP-Umsatz.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Enthalpie ist definitionsgemäss identisch mit U−pV.",
+          "text": "Bei festem Volumen gilt auch bei einer Druckänderung ΔH = ΔU.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Beim Umkehren einer Reaktion muss der Zahlenwert von ΔH unverändert dasselbe Vorzeichen behalten.",
+          "text": "Wenn ein Schritt 12 kJ bei konstantem Druck und reiner Volumenarbeit als Wärme freisetzt, gibt seine Umkehr unter denselben Bedingungen ebenfalls 12 kJ ab.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine Kilokalorie entspricht 4.184 Kilojoule.",
+          "text": "Eine Wärmeabgabe von 5 thermochemischen kcal entspricht 20,92 kJ.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Speicherung und Kopplung erfüllen unterschiedliche Rollen. B: Die Enthalpie ist durch H = U + pV definiert. Der Druck-Volumen-Term wird addiert. C: Wird eine Reaktionsgleichung umgekehrt, wechselt das Vorzeichen ihrer Reaktionsenthalpie. Anfangs- und Endzustand werden vertauscht. D: Der Faktor tausend ist mitzubeachten. Quelle: Originalunterlagen, PDF-S. 9, 12–14, 16–18.",
+      "explanation": "Beim Lesen des Protokolls sind Vorrat, Umsatz und Energiedifferenz verschiedene Grössen. Ein Vorrat kann in mehreren Zyklen umgesetzt werden. Für den Vergleich mit der Wärmebilanz werden die Energieangaben auf dieselbe Einheit gebracht. Im stationären Zustand muss der Verbrauch durch Neubildung gedeckt sein. Eine grössere Regenerationsrate kann mehr Umsatz tragen. Bei konstantem Volumen bleibt der Anteil VΔp in ΔH = ΔU + VΔp. Ein starrer Behälter hält den Druck nicht zwingend konstant. Vertauscht man Anfang und Ende, wechselt ΔH das Vorzeichen. Für die Umkehr müssen unter den gleichen Bedingungen 12 kJ zugeführt werden. Der Zahlenwert in kcal wird mit 4,184 multipliziert. 5 × 4,184 ergibt 20,92.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Speicher und Überträger"
+        "Energieumsatz im Muskel"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Speicher und Überträger"
+        "Energieumsatz im Muskel"
       ],
-      "questionGoal": "Speicher und Überträger",
+      "questionGoal": "Einen zyklisch regenerierten Überträger und die Bezugsgrössen eines Energieprotokolls beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Speicher und Überträger",
-        "correctReasoning": "Speicherung und Kopplung erfüllen unterschiedliche Rollen. Der Faktor tausend ist mitzubeachten.",
+        "coreIdea": "Beim Lesen des Protokolls sind Vorrat, Umsatz und Energiedifferenz verschiedene Grössen.",
+        "correctReasoning": "Ein Vorrat kann in mehreren Zyklen umgesetzt werden. Für den Vergleich mit der Wärmebilanz werden die Energieangaben auf dieselbe Einheit gebracht.",
         "wrongAnswerExplanations": {
-          "A": "Speicherung und Kopplung erfüllen unterschiedliche Rollen.",
-          "B": "Die Enthalpie ist durch H = U + pV definiert. Der Druck-Volumen-Term wird addiert.",
-          "C": "Wird eine Reaktionsgleichung umgekehrt, wechselt das Vorzeichen ihrer Reaktionsenthalpie. Anfangs- und Endzustand werden vertauscht.",
-          "D": "Der Faktor tausend ist mitzubeachten."
-        }
+          "A": "Im stationären Zustand muss der Verbrauch durch Neubildung gedeckt sein. Eine grössere Regenerationsrate kann mehr Umsatz tragen.",
+          "B": "Bei konstantem Volumen bleibt der Anteil VΔp in ΔH = ΔU + VΔp. Ein starrer Behälter hält den Druck nicht zwingend konstant.",
+          "C": "Vertauscht man Anfang und Ende, wechselt ΔH das Vorzeichen. Für die Umkehr müssen unter den gleichen Bedingungen 12 kJ zugeführt werden.",
+          "D": "Der Zahlenwert in kcal wird mit 4,184 multipliziert. 5 × 4,184 ergibt 20,92."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell, 2. Auflage · Metabolic Energy",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9903/"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, Anhang C · Einheiten und Umrechnung",
+            "url": "https://openstax.org/books/chemistry-2e/pages/c-units-and-conversion-factors"
+          }
+        ]
       }
     },
     {
@@ -1137,61 +1307,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Kalorie, Reaktionsbilanz, Konstanter Druck, Offenes System.",
+      "stem": "Eine geschlossene Probe reagiert bei konstantem Druck in zwei Schritten. Aus Sicht der Probe betragen die Wärmebeiträge −10 kJ und +4 kJ. Es tritt nur Volumenarbeit auf. Beurteile die Aussagen zum Versuch und zu seinen Varianten.",
       "options": [
         {
-          "text": "Bei konstantem Druck und ausschliesslicher Volumenarbeit entspricht die ausgetauschte Wärme der Enthalpieänderung.",
+          "text": "Die Wärmebilanz der Probe liefert hier die Enthalpieänderung des gesamten Vorgangs.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Kilokalorie entspricht 4.184 Kilojoule.",
+          "text": "Der Betrag des ersten Wärmebeitrags entspricht rund 2,39 kcal.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein offenes System kann Stoff und Energie mit der Umgebung austauschen.",
+          "text": "Entweicht in einer Variante Reaktionsgas über ein Ventil, ist der Gefässinhalt ein offenes System.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Zwei addierbare Teilreaktionen mit ΔH=−10 und +4 kJ ergeben insgesamt −14 kJ.",
+          "text": "Die Probe gibt über beide Schritte insgesamt 14 kJ Wärme ab.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Randbedingungen erlauben die Gleichsetzung. B: Der Faktor tausend ist mitzubeachten. C: Lebende Organismen sind typische offene Systeme. D: Die vorzeichenbehaftete Summe ist −10+4=−6 kJ. Quelle: Originalunterlagen, PDF-S. 3, 9, 12–14.",
+      "explanation": "Der Wärmefluss trägt aus Sicht der aufnehmenden Seite ein positives Vorzeichen. Unter den gegebenen Bedingungen können die beiden Wärmemengen mit Vorzeichen als Beiträge zu ΔH addiert werden. Der Druck ist konstant und die Volumenarbeit ist die einzige Arbeitsform. Damit gilt Qₚ = ΔH für die geschlossene Probe. 10 kJ geteilt durch 4,184 kJ pro kcal ergeben rund 2,39 kcal. Das Gas trägt Materie durch die gewählte Grenze. Seine Energie muss in einer erweiterten Bilanz berücksichtigt werden. Der zweite Schritt nimmt Wärme auf. Die Bilanz −10 kJ + 4 kJ = −6 kJ entspricht einer Nettoabgabe von 6 kJ.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Kalorie"
+        "Kalorimetrische Bilanz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kalorie"
+        "Kalorimetrische Bilanz"
       ],
-      "questionGoal": "Kalorie",
+      "questionGoal": "Die Grenzen des Messsystems und die Summe zweier Wärmebeiträge angeben",
       "structuredExplanation": {
-        "coreIdea": "Kalorie",
-        "correctReasoning": "Die Randbedingungen erlauben die Gleichsetzung. Der Faktor tausend ist mitzubeachten. Lebende Organismen sind typische offene Systeme.",
+        "coreIdea": "Der Wärmefluss trägt aus Sicht der aufnehmenden Seite ein positives Vorzeichen.",
+        "correctReasoning": "Unter den gegebenen Bedingungen können die beiden Wärmemengen mit Vorzeichen als Beiträge zu ΔH addiert werden.",
         "wrongAnswerExplanations": {
-          "A": "Die Randbedingungen erlauben die Gleichsetzung.",
-          "B": "Der Faktor tausend ist mitzubeachten.",
-          "C": "Lebende Organismen sind typische offene Systeme.",
-          "D": "Die vorzeichenbehaftete Summe ist −10+4=−6 kJ."
-        }
+          "A": "Der Druck ist konstant und die Volumenarbeit ist die einzige Arbeitsform. Damit gilt Qₚ = ΔH für die geschlossene Probe.",
+          "B": "10 kJ geteilt durch 4,184 kJ pro kcal ergeben rund 2,39 kcal.",
+          "C": "Das Gas trägt Materie durch die gewählte Grenze. Seine Energie muss in einer erweiterten Bilanz berücksichtigt werden.",
+          "D": "Der zweite Schritt nimmt Wärme auf. Die Bilanz −10 kJ + 4 kJ = −6 kJ entspricht einer Nettoabgabe von 6 kJ."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, Anhang C · Einheiten und Umrechnung",
+            "url": "https://openstax.org/books/chemistry-2e/pages/c-units-and-conversion-factors"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -1199,61 +1383,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Reaktionsbilanz, Temperatur und Wärme, Exotherme Reaktion, Geschlossenes System.",
+      "stem": "Eine geschlossene Probe erwärmt bei konstantem Druck ein Kalorimeter. Es tritt nur Volumenarbeit auf. Das Kalorimeter nimmt 600 J auf, Wärmeverluste an den Raum sind vernachlässigbar. Es gibt keinen Phasenwechsel. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Bei Wärmeabgabe eines Systems an die Umgebung gilt unter der üblichen Systemkonvention ΔH>0.",
+          "text": "Die Enthalpieänderung der Probe beträgt +600 J.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Zwei addierbare Teilreaktionen mit ΔH=−10 und +4 kJ ergeben insgesamt −14 kJ.",
+          "text": "Teilenthalpien der Probe von −800 J und −200 J würden die Messung erklären.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Gleiche Wärmezufuhr kann bei verschiedener Wärmekapazität unterschiedliche Temperaturänderungen bewirken.",
+          "text": "Bei einer Wärmekapazität von 300 J/K steigt die Temperatur des Kalorimeters um 2 K.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein geschlossenes System ist zwangsläufig auch gegen jeden Energieaustausch isoliert.",
+          "text": "Der Temperaturanstieg im Kalorimeter erfordert einen Stoffübertritt aus der Probe.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Für eine exotherme Reaktion ist die entsprechende Enthalpieänderung negativ. B: Die vorzeichenbehaftete Summe ist −10+4=−6 kJ. C: q hängt von Masse und Wärmekapazität ab. D: Ein geschlossenes System kann Energie, aber keine Materie mit der Umgebung austauschen. Geschlossen und isoliert sind verschiedene Begriffe. Quelle: Originalunterlagen, PDF-S. 3–4, 6, 9–10, 12–13.",
+      "explanation": "Die Wärmebilanz der Probe hat das umgekehrte Vorzeichen der Wärmebilanz des Kalorimeters. Bei gleicher aufgenommener Wärme entscheidet die gesamte Wärmekapazität des Kalorimeters über den Temperaturanstieg. Die Probe liefert die vom Kalorimeter aufgenommene Wärme. Unter diesen Bedingungen folgt ΔH der Probe = −600 J. Beide Beiträge würden Wärme freisetzen. Ihre Summe wäre −1’000 J und damit betragsmässig grösser als gemessen. Aus Q = CΔT folgen ΔT = 600 J / (300 J/K) = 2 K. Wärme kann die Wand einer geschlossenen Probe durchqueren, während die Materie in der Probe verbleibt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Reaktionsbilanz"
+        "Wärme und Temperaturänderung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reaktionsbilanz"
+        "Wärme und Temperaturänderung"
       ],
-      "questionGoal": "Reaktionsbilanz",
+      "questionGoal": "Wärmefluss und Temperaturantwort eines Kalorimeters unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Reaktionsbilanz",
-        "correctReasoning": "q hängt von Masse und Wärmekapazität ab.",
+        "coreIdea": "Die Wärmebilanz der Probe hat das umgekehrte Vorzeichen der Wärmebilanz des Kalorimeters.",
+        "correctReasoning": "Bei gleicher aufgenommener Wärme entscheidet die gesamte Wärmekapazität des Kalorimeters über den Temperaturanstieg.",
         "wrongAnswerExplanations": {
-          "A": "Für eine exotherme Reaktion ist die entsprechende Enthalpieänderung negativ.",
-          "B": "Die vorzeichenbehaftete Summe ist −10+4=−6 kJ.",
-          "C": "q hängt von Masse und Wärmekapazität ab.",
-          "D": "Ein geschlossenes System kann Energie, aber keine Materie mit der Umgebung austauschen. Geschlossen und isoliert sind verschiedene Begriffe."
-        }
+          "A": "Die Probe liefert die vom Kalorimeter aufgenommene Wärme. Unter diesen Bedingungen folgt ΔH der Probe = −600 J.",
+          "B": "Beide Beiträge würden Wärme freisetzen. Ihre Summe wäre −1’000 J und damit betragsmässig grösser als gemessen.",
+          "C": "Aus Q = CΔT folgen ΔT = 600 J / (300 J/K) = 2 K.",
+          "D": "Wärme kann die Wand einer geschlossenen Probe durchqueren, während die Materie in der Probe verbleibt."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.1 · Wärme und Energie",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics"
+          },
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc13_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1261,54 +1459,68 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC13",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Temperatur und Wärme, Offenes System, Endotherme Reaktion, Isoliertes System.",
+      "stem": "Ein ideal isoliertes Gefäss enthält warmes Wasser und eine dünnwandige, dichte Kapsel mit schmelzendem Eis. Die Kapsel erlaubt Wärmeübertragung. Das äussere Wasser verdunstet nicht. Die spezifische Wärmekapazität des Wassers ist konstant. Volumenarbeit ist vernachlässigbar. Welche Aussagen treffen zu?",
       "options": [
         {
-          "text": "Ein offenes System darf definitionsgemäss keine Stoffe austauschen.",
+          "text": "Das Abkühlen des Wassers macht das Wasser ausserhalb der Kapsel zu einem offenen System.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Gleiche Wärmezufuhr kann bei verschiedener Wärmekapazität unterschiedliche Temperaturänderungen bewirken.",
+          "text": "Bei gleichem Wärmeverlust fällt die Temperatur einer doppelt so grossen Wassermasse nur halb so stark.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein ideal isoliertes System tauscht weder Materie noch Energie mit der Umgebung aus.",
+          "text": "Im ruhenden Gefäss bleibt die gesamte innere Energie bei vernachlässigbaren Änderungen der Lage- und Bewegungsenergie konstant.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Endotherm bedeutet zwingend, dass jede Reaktion augenblicklich spontan läuft.",
+          "text": "Bei konstantem Druck steigt die Temperatur des reinen Eis-Wasser-Gemischs während des Gleichgewichtsschmelzens mit jeder Wärmezufuhr.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Ein offenes System kann Stoff und Energie mit der Umgebung austauschen. Lebende Organismen sind typische offene Systeme. B: q hängt von Masse und Wärmekapazität ab. C: Die Systemgrenze verhindert beide Austauscharten. D: Eine endotherme Reaktion nimmt unter passenden Randbedingungen Wärme aus der Umgebung auf. Enthalpie und Spontaneität sind verschieden. Quelle: Originalunterlagen, PDF-S. 3–4, 6, 9–10.",
+      "explanation": "Isolation gegenüber der Umgebung lässt Wärmeübertragung im Inneren zu. Das warme Wasser gibt Energie an die Kapsel ab. Der Energieinhalt des gesamten Gefässes samt Inhalt bleibt dabei konstant. Für ein offenes System müsste Materie die gewählte Grenze überschreiten. Wärmeübertragung allein genügt dazu nicht. Es gilt ΔT = Q / (m · c). Verdoppelt man m, halbiert sich der Betrag. Der Energieverlust des warmen Wassers kommt dem Rest des Systems zugute. Über die äussere Grenze fliesst keine Energie. Solange beide Phasen im Gleichgewicht vorliegen, erhöht die zugeführte Wärme den Flüssiganteil. Die Schmelztemperatur bleibt konstant.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC13",
-        "Temperatur und Wärme"
+        "Isoliertes Gesamtsystem"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Temperatur und Wärme"
+        "Isoliertes Gesamtsystem"
       ],
-      "questionGoal": "Temperatur und Wärme",
+      "questionGoal": "Energieerhaltung für zwei Teilsysteme beim Schmelzen von Eis anwenden",
       "structuredExplanation": {
-        "coreIdea": "Temperatur und Wärme",
-        "correctReasoning": "q hängt von Masse und Wärmekapazität ab. Die Systemgrenze verhindert beide Austauscharten.",
+        "coreIdea": "Isolation gegenüber der Umgebung lässt Wärmeübertragung im Inneren zu.",
+        "correctReasoning": "Das warme Wasser gibt Energie an die Kapsel ab. Der Energieinhalt des gesamten Gefässes samt Inhalt bleibt dabei konstant.",
         "wrongAnswerExplanations": {
-          "A": "Ein offenes System kann Stoff und Energie mit der Umgebung austauschen. Lebende Organismen sind typische offene Systeme.",
-          "B": "q hängt von Masse und Wärmekapazität ab.",
-          "C": "Die Systemgrenze verhindert beide Austauscharten.",
-          "D": "Eine endotherme Reaktion nimmt unter passenden Randbedingungen Wärme aus der Umgebung auf. Enthalpie und Spontaneität sind verschieden."
-        }
+          "A": "Für ein offenes System müsste Materie die gewählte Grenze überschreiten. Wärmeübertragung allein genügt dazu nicht.",
+          "B": "Es gilt ΔT = Q / (m · c). Verdoppelt man m, halbiert sich der Betrag.",
+          "C": "Der Energieverlust des warmen Wassers kommt dem Rest des Systems zugute. Über die äussere Grenze fliesst keine Energie.",
+          "D": "Solange beide Phasen im Gleichgewicht vorliegen, erhöht die zugeführte Wärme den Flüssiganteil. Die Schmelztemperatur bleibt konstant."
+        },
+        "references": [
+          {
+            "title": "OpenStax · University Physics 2, 3.1 · Thermodynamische Systeme",
+            "url": "https://openstax.org/books/university-physics-volume-2/pages/3-1-thermodynamic-systems"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.1 · Wärme und Energie",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-1-energy-basics"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 5.3 · Enthalpie und Satz von Hess",
+            "url": "https://openstax.org/books/chemistry-2e/pages/5-3-enthalpy"
+          }
+        ]
       }
     }
   ]

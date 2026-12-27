@@ -32,7 +32,7 @@ export function ChristmasDeal({ mobile, ready }: { mobile:boolean; ready:boolean
       || p.close_circle!==false || p.atlas_plus_free!==false || (p.study_year!==1 && p.study_year!==2)
       || study.settings.studyYear!=="year"+p.study_year || getStoredSession()?.user.id!==p.id
       || study.onboardingOpen || study.profileEditorOpen || study.semesterPromptOpen
-      || study.releaseUser || study.semesterAnnouncement) return null;
+      || study.releaseUser || study.firstYearRevisionUser || study.semesterAnnouncement) return null;
   return <Campaign key={p.id} account={p.id} mobile={mobile}/>;
 }
 

@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB27_Bakterien. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Typische Merkmale von absoluten Regeln getrennt: Archaeen, lineare/mehrere Chromosomen und fehlende Zellwand berücksichtigt. Biofilm-Toleranz nicht mit erblicher Resistenz gleichgesetzt. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB27 · Bakterien. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -13,7 +13,7 @@
     },
     {
       "id": "lo2",
-      "text": "Membran, Peptidoglycan und grampositive/gramnegative Zellhülle unterscheiden."
+      "text": "Plasmamembran, Peptidoglykan und die typische Zellhülle grampositiver und gramnegativer Bakterien unterscheiden."
     },
     {
       "id": "lo3",
@@ -36,191 +36,221 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Was bezeichnet das Nukleoid einer typischen Bakterienzelle?",
+      "stem": "Ein Bakterium besitzt ein grosses Chromosom und ein kleineres extrachromosomales DNA-Molekül. Welche Beschreibung passt zur Region, in der das grosse Chromosom liegt?",
       "options": [
         {
-          "text": "Ein von Kernhülle umschlossener Chromosomensatz.",
+          "text": "Der von einer doppelten Kernmembran begrenzte Zellkern",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein einzelnes obligatorisches Resistenzplasmid.",
+          "text": "Das zusätzlich zum Chromosom vorhandene Plasmid",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Der ribosomenfreie Raum ausserhalb der Cytoplasmamembran.",
+          "text": "Der Raum zwischen der inneren und der äusseren Membran",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Den nicht kernmembranumhüllten Bereich mit dem Bakterienchromosom.",
+          "text": "Der als Nukleoid bezeichnete Bereich im Zytoplasma",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Der gesamte peptidoglycanhaltige Zellwandsack.",
+          "text": "Das aus ribosomaler RNA und Proteinen aufgebaute Ribosom",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Bakterien besitzen keine solche Kernhülle. B: Nukleoid und fakultative Plasmide sind verschieden. C: Das Nukleoid liegt im Zellinneren. D: Bakterien besitzen keinen eukaryotischen Zellkern. E: Dieser ist nicht die chromosomale Region. Quelle: Originalunterlagen, PDF-S. 4,6–8.",
+      "explanation": "Das Nukleoid umfasst die chromosomale DNA einer prokaryotischen Zelle und die mit ihr verbundenen Moleküle. Eine Kernhülle fehlt. Das Bakterienchromosom liegt in einem strukturierten Bereich des Zytoplasmas. Dieser Bereich heisst Nukleoid und ist nicht durch eine Kernmembran abgetrennt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Nukleoid"
+        "Nukleoid und Plasmid"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Nukleoid"
+        "Nukleoid und Plasmid"
       ],
-      "questionGoal": "Nukleoid",
+      "questionGoal": "Die chromosomale Region von einem zusätzlichen DNA-Molekül unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Nukleoid",
-        "correctReasoning": "Bakterien besitzen keinen eukaryotischen Zellkern.",
+        "coreIdea": "Das Nukleoid umfasst die chromosomale DNA einer prokaryotischen Zelle und die mit ihr verbundenen Moleküle. Eine Kernhülle fehlt.",
+        "correctReasoning": "Das Bakterienchromosom liegt in einem strukturierten Bereich des Zytoplasmas. Dieser Bereich heisst Nukleoid und ist nicht durch eine Kernmembran abgetrennt.",
         "wrongAnswerExplanations": {
-          "A": "Bakterien besitzen keine solche Kernhülle.",
-          "B": "Nukleoid und fakultative Plasmide sind verschieden.",
-          "C": "Das Nukleoid liegt im Zellinneren.",
-          "E": "Dieser ist nicht die chromosomale Region."
-        }
+          "A": "Eine Kernhülle um die chromosomale DNA wäre für eine eukaryotische Zelle typisch. Das Bakterium besitzt keine solche Begrenzung.",
+          "B": "Das kleinere extrachromosomale DNA-Molekül kann ein Plasmid sein. Gefragt ist nach der Region des grossen Chromosoms.",
+          "C": "Dieser Zwischenraum gehört bei einer typischen gramnegativen Zelle zum Periplasma. Das Chromosom liegt innerhalb der Zytoplasmamembran.",
+          "E": "Ribosomen übersetzen mRNA in Protein. Die chromosomale DNA gehört nicht zu ihren strukturellen Bestandteilen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q02",
       "type": "A",
-      "difficulty": 2,
-      "difficultyLevel": "easy",
+      "difficulty": 3,
+      "difficultyLevel": "medium",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Untereinheiten bilden das bakterielle 70S-Ribosom?",
+      "stem": "In einer Bakterienzelle werden die beiden vollständigen Untereinheiten des 70S-Ribosoms beschrieben. X trägt wesentlich zur Erkennung der mRNA-Codons bei, Y enthält das Peptidyltransferasezentrum. Welche Zuordnung passt?",
       "options": [
         {
-          "text": "30S und 40S.",
+          "text": "X entspricht 50S und Y entspricht 30S.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "20S und 50S.",
+          "text": "X entspricht 30S und Y entspricht 40S.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "40S und 60S.",
+          "text": "X entspricht 40S und Y entspricht 60S.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "70S und 80S.",
+          "text": "X entspricht 16S und Y entspricht 23S.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "30S und 50S.",
+          "text": "X entspricht 30S und Y entspricht 50S.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Die grosse bakterielle Untereinheit ist 50S. B: Diese Kombination beschreibt kein bakterielles Standardribosom. C: Dies sind die eukaryotischen cytosolischen Untereinheiten. D: Dies sind Gesamtbezeichnungen verschiedener Ribosomentypen. E: Sedimentationskoeffizienten addieren sich nicht arithmetisch. Quelle: Originalunterlagen, PDF-S. 4,8.",
+      "explanation": "Die kleine ribosomale Untereinheit ist wesentlich für die Decodierung. Die grosse Untereinheit enthält das Zentrum für die Bildung der Peptidbindung. Die kleinere 30S-Untereinheit trägt zur Codonerkennung bei. Das Zentrum für die Peptidbindung liegt in der grossen 50S-Untereinheit. Die S-Werte sind keine additiven Massen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Ribosomen"
+        "Bakterielle Ribosomenuntereinheiten"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ribosomen"
+        "Bakterielle Ribosomenuntereinheiten"
       ],
-      "questionGoal": "Ribosomen",
+      "questionGoal": "Die mRNA-Bindung und die Peptidyltransferase den beiden bakteriellen Untereinheiten zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Ribosomen",
-        "correctReasoning": "Sedimentationskoeffizienten addieren sich nicht arithmetisch.",
+        "coreIdea": "Die kleine ribosomale Untereinheit ist wesentlich für die Decodierung. Die grosse Untereinheit enthält das Zentrum für die Bildung der Peptidbindung.",
+        "correctReasoning": "Die kleinere 30S-Untereinheit trägt zur Codonerkennung bei. Das Zentrum für die Peptidbindung liegt in der grossen 50S-Untereinheit. Die S-Werte sind keine additiven Massen.",
         "wrongAnswerExplanations": {
-          "A": "Die grosse bakterielle Untereinheit ist 50S.",
-          "B": "Diese Kombination beschreibt kein bakterielles Standardribosom.",
-          "C": "Dies sind die eukaryotischen cytosolischen Untereinheiten.",
-          "D": "Dies sind Gesamtbezeichnungen verschiedener Ribosomentypen."
-        }
+          "A": "Beide Grössen gehören zum Bakterienribosom, die Funktionen sind vertauscht. 30S trägt das Decodierungszentrum.",
+          "B": "Die 30S-Untereinheit passt zur Decodierung. 40S bezeichnet aber die kleine Untereinheit eines eukaryotischen Zytosolribosoms.",
+          "C": "Diese funktionelle Zuordnung passt zum eukaryotischen 80S-Ribosom im Zytosol. Gefragt ist eine Bakterienzelle.",
+          "D": "16S und 23S sind Bezeichnungen zweier rRNAs innerhalb der Untereinheiten. Sie bezeichnen nicht die ganzen Ribonukleoproteinkomplexe."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q03",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Wo ist bei einem atmenden Bakterium ohne Mitochondrien die respiratorische Energiekonservierung lokalisiert?",
+      "stem": "Die Zellhülle eines atmenden Bakteriums umfasst zwei Membranen. Mitochondrien fehlen. Wo sind Atmungskette und ATP-Synthase für die oxidative Phosphorylierung einander funktionell zugeordnet?",
       "options": [
         {
-          "text": "An der Cytoplasmamembran.",
+          "text": "An der das Zytoplasma begrenzenden inneren Membran",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ausschliesslich an einer äusseren Kapselschicht.",
+          "text": "Im Netz aus Peptidoglykan zwischen den beiden Membranen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "An der äusseren Membran jedes gramnegativen Bakteriums.",
+          "text": "An der äusseren Membran jenseits der Mureinschicht",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Nur an frei gelösten DNA-Molekülen.",
+          "text": "Im frei löslichen Anteil des Zytoplasmas",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "An einer membranumhüllten Kernmembran wie bei Eukaryoten.",
+          "text": "An der ausserhalb der Zellhülle gelegenen Polysaccharidkapsel",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dort können Atmungskette und ATP-Synthase arbeiten. B: Die Kapsel ist keine energiekonservierende Membran. C: Die zentrale respiratorische Kopplung liegt an der Cytoplasmamembran. D: Die elektrochemische Kopplung benötigt eine Membran. E: Diese fehlt Bakterien. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Die bakterielle Plasmamembran kann einen elektrochemischen Gradienten tragen und damit die Atmungskette an die ATP-Synthese koppeln. Die Atmungskette trägt zum elektrochemischen Gradienten über der inneren Membran bei. Die dortige ATP-Synthase kann den Rückstrom von Ionen mit der ATP-Bildung koppeln.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Energiegewinnung"
+        "Membrangebundene Energiegewinnung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Energiegewinnung"
+        "Membrangebundene Energiegewinnung"
       ],
-      "questionGoal": "Energiegewinnung",
+      "questionGoal": "Bei zwei Membranen in der bakteriellen Zellhülle den Ort der oxidativen Phosphorylierung identifizieren",
       "structuredExplanation": {
-        "coreIdea": "Energiegewinnung",
-        "correctReasoning": "Dort können Atmungskette und ATP-Synthase arbeiten.",
+        "coreIdea": "Die bakterielle Plasmamembran kann einen elektrochemischen Gradienten tragen und damit die Atmungskette an die ATP-Synthese koppeln.",
+        "correctReasoning": "Die Atmungskette trägt zum elektrochemischen Gradienten über der inneren Membran bei. Die dortige ATP-Synthase kann den Rückstrom von Ionen mit der ATP-Bildung koppeln.",
         "wrongAnswerExplanations": {
-          "B": "Die Kapsel ist keine energiekonservierende Membran.",
-          "C": "Die zentrale respiratorische Kopplung liegt an der Cytoplasmamembran.",
-          "D": "Die elektrochemische Kopplung benötigt eine Membran.",
-          "E": "Diese fehlt Bakterien."
-        }
+          "B": "Das Netz trägt mechanische Lasten. Eine selektive, für den Gradienten geeignete Lipidbarriere bildet es nicht.",
+          "C": "Die äussere Membran gehört zum Schutz- und Austauschsystem der Hülle. Die klassische respiratorische Kopplung findet an der Plasmamembran statt.",
+          "D": "Im Zytosol kann etwa über Substratkettenphosphorylierung ATP entstehen. Für den hier gefragten Gradienten ist eine Membran entscheidend.",
+          "E": "Die Kapsel kann Kontakte nach aussen beeinflussen. Sie stellt keine energiekonservierende Membran mit Atmungskette dar."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 8.3 · Cellular Respiration",
+            "url": "https://openstax.org/books/microbiology/pages/8-3-cellular-respiration"
+          },
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          }
+        ]
       }
     },
     {
@@ -234,191 +264,221 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Warum schützt Peptidoglycan vor osmotischer Lyse?",
+      "stem": "Das Zytoplasma eines Bakteriums enthält viele osmotisch wirksame Stoffe. Wasser kann die Plasmamembran passieren. Wie trägt ein intaktes Peptidoglykannetz bei positivem Innendruck zur Formstabilität bei?",
       "options": [
         {
-          "text": "Es entfernt aktiv sämtliche intrazellulären Osmolyte.",
+          "text": "Es pumpt überschüssige gelöste Stoffe unter ATP-Verbrauch aus dem Zytoplasma.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sein vernetztes Gerüst begrenzt die Ausdehnung bei hohem Innendruck.",
+          "text": "Es begrenzt als zugfestes Netzwerk die Ausdehnung der Zelle.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Es ersetzt die selektive Cytoplasmamembran vollständig.",
+          "text": "Es bildet die selektive Barriere, an der sich Ionenkanäle öffnen und schliessen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Es gleicht Innen- und Aussenosmolarität grundsätzlich augenblicklich an.",
+          "text": "Es macht die Zellhülle so wasserundurchlässig, dass kein Druck entstehen kann.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Es hydrolysiert alle einströmenden Wassermoleküle.",
+          "text": "Es gleicht die Konzentrationen gelöster Stoffe innen und aussen durch freie Diffusion an.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Wand ist keine entsprechende Pumpe. B: Der Mureinsacculus trägt zur mechanischen Stabilität bei. C: Die Membran bleibt für Abgrenzung und Transport nötig. D: Mechanischer Halt erfordert keine solche Angleichung. E: Stabilisierung beruht auf dem vernetzten Gerüst. Quelle: Originalunterlagen, PDF-S. 11–13,30.",
+      "explanation": "Ein vernetztes Mureingerüst kann dem nach aussen gerichteten Druck mechanischen Widerstand entgegensetzen. Bei Wasseraufnahme steigt die Spannung im vernetzten Gerüst. Der mechanische Gegendruck begrenzt die Ausdehnung und entlastet die Membran.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Mureinfunktion"
+        "Turgor und Murein"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mureinfunktion"
+        "Turgor und Murein"
       ],
-      "questionGoal": "Mureinfunktion",
+      "questionGoal": "Die mechanische Wirkung der Zellwand vom selektiven Stofftransport trennen",
       "structuredExplanation": {
-        "coreIdea": "Mureinfunktion",
-        "correctReasoning": "Der Mureinsacculus trägt zur mechanischen Stabilität bei.",
+        "coreIdea": "Ein vernetztes Mureingerüst kann dem nach aussen gerichteten Druck mechanischen Widerstand entgegensetzen.",
+        "correctReasoning": "Bei Wasseraufnahme steigt die Spannung im vernetzten Gerüst. Der mechanische Gegendruck begrenzt die Ausdehnung und entlastet die Membran.",
         "wrongAnswerExplanations": {
-          "A": "Die Wand ist keine entsprechende Pumpe.",
-          "C": "Die Membran bleibt für Abgrenzung und Transport nötig.",
-          "D": "Mechanischer Halt erfordert keine solche Angleichung.",
-          "E": "Stabilisierung beruht auf dem vernetzten Gerüst."
-        }
+          "A": "Ein aktiver Transport wäre eine Funktion von Membranproteinen. Peptidoglykan ist ein strukturelles Netzwerk.",
+          "C": "Diese regulierte Durchlässigkeit ist eine Leistung der Plasmamembran. Das Murein verleiht der Zelle zusätzlich mechanischen Halt.",
+          "D": "Ein stabilisierender Effekt ist gerade bei vorhandenem Innendruck nötig. Das Mureinnetz ist für Wasser durchlässig.",
+          "E": "Die Plasmamembran kann Konzentrationsunterschiede aufrechterhalten. Die Zellwand kann stabilisieren, obwohl die Konzentrationen verschieden bleiben."
+        },
+        "references": [
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          },
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q05",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Eine Zelle bleibt nach der Gramfärbung violett. Welche Zellhülleneigenschaft passt typischerweise?",
+      "stem": "Ein Befund beschreibt violette Kokken mit typischer positiver Gramreaktion. Welche Struktur der Zellhülle passt am besten zu dieser Einordnung?",
       "options": [
         {
-          "text": "Eine dicke Peptidoglycanschicht einer grampositiven Zelle.",
+          "text": "Eine dicke Peptidoglykanschicht ohne zusätzliche äussere Membran",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine dünne Mureinschicht mit typischer äusserer Membran.",
+          "text": "Eine dünne Peptidoglykanschicht zwischen zwei Membranen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine fehlende Mureinschicht wie bei Mycoplasmen.",
+          "text": "Eine sterolhaltige Plasmamembran ohne Mureinwand",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine ausschliessliche Zunahme der Kapseldicke ohne entsprechende Wand.",
+          "text": "Eine Polysaccharidkapsel als Ersatz für die Peptidoglykanschicht",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das ausschliessliche Vorhandensein vieler Flagellen.",
+          "text": "Eine äussere Lipidmembran ohne innere Zytoplasmamembran",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie hält den Farbstoffkomplex bei der Differenzialentfärbung zurück. B: Dies passt eher zur gramnegativen Architektur. C: Dies erklärt keine typische grampositive Reaktion. D: Kapsel und Gramwand sind verschieden. E: Flagellenzahl bestimmt nicht die Gramreaktion. Quelle: Originalunterlagen, PDF-S. 11–12.",
+      "explanation": "Bei klassischen grampositiven Bakterien liegt ausserhalb der Plasmamembran eine dicke Schicht aus Peptidoglykan. Der violette Befund passt zu einem dicken Mureingerüst, das den Farbstoffkomplex zurückhält. Die Kugelform beschreibt zusätzlich die Morphologie der Kokken.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Gramreaktion"
+        "Gramreaktion und Zellwand"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Gramreaktion"
+        "Gramreaktion und Zellwand"
       ],
-      "questionGoal": "Gramreaktion",
+      "questionGoal": "Einen vorliegenden Farbbefund einer typischen Hüllarchitektur zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Gramreaktion",
-        "correctReasoning": "Sie hält den Farbstoffkomplex bei der Differenzialentfärbung zurück.",
+        "coreIdea": "Bei klassischen grampositiven Bakterien liegt ausserhalb der Plasmamembran eine dicke Schicht aus Peptidoglykan.",
+        "correctReasoning": "Der violette Befund passt zu einem dicken Mureingerüst, das den Farbstoffkomplex zurückhält. Die Kugelform beschreibt zusätzlich die Morphologie der Kokken.",
         "wrongAnswerExplanations": {
-          "B": "Dies passt eher zur gramnegativen Architektur.",
-          "C": "Dies erklärt keine typische grampositive Reaktion.",
-          "D": "Kapsel und Gramwand sind verschieden.",
-          "E": "Flagellenzahl bestimmt nicht die Gramreaktion."
-        }
+          "B": "Diese Gliederung ist für den klassischen gramnegativen Hülltyp charakteristisch.",
+          "C": "Dieser Aufbau passt zu Mykoplasmen. Die für eine typische grampositive Reaktion wesentliche Mureinschicht fehlt.",
+          "D": "Eine Kapsel kann zusätzlich zur Zellwand vorkommen. Sie ist nicht die Grundlage der charakteristischen Gramreaktion.",
+          "E": "Die Zytoplasmamembran begrenzt den Reaktionsraum beider klassischen Hülltypen. Sie wird durch eine äussere Membran nicht ersetzt."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Struktur wird durch Lysozym unmittelbar angegriffen?",
+      "stem": "Im Murein bilden N-Acetylglucosamin und N-Acetylmuraminsäure im Wechsel lange Ketten. Peptide verbinden benachbarte Ketten. Welche Bindung betrifft die unmittelbare Wirkung des körpereigenen Lysozyms?",
       "options": [
         {
-          "text": "Die glycosidische Verbindung zwischen Zuckerbausteinen des Peptidoglycans.",
+          "text": "Die β-1,4-glykosidische Bindung zwischen benachbarten Zuckerbausteinen",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Peptidquerverbindungen als Transpeptidasehemmung.",
+          "text": "Die Peptidbindung der Quervernetzung zwischen zwei Zuckerketten",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Phospholipide der Cytoplasmamembran als Detergenswirkung.",
+          "text": "Die Esterbindung zwischen einer Fettsäure und dem Glycerin eines Membranlipids",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Phosphodiesterbindungen der bakteriellen DNA.",
+          "text": "Die Bindung einer Aminosäure an die Ribose einer beladenen tRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ribosomale Peptidyltransferase als Translationshemmung.",
+          "text": "Die Phosphodiesterbindung zwischen zwei Nukleotiden des Chromosoms",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dadurch wird das stabilisierende Mureinnetz geschwächt. B: Dies ist eher das klassische β-Lactam-Ziel. C: Lysozym spaltet Mureinzuckerbindungen. D: Dies wäre Nukleasewirkung. E: Dies ist kein unmittelbares Lysozymziel. Quelle: Originalunterlagen, PDF-S. 13.",
+      "explanation": "Lysozym hydrolysiert eine glykosidische Bindung innerhalb des Zuckergerüsts von Peptidoglykan. Lysozym trennt die Bindung zwischen einem Muraminsäurerest und dem folgenden Glucosaminrest. Dadurch wird die durchgehende Zuckerkette unterbrochen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Lysozym"
+        "Lysozym und Murein"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Lysozym"
+        "Lysozym und Murein"
       ],
-      "questionGoal": "Lysozym",
+      "questionGoal": "Die Spaltung einer Zuckerkette von der Hemmung ihrer Peptidvernetzung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Lysozym",
-        "correctReasoning": "Dadurch wird das stabilisierende Mureinnetz geschwächt.",
+        "coreIdea": "Lysozym hydrolysiert eine glykosidische Bindung innerhalb des Zuckergerüsts von Peptidoglykan.",
+        "correctReasoning": "Lysozym trennt die Bindung zwischen einem Muraminsäurerest und dem folgenden Glucosaminrest. Dadurch wird die durchgehende Zuckerkette unterbrochen.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist eher das klassische β-Lactam-Ziel.",
-          "C": "Lysozym spaltet Mureinzuckerbindungen.",
-          "D": "Dies wäre Nukleasewirkung.",
-          "E": "Dies ist kein unmittelbares Lysozymziel."
-        }
+          "B": "Die Peptidbrücken sind eine andere Ebene des Netzes. Die Neubildung solcher Verbindungen wird unter anderem durch β-Laktame beeinträchtigt.",
+          "C": "Eine solche Spaltung würde Membranlipide betreffen. Die klassische Lysozymwirkung richtet sich gegen das Zuckergerüst der Zellwand.",
+          "D": "Diese Esterbindung gehört zur Translation. Sie ist kein Bestandteil des Peptidoglykannetzes.",
+          "E": "Das Chromosom besteht aus DNA. Für eine Spaltung seines Rückgrats wäre eine Nuklease zuständig."
+        },
+        "references": [
+          {
+            "title": "Bacterial cell wall hydrolases and tailoring enzymes · Lysozym und Bindungstyp",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7062177/"
+          },
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          }
+        ]
       }
     },
     {
@@ -432,59 +492,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Warum wirkt ein ausschliesslicher Hemmstoff der Peptidoglycansynthese nicht über diesen Mechanismus gegen Mycoplasmen?",
+      "stem": "Mykoplasmen sind von einer sterolhaltigen Plasmamembran umgeben und zeigen variable Zellformen. Warum greift ein spezifisch gegen die Bildung von Peptidoglykan gerichteter Mechanismus bei ihnen ins Leere?",
       "options": [
         {
-          "text": "Eine besonders dicke Peptidoglycanschicht verhindert jedes β-Lactamziel.",
+          "text": "Die besonders dicke Mureinschicht verdeckt ihren eigenen Aufbauort.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Mycoplasmen besitzen keine Peptidoglycanzellwand.",
+          "text": "Bei Mykoplasmen fehlt die für viele Bakterien typische Zellwand aus Peptidoglykan.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Alle ihre PBP besitzen zwingend dieselbe mecA-vermittelte Veränderung.",
+          "text": "Die Sterole der Zellmembran ersetzen die Zuckerbausteine des Mureins chemisch.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die äussere Membran bindet jeden Wirkstoff irreversibel.",
+          "text": "Bei einer veränderten Zellform verlagert sich die Mureinsynthese in einen Zellkern.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie vermehren sich grundsätzlich ohne Proteinsynthese.",
+          "text": "Die äussere Membran einer gramnegativen Doppelmembran umgibt das Murein besonders dicht.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Zellwand fehlt, statt besonders dick zu sein. B: Das entsprechende Angriffsziel fehlt. C: Das Fehlen der Wand ist die grundlegende Erklärung. D: Mycoplasmen besitzen keine typische gramnegative Aussenmembran. E: Auch Mycoplasmen benötigen Translation. Quelle: Originalunterlagen, PDF-S. 16.",
+      "explanation": "Ob ein Wirkmechanismus greifen kann, hängt zunächst davon ab, ob seine Zielstruktur bei der betrachteten Zellart vorkommt. Die sterolhaltige Plasmamembran begrenzt die Zelle ohne einen Mureinsack. Damit fehlt das hier vorausgesetzte Zellwandsystem.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Mycoplasmen"
+        "Zellwandlose Mykoplasmen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mycoplasmen"
+        "Zellwandlose Mykoplasmen"
       ],
-      "questionGoal": "Mycoplasmen",
+      "questionGoal": "Von einem fehlenden Zellbestandteil auf die fehlende Angriffsmöglichkeit eines Wirkmechanismus schliessen",
       "structuredExplanation": {
-        "coreIdea": "Mycoplasmen",
-        "correctReasoning": "Das entsprechende Angriffsziel fehlt.",
+        "coreIdea": "Ob ein Wirkmechanismus greifen kann, hängt zunächst davon ab, ob seine Zielstruktur bei der betrachteten Zellart vorkommt.",
+        "correctReasoning": "Die sterolhaltige Plasmamembran begrenzt die Zelle ohne einen Mureinsack. Damit fehlt das hier vorausgesetzte Zellwandsystem.",
         "wrongAnswerExplanations": {
-          "A": "Die Zellwand fehlt, statt besonders dick zu sein.",
-          "C": "Das Fehlen der Wand ist die grundlegende Erklärung.",
-          "D": "Mycoplasmen besitzen keine typische gramnegative Aussenmembran.",
-          "E": "Auch Mycoplasmen benötigen Translation."
-        }
+          "A": "Mykoplasmen besitzen gerade keine dicke Mureinschicht. Die variable Form ist mit dem Fehlen eines starren Wandgerüsts vereinbar.",
+          "C": "Sterole sind Membranbestandteile. Aus ihnen entsteht kein Peptidoglykannetz mit entsprechenden Zuckerketten.",
+          "D": "Mykoplasmen gehören zu den Bakterien. Die Formvariabilität bedeutet weder Kernbildung noch Verlagerung einer Zellwandsynthese.",
+          "E": "Die typische gramnegative Architektur umfasst eine dünne Mureinschicht und eine zusätzliche äussere Membran. Das ist nicht der beschriebene Aufbau von Mykoplasmen."
+        },
+        "references": [
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
@@ -498,59 +568,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Ein Bakterium haftet durch spezifische Oberflächenproteine an Epithelrezeptoren. Welche Struktur ist dafür besonders typisch?",
+      "stem": "An der Oberfläche eines Bakteriums befinden sich zahlreiche kurze, haarartige Proteinanhänge. An ihren Spitzen liegen Adhäsine, die an Epithelrezeptoren binden. Welche Struktur ist damit gemeint?",
       "options": [
         {
-          "text": "Rotierende Flagellen als primäre spezifische Adhäsine im Kursmodell.",
+          "text": "Ein rotierendes Flagellenfilament",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der intrazelluläre Nucleoidbereich.",
+          "text": "Ein flächiges Netz aus Peptidoglykan",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Mureinnetz als alleiniger spezifischer Haftpili-Ersatz.",
+          "text": "Eine zusammenhängende Schleimschicht",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Intrazelluläre Speichergranula.",
+          "text": "Ein Netzwerk aus extrazellulärer Biofilmmatrix",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Adhäsintragende Fimbrien beziehungsweise Haftpili.",
+          "text": "Eine Gruppe kurzer Fimbrien oder Haftpili",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Flagellen vermitteln vor allem Motilität. B: Er bindet nicht direkt an äussere Epithelrezeptoren. C: Spezifische Adhäsine sind hier charakteristisch. D: Diese dienen nicht der typischen Rezeptoradhäsion. E: Sie unterstützen Kolonisation durch spezifische Bindung. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Haftpili können durch Adhäsine einen spezifischen Kontakt zwischen einer Bakterienzelle und einer Oberfläche vermitteln. Die kurzen proteinreichen Fortsätze können an ihren Spitzen Adhäsine tragen. Das erklärt den beschriebenen Kontakt mit Rezeptoren des Epithels.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Haftpili"
+        "Adhäsion an Epithelien"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Haftpili"
+        "Adhäsion an Epithelien"
       ],
-      "questionGoal": "Haftpili",
+      "questionGoal": "Ein adhäsintragendes Zellanhängsel von Schleimschicht und Bewegungsapparat abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Haftpili",
-        "correctReasoning": "Sie unterstützen Kolonisation durch spezifische Bindung.",
+        "coreIdea": "Haftpili können durch Adhäsine einen spezifischen Kontakt zwischen einer Bakterienzelle und einer Oberfläche vermitteln.",
+        "correctReasoning": "Die kurzen proteinreichen Fortsätze können an ihren Spitzen Adhäsine tragen. Das erklärt den beschriebenen Kontakt mit Rezeptoren des Epithels.",
         "wrongAnswerExplanations": {
-          "A": "Flagellen vermitteln vor allem Motilität.",
-          "B": "Er bindet nicht direkt an äussere Epithelrezeptoren.",
-          "C": "Spezifische Adhäsine sind hier charakteristisch.",
-          "D": "Diese dienen nicht der typischen Rezeptoradhäsion."
-        }
+          "A": "Die typische bakterielle Flagelle besitzt einen Bewegungsapparat. Die Kombination aus vielen kurzen Anhängen und Adhäsinen an den Spitzen spricht für Haftpili.",
+          "B": "Das Mureinnetz stabilisiert die Zellform. Es entspricht nicht den einzelnen, nach aussen ragenden Proteinanhängen.",
+          "C": "Eine solche Schicht kann ebenfalls zur Anhaftung beitragen. Ihre flächige Beschaffenheit erklärt die beschriebenen haarartigen Strukturen jedoch nicht.",
+          "D": "Eine Biofilmmatrix kann viele Zellen umgeben. Das Modell hebt dagegen einzelne Fortsätze einer bestimmten Zelle hervor."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
@@ -564,125 +644,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Funktion haben Konjugationspili im beschriebenen System?",
+      "stem": "Ein Lehrbuch bezeichnet einen Fortsatz zwischen zwei Bakterienzellen als Konjugationspilus. Welche Aussage beschreibt seine Rolle am treffendsten?",
       "options": [
         {
-          "text": "Sie bilden primär den rotierenden Antrieb beim Schwimmen.",
+          "text": "Er verankert die Bakterienzelle mithilfe eines Adhäsins an einem Epithelrezeptor.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie vermitteln ausschliesslich Aufnahme freier DNA ohne Donorkontakt.",
+          "text": "Er bewegt die Zelle durch Rotation eines über einen Haken verbundenen Filaments.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie unterstützen den Kontakt für DNA-Transfer zwischen Bakterien.",
+          "text": "Er vermittelt den Zellkontakt im Rahmen eines genetischen Austauschs.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Sie verpacken DNA in Phagenkapside.",
+          "text": "Er bildet die Trennwand zwischen Tochterzellen bei der binären Teilung.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie ersetzen die Teilungsspindel bei eukaryotischer Mitose.",
+          "text": "Er bildet eine zusammenhängende Schutzschicht um die beiden Bakterienzellen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dafür dienen Flagellen. B: Dies beschreibt Transformation, nicht Konjugation. C: Dadurch können beispielsweise Plasmide weitergegeben werden. D: Das gehört zum phagenvermittelten Transfer. E: Konjugation ist ein bakterieller Kontaktmechanismus. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Pili können verschiedene Kontakte vermitteln. Der Konjugationspilus gehört zum Kontakt zwischen Bakterienzellen im Rahmen eines möglichen genetischen Austauschs. Der Kontakt zwischen zwei Bakterienzellen gehört zum Begriff der Konjugation. Seine Darstellung allein sagt noch nichts über das Ergebnis des Austauschs aus.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Konjugation"
+        "Kontakt zwischen Bakterienzellen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Konjugation"
+        "Kontakt zwischen Bakterienzellen"
       ],
-      "questionGoal": "Konjugation",
+      "questionGoal": "Die Bedeutung eines Konjugationspilus von der Adhäsion an eine Wirtszelle unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Konjugation",
-        "correctReasoning": "Dadurch können beispielsweise Plasmide weitergegeben werden.",
+        "coreIdea": "Pili können verschiedene Kontakte vermitteln. Der Konjugationspilus gehört zum Kontakt zwischen Bakterienzellen im Rahmen eines möglichen genetischen Austauschs.",
+        "correctReasoning": "Der Kontakt zwischen zwei Bakterienzellen gehört zum Begriff der Konjugation. Seine Darstellung allein sagt noch nichts über das Ergebnis des Austauschs aus.",
         "wrongAnswerExplanations": {
-          "A": "Dafür dienen Flagellen.",
-          "B": "Dies beschreibt Transformation, nicht Konjugation.",
-          "D": "Das gehört zum phagenvermittelten Transfer.",
-          "E": "Konjugation ist ein bakterieller Kontaktmechanismus."
-        }
+          "A": "Das wäre ein Haftkontakt an einer Wirtszelle. Im vorliegenden Fall sind beide Partner Bakterienzellen.",
+          "B": "Diese Funktion passt zum typischen bakteriellen Flagellenapparat. Der beschriebene Pilus ist eine Kontaktstruktur.",
+          "D": "Ein Teilungsseptum entsteht bei der Trennung einer Zelle. Ein Kontakt zwischen zwei bereits getrennten Zellen ist davon zu unterscheiden.",
+          "E": "Eine flächige Schicht um mehrere Zellen würde zu einer extrazellulären Matrix passen. Ein Pilus ist ein einzelner Fortsatz."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Funktion einer Bakterienkapsel ist besonders relevant für die Wirtsabwehr?",
+      "stem": "Ein Lehrfall beschreibt eine kompakte äussere Polysaccharidschicht an einzelnen Bakterienzellen. Im Gewebe werden diese Zellen von Phagozyten seltener aufgenommen als eng verwandte Zellen ohne die Schicht. Welcher Zusammenhang passt?",
       "options": [
         {
-          "text": "Sie hydrolysiert grundsätzlich jedes Antibiotikum.",
+          "text": "Die Schicht übernimmt die Quervernetzung des Mureins und verhindert damit osmotische Wasseraufnahme.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie kann die Phagozytose erschweren.",
+          "text": "Die kompakte Kapsel erschwert in diesem Modell den Kontakt der Phagozyten mit der Zelloberfläche.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sie führt selbst die bakterielle Translation aus.",
+          "text": "Die Schicht ist eine zusätzliche Zytoplasmamembran und ersetzt den Stofftransport der inneren Membran.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie ersetzt das stabilisierende Peptidoglycan vollständig.",
+          "text": "Die beschriebene Schicht bildet eine gemeinsame Biofilmmatrix zwischen vielen Bakterienzellen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie garantiert unabhängig vom Wirt immer eine Infektionskrankheit.",
+          "text": "Die geringere Aufnahme zeigt eine Schädigung des betroffenen Gewebes durch die Bakterien an.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Kapselschutz ist keine universelle β-Lactamasefunktion. B: Die periphere Hülle kann Erkennung und Aufnahme beeinträchtigen. C: Dies übernehmen Ribosomen. D: Kapsel und Murein erfüllen unterschiedliche Aufgaben. E: Ein Virulenzfaktor allein ist kein Krankheitsbeweis. Quelle: Originalunterlagen, PDF-S. 19.",
+      "explanation": "Eine Kapsel kann die Wechselwirkung zwischen der Oberfläche eines Bakteriums und den aufnehmenden Zellen der Wirtsabwehr beeinflussen. Die kompakte Schicht kann den Kontakt der Wirtszelle mit darunterliegenden Oberflächenstrukturen beeinflussen. Das passt zur verminderten Aufnahme. Weitere Faktoren können ebenfalls beitragen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Kapsel"
+        "Kapsel und Phagozytose"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kapsel"
+        "Kapsel und Phagozytose"
       ],
-      "questionGoal": "Kapsel",
+      "questionGoal": "Eine veränderte Aufnahme durch Fresszellen von Zellwandstabilität und Anhaftung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Kapsel",
-        "correctReasoning": "Die periphere Hülle kann Erkennung und Aufnahme beeinträchtigen.",
+        "coreIdea": "Eine Kapsel kann die Wechselwirkung zwischen der Oberfläche eines Bakteriums und den aufnehmenden Zellen der Wirtsabwehr beeinflussen.",
+        "correctReasoning": "Die kompakte Schicht kann den Kontakt der Wirtszelle mit darunterliegenden Oberflächenstrukturen beeinflussen. Das passt zur verminderten Aufnahme. Weitere Faktoren können ebenfalls beitragen.",
         "wrongAnswerExplanations": {
-          "A": "Kapselschutz ist keine universelle β-Lactamasefunktion.",
-          "C": "Dies übernehmen Ribosomen.",
-          "D": "Kapsel und Murein erfüllen unterschiedliche Aufgaben.",
-          "E": "Ein Virulenzfaktor allein ist kein Krankheitsbeweis."
-        }
+          "A": "Mechanische Wandstabilität und die Aufnahme durch Phagozyten sind verschiedene Vorgänge. Eine Kapsel übernimmt nicht die Vernetzung der Mureinketten.",
+          "C": "Eine Polysaccharidkapsel ist keine Lipiddoppelschicht mit den Transportfunktionen der Plasmamembran.",
+          "D": "Beschrieben ist eine eng an einer einzelnen Zelle anliegende Struktur. Für einen Biofilm bräuchte es Angaben zur Organisation einer Gemeinschaft.",
+          "E": "Die Aufnahme durch Phagozyten ist ein Vorgang der Wirtsabwehr. Aus ihrer Häufigkeit allein folgt kein Nachweis für einen Gewebeschaden."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
@@ -696,125 +796,141 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Beschreibung passt zur typischen bakteriellen Flagelle?",
+      "stem": "An einem Bakterium sind ein in der Zellhülle verankerter Basalkörper und ein langes schraubenförmiges Filament zu erkennen. Welche Funktion hat das dazwischenliegende Hakenstück bei der Fortbewegung?",
       "options": [
         {
-          "text": "Ein schlagendes 9+2-Mikrotubulensystem.",
+          "text": "Es verschiebt Mikrotubuli gegeneinander und erzeugt dadurch einen Zilienschlag.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine Adhäsin-Fimbrie ohne rotierenden Basalapparat.",
+          "text": "Es verbindet die äussere Spitze des Filaments mit einem Epithelrezeptor.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine ausschliesslich polysaccharidische Gleitschicht.",
+          "text": "Es bildet die starre Quervernetzung zwischen zwei benachbarten Mureinketten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein rotierendes Filament mit Haken und membranverankertem Basalapparat.",
+          "text": "Es überträgt die Drehbewegung vom Basalkörper auf das Filament.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Ein hohles DNA-Transferpilus ohne Motilitätsapparat.",
+          "text": "Es hält das Filament bei rotierendem Basalkörper unbeweglich in der Zellwand.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies passt zu eukaryotischen beweglichen Zilien. B: Dies ist ein anderer Anhangstyp. C: Das ist keine typische Flagellenarchitektur. D: Diese Struktur kann der Motilität dienen. E: Konjugationspilus und Flagelle unterscheiden sich. Quelle: Originalunterlagen, PDF-S. 20–24.",
+      "explanation": "Eine bakterielle Flagelle besteht aus mehreren mechanisch gekoppelten Teilen. Der Haken verbindet den rotierenden Basalapparat mit dem Filament. Die mechanische Verbindung ermöglicht es, dass die Rotation des Motors das schraubenförmige Filament antreibt und so Vortrieb erzeugt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Flagelle"
+        "Kraftübertragung an der Flagelle"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Flagelle"
+        "Kraftübertragung an der Flagelle"
       ],
-      "questionGoal": "Flagelle",
+      "questionGoal": "Die Rolle des Hakens im rotierenden Fortbewegungsapparat erschliessen",
       "structuredExplanation": {
-        "coreIdea": "Flagelle",
-        "correctReasoning": "Diese Struktur kann der Motilität dienen.",
+        "coreIdea": "Eine bakterielle Flagelle besteht aus mehreren mechanisch gekoppelten Teilen. Der Haken verbindet den rotierenden Basalapparat mit dem Filament.",
+        "correctReasoning": "Die mechanische Verbindung ermöglicht es, dass die Rotation des Motors das schraubenförmige Filament antreibt und so Vortrieb erzeugt.",
         "wrongAnswerExplanations": {
-          "A": "Dies passt zu eukaryotischen beweglichen Zilien.",
-          "B": "Dies ist ein anderer Anhangstyp.",
-          "C": "Das ist keine typische Flagellenarchitektur.",
-          "E": "Konjugationspilus und Flagelle unterscheiden sich."
-        }
+          "A": "Das Gegeneinandergleiten von Mikrotubuli gehört zu beweglichen eukaryotischen Zilien. Der beschriebene bakterielle Apparat arbeitet mit Rotation.",
+          "B": "Der Haken liegt an der Verbindung zum Basalkörper. Seine Position passt nicht zu einer Haftstruktur an der äusseren Spitze.",
+          "C": "Die Mureinvernetzung trägt zur Zellwandstabilität bei. Der Haken ist ein Bauteil des Bewegungsapparats.",
+          "E": "Ein feststehendes Filament könnte die Drehbewegung nicht in den beschriebenen Vortrieb umsetzen. Der Haken koppelt die Bewegung an das Filament."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Eine Kultur startet mit 200 Zellen und verdoppelt sich unter idealen Bedingungen alle 30 Minuten. Wie viele Zellen entstehen nach 2 Stunden?",
+      "stem": "Eine theoretische Zelllinie beginnt mit 200 Zellen. In jeder der nächsten vier Generationen teilt sich jede vorhandene Zelle einmal in zwei. Es gehen keine Zellen verloren. Wie gross sind danach der Gesamtbestand und sein Zuwachs gegenüber dem Anfang?",
       "options": [
         {
-          "text": "3200.",
+          "text": "3’200 Zellen insgesamt und 3’000 Zellen Zuwachs",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "204.",
+          "text": "204 Zellen insgesamt und 4 Zellen Zuwachs",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "12000.",
+          "text": "3’400 Zellen insgesamt und 3’200 Zellen Zuwachs",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "1600.",
+          "text": "1’600 Zellen insgesamt und 1’400 Zellen Zuwachs",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "800.",
+          "text": "1’000 Zellen insgesamt und 800 Zellen Zuwachs",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Vier Verdopplungen ergeben 200 × 2⁴. B: Pro Generation wird nicht nur eine Zelle addiert. C: Die Zeit in Minuten ist nicht direkt der Wachstumsfaktor. D: Dies entspricht nur drei Verdopplungen. E: Dies berücksichtigt nur zwei Verdopplungen. Quelle: Originalunterlagen, PDF-S. 25–28.",
+      "explanation": "Bei der binären Teilung verdoppelt sich in jeder vollständigen Generation die Zellzahl. Der Nettozuwachs ist der Endbestand abzüglich des Anfangsbestands. Vier Generationen ergeben den Faktor 2⁴ = 16. Der Endbestand ist 200 × 16 = 3’200. Nach Abzug der ursprünglichen 200 beträgt die Zunahme 3’000.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Exponentielles Wachstum"
+        "Teilung und Nettozuwachs"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Exponentielles Wachstum"
+        "Teilung und Nettozuwachs"
       ],
-      "questionGoal": "Exponentielles Wachstum",
+      "questionGoal": "In einem Modell binärer Teilung den Endbestand von der Zunahme der Zellzahl unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Exponentielles Wachstum",
-        "correctReasoning": "Vier Verdopplungen ergeben 200 × 2⁴.",
+        "coreIdea": "Bei der binären Teilung verdoppelt sich in jeder vollständigen Generation die Zellzahl. Der Nettozuwachs ist der Endbestand abzüglich des Anfangsbestands.",
+        "correctReasoning": "Vier Generationen ergeben den Faktor 2⁴ = 16. Der Endbestand ist 200 × 16 = 3’200. Nach Abzug der ursprünglichen 200 beträgt die Zunahme 3’000.",
         "wrongAnswerExplanations": {
-          "B": "Pro Generation wird nicht nur eine Zelle addiert.",
-          "C": "Die Zeit in Minuten ist nicht direkt der Wachstumsfaktor.",
-          "D": "Dies entspricht nur drei Verdopplungen.",
-          "E": "Dies berücksichtigt nur zwei Verdopplungen."
-        }
+          "B": "Das ergäbe sich, wenn in jeder Generation nur eine einzige Zelle der gesamten Population eine Teilung durchliefe. Hier teilt sich jede vorhandene Zelle.",
+          "C": "Die Rechnung 200 × 2⁴ bezeichnet bereits den Endbestand. Eine zusätzliche Addition des Anfangsbestands zählt diesen doppelt.",
+          "D": "Diese Werte folgen nach drei Verdopplungen. Die Ausgangszahl zählt noch nicht als erste abgeschlossene Generation.",
+          "E": "Hier würde jede Generation den konstanten Zuwachs 200 liefern. Tatsächlich teilt sich in jeder Generation auch die inzwischen gewachsene Zahl an Zellen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 10.5 · Prokaryotic Cell Division",
+            "url": "https://openstax.org/books/biology/pages/10-5-prokaryotic-cell-division"
+          }
+        ]
       }
     },
     {
@@ -828,54 +944,68 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Zellorganisation» treffen zu?",
+      "stem": "Eine prokaryotische Zelle enthält ein grosses DNA-Molekül und zusätzlich einen kleinen DNA-Ring. Der Zelltyp ist noch nicht genauer bestimmt. Beurteile die Schlussfolgerungen.",
       "options": [
         {
-          "text": "Jede Bakterienart besitzt zwingend genau ein ringförmiges Chromosom.",
+          "text": "Der Nachweis eines linearen Chromosoms würde eine Einordnung als Bakterium ausschliessen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jedes Plasmid muss bei jedem Bakterium ins Chromosom integriert vorliegen.",
+          "text": "Der kleine Ring gehört als Plasmid zu den fest in das grosse Chromosom eingebauten Abschnitten.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Alle Prokaryoten sind Bakterien.",
+          "text": "Die Angabe «prokaryotisch» reicht zur eindeutigen Zuordnung zur Domäne der Bakterien aus.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bakterien besitzen typischerweise keine membranumhüllten Zellkerne.",
+          "text": "Beim Nukleoid einer typischen Bakterienzelle fehlt die umgebende Kernhülle.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Es gibt Arten mit mehreren oder linearen Chromosomen. B: Plasmide können als extrachromosomale Replikons vorkommen. C: Auch Archaeen gehören zu den Prokaryoten. D: Ihre chromosomale DNA liegt im Nukleoid. Quelle: Originalunterlagen, PDF-S. 4–8.",
+      "explanation": "Das Fehlen einer Kernhülle kennzeichnet die prokaryotische Organisation. Die Zahl und Form der DNA-Moleküle können zwischen Organismen variieren. Ein zusätzliches DNA-Molekül kann ein eigenständiges Plasmid sein. Die Gestalt eines einzelnen Chromosoms ist kein allgemeines Kriterium für sämtliche Prokaryoten. Auch Archaeen besitzen keinen membranumhüllten Zellkern. Ein ringförmiges Chromosom ist bei Bakterien häufig. Es kommen aber auch lineare bakterielle Chromosomen vor. Ein Plasmid kann als getrenntes extrachromosomales DNA-Molekül vorliegen. Eine feste Eingliederung ist keine Voraussetzung. Auch Archaeen sind prokaryotisch organisiert. Der Zellbau allein trennt die beiden Domänen nicht. Die chromosomale Region ist räumlich organisiert, ohne von einer eigenen Kernhülle umschlossen zu sein.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Zellorganisation"
+        "Typischer Bauplan und Ausnahmen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zellorganisation"
+        "Typischer Bauplan und Ausnahmen"
       ],
-      "questionGoal": "Zellorganisation",
+      "questionGoal": "Aus der Beobachtung zweier DNA-Moleküle die Reichweite einer prokaryotischen Einordnung bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Zellorganisation",
-        "correctReasoning": "Ihre chromosomale DNA liegt im Nukleoid.",
+        "coreIdea": "Das Fehlen einer Kernhülle kennzeichnet die prokaryotische Organisation. Die Zahl und Form der DNA-Moleküle können zwischen Organismen variieren.",
+        "correctReasoning": "Ein zusätzliches DNA-Molekül kann ein eigenständiges Plasmid sein. Die Gestalt eines einzelnen Chromosoms ist kein allgemeines Kriterium für sämtliche Prokaryoten. Auch Archaeen besitzen keinen membranumhüllten Zellkern.",
         "wrongAnswerExplanations": {
-          "A": "Es gibt Arten mit mehreren oder linearen Chromosomen.",
-          "B": "Plasmide können als extrachromosomale Replikons vorkommen.",
-          "C": "Auch Archaeen gehören zu den Prokaryoten.",
-          "D": "Ihre chromosomale DNA liegt im Nukleoid."
-        }
+          "A": "Ein ringförmiges Chromosom ist bei Bakterien häufig. Es kommen aber auch lineare bakterielle Chromosomen vor.",
+          "B": "Ein Plasmid kann als getrenntes extrachromosomales DNA-Molekül vorliegen. Eine feste Eingliederung ist keine Voraussetzung.",
+          "C": "Auch Archaeen sind prokaryotisch organisiert. Der Zellbau allein trennt die beiden Domänen nicht.",
+          "D": "Die chromosomale Region ist räumlich organisiert, ohne von einer eigenen Kernhülle umschlossen zu sein."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Genetics · Gliederung bakterieller Genome",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK7908/"
+          },
+          {
+            "title": "NHGRI · Genetics Glossary · Plasmid",
+            "url": "https://www.genome.gov/genetics-glossary/Plasmid"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
@@ -889,420 +1019,512 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Zellhülle» treffen zu?",
+      "stem": "Die Abbildung zeigt zwei vereinfachte Zellhüllen. Die Zytoplasmaseite liegt jeweils unten. Beurteile die Zuordnung der Schichten zu den klassischen Gramtypen und ihren Funktionen.",
       "options": [
         {
-          "text": "Gramnegative Bakterien besitzen typischerweise eine äussere Membran.",
+          "text": "Die zusätzliche Membran bei Y spricht für den klassischen gramnegativen Hülltyp.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Grampositive Bakterien besitzen typischerweise eine dicke Peptidoglycanschicht.",
+          "text": "Die kräftige Schicht ausserhalb der Membran von X passt zu einer grampositiven Zellwand.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die äussere Membran gramnegativer Bakterien ist identisch mit deren Peptidoglycanschicht.",
+          "text": "Die äusserste Schicht von Y und die dicke Schicht von X bestehen beide aus Peptidoglykan.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Cytoplasmamembran vermittelt selektiven Stofftransport.",
+          "text": "Bei beiden Typen vermittelt die direkt an das Zytoplasma grenzende Schicht den selektiven Stofftransport.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie liegt ausserhalb der dünnen Peptidoglycanschicht. B: Dies unterscheidet die typische Architektur von gramnegativen Zellen. C: Membran und Murein sind verschiedene Strukturen. D: Sie grenzt das Reaktionsmilieu ab. Quelle: Originalunterlagen, PDF-S. 9–13.",
+      "explanation": "Die innere Plasmamembran grenzt das Zytoplasma ab. Bei der klassischen gramnegativen Hülle liegt zusätzlich eine äussere Membran jenseits der dünnen Mureinschicht. X zeigt eine dicke Schicht aus Peptidoglykan ausserhalb einer Membran. Bei Y liegt eine dünne Schicht zwischen zwei Membranen. Beide Typen verfügen über eine selektiv durchlässige Plasmamembran. Bei Y liegt eine Membran auf jeder Seite des Bereichs mit der dünnen Mureinschicht. Die weiter aussen liegende Membran ist das zusätzliche Merkmal. Der grampositive Prototyp besitzt eine vergleichsweise dicke Peptidoglykanschicht ausserhalb der Plasmamembran. Bei Y liegt ganz aussen eine Membran. Das Peptidoglykan ist als dünnes Netz zwischen den Membranen eingezeichnet. Die Plasmamembran enthält Transportproteine und grenzt den zellulären Reaktionsraum nach aussen ab.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Zellhülle"
+        "Zwei Hüllarchitekturen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zellhülle"
+        "Zwei Hüllarchitekturen"
       ],
-      "questionGoal": "Zellhülle",
+      "questionGoal": "Die Lage der Mureinschicht relativ zu einer oder zwei Membranen im Schema auswerten",
       "structuredExplanation": {
-        "coreIdea": "Zellhülle",
-        "correctReasoning": "Sie liegt ausserhalb der dünnen Peptidoglycanschicht. Dies unterscheidet die typische Architektur von gramnegativen Zellen. Sie grenzt das Reaktionsmilieu ab.",
+        "coreIdea": "Die innere Plasmamembran grenzt das Zytoplasma ab. Bei der klassischen gramnegativen Hülle liegt zusätzlich eine äussere Membran jenseits der dünnen Mureinschicht.",
+        "correctReasoning": "X zeigt eine dicke Schicht aus Peptidoglykan ausserhalb einer Membran. Bei Y liegt eine dünne Schicht zwischen zwei Membranen. Beide Typen verfügen über eine selektiv durchlässige Plasmamembran.",
         "wrongAnswerExplanations": {
-          "A": "Sie liegt ausserhalb der dünnen Peptidoglycanschicht.",
-          "B": "Dies unterscheidet die typische Architektur von gramnegativen Zellen.",
-          "C": "Membran und Murein sind verschiedene Strukturen.",
-          "D": "Sie grenzt das Reaktionsmilieu ab."
+          "A": "Bei Y liegt eine Membran auf jeder Seite des Bereichs mit der dünnen Mureinschicht. Die weiter aussen liegende Membran ist das zusätzliche Merkmal.",
+          "B": "Der grampositive Prototyp besitzt eine vergleichsweise dicke Peptidoglykanschicht ausserhalb der Plasmamembran.",
+          "C": "Bei Y liegt ganz aussen eine Membran. Das Peptidoglykan ist als dünnes Netz zwischen den Membranen eingezeichnet.",
+          "D": "Die Plasmamembran enthält Transportproteine und grenzt den zellulären Reaktionsraum nach aussen ab."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Schematische Schichten von innen nach aussen. X hat eine Membran und eine dicke Schicht Peptidoglykan. Y hat eine innere Membran, eine dünne Schicht Peptidoglykan und eine äussere Membran."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb27_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Zellwandziele» treffen zu?",
+      "stem": "Zwei grampositive Kokken besitzen ein vernetztes Mureingerüst. Ein Lehrfall vergleicht die Folgen einer geschwächten Wand mit den Angriffspunkten von Lysozym und β-Laktamen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Eine geschädigte Zellwand kann bei ungünstigem osmotischem Milieu zur Lyse beitragen.",
+          "text": "Eine stabile Zellwand schützt die Zelle bei hohem Innendruck vor einer Lyse.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Die Gramfärbung bestimmt allein eindeutig die Bakterienspezies.",
+          "text": "Die gemeinsame Kugelform und Gramreaktion reichen zur eindeutigen Artbestimmung der beiden Zellen aus.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Lysozym und β-Lactame greifen verschiedene Aspekte des Mureinsystems an.",
+          "text": "Lysozym kann eine vorhandene Zuckerkette spalten, während β-Laktame die Neubildung von Peptidquerverbindungen beeinträchtigen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "β-Lactame wirken primär durch Auflösung jeder Phospholipidmembran.",
+          "text": "Der Verlust der Wandfestigkeit unter einem β-Laktam beruht primär auf der Spaltung von Phospholipiden der Zytoplasmamembran.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Die mechanische Stabilität ist vermindert. B: Form und Färbung liefern Hinweise, keine vollständige Speziesidentifikation. C: Lysozym spaltet Zuckerbindungen; β-Lactame hemmen die Quervernetzung. D: Ihr klassisches Ziel sind penicillinbindende Proteine. Quelle: Originalunterlagen, PDF-S. 11–13.",
+      "explanation": "Die Stabilität des Mureins hängt von durchgehenden Zuckerketten und von ihrer Quervernetzung ab. An beiden Ebenen kann das Netz an Festigkeit verlieren. Lysozym spaltet glykosidische Bindungen. β-Laktame betreffen die enzymatische Quervernetzung beim Wandaufbau. Ein Festigkeitsverlust kann eine osmotische Lyse begünstigen, ohne dass die Membran das primäre Ziel ist. Ein schwächeres Netzwerk hält dem nach aussen gerichteten Druck weniger gut stand. Dadurch kann die Membran stärker belastet werden. Mehrere Arten teilen diese Merkmale. Eine gemeinsame Einordnung als grampositive Kokken bedeutet noch keine Artidentität. Die Zuckerbindung und die enzymatische Vernetzung liegen auf verschiedenen Ebenen des Gerüsts. Beide tragen zur Stabilität bei. Die klassische Wirkung betrifft Proteine des Zellwandaufbaus. Eine spätere Membranschädigung wäre eine mögliche Folge des Stabilitätsverlusts.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Zellwandziele"
+        "Zellwandstabilität und Angriffsebene"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zellwandziele"
+        "Zellwandstabilität und Angriffsebene"
       ],
-      "questionGoal": "Zellwandziele",
+      "questionGoal": "Zuckerkettenspaltung, Quervernetzung und Membranwirkung anhand ihrer Folgen abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Zellwandziele",
-        "correctReasoning": "Die mechanische Stabilität ist vermindert. Lysozym spaltet Zuckerbindungen; β-Lactame hemmen die Quervernetzung.",
+        "coreIdea": "Die Stabilität des Mureins hängt von durchgehenden Zuckerketten und von ihrer Quervernetzung ab. An beiden Ebenen kann das Netz an Festigkeit verlieren.",
+        "correctReasoning": "Lysozym spaltet glykosidische Bindungen. β-Laktame betreffen die enzymatische Quervernetzung beim Wandaufbau. Ein Festigkeitsverlust kann eine osmotische Lyse begünstigen, ohne dass die Membran das primäre Ziel ist.",
         "wrongAnswerExplanations": {
-          "A": "Die mechanische Stabilität ist vermindert.",
-          "B": "Form und Färbung liefern Hinweise, keine vollständige Speziesidentifikation.",
-          "C": "Lysozym spaltet Zuckerbindungen; β-Lactame hemmen die Quervernetzung.",
-          "D": "Ihr klassisches Ziel sind penicillinbindende Proteine."
-        }
+          "A": "Ein schwächeres Netzwerk hält dem nach aussen gerichteten Druck weniger gut stand. Dadurch kann die Membran stärker belastet werden.",
+          "B": "Mehrere Arten teilen diese Merkmale. Eine gemeinsame Einordnung als grampositive Kokken bedeutet noch keine Artidentität.",
+          "C": "Die Zuckerbindung und die enzymatische Vernetzung liegen auf verschiedenen Ebenen des Gerüsts. Beide tragen zur Stabilität bei.",
+          "D": "Die klassische Wirkung betrifft Proteine des Zellwandaufbaus. Eine spätere Membranschädigung wäre eine mögliche Folge des Stabilitätsverlusts."
+        },
+        "references": [
+          {
+            "title": "Essentials of Glycobiology · Eubacteria · Peptidoglykan und Zellform",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK579948/"
+          },
+          {
+            "title": "Bacterial cell wall hydrolases and tailoring enzymes · Lysozym und Bindungstyp",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7062177/"
+          },
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Periphere Strukturen» treffen zu?",
+      "stem": "Ein Befund nennt kurze Pili an einer Bakterienzelle auf einem Epithel. Ein zweiter beschreibt eine lockere Schleimschicht an einer unbelebten Oberfläche. Beurteile mögliche Funktionen der Strukturen.",
       "options": [
         {
-          "text": "Haftpili und Konjugationspili können unterschiedliche Funktionen haben.",
+          "text": "Die Bezeichnung Pilus legt noch nicht fest, ob ein Haftkontakt oder ein Kontakt zwischen Bakterien gemeint ist.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Das Vorhandensein von Pili beweist aktive Fortbewegung durch Rotation.",
+          "text": "Kurze Pili gehören zum rotierenden Antrieb für die Schwimmbewegung der Zelle.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Schleimschicht kann Anhaftung an inerte Oberflächen fördern.",
+          "text": "Eine lockere extrazelluläre Schleimschicht kann die Anhaftung an unbelebtes Material unterstützen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Jede Kapsel besteht aus Peptidoglycan.",
+          "text": "Eine kompakte Kapsel ist chemisch mit dem vernetzten Murein der Zellwand gleichzusetzen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Adhäsion und DNA-Transfer sind zu unterscheiden. B: Typische rotierende Antriebe sind Flagellen. C: Dies kann zur Biofilmbildung beitragen. D: Viele bestehen aus Polysacchariden, manche aus Polypeptiden. Quelle: Originalunterlagen, PDF-S. 18–19.",
+      "explanation": "Proteinfortsätze und eine extrazelluläre Schleimschicht können auf unterschiedliche Weise zur Anhaftung beitragen. Pili sind eine strukturell verwandte Gruppe mit unterschiedlichen Funktionen. Eine Schleimschicht kann Kontakte zu unbelebtem Material begünstigen. Daraus folgt keine Aussage über einen rotierenden Bewegungsapparat. Haftpili und Konjugationspili erfüllen unterschiedliche Aufgaben. Für die Einordnung sind Art des Anhangs und Kontaktpartner wichtig. Für diesen Bewegungsmechanismus wäre eine funktionelle Flagelle kennzeichnend. Kurze Pili für sich belegen ihn nicht. Eine solche Schicht kann Kontakte mit einer Oberfläche vermitteln, ohne dass dafür ein bestimmter Rezeptor einer Epithelzelle vorliegen muss. Kapseln bestehen häufig aus Polysacchariden und gelegentlich aus anderen Stoffen. Das charakteristische Murein ist ein davon verschiedenes Netz aus Zuckerketten und Peptiden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Periphere Strukturen"
+        "Haftung an unterschiedlichen Oberflächen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Periphere Strukturen"
+        "Haftung an unterschiedlichen Oberflächen"
       ],
-      "questionGoal": "Periphere Strukturen",
+      "questionGoal": "Aus zwei Arten der Anhaftung die beteiligten peripheren Strukturen und deren Grenzen ableiten",
       "structuredExplanation": {
-        "coreIdea": "Periphere Strukturen",
-        "correctReasoning": "Adhäsion und DNA-Transfer sind zu unterscheiden. Dies kann zur Biofilmbildung beitragen.",
+        "coreIdea": "Proteinfortsätze und eine extrazelluläre Schleimschicht können auf unterschiedliche Weise zur Anhaftung beitragen.",
+        "correctReasoning": "Pili sind eine strukturell verwandte Gruppe mit unterschiedlichen Funktionen. Eine Schleimschicht kann Kontakte zu unbelebtem Material begünstigen. Daraus folgt keine Aussage über einen rotierenden Bewegungsapparat.",
         "wrongAnswerExplanations": {
-          "A": "Adhäsion und DNA-Transfer sind zu unterscheiden.",
-          "B": "Typische rotierende Antriebe sind Flagellen.",
-          "C": "Dies kann zur Biofilmbildung beitragen.",
-          "D": "Viele bestehen aus Polysacchariden, manche aus Polypeptiden."
-        }
+          "A": "Haftpili und Konjugationspili erfüllen unterschiedliche Aufgaben. Für die Einordnung sind Art des Anhangs und Kontaktpartner wichtig.",
+          "B": "Für diesen Bewegungsmechanismus wäre eine funktionelle Flagelle kennzeichnend. Kurze Pili für sich belegen ihn nicht.",
+          "C": "Eine solche Schicht kann Kontakte mit einer Oberfläche vermitteln, ohne dass dafür ein bestimmter Rezeptor einer Epithelzelle vorliegen muss.",
+          "D": "Kapseln bestehen häufig aus Polysacchariden und gelegentlich aus anderen Stoffen. Das charakteristische Murein ist ein davon verschiedenes Netz aus Zuckerketten und Peptiden."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zu Biofilmen treffen zu?",
+      "stem": "Ein Bericht über einen Biofilm beschreibt Bakterien in einer gemeinsamen Matrix. Die mittlere Stoffwechselaktivität ist am Rand höher als im Inneren. Die Gemeinschaft ist schwerer zu beseitigen als einzeln vorkommende Zellen derselben Art. Genetische Befunde fehlen. Beurteile die Deutungen.",
       "options": [
         {
-          "text": "Biofilmbildung kann die Bekämpfung einer Population erschweren.",
+          "text": "Die räumliche Organisation der Gemeinschaft kann zum Unterschied gegenüber einzeln vorkommenden Zellen beitragen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine extrazelluläre Matrix kann eine Bakteriengemeinschaft umgeben.",
+          "text": "Die gemeinsame Matrix liegt ausserhalb der Zellmembranen und enthält Beiträge mehrerer Zellen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "In Biofilmen muss jedes Bakterium dieselbe Stoffwechselaktivität besitzen.",
+          "text": "Aus den Mittelwerten folgt für jede Randzelle eine höhere Aktivität als für jede einzelne Zelle im Inneren.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Biofilmwachstum bedeutet automatisch eine neue erblich erworbene Resistenzmutation.",
+          "text": "Der beobachtete Unterschied ist der Nachweis einer vererbbaren Resistenzmutation.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Matrix und veränderte Physiologie können dazu beitragen. B: Sie bildet ein gemeinschaftliches Schutzmilieu. C: Mikromilieus und Wachstumszustände können verschieden sein. D: Phänotypische Toleranz und genetische Resistenz sind zu unterscheiden. Quelle: Originalunterlagen, PDF-S. 19.",
+      "explanation": "Die Organisation im Biofilm kann die Empfindlichkeit einer Gemeinschaft beeinflussen. Eine neu erworbene erbliche Resistenz ist damit noch nicht belegt. Zur beobachteten Schwierigkeit können die Matrix und unterschiedliche physiologische Zustände der Zellen beitragen. Die Daten beschreiben eine Gemeinschaft. Sie erlauben weder eine einheitliche Stoffwechselleistung noch eine bleibende genetische Veränderung als Schluss. Eine Biofilmgemeinschaft stellt eine andere Umgebung für ihre Zellen dar. Der beobachtete Unterschied ist mit einem solchen Einfluss vereinbar. Eine extrazelluläre Matrix umgibt die Gemeinschaft. Sie unterscheidet sich von einer eng anliegenden Kapsel einer einzelnen Zelle. Die Mittelwerte erlauben keine vollständige Rangordnung der einzelnen Zellen. Die Verteilungen können sich trotz verschiedener Mittelwerte überlappen. Ein Gemeinschaftseffekt oder eine vorübergehende physiologische Veränderung kann den Unterschied ebenfalls erklären. Ein Nachweis erblicher Veränderung fehlt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Biofilm"
+        "Biofilm und erbliche Resistenz"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Biofilm"
+        "Biofilm und erbliche Resistenz"
       ],
-      "questionGoal": "Biofilm",
+      "questionGoal": "Die Bedeutung eines Gemeinschaftsbefunds von einer dauerhaften Eigenschaft einzelner Zellen trennen",
       "structuredExplanation": {
-        "coreIdea": "Biofilm",
-        "correctReasoning": "Matrix und veränderte Physiologie können dazu beitragen. Sie bildet ein gemeinschaftliches Schutzmilieu.",
+        "coreIdea": "Die Organisation im Biofilm kann die Empfindlichkeit einer Gemeinschaft beeinflussen. Eine neu erworbene erbliche Resistenz ist damit noch nicht belegt.",
+        "correctReasoning": "Zur beobachteten Schwierigkeit können die Matrix und unterschiedliche physiologische Zustände der Zellen beitragen. Die Daten beschreiben eine Gemeinschaft. Sie erlauben weder eine einheitliche Stoffwechselleistung noch eine bleibende genetische Veränderung als Schluss.",
         "wrongAnswerExplanations": {
-          "A": "Matrix und veränderte Physiologie können dazu beitragen.",
-          "B": "Sie bildet ein gemeinschaftliches Schutzmilieu.",
-          "C": "Mikromilieus und Wachstumszustände können verschieden sein.",
-          "D": "Phänotypische Toleranz und genetische Resistenz sind zu unterscheiden."
-        }
+          "A": "Eine Biofilmgemeinschaft stellt eine andere Umgebung für ihre Zellen dar. Der beobachtete Unterschied ist mit einem solchen Einfluss vereinbar.",
+          "B": "Eine extrazelluläre Matrix umgibt die Gemeinschaft. Sie unterscheidet sich von einer eng anliegenden Kapsel einer einzelnen Zelle.",
+          "C": "Die Mittelwerte erlauben keine vollständige Rangordnung der einzelnen Zellen. Die Verteilungen können sich trotz verschiedener Mittelwerte überlappen.",
+          "D": "Ein Gemeinschaftseffekt oder eine vorübergehende physiologische Veränderung kann den Unterschied ebenfalls erklären. Ein Nachweis erblicher Veränderung fehlt."
+        },
+        "references": [
+          {
+            "title": "Options and Limitations in Clinical Investigation of Bacterial Biofilms · Matrix und räumliche Unterschiede",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6056845/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Motilität» treffen zu?",
+      "stem": "Ein Bildbefund beschreibt ein Stäbchen mit zahlreichen Flagellen an beiden Polen und entlang der gesamten Zelloberfläche. Angaben zur Bewegung fehlen. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Bakterielle Flagellen und eukaryotische Zilien sind strukturell identisch.",
+          "text": "Die Filamente besitzen den gleichen inneren Aufbau aus Mikrotubuli wie bewegliche Zilien menschlicher Epithelzellen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Flagellin ist ein wichtiger Bestandteil des bakteriellen Flagellenfilaments.",
+          "text": "Flagellin ist ein wichtiger Proteinbaustein des beschriebenen bakteriellen Filaments.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Peritrich bedeutet, dass Flagellen über die Zelloberfläche verteilt sind.",
+          "text": "Die Verteilung der Flagellen über die ganze Zelloberfläche heisst peritrich.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Alle Bakterien besitzen obligatorisch Flagellen.",
+          "text": "Aus der Lage der Filamente lässt sich ablesen, in welche Richtung der Basalapparat zum Aufnahmezeitpunkt rotierte.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Rotationsapparat und Mikrotubulen-Zilium unterscheiden sich. B: Es bildet dessen Proteinpolymer. C: Dies unterscheidet sich von ausschliesslich polarer Begeisselung. D: Flagellen sind fakultative Strukturen. Quelle: Originalunterlagen, PDF-S. 20–24.",
+      "explanation": "Die Lage der Flagellen beschreibt das Begeisselungsmuster. Für Aussagen zur tatsächlichen Bewegung braucht es zusätzliche Information. Der Befund ist peritrich. Die bakteriellen Filamente enthalten Flagellin und unterscheiden sich strukturell von eukaryotischen Zilien. Aus der räumlichen Verteilung allein folgt keine aktuelle Rotationsrichtung. Die bakterielle Flagelle besitzt einen rotierenden Basalapparat und ein Proteinfilament. Bei beweglichen eukaryotischen Zilien beruht der Schlag auf einem Mikrotubulensystem. Viele Flagellinuntereinheiten bilden das längliche Filament. Der Haken verbindet es mit dem Basalapparat. Peritrich beschreibt eine über die Oberfläche verteilte Begeisselung. Ein einzelnes Bündel an einem Pol wäre anders einzuordnen. Die Verteilung ist ein räumliches Merkmal. Ein Standbild der Anordnung allein zeigt weder Bewegung noch Drehrichtung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Motilität"
+        "Verteilung und Bewegung von Flagellen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Motilität"
+        "Verteilung und Bewegung von Flagellen"
       ],
-      "questionGoal": "Motilität",
+      "questionGoal": "Aus der Verteilung von Filamenten auf eine Bezeichnung schliessen, ohne die momentane Bewegung zu unterstellen",
       "structuredExplanation": {
-        "coreIdea": "Motilität",
-        "correctReasoning": "Es bildet dessen Proteinpolymer. Dies unterscheidet sich von ausschliesslich polarer Begeisselung.",
+        "coreIdea": "Die Lage der Flagellen beschreibt das Begeisselungsmuster. Für Aussagen zur tatsächlichen Bewegung braucht es zusätzliche Information.",
+        "correctReasoning": "Der Befund ist peritrich. Die bakteriellen Filamente enthalten Flagellin und unterscheiden sich strukturell von eukaryotischen Zilien. Aus der räumlichen Verteilung allein folgt keine aktuelle Rotationsrichtung.",
         "wrongAnswerExplanations": {
-          "A": "Rotationsapparat und Mikrotubulen-Zilium unterscheiden sich.",
-          "B": "Es bildet dessen Proteinpolymer.",
-          "C": "Dies unterscheidet sich von ausschliesslich polarer Begeisselung.",
-          "D": "Flagellen sind fakultative Strukturen."
-        }
+          "A": "Die bakterielle Flagelle besitzt einen rotierenden Basalapparat und ein Proteinfilament. Bei beweglichen eukaryotischen Zilien beruht der Schlag auf einem Mikrotubulensystem.",
+          "B": "Viele Flagellinuntereinheiten bilden das längliche Filament. Der Haken verbindet es mit dem Basalapparat.",
+          "C": "Peritrich beschreibt eine über die Oberfläche verteilte Begeisselung. Ein einzelnes Bündel an einem Pol wäre anders einzuordnen.",
+          "D": "Die Verteilung ist ein räumliches Merkmal. Ein Standbild der Anordnung allein zeigt weder Bewegung noch Drehrichtung."
+        },
+        "references": [
+          {
+            "title": "Medical Microbiology · Structure · Bakterielle Zellwand und Oberflächenstrukturen",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK8477/"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zum Thema «Wachstumspotential» treffen zu?",
+      "stem": "Ein Kugelmodell vergleicht eine Zelle mit Radius 2r und acht Zellen mit Radius r. Zusammen haben die acht kleinen Zellen dasselbe Volumen wie die grosse. Für eine Kugel gilt A = 4πr² und V = 4πr³/3. Beurteile die Aussagen zum Wachstumspotenzial.",
       "options": [
         {
-          "text": "Exponentielles Wachstum bleibt auch ohne Nährstoffe unbegrenzt bestehen.",
+          "text": "Aus dem Verhältnis von Fläche zu Volumen allein lässt sich eine höhere tatsächliche Teilungsrate der kleinen Zellen ableiten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Hohe Ribosomendichte kann schnelle Proteinproduktion unterstützen.",
+          "text": "Eine hohe Dichte funktionsfähiger Ribosomen kann eine rasche Bildung neuer Zellproteine unterstützen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Binäre Teilung erzeugt pro Generation zwingend nur eine zusätzliche Zelle pro Gesamtkultur.",
+          "text": "Nach einer binären Teilung jeder der acht kleinen Zellen beträgt der Nettozuwachs eine einzige Zelle.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein grosses Oberflächen-Volumen-Verhältnis begünstigt den Stoffaustausch kleiner Zellen.",
+          "text": "Den acht kleinen Zellen steht bezogen auf ihr Gesamtvolumen doppelt so viel Membranfläche für den Austausch zur Verfügung.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Ressourcen und Umweltbedingungen begrenzen das Wachstum. B: Diese ermöglicht unter günstigen Bedingungen rasches Wachstum. C: Jede teilungsfähige Zelle kann sich verdoppeln. D: Relativ zum Volumen steht viel Austauschfläche bereit. Quelle: Originalunterlagen, PDF-S. 25–28,30.",
+      "explanation": "Bei geometrisch ähnlichen Zellen wächst die Oberfläche mit dem Quadrat des Radius und das Volumen mit der dritten Potenz. Kleinere Zellen haben relativ mehr Austauschfläche. Die grosse Zelle besitzt 16πr² Oberfläche, die acht kleinen zusammen 32πr². Bei gleichem Gesamtvolumen steht somit die doppelte Fläche zur Verfügung. Daraus allein folgt keine feste Zellteilungsrate. Die Geometrie beeinflusst den möglichen Stoffaustausch. Die tatsächliche Vermehrung hängt zusätzlich von Stoffwechsel, verfügbaren Ressourcen und weiteren Faktoren ab. Viele Ribosomen können mehrere mRNAs parallel übersetzen. Damit steht eine wichtige Voraussetzung für die Bildung von Zellmasse zur Verfügung. Jede der acht Zellen liefert zwei Tochterzellen. Die Zahl steigt von acht auf sechzehn, der Nettozuwachs beträgt acht. Die grosse Zelle hat 4π × (2r)² = 16πr² Oberfläche. Die acht kleinen haben 8 × 4πr² = 32πr². Bei gleichem Gesamtvolumen verdoppelt sich die Austauschfläche je Volumeneinheit.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Wachstumspotential"
+        "Oberfläche, Volumen und Stoffaustausch"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wachstumspotential"
+        "Oberfläche, Volumen und Stoffaustausch"
       ],
-      "questionGoal": "Wachstumspotential",
+      "questionGoal": "Die Austauschfläche gleich grosser Gesamtvolumina berechnen und die Grenzen einer Wachstumsvorhersage erkennen",
       "structuredExplanation": {
-        "coreIdea": "Wachstumspotential",
-        "correctReasoning": "Diese ermöglicht unter günstigen Bedingungen rasches Wachstum. Relativ zum Volumen steht viel Austauschfläche bereit.",
+        "coreIdea": "Bei geometrisch ähnlichen Zellen wächst die Oberfläche mit dem Quadrat des Radius und das Volumen mit der dritten Potenz. Kleinere Zellen haben relativ mehr Austauschfläche.",
+        "correctReasoning": "Die grosse Zelle besitzt 16πr² Oberfläche, die acht kleinen zusammen 32πr². Bei gleichem Gesamtvolumen steht somit die doppelte Fläche zur Verfügung. Daraus allein folgt keine feste Zellteilungsrate.",
         "wrongAnswerExplanations": {
-          "A": "Ressourcen und Umweltbedingungen begrenzen das Wachstum.",
-          "B": "Diese ermöglicht unter günstigen Bedingungen rasches Wachstum.",
-          "C": "Jede teilungsfähige Zelle kann sich verdoppeln.",
-          "D": "Relativ zum Volumen steht viel Austauschfläche bereit."
-        }
+          "A": "Die Geometrie beeinflusst den möglichen Stoffaustausch. Die tatsächliche Vermehrung hängt zusätzlich von Stoffwechsel, verfügbaren Ressourcen und weiteren Faktoren ab.",
+          "B": "Viele Ribosomen können mehrere mRNAs parallel übersetzen. Damit steht eine wichtige Voraussetzung für die Bildung von Zellmasse zur Verfügung.",
+          "C": "Jede der acht Zellen liefert zwei Tochterzellen. Die Zahl steigt von acht auf sechzehn, der Nettozuwachs beträgt acht.",
+          "D": "Die grosse Zelle hat 4π × (2r)² = 16πr² Oberfläche. Die acht kleinen haben 8 × 4πr² = 32πr². Bei gleichem Gesamtvolumen verdoppelt sich die Austauschfläche je Volumeneinheit."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology · Kapitel 4, Zellgrösse und Verhältnis von Oberfläche zu Volumen",
+            "url": "https://openstax.org/books/biology/pages/4-chapter-summary"
+          },
+          {
+            "title": "OpenStax · Biology 10.5 · Prokaryotic Cell Division",
+            "url": "https://openstax.org/books/biology/pages/10-5-prokaryotic-cell-division"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb27_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB27",
-      "stem": "Welche Aussagen zur bakteriellen Endosporenbildung treffen zu?",
+      "stem": "Ein Modell zeigt in einer Bakterienzelle eine einzelne Endospore. Nach Zerfall der Mutterzelle bleibt diese Spore zurück. Später ist wieder eine einzelne vegetative Zelle vorhanden. Beurteile die Bilanz, bevor eine weitere Teilung stattfindet.",
       "options": [
         {
-          "text": "Unter geeigneten Bedingungen kann eine Spore wieder auskeimen.",
+          "text": "Mit der Rückkehr in die vegetative Form nimmt die Zelle ihre Stoffwechselaktivität wieder auf.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Endospore vermehrt sich während der Ruhephase durch fortgesetzte binäre Teilung.",
+          "text": "Die ruhende Endospore vermehrt sich während dieser Phase fortlaufend durch binäre Teilung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie ist die regelhafte Vermehrungsform aller Bakterien.",
+          "text": "Mutterzelle und innen liegende Endospore entsprechen zwei dauerhaft selbstständigen Tochterzellen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie bildet bei bestimmten Arten widerstandsfähige Dauerstadien.",
+          "text": "Bei den betreffenden Bakterienarten gehört der Erhalt der Erbinformation in einer Ruhephase zu den Funktionen der Endospore.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dadurch entsteht eine metabolisch aktive vegetative Zelle. B: Sie ist ein Überdauerungsstadium, keine aktiv teilende Zellform. C: Viele Arten bilden keine Endosporen; die Bildung erhöht die Zahl nicht wie Teilung. D: Sie dient dem Überdauern ungünstiger Bedingungen. Quelle: Originalunterlagen, PDF-S. 29–30.",
+      "explanation": "Eine bakterielle Endospore ist ein widerstandsfähiges Dauerstadium. Aus einer einzelnen Spore geht wieder eine vegetative Zelle hervor. Die Folge umfasst eine Ausgangszelle, eine überdauernde Einheit und wieder eine vegetative Zelle. Die Zahl der selbstständigen Nachkommen ist dadurch im Modell nicht gestiegen. Die vegetative Form kann wieder die für eine aktive Zelle typischen Stoffwechselleistungen erbringen. Die Endospore dient dem Überdauern bei stark herabgesetzter Aktivität. Die wiederholte Bildung von Tochterzellen gehört zum vegetativen Wachstum. Nach dem Zerfall der Mutterzelle bleibt nur eine Spore zurück. Zwei getrennt weiterbestehende Tochterzellen wären das Ergebnis einer regulären Zweiteilung. Die geschützte DNA bleibt im Dauerstadium erhalten. Die Fähigkeit zur Endosporenbildung ist auf bestimmte Bakteriengruppen beschränkt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB27",
-        "Endosporen"
+        "Endospore und Zahl der Nachkommen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "analysis",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Endosporen"
+        "Endospore und Zahl der Nachkommen"
       ],
-      "questionGoal": "Endosporen",
+      "questionGoal": "Die Bilanz einer Überdauerungsform von einer Vermehrung durch Zellteilung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Endosporen",
-        "correctReasoning": "Dadurch entsteht eine metabolisch aktive vegetative Zelle. Sie dient dem Überdauern ungünstiger Bedingungen.",
+        "coreIdea": "Eine bakterielle Endospore ist ein widerstandsfähiges Dauerstadium. Aus einer einzelnen Spore geht wieder eine vegetative Zelle hervor.",
+        "correctReasoning": "Die Folge umfasst eine Ausgangszelle, eine überdauernde Einheit und wieder eine vegetative Zelle. Die Zahl der selbstständigen Nachkommen ist dadurch im Modell nicht gestiegen.",
         "wrongAnswerExplanations": {
-          "A": "Dadurch entsteht eine metabolisch aktive vegetative Zelle.",
-          "B": "Sie ist ein Überdauerungsstadium, keine aktiv teilende Zellform.",
-          "C": "Viele Arten bilden keine Endosporen; die Bildung erhöht die Zahl nicht wie Teilung.",
-          "D": "Sie dient dem Überdauern ungünstiger Bedingungen."
-        }
+          "A": "Die vegetative Form kann wieder die für eine aktive Zelle typischen Stoffwechselleistungen erbringen.",
+          "B": "Die Endospore dient dem Überdauern bei stark herabgesetzter Aktivität. Die wiederholte Bildung von Tochterzellen gehört zum vegetativen Wachstum.",
+          "C": "Nach dem Zerfall der Mutterzelle bleibt nur eine Spore zurück. Zwei getrennt weiterbestehende Tochterzellen wären das Ergebnis einer regulären Zweiteilung.",
+          "D": "Die geschützte DNA bleibt im Dauerstadium erhalten. Die Fähigkeit zur Endosporenbildung ist auf bestimmte Bakteriengruppen beschränkt."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "OpenStax · Biology 10.5 · Prokaryotic Cell Division",
+            "url": "https://openstax.org/books/biology/pages/10-5-prokaryotic-cell-division"
+          }
+        ]
       }
     }
   ]

@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB22_Translation Vorlesung_2025_Fotiadis. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Standard-Decodierung mit bekannten Sonderfällen getrennt; keine universellen Translationsraten. Initiator-tRNAs sind nicht pauschal mit Elongator-tRNAs gleichgesetzt. Energiebilanz ausdrücklich vereinfachtes Elongationsmodell. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB22 · Translation: Code, Ribosomen und Proteinsynthese. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -28,67 +28,73 @@
     {
       "id": "j1_s1_b4_kvb22_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Der genetische Code wird als degeneriert bezeichnet. Welche Beziehung zwischen Codons und Aminosäuren ist damit gemeint?",
+      "stem": "In der Tabelle des Standardcodes stehen UUU und UUC für Phenylalanin, GGU und GGC für Glycin. Welche Aussage beschreibt die an diesen Beispielen erkennbare Degeneration des Codes?",
       "options": [
         {
-          "text": "Ein Codon kann gleichzeitig beliebige Aminosäuren spezifizieren.",
+          "text": "Ein und dasselbe Codon steht bei der regulären Elongation für zwei Aminosäuren.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jede Aminosäure besitzt zwingend genau dieselbe Codonzahl.",
+          "text": "Jede der beiden Aminosäuren besitzt genau zwei Codons.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Codon besteht nur aus zwei statt drei Basen.",
+          "text": "Je zwei aufeinanderfolgende Basen bilden die Einheit der Übersetzung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Mehrere Aminosäuren müssen an eine einzelne tRNA gebunden werden.",
+          "text": "Die dritte Base hat bei der Zuordnung im gesamten Code keine Bedeutung.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Mehrere Codons können dieselbe Aminosäure festlegen.",
+          "text": "Verschiedene Basentripletts stehen für dieselbe Aminosäure.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Degeneration betrifft mehrere Codons für dieselbe Aminosäure. B: Die Zahl synonymer Codons variiert. C: Der Standardcode wird in Tripletts gelesen. D: Dies folgt nicht aus der Code-Degeneration. E: Die Zuordnung besitzt Redundanz. Quelle: Originalunterlagen, PDF-S. 3–4.",
+      "explanation": "Im Standardcode können mehrere Codons dieselbe Aminosäure bezeichnen. Die Zuordnung eines einzelnen Codons bleibt dabei eindeutig. Sowohl bei Phenylalanin als auch bei Glycin führen verschiedene Tripletts zur gleichen Aminosäure. Diese Mehrfachzuordnung heisst Degeneration.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Code"
+        "Degeneration des genetischen Codes"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Code"
+        "Degeneration des genetischen Codes"
       ],
-      "questionGoal": "Code",
+      "questionGoal": "Eine Mehrfachzuordnung in der Codontabelle in die richtige Richtung lesen",
       "structuredExplanation": {
-        "coreIdea": "Code",
-        "correctReasoning": "Die Zuordnung besitzt Redundanz.",
+        "coreIdea": "Im Standardcode können mehrere Codons dieselbe Aminosäure bezeichnen. Die Zuordnung eines einzelnen Codons bleibt dabei eindeutig.",
+        "correctReasoning": "Sowohl bei Phenylalanin als auch bei Glycin führen verschiedene Tripletts zur gleichen Aminosäure. Diese Mehrfachzuordnung heisst Degeneration.",
         "wrongAnswerExplanations": {
-          "A": "Degeneration betrifft mehrere Codons für dieselbe Aminosäure.",
-          "B": "Die Zahl synonymer Codons variiert.",
-          "C": "Der Standardcode wird in Tripletts gelesen.",
-          "D": "Dies folgt nicht aus der Code-Degeneration."
-        }
+          "A": "Die Zuordnung läuft in der anderen Richtung. UUU steht hier für Phenylalanin, ebenso UUC.",
+          "B": "Die Beispiele zeigen je zwei Codons. Für Glycin gibt es zusätzlich GGA und GGG.",
+          "C": "Eine variable dritte Position ändert die Gruppierung nicht. Das Ribosom liest auch hier drei Basen pro Codon.",
+          "D": "Die beiden Paare unterscheiden sich an der dritten Position ohne Aminosäurewechsel. Für andere Codons gilt dies nur eingeschränkt, etwa bei AUG und AUA."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          }
+        ]
       }
     },
     {
@@ -102,59 +108,65 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Eine einzelne Base wird früh in eine codierende Sequenz eingefügt. Welche Folge ist besonders naheliegend?",
+      "stem": "Ein Ausschnitt wird ursprünglich als AUG · GCU · AAA · GGC gelesen. Direkt nach AUG steht in einer Variante ein zusätzliches U. Der Start bleibt gleich. Welche drei Codons liest das Ribosom ab dem Start zuerst?",
       "options": [
         {
-          "text": "Nur eine zusätzliche Aminosäure bei sonst unverändertem Leserahmen.",
+          "text": "AUG · UUU · GCU",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Nur das betroffene Codon ändert sich, alle folgenden bleiben sicher gleich.",
+          "text": "AUG · GCU · AAA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die tRNAs entfernen die zusätzliche Base grundsätzlich automatisch.",
+          "text": "AUG · GCU · UAA",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Verschiebung des nachfolgenden Leserasters.",
+          "text": "AUG · UGC · UAA",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Es ist zwingend eine synonyme Mutation ohne Proteinfolge.",
+          "text": "AUG · UGC · AAA",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein einzelner Baseneinschub verschiebt gewöhnlich den Rahmen. B: Die Triplettgruppierung kann danach verändert sein. C: tRNAs korrigieren keine solche mRNA-Längenänderung. D: Ein Triplettcode reagiert auf Einfügungen ausserhalb von Dreierschritten. E: Ein einzelner Einschub ist kein gewöhnlicher synonymischer Basenaustausch. Quelle: Originalunterlagen, PDF-S. 5.",
+      "explanation": "Die Startposition legt die Dreiergruppen fest. Eine einzelne zusätzliche Base verschiebt die Grenzen der folgenden Codons. Nach dem Start folgt U vor GCU und AAA. Die ersten drei Basen danach ergeben UGC, die folgenden drei UAA. Damit tritt bereits ein Stopcodon auf.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Leseraster"
+        "Verschiebung des Leserasters"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Leseraster"
+        "Verschiebung des Leserasters"
       ],
-      "questionGoal": "Leseraster",
+      "questionGoal": "Nach einer einzelnen zusätzlichen Base die nächsten Codons im unveränderten Startkontext ermitteln",
       "structuredExplanation": {
-        "coreIdea": "Leseraster",
-        "correctReasoning": "Ein Triplettcode reagiert auf Einfügungen ausserhalb von Dreierschritten.",
+        "coreIdea": "Die Startposition legt die Dreiergruppen fest. Eine einzelne zusätzliche Base verschiebt die Grenzen der folgenden Codons.",
+        "correctReasoning": "Nach dem Start folgt U vor GCU und AAA. Die ersten drei Basen danach ergeben UGC, die folgenden drei UAA. Damit tritt bereits ein Stopcodon auf.",
         "wrongAnswerExplanations": {
-          "A": "Ein einzelner Baseneinschub verschiebt gewöhnlich den Rahmen.",
-          "B": "Die Triplettgruppierung kann danach verändert sein.",
-          "C": "tRNAs korrigieren keine solche mRNA-Längenänderung.",
-          "E": "Ein einzelner Einschub ist kein gewöhnlicher synonymischer Basenaustausch."
-        }
+          "A": "Das zusätzliche U wurde hier als ganzes neues Codon behandelt. Für UUU fehlten zwei weitere U.",
+          "B": "Diese Folge lässt die zusätzliche Base aus. Das Ribosom liest aber die veränderte mRNA lückenlos ab.",
+          "C": "Hier läge der Einschub erst hinter dem zweiten Codon. Angegeben ist die Position direkt nach AUG.",
+          "E": "UGC verbraucht das zusätzliche U und die ersten zwei Basen des alten zweiten Codons. Das verbleibende U gehört an den Anfang des nächsten Tripletts."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          }
+        ]
       }
     },
     {
@@ -168,59 +180,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Welche Komponente koppelt eine passende Aminosäure unter ATP-Verbrauch an ihre tRNA?",
+      "stem": "Im menschlichen Zytosol trägt eine Isoleucin-tRNA ausnahmsweise Valin. Am Ribosom paart ihr Anticodon korrekt mit einem Isoleucin-Codon. Die nächste Peptidbindung entsteht regulär. Bei welchem Schritt lag die Fehlzuordnung und welcher Rest kommt zur Kette hinzu?",
       "options": [
         {
-          "text": "Peptidyltransferase des Ribosoms.",
+          "text": "Fehler bei der Codonerkennung am Ribosom, Einbau von Valin",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Elongationsfaktor mit GTPaseaktivität.",
+          "text": "Fehler beim Peptidyltransfer am Ribosom, Einbau von Valin",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein proteinärer Releasefaktor.",
+          "text": "Fehler bei der Codonerkennung am Ribosom, Einbau von Isoleucin",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Aminoacyl-tRNA-Synthetase.",
+          "text": "Fehler bei der Beladung durch die Synthetase, Einbau von Valin",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Die Primase der DNA-Replikation.",
+          "text": "Fehler bei der Beladung durch die Synthetase, Einbau von Isoleucin",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie verbindet Aminosäuren während der Elongation. B: Er liefert beziehungsweise bewegt beladene tRNAs. C: Er fördert die Kettenfreisetzung am Stopcodon. D: Sie erkennt Aminosäure und geeignete tRNA. E: Sie erzeugt RNA-Primer, keine Aminoacyl-tRNA. Quelle: Originalunterlagen, PDF-S. 7–9.",
+      "explanation": "Die Synthetase ordnet der tRNA eine Aminosäure zu. Das Anticodon bestimmt, an welchem Codon die tRNA zum Einsatz kommt. Die Aminoacyl-tRNA-Synthetase hat der Isoleucin-tRNA Valin zugeordnet. Die Codonpaarung ist korrekt, doch bei der Peptidbindung wird die Kette auf das tatsächlich gebundene Valin übertragen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Beladung"
+        "Spezifität der Aminoacylierung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Beladung"
+        "Spezifität der Aminoacylierung"
       ],
-      "questionGoal": "Beladung",
+      "questionGoal": "Bei einer Fehlbeladung den betroffenen Schritt und den tatsächlich eingebauten Aminosäurerest bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Beladung",
-        "correctReasoning": "Sie erkennt Aminosäure und geeignete tRNA.",
+        "coreIdea": "Die Synthetase ordnet der tRNA eine Aminosäure zu. Das Anticodon bestimmt, an welchem Codon die tRNA zum Einsatz kommt.",
+        "correctReasoning": "Die Aminoacyl-tRNA-Synthetase hat der Isoleucin-tRNA Valin zugeordnet. Die Codonpaarung ist korrekt, doch bei der Peptidbindung wird die Kette auf das tatsächlich gebundene Valin übertragen.",
         "wrongAnswerExplanations": {
-          "A": "Sie verbindet Aminosäuren während der Elongation.",
-          "B": "Er liefert beziehungsweise bewegt beladene tRNAs.",
-          "C": "Er fördert die Kettenfreisetzung am Stopcodon.",
-          "E": "Sie erzeugt RNA-Primer, keine Aminoacyl-tRNA."
-        }
+          "A": "Das Valin gelangt in die Kette. Die Paarung zwischen Anticodon und Codon stimmt jedoch. Die tRNA trug das Valin bereits vor dem Kontakt mit der mRNA.",
+          "B": "Das Peptidyltransferasezentrum verknüpft die vorhandenen Reaktionspartner. Die falsche Aminosäure war schon an die tRNA gebunden.",
+          "C": "Die tRNA erkennt das richtige Codon. Für den Einbau von Isoleucin müsste sie diese Aminosäure auch tragen.",
+          "E": "Die Fehlzuordnung liegt bei der Beladung. Die korrekte Codonpaarung tauscht das gebundene Valin vor dem Peptidyltransfer nicht gegen Isoleucin aus."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -234,59 +256,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Wo ist die Aminosäure einer beladenen tRNA gebunden?",
+      "stem": "Nach Spaltung der Esterbindung einer beladenen tRNA ist die Aminosäure frei. Die Anticodonschleife bleibt unverändert. An welcher Stelle sass die Aminosäure vor der Spaltung?",
       "options": [
         {
-          "text": "Am Anticodonarm der tRNA.",
+          "text": "An der mittleren Base des Anticodons",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Am 5′-Phosphatende der tRNA.",
+          "text": "An der Phosphatgruppe des 5′-Endes",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "An der mRNA-Kappe des Startcodons.",
+          "text": "Am ersten Cytidin der terminalen CCA-Folge",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Am terminalen Adenosin des 3′-CCA-Endes.",
+          "text": "Am terminalen Adenosin des 3′-CCA-Endes",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Direkt an der rRNA der kleinen Untereinheit.",
+          "text": "An einer modifizierten Base der D-Schleife",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dieser erkennt das Codon, trägt aber nicht die Aminosäure. B: Die Beladung erfolgt am 3′-CCA-Ende. C: Die Aminosäure ist an tRNA gebunden. D: Eine Esterbindung verknüpft Aminosäure und Ribose. E: rRNA ist nicht der dauerhafte Aminosäureträger. Quelle: Originalunterlagen, PDF-S. 7,9.",
+      "explanation": "Codonerkennung und Aminosäurebindung erfolgen an räumlich getrennten Teilen der tRNA. Die Carboxylgruppe der Aminosäure bildet eine Esterbindung mit der Ribose dieses Adenosins. Ihre Spaltung lässt das entfernt liegende Anticodon unberührt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Akzeptorende"
+        "Akzeptorende der tRNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Akzeptorende"
+        "Akzeptorende der tRNA"
       ],
-      "questionGoal": "Akzeptorende",
+      "questionGoal": "Den Verlust der Aminosäure bei intakter Codonerkennung räumlich auf der tRNA einordnen",
       "structuredExplanation": {
-        "coreIdea": "Akzeptorende",
-        "correctReasoning": "Eine Esterbindung verknüpft Aminosäure und Ribose.",
+        "coreIdea": "Codonerkennung und Aminosäurebindung erfolgen an räumlich getrennten Teilen der tRNA.",
+        "correctReasoning": "Die Carboxylgruppe der Aminosäure bildet eine Esterbindung mit der Ribose dieses Adenosins. Ihre Spaltung lässt das entfernt liegende Anticodon unberührt.",
         "wrongAnswerExplanations": {
-          "A": "Dieser erkennt das Codon, trägt aber nicht die Aminosäure.",
-          "B": "Die Beladung erfolgt am 3′-CCA-Ende.",
-          "C": "Die Aminosäure ist an tRNA gebunden.",
-          "E": "rRNA ist nicht der dauerhafte Aminosäureträger."
-        }
+          "A": "Das Anticodon vermittelt die Paarung mit der mRNA. Es ist vom Akzeptorende der gefalteten tRNA räumlich getrennt.",
+          "B": "Diese Position gehört zum Akzeptorstamm, bietet aber nicht das terminale Adenosin des gegenüberliegenden 3′-Endes.",
+          "C": "Das Cytidin gehört zum richtigen Ende. Die Aminosäure ist jedoch mit der Ribose des letzten Nukleotids verestert.",
+          "E": "Die D-Schleife trägt zur Struktur und Erkennung der tRNA bei. Sie stellt die Esterbindung zur Aminosäure nicht her."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -300,323 +332,381 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Wie wird eine typische bakterielle Ribosomenbindestelle erkannt?",
+      "stem": "Bei einer bakteriellen mRNA mit Shine-Dalgarno-Sequenz wird die kleine ribosomale Untereinheit bereits durch Basenpaarung vor dem Startcodon positioniert. Welche beiden Abschnitte bilden diesen Kontakt?",
       "options": [
         {
-          "text": "Erkennung ausschliesslich über die eukaryotische 5′-Kappe.",
+          "text": "Die 5′-Kappe und die 18S-rRNA der kleinen Untereinheit",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Shine-Dalgarno-Paarung mit ribosomaler RNA.",
+          "text": "Die Shine-Dalgarno-Sequenz und ein Abschnitt der 16S-rRNA",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Direkte Paarung des Startcodons mit einem Sigmafaktor.",
+          "text": "Die Shine-Dalgarno-Sequenz und ein Abschnitt der 23S-rRNA",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bindung der grossen Untereinheit an einen DNA-Promotor.",
+          "text": "Das Startcodon und das Anticodon der Initiator-tRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Erkennung eines Stopcodons vor jedem Start durch einen Releasefaktor.",
+          "text": "Die 5′-Region der mRNA und das CCA-Ende der Initiator-tRNA",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Bakterielle Initiation verwendet typischerweise Shine-Dalgarno-Paarung. B: Diese positioniert die kleine Untereinheit nahe dem Start. C: Sigma erkennt Transkriptionspromotoren, nicht das Startcodon. D: Das Ribosom bindet die mRNA. E: Releasefaktoren beenden Translation. Quelle: Originalunterlagen, PDF-S. 13–15.",
+      "explanation": "Eine komplementäre Region der kleinen ribosomalen Untereinheit kann die mRNA so ausrichten, dass das Startcodon in die richtige Position gelangt. Die 16S-rRNA der bakteriellen 30S-Untereinheit paart mit der Region vor dem Startcodon. Dadurch wird der Startbereich am Ribosom ausgerichtet.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Bakterielle Initiation"
+        "Bakterielle Translationsinitiation"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Bakterielle Initiation"
+        "Bakterielle Translationsinitiation"
       ],
-      "questionGoal": "Bakterielle Initiation",
+      "questionGoal": "Den Kontakt für die Positionierung der kleinen Untereinheit vom Kontakt zur Startcodonerkennung trennen",
       "structuredExplanation": {
-        "coreIdea": "Bakterielle Initiation",
-        "correctReasoning": "Diese positioniert die kleine Untereinheit nahe dem Start.",
+        "coreIdea": "Eine komplementäre Region der kleinen ribosomalen Untereinheit kann die mRNA so ausrichten, dass das Startcodon in die richtige Position gelangt.",
+        "correctReasoning": "Die 16S-rRNA der bakteriellen 30S-Untereinheit paart mit der Region vor dem Startcodon. Dadurch wird der Startbereich am Ribosom ausgerichtet.",
         "wrongAnswerExplanations": {
-          "A": "Bakterielle Initiation verwendet typischerweise Shine-Dalgarno-Paarung.",
-          "C": "Sigma erkennt Transkriptionspromotoren, nicht das Startcodon.",
-          "D": "Das Ribosom bindet die mRNA.",
-          "E": "Releasefaktoren beenden Translation."
-        }
+          "A": "Die typische Kappenerkennung läuft im eukaryotischen Zytosol über Proteinfaktoren. Eine 18S-rRNA gehört dort zur 40S-Untereinheit.",
+          "C": "Die 23S-rRNA gehört zur grossen 50S-Untereinheit. Für die hier gefragte Positionierung ist die kleine Untereinheit zuständig.",
+          "D": "Diese Paarung identifiziert das Startcodon selbst. Gefragt ist der Kontakt mit einer Region davor.",
+          "E": "Das CCA-Ende trägt die Aminosäure. Die Erkennung eines Codons erfolgt am anderen Ende der tRNA."
+        },
+        "references": [
+          {
+            "title": "Initiation of mRNA Translation in Bacteria · Initiator-tRNA und Startkomplex",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611024/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Welche tRNA besetzt beim regulären Start zuerst die P-Stelle?",
+      "stem": "Ein menschliches zytosolisches Ribosom hat sich am AUG-Startcodon zusammengefügt. Die erste Peptidbindung steht noch aus. Welche tRNA sitzt jetzt am Startcodon in der P-Stelle?",
       "options": [
         {
-          "text": "Die erste elongierende Aminoacyl-tRNA an der A-Stelle.",
+          "text": "Eine Elongator-tRNA für ein internes Methionin",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine unbeladene tRNA an der E-Stelle.",
+          "text": "Eine bei der Bindung an AUG entladene Initiator-tRNA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die passende Initiator-tRNA.",
+          "text": "Die mit Methionin beladene Initiator-tRNA",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Ein proteinärer Releasefaktor in der P-Stelle.",
+          "text": "Die mit Formylmethionin beladene bakterielle Initiator-tRNA",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine normale Elongator-tRNA unabhängig vom Startcodon.",
+          "text": "Die für das zweite Codon passende Elongator-tRNA",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Initiator-tRNA beginnt direkt in der P-Stelle. B: Die E-Stelle dient dem Austritt. C: Sie unterscheidet sich funktionell von eintretenden Elongator-tRNAs. D: Er erkennt Stopcodons gewöhnlich an der A-Stelle. E: Eine spezialisierte Initiator-tRNA wird benötigt. Quelle: Originalunterlagen, PDF-S. 11,14–15.",
+      "explanation": "Die Initiator-tRNA besetzt direkt die P-Stelle. Die Aminoacyl-tRNA für das nächste Codon gelangt anschliessend in die A-Stelle. Das Startcodon ist in der P-Stelle mit dem Anticodon dieser tRNA gepaart. Ihr Methionin wird zum Anfang der neuen Kette.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Initiator-tRNA"
+        "P-Stelle bei der Initiation"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Initiator-tRNA"
+        "P-Stelle bei der Initiation"
       ],
-      "questionGoal": "Initiator-tRNA",
+      "questionGoal": "Die Besetzung der P-Stelle aus dem Zeitpunkt vor der ersten Peptidbindung folgern",
       "structuredExplanation": {
-        "coreIdea": "Initiator-tRNA",
-        "correctReasoning": "Sie unterscheidet sich funktionell von eintretenden Elongator-tRNAs.",
+        "coreIdea": "Die Initiator-tRNA besetzt direkt die P-Stelle. Die Aminoacyl-tRNA für das nächste Codon gelangt anschliessend in die A-Stelle.",
+        "correctReasoning": "Das Startcodon ist in der P-Stelle mit dem Anticodon dieser tRNA gepaart. Ihr Methionin wird zum Anfang der neuen Kette.",
         "wrongAnswerExplanations": {
-          "A": "Die Initiator-tRNA beginnt direkt in der P-Stelle.",
-          "B": "Die E-Stelle dient dem Austritt.",
-          "D": "Er erkennt Stopcodons gewöhnlich an der A-Stelle.",
-          "E": "Eine spezialisierte Initiator-tRNA wird benötigt."
-        }
+          "A": "Sie kann ein AUG während der Elongation lesen. Für den Start gibt es eine gesonderte Initiator-tRNA.",
+          "B": "Vor dem ersten Peptidyltransfer trägt die Initiator-tRNA noch ihre Aminosäure.",
+          "D": "Formylmethionin ist für den typischen bakteriellen Start charakteristisch. Gefragt ist das menschliche Zytosol.",
+          "E": "Diese tRNA trifft als Nächstes in der A-Stelle ein. Die P-Stelle ist bereits der Startposition zugeordnet."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "NCBI Bookshelf · Mechanism of Translation Initiation in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK6597/?report=printable"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q07",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Welche Komponente trägt wesentlich die Peptidyltransferaseaktivität?",
+      "stem": "Eine neu eingetretene, korrekt beladene tRNA paart mit ihrem Codon. Die wachsende Kette bleibt jedoch an ihrer bisherigen Träger-tRNA gebunden. Die neue Peptidbindung fehlt. Welche Komponente katalysiert den ausgebliebenen Schritt?",
       "options": [
         {
-          "text": "Die kleine ribosomale Untereinheit allein.",
+          "text": "Die rRNA im Decodierungszentrum der kleinen Untereinheit",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Aminoacyl-tRNA-Synthetase.",
+          "text": "Die Aminoacyl-tRNA-Synthetase der neu ankommenden tRNA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "rRNA der grossen Untereinheit.",
+          "text": "Die rRNA im Peptidyltransferasezentrum der grossen Untereinheit",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Der Elongationsfaktor für Translokation.",
+          "text": "Der GTP-abhängige Faktor für die Translokation des Ribosoms",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das Anticodon der eintretenden tRNA allein.",
+          "text": "Das Anticodon der neu eingetretenen Aminoacyl-tRNA",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie ist wesentlich für Decodierung, nicht das Peptidyltransferasezentrum. B: Diese belädt tRNA vor der ribosomalen Peptidbildung. C: Das katalytische Zentrum ist RNA-basiert. D: Er verschiebt das Ribosom, katalysiert nicht die Peptidbindung. E: Codonerkennung ersetzt nicht die ribosomale Katalyse. Quelle: Originalunterlagen, PDF-S. 11–12,16.",
+      "explanation": "Das Peptidyltransferasezentrum der grossen ribosomalen Untereinheit wird wesentlich durch rRNA gebildet. Bei besetzter A- und P-Stelle ermöglicht dieses Zentrum den Transfer der Kette auf die Aminogruppe der neu angekommenen Aminosäure. Genau die dafür nötige Peptidbindung fehlt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Peptidbindung"
+        "Peptidyltransferasezentrum"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Peptidbindung"
+        "Peptidyltransferasezentrum"
       ],
-      "questionGoal": "Peptidbindung",
+      "questionGoal": "Aus korrekter Codonpaarung bei ausbleibender Kettenübertragung auf das betroffene ribosomale Zentrum schliessen",
       "structuredExplanation": {
-        "coreIdea": "Peptidbindung",
-        "correctReasoning": "Das katalytische Zentrum ist RNA-basiert.",
+        "coreIdea": "Das Peptidyltransferasezentrum der grossen ribosomalen Untereinheit wird wesentlich durch rRNA gebildet.",
+        "correctReasoning": "Bei besetzter A- und P-Stelle ermöglicht dieses Zentrum den Transfer der Kette auf die Aminogruppe der neu angekommenen Aminosäure. Genau die dafür nötige Peptidbindung fehlt.",
         "wrongAnswerExplanations": {
-          "A": "Sie ist wesentlich für Decodierung, nicht das Peptidyltransferasezentrum.",
-          "B": "Diese belädt tRNA vor der ribosomalen Peptidbildung.",
-          "D": "Er verschiebt das Ribosom, katalysiert nicht die Peptidbindung.",
-          "E": "Codonerkennung ersetzt nicht die ribosomale Katalyse."
-        }
+          "A": "Dort wird die Codon-Anticodon-Paarung kontrolliert. Diese ist im beschriebenen Zustand bereits gelungen.",
+          "B": "Die Synthetase hat die passende Aminosäure zuvor an die tRNA gekoppelt. Der Befund bestätigt diesen Schritt.",
+          "D": "Bei einer isolierten Störung der Translokation wäre die Kette bereits auf die tRNA der A-Stelle übergegangen.",
+          "E": "Es sorgt am gegenüberliegenden Ende der tRNA für die passende Basenpaarung und bildet die Peptidbindung nicht selbst."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Was beschreibt die Translokation während der Elongation?",
+      "stem": "Das Schema zeigt die klassische Besetzung der tRNA-Stellen während der Elongation. Welchen Zustand erreicht das Ribosom mit dem nächsten vollständigen Translokationsschritt, bevor eine weitere tRNA bindet?",
       "options": [
         {
-          "text": "Beladung einer freien tRNA mit Aminosäure.",
+          "text": "X wechselt in die A-Stelle und Y gelangt mit der Kette in die P-Stelle.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Vorrücken des Ribosoms mit Verschiebung der tRNA-Besetzung.",
+          "text": "X gelangt zur E-Stelle und Y trägt die Kette in der P-Stelle.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Übertragung der wachsenden Kette auf die A-Stellen-tRNA.",
+          "text": "X übernimmt die Kette von Y und bleibt mit ihr in der P-Stelle.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Freisetzung des Proteins am Stopcodon.",
+          "text": "X verlässt das Ribosom und Y gibt die Kette an der A-Stelle frei.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Anlagerung der ersten Ribosomenuntereinheit an die Startregion.",
+          "text": "X bleibt in der P-Stelle und Y wandert mit der Kette direkt zur E-Stelle.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist Aminoacylierung vor der Translation. B: Die nächste mRNA-Triplettposition wird zugänglich. C: Dies ist Peptidyltransfer, nicht die folgende Verschiebung. D: Dies ist Termination. E: Dies gehört zur Initiation. Quelle: Originalunterlagen, PDF-S. 16.",
+      "explanation": "Nach dem Peptidyltransfer bewegt sich das Ribosom um ein Codon weiter. Die tRNAs verschieben sich dabei relativ zu den Bindungsstellen. Die Kette liegt bereits auf Y. Beim Vorrücken des Ribosoms um drei Nukleotide rückt Y von A nach P und X von P in Richtung Ausgang. Die A-Stelle wird frei.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Translokation"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "mechanism",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Translokation"
-      ],
-      "questionGoal": "Translokation",
-      "structuredExplanation": {
-        "coreIdea": "Translokation",
-        "correctReasoning": "Die nächste mRNA-Triplettposition wird zugänglich.",
-        "wrongAnswerExplanations": {
-          "A": "Dies ist Aminoacylierung vor der Translation.",
-          "C": "Dies ist Peptidyltransfer, nicht die folgende Verschiebung.",
-          "D": "Dies ist Termination.",
-          "E": "Dies gehört zur Initiation."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb22_q09",
-      "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
-      "learningObjectiveIds": [
-        "lo3"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB22",
-      "stem": "Im vereinfachten Modell werden pro Elongationsschritt ATP→AMP und zwei GTP→GDP umgesetzt. Wie viele energiereiche Bindungen werden beansprucht?",
-      "options": [
-        {
-          "text": "Drei.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Eine.",
-          "correct": false,
-          "id": "B"
-        },
-        {
-          "text": "Vier.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Acht.",
-          "correct": false,
-          "id": "D"
-        },
-        {
-          "text": "Zwei.",
-          "correct": false,
-          "id": "E"
-        }
-      ],
-      "explanation": "A: ATP→AMP ist nicht bloss ATP→ADP. B: Die GTP-Schritte und ATP-Aktivierung fehlen darin. C: ATP→AMP zählt mit anschliessender PPi-Hydrolyse als zwei. D: Das Modell enthält keine acht entsprechenden Umsätze. E: Dies zählt nur die zwei GTP-Umsätze. Quelle: Originalunterlagen, PDF-S. 16.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB22",
-        "Energiebilanz"
+        "Translokation nach dem Peptidyltransfer"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Energiebilanz"
+        "Translokation nach dem Peptidyltransfer"
       ],
-      "questionGoal": "Energiebilanz",
+      "questionGoal": "Aus der Lage der Kette im Ribosomenschema die nächsten Positionen beider tRNAs ableiten",
       "structuredExplanation": {
-        "coreIdea": "Energiebilanz",
-        "correctReasoning": "ATP→AMP zählt mit anschliessender PPi-Hydrolyse als zwei.",
+        "coreIdea": "Nach dem Peptidyltransfer bewegt sich das Ribosom um ein Codon weiter. Die tRNAs verschieben sich dabei relativ zu den Bindungsstellen.",
+        "correctReasoning": "Die Kette liegt bereits auf Y. Beim Vorrücken des Ribosoms um drei Nukleotide rückt Y von A nach P und X von P in Richtung Ausgang. Die A-Stelle wird frei.",
         "wrongAnswerExplanations": {
-          "A": "ATP→AMP ist nicht bloss ATP→ADP.",
-          "B": "Die GTP-Schritte und ATP-Aktivierung fehlen darin.",
-          "D": "Das Modell enthält keine acht entsprechenden Umsätze.",
-          "E": "Dies zählt nur die zwei GTP-Umsätze."
+          "A": "X ist bereits entladen und gelangt beim Vorrücken zur Austrittsstelle. Zu Beginn befindet sich Y noch in der A-Stelle.",
+          "C": "Das wäre ein Rücktransfer der Kette. Der Peptidyltransfer auf Y ist bereits erfolgt, die folgende Bewegung verschiebt die tRNAs.",
+          "D": "Die Abgabe der fertigen Kette gehört zur Termination. Im gezeigten Elongationsschritt bleibt die Kette an Y gebunden.",
+          "E": "Die E-Stelle dient der Entlassung der entladenen tRNA. Y mit der Kette wird im nächsten Schritt zur P-Stellen-tRNA."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "NCBI Bookshelf · Translation Phases in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK586875/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Die mRNA verläuft von 5′ nach 3′. Im Ribosom folgen E-, P- und A-Stelle. E ist leer, in P sitzt die unbeladene tRNA X und in A die tRNA Y mit einer Peptidkette."
         }
+      ]
+    },
+    {
+      "id": "j1_s1_b4_kvb22_q09",
+      "type": "A",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3",
+        "lo1"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB22",
+      "stem": "Eine begonnene Polypeptidkette wächst um fünf Reste. Für jede der fünf tRNA-Beladungen wird ATP zu AMP und Pyrophosphat umgesetzt, das Pyrophosphat wird hydrolysiert. Pro Einbau werden zudem zwei GTP zu GDP umgesetzt. Wie viele energiereiche Phosphatbindungen sind in diesem Modell insgesamt einzurechnen?",
+      "options": [
+        {
+          "text": "15 Bindungen",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "5 Bindungen",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "20 Bindungen",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "25 Bindungen",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "10 Bindungen",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "Für eine tRNA-Beladung mit ATP-Spaltung zu AMP und anschliessender Pyrophosphathydrolyse zählen zwei energiereiche Bindungen. Jede GTP-Spaltung zu GDP zählt einmal. Fünf Beladungen kosten 5 × 2 = 10 Bindungsäquivalente. Anlieferung und Translokation kosten zusammen nochmals 5 × 2 = 10. Die Kette war bereits begonnen, die Initiation fällt hier weg.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB22",
+        "Energiebilanz der Elongation"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Energiebilanz der Elongation"
+      ],
+      "questionGoal": "Molekülzahl und Energieäquivalente für mehrere Verlängerungen mit tRNA-Beladung getrennt bilanzieren",
+      "structuredExplanation": {
+        "coreIdea": "Für eine tRNA-Beladung mit ATP-Spaltung zu AMP und anschliessender Pyrophosphathydrolyse zählen zwei energiereiche Bindungen. Jede GTP-Spaltung zu GDP zählt einmal.",
+        "correctReasoning": "Fünf Beladungen kosten 5 × 2 = 10 Bindungsäquivalente. Anlieferung und Translokation kosten zusammen nochmals 5 × 2 = 10. Die Kette war bereits begonnen, die Initiation fällt hier weg.",
+        "wrongAnswerExplanations": {
+          "A": "Die Anzahl der eingesetzten Nukleosidtriphosphate beträgt 5 + 10 = 15. Pro ATP wird jedoch ein weiteres Bindungsäquivalent durch die Pyrophosphathydrolyse verbraucht.",
+          "B": "Diese Zahl berücksichtigt pro neuem Rest nur einen einzelnen Umsatz. Sowohl Beladung als auch die zwei GTP-abhängigen Schritte gehen in die Bilanz ein.",
+          "D": "Dazu müsste pro Rest ein weiterer Umsatz berechnet werden. Die Peptidbindung nutzt die aktivierte Esterbindung und kostet im Modell kein zusätzliches ATP.",
+          "E": "Zehn Bindungen decken die beiden GTP-abhängigen Schritte für fünf Reste. Der Aufwand für die Beladungen fehlt."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -630,125 +720,146 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Ein Stopcodon gelangt in die A-Stelle. Was ermöglicht die Freisetzung des Polypeptids?",
+      "stem": "Ein reguläres Stopcodon erreicht die A-Stelle. Das vollständige Polypeptid hängt noch an der tRNA der P-Stelle. Welche Reaktion setzt es als intakte Kette frei?",
       "options": [
         {
-          "text": "Eine passende Aminoacyl-tRNA für das Stopcodon.",
+          "text": "Eine zum Stopcodon passende tRNA übernimmt die Kette von der P-Stellen-tRNA.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Freisetzungsfaktor fördert die Hydrolyse der Peptidyl-tRNA-Bindung.",
+          "text": "Ein Freisetzungsfaktor fördert die Hydrolyse der Bindung zwischen Peptid und tRNA.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die DNA-Polymerase entfernt das Stopcodon aus mRNA.",
+          "text": "Ein Freisetzungsfaktor spaltet die Bindung zwischen Stopcodon und vorigem Codon.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Peptidbindung zwischen jeder einzelnen Aminosäure wird gespalten.",
+          "text": "Eine Peptidase hydrolysiert die letzte Peptidbindung der gebildeten Kette.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Initiator-tRNA bindet erneut in die E-Stelle.",
+          "text": "Ein Elongationsfaktor löst die Basenpaarung zwischen der tRNA und der mRNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Im Standardfall erkennt ein Protein das Stopcodon. B: Dadurch wird die Kette vom Träger getrennt. C: DNA-Polymerasen übernehmen keine normale Translationstermination. D: Freigesetzt wird die Kette von der tRNA, nicht vollständig zerlegt. E: Dies erklärt keine Kettenfreisetzung. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Ein Freisetzungsfaktor ermöglicht am Stopcodon die Hydrolyse der Esterbindung zwischen dem Polypeptid und der tRNA. Ein Wassermolekül spaltet die Esterbindung am Träger. Dadurch wird das C-terminale Ende frei und die Peptidbindungen innerhalb der Kette bleiben erhalten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Termination"
+        "Translationstermination"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Termination"
+        "Translationstermination"
       ],
-      "questionGoal": "Termination",
+      "questionGoal": "Die bei der Freisetzung gespaltene Bindung zwischen Träger und Produkt identifizieren",
       "structuredExplanation": {
-        "coreIdea": "Termination",
-        "correctReasoning": "Dadurch wird die Kette vom Träger getrennt.",
+        "coreIdea": "Ein Freisetzungsfaktor ermöglicht am Stopcodon die Hydrolyse der Esterbindung zwischen dem Polypeptid und der tRNA.",
+        "correctReasoning": "Ein Wassermolekül spaltet die Esterbindung am Träger. Dadurch wird das C-terminale Ende frei und die Peptidbindungen innerhalb der Kette bleiben erhalten.",
         "wrongAnswerExplanations": {
-          "A": "Im Standardfall erkennt ein Protein das Stopcodon.",
-          "C": "DNA-Polymerasen übernehmen keine normale Translationstermination.",
-          "D": "Freigesetzt wird die Kette von der tRNA, nicht vollständig zerlegt.",
-          "E": "Dies erklärt keine Kettenfreisetzung."
-        }
+          "A": "Bei regulärer Termination wird das Signal durch ein Protein erkannt. Eine weitere Aminoacyl-tRNA würde die Kette verlängern.",
+          "C": "Ein Schnitt in der mRNA würde die Esterbindung zwischen Peptid und tRNA bestehen lassen.",
+          "D": "Dabei ginge der letzte Aminosäurerest verloren. Die geforderte intakte Kette entsteht durch Trennung vom RNA-Träger.",
+          "E": "Das Aufheben der Basenpaarung löst die kovalente Bindung der Kette an die tRNA nicht."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "NCBI Bookshelf · Translation Phases in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK586875/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Warum kann eine tRNA mehr als ein synonymes Codon erkennen?",
+      "stem": "Eine Alanin-tRNA kann die Codons 5′-GCU-3′, 5′-GCC-3′ und 5′-GCA-3′ erkennen. Ihr Anticodon enthält Inosin. Wo liegt der variable Basenkontakt, wenn beide Tripletts jeweils von 5′ nach 3′ nummeriert werden?",
       "options": [
         {
-          "text": "Die erste und zweite Codonposition sind stets völlig unselektiv.",
+          "text": "An Codonposition 3 und Anticodonposition 3",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die tRNA wird vor jeder Bindung mit einer beliebigen neuen Aminosäure beladen.",
+          "text": "An Codonposition 1 und Anticodonposition 3",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das Ribosom verschiebt bei synonymen Codons regulär den Leserahmen um eine Base.",
+          "text": "An Codonposition 2 und Anticodonposition 2",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bestimmte Paarungen an der dritten Codonposition sind variabel.",
+          "text": "An Codonposition 3 und Anticodonposition 1",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Jede tRNA besitzt mehrere beliebig austauschbare Anticodons gleichzeitig.",
+          "text": "An Codonposition 1 und Anticodonposition 1",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Flexibilität betrifft besonders die dritte Position. B: Synonyme Erkennung ändert nicht willkürlich ihre Beladung. C: Wobble betrifft Paarung an der dritten Codonposition, keine regelhafte Leserasterverschiebung. D: Die erste Anticodonposition kann Wobble-Paarungen erlauben. E: Eine definierte Anticodonsequenz kann bestimmte variable Paarungen ermöglichen. Quelle: Originalunterlagen, PDF-S. 19.",
+      "explanation": "Das Codon und das Anticodon paaren antiparallel. Die dritte Codonbase liegt der ersten Base des Anticodons gegenüber. Die Codons unterscheiden sich am 3′-Ende. Diesem steht das 5′-Ende des Anticodons gegenüber. Inosin an dieser Position kann mit U, C oder A paaren.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Wobble"
+        "Wobble und Antiparallelität"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wobble"
+        "Wobble und Antiparallelität"
       ],
-      "questionGoal": "Wobble",
+      "questionGoal": "Die variable Codonposition der gegenüberliegenden Anticodonposition zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Wobble",
-        "correctReasoning": "Die erste Anticodonposition kann Wobble-Paarungen erlauben.",
+        "coreIdea": "Das Codon und das Anticodon paaren antiparallel. Die dritte Codonbase liegt der ersten Base des Anticodons gegenüber.",
+        "correctReasoning": "Die Codons unterscheiden sich am 3′-Ende. Diesem steht das 5′-Ende des Anticodons gegenüber. Inosin an dieser Position kann mit U, C oder A paaren.",
         "wrongAnswerExplanations": {
-          "A": "Die Flexibilität betrifft besonders die dritte Position.",
-          "B": "Synonyme Erkennung ändert nicht willkürlich ihre Beladung.",
-          "C": "Wobble betrifft Paarung an der dritten Codonposition, keine regelhafte Leserasterverschiebung.",
-          "E": "Eine definierte Anticodonsequenz kann bestimmte variable Paarungen ermöglichen."
-        }
+          "A": "Die dritte Codonbase ist variabel. Bei antiparalleler Orientierung trifft sie aber auf das gegenüberliegende 5′-Ende des Anticodons.",
+          "B": "Diese Positionen liegen einander gegenüber, doch alle drei Codons tragen an ihrer ersten Position dasselbe G.",
+          "C": "Die zentralen Positionen passen räumlich zusammen. In den angegebenen Codons steht in der Mitte jeweils C.",
+          "E": "Die beiden 5′-Enden liegen bei antiparalleler Paarung auf entgegengesetzten Seiten. Die erste Codonbase ist zudem konstant."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -762,59 +873,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Mehrere Ribosomen übersetzen gleichzeitig dieselbe mRNA. Welcher Vorteil entsteht?",
+      "stem": "Vier Ribosomen übersetzen zeitversetzt denselben codierenden Abschnitt einer mRNA. Die Geschwindigkeit jedes Ribosoms ist unverändert. Warum können pro Minute mehr fertige Proteine entstehen?",
       "options": [
         {
-          "text": "Viele Proteinkopien können parallel entstehen.",
+          "text": "Ein weiteres Ribosom beginnt mit der Synthese, bevor das vorherige fertig ist.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Das Protein wird dadurch in umgekehrter Aminosäurereihenfolge gebildet.",
+          "text": "Jedes Ribosom benötigt für das gesamte Protein nur noch ein Viertel der Zeit.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die mRNA muss vor jeder Translation genomisch dupliziert werden.",
+          "text": "Jedes Ribosom bildet einen anderen Teil, der später mit den übrigen Teilen verknüpft wird.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Jedes Ribosom übersetzt nur ein Drittel der Kette, die später ligiert wird.",
+          "text": "Das erste Ribosom belädt die tRNAs für die drei nachfolgenden Ribosomen.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Beladung der tRNAs wird dadurch ATP-unabhängig.",
+          "text": "Mit jedem weiteren Ribosom entsteht ein zusätzliches Cistron auf derselben mRNA.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ein Transkript wird mehrfach genutzt. B: Mehrere Ribosomen ändern die Leserichtung nicht. C: Mehrere Ribosomen können dieselbe mRNA nutzen. D: Jedes erzeugt im Regelfall ein vollständiges Produkt. E: Polysomen beseitigen diesen Energiebedarf nicht. Quelle: Originalunterlagen, PDF-S. 22–23.",
+      "explanation": "In einem Polysom überlappen sich mehrere Translationsrunden auf derselben mRNA. Jedes Ribosom synthetisiert eine eigene Kette. Sobald der Startbereich wieder zugänglich ist, kann die nächste Runde beginnen. Mehrere Ketten wachsen gleichzeitig, ohne dass ein einzelnes Ribosom schneller arbeiten muss.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Polysomen"
+        "Parallele Translation im Polysom"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Polysomen"
+        "Parallele Translation im Polysom"
       ],
-      "questionGoal": "Polysomen",
+      "questionGoal": "Die Zahl zeitgleich wachsender Ketten von der Geschwindigkeit eines einzelnen Ribosoms unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Polysomen",
-        "correctReasoning": "Ein Transkript wird mehrfach genutzt.",
+        "coreIdea": "In einem Polysom überlappen sich mehrere Translationsrunden auf derselben mRNA. Jedes Ribosom synthetisiert eine eigene Kette.",
+        "correctReasoning": "Sobald der Startbereich wieder zugänglich ist, kann die nächste Runde beginnen. Mehrere Ketten wachsen gleichzeitig, ohne dass ein einzelnes Ribosom schneller arbeiten muss.",
         "wrongAnswerExplanations": {
-          "B": "Mehrere Ribosomen ändern die Leserichtung nicht.",
-          "C": "Mehrere Ribosomen können dieselbe mRNA nutzen.",
-          "D": "Jedes erzeugt im Regelfall ein vollständiges Produkt.",
-          "E": "Polysomen beseitigen diesen Energiebedarf nicht."
-        }
+          "B": "Bei gleicher Geschwindigkeit und gleicher Länge bleibt die Durchlaufzeit eines Ribosoms gleich.",
+          "C": "Jedes Ribosom liest denselben codierenden Abschnitt vom Start bis zum Stopcodon. Die Ketten entstehen unabhängig voneinander.",
+          "D": "Die Beladung erfolgt durch Aminoacyl-tRNA-Synthetasen. Der zeitliche Vorteil beruht auf der gleichzeitigen Nutzung der Vorlage.",
+          "E": "Die Zahl der Cistrons folgt aus der Gliederung der RNA. Mehrfaches Ablesen ändert diese Gliederung nicht."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -828,115 +949,135 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Codons und Cistrons werden einer mRNA zugeordnet. Welche Aussagen zum Code und Transkript sind richtig?",
+      "stem": "Eine bakterielle mRNA enthält zwei nacheinander liegende Abschnitte mit je einem eigenen Translationsstart und Stopcodon. Der erste Abschnitt enthält zusätzlich ein internes AUG im Leserahmen. Es gilt der Standardcode. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Ein Stopcodon wird regulär durch Glycin-tRNA erkannt.",
+          "text": "Am ersten Stopcodon wird eine besondere beladene tRNA benötigt, die die beiden Proteine trennt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Jedes AUG einer mRNA muss zwingend als Start dienen.",
+          "text": "Mit dem internen AUG ist ein dritter unabhängig übersetzter Abschnitt nachgewiesen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Vier Basen erlauben nur 16 verschiedene Tripletts.",
+          "text": "Mit vier RNA-Basen bleiben nach Abzug der drei Stopcodons 16 verschiedene codierende Tripletts.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Eine bakterielle mRNA kann mehrere Cistrons tragen.",
+          "text": "Die beiden Abschnitte derselben mRNA tragen die Information für zwei getrennt synthetisierte Polypeptide.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Freisetzungsfaktoren vermitteln die Termination. B: Initiationskontext und Leseraster sind wichtig. C: Vier hoch drei ergibt 64; 16 wäre die Zahl der Dupletts. D: Mehrere Proteine können gemeinsam codiert sein. Quelle: Originalunterlagen, PDF-S. 3–6.",
+      "explanation": "Eine mRNA kann mehrere getrennt übersetzte Abschnitte enthalten. Die Funktion eines AUG hängt dabei von seiner Position und dem Initiationskontext ab. Zwei Paare aus Start und Stopp sind mit einer polycistronischen mRNA vereinbar. Ein internes AUG kann Methionin codieren. Von 64 möglichen Tripletts dienen drei der regulären Termination. Ein Freisetzungsfaktor löst die erste Kette von ihrer tRNA. Für das nächste Protein erfolgt eine eigene Initiation. Während der Elongation kann das Ribosom ein internes AUG als Methionin lesen. Für einen eigenen Start fehlen weitere Angaben. Vier Möglichkeiten pro Position ergeben 4 × 4 × 4 = 64 Tripletts. Nach Abzug von drei bleiben 61. Jeder der beiden Abschnitte kann mit einem eigenen Start beginnen und mit einem eigenen Stopp enden. Damit können auf einer Vorlage zwei Produkte entstehen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Code und mRNA"
+        "Codons und Cistrons"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Code und mRNA"
+        "Codons und Cistrons"
       ],
-      "questionGoal": "Code und mRNA",
+      "questionGoal": "Die Bedeutung mehrerer AUG- und Stoppsignale auf einer gemeinsamen mRNA beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Code und mRNA",
-        "correctReasoning": "Mehrere Proteine können gemeinsam codiert sein.",
+        "coreIdea": "Eine mRNA kann mehrere getrennt übersetzte Abschnitte enthalten. Die Funktion eines AUG hängt dabei von seiner Position und dem Initiationskontext ab.",
+        "correctReasoning": "Zwei Paare aus Start und Stopp sind mit einer polycistronischen mRNA vereinbar. Ein internes AUG kann Methionin codieren. Von 64 möglichen Tripletts dienen drei der regulären Termination.",
         "wrongAnswerExplanations": {
-          "A": "Freisetzungsfaktoren vermitteln die Termination.",
-          "B": "Initiationskontext und Leseraster sind wichtig.",
-          "C": "Vier hoch drei ergibt 64; 16 wäre die Zahl der Dupletts.",
-          "D": "Mehrere Proteine können gemeinsam codiert sein."
-        }
+          "A": "Ein Freisetzungsfaktor löst die erste Kette von ihrer tRNA. Für das nächste Protein erfolgt eine eigene Initiation.",
+          "B": "Während der Elongation kann das Ribosom ein internes AUG als Methionin lesen. Für einen eigenen Start fehlen weitere Angaben.",
+          "C": "Vier Möglichkeiten pro Position ergeben 4 × 4 × 4 = 64 Tripletts. Nach Abzug von drei bleiben 61.",
+          "D": "Jeder der beiden Abschnitte kann mit einem eigenen Start beginnen und mit einem eigenen Stopp enden. Damit können auf einer Vorlage zwei Produkte entstehen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Eine tRNA wird gefaltet, mit Aminosäure beladen und an ein Codon gebunden. Welche Aussagen sind richtig?",
+      "stem": "Eine tRNA erkennt das Codon 5′-GAA-3′ durch reguläre Basenpaarung. Sie ist als Kleeblatt und als räumliche L-Form dargestellt. Beurteile Struktur und Funktion dieser tRNA.",
       "options": [
         {
-          "text": "Ein Anticodon paart antiparallel mit dem Codon.",
+          "text": "Bei regulärer Paarung liegt dem Codon das Anticodon 3′-CUU-5′ gegenüber.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine tRNA besitzt definierte Sekundär- und Tertiärstruktur.",
+          "text": "Das Kleeblatt beschreibt die Sekundärstruktur und die L-Form die räumliche Faltung desselben Moleküls.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die tRNA-Beladung benötigt grundsätzlich keine Spezifität.",
+          "text": "Die Aminosäure wird über eine Peptidbindung mit dem terminalen Adenosin der tRNA verknüpft.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Aminoacylierung von tRNA benötigt ATP, ohne DNA zu synthetisieren.",
+          "text": "Die Synthetase aktiviert die Aminosäure zunächst mithilfe von ATP als Aminoacyl-AMP.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Dies verbindet Nucleinsäureinformation und Aminosäure. B: Kleeblatt und L-Form beschreiben unterschiedliche Ebenen. C: Fehlbeladung kann falsche Aminosäuren liefern. D: ATP aktiviert die Aminosäure für die Beladung. Quelle: Originalunterlagen, PDF-S. 7–9.",
+      "explanation": "Die tRNA verbindet zwei Erkennungsvorgänge. Die Synthetase ordnet eine Aminosäure zu, das Anticodon paart mit der mRNA. Das Anticodon liegt antiparallel zum Codon. Durch Faltung stehen seine Erkennungsfläche und das beladene Ende an getrennten Stellen. Die Synthetase aktiviert die Aminosäure und überträgt sie auf eine Ribose der tRNA. G paart mit C und beide A mit U. Das Anticodon verläuft in der angegebenen Gegenrichtung. Die gepaarten Stämme ergeben im flachen Schema ein Kleeblatt. Zusätzliche Kontakte stabilisieren die L-förmige Tertiärstruktur. Die Carboxylgruppe der Aminosäure reagiert mit einer Hydroxygruppe der Ribose. Die entstehende Esterbindung unterscheidet sich von der späteren Peptidbindung. Bei der Aktivierung wird Pyrophosphat frei. Anschliessend wird der Aminoacylrest auf das 3′-Ende der tRNA übertragen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "tRNA-Struktur"
+        "Faltung und Beladung einer tRNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "tRNA-Struktur"
+        "Faltung und Beladung einer tRNA"
       ],
-      "questionGoal": "tRNA-Struktur",
+      "questionGoal": "Dreidimensionale Struktur, Codonpaarung und chemische Bindung der Aminosäure verbinden",
       "structuredExplanation": {
-        "coreIdea": "tRNA-Struktur",
-        "correctReasoning": "Dies verbindet Nucleinsäureinformation und Aminosäure. Kleeblatt und L-Form beschreiben unterschiedliche Ebenen. ATP aktiviert die Aminosäure für die Beladung.",
+        "coreIdea": "Die tRNA verbindet zwei Erkennungsvorgänge. Die Synthetase ordnet eine Aminosäure zu, das Anticodon paart mit der mRNA.",
+        "correctReasoning": "Das Anticodon liegt antiparallel zum Codon. Durch Faltung stehen seine Erkennungsfläche und das beladene Ende an getrennten Stellen. Die Synthetase aktiviert die Aminosäure und überträgt sie auf eine Ribose der tRNA.",
         "wrongAnswerExplanations": {
-          "A": "Dies verbindet Nucleinsäureinformation und Aminosäure.",
-          "B": "Kleeblatt und L-Form beschreiben unterschiedliche Ebenen.",
-          "C": "Fehlbeladung kann falsche Aminosäuren liefern.",
-          "D": "ATP aktiviert die Aminosäure für die Beladung."
-        }
+          "A": "G paart mit C und beide A mit U. Das Anticodon verläuft in der angegebenen Gegenrichtung.",
+          "B": "Die gepaarten Stämme ergeben im flachen Schema ein Kleeblatt. Zusätzliche Kontakte stabilisieren die L-förmige Tertiärstruktur.",
+          "C": "Die Carboxylgruppe der Aminosäure reagiert mit einer Hydroxygruppe der Ribose. Die entstehende Esterbindung unterscheidet sich von der späteren Peptidbindung.",
+          "D": "Bei der Aktivierung wird Pyrophosphat frei. Anschliessend wird der Aminoacylrest auf das 3′-Ende der tRNA übertragen."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
@@ -950,305 +1091,367 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Ribosomenuntereinheiten und tRNA-Bindungsstellen werden verglichen. Welche Aussagen zum Aufbau sind richtig?",
+      "stem": "Ein zytosolisches Ribosom enthält eine kleine Untereinheit mit 18S-rRNA und eine grosse mit 28S-, 5,8S- und 5S-rRNA. Beurteile die Aussagen zum Vergleich mit einem Bakterienribosom.",
       "options": [
         {
-          "text": "Ribosomen enthalten RNA und Proteine.",
+          "text": "Sowohl die beschriebene als auch die bakterielle kleine Untereinheit enthalten rRNA und Proteine.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Svedberg-Werte sind nicht einfach additiv.",
+          "text": "Das beschriebene 80S-Ribosom setzt sich aus einer 40S- und einer 60S-Untereinheit zusammen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein 70S-Ribosom besteht aus 40S und 30S.",
+          "text": "Die 18S-rRNA ist ein typischer Bestandteil der kleinen Untereinheit des bakteriellen 70S-Ribosoms.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die A-Stelle ist die ausschliessliche Austrittsstelle entladener tRNAs.",
+          "text": "Im beschriebenen Ribosom wird die entladene tRNA nach der Translokation über die A-Stelle abgegeben.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Beide tragen zu Struktur und Funktion bei. B: Deshalb ergeben 40S und 60S gemeinsam 80S. C: Typisch sind 50S und 30S. D: Dafür dient die E-Stelle. Quelle: Originalunterlagen, PDF-S. 10–11.",
+      "explanation": "Die Zusammensetzung der rRNA unterscheidet das typische eukaryotische Zytosolribosom vom bakteriellen Ribosom. Die Kombination mit 18S- und 28S-rRNA spricht für ein 80S-Ribosom mit 40S- und 60S-Untereinheiten. Seine funktionellen Bindungsstellen lassen sich dennoch mit denjenigen bakterieller Ribosomen vergleichen. Die kleine Untereinheit besteht in beiden Fällen aus RNA und Proteinen. Die jeweilige grosse Untereinheit enthält ebenfalls beide Stoffklassen. S bezeichnet ein Sedimentationsverhalten, das auch von der Form abhängt. Die Werte der getrennten Untereinheiten werden daher nicht addiert. Die bakterielle 30S-Untereinheit enthält 16S-rRNA. Die genannte 18S-rRNA gehört zur eukaryotischen 40S-Untereinheit. Die entladene tRNA gelangt von der P- zur E-Stelle. Die A-Stelle nimmt im nächsten Elongationszyklus die eintretende tRNA auf.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Ribosomenbau"
+        "Ribosomenuntereinheiten"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ribosomenbau"
+        "Ribosomenuntereinheiten"
       ],
-      "questionGoal": "Ribosomenbau",
+      "questionGoal": "rRNA-Typen und Sedimentationswerte den funktionellen Untereinheiten zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Ribosomenbau",
-        "correctReasoning": "Beide tragen zu Struktur und Funktion bei. Deshalb ergeben 40S und 60S gemeinsam 80S.",
+        "coreIdea": "Die Zusammensetzung der rRNA unterscheidet das typische eukaryotische Zytosolribosom vom bakteriellen Ribosom.",
+        "correctReasoning": "Die Kombination mit 18S- und 28S-rRNA spricht für ein 80S-Ribosom mit 40S- und 60S-Untereinheiten. Seine funktionellen Bindungsstellen lassen sich dennoch mit denjenigen bakterieller Ribosomen vergleichen.",
         "wrongAnswerExplanations": {
-          "A": "Beide tragen zu Struktur und Funktion bei.",
-          "B": "Deshalb ergeben 40S und 60S gemeinsam 80S.",
-          "C": "Typisch sind 50S und 30S.",
-          "D": "Dafür dient die E-Stelle."
-        }
+          "A": "Die kleine Untereinheit besteht in beiden Fällen aus RNA und Proteinen. Die jeweilige grosse Untereinheit enthält ebenfalls beide Stoffklassen.",
+          "B": "S bezeichnet ein Sedimentationsverhalten, das auch von der Form abhängt. Die Werte der getrennten Untereinheiten werden daher nicht addiert.",
+          "C": "Die bakterielle 30S-Untereinheit enthält 16S-rRNA. Die genannte 18S-rRNA gehört zur eukaryotischen 40S-Untereinheit.",
+          "D": "Die entladene tRNA gelangt von der P- zur E-Stelle. Die A-Stelle nimmt im nächsten Elongationszyklus die eintretende tRNA auf."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Die Translation wird in Bakterien und in einer cap-abhängigen eukaryotischen Zelle gestartet. Welche Aussagen sind richtig?",
+      "stem": "Verglichen werden die typische kappenabhängige Initiation im menschlichen Zytosol und der Start an einer bakteriellen mRNA mit Shine-Dalgarno-Sequenz. Beurteile die Aufgaben der beteiligten Faktoren.",
       "options": [
         {
-          "text": "Initiator- und Elongator-tRNA sind überall zwingend identische Moleküle.",
+          "text": "Im menschlichen Zytosol bringt eIF2 mit GTP die für interne AUG-Codons zuständige Elongator-tRNA an die Startposition.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die grosse Untereinheit ersetzt die Erkennung des Startkontexts.",
+          "text": "Die eukaryotische 60S-Untereinheit sucht im 5′-Bereich zunächst das Startcodon und rekrutiert danach die 40S-Untereinheit.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Bei typischer cap-abhängiger Initiation wird die eukaryotische 5′-Region erkannt.",
+          "text": "Die Bindung von eIF4E an die 5′-Kappe fördert die Anlagerung des kleinen Initiationskomplexes an die mRNA.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die bakterielle Initiation verwendet typischerweise Formylmethionin.",
+          "text": "Die bakterielle Initiator-tRNA trägt beim typischen Start N-Formylmethionin.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie sind funktionell und strukturell unterscheidbar. B: Korrekte Positionierung bleibt erforderlich. C: Danach wird ein geeigneter Start gesucht. D: Die Initiator-tRNA trägt fMet. Quelle: Originalunterlagen, PDF-S. 13–15.",
+      "explanation": "Eukaryotische Initiationsfaktoren stellen den Kontakt zwischen mRNA, kleiner Untereinheit und Initiator-tRNA her. Die typische bakterielle Initiation nutzt andere Erkennungssignale. eIF2 mit GTP bindet die Initiator-tRNA, während Faktoren des eIF4-Komplexes den Kontakt zum 5′-Ende unterstützen. Die grosse Untereinheit tritt nach der Startauswahl hinzu. Beim bakteriellen Start trägt die Initiator-tRNA meist Formylmethionin. eIF2 bindet eine spezialisierte Methionin-Initiator-tRNA. Die Elongator-tRNA für interne AUG-Codons erfüllt eine andere Funktion. Der Komplex mit der kleinen 40S-Untereinheit sucht den geeigneten Start. Die 60S-Untereinheit kommt danach hinzu. Die Kappenbindung über eIF4E ist Teil des Kontakts zwischen der Vorlage und dem Komplex mit der kleinen Untereinheit. Die Formylierung kennzeichnet den typischen bakteriellen Start. Bei der Verlängerung an einem internen AUG wird dagegen Methionin eingebaut.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Initiationsvergleich"
+        "Initiationsfaktoren im Vergleich"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Initiationsvergleich"
+        "Initiationsfaktoren im Vergleich"
       ],
-      "questionGoal": "Initiationsvergleich",
+      "questionGoal": "Die Bindung an die Kappe, die Bereitstellung der Initiator-tRNA und den Beitritt der grossen Untereinheit ordnen",
       "structuredExplanation": {
-        "coreIdea": "Initiationsvergleich",
-        "correctReasoning": "Danach wird ein geeigneter Start gesucht. Die Initiator-tRNA trägt fMet.",
+        "coreIdea": "Eukaryotische Initiationsfaktoren stellen den Kontakt zwischen mRNA, kleiner Untereinheit und Initiator-tRNA her. Die typische bakterielle Initiation nutzt andere Erkennungssignale.",
+        "correctReasoning": "eIF2 mit GTP bindet die Initiator-tRNA, während Faktoren des eIF4-Komplexes den Kontakt zum 5′-Ende unterstützen. Die grosse Untereinheit tritt nach der Startauswahl hinzu. Beim bakteriellen Start trägt die Initiator-tRNA meist Formylmethionin.",
         "wrongAnswerExplanations": {
-          "A": "Sie sind funktionell und strukturell unterscheidbar.",
-          "B": "Korrekte Positionierung bleibt erforderlich.",
-          "C": "Danach wird ein geeigneter Start gesucht.",
-          "D": "Die Initiator-tRNA trägt fMet."
-        }
+          "A": "eIF2 bindet eine spezialisierte Methionin-Initiator-tRNA. Die Elongator-tRNA für interne AUG-Codons erfüllt eine andere Funktion.",
+          "B": "Der Komplex mit der kleinen 40S-Untereinheit sucht den geeigneten Start. Die 60S-Untereinheit kommt danach hinzu.",
+          "C": "Die Kappenbindung über eIF4E ist Teil des Kontakts zwischen der Vorlage und dem Komplex mit der kleinen Untereinheit.",
+          "D": "Die Formylierung kennzeichnet den typischen bakteriellen Start. Bei der Verlängerung an einem internen AUG wird dagegen Methionin eingebaut."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "NCBI Bookshelf · Mechanism of Translation Initiation in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK6597/?report=printable"
+          },
+          {
+            "title": "Initiation of mRNA Translation in Bacteria · Initiator-tRNA und Startkomplex",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4611024/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Während der Elongation wechseln tRNAs ihre Bindungsstellen und die Kette wird verlängert. Welche Aussagen zur Energie und Richtung sind richtig?",
+      "stem": "Zu Beginn eines Elongationszyklus hängt eine Kette aus zehn Resten an der tRNA der P-Stelle. Die tRNA für den elften Rest ist bereits beladen. Beurteile die Vorgänge bis zur Vorbereitung des zwölften Einbaus.",
       "options": [
         {
-          "text": "Beladene Elongator-tRNA wird zur A-Stelle gebracht.",
+          "text": "Die tRNA für den elften Rest wird im ersten Schritt dieses Zyklus an die A-Stelle gebracht.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Jede Peptidbindung wird direkt durch ATP-Hydrolyse am Peptidyltransferasezentrum angetrieben.",
+          "text": "Das Peptidyltransferasezentrum gewinnt die Energie für die neue Bindung aus der Spaltung eines weiteren ATP zu AMP.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "GTP-abhängige Faktoren unterstützen Anlieferung und Translokation.",
+          "text": "GTP-abhängige Elongationsfaktoren unterstützen sowohl die Anlieferung als auch die nachfolgende Translokation.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die wachsende Peptidkette wird bei der Peptidbindung von der A- auf die P-Stellen-tRNA übertragen.",
+          "text": "Bei der Bindungsbildung wird der elfte Rest auf die Zehnerkette übertragen, die dabei an ihrer bisherigen tRNA bleibt.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Codon-Anticodon-Paarung steuert die Auswahl. B: Die aktivierte tRNA-Bindung liefert den unmittelbaren Antrieb. C: Diese Schritte kosten Energie. D: Sie wird von der P-Stellen-tRNA auf die Aminogruppe der A-Stellen-tRNA übertragen. Quelle: Originalunterlagen, PDF-S. 16–18.",
+      "explanation": "Die Esterbindung an der tRNA liefert die chemische Voraussetzung für den Peptidyltransfer. GTP-abhängige Faktoren unterstützen die Bewegungen im Zyklus. Die ankommende tRNA bringt den elften Rest zur A-Stelle. Die Kette geht auf diesen Rest über. Erst danach bewegt sich die nun längere Peptidyl-tRNA in die P-Stelle. Dort liegt das nächste zu lesende Codon. Die passende tRNA kann über ihr Anticodon ausgewählt werden. Die Aktivierung mit ATP erfolgte bereits bei der tRNA-Beladung. Der Peptidyltransfer nutzt die energiereiche Esterbindung der Peptidyl-tRNA. Für die beiden Vorgänge wirken verschiedene Faktoren. Bei Eukaryoten sind dies eEF1A und eEF2. Die Aminogruppe des elften Rests übernimmt die Zehnerkette. Die Elferkette ist dadurch zunächst mit der neu eingetretenen tRNA verbunden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Elongationszyklus"
+        "Energiefluss im Elongationszyklus"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Elongationszyklus"
+        "Energiefluss im Elongationszyklus"
       ],
-      "questionGoal": "Elongationszyklus",
+      "questionGoal": "Die Energiequelle des Kettentransfers von der Energie für die Bewegung der tRNAs unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Elongationszyklus",
-        "correctReasoning": "Codon-Anticodon-Paarung steuert die Auswahl. Diese Schritte kosten Energie.",
+        "coreIdea": "Die Esterbindung an der tRNA liefert die chemische Voraussetzung für den Peptidyltransfer. GTP-abhängige Faktoren unterstützen die Bewegungen im Zyklus.",
+        "correctReasoning": "Die ankommende tRNA bringt den elften Rest zur A-Stelle. Die Kette geht auf diesen Rest über. Erst danach bewegt sich die nun längere Peptidyl-tRNA in die P-Stelle.",
         "wrongAnswerExplanations": {
-          "A": "Codon-Anticodon-Paarung steuert die Auswahl.",
-          "B": "Die aktivierte tRNA-Bindung liefert den unmittelbaren Antrieb.",
-          "C": "Diese Schritte kosten Energie.",
-          "D": "Sie wird von der P-Stellen-tRNA auf die Aminogruppe der A-Stellen-tRNA übertragen."
-        }
+          "A": "Dort liegt das nächste zu lesende Codon. Die passende tRNA kann über ihr Anticodon ausgewählt werden.",
+          "B": "Die Aktivierung mit ATP erfolgte bereits bei der tRNA-Beladung. Der Peptidyltransfer nutzt die energiereiche Esterbindung der Peptidyl-tRNA.",
+          "C": "Für die beiden Vorgänge wirken verschiedene Faktoren. Bei Eukaryoten sind dies eEF1A und eEF2.",
+          "D": "Die Aminogruppe des elften Rests übernimmt die Zehnerkette. Die Elferkette ist dadurch zunächst mit der neu eingetretenen tRNA verbunden."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          },
+          {
+            "title": "NCBI Bookshelf · Translation Phases in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK586875/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Ein Hemmstoff greift bevorzugt bakterielle Ribosomen an. Welche Aussagen zu Selektivität und Grenzen sind richtig?",
+      "stem": "Ein Wirkstoff hemmt die Proteinbildung an bakteriellen Ribosomen stärker als an menschlichen zytosolischen Ribosomen. Für Mitochondrien liegen keine Angaben vor. Beurteile, was aus diesem Vergleich folgt.",
       "options": [
         {
-          "text": "Mitochondriale Effekte können eine Grenze der Selektivität bilden.",
+          "text": "Eine Beeinträchtigung der mitochondrialen Translation bleibt trotz des Unterschieds möglich.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein Translationshemmer muss stets die DNA-Sequenz zerstören.",
+          "text": "Die Hemmung des Peptidyltransferasezentrums würde in erster Linie die Beladung freier tRNAs verhindern.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Unterschiede bakterieller Ribosomen ermöglichen selektive Hemmung.",
+          "text": "Unterschiede zwischen den ribosomalen Bindungsstellen bieten eine Erklärung für die ungleiche Hemmung.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Hemmung bakterieller Ribosomen beweist Wirksamkeit gegen jedes Virus.",
+          "text": "Die Hemmung bakterieller Ribosomen lässt auf einen vergleichbaren direkten Effekt an viruseigenen Ribosomen schliessen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Mitochondriale Translation ist nicht mit cytosolischer identisch. B: Die Proteinsynthese kann direkt gehemmt werden. C: Arzneistoffe können spezifische Bindungsstellen nutzen. D: Viren nutzen überwiegend Wirtsribosomen. Quelle: Originalunterlagen, PDF-S. 20.",
+      "explanation": "Die Selektivität eines Wirkstoffs hängt von den verglichenen ribosomalen Strukturen ab. Der Vergleich mit menschlichen Zytosolribosomen erfasst die Mitochondrien nicht. Unterschiede der Bindungsstellen können eine bevorzugte Hemmung bakterieller Ribosomen ermöglichen. Mitochondriale Ribosomen besitzen eigene Merkmale und können ebenfalls empfindlich sein. Mitochondriale Ribosomen unterscheiden sich vom zytosolischen Typ und teilen manche Merkmale mit bakteriellen Ribosomen. Die Empfindlichkeit kann daher anders ausfallen. Die Beladung katalysieren Synthetasen ausserhalb des Ribosoms. Das Peptidyltransferasezentrum wirkt später bei der Verknüpfung der Aminosäuren. Unterschiedlich geformte Bindungsstellen können einen Stoff verschieden gut binden. Dadurch können sich die Auswirkungen auf die Translation unterscheiden. Viren verfügen über keinen eigenen Ribosomenapparat. Die Übersetzung viraler mRNA erfolgt an Ribosomen ihrer Wirtszelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Translationshemmung"
+        "Selektivität von Translationshemmern"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Translationshemmung"
+        "Selektivität von Translationshemmern"
       ],
-      "questionGoal": "Translationshemmung",
+      "questionGoal": "Aus der geringeren Hemmung zytosolischer Ribosomen die Grenzen einer Aussage über andere Kompartimente ableiten",
       "structuredExplanation": {
-        "coreIdea": "Translationshemmung",
-        "correctReasoning": "Mitochondriale Translation ist nicht mit cytosolischer identisch. Arzneistoffe können spezifische Bindungsstellen nutzen.",
+        "coreIdea": "Die Selektivität eines Wirkstoffs hängt von den verglichenen ribosomalen Strukturen ab. Der Vergleich mit menschlichen Zytosolribosomen erfasst die Mitochondrien nicht.",
+        "correctReasoning": "Unterschiede der Bindungsstellen können eine bevorzugte Hemmung bakterieller Ribosomen ermöglichen. Mitochondriale Ribosomen besitzen eigene Merkmale und können ebenfalls empfindlich sein.",
         "wrongAnswerExplanations": {
-          "A": "Mitochondriale Translation ist nicht mit cytosolischer identisch.",
-          "B": "Die Proteinsynthese kann direkt gehemmt werden.",
-          "C": "Arzneistoffe können spezifische Bindungsstellen nutzen.",
-          "D": "Viren nutzen überwiegend Wirtsribosomen."
-        }
+          "A": "Mitochondriale Ribosomen unterscheiden sich vom zytosolischen Typ und teilen manche Merkmale mit bakteriellen Ribosomen. Die Empfindlichkeit kann daher anders ausfallen.",
+          "B": "Die Beladung katalysieren Synthetasen ausserhalb des Ribosoms. Das Peptidyltransferasezentrum wirkt später bei der Verknüpfung der Aminosäuren.",
+          "C": "Unterschiedlich geformte Bindungsstellen können einen Stoff verschieden gut binden. Dadurch können sich die Auswirkungen auf die Translation unterscheiden.",
+          "D": "Viren verfügen über keinen eigenen Ribosomenapparat. Die Übersetzung viraler mRNA erfolgt an Ribosomen ihrer Wirtszelle."
+        },
+        "references": [
+          {
+            "title": "Context-specific inhibition of mitochondrial ribosomes by phenicol and oxazolidinone antibiotics",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11370408/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Eine mRNA wird unterschiedlich lange stabilisiert und mehrfach translatiert. Welche Aussagen zur Proteinmenge sind richtig?",
+      "stem": "Zwei menschliche mRNAs für dasselbe Protein sind verschieden lange nutzbar. Auf X beginnen im Mittel vier Translationen pro Minute während drei Minuten, auf Y zwei pro Minute während acht Minuten. Jede begonnene Kette wird fertig. Beurteile das Modell.",
       "options": [
         {
-          "text": "Polysomen kommen ausschliesslich bei Bakterien vor.",
+          "text": "Bei vier Starts pro Minute sind auf X zu jedem Zeitpunkt vier Ribosomen gleichzeitig aktiv.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die mRNA-Stabilität beeinflusst die Zahl möglicher Translationsrunden.",
+          "text": "Die längere Verfügbarkeit von Y gleicht dessen geringere Initiationsrate mehr als aus.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein universeller fester Wert beschreibt jede mRNA-Lebensdauer.",
+          "text": "Bei einer Verdopplung der Nutzungsdauer von X auf sechs Minuten entstünden gleich viele Produkte wie bei Y.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Wechselwirkungen zwischen Cap- und Poly-A-gebundenen Faktoren können Translation unterstützen.",
+          "text": "Ein Kontakt zwischen Faktoren an der Kappe und am Poly(A)-Schwanz kann wiederholte Initiationen unterstützen.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Auch Eukaryoten bilden sie. B: Längere Verfügbarkeit kann mehr Synthese erlauben. C: Transkripte unterscheiden sich erheblich. D: Die Enden wirken funktionell zusammen. Quelle: Originalunterlagen, PDF-S. 21–23.",
+      "explanation": "Die Ausbeute pro mRNA hängt von der Initiationsrate und der verfügbaren Zeit ab. Eine höhere Rate muss daher keine grössere Gesamtausbeute ergeben. Für X sind 4 × 3 = 12 und für Y 2 × 8 = 16 fertige Ketten zu erwarten. Die Modellwerte erlauben keine Aussage über die jeweilige Dauer einer einzelnen Elongation. Für die gleichzeitige Besetzung braucht es zusätzlich die Zeit, die ein Ribosom auf der Vorlage verbringt. Die Rate allein genügt nicht. Y liefert im Modell insgesamt 16 Ketten. Das sind vier mehr als bei X, obwohl pro Minute nur halb so viele Initiationen erfolgen. Bei gleicher Rate ergäben sich 4 × 6 = 24 Produkte. Y liefert weiterhin 16. Über gebundene Proteine können die Enden der mRNA räumlich zusammenkommen. Dies kann weitere Initiationen begünstigen, ist durch die Zahlen allein aber nicht als Ursache belegt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Translationseffizienz"
+        "Lebensdauer und Initiationsrate"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Translationseffizienz"
+        "Lebensdauer und Initiationsrate"
       ],
-      "questionGoal": "Translationseffizienz",
+      "questionGoal": "Aus Lebensdauer und Initiationen pro Minute die mögliche Ausbeute pro mRNA vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Translationseffizienz",
-        "correctReasoning": "Längere Verfügbarkeit kann mehr Synthese erlauben. Die Enden wirken funktionell zusammen.",
+        "coreIdea": "Die Ausbeute pro mRNA hängt von der Initiationsrate und der verfügbaren Zeit ab. Eine höhere Rate muss daher keine grössere Gesamtausbeute ergeben.",
+        "correctReasoning": "Für X sind 4 × 3 = 12 und für Y 2 × 8 = 16 fertige Ketten zu erwarten. Die Modellwerte erlauben keine Aussage über die jeweilige Dauer einer einzelnen Elongation.",
         "wrongAnswerExplanations": {
-          "A": "Auch Eukaryoten bilden sie.",
-          "B": "Längere Verfügbarkeit kann mehr Synthese erlauben.",
-          "C": "Transkripte unterscheiden sich erheblich.",
-          "D": "Die Enden wirken funktionell zusammen."
-        }
+          "A": "Für die gleichzeitige Besetzung braucht es zusätzlich die Zeit, die ein Ribosom auf der Vorlage verbringt. Die Rate allein genügt nicht.",
+          "B": "Y liefert im Modell insgesamt 16 Ketten. Das sind vier mehr als bei X, obwohl pro Minute nur halb so viele Initiationen erfolgen.",
+          "C": "Bei gleicher Rate ergäben sich 4 × 6 = 24 Produkte. Y liefert weiterhin 16.",
+          "D": "Über gebundene Proteine können die Enden der mRNA räumlich zusammenkommen. Dies kann weitere Initiationen begünstigen, ist durch die Zahlen allein aber nicht als Ursache belegt."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "NCBI Bookshelf · Mechanism of Translation Initiation in Eukaryotes",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK6597/?report=printable"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb22_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1256,54 +1459,64 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB22",
-      "stem": "Eine codierende Sequenz wird verändert. Welche Aussagen zu Leseraster, Synonymie und Kettenlänge sind richtig?",
+      "stem": "Ein Leseraster enthält die Folge GGU · UGG · GCA. Im Standardcode stehen GGU und GGC für Glycin, UGG für Tryptophan, UAG für Stopp. Variante X ersetzt nur GGU durch GGC, Variante Y nur UGG durch UAG. Es gibt keine Sonderform der Decodierung. Beurteile die Folgen.",
       "options": [
         {
-          "text": "Die Degeneration macht jede Basenmutation funktionell folgenlos.",
+          "text": "Da die beiden Codons bei X für dieselbe Aminosäure stehen, sind sie auf dieselbe tRNA angewiesen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Das Leseraster beeinflusst die abgelesenen Codons.",
+          "text": "Würde die Gruppierung derselben Basen eine Position später beginnen, wäre das erste vollständige Triplett der Ausgangsfolge GUU.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Wobble erlaubt die beliebige Missachtung jedes Stopcodons.",
+          "text": "Die Änderung bei Y betrifft die für Wobble typische dritte Codonposition.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein vorzeitiges Stopcodon kann die Proteinlänge verkürzen.",
+          "text": "Bei Y endet die Translation vor dem Einbau des ursprünglich durch UGG bezeichneten Tryptophans.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Viele Änderungen verändern Aminosäuren oder Abbruchsignale. B: Gleiche Basenfolge kann unterschiedlich gruppiert werden. C: Reguläre Codonregeln bleiben bestehen. D: Reguläre Termination kann dadurch früher erfolgen. Quelle: Originalunterlagen, PDF-S. 4–5,18–19.",
+      "explanation": "Synonyme Codons bestimmen die gleiche Aminosäure. Ein Basenaustausch kann jedoch auch ein Stopcodon erzeugen, ohne die Codongrenzen zu verschieben. X erhält die Aminosäurefolge an der veränderten Stelle. In Y wird am zweiten gezeigten Codon die Kette freigesetzt. Weder dafür noch für die synonyme Änderung muss sich das Leseraster verschieben. Verschiedene tRNAs können dieselbe Aminosäure tragen. Auch wenn eine einzige tRNA durch Wobble beide Codons erkennen kann, folgt dies nicht aus der gemeinsamen Aminosäure. Die ungetrennte Folge beginnt mit GGUU. Von der zweiten Base an stehen zunächst G, U und U. Eine andere Startposition verändert die Gruppierung. Bei UGG und UAG unterscheidet sich die zweite Position. Die variable Paarung an der dritten Position erklärt diesen Austausch nicht. Anstelle von UGG erreicht UAG die A-Stelle. Ein Freisetzungsfaktor beendet die Translation vor der Aufnahme des Tryptophans und der weiteren Reste.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB22",
-        "Decodierungsgrenzen"
+        "Grenzen von Synonymie und Wobble"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Decodierungsgrenzen"
+        "Grenzen von Synonymie und Wobble"
       ],
-      "questionGoal": "Decodierungsgrenzen",
+      "questionGoal": "Aus zwei Basenaustauschen im gleichen Bereich Codonidentität und vorzeitige Termination vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Decodierungsgrenzen",
-        "correctReasoning": "Gleiche Basenfolge kann unterschiedlich gruppiert werden. Reguläre Termination kann dadurch früher erfolgen.",
+        "coreIdea": "Synonyme Codons bestimmen die gleiche Aminosäure. Ein Basenaustausch kann jedoch auch ein Stopcodon erzeugen, ohne die Codongrenzen zu verschieben.",
+        "correctReasoning": "X erhält die Aminosäurefolge an der veränderten Stelle. In Y wird am zweiten gezeigten Codon die Kette freigesetzt. Weder dafür noch für die synonyme Änderung muss sich das Leseraster verschieben.",
         "wrongAnswerExplanations": {
-          "A": "Viele Änderungen verändern Aminosäuren oder Abbruchsignale.",
-          "B": "Gleiche Basenfolge kann unterschiedlich gruppiert werden.",
-          "C": "Reguläre Codonregeln bleiben bestehen.",
-          "D": "Reguläre Termination kann dadurch früher erfolgen."
-        }
+          "A": "Verschiedene tRNAs können dieselbe Aminosäure tragen. Auch wenn eine einzige tRNA durch Wobble beide Codons erkennen kann, folgt dies nicht aus der gemeinsamen Aminosäure.",
+          "B": "Die ungetrennte Folge beginnt mit GGUU. Von der zweiten Base an stehen zunächst G, U und U. Eine andere Startposition verändert die Gruppierung.",
+          "C": "Bei UGG und UAG unterscheidet sich die zweite Position. Die variable Paarung an der dritten Position erklärt diesen Austausch nicht.",
+          "D": "Anstelle von UGG erreicht UAG die A-Stelle. Ein Freisetzungsfaktor beendet die Translation vor der Aufnahme des Tryptophans und der weiteren Reste."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From RNA to Protein",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26829/"
+          },
+          {
+            "title": "Cooper · The Cell · Translation of mRNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9849/"
+          }
+        ]
       }
     }
   ]

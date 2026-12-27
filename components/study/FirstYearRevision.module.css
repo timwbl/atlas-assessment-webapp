@@ -1,0 +1,90 @@
+.panel.panel.panel {
+  width: min(100%, 27rem);
+  border-radius: var(--atlas-radius-xl);
+}
+
+.content {
+  padding: 1.55rem 1.65rem 1.5rem;
+  text-align: left;
+  color: var(--atlas-text);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: -.3rem -.55rem .2rem 0;
+}
+
+.head h2 {
+  margin: 0;
+  font: 710 1.5rem/1.16 var(--atlas-font-display);
+  letter-spacing: -.03em;
+  text-wrap: balance;
+}
+
+/* The static heading receives initial focus. Controls keep the shared focus ring. */
+.head h2:focus { outline: none !important; }
+
+.close {
+  flex: 0 0 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: var(--atlas-secondary-text);
+  border-radius: 50%;
+}
+
+.close:hover, .close:active { background: var(--atlas-panel-tint); color: var(--atlas-text); }
+.content p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+  color: var(--atlas-secondary-text);
+  text-wrap: balance;
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+  margin: 1.45rem 0 1.6rem;
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: .85rem;
+  align-items: center;
+  font-size: 1rem;
+  line-height: 1.35;
+  font-weight: 500;
+  letter-spacing: -.012em;
+  text-wrap: pretty;
+}
+
+.list li svg { color: var(--atlas-active-text); }
+.list li:first-child svg { color: light-dark(#7250b5, #c5a4fe); }
+.list li:last-child svg { color: light-dark(#007965, #62d7bc); }
+
+.content .confirm {
+  width: 100%;
+  min-height: 46px;
+  border-radius: var(--atlas-radius-md);
+  font-size: 1rem;
+  font-weight: 630;
+}
+
+@media (max-width: 760px) {
+  .content { padding: 0 clamp(1rem, 5.5vw, 1.65rem); }
+  .head h2 { font-size: 1.375rem; }
+  .list { margin: 1.25rem 0 1.4rem; }
+}
+@media (max-width: 365px) {
+  .list li { gap: .625rem; }
+}
+@media (forced-colors: active) {
+  .close, .content .confirm { border: 1px solid ButtonText; }
+}

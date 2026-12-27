@@ -5,7 +5,7 @@
   "block": "Block 1",
   "subject": "Chemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVC15 - Säure-Base-Reaktionen. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. pH 0–14 wird nicht als absolute physikalische Grenze übernommen. Rechnerische Näherungen und Temperatur sind ausdrücklich genannt. Die Aufgaben prüfen chemische Aussagen und typische Verwechslungen; numerische Beispiele nennen ihre Modellannahmen. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte. Typ-A-Aufgaben wurden themenspezifisch neu formuliert; Alternativen beziehen sich jeweils auf denselben Sachverhalt statt auf zufällige Nachbarkonzepte.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVC15 · Säuren, Basen und Puffer. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -13,7 +13,7 @@
     },
     {
       "id": "lo2",
-      "text": "pH, Kw, Ka und pKa unter definierten Bedingungen anwenden."
+      "text": "pH, Ionenprodukt des Wassers sowie Säure- und Basenkonstanten unter definierten Bedingungen anwenden."
     },
     {
       "id": "lo3",
@@ -24,133 +24,149 @@
     {
       "id": "j1_s1_b1_kvc15_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welche Beschreibung kennzeichnet eine Brønsted-Base?",
+      "stem": "Bei der Reaktion CH₃NH₂ + H₂O ⇌ CH₃NH₃⁺ + OH⁻ wird ein Proton übertragen. Welche Zuordnung der Brønsted-Base in der Hinreaktion ist richtig begründet?",
       "options": [
         {
           "id": "A",
-          "text": "Sie muss in Wasser vollständig ungeladen sein.",
+          "text": "OH⁻, weil es eine negative Ladung trägt.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Sie muss in jeder Struktur eine OH-Gruppe enthalten.",
+          "text": "CH₃NH₃⁺, weil es zusätzlich ein Wasserstoffatom trägt.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Sie ist definitionsgemäss nur ein Elektronenakzeptor ohne Protonenbezug.",
+          "text": "CH₃NH₂, weil es ein Proton aus der Methylgruppe abgibt.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Sie nimmt ein Proton auf.",
+          "text": "CH₃NH₂, weil sein Stickstoff ein Proton bindet.",
           "correct": true
         },
         {
           "id": "E",
-          "text": "Sie gibt definitionsgemäss ein Proton ab.",
+          "text": "H₂O, weil daraus das Hydroxidion entsteht.",
           "correct": false
         }
       ],
-      "explanation": "A: Basen können neutral oder geladen vorliegen; Ungeladenheit ist keine Definitionsbedingung. B: Auch Amine ohne OH-Gruppe können Protonen aufnehmen. C: Ein reiner Elektronenpaarakzeptor gehört zum Lewis-Säurebegriff, nicht zur Brønsted-Base. D: Brønsted definiert Säure als Protonendonator und Base als Protonenakzeptor; andere Säure-Base-Konzepte sind zu unterscheiden. E: Protonenabgabe ist die Brønsted-Säuredefinition. Quelle: Originalunterlagen, PDF-S. 3–5.",
+      "explanation": "Die Base ist der Reaktionspartner, der ein Proton aufnimmt. Am Stickstoff entsteht eine zusätzliche N–H-Bindung. Aus dem neutralen Amin wird das positiv geladene Methylammoniumion.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Brønsted-Base"
+        "Protonenaufnahme"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Brønsted-Base"
+        "Protonenaufnahme"
       ],
-      "questionGoal": "Brønsted-Base",
+      "questionGoal": "Die Base in der angegebenen Reaktionsrichtung bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Brønsted-Base",
-        "correctReasoning": "Brønsted definiert Säure als Protonendonator und Base als Protonenakzeptor; andere Säure-Base-Konzepte sind zu unterscheiden.",
+        "coreIdea": "Die Base ist der Reaktionspartner, der ein Proton aufnimmt.",
+        "correctReasoning": "Am Stickstoff entsteht eine zusätzliche N–H-Bindung. Aus dem neutralen Amin wird das positiv geladene Methylammoniumion.",
         "wrongAnswerExplanations": {
-          "A": "Basen können neutral oder geladen vorliegen; Ungeladenheit ist keine Definitionsbedingung.",
-          "B": "Auch Amine ohne OH-Gruppe können Protonen aufnehmen.",
-          "C": "Ein reiner Elektronenpaarakzeptor gehört zum Lewis-Säurebegriff, nicht zur Brønsted-Base.",
-          "E": "Protonenabgabe ist die Brønsted-Säuredefinition."
-        }
+          "A": "OH⁻ entsteht in der Hinreaktion. Es nimmt erst in der Rückreaktion ein Proton auf.",
+          "B": "Das Ammoniumion ist das Produkt der Protonenaufnahme. Es ist die korrespondierende Säure des Amins.",
+          "C": "Die Methylgruppe bleibt unverändert. Für die Basenrolle ist eine Protonenaufnahme erforderlich.",
+          "E": "Die Bildung von OH⁻ zeigt, dass Wasser hier ein Proton abgibt. In der Hinrichtung wirkt es als Säure."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welches Paar unterscheidet sich genau um ein Proton und ist ein korrespondierendes Säure-Base-Paar?",
+      "stem": "Dihydrogenphosphat gibt in Wasser genau ein Proton ab. Welche Spezies bleibt aus H₂PO₄⁻ zurück?",
       "options": [
         {
           "id": "A",
-          "text": "H₂O/CO₂.",
+          "text": "H₃PO₄",
           "correct": false
         },
         {
           "id": "B",
-          "text": "H₃PO₄/PO₄³⁻.",
+          "text": "PO₄³⁻",
           "correct": false
         },
         {
           "id": "C",
-          "text": "NH₄⁺/NH₃.",
+          "text": "HPO₄²⁻",
           "correct": true
         },
         {
           "id": "D",
-          "text": "CH₄/CH₃OH.",
+          "text": "HPO₄⁻",
           "correct": false
         },
         {
           "id": "E",
-          "text": "HCl/NaOH.",
+          "text": "H₃O⁺",
           "correct": false
         }
       ],
-      "explanation": "A: H₂O und CO₂ unterscheiden sich im Atomgerüst, nicht um ein H⁺. B: H₃PO₄ und PO₄³⁻ unterscheiden sich um drei Protonen statt eines. C: NH₄⁺ gibt ein H⁺ zu NH₃ ab; H₃PO₄ und PO₄³⁻ liegen drei Deprotonierungsschritte auseinander. D: Methan und Methanol unterscheiden sich zusätzlich durch O. E: HCl und NaOH sind Reaktionspartner, aber kein durch genau ein Proton verwandtes Paar. Quelle: Originalunterlagen, PDF-S. 4–5.",
+      "explanation": "Bei einer Protonenabgabe sinken die Zahl gebundener H-Atome und die Ladungszahl jeweils um eins. Ein H⁺ verlässt H₂PO₄⁻. Zurück bleibt ein Wasserstoffatom am Phosphat und die Ladung wird von −1 zu −2.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Korrespondierendes Paar"
+        "Korrespondierendes Phosphatpaar"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Korrespondierendes Paar"
+        "Korrespondierendes Phosphatpaar"
       ],
-      "questionGoal": "Korrespondierendes Paar",
+      "questionGoal": "Eine einzige Protonenabgabe anhand von Formel und Ladung verfolgen",
       "structuredExplanation": {
-        "coreIdea": "Korrespondierendes Paar",
-        "correctReasoning": "NH₄⁺ gibt ein H⁺ zu NH₃ ab; H₃PO₄ und PO₄³⁻ liegen drei Deprotonierungsschritte auseinander.",
+        "coreIdea": "Bei einer Protonenabgabe sinken die Zahl gebundener H-Atome und die Ladungszahl jeweils um eins.",
+        "correctReasoning": "Ein H⁺ verlässt H₂PO₄⁻. Zurück bleibt ein Wasserstoffatom am Phosphat und die Ladung wird von −1 zu −2.",
         "wrongAnswerExplanations": {
-          "A": "H₂O und CO₂ unterscheiden sich im Atomgerüst, nicht um ein H⁺.",
-          "B": "H₃PO₄ und PO₄³⁻ unterscheiden sich um drei Protonen statt eines.",
-          "D": "Methan und Methanol unterscheiden sich zusätzlich durch O.",
-          "E": "HCl und NaOH sind Reaktionspartner, aber kein durch genau ein Proton verwandtes Paar."
-        }
+          "A": "Phosphorsäure entsteht bei Aufnahme eines Protons durch H₂PO₄⁻.",
+          "B": "Bis zum Phosphation müssten zwei Protonen abgegeben werden.",
+          "D": "Die Wasserstoffzahl stimmt. Die positive Ladung des abgegebenen Protons muss noch von der Ladung des Ausgangsions abgezogen werden.",
+          "E": "Das Oxoniumion entsteht auf der Seite des protonenaufnehmenden Wassers. Es enthält kein Phosphoratom."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          }
+        ]
       }
     },
     {
@@ -160,129 +176,150 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Zwei Säuren haben pKa 3 und 6 im selben Lösungsmittel. Welche Aussage ist richtig?",
+      "stem": "Zwei einprotonige Säuren HX und HY haben in Wasser bei gleicher Temperatur pKₐ-Werte von 3 bzw. 6. Wie unterscheiden sich die Basenkonstanten von X⁻ und Y⁻?",
       "options": [
         {
           "id": "A",
-          "text": "pKa 3 bedeutet eine dreimal grössere molare Masse.",
+          "text": "Kb von X⁻ ist dreimal so gross.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Die Säure mit pKa 6 hat ein tausendfach grösseres Ka.",
+          "text": "Kb von X⁻ ist tausendmal so gross.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Beide haben gleiches Ka, weil pKa dimensionslos ist.",
+          "text": "Beide Basenkonstanten sind gleich.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Die Säure mit pKa 3 hat das grössere Ka und ist stärker.",
+          "text": "Kb von Y⁻ ist tausendmal so gross.",
           "correct": true
         },
         {
           "id": "E",
-          "text": "Der höhere pKa garantiert vollständigere Dissoziation bei gleicher Konzentration.",
+          "text": "Kb von Y⁻ ist dreimal so gross.",
           "correct": false
         }
       ],
-      "explanation": "A: pKa ist eine logarithmische Gleichgewichtskonstante und keine Massenzahl. B: Ein höherer pKa ergibt ein kleineres Ka; die Richtung des Faktors 1000 ist vertauscht. C: Dimensionslosigkeit macht zwei unterschiedliche Zahlenwerte von Ka nicht gleich. D: Ka=10^(−pKa); pKa 3 entspricht einem um Faktor 1000 grösseren Ka als pKa 6. E: Höherer pKa bedeutet bei vergleichbaren Bedingungen gerade geringere Säurestärke. Quelle: Originalunterlagen, PDF-S. 5–8.",
+      "explanation": "Für ein korrespondierendes Paar gilt Kₐ · Kb = Kw. Die stärkere Säure hat die schwächere korrespondierende Base. Kₐ von HX ist 10³-mal so gross wie das von HY. Deshalb ist die Basenkonstante von Y⁻ um den Faktor 10³ grösser als die von X⁻.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Säurestärke"
+        "Stärke korrespondierender Basen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Säurestärke"
+        "Stärke korrespondierender Basen"
       ],
-      "questionGoal": "Säurestärke",
+      "questionGoal": "Aus dem pKₐ-Abstand die relative Basenstärke ableiten",
       "structuredExplanation": {
-        "coreIdea": "Säurestärke",
-        "correctReasoning": "Ka=10^(−pKa); pKa 3 entspricht einem um Faktor 1000 grösseren Ka als pKa 6.",
+        "coreIdea": "Für ein korrespondierendes Paar gilt Kₐ · Kb = Kw. Die stärkere Säure hat die schwächere korrespondierende Base.",
+        "correctReasoning": "Kₐ von HX ist 10³-mal so gross wie das von HY. Deshalb ist die Basenkonstante von Y⁻ um den Faktor 10³ grösser als die von X⁻.",
         "wrongAnswerExplanations": {
-          "A": "pKa ist eine logarithmische Gleichgewichtskonstante und keine Massenzahl.",
-          "B": "Ein höherer pKa ergibt ein kleineres Ka; die Richtung des Faktors 1000 ist vertauscht.",
-          "C": "Dimensionslosigkeit macht zwei unterschiedliche Zahlenwerte von Ka nicht gleich.",
-          "E": "Höherer pKa bedeutet bei vergleichbaren Bedingungen gerade geringere Säurestärke."
-        }
+          "A": "Eine Differenz von drei logarithmischen Einheiten ergibt einen Faktor tausend. Zudem ist X⁻ die schwächere Base.",
+          "B": "Diese Richtung gilt für die Säurekonstanten. Bei der Division des gemeinsamen Ionenprodukts durch Kₐ kehrt sich das Verhältnis um.",
+          "C": "Das Ionenprodukt ist für beide Paare gleich. Unterschiedliche Säurekonstanten verlangen entsprechend unterschiedliche Basenkonstanten.",
+          "E": "Die Richtung stimmt. Für den Faktor müssen die drei pKₐ-Einheiten als Zehnerpotenz gelesen werden."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welche pH-Näherung gilt für 1.0×10⁻³ mol/l einer vollständig dissoziierten einprotonigen Säure bei idealem Verhalten und vernachlässigbarer Wasserautoprotolyse?",
+      "stem": "Eine stark verdünnte HCl-Lösung enthält rechnerisch 10⁻⁸ mol/L zugegebene Salzsäure. Jemand setzt diesen Wert für die gesamte H₃O⁺-Konzentration ein und erhält pH 8. Was wurde bei 25 °C in idealem, CO₂-freiem Wasser übersehen?",
       "options": [
         {
           "id": "A",
-          "text": "pH 3.",
+          "text": "Wasser liefert zusätzliche H₃O⁺-Ionen. Der pH liegt knapp unter 7.",
           "correct": true
         },
         {
           "id": "B",
-          "text": "pH 0.003.",
+          "text": "Die verdünnte Salzsäure wird zur schwachen Base. Der pH liegt knapp über 7.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "pH 7.",
+          "text": "Chlorid bindet fast alle vorhandenen Protonen. Die Lösung wird alkalisch.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "pH 1.",
+          "text": "Die starke Säure dissoziiert quantitativ. Deshalb ist pH 8 hier zulässig.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "pH 11.",
+          "text": "Das Ionenprodukt nimmt bei Verdünnung ab. Daher bleibt pH 8 stabil.",
           "correct": false
         }
       ],
-      "explanation": "A: pH≈−log10([H₃O⁺]/1 mol/l)=3. B: Der Logarithmus einer Konzentration wird nicht als linearer Zahlenwert 0.003 ausgegeben. C: pH 7 gehört nicht zu dieser hinreichend konzentrierten starken Säure. D: pH 1 entspräche im idealen Modell 10⁻¹ und nicht 10⁻³ mol/l. E: pH 11 wäre unter diesem Modell basisch statt sauer. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "In der Nähe der Neutralität trägt die Autoprotolyse des Wassers erheblich zur Ionenbilanz bei. Die Ladungsbilanz verlangt [H₃O⁺] = [Cl⁻] + [OH⁻]. Damit überwiegt H₃O⁺ geringfügig. Der Säurezusatz allein beschreibt die Gesamtkonzentration unzureichend.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Starke Säure"
+        "Grenze der Näherung für starke Säuren"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Starke Säure"
+        "Grenze der Näherung für starke Säuren"
       ],
-      "questionGoal": "Starke Säure",
+      "questionGoal": "Die Bedeutung der Autoprotolyse bei extremer Verdünnung erkennen",
       "structuredExplanation": {
-        "coreIdea": "Starke Säure",
-        "correctReasoning": "pH≈−log10([H₃O⁺]/1 mol/l)=3.",
+        "coreIdea": "In der Nähe der Neutralität trägt die Autoprotolyse des Wassers erheblich zur Ionenbilanz bei.",
+        "correctReasoning": "Die Ladungsbilanz verlangt [H₃O⁺] = [Cl⁻] + [OH⁻]. Damit überwiegt H₃O⁺ geringfügig. Der Säurezusatz allein beschreibt die Gesamtkonzentration unzureichend.",
         "wrongAnswerExplanations": {
-          "B": "Der Logarithmus einer Konzentration wird nicht als linearer Zahlenwert 0.003 ausgegeben.",
-          "C": "pH 7 gehört nicht zu dieser hinreichend konzentrierten starken Säure.",
-          "D": "pH 1 entspräche im idealen Modell 10⁻¹ und nicht 10⁻³ mol/l.",
-          "E": "pH 11 wäre unter diesem Modell basisch statt sauer."
-        }
+          "B": "Verdünnung ändert die Stoffmenge pro Volumen, aber sie macht HCl nicht zum Protonenakzeptor.",
+          "C": "Chlorid ist die äusserst schwache korrespondierende Base einer starken Säure. Seine Hydrolyse erklärt keine alkalische Lösung.",
+          "D": "Die Dissoziation des zugesetzten HCl ist eine gute Näherung. Daraus folgt keineswegs, dass sämtliche Oxoniumionen aus der Säure stammen.",
+          "E": "Bei konstanter Temperatur ist das Ionenprodukt im idealen Modell vorgegeben. Die beiden Ionenkonzentrationen passen sich gemeinsam an."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          }
+        ]
       }
     },
     {
@@ -296,59 +333,65 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Bei 25 °C sei Kw näherungsweise 10⁻¹⁴. Welche OH⁻-Konzentration gehört zu [H₃O⁺]=10⁻³ mol/l im idealisierten Modell?",
+      "stem": "Bei unveränderter Temperatur ist [OH⁻] in einer zweiten ideal verdünnten wässrigen Lösung viermal so hoch wie in der ersten. Wie verändert sich [H₃O⁺]?",
       "options": [
         {
           "id": "A",
-          "text": "10⁻¹¹ mol/l.",
+          "text": "Sie sinkt auf ein Viertel.",
           "correct": true
         },
         {
           "id": "B",
-          "text": "10⁻¹⁴ mol/l.",
+          "text": "Sie steigt auf das Vierfache.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "10¹¹ mol/l.",
+          "text": "Sie sinkt auf die Hälfte.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "10⁻⁷ mol/l.",
+          "text": "Sie bleibt unverändert.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "10⁻³ mol/l.",
+          "text": "Sie steigt auf das Doppelte.",
           "correct": false
         }
       ],
-      "explanation": "A: [OH⁻]=Kw/[H₃O⁺]=10⁻¹¹ mol/l unter der genannten Konzentrationsnäherung. B: Kw selbst ist das Produkt; es ist nicht die einzelne OH⁻-Konzentration. C: Es wurde die Division beziehungsweise der negative Exponent umgekehrt. D: 10⁻⁷ mol/l OH⁻ passt bei gleichem Kw zu neutralem 10⁻⁷ H₃O⁺, nicht zur Probe. E: Gleiche 10⁻³-Konzentrationen hätten das Produkt 10⁻⁶ und nicht 10⁻¹⁴. Quelle: Originalunterlagen, PDF-S. 6–7.",
+      "explanation": "Bei gleicher Temperatur ist das Produkt der Konzentrationen beider Ionen im idealen Modell konstant. Damit [H₃O⁺] · [OH⁻] gleich bleibt, muss der Faktor 4 im einen Term durch den Faktor 1/4 im anderen ausgeglichen werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Ionenprodukt"
+        "Ionenprodukt des Wassers"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Ionenprodukt"
+        "Ionenprodukt des Wassers"
       ],
-      "questionGoal": "Ionenprodukt",
+      "questionGoal": "Eine gemessene Änderung von Hydroxid auf Oxonium übertragen",
       "structuredExplanation": {
-        "coreIdea": "Ionenprodukt",
-        "correctReasoning": "[OH⁻]=Kw/[H₃O⁺]=10⁻¹¹ mol/l unter der genannten Konzentrationsnäherung.",
+        "coreIdea": "Bei gleicher Temperatur ist das Produkt der Konzentrationen beider Ionen im idealen Modell konstant.",
+        "correctReasoning": "Damit [H₃O⁺] · [OH⁻] gleich bleibt, muss der Faktor 4 im einen Term durch den Faktor 1/4 im anderen ausgeglichen werden.",
         "wrongAnswerExplanations": {
-          "B": "Kw selbst ist das Produkt; es ist nicht die einzelne OH⁻-Konzentration.",
-          "C": "Es wurde die Division beziehungsweise der negative Exponent umgekehrt.",
-          "D": "10⁻⁷ mol/l OH⁻ passt bei gleichem Kw zu neutralem 10⁻⁷ H₃O⁺, nicht zur Probe.",
-          "E": "Gleiche 10⁻³-Konzentrationen hätten das Produkt 10⁻⁶ und nicht 10⁻¹⁴."
-        }
+          "B": "Beide Faktoren würden das Produkt auf das Sechzehnfache erhöhen.",
+          "C": "Das Produkt wäre immer noch doppelt so gross. Eine Quadratwurzel benötigt man bei zwei gleichen unbekannten Konzentrationen.",
+          "D": "Bei konstantem [H₃O⁺] würde sich das Ionenprodukt vervierfachen.",
+          "E": "Diese Änderung würde das Produkt verachtfachen. Für einen Ausgleich müssen die Konzentrationen gegenläufig variieren."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          }
+        ]
       }
     },
     {
@@ -362,59 +405,69 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welche Aussage definiert neutrales Wasser unabhängig von einer festen Temperaturzahl am besten?",
+      "stem": "Bei einer bestimmten Temperatur gilt in Wasser pKw = 13,2. Eine Probe zeigt pH 6,8. Wie ist die Probe bei dieser Temperatur einzuordnen?",
       "options": [
         {
           "id": "A",
-          "text": "Es liegt immer die gleiche Konzentration H₂ und O₂ vor.",
+          "text": "Sauer, weil der pH unter 7 liegt.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Die Aktivitäten von H₃O⁺ und OH⁻ sind gleich.",
+          "text": "Basisch, weil der pH über 6,6 liegt.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "H₃O⁺ fehlt vollständig, OH⁻ bleibt vorhanden.",
+          "text": "Neutral, weil die Summe von pH und pOH 13,2 beträgt.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Der pH beträgt bei jeder Temperatur exakt 7.",
+          "text": "Sauer, weil der pOH kleiner als der pH ist.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Die Lösung enthält keinerlei Ionen.",
+          "text": "Neutral, weil sich der pH mit der Temperatur ändern darf.",
           "correct": false
         }
       ],
-      "explanation": "A: H₂/O₂-Mengen definieren keine Säure-Base-Neutralität. B: Neutralität ist Gleichheit der beiden Aktivitäten; der zugehörige pH hängt über Kw von der Temperatur ab. C: Neutralität benötigt Gleichheit und nicht völliges Fehlen einer der beiden Ionenarten. D: pH 7 folgt nur für das passende Kw, typischerweise bei 25 °C in Wasser. E: Neutrales Wasser enthält aufgrund der Autoprotolyse trotzdem Ionen. Quelle: Originalunterlagen, PDF-S. 6–9.",
+      "explanation": "Am Neutralpunkt sind pH und pOH gleich. Ihre Summe ist pKw. Der pOH ist 13,2 − 6,8 = 6,4. Die Aktivität von OH⁻ ist damit grösser als jene von H₃O⁺.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Neutralität"
+        "Temperaturabhängige Neutralität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Neutralität"
+        "Temperaturabhängige Neutralität"
       ],
-      "questionGoal": "Neutralität",
+      "questionGoal": "Bei verändertem pKw einen Messwert gegenüber dem Neutralpunkt einordnen",
       "structuredExplanation": {
-        "coreIdea": "Neutralität",
-        "correctReasoning": "Neutralität ist Gleichheit der beiden Aktivitäten; der zugehörige pH hängt über Kw von der Temperatur ab.",
+        "coreIdea": "Am Neutralpunkt sind pH und pOH gleich. Ihre Summe ist pKw.",
+        "correctReasoning": "Der pOH ist 13,2 − 6,8 = 6,4. Die Aktivität von OH⁻ ist damit grösser als jene von H₃O⁺.",
         "wrongAnswerExplanations": {
-          "A": "H₂/O₂-Mengen definieren keine Säure-Base-Neutralität.",
-          "C": "Neutralität benötigt Gleichheit und nicht völliges Fehlen einer der beiden Ionenarten.",
-          "D": "pH 7 folgt nur für das passende Kw, typischerweise bei 25 °C in Wasser.",
-          "E": "Neutrales Wasser enthält aufgrund der Autoprotolyse trotzdem Ionen."
-        }
+          "A": "Der Neutralwert 7 gilt näherungsweise bei 25 °C. Hier beträgt er 13,2/2 = 6,6.",
+          "C": "Die Summenbeziehung gilt auch für saure und basische Proben. Neutralität verlangt zusätzlich gleiche Werte.",
+          "D": "Der negative Logarithmus kehrt die Reihenfolge um. Ein kleinerer pOH steht für eine grössere Hydroxidaktivität.",
+          "E": "Der Neutralpunkt ist bei festem pKw eindeutig. Der gemessene pH weicht um 0,2 davon ab."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          },
+          {
+            "title": "IUPAC · Gold Book · pH und Aktivität",
+            "url": "https://goldbook.iupac.org/terms/view/P04524/PDF"
+          }
+        ]
       }
     },
     {
@@ -428,59 +481,69 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Ein Puffer hat pKa=6.0 und [A⁻]/[HA]=10. Welcher pH folgt näherungsweise?",
+      "stem": "Ein HA/A⁻-Puffer hat einen gemessenen pH, der um eine Einheit unter dem pKₐ liegt. Wie ist der Puffer näherungsweise zusammengesetzt?",
       "options": [
         {
           "id": "A",
-          "text": "7.0.",
+          "text": "Etwa zehn Teile HA auf einen Teil A⁻.",
           "correct": true
         },
         {
           "id": "B",
-          "text": "60.0.",
+          "text": "Etwa zwei Teile HA auf einen Teil A⁻.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "10.0.",
+          "text": "Etwa gleiche Mengen HA und A⁻.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "5.0.",
+          "text": "Etwa ein Teil HA auf zehn Teile A⁻.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "6.0.",
+          "text": "Etwa ein Teil HA auf zwei Teile A⁻.",
           "correct": false
         }
       ],
-      "explanation": "A: pH=pKa+log10(10)=6+1=7. B: pKa und Verhältnis werden logarithmisch kombiniert, nicht miteinander multipliziert. C: Der pH ist nicht gleich dem linearen Konzentrationsverhältnis zehn. D: pH 5 entsteht durch Vertauschen des Base/Säure-Verhältnisses. E: pH=pKa erfordert das Verhältnis eins statt zehn. Quelle: Originalunterlagen, PDF-S. 6,16–17.",
+      "explanation": "Die Differenz pH − pKₐ ist der dekadische Logarithmus des Verhältnisses von Basenform zu Säureform. Für log₁₀([A⁻]/[HA]) = −1 ist der Quotient 0,1. Die protonierte Säureform überwiegt im Verhältnis 10 zu 1.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Puffergleichung"
+        "Henderson-Hasselbalch-Beziehung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Puffergleichung"
+        "Henderson-Hasselbalch-Beziehung"
       ],
-      "questionGoal": "Puffergleichung",
+      "questionGoal": "Aus einer gemessenen pH-Abweichung die Hauptform im Puffer ableiten",
       "structuredExplanation": {
-        "coreIdea": "Puffergleichung",
-        "correctReasoning": "pH=pKa+log10(10)=6+1=7.",
+        "coreIdea": "Die Differenz pH − pKₐ ist der dekadische Logarithmus des Verhältnisses von Basenform zu Säureform.",
+        "correctReasoning": "Für log₁₀([A⁻]/[HA]) = −1 ist der Quotient 0,1. Die protonierte Säureform überwiegt im Verhältnis 10 zu 1.",
         "wrongAnswerExplanations": {
-          "B": "pKa und Verhältnis werden logarithmisch kombiniert, nicht miteinander multipliziert.",
-          "C": "Der pH ist nicht gleich dem linearen Konzentrationsverhältnis zehn.",
-          "D": "pH 5 entsteht durch Vertauschen des Base/Säure-Verhältnisses.",
-          "E": "pH=pKa erfordert das Verhältnis eins statt zehn."
-        }
+          "B": "Ein Verhältnis von 2 zu 1 verschiebt den pH nur um etwa 0,30 unter den pKₐ.",
+          "C": "Bei gleichen Anteilen verschwindet der logarithmische Term und der pH liegt beim pKₐ.",
+          "D": "Hier überwiegt die Base. Der pH läge eine Einheit über dem pKₐ.",
+          "E": "Dieser Überschuss der Basenform würde den pH um etwa 0,30 über den pKₐ anheben."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          }
+        ]
       }
     },
     {
@@ -490,195 +553,222 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo1"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welche Komponente eines HA/A⁻-Puffers fängt zugegebene Protonen überwiegend ab?",
+      "stem": "Ein Puffer enthält 6 mmol A⁻ und 4 mmol HA. Man gibt 1 mmol einer starken einprotonigen Säure zu. Welche Stoffmengen liegen nach dem Abfangen der Protonen näherungsweise vor?",
       "options": [
         {
           "id": "A",
-          "text": "Keine Komponente; ein Puffer verhindert jede chemische Reaktion.",
+          "text": "7 mmol A⁻ und 3 mmol HA",
           "correct": false
         },
         {
           "id": "B",
-          "text": "HA durch Abspaltung weiterer Protonen.",
+          "text": "5 mmol A⁻ und 4 mmol HA",
           "correct": false
         },
         {
           "id": "C",
-          "text": "A⁻ durch Umwandlung in ein irreversibles Gas in jedem Puffersystem.",
+          "text": "6 mmol A⁻ und 5 mmol HA",
           "correct": false
         },
         {
           "id": "D",
-          "text": "A⁻ durch Bildung von HA.",
+          "text": "5 mmol A⁻ und 5 mmol HA",
           "correct": true
         },
         {
           "id": "E",
-          "text": "Nur das Gegenion unabhängig von dessen Eigenschaften.",
+          "text": "6 mmol A⁻ und 4 mmol HA",
           "correct": false
         }
       ],
-      "explanation": "A: Ein Puffer wirkt gerade durch chemische Gleichgewichtsverschiebung, nicht durch Reaktionsverbot. B: Zusätzliche Protonen würden eine Säurezugabe nicht abfangen; die Basenform bindet sie. C: Eine Gasbildung ist keine allgemeine Bedingung eines Säure-Base-Puffers. D: Die konjugierte Base bindet H⁺ und begrenzt den pH-Abfall, solange genügend Pufferkapazität vorhanden ist. E: Ein beliebiges Gegenion übernimmt nicht die spezifische Protonenpufferung des A⁻. Quelle: Originalunterlagen, PDF-S. 16–17.",
+      "explanation": "Jedes gebundene Proton wandelt ein Teilchen der Basenform in ein Teilchen der Säureform um. Die Reaktion A⁻ + H₃O⁺ → HA + H₂O senkt die Basenmenge um 1 mmol und erhöht die Säuremenge um 1 mmol.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Puffer bei Säurezugabe"
+        "Pufferreaktion"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Puffer bei Säurezugabe"
+        "Pufferreaktion"
       ],
-      "questionGoal": "Puffer bei Säurezugabe",
+      "questionGoal": "Nach Säurezugabe beide Komponenten stöchiometrisch bilanzieren",
       "structuredExplanation": {
-        "coreIdea": "Puffer bei Säurezugabe",
-        "correctReasoning": "Die konjugierte Base bindet H⁺ und begrenzt den pH-Abfall, solange genügend Pufferkapazität vorhanden ist.",
+        "coreIdea": "Jedes gebundene Proton wandelt ein Teilchen der Basenform in ein Teilchen der Säureform um.",
+        "correctReasoning": "Die Reaktion A⁻ + H₃O⁺ → HA + H₂O senkt die Basenmenge um 1 mmol und erhöht die Säuremenge um 1 mmol.",
         "wrongAnswerExplanations": {
-          "A": "Ein Puffer wirkt gerade durch chemische Gleichgewichtsverschiebung, nicht durch Reaktionsverbot.",
-          "B": "Zusätzliche Protonen würden eine Säurezugabe nicht abfangen; die Basenform bindet sie.",
-          "C": "Eine Gasbildung ist keine allgemeine Bedingung eines Säure-Base-Puffers.",
-          "E": "Ein beliebiges Gegenion übernimmt nicht die spezifische Protonenpufferung des A⁻."
-        }
+          "A": "Diese Verschiebung würde zu einer Zugabe von Hydroxid passen. Dabei gibt HA ein Proton ab.",
+          "B": "Ein Millimol A⁻ nimmt Protonen auf. Dabei entsteht zusätzlich ein Millimol HA.",
+          "C": "Für die Bildung von HA muss A⁻ verbraucht werden. Die Summe beider Pufferformen bleibt 10 mmol.",
+          "E": "Auch wenn die pH-Änderung gering bleibt, verschiebt sich die Verteilung der beiden Pufferformen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Zwei Puffer besitzen denselben pH und dasselbe HA/A⁻-Verhältnis, aber unterschiedliche Gesamtkonzentration. Was gilt bei sonst gleichen Bedingungen?",
+      "stem": "Zwei Puffer enthalten dasselbe Paar HA/A⁻ im Verhältnis 1 zu 1. Probe X enthält 100 mL mit insgesamt 0,10 mol/L Puffer, Probe Y 50 mL mit 0,20 mol/L. Beide erhalten je 1 mmol HCl. Es gilt die übliche Puffernäherung bei gleicher Temperatur. Volumen- und Aktivitätseffekte sind vernachlässigbar. Welche Aussage stimmt?",
       "options": [
         {
           "id": "A",
-          "text": "Die Kapazität hängt ausschliesslich vom Probenvolumen ab, nicht von Konzentration.",
+          "text": "Der pH von X fällt stärker, weil X weniger Puffer pro Liter enthält.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Nur der verdünntere Puffer kann überhaupt Protonen binden.",
+          "text": "Der pH von Y fällt stärker, weil Y nur halb so viel Flüssigkeit enthält.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Beide haben zwingend dieselbe Kapazität, weil der pH gleich ist.",
+          "text": "Y hat die doppelte Gesamtkapazität, weil seine Konzentration doppelt so hoch ist.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Eine höhere Gesamtkonzentration ändert zwingend das Verhältnis auf 1:1.",
+          "text": "Beide pH-Werte bleiben unverändert, weil der Puffer noch nicht erschöpft ist.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Der konzentriertere Puffer kann mehr zugegebene Säure/Base abfangen.",
+          "text": "Beide pH-Werte fallen gleich stark, weil die Stoffmengen übereinstimmen.",
           "correct": true
         }
       ],
-      "explanation": "A: Bei gleichem Volumen spielt die Stoffmengenkonzentration eine wesentliche Rolle. B: Auch ein konzentrierterer Puffer kann Protonen aufnehmen und besitzt mehr Kapazität. C: Gleicher pH legt das Verhältnis fest, aber nicht die verfügbare Pufferstoffmenge. D: Eine Änderung beider Konzentrationen um denselben Faktor lässt ihr Verhältnis unverändert. E: Der pH hängt vom Verhältnis ab; die verfügbare Stoffmenge der Pufferkomponenten bestimmt wesentlich die Kapazität. Quelle: Originalunterlagen, PDF-S. 16–17.",
+      "explanation": "Das Verhältnis der beiden Formen bestimmt den pH. Für eine feste Säuremenge zählt, wie viel jeder Form in der ganzen Probe vorliegt. X und Y enthalten je 10 mmol Puffer, anfangs je 5 mmol in jeder Form. Nach der Zugabe beträgt das Verhältnis A⁻ zu HA in beiden Proben 4 zu 6.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Pufferkapazität"
+        "Pufferkapazität und Probenvolumen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pufferkapazität"
+        "Pufferkapazität und Probenvolumen"
       ],
-      "questionGoal": "Pufferkapazität",
+      "questionGoal": "Pufferkapazität pro Liter und abfangbare Gesamtmenge trennen",
       "structuredExplanation": {
-        "coreIdea": "Pufferkapazität",
-        "correctReasoning": "Der pH hängt vom Verhältnis ab; die verfügbare Stoffmenge der Pufferkomponenten bestimmt wesentlich die Kapazität.",
+        "coreIdea": "Das Verhältnis der beiden Formen bestimmt den pH. Für eine feste Säuremenge zählt, wie viel jeder Form in der ganzen Probe vorliegt.",
+        "correctReasoning": "X und Y enthalten je 10 mmol Puffer, anfangs je 5 mmol in jeder Form. Nach der Zugabe beträgt das Verhältnis A⁻ zu HA in beiden Proben 4 zu 6.",
         "wrongAnswerExplanations": {
-          "A": "Bei gleichem Volumen spielt die Stoffmengenkonzentration eine wesentliche Rolle.",
-          "B": "Auch ein konzentrierterer Puffer kann Protonen aufnehmen und besitzt mehr Kapazität.",
-          "C": "Gleicher pH legt das Verhältnis fest, aber nicht die verfügbare Pufferstoffmenge.",
-          "D": "Eine Änderung beider Konzentrationen um denselben Faktor lässt ihr Verhältnis unverändert."
-        }
+          "A": "Das grössere Volumen gleicht die kleinere Gesamtkonzentration aus. In X liegen ebenfalls 5 mmol der Basenform vor.",
+          "B": "Der kleineren Flüssigkeitsmenge steht die doppelte Konzentration gegenüber. Beide Proben enthalten gleich viel A⁻.",
+          "C": "Pro Liter ist die Kapazität von Y grösser. Die gesamte Probe Y umfasst jedoch nur das halbe Volumen.",
+          "D": "Auch innerhalb des Pufferbereichs ändert sich das Verhältnis der Formen. Der pH fällt daher etwas ab."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Für das vereinfachte Bicarbonatsystem gilt pH=6.1+log([HCO₃⁻]/[CO₂]). Welcher pH folgt bei einem Verhältnis von 20?",
+      "stem": "Für ein Modell gilt pH = pKₐ′ + log₁₀([HCO₃⁻]/[CO₂ gelöst]). Im zweiten Zustand ist die Hydrogencarbonatkonzentration um 25 % und die Konzentration an gelöstem CO₂ um 50 % gestiegen. Temperatur und pKₐ′ sind gleich. Was folgt?",
       "options": [
         {
           "id": "A",
-          "text": "Ungefähr 6.1.",
+          "text": "Der pH steigt, weil mehr Hydrogencarbonat vorliegt.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "Ungefähr 7.4.",
+          "text": "Der pH sinkt, weil das Verhältnis auf fünf Sechstel seines Ausgangswerts fällt.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Ungefähr 26.1.",
+          "text": "Der pH bleibt konstant, weil beide Konzentrationen zunehmen.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Ungefähr 5.0.",
+          "text": "Der pH sinkt genau um 0,25, weil die Anstiege um 25 Prozentpunkte differieren.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Ungefähr 8.8.",
+          "text": "Der pH steigt, weil sich die Konzentrationen beider Pufferformen addieren.",
           "correct": false
         }
       ],
-      "explanation": "A: 6.1 wäre das Ergebnis bei Verhältnis eins, nicht zwanzig. B: log10(20)≈1.30; damit ergibt sich 7.40 unter den Modellannahmen. C: Das Verhältnis 20 wird nicht linear zum pKa addiert. D: Das Ergebnis liegt über pKa; ein Wert um 5 hätte die falsche Richtung. E: 8.8 folgt nicht aus log10(20)≈1.30. Quelle: Originalunterlagen, PDF-S. 18–19.",
+      "explanation": "Für die Verschiebung zählt das Verhältnis der relativen Änderungen von Zähler und Nenner. Der ursprüngliche Quotient wird mit 1,25/1,50 = 5/6 multipliziert. Sein Logarithmus wird kleiner.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Bicarbonatmodell"
+        "Hydrogencarbonat und CO₂"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Bicarbonatmodell"
+        "Hydrogencarbonat und CO₂"
       ],
-      "questionGoal": "Bicarbonatmodell",
+      "questionGoal": "Eine gleichzeitige Änderung beider Pufferkomponenten interpretieren",
       "structuredExplanation": {
-        "coreIdea": "Bicarbonatmodell",
-        "correctReasoning": "log10(20)≈1.30; damit ergibt sich 7.40 unter den Modellannahmen.",
+        "coreIdea": "Für die Verschiebung zählt das Verhältnis der relativen Änderungen von Zähler und Nenner.",
+        "correctReasoning": "Der ursprüngliche Quotient wird mit 1,25/1,50 = 5/6 multipliziert. Sein Logarithmus wird kleiner.",
         "wrongAnswerExplanations": {
-          "A": "6.1 wäre das Ergebnis bei Verhältnis eins, nicht zwanzig.",
-          "C": "Das Verhältnis 20 wird nicht linear zum pKa addiert.",
-          "D": "Das Ergebnis liegt über pKa; ein Wert um 5 hätte die falsche Richtung.",
-          "E": "8.8 folgt nicht aus log10(20)≈1.30."
-        }
+          "A": "Der Zähler wächst zwar, der Nenner wächst jedoch relativ stärker.",
+          "C": "Der Quotient bleibt nur bei proportionaler Zunahme gleich. Hier sind die Faktoren unterschiedlich.",
+          "D": "Prozentpunkte werden nicht direkt von einem pH-Wert abgezogen. Die Änderung ist log₁₀(5/6), also etwa −0,08.",
+          "E": "Die Summe der Konzentrationen charakterisiert den Bestand. In der Puffergleichung steht ihr Quotient."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 26.4 · Säure-Basen-Haushalt",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+          }
+        ]
       }
     },
     {
@@ -692,35 +782,35 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Was unterscheidet den Bicarbonatpuffer im Organismus von einem vollständig geschlossenen Reagenzglas?",
+      "stem": "Die alveoläre Ventilation steigt bei gleicher CO₂-Produktion. Die Nieren haben noch nicht reagiert. Welche kurzfristige Verschiebung ist im Blut zu erwarten?",
       "options": [
         {
           "id": "A",
-          "text": "Der Puffer benötigt keinerlei Wasser.",
+          "text": "CO₂ nimmt zu, weil die Lunge mehr davon aus dem Blut aufnimmt.",
           "correct": false
         },
         {
           "id": "B",
-          "text": "CO₂ kann über die Lunge ausgetauscht werden.",
+          "text": "Der CO₂-Partialdruck nimmt ab und die freie Protonenaktivität sinkt.",
           "correct": true
         },
         {
           "id": "C",
-          "text": "Die HCO₃⁻-Konzentration ist bei allen Menschen und Zuständen mathematisch konstant.",
+          "text": "CO₂ bleibt konstant, bis die Niere Hydrogencarbonat ausgeschieden hat.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Die Henderson-Hasselbalch-Beziehung wird zu einer Massenerhaltung ohne Gleichgewicht.",
+          "text": "CO₂ nimmt ab und zusätzliche Kohlensäure setzt vermehrt Protonen frei.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Bicarbonat kann keine Protonen aufnehmen.",
+          "text": "Der pH bleibt konstant, weil der pKₐ′ bei gleicher Temperatur konstant bleibt.",
           "correct": false
         }
       ],
-      "explanation": "A: Die betrachtete Protonierung/Deprotonierung findet gerade im wässrigen Milieu statt. B: Gastransport und Ventilation beeinflussen die CO₂-Komponente; das System ist physiologisch offen. C: Bicarbonatkonzentration und Regulation können sich verändern und sind nicht mathematisch konstant. D: Die Gleichgewichtsbeziehung bleibt sinnvoll; Offenheit ergänzt regulierbare CO₂-Flüsse. E: Bicarbonat ist die protonenaufnehmende Basenkomponente dieses Puffers. Quelle: Originalunterlagen, PDF-S. 18–19.",
+      "explanation": "Die Lunge kann CO₂ aus dem Puffersystem entfernen und dadurch das Gleichgewicht zwischen CO₂, Hydrogencarbonat und Protonen verschieben. Wird CO₂ entfernt, können HCO₃⁻ und H⁺ über Kohlensäure CO₂ und Wasser nachbilden. Der pH steigt kurzfristig.",
       "trap": "",
       "tags": [
         "J1",
@@ -730,88 +820,115 @@
         "Offenes Puffersystem"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Offenes Puffersystem"
       ],
-      "questionGoal": "Offenes Puffersystem",
+      "questionGoal": "Die Wirkung vermehrter CO₂-Abgabe bei gleicher Stoffwechselproduktion ableiten",
       "structuredExplanation": {
-        "coreIdea": "Offenes Puffersystem",
-        "correctReasoning": "Gastransport und Ventilation beeinflussen die CO₂-Komponente; das System ist physiologisch offen.",
+        "coreIdea": "Die Lunge kann CO₂ aus dem Puffersystem entfernen und dadurch das Gleichgewicht zwischen CO₂, Hydrogencarbonat und Protonen verschieben.",
+        "correctReasoning": "Wird CO₂ entfernt, können HCO₃⁻ und H⁺ über Kohlensäure CO₂ und Wasser nachbilden. Der pH steigt kurzfristig.",
         "wrongAnswerExplanations": {
-          "A": "Die betrachtete Protonierung/Deprotonierung findet gerade im wässrigen Milieu statt.",
-          "C": "Bicarbonatkonzentration und Regulation können sich verändern und sind nicht mathematisch konstant.",
-          "D": "Die Gleichgewichtsbeziehung bleibt sinnvoll; Offenheit ergänzt regulierbare CO₂-Flüsse.",
-          "E": "Bicarbonat ist die protonenaufnehmende Basenkomponente dieses Puffers."
-        }
+          "A": "Vermehrte Abatmung senkt bei gleicher Produktion den CO₂-Partialdruck und damit die gelöste Menge im arteriellen Blut.",
+          "C": "Die Abgabe über die Lunge kann sich schon innerhalb weniger Atemzüge ändern. Dafür ist keine vorgängige renale Anpassung nötig.",
+          "D": "Geringeres CO₂-Angebot begünstigt die Nachbildung von CO₂ aus Hydrogencarbonat und Protonen. Dabei werden Protonen gebunden.",
+          "E": "Neben pKₐ′ geht das Verhältnis der Pufferkomponenten in den pH ein. Dieses Verhältnis verändert sich."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 26.4 · Säure-Basen-Haushalt",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo3"
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Welche Aussage gilt am Äquivalenzpunkt einer schwachen einprotonigen Säure mit starker Base bei 25 °C typischerweise?",
+      "stem": "Gleiche Volumina Salzsäure und Essigsäure werden bei 25 °C mit derselben NaOH-Lösung titriert. Die Abbildung zeigt beide Verläufe. Welche Interpretation passt?",
       "options": [
         {
           "id": "A",
-          "text": "Der pH kann wegen der konjugierten Base über 7 liegen.",
+          "text": "X gehört zur Essigsäure. Das entstandene Acetat reagiert am Äquivalenzpunkt basisch.",
           "correct": true
         },
         {
           "id": "B",
-          "text": "Die Hälfte der Säure ist noch unneutralisiert.",
+          "text": "Y gehört zur Essigsäure. Der niedrigere Start-pH zeigt ihre geringere Dissoziation.",
           "correct": false
         },
         {
           "id": "C",
-          "text": "Die Stoffmenge zugegebener OH⁻ ist dann grundsätzlich null.",
+          "text": "X enthält mehr Säure, weil die Kurve über derjenigen von Y verläuft.",
           "correct": false
         },
         {
           "id": "D",
-          "text": "Der pH muss genau dem pKa entsprechen.",
+          "text": "Y erreicht die Äquivalenz bei 10 mL, weil dort die Hälfte der Lauge zugesetzt ist.",
           "correct": false
         },
         {
           "id": "E",
-          "text": "Der pH muss definitionsgemäss 7 sein.",
+          "text": "Beide Lösungen sind am Äquivalenzpunkt neutral, weil die Sprünge beim selben Volumen liegen.",
           "correct": false
         }
       ],
-      "explanation": "A: Äquivalenz ist stöchiometrisch definiert; die gebildete konjugierte Base kann mit Wasser basisch reagieren. B: Am Äquivalenzpunkt ist die stöchiometrische Neutralisation vollständig. C: OH⁻ wurde bis zur Äquivalenz in einer entsprechenden Menge zugegeben, nicht in Menge null. D: pH≈pKa gehört zur Halbäquivalenz, nicht zum Äquivalenzpunkt. E: Stöchiometrische Äquivalenz garantiert keinen neutralen pH bei einer schwachen Säure. Quelle: Originalunterlagen, PDF-S. 12–15.",
+      "explanation": "Das Volumen bis zum Äquivalenzpunkt richtet sich bei einprotonigen Säuren nach der Stoffmenge. Der pH dort hängt vom entstandenen Salz ab. Die schwächere Säure beginnt bei höherem pH und bildet vor der Äquivalenz mit Acetat einen Puffer. Am Äquivalenzpunkt bildet Acetat mit Wasser etwas OH⁻.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Titration schwacher Säure"
+        "Äquivalenz und Hydrolyse"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Titration schwacher Säure"
+        "Äquivalenz und Hydrolyse"
       ],
-      "questionGoal": "Titration schwacher Säure",
+      "questionGoal": "Zwei Titrationskurven über Anfangsbereich, Pufferzone und Hydrolyse zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Titration schwacher Säure",
-        "correctReasoning": "Äquivalenz ist stöchiometrisch definiert; die gebildete konjugierte Base kann mit Wasser basisch reagieren.",
+        "coreIdea": "Das Volumen bis zum Äquivalenzpunkt richtet sich bei einprotonigen Säuren nach der Stoffmenge. Der pH dort hängt vom entstandenen Salz ab.",
+        "correctReasoning": "Die schwächere Säure beginnt bei höherem pH und bildet vor der Äquivalenz mit Acetat einen Puffer. Am Äquivalenzpunkt bildet Acetat mit Wasser etwas OH⁻.",
         "wrongAnswerExplanations": {
-          "B": "Am Äquivalenzpunkt ist die stöchiometrische Neutralisation vollständig.",
-          "C": "OH⁻ wurde bis zur Äquivalenz in einer entsprechenden Menge zugegeben, nicht in Menge null.",
-          "D": "pH≈pKa gehört zur Halbäquivalenz, nicht zum Äquivalenzpunkt.",
-          "E": "Stöchiometrische Äquivalenz garantiert keinen neutralen pH bei einer schwachen Säure."
+          "B": "Weniger Dissoziation liefert bei gleicher analytischer Konzentration weniger H₃O⁺ und damit einen höheren pH.",
+          "C": "Beide Sprünge liegen bei 20 mL. Bei derselben Laugenkonzentration folgen daraus gleiche Stoffmengen der einprotonigen Säuren.",
+          "D": "10 mL entsprechen der halben Äquivalenzmenge. Die stöchiometrische Umsetzung ist erst bei 20 mL erreicht.",
+          "E": "Das Volumen beschreibt den Stoffumsatz. Chlorid reagiert praktisch nicht basisch, Acetat dagegen schon."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.7 · Säure-Base-Titration",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "pH gegen zugegebene NaOH in mL. X beginnt bei etwa 2,9 und verläuft bis kurz vor 20 mL flach um pH 5. Y beginnt bei 1 und bleibt tiefer. Beide zeigen bei 20 mL einen steilen Anstieg und liegen danach fast übereinander."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b1_kvc15_q13",
@@ -826,61 +943,79 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Puffermechanismus, Titration, Korrespondierendes Paar, Schwache Säure.",
+      "stem": "Zu 10 mmol Essigsäure werden 5 mmol NaOH gegeben. Das Gemisch bleibt ausreichend konzentriert für die übliche Puffernäherung. Beurteile die Eigenschaften des Gemischs.",
       "options": [
         {
-          "text": "Zugefügte Protonen können von der Basenkomponente eines Puffers aufgenommen werden.",
+          "text": "Eine kleine spätere HCl-Zugabe erhöht die Stoffmenge an Essigsäure.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Schwach bedeutet definitionsgemäss nur, dass die eingesetzte Konzentration klein ist.",
+          "text": "Eine Verdünnung des Gemischs um den Faktor zwei halbiert bei konstanter Temperatur die Säurekonstante.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Am Halbäquivalenzpunkt einer passenden schwachen einprotonigen Säure gilt näherungsweise pH = pKa.",
+          "text": "Der pH liegt vor einer weiteren Zugabe näherungsweise beim pKₐ der Essigsäure.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Essigsäure und Acetat unterscheiden sich um ein vollständiges Kohlenstoffatom.",
+          "text": "Nach der Aufnahme eines Protons durch Acetat trägt die Carboxylgruppe eine positive Nettoladung.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Das Puffersystem mildert die Änderung. B: Eine schwache Säure liegt unter üblichen Bedingungen nicht vollständig dissoziiert vor. Säurestärke und Konzentration sind verschieden. C: Säure und konjugierte Base sind etwa gleich vorhanden. D: Essigsäure und Acetat unterscheiden sich um ein Proton. Die Atomverknüpfung des Säurerests bleibt erhalten. Quelle: Originalunterlagen, PDF-S. 4–5, 8, 12–16.",
+      "explanation": "Wenn ein Teil der schwachen Säure neutralisiert wird, liegen Säure und korrespondierende Base nebeneinander vor. Das erzeugte Acetat kann zusätzliche Protonen aufnehmen. Bei halber Neutralisation stellt sich näherungsweise der pKₐ-Wert ein. Acetat wird protoniert. Dabei wird ein Teil der hinzugegebenen Oxoniumionen abgefangen. Die thermodynamische Säurekonstante hängt bei festem Lösungsmittel und Temperatur nicht von der eingesetzten Menge ab. 5 mmol Essigsäure sind formal übrig und 5 mmol Acetat entstanden. Der Logarithmus ihres Verhältnisses ist null. Die Carboxylatgruppe hat zunächst die Ladung −1. Durch die Aufnahme eines Protons entsteht die neutrale Carboxylgruppe der Essigsäure.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Puffermechanismus"
+        "Acetatpuffer"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Puffermechanismus"
+        "Acetatpuffer"
       ],
-      "questionGoal": "Puffermechanismus",
+      "questionGoal": "Die Folgen teilweiser Neutralisation für Protonenbindung und Paarbildung erklären",
       "structuredExplanation": {
-        "coreIdea": "Puffermechanismus",
-        "correctReasoning": "Das Puffersystem mildert die Änderung. Säure und konjugierte Base sind etwa gleich vorhanden.",
+        "coreIdea": "Wenn ein Teil der schwachen Säure neutralisiert wird, liegen Säure und korrespondierende Base nebeneinander vor.",
+        "correctReasoning": "Das erzeugte Acetat kann zusätzliche Protonen aufnehmen. Bei halber Neutralisation stellt sich näherungsweise der pKₐ-Wert ein.",
         "wrongAnswerExplanations": {
-          "A": "Das Puffersystem mildert die Änderung.",
-          "B": "Eine schwache Säure liegt unter üblichen Bedingungen nicht vollständig dissoziiert vor. Säurestärke und Konzentration sind verschieden.",
-          "C": "Säure und konjugierte Base sind etwa gleich vorhanden.",
-          "D": "Essigsäure und Acetat unterscheiden sich um ein Proton. Die Atomverknüpfung des Säurerests bleibt erhalten."
-        }
+          "A": "Acetat wird protoniert. Dabei wird ein Teil der hinzugegebenen Oxoniumionen abgefangen.",
+          "B": "Die thermodynamische Säurekonstante hängt bei festem Lösungsmittel und Temperatur nicht von der eingesetzten Menge ab.",
+          "C": "5 mmol Essigsäure sind formal übrig und 5 mmol Acetat entstanden. Der Logarithmus ihres Verhältnisses ist null.",
+          "D": "Die Carboxylatgruppe hat zunächst die Ladung −1. Durch die Aufnahme eines Protons entsteht die neutrale Carboxylgruppe der Essigsäure."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.7 · Säure-Base-Titration",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -888,61 +1023,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Titration, Äquivalenzpunkt, pKa, Henderson-Hasselbalch.",
+      "stem": "Bei der Titration einer schwachen einprotonigen Säure mit NaOH liegt der Äquivalenzpunkt bei 24 mL und pH 8,8. Nach 12 mL wird pH 5,0 gemessen. Die übliche Puffernäherung gilt. Welche Aussagen stimmen?",
       "options": [
         {
-          "text": "Ein kleinerer pKa bezeichnet unter vergleichbaren Bedingungen eine stärkere Säure.",
+          "text": "Eine Vergleichssäure mit pKₐ 4,0 hat im selben Medium eine grössere Säurekonstante als die untersuchte Säure.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Am Halbäquivalenzpunkt einer passenden schwachen einprotonigen Säure gilt näherungsweise pH = pKa.",
+          "text": "Nach 6 mL ist etwa ein Viertel der ursprünglichen Säuremenge durch die Lauge neutralisiert.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Für ein geeignetes Pufferpaar gilt pH = pKa + log([Base]/[Säure]).",
+          "text": "Für einen pH von 5,3 sind insgesamt etwa 16 mL Lauge nötig.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Bei der Titration von Essigsäure mit NaOH liegt der Äquivalenzpunkt bei 25 °C genau bei pH 7.",
+          "text": "Ein Indikator mit Umschlag um pH 5 zeigt hier die stöchiometrische Äquivalenz an.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: pKa ist der negative dekadische Logarithmus von Ka. B: Säure und konjugierte Base sind etwa gleich vorhanden. C: Das Verhältnis ist Base zu Säure. D: Das gebildete Acetat reagiert basisch; der Äquivalenz-pH liegt typischerweise über 7. Quelle: Originalunterlagen, PDF-S. 5–6, 12–16.",
+      "explanation": "Zwischen Start und Äquivalenz ändern sich die relativen Mengen an freier Säure und ihrer korrespondierenden Base. Die Halbäquivalenz liefert hier den pKₐ. Im Pufferbereich lässt sich das Verhältnis aus den umgesetzten Stoffmengen ableiten. Der gemessene Wert bei halber Äquivalenz ergibt pKₐ ≈ 5,0. Eine Einheit weniger entspricht einer zehnmal grösseren Säurekonstante. Bei konstanter Laugenkonzentration beträgt der neutralisierte Anteil 6/24. Das entspricht einem Viertel. Mit pKₐ ≈ 5,0 folgt für das Verhältnis von Basenform zu Säureform 10^(5,3 − 5,0) ≈ 2. Dann sind zwei Drittel der Säure umgesetzt. Das entspricht 16 von 24 mL. Sein Umschlag liegt in der Pufferzone um 12 mL. Für den Endpunkt braucht man einen Umschlag innerhalb des steilen Sprungs bei 24 mL.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Titration"
+        "Titration einer schwachen Säure"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Titration"
+        "Titration einer schwachen Säure"
       ],
-      "questionGoal": "Titration",
+      "questionGoal": "Den pKₐ aus einem Titrationsbefund ablesen und die Wahl des Indikators beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Titration",
-        "correctReasoning": "pKa ist der negative dekadische Logarithmus von Ka. Säure und konjugierte Base sind etwa gleich vorhanden. Das Verhältnis ist Base zu Säure.",
+        "coreIdea": "Zwischen Start und Äquivalenz ändern sich die relativen Mengen an freier Säure und ihrer korrespondierenden Base.",
+        "correctReasoning": "Die Halbäquivalenz liefert hier den pKₐ. Im Pufferbereich lässt sich das Verhältnis aus den umgesetzten Stoffmengen ableiten.",
         "wrongAnswerExplanations": {
-          "A": "pKa ist der negative dekadische Logarithmus von Ka.",
-          "B": "Säure und konjugierte Base sind etwa gleich vorhanden.",
-          "C": "Das Verhältnis ist Base zu Säure.",
-          "D": "Das gebildete Acetat reagiert basisch; der Äquivalenz-pH liegt typischerweise über 7."
-        }
+          "A": "Der gemessene Wert bei halber Äquivalenz ergibt pKₐ ≈ 5,0. Eine Einheit weniger entspricht einer zehnmal grösseren Säurekonstante.",
+          "B": "Bei konstanter Laugenkonzentration beträgt der neutralisierte Anteil 6/24. Das entspricht einem Viertel.",
+          "C": "Mit pKₐ ≈ 5,0 folgt für das Verhältnis von Basenform zu Säureform 10^(5,3 − 5,0) ≈ 2. Dann sind zwei Drittel der Säure umgesetzt. Das entspricht 16 von 24 mL.",
+          "D": "Sein Umschlag liegt in der Pufferzone um 12 mL. Für den Endpunkt braucht man einen Umschlag innerhalb des steilen Sprungs bei 24 mL."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.7 · Säure-Base-Titration",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -950,61 +1099,79 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Äquivalenzpunkt, Phosphatpuffer, Ionenprodukt, Puffermitte.",
+      "stem": "Ein Protokoll vergleicht bei 25 °C den Neutralpunkt von Wasser, die Mitte eines Phosphatpuffers und die Äquivalenz bei der Titration einer schwachen Base mit HCl. Für Wasser sei pKw = 14, für die zweite Phosphatstufe pKₐ = 7,2. Beurteile die Einträge.",
       "options": [
         {
-          "text": "Bei gleichen Aktivitäten von Säure- und Basenform ist pH=pKa+1.",
+          "text": "Die Pufferkomponenten der zweiten Phosphatstufe liegen bei pH 8,2 in gleichen Mengen vor.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Bei der Titration von Essigsäure mit NaOH liegt der Äquivalenzpunkt bei 25 °C genau bei pH 7.",
+          "text": "Ammoniak und HCl (je 0,1 mol/L) werden bis zur Äquivalenz gemischt. Verdünnt man diese Lösung auf das Vierfache, sinkt ihr pH weiter.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "H2PO4− und HPO4^2− bilden ein physiologisch relevantes korrespondierendes Paar.",
+          "text": "Bei pH 7,2 trägt hauptsächlich die Stufe H₂PO₄⁻/HPO₄²⁻ zur Phosphatpufferung bei. Die anderen pKₐ-Werte liegen bei 2,2 und 12,3.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Kw ist die Summe der beiden Ionenaktivitäten.",
+          "text": "Bei pH 6 ist die Hydroxidaktivität zehnmal so gross wie bei pH 7.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Der Logarithmus des Verhältnisses eins ist null; daher pH=pKa. B: Das gebildete Acetat reagiert basisch; der Äquivalenz-pH liegt typischerweise über 7. C: Eine geeignete Stufe liegt im physiologischen Bereich. D: Für Wasser gilt im Gleichgewicht Kw = a(H3O+)·a(OH−). Es handelt sich um ein Produkt. Quelle: Originalunterlagen, PDF-S. 7, 13–18.",
+      "explanation": "Neutralität, gleiche Anteile eines Pufferpaars und stöchiometrische Äquivalenz sind unterschiedlich definiert. Nahe pH 7,2 stehen beide Komponenten der zweiten Phosphatstufe für die Aufnahme bzw. Abgabe von Protonen zur Verfügung. Eine Einheit über dem pKₐ überwiegt die basische Form etwa zehnfach. Am Äquivalenzpunkt ist NH₄⁺ die schwache Säure. Durch Verdünnen sinkt die Oxoniumkonzentration, obwohl ein grösserer Anteil der Säure dissoziiert. Der pH steigt in Richtung 7. Bei der zweiten Stufe sind in diesem Modell beide Formen reichlich vorhanden. Die beiden anderen pKₐ-Werte liegen jeweils rund fünf Einheiten vom betrachteten pH entfernt. Der pOH steigt von 7 auf 8. Die Hydroxidaktivität fällt deshalb auf ein Zehntel.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Äquivalenzpunkt"
+        "Neutralpunkt und Puffermitte"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Äquivalenzpunkt"
+        "Neutralpunkt und Puffermitte"
       ],
-      "questionGoal": "Äquivalenzpunkt",
+      "questionGoal": "Puffermitte, stöchiometrische Äquivalenz und Neutralität getrennt anwenden",
       "structuredExplanation": {
-        "coreIdea": "Äquivalenzpunkt",
-        "correctReasoning": "Eine geeignete Stufe liegt im physiologischen Bereich.",
+        "coreIdea": "Neutralität, gleiche Anteile eines Pufferpaars und stöchiometrische Äquivalenz sind unterschiedlich definiert.",
+        "correctReasoning": "Nahe pH 7,2 stehen beide Komponenten der zweiten Phosphatstufe für die Aufnahme bzw. Abgabe von Protonen zur Verfügung.",
         "wrongAnswerExplanations": {
-          "A": "Der Logarithmus des Verhältnisses eins ist null; daher pH=pKa.",
-          "B": "Das gebildete Acetat reagiert basisch; der Äquivalenz-pH liegt typischerweise über 7.",
-          "C": "Eine geeignete Stufe liegt im physiologischen Bereich.",
-          "D": "Für Wasser gilt im Gleichgewicht Kw = a(H3O+)·a(OH−). Es handelt sich um ein Produkt."
-        }
+          "A": "Eine Einheit über dem pKₐ überwiegt die basische Form etwa zehnfach.",
+          "B": "Am Äquivalenzpunkt ist NH₄⁺ die schwache Säure. Durch Verdünnen sinkt die Oxoniumkonzentration, obwohl ein grösserer Anteil der Säure dissoziiert. Der pH steigt in Richtung 7.",
+          "C": "Bei der zweiten Stufe sind in diesem Modell beide Formen reichlich vorhanden. Die beiden anderen pKₐ-Werte liegen jeweils rund fünf Einheiten vom betrachteten pH entfernt.",
+          "D": "Der pOH steigt von 7 auf 8. Die Hydroxidaktivität fällt deshalb auf ein Zehntel."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.7 · Säure-Base-Titration",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-7-acid-base-titrations"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1012,61 +1179,79 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Phosphatpuffer, Kohlensäurepuffer, pH-Wert, Pufferrechnung.",
+      "stem": "In einem Modell mit pKₐ₂ = 7,2 beträgt der pH eines Phosphatpuffers 7,5. Vergleiche seine Reaktion auf eine kleine Säurezugabe mit dem offenen CO₂-System. Es gilt log₁₀(2) ≈ 0,30.",
       "options": [
         {
-          "text": "Bei pKa = 6 und Base/Säure = 10 ergibt die Näherung pH = 7.",
+          "text": "Vor der Zugabe enthält die Lösung etwa doppelt so viel HPO₄²⁻ wie H₂PO₄⁻.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "H2PO4− und HPO4^2− bilden ein physiologisch relevantes korrespondierendes Paar.",
+          "text": "Bei einer kleinen Säurezugabe nimmt die Menge an H₂PO₄⁻ zu.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "10^−3 mol/L H3O+ entspricht im idealen Modell pH −3.",
+          "text": "Ein pH-Abfall um 0,30 bedeutet eine Halbierung der Oxoniumaktivität.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Seine Wirkung im Organismus ist vollständig unabhängig von Lunge und Niere.",
+          "text": "Im offenen Hydrogencarbonatsystem bleibt das Verhältnis von HCO₃⁻ zu gelöstem CO₂ bei veränderter Atmung zwangsläufig gleich.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: log10 ist eins. B: Eine geeignete Stufe liegt im physiologischen Bereich. C: Idealisiert ergibt [H3O+] = 10^−3 mol/L einen pH von 3. pH ist der negative dekadische Logarithmus. D: Das physiologische CO2/HCO3−-System ist mit Atmung und renaler Regulation gekoppelt. Es handelt sich um ein offenes reguliertes System. Quelle: Originalunterlagen, PDF-S. 6–7, 16, 18–19.",
+      "explanation": "Die Richtung der Abweichung vom pKₐ zeigt, welche Pufferform überwiegt. Im Modell überwiegt Hydrogenphosphat etwa im Verhältnis 2 zu 1. Diese Form kann Protonen aufnehmen und so die pH-Änderung begrenzen. Die Differenz 7,5 − 7,2 = 0,3 entspricht einem Verhältnis Basenform zu Säureform von rund 2. HPO₄²⁻ bindet ein Proton und wird zu H₂PO₄⁻. Dieser Vorgang verbraucht zugeführte Säure. Wegen des negativen Logarithmus steigt die Oxoniumaktivität bei diesem Abfall etwa auf das Doppelte. Ventilation verändert den CO₂-Anteil. Die renale Anpassung des Hydrogencarbonats erfolgt auf einer anderen Zeitskala.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Phosphatpuffer"
+        "Phosphat und Hydrogencarbonat"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Phosphatpuffer"
+        "Phosphat und Hydrogencarbonat"
       ],
-      "questionGoal": "Phosphatpuffer",
+      "questionGoal": "Protonierungszustand und Reaktion auf eine kleine Säurelast vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Phosphatpuffer",
-        "correctReasoning": "log10 ist eins. Eine geeignete Stufe liegt im physiologischen Bereich.",
+        "coreIdea": "Die Richtung der Abweichung vom pKₐ zeigt, welche Pufferform überwiegt.",
+        "correctReasoning": "Im Modell überwiegt Hydrogenphosphat etwa im Verhältnis 2 zu 1. Diese Form kann Protonen aufnehmen und so die pH-Änderung begrenzen.",
         "wrongAnswerExplanations": {
-          "A": "log10 ist eins.",
-          "B": "Eine geeignete Stufe liegt im physiologischen Bereich.",
-          "C": "Idealisiert ergibt [H3O+] = 10^−3 mol/L einen pH von 3. pH ist der negative dekadische Logarithmus.",
-          "D": "Das physiologische CO2/HCO3−-System ist mit Atmung und renaler Regulation gekoppelt. Es handelt sich um ein offenes reguliertes System."
-        }
+          "A": "Die Differenz 7,5 − 7,2 = 0,3 entspricht einem Verhältnis Basenform zu Säureform von rund 2.",
+          "B": "HPO₄²⁻ bindet ein Proton und wird zu H₂PO₄⁻. Dieser Vorgang verbraucht zugeführte Säure.",
+          "C": "Wegen des negativen Logarithmus steigt die Oxoniumaktivität bei diesem Abfall etwa auf das Doppelte.",
+          "D": "Ventilation verändert den CO₂-Anteil. Die renale Anpassung des Hydrogencarbonats erfolgt auf einer anderen Zeitskala."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 26.4 · Säure-Basen-Haushalt",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q17",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1074,187 +1259,75 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Kohlensäurepuffer, Physiologische Relation, Verdünnung starker Säure, Pufferkapazität.",
+      "stem": "In einem vereinfachten Blutmodell sinken [HCO₃⁻] und gelöstes CO₂ gleichzeitig um je 20 %. Der scheinbare pKₐ′ bleibt fest. Beurteile das Modell und die Vergleiche mit wässrigen Lösungen.",
       "options": [
         {
-          "text": "Für pKa' = 6.1 und HCO3−/gelöstes CO2 = 20 ergibt sich ungefähr pH 7.4.",
+          "text": "Das Modell lässt trotz gesunkener Konzentrationen einen unveränderten pH erwarten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine zehnfache Verdünnung einer ideal vollständig dissoziierten starken einprotonigen Säure senkt bei vernachlässigbarer Wasserautoprotolyse den pH um eins.",
+          "text": "Verdünnt man 10 mL Salzsäure von 1 mmol/L mit 90 mL Wasser, steigt der pH im idealen Modell um 0,1.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das physiologische CO2/HCO3−-System ist mit Atmung und renaler Regulation gekoppelt.",
+          "text": "Geht durch verminderte renale Rückgewinnung mehr Hydrogencarbonat verloren, sinkt bei unverändertem gelöstem CO₂ der pH.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Gleiches Verhältnis garantiert unabhängig von der Gesamtmenge identische Pufferkapazität.",
+          "text": "Bei gleichem Ausgangs-pH bindet ein Acetatpuffer mit halbem Volumen und doppelter Gesamtacetatkonzentration bis zum gleichen pH-Abfall doppelt so viel Säure.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: 6.1 + log20 ist ungefähr 7.4. B: Durch zehnfache Verdünnung sinkt [H₃O⁺] auf ein Zehntel; pH=−log10[H₃O⁺] steigt dadurch um eins statt zu sinken. C: Es handelt sich um ein offenes reguliertes System. D: Mehr Gesamtpuffer bei gleichem Komponentenverhältnis kann die Kapazität erhöhen, ohne den AusgangspH stark zu verändern. Die verfügbare Stoffmenge zählt. Quelle: Originalunterlagen, PDF-S. 7, 16, 18–19.",
+      "explanation": "Der pH folgt dem Quotienten der Pufferformen. Die verfügbare Stoffmenge ist eine eigene Grösse. Bei der gemeinsamen Abnahme bleibt das Verhältnis gleich. Im Organismus können Lunge und Niere die beiden Komponenten unterschiedlich beeinflussen. Zähler und Nenner werden beide mit 0,8 multipliziert. Der Quotient und sein Logarithmus ändern sich nicht. Bei einem Endvolumen von 100 mL sinkt die Konzentration auf ein Zehntel, also von 10⁻³ auf 10⁻⁴ mol/L. Der pH steigt von 3 auf 4. Geht mehr Hydrogencarbonat verloren, sinkt der Zähler des Pufferquotienten und damit der pH. Konzentration mal Volumen ergibt in beiden Puffern dieselbe Stoffmenge. Bei gleichem Ausgangsverhältnis muss im idealen Puffermodell dieselbe Menge Acetat protoniert werden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Kohlensäurepuffer"
+        "Offener und geschlossener Puffer"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kohlensäurepuffer"
+        "Offener und geschlossener Puffer"
       ],
-      "questionGoal": "Kohlensäurepuffer",
+      "questionGoal": "Relative Verschiebungen von pH, Stoffmengen und Pufferreserve vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Kohlensäurepuffer",
-        "correctReasoning": "6.1 + log20 ist ungefähr 7.4. Es handelt sich um ein offenes reguliertes System.",
+        "coreIdea": "Der pH folgt dem Quotienten der Pufferformen. Die verfügbare Stoffmenge ist eine eigene Grösse.",
+        "correctReasoning": "Bei der gemeinsamen Abnahme bleibt das Verhältnis gleich. Im Organismus können Lunge und Niere die beiden Komponenten unterschiedlich beeinflussen.",
         "wrongAnswerExplanations": {
-          "A": "6.1 + log20 ist ungefähr 7.4.",
-          "B": "Durch zehnfache Verdünnung sinkt [H₃O⁺] auf ein Zehntel; pH=−log10[H₃O⁺] steigt dadurch um eins statt zu sinken.",
-          "C": "Es handelt sich um ein offenes reguliertes System.",
-          "D": "Mehr Gesamtpuffer bei gleichem Komponentenverhältnis kann die Kapazität erhöhen, ohne den AusgangspH stark zu verändern. Die verfügbare Stoffmenge zählt."
-        }
+          "A": "Zähler und Nenner werden beide mit 0,8 multipliziert. Der Quotient und sein Logarithmus ändern sich nicht.",
+          "B": "Bei einem Endvolumen von 100 mL sinkt die Konzentration auf ein Zehntel, also von 10⁻³ auf 10⁻⁴ mol/L. Der pH steigt von 3 auf 4.",
+          "C": "Geht mehr Hydrogencarbonat verloren, sinkt der Zähler des Pufferquotienten und damit der pH.",
+          "D": "Konzentration mal Volumen ergibt in beiden Puffern dieselbe Stoffmenge. Bei gleichem Ausgangsverhältnis muss im idealen Puffermodell dieselbe Menge Acetat protoniert werden."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 26.4 · Säure-Basen-Haushalt",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b1_kvc15_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
-      "learningObjectiveIds": [
-        "lo3",
-        "lo2",
-        "lo1"
-      ],
-      "blockId": "block1",
-      "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Physiologische Relation, Neutralität und Temperatur, Schwache Säure, Brønsted-Säure. Berücksichtigen Sie auch die Beziehung zwischen pKa und pKb eines korrespondierenden Paars.",
-      "options": [
-        {
-          "text": "Für ein korrespondierendes Säure-Base-Paar gilt in Wasser bei 25 °C näherungsweise pKa + pKb = 7.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Eine Brønsted-Säure kann ein Proton abgeben.",
-          "correct": true,
-          "id": "B"
-        },
-        {
-          "text": "Für pKa' = 6.1 und HCO3−/gelöstes CO2 = 20 ergibt sich ungefähr pH 7.4.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Eine schwache Säure liegt unter üblichen Bedingungen nicht vollständig dissoziiert vor.",
-          "correct": true,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Für dasselbe konjugierte Paar gilt Ka·Kb=Kw und daher pKa+pKb=pKw≈14 bei 25 °C, nicht 7. B: Der Begriff bezieht sich auf Protonenübertragung. C: 6.1 + log20 ist ungefähr 7.4. D: Säurestärke und Konzentration sind verschieden. Quelle: Originalunterlagen, PDF-S. 4–9, 18–19.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 1",
-        "KVC15",
-        "Physiologische Relation"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "understanding",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Physiologische Relation"
-      ],
-      "questionGoal": "Physiologische Relation",
-      "structuredExplanation": {
-        "coreIdea": "Physiologische Relation",
-        "correctReasoning": "Der Begriff bezieht sich auf Protonenübertragung. 6.1 + log20 ist ungefähr 7.4. Säurestärke und Konzentration sind verschieden.",
-        "wrongAnswerExplanations": {
-          "A": "Für dasselbe konjugierte Paar gilt Ka·Kb=Kw und daher pKa+pKb=pKw≈14 bei 25 °C, nicht 7.",
-          "B": "Der Begriff bezieht sich auf Protonenübertragung.",
-          "C": "6.1 + log20 ist ungefähr 7.4.",
-          "D": "Säurestärke und Konzentration sind verschieden."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b1_kvc15_q19",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo2",
-      "learningObjectiveIds": [
-        "lo2",
-        "lo3",
-        "lo1"
-      ],
-      "blockId": "block1",
-      "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Neutralität und Temperatur, Grenzen der Skala, Henderson-Hasselbalch, Brønsted-Base.",
-      "options": [
-        {
-          "text": "In derselben Gleichung steht stets log([Säure]/[Base]) mit positivem Vorzeichen.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Neutralität ist bei jeder Temperatur und jedem Lösungsmittel gleichbedeutend mit pH 7.",
-          "correct": false,
-          "id": "B"
-        },
-        {
-          "text": "Jede Brønsted-Base muss bereits eine OH−-Gruppe enthalten.",
-          "correct": false,
-          "id": "C"
-        },
-        {
-          "text": "Sehr konzentrierte Lösungen können pH-Werte ausserhalb des gebräuchlichen Bereichs 0 bis 14 besitzen.",
-          "correct": true,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: Für ein geeignetes Pufferpaar gilt pH = pKa + log([Base]/[Säure]). Das Verhältnis ist Base zu Säure. B: Neutralität bedeutet gleiche H3O+- und OH−-Aktivitäten; der neutrale pH hängt von der Temperatur ab. Kw und das Lösungsmittel sind zu beachten. C: Eine Brønsted-Base kann ein Proton aufnehmen. Auch Amine können Protonen aufnehmen. D: Die Skala ist logarithmisch und aktivitätsbezogen. Quelle: Originalunterlagen, PDF-S. 3–4, 6–7, 9, 16.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 1",
-        "KVC15",
-        "Neutralität und Temperatur"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "understanding",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Neutralität und Temperatur"
-      ],
-      "questionGoal": "Neutralität und Temperatur",
-      "structuredExplanation": {
-        "coreIdea": "Neutralität und Temperatur",
-        "correctReasoning": "Die Skala ist logarithmisch und aktivitätsbezogen.",
-        "wrongAnswerExplanations": {
-          "A": "Für ein geeignetes Pufferpaar gilt pH = pKa + log([Base]/[Säure]). Das Verhältnis ist Base zu Säure.",
-          "B": "Neutralität bedeutet gleiche H3O+- und OH−-Aktivitäten; der neutrale pH hängt von der Temperatur ab. Kw und das Lösungsmittel sind zu beachten.",
-          "C": "Eine Brønsted-Base kann ein Proton aufnehmen. Auch Amine können Protonen aufnehmen.",
-          "D": "Die Skala ist logarithmisch und aktivitätsbezogen."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b1_kvc15_q20",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -1263,54 +1336,230 @@
       ],
       "blockId": "block1",
       "lectureId": "KVC15",
-      "stem": "Beurteilen Sie die folgenden Aussagen zu Grenzen der Skala, Brønsted-Säure, Puffermitte, Korrespondierendes Paar.",
+      "stem": "Für eine schwache Säure HA in Wasser bei 25 °C gelten pKₐ = 5 und pKw = 14. Sie wird mit dem physiologischen CO₂-System verglichen. Welche Aussagen sind richtig?",
       "options": [
         {
-          "text": "Eine Brønsted-Säure ist definitionsgemäss ein ausschliesslicher Elektronendonator ohne Protonenbezug.",
+          "text": "Für die korrespondierende Base A⁻ folgt unter diesen Bedingungen ein pKb von 7.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sehr konzentrierte Lösungen können pH-Werte ausserhalb des gebräuchlichen Bereichs 0 bis 14 besitzen.",
+          "text": "In HA + H₂O ⇌ A⁻ + H₃O⁺ ist Wasser in der Hinrichtung der Protonenakzeptor.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bei gleichen Aktivitäten von Säure- und Basenform ist pH=pKa+1.",
-          "correct": false,
+          "text": "Bei unverändertem gelöstem CO₂ hebt eine Verdopplung von [HCO₃⁻] den Modell-pH um etwa 0,30 an.",
+          "correct": true,
           "id": "C"
         },
         {
-          "text": "Essigsäure und Acetat unterscheiden sich um ein Proton.",
+          "text": "Bei festgehaltenem pH 3 überwiegt im idealen Modell die protonierte Form HA.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Eine Brønsted-Säure kann ein Proton abgeben. Der Begriff bezieht sich auf Protonenübertragung. B: Die Skala ist logarithmisch und aktivitätsbezogen. C: Der Logarithmus des Verhältnisses eins ist null; daher pH=pKa. D: Die Atomverknüpfung des Säurerests bleibt erhalten. Quelle: Originalunterlagen, PDF-S. 3–5, 9, 16–17.",
+      "explanation": "Die Stärke beider Partner eines korrespondierenden Paars ist über das Ionenprodukt verknüpft. Die Säure überträgt ein Proton auf Wasser. Bei pH 3 liegt der pH zwei Einheiten unter dem pKₐ. Auf 100 Teile HA kommt im idealen Modell etwa ein Teil A⁻. Die Summe aus pKₐ und pKb beträgt hier 14. Nach Abzug von 5 bleiben 9. Aus H₂O wird H₃O⁺. Das Wasser hat ein Proton von HA aufgenommen. Der Quotient verdoppelt sich. Zum bisherigen pH kommt log₁₀(2) hinzu. Zwei Einheiten unter dem pKₐ liegt das Verhältnis A⁻ zu HA bei etwa 1 zu 100.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 1",
         "KVC15",
-        "Grenzen der Skala"
+        "Korrespondierende Konstanten"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Grenzen der Skala"
+        "Korrespondierende Konstanten"
       ],
-      "questionGoal": "Grenzen der Skala",
+      "questionGoal": "Basenkonstante, Protonenübertragung und Änderung des Pufferquotienten beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Grenzen der Skala",
-        "correctReasoning": "Die Skala ist logarithmisch und aktivitätsbezogen. Die Atomverknüpfung des Säurerests bleibt erhalten.",
+        "coreIdea": "Die Stärke beider Partner eines korrespondierenden Paars ist über das Ionenprodukt verknüpft.",
+        "correctReasoning": "Die Säure überträgt ein Proton auf Wasser. Bei pH 3 liegt der pH zwei Einheiten unter dem pKₐ. Auf 100 Teile HA kommt im idealen Modell etwa ein Teil A⁻.",
         "wrongAnswerExplanations": {
-          "A": "Eine Brønsted-Säure kann ein Proton abgeben. Der Begriff bezieht sich auf Protonenübertragung.",
-          "B": "Die Skala ist logarithmisch und aktivitätsbezogen.",
-          "C": "Der Logarithmus des Verhältnisses eins ist null; daher pH=pKa.",
-          "D": "Die Atomverknüpfung des Säurerests bleibt erhalten."
+          "A": "Die Summe aus pKₐ und pKb beträgt hier 14. Nach Abzug von 5 bleiben 9.",
+          "B": "Aus H₂O wird H₃O⁺. Das Wasser hat ein Proton von HA aufgenommen.",
+          "C": "Der Quotient verdoppelt sich. Zum bisherigen pH kommt log₁₀(2) hinzu.",
+          "D": "Zwei Einheiten unter dem pKₐ liegt das Verhältnis A⁻ zu HA bei etwa 1 zu 100."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Anatomy and Physiology 2e, 26.4 · Säure-Basen-Haushalt",
+            "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/26-4-acid-base-balance"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b1_kvc15_q19",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2",
+        "lo3",
+        "lo1"
+      ],
+      "blockId": "block1",
+      "lectureId": "KVC15",
+      "stem": "Für eine Auswertung wird pH = −log₁₀ a(H₃O⁺) verwendet. Die Aktivität a ist dimensionslos. Prüfe die Folgerungen zu wässrigen Systemen.",
+      "options": [
+        {
+          "text": "Im idealen HA/A⁻-Puffer steigt der pH, wenn [HA]/[A⁻] bei konstantem pKₐ grösser wird.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Bei einer Temperatur mit pKw = 13 ist Wasser bei pH 7 neutral.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Methylamin benötigt eine kovalent gebundene OH-Gruppe, um als Base zu wirken.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Bei einer Oxoniumaktivität grösser als eins ist der pH negativ.",
+          "correct": true,
+          "id": "D"
         }
+      ],
+      "explanation": "Die Aktivität ist die massgebliche Grösse der logarithmischen pH-Definition. Bei einer Aktivität über eins ergibt sich ein negativer pH. Die Konzentration allein ist in konzentrierten Lösungen kein verlässlicher Ersatz für die Aktivität. Die Säureform nimmt relativ zu. Mit diesem Quotienten lautet die Beziehung pH = pKₐ − log₁₀([HA]/[A⁻]). Der Neutralpunkt liegt dann bei 6,5. Bei pH 7 ist die Hydroxidaktivität bereits grösser. Das freie Elektronenpaar des Stickstoffs ermöglicht die Bindung eines Protons. Eine OH-Gruppe wird dafür nicht benötigt. Der dekadische Logarithmus einer Zahl über eins ist positiv. Das Minuszeichen vor dem Logarithmus kehrt sein Vorzeichen um.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 1",
+        "KVC15",
+        "Gültigkeit der pH-Skala"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Gültigkeit der pH-Skala"
+      ],
+      "questionGoal": "Logarithmus, Temperatur und Protonenaufnahme auf Modellfälle anwenden",
+      "structuredExplanation": {
+        "coreIdea": "Die Aktivität ist die massgebliche Grösse der logarithmischen pH-Definition.",
+        "correctReasoning": "Bei einer Aktivität über eins ergibt sich ein negativer pH. Die Konzentration allein ist in konzentrierten Lösungen kein verlässlicher Ersatz für die Aktivität.",
+        "wrongAnswerExplanations": {
+          "A": "Die Säureform nimmt relativ zu. Mit diesem Quotienten lautet die Beziehung pH = pKₐ − log₁₀([HA]/[A⁻]).",
+          "B": "Der Neutralpunkt liegt dann bei 6,5. Bei pH 7 ist die Hydroxidaktivität bereits grösser.",
+          "C": "Das freie Elektronenpaar des Stickstoffs ermöglicht die Bindung eines Protons. Eine OH-Gruppe wird dafür nicht benötigt.",
+          "D": "Der dekadische Logarithmus einer Zahl über eins ist positiv. Das Minuszeichen vor dem Logarithmus kehrt sein Vorzeichen um."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · pH und Aktivität",
+            "url": "https://goldbook.iupac.org/terms/view/P04524/PDF"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.2 · pH und pOH",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-2-ph-and-poh"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b1_kvc15_q20",
+      "type": "KPRIM",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo2",
+      "learningObjectiveIds": [
+        "lo2",
+        "lo1",
+        "lo3"
+      ],
+      "blockId": "block1",
+      "lectureId": "KVC15",
+      "stem": "In einem Modell weichen die Aktivitäten von den Zahlenwerten der Konzentrationen in mol/L ab. Für Essigsäure und Acetat gilt pH = pKₐ + log₁₀(a(Acetat)/a(Essigsäure)). Beurteile die Aussagen.",
+      "options": [
+        {
+          "text": "Wenn Essigsäure mit Wasser Acetat und H₃O⁺ bildet, nimmt die Essigsäure ein Proton auf.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Weicht das Verhältnis der Aktivitäten vom Konzentrationsverhältnis ab, erhält man mit den Konzentrationen einen anderen pH.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Sind beide Konzentrationen gleich und ist die Aktivität von Acetat halb so gross wie die der Essigsäure, gilt pH = pKₐ.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Auch bei unterschiedlichen Aktivitätskoeffizienten bilden Essigsäure und Acetat ein korrespondierendes Paar.",
+          "correct": true,
+          "id": "D"
+        }
+      ],
+      "explanation": "Aktivitäten berücksichtigen Wechselwirkungen zwischen gelösten Teilchen. Gleiche Konzentrationen garantieren bei unterschiedlichen Aktivitätskoeffizienten keine gleichen Aktivitäten. Für die Lage der Puffermitte ist ihr Aktivitätsverhältnis entscheidend. Am Carboxylrest wird ein Proton abgegeben. Wasser nimmt es auf und wird zu H₃O⁺. Unterschiedliche Aktivitätskoeffizienten verändern den Quotienten und damit seinen Logarithmus. Ein gemeinsamer Faktor im Zähler und Nenner würde sich herauskürzen. Das Aktivitätsverhältnis ist 1/2. Der logarithmische Term ist etwa −0,30 und damit von null verschieden. Die Zuordnung beruht auf dem Unterschied um ein Proton. Der Einfluss der Lösung auf die Aktivitäten ändert diese Strukturbeziehung nicht.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 1",
+        "KVC15",
+        "Aktivität und Protonierung"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "transfer",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Aktivität und Protonierung"
+      ],
+      "questionGoal": "Konzentrationsnäherung und thermodynamische Puffermitte auseinanderhalten",
+      "structuredExplanation": {
+        "coreIdea": "Aktivitäten berücksichtigen Wechselwirkungen zwischen gelösten Teilchen.",
+        "correctReasoning": "Gleiche Konzentrationen garantieren bei unterschiedlichen Aktivitätskoeffizienten keine gleichen Aktivitäten. Für die Lage der Puffermitte ist ihr Aktivitätsverhältnis entscheidend.",
+        "wrongAnswerExplanations": {
+          "A": "Am Carboxylrest wird ein Proton abgegeben. Wasser nimmt es auf und wird zu H₃O⁺.",
+          "B": "Unterschiedliche Aktivitätskoeffizienten verändern den Quotienten und damit seinen Logarithmus. Ein gemeinsamer Faktor im Zähler und Nenner würde sich herauskürzen.",
+          "C": "Das Aktivitätsverhältnis ist 1/2. Der logarithmische Term ist etwa −0,30 und damit von null verschieden.",
+          "D": "Die Zuordnung beruht auf dem Unterschied um ein Proton. Der Einfluss der Lösung auf die Aktivitäten ändert diese Strukturbeziehung nicht."
+        },
+        "references": [
+          {
+            "title": "IUPAC · Gold Book · pH und Aktivität",
+            "url": "https://goldbook.iupac.org/terms/view/P04524/PDF"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.3 · Säure- und Basenstärke",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-3-relative-strengths-of-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.1 · Brønsted-Säuren und -Basen",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-1-bronsted-lowry-acids-and-bases"
+          },
+          {
+            "title": "OpenStax · Chemistry 2e, 14.6 · Puffersysteme",
+            "url": "https://openstax.org/books/chemistry-2e/pages/14-6-buffers"
+          }
+        ]
       }
     }
   ]

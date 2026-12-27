@@ -85,7 +85,8 @@ async function candidateFiles(selection:Selection):Promise<Assessment[]> {
     known.add(id);
     const state=m?.sets[id];
     if (!selected(id) || state?.hidden) continue;
-    if ("inPool" in selection && !selection.inPool(row.assessment) && !liveKey(state,now)) continue;
+    const key = liveKey(state, now);
+    if ("inPool" in selection && (!key || key === row.revision) && !selection.inPool(row.assessment)) continue;
     tasks.push(indexedBase(row).then(base=>m ? active(base,m,false,now) : base));
   }
   if (m) for (const [id,state] of Object.entries(m.sets)) {
@@ -167,7 +168,8 @@ export async function loadAssessmentSummaries(scope: "all" | "semester" | "ekp" 
     if (!row.assessment) return row;
     const state = m.sets[row.assessment.id];
     if (state?.hidden) return null;
-    if (!liveKey(state, now) && !state?.paused?.length) {
+    const key = liveKey(state, now);
+    if ((!key || key === revision) && !state?.paused?.length) {
       return {...row, assessment: {...row.assessment, contentVersion:revision}};
     }
     const current = await active(await indexedBase(indexed), m, false, now);

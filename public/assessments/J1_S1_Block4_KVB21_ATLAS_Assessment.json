@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB21_Transkription Vorlesung_2025_Fotiadis. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Keine universelle TATA-Box-Pflicht, keine ausschliessliche Protein-Codierung sämtlicher Exons und keine pauschal identische Exonucleasekorrektur von RNA-Pol II und DNA-Polymerasen behauptet. Prozessierung kann cotranskriptionell beginnen. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB21 · Transkription und RNA-Prozessierung. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -28,67 +28,73 @@
     {
       "id": "j1_s1_b4_kvb21_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Der codierende DNA-Strang lautet 5′-ATGC-3′. Welche entsprechende RNA-Sequenz entsteht?",
+      "stem": "Der codierende DNA-Strang eines transkribierten Abschnitts lautet 5′-ATGC-3′. Welche Sequenz hat der entsprechende Abschnitt des Primärtranskripts?",
       "options": [
         {
-          "text": "5′-AUGC-3′.",
+          "text": "5′-AUGC-3′",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "5′-TACG-3′.",
+          "text": "5′-ATGC-3′",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "3′-AUGC-5′.",
+          "text": "5′-CGUA-3′",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "5′-UACG-3′.",
+          "text": "5′-UACG-3′",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "5′-GCAT-3′.",
+          "text": "5′-GCAU-3′",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Sequenz entspricht ihm mit U statt T. B: Dies ist keine entsprechende RNA-Sequenz. C: Die gleiche Buchstabenfolge hätte falsche Polarität. D: Hier wurde statt Sequenzentsprechung Komplementarität angenommen. E: Dies entspricht der umgekehrten DNA-Reihenfolge. Quelle: Originalunterlagen, PDF-S. 4,6.",
+      "explanation": "Das Primärtranskript ist zur DNA-Matrize komplementär. In gleicher Leserichtung entspricht es dem codierenden Strang mit U anstelle von T. Die Angabe zeigt bereits den codierenden Strang von 5′ nach 3′. Die Reihenfolge bleibt erhalten und aus der zweiten Position T wird U.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Codierender Strang"
+        "Codierender DNA-Strang"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Codierender Strang"
+        "Codierender DNA-Strang"
       ],
-      "questionGoal": "Codierender Strang",
+      "questionGoal": "Die Sequenz eines kurzen RNA-Abschnitts aus dem codierenden Strang ableiten",
       "structuredExplanation": {
-        "coreIdea": "Codierender Strang",
-        "correctReasoning": "Die Sequenz entspricht ihm mit U statt T.",
+        "coreIdea": "Das Primärtranskript ist zur DNA-Matrize komplementär. In gleicher Leserichtung entspricht es dem codierenden Strang mit U anstelle von T.",
+        "correctReasoning": "Die Angabe zeigt bereits den codierenden Strang von 5′ nach 3′. Die Reihenfolge bleibt erhalten und aus der zweiten Position T wird U.",
         "wrongAnswerExplanations": {
-          "B": "Dies ist keine entsprechende RNA-Sequenz.",
-          "C": "Die gleiche Buchstabenfolge hätte falsche Polarität.",
-          "D": "Hier wurde statt Sequenzentsprechung Komplementarität angenommen.",
-          "E": "Dies entspricht der umgekehrten DNA-Reihenfolge."
-        }
+          "B": "Das ist die DNA-Sequenz. Beim Einbau der RNA-Bausteine steht hier Uracil an der Stelle von Thymin.",
+          "C": "Hier wurde die Reihenfolge umgedreht. Die Angabe liegt bereits in der gesuchten Richtung vor.",
+          "D": "Diese Folge ergibt sich durch Ergänzen jeder Base in der angegebenen Reihenfolge. Die Polymerase liest aber den gegenüberliegenden Matrizenstrang.",
+          "E": "Das wäre die RNA zu einer von 5′ nach 3′ angegebenen Matrize. Gegeben ist der codierende Strang."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
@@ -102,59 +108,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Was unterscheidet eine transkribierende RNA-Polymerase von einer replikativen DNA-Polymerase?",
+      "stem": "Eine DNA-abhängige RNA-Polymerase beginnt am Promotor ein Transkript. Eine replikative DNA-Polymerase steht ebenfalls vor einer freien Matrize, hat aber keinen Primer. Welcher Unterschied erklärt, warum nur die erste Synthese beginnen kann?",
       "options": [
         {
-          "text": "Sie kann ohne vorhandenen Primer beginnen.",
+          "text": "Die RNA-Polymerase bildet die erste Bindung aus zwei freien Ribonukleotiden.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Sie liest keine Matrizeninformation.",
+          "text": "Die RNA-Polymerase wählt die ersten Bausteine unabhängig von der DNA-Sequenz.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie verwendet ausschliesslich dNTPs.",
+          "text": "Die RNA-Polymerase kann den neuen Strang am freien 5′-Ende verlängern.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie synthetisiert grundsätzlich 3′→5′.",
+          "text": "Die DNA-Polymerase braucht am Primer eine freie 2′-OH-Gruppe der Ribose.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie baut Thymin statt Uracil ein.",
+          "text": "Die DNA-Polymerase gewinnt die Energie für die erste Verlängerung aus dem Primer.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie benötigt dabei weiterhin eine DNA-Matrize. B: Basenpaarung bestimmt die RNA-Sequenz. C: Transkription verwendet Ribonucleosidtriphosphate. D: RNA wächst in 5′→3′-Richtung. E: Reguläre RNA enthält Uracil. Quelle: Originalunterlagen, PDF-S. 6–8.",
+      "explanation": "Ein Primer liefert ein verlängerbares 3′-Ende. Die transkribierende RNA-Polymerase kann die ersten beiden Bausteine selbst verknüpfen. Am Start richtet die RNA-Polymerase zwei Ribonukleotide an der DNA aus. Die replikative DNA-Polymerase benötigt bereits ein gepaartes 3′-OH für die Verlängerung.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "RNA-Synthese"
+        "Beginn der Nukleinsäuresynthese"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RNA-Synthese"
+        "Beginn der Nukleinsäuresynthese"
       ],
-      "questionGoal": "RNA-Synthese",
+      "questionGoal": "Die Abhängigkeit von einem vorhandenen Strangende von der Abhängigkeit von der Matrize abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "RNA-Synthese",
-        "correctReasoning": "Sie benötigt dabei weiterhin eine DNA-Matrize.",
+        "coreIdea": "Ein Primer liefert ein verlängerbares 3′-Ende. Die transkribierende RNA-Polymerase kann die ersten beiden Bausteine selbst verknüpfen.",
+        "correctReasoning": "Am Start richtet die RNA-Polymerase zwei Ribonukleotide an der DNA aus. Die replikative DNA-Polymerase benötigt bereits ein gepaartes 3′-OH für die Verlängerung.",
         "wrongAnswerExplanations": {
-          "B": "Basenpaarung bestimmt die RNA-Sequenz.",
-          "C": "Transkription verwendet Ribonucleosidtriphosphate.",
-          "D": "RNA wächst in 5′→3′-Richtung.",
-          "E": "Reguläre RNA enthält Uracil."
-        }
+          "B": "Der Verzicht auf einen Primer hebt die Basenpaarung an der Matrize nicht auf.",
+          "C": "Beide Polymerasen bauen das nächste Nukleotid am 3′-Ende ein.",
+          "D": "Entscheidend ist die 3′-OH-Gruppe. Auch ein gepaarter DNA-Strang kann als Primer dienen.",
+          "E": "Die Energie für den Einbau steckt im eintretenden Nukleosidtriphosphat. Der Primer stellt den Reaktionspartner bereit."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -168,125 +184,145 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Bakterielle RNA-Polymerase findet ihren Promotor schlecht, obwohl die katalytische Funktion intakt ist. Was könnte fehlen?",
+      "stem": "Die bakterielle RNA-Polymerase verlängert bereits begonnene RNA-Ketten normal. Die für eine bestimmte Gruppe von Promotoren typische Erkennung fehlt dagegen. Welche Funktion ist am ehesten gestört?",
       "options": [
         {
-          "text": "Ein Elongationsfaktor der Translation.",
+          "text": "Die Verknüpfung der Nukleotide im aktiven Zentrum des Kernenzyms",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Transkriptionsterminationsfaktor wie Rho.",
+          "text": "Die ATP-abhängige Bewegung des Faktors Rho entlang einer RNA",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine DNA-Ligase für das Replikationsende.",
+          "text": "Die Basenpaarung zwischen wachsender RNA und DNA-Matrize",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein eukaryotischer allgemeiner Pol-II-Faktor.",
+          "text": "Die Ausbildung einer Haarnadel im letzten Teil des Transkripts",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein geeigneter Sigmafaktor.",
+          "text": "Die Bindung des passenden Sigmafaktors an das Kernenzym",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Er fördert nicht die bakterielle Promotorerkennung. B: Er betrifft vor allem die Beendigung, nicht die Promotersuche. C: Sie ist kein Sigma-Ersatz. D: Er ersetzt nicht den bakteriellen Sigmafaktor. E: Er unterstützt sequenzspezifische Promotorerkennung. Quelle: Originalunterlagen, PDF-S. 9–10.",
+      "explanation": "Das bakterielle Kernenzym katalysiert die RNA-Synthese. Ein gebundener Sigmafaktor trägt zur Auswahl passender Promotoren bei. Mit Sigma erkennt das Holoenzym charakteristische Promotorelemente. Der Verlust dieser Zuordnung passt zur intakten Verlängerung bei gestörter Startauswahl.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Sigmafaktor"
+        "Bakterielles Holoenzym"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Sigmafaktor"
+        "Bakterielles Holoenzym"
       ],
-      "questionGoal": "Sigmafaktor",
+      "questionGoal": "Aus intakter Elongation und gestörter Promotorauswahl auf eine Teilfunktion der Polymerase schliessen",
       "structuredExplanation": {
-        "coreIdea": "Sigmafaktor",
-        "correctReasoning": "Er unterstützt sequenzspezifische Promotorerkennung.",
+        "coreIdea": "Das bakterielle Kernenzym katalysiert die RNA-Synthese. Ein gebundener Sigmafaktor trägt zur Auswahl passender Promotoren bei.",
+        "correctReasoning": "Mit Sigma erkennt das Holoenzym charakteristische Promotorelemente. Der Verlust dieser Zuordnung passt zur intakten Verlängerung bei gestörter Startauswahl.",
         "wrongAnswerExplanations": {
-          "A": "Er fördert nicht die bakterielle Promotorerkennung.",
-          "B": "Er betrifft vor allem die Beendigung, nicht die Promotersuche.",
-          "C": "Sie ist kein Sigma-Ersatz.",
-          "D": "Er ersetzt nicht den bakteriellen Sigmafaktor."
-        }
+          "A": "Eine Störung der Katalyse würde auch das Verlängern bereits begonnener Ketten beeinträchtigen.",
+          "B": "Rho wirkt am Ende bestimmter Transkriptionseinheiten. Die Promotorauswahl liegt zeitlich davor.",
+          "C": "Diese Wechselwirkung ist auch während der hier erhaltenen Elongation erforderlich.",
+          "D": "Die Haarnadel gehört zu einem möglichen Terminationssignal und entsteht erst nach dem Start."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Brown · Genomes · Synthesis and Processing of RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK21132/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Eine Mutation verändert die bakterielle −10-Region. Welcher Schritt ist besonders unmittelbar betroffen?",
+      "stem": "Bei einem typischen bakteriellen Promotor liegt die −10-Region vor dem Transkriptionsstart +1. Nur die −10-Region ist verändert, was die Promotorerkennung beeinträchtigt. Die nachweisbaren Transkripte beginnen weiterhin bei +1. Welcher Befund passt dazu?",
       "options": [
         {
-          "text": "Erkennung und Initiation am Promotor.",
+          "text": "Die Zahl der Starts pro Zeiteinheit sinkt, die ersten RNA-Basen bleiben gleich.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Erkennung des Stopcodons im Ribosom.",
+          "text": "Die Zahl der Starts bleibt gleich, die RNA verliert ihre ersten zehn Basen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Anheftung des Poly-A-Schwanzes an reife mRNA.",
+          "text": "Die RNA enthält an ihrem Anfang eine Abschrift der −10-Region.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Aminosäurebeladung der Initiator-tRNA.",
+          "text": "Die Polymerase wechselt nach dem Start auf den codierenden DNA-Strang.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Freisetzung der fertigen Polypeptidkette.",
+          "text": "Die Transkripte enden nach zehn Basen, weil das Erkennungselement fehlt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Region trägt zur Startkontrolle bei. B: Die −10-Region ist ein DNA-Promotorelement. C: Dies ist keine bakterielle Promotorinitiationsreaktion. D: Sie gehört zur Translation. E: Diese liegt zeitlich und funktionell später. Quelle: Originalunterlagen, PDF-S. 4,10.",
+      "explanation": "Ein stromaufwärts liegendes Promotorelement kann die Startwahrscheinlichkeit beeinflussen, ohne selbst Teil der entstehenden RNA zu sein. Die Erkennung ist seltener erfolgreich. Da die Abschrift weiterhin an derselben unveränderten Stelle +1 beginnt, bleibt die Anfangssequenz erhalten.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Promotor"
+        "Promotor und Transkriptionsstart"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Promotor"
+        "Promotor und Transkriptionsstart"
       ],
-      "questionGoal": "Promotor",
+      "questionGoal": "Ein stromaufwärts gelegenes Erkennungselement von der ersten transkribierten Base abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Promotor",
-        "correctReasoning": "Die Region trägt zur Startkontrolle bei.",
+        "coreIdea": "Ein stromaufwärts liegendes Promotorelement kann die Startwahrscheinlichkeit beeinflussen, ohne selbst Teil der entstehenden RNA zu sein.",
+        "correctReasoning": "Die Erkennung ist seltener erfolgreich. Da die Abschrift weiterhin an derselben unveränderten Stelle +1 beginnt, bleibt die Anfangssequenz erhalten.",
         "wrongAnswerExplanations": {
-          "B": "Die −10-Region ist ein DNA-Promotorelement.",
-          "C": "Dies ist keine bakterielle Promotorinitiationsreaktion.",
-          "D": "Sie gehört zur Translation.",
-          "E": "Diese liegt zeitlich und funktionell später."
-        }
+          "B": "Eine um zehn Basen versetzte Startstelle widerspricht der Angabe +1.",
+          "C": "Die erste abgeschriebene Position ist +1. Negative Positionen gehören hier zum Bereich davor.",
+          "D": "Die Erkennung am Promotor und die Wahl der Matrize sind gekoppelt. Der Befund zeigt keinen Strangwechsel während der Abschrift.",
+          "E": "Die Zahl beschreibt eine Position vor dem Start. Sie gibt weder eine Produktlänge noch ein Terminationssignal an."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Brown · Genomes · Synthesis and Processing of RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK21132/"
+          }
+        ]
       }
     },
     {
@@ -300,73 +336,79 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Welche Kombination unterstützt die bakterielle Rho-unabhängige Transkriptionstermination?",
+      "stem": "Am Ende eines bakteriellen Transkripts liegen eine Haarnadel und ein U-reicher Abschnitt. Auch ohne den Faktor Rho lösen sich RNA und Polymerase von der DNA. Welche Deutung erklärt diese Beobachtung?",
       "options": [
         {
-          "text": "ATP-abhängige Verfolgung der Polymerase durch Rho.",
+          "text": "Ein ATP-abhängiger Faktor holt die Polymerase auf der RNA ein und trennt den Komplex.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "RNA-Haarnadel und nachfolgende U-reiche Sequenz.",
+          "text": "Die RNA-Faltung und der U-reiche Abschnitt destabilisieren den Elongationskomplex.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Paarung von Shine-Dalgarno-Sequenz und rRNA.",
+          "text": "Die Haarnadel entspricht einem Stopcodon, das die RNA-Polymerase abliest.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein AUG-Startcodon mit passender Initiator-tRNA.",
+          "text": "Der U-reiche Abschnitt bindet den Sigmafaktor und beendet damit die Elongation.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ein Stopcodon mit proteinärem Releasefaktor.",
+          "text": "Das RNA-Ende wird abgespalten, während dieselbe Polymerase die Abschrift fortsetzt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist Rho-abhängige Termination. B: Sie destabilisieren den Elongationskomplex. C: Dies betrifft die bakterielle Translationsinitiation. D: Dies initiiert Translation. E: Dies beendet Translation statt Transkription. Quelle: Originalunterlagen, PDF-S. 11.",
+      "explanation": "Bei der intrinsischen Termination begünstigen die Faltung der RNA und eine schwache RNA-DNA-Paarung die Auflösung des Elongationskomplexes. Eine Haarnadel kann die Polymerase zum Pausieren bringen. Die schwache Paarung von U mit A erleichtert dann die Trennung der RNA von der Matrize.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Intrinsische Termination"
+        "Bakterielle Termination"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Intrinsische Termination"
+        "Bakterielle Termination"
       ],
-      "questionGoal": "Intrinsische Termination",
+      "questionGoal": "Das Ende der RNA-Synthese einem strukturellen Signal oder einem ATP-abhängigen Faktor zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Intrinsische Termination",
-        "correctReasoning": "Sie destabilisieren den Elongationskomplex.",
+        "coreIdea": "Bei der intrinsischen Termination begünstigen die Faltung der RNA und eine schwache RNA-DNA-Paarung die Auflösung des Elongationskomplexes.",
+        "correctReasoning": "Eine Haarnadel kann die Polymerase zum Pausieren bringen. Die schwache Paarung von U mit A erleichtert dann die Trennung der RNA von der Matrize.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist Rho-abhängige Termination.",
-          "C": "Dies betrifft die bakterielle Translationsinitiation.",
-          "D": "Dies initiiert Translation.",
-          "E": "Dies beendet Translation statt Transkription."
-        }
+          "A": "Das Einholen der Polymerase entlang der RNA beschreibt die Funktion von Rho. Der beobachtete Abschluss gelingt auch ohne ihn.",
+          "C": "Ein Stopcodon wird bei der Translation im Ribosom erkannt. Hier beendet die Polymerase die Synthese der RNA.",
+          "D": "Sigma unterstützt vor allem die Erkennung eines DNA-Promotors zu Beginn der Transkription.",
+          "E": "Ein blosser Schnitt würde die Freisetzung eines RNA-Stücks erklären. Hier löst sich die RNA im Rahmen der Termination des Komplexes."
+        },
+        "references": [
+          {
+            "title": "Brown · Genomes · Synthesis and Processing of RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK21132/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Die Synthese protein-codierender nukleärer Prä-mRNA ist selektiv gestört. Welche Polymerase ist besonders relevant?",
+      "stem": "In menschlichen Zellkernen nimmt die Neubildung proteincodierender Prä-mRNAs ab. Die Synthese von tRNA und des grossen rRNA-Vorläufers bleibt erhalten. Welche Polymerase ist am ehesten betroffen?",
       "options": [
         {
           "text": "Telomerase.",
@@ -394,31 +436,37 @@
           "id": "E"
         }
       ],
-      "explanation": "A: Sie verlängert Chromosomenenden. B: Sie synthetisiert DNA. C: Sie transkribiert diese Gene. D: Sie bildet den grossen rRNA-Vorläufer. E: Sie bildet unter anderem tRNAs und 5S-rRNA. Quelle: Originalunterlagen, PDF-S. 12.",
+      "explanation": "Im Zellkern teilen sich unterschiedliche RNA-Polymerasen die Transkription verschiedener Genklassen. Polymerase II schreibt die proteincodierenden Kerngene in Prä-mRNA um. Die beiden erhaltenen Produktklassen hängen von anderen Polymerasen ab.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Polymerasen"
+        "Nukleäre RNA-Polymerasen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Polymerasen"
+        "Nukleäre RNA-Polymerasen"
       ],
-      "questionGoal": "Polymerasen",
+      "questionGoal": "Eine selektiv verminderte Klasse von Primärtranskripten der zuständigen Polymerase zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Polymerasen",
-        "correctReasoning": "Sie transkribiert diese Gene.",
+        "coreIdea": "Im Zellkern teilen sich unterschiedliche RNA-Polymerasen die Transkription verschiedener Genklassen.",
+        "correctReasoning": "Polymerase II schreibt die proteincodierenden Kerngene in Prä-mRNA um. Die beiden erhaltenen Produktklassen hängen von anderen Polymerasen ab.",
         "wrongAnswerExplanations": {
-          "A": "Sie verlängert Chromosomenenden.",
-          "B": "Sie synthetisiert DNA.",
-          "D": "Sie bildet den grossen rRNA-Vorläufer.",
-          "E": "Sie bildet unter anderem tRNAs und 5S-rRNA."
-        }
+          "A": "Die Telomerase ergänzt die DNA an Chromosomenenden mithilfe einer eigenen RNA.",
+          "B": "Die DNA-Polymerase δ bildet DNA bei der Replikation. Der Befund betrifft selektiv eine RNA-Klasse.",
+          "D": "Polymerase I liefert den grossen rRNA-Vorläufer, dessen Bildung erhalten ist.",
+          "E": "Polymerase III transkribiert unter anderem tRNA-Gene. Gerade deren Produkte werden hier weiter gebildet."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Eukaryotic RNA Polymerases and General Transcription Factors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9935/"
+          }
+        ]
       }
     },
     {
@@ -432,66 +480,76 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Welche Funktion besitzt das TATA-Bindeprotein bei einem entsprechenden eukaryotischen Promotor?",
+      "stem": "An einem TATA-haltigen Promotor der RNA-Polymerase II kann die TBP-Untereinheit von TFIID nicht mehr an die DNA binden. Welcher Beitrag zur Initiation fehlt damit unmittelbar?",
       "options": [
         {
-          "text": "DNA-Erkennung als Teil des Initiationsapparats.",
+          "text": "Die Verankerung von TFIID an der TATA-Box",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Katalyse der RNA-Verlängerung anstelle von Pol II.",
+          "text": "Die Bildung der ersten Bindung zwischen zwei RNA-Bausteinen",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Erkennung des Polyadenylierungssignals am RNA-3′-Ende.",
+          "text": "Die ATP-abhängige Öffnung der DNA durch TFIIH",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Katalyse der Intronentfernung im Spleissosom.",
+          "text": "Die Phosphorylierung der Polymerase durch eine Kinase",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Erkennung der bakteriellen −10-Region als Sigmauntereinheit.",
+          "text": "Die Bindung von TFIIB an ein benachbartes BRE-Element",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: TBP ist Bestandteil von TFIID. B: TBP ist ein DNA-bindender Initiationsfaktor. C: Dies erfolgt durch Prozessierungsfaktoren. D: Dies ist keine unmittelbare TBP-Funktion. E: TBP und Sigma erfüllen unterschiedliche Systeme. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Ein allgemeiner Transkriptionsfaktor kann einen Promotor über eine DNA-bindende Untereinheit erkennen. TBP erkennt die TATA-Box und bindet dort DNA. Dieser Kontakt erleichtert die korrekte Positionierung weiterer Faktoren des Initiationskomplexes.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Basale Faktoren"
+        "TATA-Bindeprotein"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Basale Faktoren"
+        "TATA-Bindeprotein"
       ],
-      "questionGoal": "Basale Faktoren",
+      "questionGoal": "Die Rolle der DNA-Erkennung beim Aufbau eines Pol-II-Initiationskomplexes lokalisieren",
       "structuredExplanation": {
-        "coreIdea": "Basale Faktoren",
-        "correctReasoning": "TBP ist Bestandteil von TFIID.",
+        "coreIdea": "Ein allgemeiner Transkriptionsfaktor kann einen Promotor über eine DNA-bindende Untereinheit erkennen.",
+        "correctReasoning": "TBP erkennt die TATA-Box und bindet dort DNA. Dieser Kontakt erleichtert die korrekte Positionierung weiterer Faktoren des Initiationskomplexes.",
         "wrongAnswerExplanations": {
-          "B": "TBP ist ein DNA-bindender Initiationsfaktor.",
-          "C": "Dies erfolgt durch Prozessierungsfaktoren.",
-          "D": "Dies ist keine unmittelbare TBP-Funktion.",
-          "E": "TBP und Sigma erfüllen unterschiedliche Systeme."
-        }
+          "B": "Die RNA-Polymerase II katalysiert die Bindung. Ihre Aktivität kann als Folge der gestörten Initiation ausbleiben.",
+          "C": "Die Öffnung benötigt einen weiteren Faktor. Die beschriebene Störung liegt bereits bei der Erkennung der TATA-Box.",
+          "D": "Eine Kinasedomäne von TFIIH wirkt an diesem Schritt mit. Der DNA-Kontakt von TBP hat eine andere Aufgabe.",
+          "E": "Die BRE-Sequenz wird von TFIIB erkannt. Ihre Bindung kann mittelbar vom Aufbau des Komplexes abhängen."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Eukaryotic RNA Polymerases and General Transcription Factors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9935/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -499,59 +557,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Warum kann die CTD der RNA-Polymerase II Transkription und Prozessierung koordinieren?",
+      "stem": "An der C-terminalen Domäne (CTD) derselben RNA-Polymerase II finden sich früh viele Capping-Enzyme und später vermehrt Faktoren für die Bildung des 3′-Endes. Die Serinreste der CTD sind in beiden Phasen unterschiedlich phosphoryliert. Welche Erklärung passt am besten?",
       "options": [
         {
-          "text": "Sie kodiert selbst den Poly-A-Schwanz jeder mRNA.",
+          "text": "Die Polymerase schreibt im Verlauf des Gens verschiedene CTD-Abschnitte in die RNA um.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie übernimmt selbst die gesamte RNA-Prozessierung, sodass keine weiteren Faktoren nötig sind.",
+          "text": "Die CTD bildet mit ihren Phosphatgruppen selbst die Kappe und den Poly(A)-Schwanz.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jeder CTD-Phosphorylierungszustand rekrutiert zwangsläufig genau dieselben Faktoren gleich stark.",
+          "text": "Die Polymerase wechselt von der Synthese der Prä-mRNA zur Synthese von tRNA.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie schneidet als alleinige Nuclease sämtliche Introns heraus.",
+          "text": "Die Serinphosphorylierung ändert im Verlauf die Leserichtung auf der DNA.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Unterschiedliche Phosphorylierungsmuster rekrutieren passende Faktoren.",
+          "text": "Die Phosphorylierungsmuster der CTD fördern die Bindung unterschiedlicher Reifungsfaktoren.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Der Schwanz wird matrizenunabhängig angefügt. B: Die CTD dient als regulierte Plattform für rekrutierte Faktoren. C: Unterschiedliche Muster beeinflussen die Auswahl und zeitliche Kopplung. D: Sie rekrutiert Faktoren statt jedes Spleissen selbst zu katalysieren. E: Die CTD dient als dynamische Interaktionsplattform. Quelle: Originalunterlagen, PDF-S. 15–17.",
+      "explanation": "Die Modifikation der CTD ändert während der Transkription die Bindungsmöglichkeiten für Proteine der RNA-Reifung. Die 5′-Region ist früh verfügbar, die 3′-Region erst später. Durch wechselnde Kontakte zur CTD erreichen die zuständigen Enzyme das entstehende Transkript zum passenden Zeitpunkt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "CTD-Kopplung"
+        "Phosphorylierung der Pol-II-CTD"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "CTD-Kopplung"
+        "Phosphorylierung der Pol-II-CTD"
       ],
-      "questionGoal": "CTD-Kopplung",
+      "questionGoal": "Aus wechselnden Bindungspartnern bei fortlaufender Transkription auf die koordinierende Funktion der CTD schliessen",
       "structuredExplanation": {
-        "coreIdea": "CTD-Kopplung",
-        "correctReasoning": "Die CTD dient als dynamische Interaktionsplattform.",
+        "coreIdea": "Die Modifikation der CTD ändert während der Transkription die Bindungsmöglichkeiten für Proteine der RNA-Reifung.",
+        "correctReasoning": "Die 5′-Region ist früh verfügbar, die 3′-Region erst später. Durch wechselnde Kontakte zur CTD erreichen die zuständigen Enzyme das entstehende Transkript zum passenden Zeitpunkt.",
         "wrongAnswerExplanations": {
-          "A": "Der Schwanz wird matrizenunabhängig angefügt.",
-          "B": "Die CTD dient als regulierte Plattform für rekrutierte Faktoren.",
-          "C": "Unterschiedliche Muster beeinflussen die Auswahl und zeitliche Kopplung.",
-          "D": "Sie rekrutiert Faktoren statt jedes Spleissen selbst zu katalysieren."
-        }
+          "A": "Die CTD ist ein Proteinteil der Polymerase. Die Vorlage für das Transkript ist die DNA des Gens.",
+          "B": "Für die chemischen Reaktionen sind spezialisierte Enzyme erforderlich. Gerade deren wechselnde Bindung ist hier zu erklären.",
+          "C": "Die beobachteten Faktoren gehören zur Reifung der Prä-mRNA. Die nukleären tRNA-Gene werden von Polymerase III transkribiert.",
+          "D": "Die Polymerase liest die Matrize während der gesamten Elongation von 3′ nach 5′. Ein Partnerwechsel kehrt die Richtung nicht um."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
@@ -565,167 +633,193 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Welches Merkmal beschreibt die typische eukaryotische mRNA-Kappe?",
+      "stem": "Eine menschliche mRNA trägt am äussersten 5′-Ende ein zusätzliches 7-Methylguanosin. Es ist gegenüber der üblichen Kettenrichtung umgekehrt angefügt. Welche Brücke liegt dort vor?",
       "options": [
         {
-          "text": "Eine normale 3′-5′-Bindung an unverändertem Cytidin.",
+          "text": "Eine 3′-5′-Monophosphatbrücke",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein Poly-A-Schwanz direkt am 5′-Ende.",
+          "text": "Eine 2′-5′-Monophosphatbrücke",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein DNA-Primer mit Desoxythymidin am 5′-Ende.",
+          "text": "Eine 5′-5′-Monophosphatbrücke",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Modifiziertes Guanosin mit 5′-5′-Triphosphatverknüpfung.",
+          "text": "Eine 5′-5′-Triphosphatbrücke",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Eine 2′-5′-Lariatverknüpfung eines Introns.",
+          "text": "Eine 3′-5′-Triphosphatbrücke",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die typische Kappe besitzt modifiziertes Guanosin und 5′-5′-Bindung. B: Polyadenylierung betrifft gewöhnlich das 3′-Ende. C: Die Kappe ist keine Primer-DNA. D: Die ungewöhnliche Bindung schützt das RNA-Ende. E: Dies ist ein Spleisszwischenprodukt, nicht die Kappe. Quelle: Originalunterlagen, PDF-S. 16.",
+      "explanation": "Die typische mRNA-Kappe verbindet zwei 5′-Positionen über drei Phosphatgruppen und schützt dadurch das RNA-Ende. Das zusätzliche 7-Methylguanosin ist gegenüber der normalen Kettenrichtung umgekehrt angefügt. Die Verbindung beider 5′-Positionen enthält drei Phosphate.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "5′-Cap"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "mechanism",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "5′-Cap"
-      ],
-      "questionGoal": "5′-Cap",
-      "structuredExplanation": {
-        "coreIdea": "5′-Cap",
-        "correctReasoning": "Die ungewöhnliche Bindung schützt das RNA-Ende.",
-        "wrongAnswerExplanations": {
-          "A": "Die typische Kappe besitzt modifiziertes Guanosin und 5′-5′-Bindung.",
-          "B": "Polyadenylierung betrifft gewöhnlich das 3′-Ende.",
-          "C": "Die Kappe ist keine Primer-DNA.",
-          "E": "Dies ist ein Spleisszwischenprodukt, nicht die Kappe."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb21_q10",
-      "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo4",
-      "learningObjectiveIds": [
-        "lo4"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB21",
-      "stem": "Eine Prä-mRNA enthält Introns. Welche Veränderung erzeugt im Regelfall die gespleisste RNA?",
-      "options": [
-        {
-          "text": "Die Introns werden entfernt und die genomische DNA entsprechend verkürzt.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Alle Exons werden entfernt und nur Introns verknüpft.",
-          "correct": false,
-          "id": "B"
-        },
-        {
-          "text": "Introns werden entfernt und Exons verknüpft.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Die RNA wird nur am 3′-Ende polyadenyliert, Introns bleiben unverändert.",
-          "correct": false,
-          "id": "D"
-        },
-        {
-          "text": "Jedes erhaltene Exon muss vollständig proteincodierend sein.",
-          "correct": false,
-          "id": "E"
-        }
-      ],
-      "explanation": "A: Spleissen verändert das Transkript, nicht entsprechend das Genom. B: Im Regelfall bleiben die Exons erhalten. C: Die verbleibenden Abschnitte bilden das reife Transkript. D: Polyadenylierung ersetzt keine Intronentfernung. E: Auch nichttranslatierte Exonabschnitte existieren. Quelle: Originalunterlagen, PDF-S. 18.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB21",
-        "Spleissen"
+        "Struktur der 5′-Kappe"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Spleissen"
+        "Struktur der 5′-Kappe"
       ],
-      "questionGoal": "Spleissen",
+      "questionGoal": "Die chemische Orientierung eines geschützten RNA-Endes von einer regulären Kettenbindung unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Spleissen",
-        "correctReasoning": "Die verbleibenden Abschnitte bilden das reife Transkript.",
+        "coreIdea": "Die typische mRNA-Kappe verbindet zwei 5′-Positionen über drei Phosphatgruppen und schützt dadurch das RNA-Ende.",
+        "correctReasoning": "Das zusätzliche 7-Methylguanosin ist gegenüber der normalen Kettenrichtung umgekehrt angefügt. Die Verbindung beider 5′-Positionen enthält drei Phosphate.",
         "wrongAnswerExplanations": {
-          "A": "Spleissen verändert das Transkript, nicht entsprechend das Genom.",
-          "B": "Im Regelfall bleiben die Exons erhalten.",
-          "D": "Polyadenylierung ersetzt keine Intronentfernung.",
-          "E": "Auch nichttranslatierte Exonabschnitte existieren."
-        }
+          "A": "Diese Verknüpfung verbindet regulär aufeinanderfolgende Nukleotide im RNA-Rückgrat. Sie lässt eine der beiden 5′-Positionen unbeteiligt.",
+          "B": "Diese Bindung kommt am Verzweigungspunkt eines herausgespleissten Introns vor. Sie benötigt eine 2′-Position.",
+          "C": "Die beiden Positionen stimmen, die Anzahl der Phosphatgruppen ist zu klein.",
+          "E": "Drei Phosphate passen zur Kappe. Eine der verknüpften Positionen wäre hier jedoch ein 3′-Ende."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
-      "id": "j1_s1_b4_kvb21_q11",
+      "id": "j1_s1_b4_kvb21_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Eine C→U-Änderung macht aus CAA das Stopcodon UAA. Welche Folge kann entstehen?",
+      "stem": "Die abgebildete Prä-mRNA wird so gespleisst, dass alle drei Exons erhalten bleiben. Kappe und Poly(A)-Schwanz zählen bei der Längenangabe nicht mit. Welche Kombination ergibt sich unmittelbar durch das Spleissen?",
       "options": [
         {
-          "text": "Das zugrunde liegende Gen muss ebenfalls dauerhaft C→T mutiert sein.",
+          "text": "240 Nukleotide RNA und ein um 160 Basenpaare verkürzter DNA-Abschnitt",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Ein verkürztes Protein bei unverändertem zugrunde liegendem Gen.",
-          "correct": true,
+          "text": "160 Nukleotide RNA und ein unveränderter DNA-Abschnitt",
+          "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Translation wird zwingend bis zum ursprünglichen Ende unverändert fortgesetzt.",
-          "correct": false,
+          "text": "240 Nukleotide RNA und ein unveränderter DNA-Abschnitt",
+          "correct": true,
           "id": "C"
         },
         {
-          "text": "Es entsteht ausschliesslich eine alternative Spleissstelle ohne Sequenzänderung.",
+          "text": "150 Nukleotide RNA und ein unveränderter DNA-Abschnitt",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Das Protein wird dadurch am N-Terminus verlängert.",
+          "text": "400 Nukleotide RNA und ein unveränderter DNA-Abschnitt",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: RNA-Editing kann ohne entsprechende DNA-Änderung erfolgen. B: Das Beispiel illustriert RNA-Editing. C: UAA kann vorzeitige Termination auslösen. D: Der Stamm beschreibt Basenediting, nicht nur Spleissen. E: Ein neues Stopcodon kann C-terminal verkürzen. Quelle: Originalunterlagen, PDF-S. 19.",
+      "explanation": "Die Länge des gespleissten RNA-Abschnitts ist die Summe der erhaltenen Exonlängen. Das Gen behält seine Introns. Die Exons tragen 70 + 90 + 80 = 240 Nukleotide bei. Das Spleissosom verknüpft die Exons in der RNA und verändert dabei die DNA nicht.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB21",
+        "Längenbilanz beim Spleissen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Längenbilanz beim Spleissen"
+      ],
+      "questionGoal": "Aus der Gliederung einer Prä-mRNA die Länge der verbundenen Exons und die Folge für die DNA ableiten",
+      "structuredExplanation": {
+        "coreIdea": "Die Länge des gespleissten RNA-Abschnitts ist die Summe der erhaltenen Exonlängen. Das Gen behält seine Introns.",
+        "correctReasoning": "Die Exons tragen 70 + 90 + 80 = 240 Nukleotide bei. Das Spleissosom verknüpft die Exons in der RNA und verändert dabei die DNA nicht.",
+        "wrongAnswerExplanations": {
+          "A": "Die RNA-Länge stimmt. Die Entfernung der beiden Introns betrifft das Transkript, während die entsprechende DNA unverändert bleibt.",
+          "B": "Die Summe 120 + 40 = 160 gibt die entfernten Introns an. Gefragt ist die verbleibende RNA.",
+          "D": "70 + 80 = 150 wäre die Länge einer Form ohne das mittlere Exon. Dieses bleibt gemäss Angabe erhalten.",
+          "E": "Alle fünf Abschnitte zusammen ergeben 400 Nukleotide. Das ist die Länge vor der Abtrennung von 160 Intron-Nukleotiden."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Prä-mRNA von 5′ nach 3′ mit Exon X von 70, Intron I von 120, Exon Y von 90, Intron II von 40 und Exon Z von 80 Nukleotiden."
+        }
+      ]
+    },
+    {
+      "id": "j1_s1_b4_kvb21_q11",
+      "type": "A",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo4",
+      "learningObjectiveIds": [
+        "lo4"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB21",
+      "stem": "Beim Menschen enthält die ApoB-mRNA in der Leber an einer bestimmten Stelle CAA für Glutamin, in Darmepithelzellen dagegen UAA. Die DNA-Sequenz und der Translationsstart sind gleich. Was ist für das im Darm gebildete ApoB zu erwarten?",
+      "options": [
+        {
+          "text": "Das Protein beginnt später und behält den C-terminalen Teil der Leberform.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Das Protein hat denselben Anfang, ihm fehlt ein C-terminaler Teil der Leberform.",
+          "correct": true,
+          "id": "B"
+        },
+        {
+          "text": "Das Protein ist gleich lang und trägt an dieser Stelle eine andere Aminosäure.",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Das Protein verliert einen inneren Abschnitt und erhält danach das ursprüngliche Ende.",
+          "correct": false,
+          "id": "D"
+        },
+        {
+          "text": "Das Protein erhält ab dieser Stelle eine neue Aminosäurefolge durch einen Leserasterwechsel.",
+          "correct": false,
+          "id": "E"
+        }
+      ],
+      "explanation": "Beim ApoB-Editing kann eine einzelne RNA-Base den Zeitpunkt der Translationstermination verändern, ohne die DNA zu ändern. Aus CAA wird durch C-zu-U-Editing das Stopcodon UAA. Das Ribosom setzt die bis dahin gebildete Kette frei, sodass der gemeinsame N-Terminus erhalten bleibt.",
       "trap": "",
       "tags": [
         "J1",
@@ -735,21 +829,31 @@
         "ApoB-Editing"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "ApoB-Editing"
       ],
-      "questionGoal": "ApoB-Editing",
+      "questionGoal": "Aus gewebespezifischen Codons und einer identischen DNA die Lage der fehlenden Proteinregion vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "ApoB-Editing",
-        "correctReasoning": "Das Beispiel illustriert RNA-Editing.",
+        "coreIdea": "Beim ApoB-Editing kann eine einzelne RNA-Base den Zeitpunkt der Translationstermination verändern, ohne die DNA zu ändern.",
+        "correctReasoning": "Aus CAA wird durch C-zu-U-Editing das Stopcodon UAA. Das Ribosom setzt die bis dahin gebildete Kette frei, sodass der gemeinsame N-Terminus erhalten bleibt.",
         "wrongAnswerExplanations": {
-          "A": "RNA-Editing kann ohne entsprechende DNA-Änderung erfolgen.",
-          "C": "UAA kann vorzeitige Termination auslösen.",
-          "D": "Der Stamm beschreibt Basenediting, nicht nur Spleissen.",
-          "E": "Ein neues Stopcodon kann C-terminal verkürzen."
-        }
+          "A": "Ein späterer Start würde den Anfang des Proteins betreffen. Beide Gewebe nutzen jedoch denselben Start.",
+          "C": "UAA codiert im hier geltenden genetischen Code keine Aminosäure. Es beendet die Translation.",
+          "D": "Dafür müsste das Ribosom die Synthese stromabwärts fortsetzen. Die neue Stoppposition führt zur Freisetzung der Kette.",
+          "E": "Der Austausch einer einzelnen Base ändert die Zahl der Nukleotide nicht. Die Codongrenzen verschieben sich daher nicht."
+        },
+        "references": [
+          {
+            "title": "NCBI Gene · APOB beim Menschen · Entstehung der Isoformen",
+            "url": "https://www.ncbi.nlm.nih.gov/gene/338"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
@@ -763,59 +867,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Warum benötigt die Poly-A-Polymerase für die Schwanzbildung keine passende DNA-Matrize?",
+      "stem": "Am 3′-Ende einer menschlichen mRNA folgt auf den letzten in der DNA wiedergefundenen Abschnitt eine lange Folge von Adenosinresten. Eine passende Folge von Thyminresten fehlt auf der DNA-Matrize. Wie entsteht dieses Ende?",
       "options": [
         {
-          "text": "Sie fügt wiederholt Adenosinreste am RNA-Ende an.",
+          "text": "Eine Poly(A)-Polymerase verlängert das RNA-Ende mit Bausteinen aus ATP.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Sie kopiert eine Poly-T-Sequenz am genomischen Ende.",
+          "text": "Die RNA-Polymerase II kopiert eine Folge von Adeninresten der DNA-Matrize.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie benötigt dafür ein Ribosom als Sequenzvorlage.",
+          "text": "Das Spleissosom verbindet die beiden Enden eines A-reichen Introns zu einem Schwanz.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie verwendet nur UTP und erzeugt danach Adenosin durch Editing.",
+          "text": "Das Capping-Enzym setzt viele methylierte Guanosinreste an das 3′-Ende.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie verlängert die genomische DNA statt das RNA-3′-Ende.",
+          "text": "Die Telomerase verlängert mit ihrer RNA-Vorlage das Ende des Transkripts.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Sequenz wird nicht von einer DNA abgelesen. B: Der Schwanz wird ohne passende DNA-Matrize angefügt. C: Ribosomen bestimmen keine Poly-A-Sequenz. D: Sie polymerisiert Adenosin aus ATP. E: Das Produkt ist der RNA-Schwanz. Quelle: Originalunterlagen, PDF-S. 8,17.",
+      "explanation": "Die Poly(A)-Polymerase hängt Adenosinreste an das 3′-Ende der RNA an. Die Folge wird dabei ohne komplementäre Matrize gebildet. Die Poly(A)-Polymerase fügt wiederholt Adenosinmonophosphat aus ATP an das vorhandene RNA-Ende an. Das erklärt den Unterschied zur DNA-Sequenz.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Polyadenylierung"
+        "Matrizenunabhängige Polyadenylierung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Polyadenylierung"
+        "Matrizenunabhängige Polyadenylierung"
       ],
-      "questionGoal": "Polyadenylierung",
+      "questionGoal": "Eine Folge von Adenosinresten ohne entsprechende Sequenz in der DNA erklären",
       "structuredExplanation": {
-        "coreIdea": "Polyadenylierung",
-        "correctReasoning": "Die Sequenz wird nicht von einer DNA abgelesen.",
+        "coreIdea": "Die Poly(A)-Polymerase hängt Adenosinreste an das 3′-Ende der RNA an. Die Folge wird dabei ohne komplementäre Matrize gebildet.",
+        "correctReasoning": "Die Poly(A)-Polymerase fügt wiederholt Adenosinmonophosphat aus ATP an das vorhandene RNA-Ende an. Das erklärt den Unterschied zur DNA-Sequenz.",
         "wrongAnswerExplanations": {
-          "B": "Der Schwanz wird ohne passende DNA-Matrize angefügt.",
-          "C": "Ribosomen bestimmen keine Poly-A-Sequenz.",
-          "D": "Sie polymerisiert Adenosin aus ATP.",
-          "E": "Das Produkt ist der RNA-Schwanz."
-        }
+          "B": "Eine Folge von A auf der Matrize würde eine U-reiche RNA ergeben. Für eine regulär abgeschriebene A-Folge wäre auf der Matrize eine T-Folge nötig.",
+          "C": "Das Spleissosom entfernt Introns und verbindet verbleibende Exons. Es stellt die lange Folge zusätzlicher Adenosinreste nicht her.",
+          "D": "Die typische Kappe enthält ein modifiziertes Guanosin am 5′-Ende. Sowohl der Baustein als auch das Ende unterscheiden sich.",
+          "E": "Das Substrat der Telomerase ist das Ende eines DNA-Strangs am Chromosom. Hier geht es um die Reifung einer mRNA."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
@@ -829,237 +943,277 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "RNA-Arten werden nach ihrer Funktion und ihrem Wirkort unterschieden. Welche Aussagen sind richtig?",
+      "stem": "In einer menschlichen Zelle wird RNA X in Codons abgelesen. RNA Y bleibt als Teil eines Ribosoms gebunden. RNA Z transportiert jeweils eine Aminosäure zum Ribosom. Beurteile die Folgerungen.",
       "options": [
         {
-          "text": "Jede transkribierte RNA muss zu Protein übersetzt werden.",
+          "text": "Als Transkriptionsprodukte tragen sowohl X als auch Y die Information für ein Protein.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "rRNA ist ausschliesslich eine kurzlebige Vorlage für die Proteinsynthese.",
+          "text": "Die Basenreihenfolge von Y bestimmt bei jedem abgelesenen Gen die Abfolge der Aminosäuren.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Nukleäre Transkription und cytosolische Translation sind bei Eukaryoten räumlich identisch.",
+          "text": "Wird RNA X im Kern gebildet, beginnt das Ablesen durch zytosolische Ribosomen vor dem Export.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "tRNA koppelt Codonerkennung an Aminosäurebereitstellung.",
+          "text": "Z verbindet über ihr Anticodon die Erkennung eines Codons mit der Bereitstellung einer Aminosäure.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Viele RNAs erfüllen direkt ihre Funktion. B: Sie ist funktioneller Ribosomenbestandteil, keine reine mRNA-Vorlage. C: Die Kernhülle trennt diese Vorgänge. D: Sie ist ein Adapter der Translation. Quelle: Originalunterlagen, PDF-S. 2–3.",
+      "explanation": "Die mRNA trägt die Codonfolge, rRNA ist Teil des Ribosoms und tRNA stellt die Beziehung zwischen Codon und Aminosäure her. Die drei RNA-Arten wirken am selben Vorgang mit. Nur X dient dabei als Vorlage für die Reihenfolge der Aminosäuren. Z vermittelt zwischen dem Codon auf X und der passenden Aminosäure. Auch ribosomale RNA entsteht durch Transkription. Sie wirkt unmittelbar als RNA und braucht dafür keinen Proteinbauplan. Die Vorlage kann von einem Protein zum nächsten wechseln, während das Ribosom bestehen bleibt. Die jeweilige Codonfolge liegt auf X. Die Kernhülle trennt das Transkript von zytosolischen Ribosomen. Erst der Export macht es ihnen zugänglich. Eine beladene tRNA bindet mit ihrem Anticodon an das passende Codon und trägt am anderen Ende die Aminosäure.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "RNA-Funktionen"
+        "Funktionelle RNA-Klassen"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "RNA-Funktionen"
+        "Funktionelle RNA-Klassen"
       ],
-      "questionGoal": "RNA-Funktionen",
+      "questionGoal": "Die Funktion einer RNA aus ihrem Verhalten während der Proteinbildung zuordnen",
       "structuredExplanation": {
-        "coreIdea": "RNA-Funktionen",
-        "correctReasoning": "Sie ist ein Adapter der Translation.",
+        "coreIdea": "Die mRNA trägt die Codonfolge, rRNA ist Teil des Ribosoms und tRNA stellt die Beziehung zwischen Codon und Aminosäure her.",
+        "correctReasoning": "Die drei RNA-Arten wirken am selben Vorgang mit. Nur X dient dabei als Vorlage für die Reihenfolge der Aminosäuren. Z vermittelt zwischen dem Codon auf X und der passenden Aminosäure.",
         "wrongAnswerExplanations": {
-          "A": "Viele RNAs erfüllen direkt ihre Funktion.",
-          "B": "Sie ist funktioneller Ribosomenbestandteil, keine reine mRNA-Vorlage.",
-          "C": "Die Kernhülle trennt diese Vorgänge.",
-          "D": "Sie ist ein Adapter der Translation."
-        }
+          "A": "Auch ribosomale RNA entsteht durch Transkription. Sie wirkt unmittelbar als RNA und braucht dafür keinen Proteinbauplan.",
+          "B": "Die Vorlage kann von einem Protein zum nächsten wechseln, während das Ribosom bestehen bleibt. Die jeweilige Codonfolge liegt auf X.",
+          "C": "Die Kernhülle trennt das Transkript von zytosolischen Ribosomen. Erst der Export macht es ihnen zugänglich.",
+          "D": "Eine beladene tRNA bindet mit ihrem Anticodon an das passende Codon und trägt am anderen Ende die Aminosäure."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "RNA-Polymerase verlängert einen komplementären Strang aus Nucleotiden. Welche Aussagen zur Reaktionschemie sind richtig?",
+      "stem": "Bei der Elongation steht am Ende eines RNA-Strangs eine freie 3′-OH-Gruppe zur Verfügung. Der nächste Baustein ist ein Ribonukleosidtriphosphat. Beurteile den Verbleib seiner Bestandteile und die Richtung der Reaktion.",
       "options": [
         {
-          "text": "Beim Einbau bleibt die Base Bestandteil des RNA-Nucleotids.",
+          "text": "Die Base, die Ribose und das der Ribose nächste Phosphat des neuen Bausteins bleiben in der RNA.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "RNA wird in 5′→3′-Richtung verlängert.",
+          "text": "Beim Ablesen der Matrize von 3′ nach 5′ wächst der RNA-Strang in Gegenrichtung von 5′ nach 3′.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "RNA-Polymerasen verwenden generell nur Desoxyribose.",
+          "text": "Die 2′-OH-Gruppe des letzten RNA-Bausteins bildet die reguläre Bindung zum nächsten Nukleotid.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Pyrophosphatfreisetzung und dessen Hydrolyse unterstützen den Aufbau.",
+          "text": "Die Hydrolyse des freigesetzten Pyrophosphats begünstigt die Nettosynthese von RNA.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Die Sequenzinformation bleibt in den eingebauten Basen erhalten. B: Nucleotide werden am 3′-Ende angefügt. C: RNA enthält Ribose. D: Aktivierte NTPs liefern die Energie. Quelle: Originalunterlagen, PDF-S. 6–8.",
+      "explanation": "Bei der Elongation greift die 3′-OH-Gruppe des vorhandenen Strangs das α-Phosphat des nächsten Bausteins an. Das α-Phosphat bleibt in der RNA. Das neue Nukleotid stellt das nächste 3′-Ende bereit. Die übrigen beiden Phosphate werden gemeinsam als Pyrophosphat frei. Das der Ribose nächste Phosphat ist das α-Phosphat. Es wird Teil der neuen Phosphodiesterbindung. Das jeweils letzte Nukleotid bietet ein neues 3′-Ende an. Der komplementäre Matrizenstrang verläuft antiparallel. Die Ribose besitzt zwar eine 2′-OH-Gruppe, die reguläre Verknüpfung läuft aber über die 3′-OH-Gruppe. Bei der Hydrolyse entstehen zwei anorganische Phosphate. Der Verbrauch des Reaktionsprodukts Pyrophosphat begünstigt die Vorwärtsreaktion.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Reaktionschemie"
+        "Phosphodiesterbindung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reaktionschemie"
+        "Phosphodiesterbindung"
       ],
-      "questionGoal": "Reaktionschemie",
+      "questionGoal": "Die Herkunft der eingebauten Atome und die Richtung der Kettenverlängerung gemeinsam herleiten",
       "structuredExplanation": {
-        "coreIdea": "Reaktionschemie",
-        "correctReasoning": "Die Sequenzinformation bleibt in den eingebauten Basen erhalten. Nucleotide werden am 3′-Ende angefügt. Aktivierte NTPs liefern die Energie.",
+        "coreIdea": "Bei der Elongation greift die 3′-OH-Gruppe des vorhandenen Strangs das α-Phosphat des nächsten Bausteins an.",
+        "correctReasoning": "Das α-Phosphat bleibt in der RNA. Das neue Nukleotid stellt das nächste 3′-Ende bereit. Die übrigen beiden Phosphate werden gemeinsam als Pyrophosphat frei.",
         "wrongAnswerExplanations": {
-          "A": "Die Sequenzinformation bleibt in den eingebauten Basen erhalten.",
-          "B": "Nucleotide werden am 3′-Ende angefügt.",
-          "C": "RNA enthält Ribose.",
-          "D": "Aktivierte NTPs liefern die Energie."
-        }
+          "A": "Das der Ribose nächste Phosphat ist das α-Phosphat. Es wird Teil der neuen Phosphodiesterbindung.",
+          "B": "Das jeweils letzte Nukleotid bietet ein neues 3′-Ende an. Der komplementäre Matrizenstrang verläuft antiparallel.",
+          "C": "Die Ribose besitzt zwar eine 2′-OH-Gruppe, die reguläre Verknüpfung läuft aber über die 3′-OH-Gruppe.",
+          "D": "Bei der Hydrolyse entstehen zwei anorganische Phosphate. Der Verbrauch des Reaktionsprodukts Pyrophosphat begünstigt die Vorwärtsreaktion."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Step-by-Step Regulation of Productive and Abortive Transcription Initiation · Reaktionschemie",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9380721/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q15",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Bakterielle Transkription wird begonnen und später beendet. Welche Aussagen zu Sigma, Rho und Signalen sind richtig?",
+      "stem": "Bei einem bakteriellen Gen liegt das Ende des Transkripts hinter dem letzten für das Protein relevanten Codon. Ein Teil der RNA bleibt daher unübersetzt. Beurteile die beteiligten Vorgänge.",
       "options": [
         {
-          "text": "Die RNA-Sequenz ist zur DNA-Matrize parallel und identisch.",
+          "text": "Im unübersetzten Endabschnitt wechselt die RNA von komplementärer zu identischer Basenfolge gegenüber der Matrize.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Rho kann ATP-abhängig an RNA wirken.",
+          "text": "Bei der Rho-abhängigen Termination bewegt sich Rho unter ATP-Verbrauch auf der RNA in Richtung der Polymerase.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Ein Stopcodon beendet unmittelbar jede RNA-Polymerase.",
+          "text": "Das Stopcodon der Translation legt durch seine Erkennung im Ribosom zugleich die letzte Base der Abschrift fest.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sigmafaktoren können die Auswahl von Promotoren beeinflussen.",
+          "text": "Der gebundene Sigmafaktor beeinflusst, welche Promotoren das Kernenzym bevorzugt erkennt.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie ist komplementär und antiparallel. B: Rho unterstützt eine Form der Termination. C: Stopcodons werden primär bei Translation erkannt. D: Verschiedene Faktoren erkennen unterschiedliche Signale. Quelle: Originalunterlagen, PDF-S. 9–11.",
+      "explanation": "Die RNA-Polymerase reagiert auf Signale für Start und Ende der Transkription. Das Ribosom beurteilt die Codons der mRNA. Sigma trägt zur Wahl der Startregion bei. Später kann sich Rho unter ATP-Verbrauch auf der RNA bewegen. Die Freisetzung der Peptidkette kann vor dem Ende der Abschrift liegen. Auch ein Abschnitt ausserhalb des offenen Leserasters entsteht durch komplementäre Basenpaarung mit der DNA-Matrize. Beim Rho-abhängigen Abschluss erreicht der Faktor den Elongationskomplex und kann zu dessen Auflösung beitragen. Die Erkennung beendet die Proteinsynthese. Die längere RNA im Beispiel zeigt, dass die Abschrift über diese Position hinausreicht. Unterschiedliche Sigmafaktoren vermitteln Kontakte zu unterschiedlichen Promotorelementen. Sie wirken damit bereits bei der Auswahl der Startregion.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Bakterielle Transkription"
+        "Start und Abbruch bakterieller Transkription"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Bakterielle Transkription"
+        "Start und Abbruch bakterieller Transkription"
       ],
-      "questionGoal": "Bakterielle Transkription",
+      "questionGoal": "Den letzten Transkriptionsschritt vom Abschluss der Translation trennen und die Rollen zweier Faktoren zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Bakterielle Transkription",
-        "correctReasoning": "Rho unterstützt eine Form der Termination. Verschiedene Faktoren erkennen unterschiedliche Signale.",
+        "coreIdea": "Die RNA-Polymerase reagiert auf Signale für Start und Ende der Transkription. Das Ribosom beurteilt die Codons der mRNA.",
+        "correctReasoning": "Sigma trägt zur Wahl der Startregion bei. Später kann sich Rho unter ATP-Verbrauch auf der RNA bewegen. Die Freisetzung der Peptidkette kann vor dem Ende der Abschrift liegen.",
         "wrongAnswerExplanations": {
-          "A": "Sie ist komplementär und antiparallel.",
-          "B": "Rho unterstützt eine Form der Termination.",
-          "C": "Stopcodons werden primär bei Translation erkannt.",
-          "D": "Verschiedene Faktoren erkennen unterschiedliche Signale."
-        }
+          "A": "Auch ein Abschnitt ausserhalb des offenen Leserasters entsteht durch komplementäre Basenpaarung mit der DNA-Matrize.",
+          "B": "Beim Rho-abhängigen Abschluss erreicht der Faktor den Elongationskomplex und kann zu dessen Auflösung beitragen.",
+          "C": "Die Erkennung beendet die Proteinsynthese. Die längere RNA im Beispiel zeigt, dass die Abschrift über diese Position hinausreicht.",
+          "D": "Unterschiedliche Sigmafaktoren vermitteln Kontakte zu unterschiedlichen Promotorelementen. Sie wirken damit bereits bei der Auswahl der Startregion."
+        },
+        "references": [
+          {
+            "title": "Brown · Genomes · Synthesis and Processing of RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK21132/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Eukaryotische RNA-Polymerasen teilen verschiedene Genklassen untereinander auf. Welche Zuordnungen sind richtig?",
+      "stem": "Im Nukleolus einer menschlichen Zelle entsteht weniger grosser rRNA-Vorläufer. Die Neubildung von 5S-rRNA und tRNA bleibt erhalten. Beurteile die Zuordnungen.",
       "options": [
         {
-          "text": "RNA-Polymerase III transkribiert tRNA-Gene.",
+          "text": "Die im Zellkern gebildeten tRNAs sind Produkte der RNA-Polymerase III.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Alle eukaryotischen Promotoren besitzen zwingend dieselbe TATA-Sequenz.",
+          "text": "Ein Zellkern mit TATA-Bindeprotein besitzt an jedem aktiven Promotor eine TATA-Box.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "RNA-Polymerase II ist die Hauptpolymerase der nukleären tRNA-Synthese.",
+          "text": "Die erhaltene 5S-rRNA-Synthese ist hier ein direkter Nachweis für die Aktivität der RNA-Polymerase II.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "RNA-Polymerase I bildet einen grossen rRNA-Vorläufer.",
+          "text": "Eine verminderte Aktivität der RNA-Polymerase I könnte den Rückgang des grossen Vorläufers erklären.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie bildet zudem unter anderem 5S-rRNA. B: Promotorarchitekturen sind verschieden. C: Nukleäre tRNAs werden überwiegend von Pol III transkribiert. D: Dieser wird im Nucleolus prozessiert. Quelle: Originalunterlagen, PDF-S. 12–14.",
+      "explanation": "Die rRNAs eines Ribosoms stammen aus Transkripten unterschiedlicher Polymerasen. Polymerase I liefert den grossen Vorläufer für 18S-, 5,8S- und 28S-rRNA. Polymerase III stellt die davon getrennte 5S-rRNA und die tRNAs bereit. Nukleäre tRNA-Gene sind typische Ziele dieser Polymerase. Ihre Transkription kann von der Bildung des grossen rRNA-Vorläufers getrennt sein. Die Existenz eines Faktors sagt nichts über die Ausstattung jedes einzelnen Promotors aus. Es gibt auch TATA-lose Promotoren. Die 5S-rRNA wird von Polymerase III gebildet. Ein typisches Produkt von Polymerase II wäre eine proteincodierende Prä-mRNA. Polymerase I synthetisiert diesen Vorläufer im Nukleolus. Dabei kann die von Polymerase III abhängige RNA-Synthese erhalten bleiben.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Eukaryotische Polymerasen"
+        "Aufteilung der rRNA-Synthese"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Eukaryotische Polymerasen"
+        "Aufteilung der rRNA-Synthese"
       ],
-      "questionGoal": "Eukaryotische Polymerasen",
+      "questionGoal": "Anhand der erhaltenen RNA-Produkte eine selektive Abnahme der nukleolären Transkription deuten",
       "structuredExplanation": {
-        "coreIdea": "Eukaryotische Polymerasen",
-        "correctReasoning": "Sie bildet zudem unter anderem 5S-rRNA. Dieser wird im Nucleolus prozessiert.",
+        "coreIdea": "Die rRNAs eines Ribosoms stammen aus Transkripten unterschiedlicher Polymerasen.",
+        "correctReasoning": "Polymerase I liefert den grossen Vorläufer für 18S-, 5,8S- und 28S-rRNA. Polymerase III stellt die davon getrennte 5S-rRNA und die tRNAs bereit.",
         "wrongAnswerExplanations": {
-          "A": "Sie bildet zudem unter anderem 5S-rRNA.",
-          "B": "Promotorarchitekturen sind verschieden.",
-          "C": "Nukleäre tRNAs werden überwiegend von Pol III transkribiert.",
-          "D": "Dieser wird im Nucleolus prozessiert."
-        }
+          "A": "Nukleäre tRNA-Gene sind typische Ziele dieser Polymerase. Ihre Transkription kann von der Bildung des grossen rRNA-Vorläufers getrennt sein.",
+          "B": "Die Existenz eines Faktors sagt nichts über die Ausstattung jedes einzelnen Promotors aus. Es gibt auch TATA-lose Promotoren.",
+          "C": "Die 5S-rRNA wird von Polymerase III gebildet. Ein typisches Produkt von Polymerase II wäre eine proteincodierende Prä-mRNA.",
+          "D": "Polymerase I synthetisiert diesen Vorläufer im Nukleolus. Dabei kann die von Polymerase III abhängige RNA-Synthese erhalten bleiben."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Eukaryotic RNA Polymerases and General Transcription Factors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9935/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
@@ -1073,122 +1227,146 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Eine eukaryotische prä-mRNA wird gekappt, gespleisst und für ihre weitere Nutzung vorbereitet. Welche Aussagen sind richtig?",
+      "stem": "Eine menschliche Prä-mRNA wird an beiden Enden modifiziert und gespleisst. Der Anfang des ersten Exons liegt vor dem Startcodon und bleibt in der reifen RNA erhalten. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Die 5′-Kappe kann Stabilität und Export unterstützen.",
+          "text": "Die 5′-Kappe erschwert den Abbau der mRNA und unterstützt den Export aus dem Kern.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Polyadenylierung entfernt grundsätzlich das 5′-Cap.",
+          "text": "Damit der Poly(A)-Schwanz entstehen kann, muss die Kappe am anderen Ende abgespalten werden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Spleissosomen katalysieren die Entfernung vieler Introns.",
+          "text": "Bei der Entfernung eines Introns verbindet das Spleissosom die benachbarten Exons miteinander.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Exons sind definitionsgemäss ausnahmslos proteincodierend.",
+          "text": "Der nachweisbare Abschnitt vor dem Startcodon ist wegen fehlender Translation als Intron einzuordnen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie wird von spezifischen Proteinen erkannt. B: Die Modifikationen betreffen unterschiedliche Enden. C: Dabei werden Exons miteinander verbunden. D: Sie können auch untranslatierte Bereiche enthalten. Quelle: Originalunterlagen, PDF-S. 16–18.",
+      "explanation": "Ob ein RNA-Abschnitt nach dem Spleissen erhalten bleibt und ob er translatiert wird, sind verschiedene Fragen. Kappe und Poly(A)-Schwanz schützen verschiedene Enden. Das Spleissosom verbindet die erhaltenen Exons. Vor dem Startcodon kann dabei ein untranslatierter Bereich verbleiben. Die Kappe schützt das vordere Ende und wird von Proteinen erkannt, die zur weiteren Verarbeitung und zum Export beitragen. Die 3′-Verlängerung kann bei erhaltener 5′-Kappe stattfinden. Die beiden Strukturen sind gleichzeitig auf der reifen mRNA vorhanden. Nach Abtrennung der Intronsequenz entsteht eine durchgehende Verbindung der beiden erhaltenen RNA-Abschnitte. Er gehört zum erhaltenen ersten Exon und liegt im untranslatierten 5′-Bereich. Die Grenze des Leserasters ist keine Exongrenze.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Prozessierung"
+        "Reifung einer Prä-mRNA"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Prozessierung"
+        "Reifung einer Prä-mRNA"
       ],
-      "questionGoal": "Prozessierung",
+      "questionGoal": "Die Funktionen der Endmodifikationen und eines nicht translatierten Exonabschnitts beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Prozessierung",
-        "correctReasoning": "Sie wird von spezifischen Proteinen erkannt. Dabei werden Exons miteinander verbunden.",
+        "coreIdea": "Ob ein RNA-Abschnitt nach dem Spleissen erhalten bleibt und ob er translatiert wird, sind verschiedene Fragen.",
+        "correctReasoning": "Kappe und Poly(A)-Schwanz schützen verschiedene Enden. Das Spleissosom verbindet die erhaltenen Exons. Vor dem Startcodon kann dabei ein untranslatierter Bereich verbleiben.",
         "wrongAnswerExplanations": {
-          "A": "Sie wird von spezifischen Proteinen erkannt.",
-          "B": "Die Modifikationen betreffen unterschiedliche Enden.",
-          "C": "Dabei werden Exons miteinander verbunden.",
-          "D": "Sie können auch untranslatierte Bereiche enthalten."
-        }
+          "A": "Die Kappe schützt das vordere Ende und wird von Proteinen erkannt, die zur weiteren Verarbeitung und zum Export beitragen.",
+          "B": "Die 3′-Verlängerung kann bei erhaltener 5′-Kappe stattfinden. Die beiden Strukturen sind gleichzeitig auf der reifen mRNA vorhanden.",
+          "C": "Nach Abtrennung der Intronsequenz entsteht eine durchgehende Verbindung der beiden erhaltenen RNA-Abschnitte.",
+          "D": "Er gehört zum erhaltenen ersten Exon und liegt im untranslatierten 5′-Bereich. Die Grenze des Leserasters ist keine Exongrenze."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "RNA-Editing und alternatives Spleissen verändern die Information reifer Transkripte auf verschiedene Weise. Welche Aussagen sind richtig?",
+      "stem": "Zwei Gewebe bilden aus demselben unveränderten Gen mRNAs mit den Exons 1–2–3 und 1–3. Exon 2 umfasst 90 übersetzte Nukleotide. In der kürzeren Form steht zusätzlich in Exon 3 die Basenfolge UAA anstelle des ursprünglichen Codons CAA. Es gilt der Standardcode ohne Sonderfälle. Beurteile die Erklärungen.",
       "options": [
         {
-          "text": "Editing kann eine einzelne RNA-Base verändern.",
+          "text": "Ein C-zu-U-Editing kann den Unterschied innerhalb des gemeinsamen Exons 3 erklären.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Spleissen verändert die Kombination verbleibender RNA-Abschnitte.",
+          "text": "Die direkte Verbindung von Exon 1 mit Exon 3 entspricht dem Überspringen eines Exons beim alternativen Spleissen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Beide Vorgänge erfordern eine entsprechende Mutation der genomischen DNA.",
+          "text": "Der Wegfall von Exon 2 verschiebt wegen seiner Länge den Leserahmen in Exon 3 um eine Base.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein neu entstehendes Stopcodon muss die Proteinsequenz unverändert lassen.",
+          "text": "Das Ribosom kann UAA als Codon für eine andere Aminosäure ablesen und die normale Translation fortsetzen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: ApoB liefert ein Beispiel. B: Introns werden entfernt. C: RNA-Veränderungen können ohne Genmutation erfolgen. D: Es kann vorzeitigen Kettenabbruch erzeugen. Quelle: Originalunterlagen, PDF-S. 18–19.",
+      "explanation": "Die Auswahl von Exons und der Austausch einzelner RNA-Basen können sich unabhängig voneinander auf ein Protein auswirken. Der ausgelassene Abschnitt ist mit 90 Nukleotiden genau 30 Codons lang. Der Leserahmen bleibt deshalb erhalten. Für den Basenunterschied im gemeinsamen Exon kommt zusätzlich Editing infrage. UAA kann die Translation früher beenden. Die Codons unterscheiden sich nur in der ersten Base. Eine Veränderung des Cytidins auf RNA-Ebene reicht dafür aus. Beim Überspringen des mittleren Exons werden die übrigen Exons direkt miteinander verknüpft. Beide RNAs können vom gleichen Gen stammen. 90 ist durch drei teilbar. Deshalb bleibt die Einteilung in Codons stromabwärts erhalten, auch wenn die Proteinsequenz kürzer wird. UAA ist ein Stopcodon. Das Ribosom beendet die Synthese, obwohl der Leserahmen unverändert ist.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Spleissen und Editing"
+        "Zwei Formen der RNA-Variabilität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Spleissen und Editing"
+        "Zwei Formen der RNA-Variabilität"
       ],
-      "questionGoal": "Spleissen und Editing",
+      "questionGoal": "Zwei unabhängige Unterschiede zwischen reifen RNAs erklären und die Folgen für den Leserahmen trennen",
       "structuredExplanation": {
-        "coreIdea": "Spleissen und Editing",
-        "correctReasoning": "ApoB liefert ein Beispiel. Introns werden entfernt.",
+        "coreIdea": "Die Auswahl von Exons und der Austausch einzelner RNA-Basen können sich unabhängig voneinander auf ein Protein auswirken.",
+        "correctReasoning": "Der ausgelassene Abschnitt ist mit 90 Nukleotiden genau 30 Codons lang. Der Leserahmen bleibt deshalb erhalten. Für den Basenunterschied im gemeinsamen Exon kommt zusätzlich Editing infrage. UAA kann die Translation früher beenden.",
         "wrongAnswerExplanations": {
-          "A": "ApoB liefert ein Beispiel.",
-          "B": "Introns werden entfernt.",
-          "C": "RNA-Veränderungen können ohne Genmutation erfolgen.",
-          "D": "Es kann vorzeitigen Kettenabbruch erzeugen."
-        }
+          "A": "Die Codons unterscheiden sich nur in der ersten Base. Eine Veränderung des Cytidins auf RNA-Ebene reicht dafür aus.",
+          "B": "Beim Überspringen des mittleren Exons werden die übrigen Exons direkt miteinander verknüpft. Beide RNAs können vom gleichen Gen stammen.",
+          "C": "90 ist durch drei teilbar. Deshalb bleibt die Einteilung in Codons stromabwärts erhalten, auch wenn die Proteinsequenz kürzer wird.",
+          "D": "UAA ist ein Stopcodon. Das Ribosom beendet die Synthese, obwohl der Leserahmen unverändert ist."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          },
+          {
+            "title": "NLM · MeSH · Alternative Splicing",
+            "url": "https://www.ncbi.nlm.nih.gov/mesh/68017398"
+          },
+          {
+            "title": "NCBI Gene · APOB beim Menschen · Entstehung der Isoformen",
+            "url": "https://www.ncbi.nlm.nih.gov/gene/338"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1196,61 +1374,71 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Transkription und Translation laufen in pro- und eukaryotischen Zellen unter unterschiedlichen räumlichen Bedingungen ab. Welche Aussagen sind richtig?",
+      "stem": "Bei einer menschlichen Zelle verzögert sich der Export neuer mRNAs aus dem Kern. Bereits vorhandene zytosolische mRNAs sind stabil, und die Ribosomen arbeiten normal. Vergleiche die Folgen mit einer typischen Bakterienzelle.",
       "options": [
         {
-          "text": "Nukleäre mRNA muss für cytosolische Translation exportiert werden.",
+          "text": "Der verzögerte Export verschiebt den frühestmöglichen Beginn der zytosolischen Translation neuer Kerntranskripte nach hinten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Bei Bakterien kann Translation bereits während der Transkription beginnen.",
+          "text": "Bei der gekoppelten bakteriellen Genexpression liest ein Ribosom eine noch wachsende mRNA ab.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die Kernhülle erlaubt bei Eukaryoten regulär die Translation jeder prä-mRNA schon während ihrer nukleären Synthese.",
+          "text": "Der verzögerte Export neuer mRNAs unterbricht die Translation der schon im Zytosol befindlichen mRNAs.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Bakterielle RNA benötigt grundsätzlich menschliche Spleissosomen.",
+          "text": "Bei Bakterien passiert die neu gebildete mRNA vor der ersten Translation die Plasmamembran.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Der Transport über Kernporen ist erforderlich. B: Eine Kernhülle trennt die Prozesse nicht. C: Nukleäre Transkription und cytosolische Translation sind räumlich getrennt. D: Dies ist kein allgemeines bakterielles Prinzip. Quelle: Originalunterlagen, PDF-S. 2,20.",
+      "explanation": "Die Kernhülle trennt bei Kerngenen die Transkription von der zytosolischen Translation. Der Export bestimmt mit, wann eine neue mRNA verfügbar ist. Neue Kerntranskripte erreichen zytosolische Ribosomen später, während ältere mRNAs weiterhin abgelesen werden können. Bakterien können bereits eine noch entstehende mRNA übersetzen. Eine mRNA muss zunächst durch die Kernpore gelangen. Eine längere Verweildauer im Kern verschiebt ihre Verfügbarkeit im Zytosol. Die beiden Vorgänge sind durch keine Kernhülle getrennt. Ein zugänglicher Anfang kann daher bereits an Ribosomen binden. Die vorhandenen Vorlagen bleiben laut Angabe stabil und für aktive Ribosomen erreichbar. Der verzögerte Export betrifft zunächst den Nachschub. Das bakterielle Chromosom und die Ribosomen liegen innerhalb derselben Plasmamembran. Ein Transport durch sie wäre ein Transport aus der Zelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Kompartimentierung"
+        "Kompartimente und zeitliche Kopplung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kompartimentierung"
+        "Kompartimente und zeitliche Kopplung"
       ],
-      "questionGoal": "Kompartimentierung",
+      "questionGoal": "Aus dem Ort neu entstandener RNA die Folgen einer verzögerten Kernpassage vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Kompartimentierung",
-        "correctReasoning": "Der Transport über Kernporen ist erforderlich. Eine Kernhülle trennt die Prozesse nicht.",
+        "coreIdea": "Die Kernhülle trennt bei Kerngenen die Transkription von der zytosolischen Translation. Der Export bestimmt mit, wann eine neue mRNA verfügbar ist.",
+        "correctReasoning": "Neue Kerntranskripte erreichen zytosolische Ribosomen später, während ältere mRNAs weiterhin abgelesen werden können. Bakterien können bereits eine noch entstehende mRNA übersetzen.",
         "wrongAnswerExplanations": {
-          "A": "Der Transport über Kernporen ist erforderlich.",
-          "B": "Eine Kernhülle trennt die Prozesse nicht.",
-          "C": "Nukleäre Transkription und cytosolische Translation sind räumlich getrennt.",
-          "D": "Dies ist kein allgemeines bakterielles Prinzip."
-        }
+          "A": "Eine mRNA muss zunächst durch die Kernpore gelangen. Eine längere Verweildauer im Kern verschiebt ihre Verfügbarkeit im Zytosol.",
+          "B": "Die beiden Vorgänge sind durch keine Kernhülle getrennt. Ein zugänglicher Anfang kann daher bereits an Ribosomen binden.",
+          "C": "Die vorhandenen Vorlagen bleiben laut Angabe stabil und für aktive Ribosomen erreichbar. Der verzögerte Export betrifft zunächst den Nachschub.",
+          "D": "Das bakterielle Chromosom und die Ribosomen liegen innerhalb derselben Plasmamembran. Ein Transport durch sie wäre ein Transport aus der Zelle."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb21_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3",
@@ -1258,54 +1446,68 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB21",
-      "stem": "Transkriptionsstart und RNA-Prozessierung werden miteinander koordiniert. Welche Aussagen zu Faktoren und CTD sind richtig?",
+      "stem": "Die Zahl neu begonnener Pol-II-Transkripte ist normal. Die Capping-Enzyme sind katalytisch aktiv, binden aber schlechter an die früh phosphorylierte C-terminale Domäne (CTD) der Polymerase. Bereits an kurzen, noch wachsenden RNAs findet sich seltener eine Kappe. Beurteile diese Befunde.",
       "options": [
         {
-          "text": "Jede RNA-Endmodifikation beginnt erst lange nach abgeschlossener Transkription.",
+          "text": "Die Kappe wird regulär erst nach Freisetzung der gesamten Prä-mRNA angefügt, weshalb der frühe Befund bedeutungslos ist.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Transkriptionsfaktoren unterstützen die Initiationskomplexbildung.",
+          "text": "Der Befund ist mit einer erhaltenen Rekrutierung allgemeiner Transkriptionsfaktoren am Promotor vereinbar.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Alle chemischen Prozessierungsschritte werden allein vom Mediator katalysiert.",
+          "text": "Der Mediator könnte den Defekt durch seine eigene katalytische Aktivität bei der Kappenbildung beheben.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die CTD kann Prozessierungsfaktoren rekrutieren.",
+          "text": "Die schwächere Bindung an die CTD erschwert den Enzymen trotz intakter katalytischer Zentren den Zugang zur entstehenden RNA.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Manche Vorgänge beginnen bereits cotranskriptionell. B: Sie ermöglichen geregelten Start. C: Dafür arbeiten verschiedene spezialisierte Faktoren. D: Dies verbindet RNA-Synthese und Reifung. Quelle: Originalunterlagen, PDF-S. 14–17.",
+      "explanation": "Eine normale Startfrequenz sichert die zeitgerechte Reifung der neu gebildeten RNA noch nicht. Der Befund spricht für eine gestörte räumliche Zuordnung der Capping-Enzyme zur Polymerase. Die Initiation bleibt möglich, während die Kappe an der wachsenden RNA seltener rechtzeitig entsteht. Das 5′-Ende liegt bereits früh frei. Capping kann während der laufenden Transkription stattfinden, sodass kurze RNAs den Unterschied zeigen können. Diese Faktoren unterstützen die Bildung des Initiationskomplexes. Die normale Zahl der Starts spricht gegen einen ausgeprägten Ausfall dieses Schritts. Der Mediator vermittelt regulatorische Kontakte zum Transkriptionsapparat. Für die Kappenbildung braucht es die zuständigen Prozessierungsenzyme. Die Bindung bringt die Enzyme in die Nähe des neu entstehenden 5′-Endes. Geht dieser Kontakt verloren, erreicht weniger Enzym sein Substrat rechtzeitig.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB21",
-        "Koordinierte Genexpression"
+        "Kopplung von Initiation und Reifung"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Koordinierte Genexpression"
+        "Kopplung von Initiation und Reifung"
       ],
-      "questionGoal": "Koordinierte Genexpression",
+      "questionGoal": "Die Störung eines einzelnen Kontakts an der CTD von einem Ausfall des Transkriptionsstarts unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Koordinierte Genexpression",
-        "correctReasoning": "Sie ermöglichen geregelten Start. Dies verbindet RNA-Synthese und Reifung.",
+        "coreIdea": "Eine normale Startfrequenz sichert die zeitgerechte Reifung der neu gebildeten RNA noch nicht.",
+        "correctReasoning": "Der Befund spricht für eine gestörte räumliche Zuordnung der Capping-Enzyme zur Polymerase. Die Initiation bleibt möglich, während die Kappe an der wachsenden RNA seltener rechtzeitig entsteht.",
         "wrongAnswerExplanations": {
-          "A": "Manche Vorgänge beginnen bereits cotranskriptionell.",
-          "B": "Sie ermöglichen geregelten Start.",
-          "C": "Dafür arbeiten verschiedene spezialisierte Faktoren.",
-          "D": "Dies verbindet RNA-Synthese und Reifung."
-        }
+          "A": "Das 5′-Ende liegt bereits früh frei. Capping kann während der laufenden Transkription stattfinden, sodass kurze RNAs den Unterschied zeigen können.",
+          "B": "Diese Faktoren unterstützen die Bildung des Initiationskomplexes. Die normale Zahl der Starts spricht gegen einen ausgeprägten Ausfall dieses Schritts.",
+          "C": "Der Mediator vermittelt regulatorische Kontakte zum Transkriptionsapparat. Für die Kappenbildung braucht es die zuständigen Prozessierungsenzyme.",
+          "D": "Die Bindung bringt die Enzyme in die Nähe des neu entstehenden 5′-Endes. Geht dieser Kontakt verloren, erreicht weniger Enzym sein Substrat rechtzeitig."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · Eukaryotic RNA Polymerases and General Transcription Factors",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9935/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · From DNA to RNA",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26887/"
+          },
+          {
+            "title": "Cooper · The Cell · RNA Processing and Turnover",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9864/"
+          }
+        ]
       }
     }
   ]

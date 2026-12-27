@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB20_Mikroorganismen. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Historische Fünf-Reiche-Einteilung wird nicht als einzig aktuelle Taxonomie geprüft. Veraltete pauschale Zahlen zum Verhältnis Bakterien/Menschenzellen, absolute Keimfreiheit bei Geburt und zeitgebundene COVID-Statistiken sind nicht als Prüfungsfakten übernommen. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB20 · Mikroorganismen: Zelltypen, Ökologie und Infektion. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -36,59 +36,73 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein Mikroorganismus besitzt cytosolische Ribosomen, aber keinen membranumhüllten Zellkern. Welche Einordnung wird dadurch gestützt?",
+      "stem": "Die Einzeller X und Y besitzen Ribosomen. Bei X liegt die chromosomale DNA in einem Nukleoid ohne Kernhülle, bei Y in einem membranumhüllten Zellkern. Welchen Zelltyp hat X und wo ist nach dem typischen Bauplan ein raues endoplasmatisches Retikulum (ER) zu erwarten?",
       "options": [
         {
-          "text": "Prokaryotische Zellorganisation.",
+          "text": "X ist prokaryotisch. Ein raues ER ist nur bei Y zu erwarten.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein Virus mit ausschliesslich kapsidständigen Ribosomen.",
+          "text": "X ist eukaryotisch. Ein raues ER ist nur bei X zu erwarten.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein typischer Pilz mit kernhüllenfreiem Cytoplasma.",
+          "text": "X ist eukaryotisch. Ein raues ER ist nur bei Y zu erwarten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ein Protozoon ohne eukaryotische Zellorganisation.",
+          "text": "X ist prokaryotisch. Ein raues ER ist nur bei X zu erwarten.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine kernlose Zelle beweise allein immer eine bestimmte Bakterienspezies.",
+          "text": "X ist prokaryotisch. Ein raues ER ist bei beiden zu erwarten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die DNA liegt ohne Kernhülle im Zellraum. B: Viren besitzen keine eigene Ribosomenmaschinerie. C: Pilze sind Eukaryoten. D: Protozoen besitzen eukaryotische Organisation. E: Das Merkmal erlaubt keine eindeutige Speziesbestimmung. Quelle: Originalunterlagen, PDF-S. 8–9.",
+      "explanation": "Ein Nukleoid ist eine Region für die chromosomale DNA. Das raue ER ist ein eigenes Membransystem mit angelagerten Ribosomen. Das Nukleoid kennzeichnet hier den prokaryotischen Bau von X. Y ist mit seinem Zellkern eukaryotisch. Zu diesem Bauplan gehört das ER, an dessen Membran Ribosomen binden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Zellkern"
+        "Zellkern, Nukleoid und raues ER"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zellkern"
+        "Zellkern, Nukleoid und raues ER"
       ],
-      "questionGoal": "Zellkern",
+      "questionGoal": "Aus der Lage der chromosomalen DNA den Zelltyp ableiten und das raue ER dem passenden Einzeller zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Zellkern",
-        "correctReasoning": "Die DNA liegt ohne Kernhülle im Zellraum.",
+        "coreIdea": "Ein Nukleoid ist eine Region für die chromosomale DNA. Das raue ER ist ein eigenes Membransystem mit angelagerten Ribosomen.",
+        "correctReasoning": "Das Nukleoid kennzeichnet hier den prokaryotischen Bau von X. Y ist mit seinem Zellkern eukaryotisch. Zu diesem Bauplan gehört das ER, an dessen Membran Ribosomen binden.",
         "wrongAnswerExplanations": {
-          "B": "Viren besitzen keine eigene Ribosomenmaschinerie.",
-          "C": "Pilze sind Eukaryoten.",
-          "D": "Protozoen besitzen eukaryotische Organisation.",
-          "E": "Das Merkmal erlaubt keine eindeutige Speziesbestimmung."
-        }
+          "B": "Das Nukleoid in X besitzt keine umgebende Kernmembran. Das raue ER gehört zum Zelltyp mit einem membranumhüllten Kern, hier also zu Y.",
+          "C": "Das ER ist richtig zugeordnet. Die Einzelligkeit von X und seine Ribosomen begründen jedoch keine eukaryotische Organisation. Entscheidend ist die Lage des Chromosoms im Nukleoid.",
+          "D": "Der Zelltyp von X stimmt. Die Ribosomen einer typischen prokaryotischen Zelle arbeiten ohne das Membransystem des ER.",
+          "E": "Beide Einzeller besitzen Ribosomen. Erst deren Bindung an die Membran des ER macht einen Abschnitt dieses Organells zum rauen ER. In X fehlt das Organell."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "Cooper · The Cell · The Endoplasmic Reticulum · Ribosomes on rough ER",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK9889/"
+          }
+        ]
       }
     },
     {
@@ -102,191 +116,214 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Welche Kombination beschreibt typische bakterielle cytosolische Ribosomen?",
+      "stem": "Bei einer typischen Bakterienzelle sind die beiden ribosomalen Untereinheiten mit 50S und 30S bezeichnet. Eine Studentin erwartet deshalb für das intakte Ribosom 80S. Wie ist ihre Überlegung zu beurteilen?",
       "options": [
         {
-          "text": "70S aus 50S- und 30S-Untereinheit.",
+          "text": "Der Gesamtwert ist 70S, weil die Sedimentation von Masse und Form abhängt.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "80S aus 60S und 40S.",
+          "text": "Der Gesamtwert ist 80S, weil jedes Ribosom aus 60S und 40S besteht.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "70S aus 40S und 30S.",
+          "text": "Der Gesamtwert ist 70S, weil die grössere Untereinheit beim Binden 10S verliert.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "80S aus 50S und 30S.",
+          "text": "Der Gesamtwert ist 80S, weil sich die Massen beider Untereinheiten addieren.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "50S aus 30S und 20S.",
+          "text": "Der Gesamtwert ist 50S, weil die grössere Untereinheit den Wert festlegt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sedimentationskoeffizienten sind nicht einfach additiv. B: Dies ist der eukaryotische cytosolische Typ. C: Die grosse bakterielle Untereinheit ist 50S. D: Gesamttyp und Untereinheiten passen nicht zusammen. E: Dies beschreibt nicht das bakterielle Gesamtribosom. Quelle: Originalunterlagen, PDF-S. 9.",
+      "explanation": "Svedberg-Werte beschreiben das Sedimentationsverhalten eines Teilchens. Auch seine Form und sein Reibungswiderstand spielen dabei eine Rolle. Durch die Zusammenlagerung entsteht ein Teilchen mit neuen hydrodynamischen Eigenschaften. Das bakterielle Ribosom aus 50S und 30S sedimentiert als 70S-Partikel.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Ribosomen"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "understanding",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Ribosomen"
-      ],
-      "questionGoal": "Ribosomen",
-      "structuredExplanation": {
-        "coreIdea": "Ribosomen",
-        "correctReasoning": "Sedimentationskoeffizienten sind nicht einfach additiv.",
-        "wrongAnswerExplanations": {
-          "B": "Dies ist der eukaryotische cytosolische Typ.",
-          "C": "Die grosse bakterielle Untereinheit ist 50S.",
-          "D": "Gesamttyp und Untereinheiten passen nicht zusammen.",
-          "E": "Dies beschreibt nicht das bakterielle Gesamtribosom."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb20_q03",
-      "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo1",
-      "learningObjectiveIds": [
-        "lo1"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB20",
-      "stem": "Ein einzelliger Organismus besitzt Zellkern und eukaryotische Organellen und wird zur alkoholischen Gärung verwendet. Welcher Vertreter passt?",
-      "options": [
-        {
-          "text": "Escherichia coli.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Ein Milchsäurebakterium.",
-          "correct": false,
-          "id": "B"
-        },
-        {
-          "text": "Ein Bakteriophage.",
-          "correct": false,
-          "id": "C"
-        },
-        {
-          "text": "Hefe.",
-          "correct": true,
-          "id": "D"
-        },
-        {
-          "text": "Eine photosynthetische Cyanobakterienzelle.",
-          "correct": false,
-          "id": "E"
-        }
-      ],
-      "explanation": "A: Dieses Bakterium besitzt keinen eukaryotischen Zellkern. B: Es besitzt prokaryotische statt eukaryotischer Organisation. C: Er ist azellulär und besitzt keine Organellen. D: Hefen sind eukaryotische Pilze. E: Auch sie ist prokaryotisch. Quelle: Originalunterlagen, PDF-S. 10–12.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB20",
-        "Pilze"
+        "Ribosomale Untereinheiten"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Pilze"
+        "Ribosomale Untereinheiten"
       ],
-      "questionGoal": "Pilze",
+      "questionGoal": "Den Sedimentationswert eines Partikels von der Summe seiner Untereinheiten unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Pilze",
-        "correctReasoning": "Hefen sind eukaryotische Pilze.",
+        "coreIdea": "Svedberg-Werte beschreiben das Sedimentationsverhalten eines Teilchens. Auch seine Form und sein Reibungswiderstand spielen dabei eine Rolle.",
+        "correctReasoning": "Durch die Zusammenlagerung entsteht ein Teilchen mit neuen hydrodynamischen Eigenschaften. Das bakterielle Ribosom aus 50S und 30S sedimentiert als 70S-Partikel.",
         "wrongAnswerExplanations": {
-          "A": "Dieses Bakterium besitzt keinen eukaryotischen Zellkern.",
-          "B": "Es besitzt prokaryotische statt eukaryotischer Organisation.",
-          "C": "Er ist azellulär und besitzt keine Organellen.",
-          "E": "Auch sie ist prokaryotisch."
+          "B": "60S und 40S bezeichnen die Untereinheiten typischer eukaryotischer Ribosomen im Zytosol.",
+          "C": "Die Untereinheiten verlieren beim Zusammenlagern keine fest definierte Stoffmenge von 10S. Der Wert betrifft das Verhalten des gesamten Partikels.",
+          "D": "Die Massen addieren sich, doch S ist keine Masseneinheit. Aus der Summe der S-Werte folgt daher nicht der Sedimentationswert des Komplexes.",
+          "E": "Beide Untereinheiten tragen zu den Eigenschaften des zusammengesetzten Ribosoms bei."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb20_q03",
+      "type": "A",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
+      "learningObjectiveId": "lo1",
+      "learningObjectiveIds": [
+        "lo1",
+        "lo2"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB20",
+      "stem": "Ein einzelliger Mikroorganismus besitzt einen Zellkern, Mitochondrien und eine Zellwand. Er hat keine Chloroplasten und bildet bei der Gärung Ethanol und CO₂. Welcher der folgenden Organismen passt am besten?",
+      "options": [
+        {
+          "text": "Ein Darmbakterium",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Ein Milchsäurebakterium",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Ein einzelliges Wimpertierchen",
+          "correct": false,
+          "id": "C"
+        },
+        {
+          "text": "Eine Backhefe",
+          "correct": true,
+          "id": "D"
+        },
+        {
+          "text": "Eine einzellige Grünalge",
+          "correct": false,
+          "id": "E"
         }
+      ],
+      "explanation": "Einzelligkeit und eukaryotischer Zellbau sind miteinander vereinbar. Hefen sind einzellige Pilze. Zellkern und Mitochondrien passen zur eukaryotischen Organisation, die Bildung von Ethanol und CO₂ zur alkoholischen Gärung.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB20",
+        "Einzellige Pilze"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "application",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Einzellige Pilze"
+      ],
+      "questionGoal": "Gärung und Zellorganisation gemeinsam zur Einordnung nutzen",
+      "structuredExplanation": {
+        "coreIdea": "Einzelligkeit und eukaryotischer Zellbau sind miteinander vereinbar.",
+        "correctReasoning": "Hefen sind einzellige Pilze. Zellkern und Mitochondrien passen zur eukaryotischen Organisation, die Bildung von Ethanol und CO₂ zur alkoholischen Gärung.",
+        "wrongAnswerExplanations": {
+          "A": "Es besitzt weder einen membranumhüllten Zellkern noch Mitochondrien.",
+          "B": "Auch Milchsäurebakterien sind an Gärungen beteiligt. Ihr prokaryotischer Aufbau passt jedoch nicht zum Zellbefund.",
+          "C": "Wimpertierchen sind Eukaryoten. Die feste Zellwand passt jedoch nicht zu ihrem typischen Aufbau.",
+          "E": "Zellkern und Zellwand passen auch zu vielen Grünalgen. Bei einer typischen einzelligen Grünalge wären zusätzlich Chloroplasten zu erwarten."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          },
+          {
+            "title": "OpenStax · Microbiology 8.4 · Fermentation",
+            "url": "https://openstax.org/books/microbiology/pages/8-4-fermentation"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q04",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Warum sind mikrobielle Zersetzer für Stoffkreisläufe wichtig?",
+      "stem": "In einem Boden wird gleich viel abgestorbenes Pflanzenmaterial eingetragen wie zuvor. Seine mikrobielle Mineralisierung verlangsamt sich. Alle anderen Stoffflüsse bleiben zunächst gleich. Welche kurzfristige Änderung ist zu erwarten?",
       "options": [
         {
-          "text": "Sie fixieren in jedem Fall selbst Sonnenenergie statt organisches Material abzubauen.",
+          "text": "Mehr organischer Stickstoff wird pro Zeit als Mineralstickstoff freigesetzt.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie speichern alle Elemente dauerhaft ohne Wiederfreisetzung.",
+          "text": "Weniger organisches Material bleibt liegen, weil die Mineralisierung sinkt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie machen organische Nährstoffe für alle übrigen Organismen grundsätzlich unzugänglich.",
+          "text": "Der geringere Abbau führt unmittelbar zu einer stärkeren Bindung von Luftstickstoff.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie führen Elemente aus organischem Material wieder in nutzbare Verbindungen über.",
+          "text": "Pro Zeiteinheit bleibt mehr Pflanzenmaterial liegen und es werden weniger Mineralstoffe frei.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Ihre einzige Funktion ist die Vermehrung menschlicher Pathogene.",
+          "text": "Die Pflanzen erhalten dieselbe Menge mineralischer Nährstoffe, da der Eintrag konstant bleibt.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Zersetzung ist nicht gleich Photosynthese. B: Mineralisierung führt Bausteine in Kreisläufe zurück. C: Abbau kann ihre erneute Nutzung ermöglichen. D: Abbau und Recycling verbinden die Nahrungskette. E: Zersetzer haben eine breitere ökologische Rolle. Quelle: Originalunterlagen, PDF-S. 16–18.",
+      "explanation": "Zersetzer überführen organisch gebundene Elemente in Formen, die in den Stoffkreislauf zurückkehren können. Bei gleichbleibendem Eintrag vergrössert der reduzierte Abbau den organischen Vorrat. Aus ihm werden pro Zeit weniger mineralische Nährstoffe frei.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Reduzenten"
+        "Mineralisierung im Stoffkreislauf"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reduzenten"
+        "Mineralisierung im Stoffkreislauf"
       ],
-      "questionGoal": "Reduzenten",
+      "questionGoal": "Die Folgen einer verlangsamten Zersetzung für die Verfügbarkeit von Nährstoffen vorhersagen",
       "structuredExplanation": {
-        "coreIdea": "Reduzenten",
-        "correctReasoning": "Abbau und Recycling verbinden die Nahrungskette.",
+        "coreIdea": "Zersetzer überführen organisch gebundene Elemente in Formen, die in den Stoffkreislauf zurückkehren können.",
+        "correctReasoning": "Bei gleichbleibendem Eintrag vergrössert der reduzierte Abbau den organischen Vorrat. Aus ihm werden pro Zeit weniger mineralische Nährstoffe frei.",
         "wrongAnswerExplanations": {
-          "A": "Zersetzung ist nicht gleich Photosynthese.",
-          "B": "Mineralisierung führt Bausteine in Kreisläufe zurück.",
-          "C": "Abbau kann ihre erneute Nutzung ermöglichen.",
-          "E": "Zersetzer haben eine breitere ökologische Rolle."
-        }
+          "A": "Eine grössere Menge an verbliebenem Material ist keine höhere Umsatzrate. Die Mineralisierung ist laut Befund geringer.",
+          "B": "Bei gleichem Eintrag und geringerem Abbau wächst der Vorrat an unzersetztem Material.",
+          "C": "Stickstofffixierung und Mineralisierung sind verschiedene Prozesse. Eine Änderung der Fixierung ist nicht vorgegeben.",
+          "E": "Der Eintrag betrifft organisches Material. Für die Freisetzung daraus ist der verringerte Umsatz entscheidend."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 8.7 · Biogeochemical Cycles",
+            "url": "https://openstax.org/books/microbiology/pages/8-7-biogeochemical-cycles"
+          }
+        ]
       }
     },
     {
@@ -300,125 +337,141 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Welche Paarung von Mikroorganismus und Nutzung passt zur Vorlesung?",
+      "stem": "Bei der Herstellung von Joghurt sinkt der pH-Wert der Milch. Welcher Stoffwechselvorgang erklärt die typische Säuerung am direktesten?",
       "options": [
         {
-          "text": "Hefen als eigentliche Produzenten der Milchansäuerung in Joghurt.",
+          "text": "Hefen setzen Zucker vorwiegend zu Ethanol und Kohlendioxid um.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Penicillium als stickstofffixierendes Wurzelknöllchenbakterium.",
+          "text": "Bakterien zerlegen Milchproteine in kürzere Peptide.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Lactobacillen und Joghurtherstellung.",
+          "text": "Bakterien wandeln Milchzucker in Milchsäure um.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Knöllchenbakterien als klassische Erreger der Malaria.",
+          "text": "Bakterien spalten Milchzucker in Glukose und Galaktose.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Plasmodien als Produzenten des Antibiotikums Penicillin.",
+          "text": "Bakterien verbrauchen beim Zuckerabbau die vorhandene Milchsäure.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das Kursbeispiel ordnet dies Milchsäurebakterien zu. B: Es ist ein Pilz, kein solches Bakterium. C: Ihre Fermentation wird in der Lebensmittelproduktion genutzt. D: Malaria wird durch Plasmodien verursacht. E: Penicillium ist das entsprechende Kursbeispiel. Quelle: Originalunterlagen, PDF-S. 15,19.",
+      "explanation": "Bei der Fermentation können aus Kohlenhydraten organische Säuren entstehen. Die von Milchsäurebakterien gebildete Säure erhöht die Protonenaktivität in der Milch. Der pH-Wert fällt.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Biotechnologie"
+        "Milchsäuregärung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Biotechnologie"
+        "Milchsäuregärung"
       ],
-      "questionGoal": "Biotechnologie",
+      "questionGoal": "Den Zusammenhang zwischen mikrobiellem Stoffwechsel und der Säuerung von Milch erklären",
       "structuredExplanation": {
-        "coreIdea": "Biotechnologie",
-        "correctReasoning": "Ihre Fermentation wird in der Lebensmittelproduktion genutzt.",
+        "coreIdea": "Bei der Fermentation können aus Kohlenhydraten organische Säuren entstehen.",
+        "correctReasoning": "Die von Milchsäurebakterien gebildete Säure erhöht die Protonenaktivität in der Milch. Der pH-Wert fällt.",
         "wrongAnswerExplanations": {
-          "A": "Das Kursbeispiel ordnet dies Milchsäurebakterien zu.",
-          "B": "Es ist ein Pilz, kein solches Bakterium.",
-          "D": "Malaria wird durch Plasmodien verursacht.",
-          "E": "Penicillium ist das entsprechende Kursbeispiel."
-        }
+          "A": "Das beschreibt die alkoholische Gärung. Sie erklärt die für Joghurt charakteristische Bildung von Milchsäure nicht.",
+          "B": "Der Abbau von Eiweiss kann die Zusammensetzung der Milch verändern. Er erklärt die typische Milchsäurebildung aus Zucker nicht.",
+          "D": "Bei der Spaltung des Zweifachzuckers entstehen zunächst zwei Einfachzucker. Für die Säuerung ist deren weiterer Abbau zu Milchsäure entscheidend.",
+          "E": "Der Verbrauch von Milchsäure wirkt für sich genommen einer Säuerung entgegen. Bei Joghurt nimmt die Menge an Milchsäure zu."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 8.4 · Fermentation",
+            "url": "https://openstax.org/books/microbiology/pages/8-4-fermentation"
+          },
+          {
+            "title": "OpenStax · Biology 2e · 3.2 Carbohydrates · Bausteine der Lactose",
+            "url": "https://openstax.org/books/biology-2e/pages/3-2-carbohydrates"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Was bezeichnet die Mikrobiota eines Darmabschnitts am besten?",
+      "stem": "Ein Bericht über einen Darmabschnitt unterscheidet fünf Datensätze. Welcher beschreibt die dortige Mikrobiota am unmittelbarsten?",
       "options": [
         {
-          "text": "Die Gesamtheit ausschliesslich menschlicher Darmepithelzellen.",
+          "text": "Die Zahl der menschlichen Epithel- und Immunzellen",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die dort vorkommende mikrobielle Gemeinschaft.",
+          "text": "Die dort vorkommenden Mikroorganismen und ihre Häufigkeiten",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Nur invasive Bakterien mit sicherer Krankheitsursache.",
+          "text": "Die bei einer Erkrankung als Ursache bestätigten Keime",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ausschliesslich das freie Genmaterial ohne zugehörige Mikroorganismen.",
+          "text": "Die Liste aller im Darm nachgewiesenen mikrobiellen Gene",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Nur die nach einer Antibiotikatherapie übrig gebliebenen resistenten Arten.",
+          "text": "Die Konzentrationen der von Darmmikroben gebildeten Stoffwechselprodukte",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Mikrobiota bezeichnet die mikrobielle Gemeinschaft. B: Der Begriff beschreibt Besiedelung eines Lebensraums. C: Auch Kommensalen gehören dazu. D: Der Gemeinschaftsbegriff umfasst die Organismen. E: Der Begriff ist nicht auf diesen Zustand begrenzt. Quelle: Originalunterlagen, PDF-S. 19–21,32.",
+      "explanation": "Mikrobiota bezeichnet die Gemeinschaft der Mikroorganismen eines abgegrenzten Lebensraums. Die Erfassung der Organismen beschreibt die Zusammensetzung der Gemeinschaft an diesem Ort.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Mikrobiota"
+        "Mikrobiota eines Lebensraums"
       ],
       "sourceReliability": "high",
       "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mikrobiota"
+        "Mikrobiota eines Lebensraums"
       ],
-      "questionGoal": "Mikrobiota",
+      "questionGoal": "Die Gemeinschaft der Organismen von Wirtszellen und der Summe mikrobieller Gene abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Mikrobiota",
-        "correctReasoning": "Der Begriff beschreibt Besiedelung eines Lebensraums.",
+        "coreIdea": "Mikrobiota bezeichnet die Gemeinschaft der Mikroorganismen eines abgegrenzten Lebensraums.",
+        "correctReasoning": "Die Erfassung der Organismen beschreibt die Zusammensetzung der Gemeinschaft an diesem Ort.",
         "wrongAnswerExplanations": {
-          "A": "Mikrobiota bezeichnet die mikrobielle Gemeinschaft.",
-          "C": "Auch Kommensalen gehören dazu.",
-          "D": "Der Gemeinschaftsbegriff umfasst die Organismen.",
-          "E": "Der Begriff ist nicht auf diesen Zustand begrenzt."
-        }
+          "A": "Das sind Zellen des Wirts. Sie können mit der Mikrobiota interagieren.",
+          "C": "Auch Mikroorganismen ohne Krankheitsbezug gehören zur örtlichen Gemeinschaft.",
+          "D": "Dieser Datensatz beschreibt das genetische Repertoire. Mehrere Organismen können dasselbe Gen besitzen.",
+          "E": "Die Produkte spiegeln mikrobielle Aktivität wider, sind aber selbst keine Organismen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 4.1 · Lebensräume und Mikrobiota",
+            "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes"
+          }
+        ]
       }
     },
     {
@@ -432,59 +485,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein Bakterium wird bei einer gesunden Person auf einer Schleimhaut gefunden. Welche Schlussfolgerung ist am besten begründet?",
+      "stem": "Bei einer beschwerdefreien Person ist auf einer Schleimhaut eine Bakterienart nachweisbar, die auch bei Erkrankten vorkommt. Über Gewebeveränderungen und Entzündungszeichen liegen keine Angaben vor. Was lässt sich daraus ableiten?",
       "options": [
         {
-          "text": "Jede Besiedelung ist definitionsgemäss eine symptomatische Infektionskrankheit.",
+          "text": "Der gemeinsame Artname erlaubt die Diagnose derselben Erkrankung wie bei den symptomatischen Personen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Der Nachweis allein identifiziert bereits die Ursache jeder späteren Erkrankung.",
+          "text": "Bei einer bestehenden Infektion hätte die Person erkennbare Beschwerden.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein asymptomatischer Stamm kann unter keinen Umständen opportunistisch krank machen.",
+          "text": "Eine dauerhafte Besiedlung durch einen harmlosen Stamm ist damit nachgewiesen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Nachweis allein beweist noch keine Erkrankung.",
+          "text": "Eine Besiedlung der Schleimhaut erklärt den Nachweis auch bei Beschwerdefreiheit.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Ein gesunder Wirt muss jede Schleimhaut dauerhaft steril halten.",
+          "text": "Der Befund ordnet die Person der frühen Phase einer invasiven Erkrankung zu.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Kolonisation und Erkrankung sind verschieden. B: Ein kausaler Zusammenhang benötigt weitere Belege. C: Wirt und Eintrittsort beeinflussen Pathogenität. D: Besiedelung und Krankheitsverursachung sind zu unterscheiden. E: Normale mikrobielle Besiedelung ist häufig. Quelle: Originalunterlagen, PDF-S. 19–24,32.",
+      "explanation": "Der Nachweis eines Organismus und der Nachweis einer durch ihn verursachten Erkrankung haben unterschiedliche Voraussetzungen. Eine Schleimhaut kann Mikroorganismen tragen, ohne dass eine Krankheit vorliegt. Für eine kausale Zuordnung wären weitere klinische und örtliche Befunde nötig.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Besiedelung"
+        "Besiedelung und Erkrankung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Besiedelung"
+        "Besiedelung und Erkrankung"
       ],
-      "questionGoal": "Besiedelung",
+      "questionGoal": "Die Aussagekraft eines positiven Schleimhautbefunds bei Symptomfreiheit beurteilen",
       "structuredExplanation": {
-        "coreIdea": "Besiedelung",
-        "correctReasoning": "Besiedelung und Krankheitsverursachung sind zu unterscheiden.",
+        "coreIdea": "Der Nachweis eines Organismus und der Nachweis einer durch ihn verursachten Erkrankung haben unterschiedliche Voraussetzungen.",
+        "correctReasoning": "Eine Schleimhaut kann Mikroorganismen tragen, ohne dass eine Krankheit vorliegt. Für eine kausale Zuordnung wären weitere klinische und örtliche Befunde nötig.",
         "wrongAnswerExplanations": {
-          "A": "Kolonisation und Erkrankung sind verschieden.",
-          "B": "Ein kausaler Zusammenhang benötigt weitere Belege.",
-          "C": "Wirt und Eintrittsort beeinflussen Pathogenität.",
-          "E": "Normale mikrobielle Besiedelung ist häufig."
-        }
+          "A": "Dass dieselbe Art in zwei Gruppen vorkommt, belegt keine übereinstimmende Krankheitsursache.",
+          "B": "Einige Infektionen verlaufen ohne wahrnehmbare Symptome. Für die Abgrenzung fehlen weitere Befunde.",
+          "C": "Ein einzelner Nachweis belegt weder die Dauer der Besiedelung noch die Eigenschaften des Stamms.",
+          "E": "Ein Befund an einer Oberfläche zeigt nicht, dass der Organismus in das Gewebe eingedrungen ist."
+        },
+        "references": [
+          {
+            "title": "CDC · Infection Control Basics · Kolonisation und Infektion",
+            "url": "https://www.cdc.gov/infection-control/about/"
+          },
+          {
+            "title": "OpenStax · Microbiology · Kapitel 15, Infektion und Erkrankung",
+            "url": "https://openstax.org/books/microbiology/pages/15-summary"
+          }
+        ]
       }
     },
     {
@@ -498,59 +561,69 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Warum benötigen Viren für ihre Vermehrung lebende Wirtszellen?",
+      "stem": "Ein Viruspartikel enthält ein Genom und Proteine. Welche fehlende Funktion erklärt unmittelbar, warum das Partikel seine im Genom codierten Proteine nicht selbst herstellen kann?",
       "options": [
         {
-          "text": "Sie besitzen eigene Ribosomen, benötigen aber stets die Wirtszellwand.",
+          "text": "Die Speicherung von Sequenzinformation in einer Nukleinsäure",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie verfügen nicht über eine vollständige eigene zelluläre Replikations- und Proteinsynthesemaschinerie.",
+          "text": "Die Übersetzung von mRNA durch einen eigenen Ribosomenapparat",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Sie teilen sich wie Bakterien und benötigen nur deren Nährstoffe.",
+          "text": "Die Einlagerung des Genoms in einen membranumhüllten Zellkern",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie benötigen Wirte nur für den Transport, nie für Biosynthese.",
+          "text": "Die Abgrenzung des Erbmaterials durch eine Proteinhülle",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie besitzen kein Genom und leihen daher die gesamte Sequenzinformation.",
+          "text": "Die Verteilung der Chromosomen durch einen mitotischen Spindelapparat",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Viren haben keine autonome Ribosomenmaschinerie. B: Ihre Vermehrung nutzt Wirtsfunktionen. C: Virusvermehrung erfolgt durch Komponentensynthese und Assembly. D: Die Wirtsmaschinerie ist zentral. E: Virale Genome tragen eigene genetische Information. Quelle: Originalunterlagen, PDF-S. 26–27.",
+      "explanation": "Eine Bauanleitung für ein Protein reicht für seine Herstellung nicht aus. Viren verfügen über keine eigenständige ribosomale Translation. Für die Entstehung ihrer Proteine sind sie auf Zellen angewiesen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Virusabhängigkeit"
+        "Abhängigkeit von Wirtszellen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Virusabhängigkeit"
+        "Abhängigkeit von Wirtszellen"
       ],
-      "questionGoal": "Virusabhängigkeit",
+      "questionGoal": "Das Vorhandensein genetischer Information von der Fähigkeit zur eigenen Translation trennen",
       "structuredExplanation": {
-        "coreIdea": "Virusabhängigkeit",
-        "correctReasoning": "Ihre Vermehrung nutzt Wirtsfunktionen.",
+        "coreIdea": "Eine Bauanleitung für ein Protein reicht für seine Herstellung nicht aus.",
+        "correctReasoning": "Viren verfügen über keine eigenständige ribosomale Translation. Für die Entstehung ihrer Proteine sind sie auf Zellen angewiesen.",
         "wrongAnswerExplanations": {
-          "A": "Viren haben keine autonome Ribosomenmaschinerie.",
-          "C": "Virusvermehrung erfolgt durch Komponentensynthese und Assembly.",
-          "D": "Die Wirtsmaschinerie ist zentral.",
-          "E": "Virale Genome tragen eigene genetische Information."
-        }
+          "A": "Die Information liegt bereits im viralen Genom vor.",
+          "C": "Bakterien zeigen, dass Proteinbiosynthese ohne einen solchen Kern möglich ist.",
+          "D": "Eine Proteinhülle kann das Genom schützen. Sie übernimmt keine Übersetzung von RNA in Protein.",
+          "E": "Die Spindel dient der Chromosomenverteilung bei der Kernteilung. Die Translation benötigt keine Mitose."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          },
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          }
+        ]
       }
     },
     {
@@ -564,198 +637,234 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein Bakteriophage vermehrt sich in einer passenden Bakterienkultur. Was ist dadurch gezeigt?",
+      "stem": "Eine Übersicht zeigt bei einem Bakteriophagen eine Bakterienzelle als Wirt, bei einem Pflanzenvirus eine Pflanzenzelle. Welche Schlussfolgerung ist durch die Beispiele gedeckt?",
       "options": [
         {
-          "text": "Alle Viren infizieren ausschliesslich tierische Zellen.",
+          "text": "Die Viren übernehmen jeweils den zellulären Bauplan ihrer Wirte.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Auch Bakterien können Viruswirte sein.",
+          "text": "Sowohl prokaryotische als auch eukaryotische Zellen können Viruswirte sein.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Bakteriophagen vermehren sich unabhängig von jeder Wirtszelle.",
+          "text": "Für die Funktion als Viruswirt ist ein membranumhüllter Zellkern erforderlich.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Der Befund beweist eine eukaryotische Natur der Bakterien.",
+          "text": "Der Bauplan einer Zelle genügt zur Vorhersage, welches einzelne Virus sie als Wirt nutzen kann.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Jeder Phage kann deshalb jede Bakterienart gleich gut infizieren.",
+          "text": "Der Begriff Bakteriophage bezeichnet die bakterielle Wirtszelle.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Phagen sind gerade bakterielle Viren. B: Der Wirtsbegriff ist nicht auf menschliche Zellen beschränkt. C: Die passende Kultur enthält ihre Wirtszellen. D: Virusanfälligkeit definiert keine Eukaryoten. E: Wirtsspezifität bleibt relevant. Quelle: Originalunterlagen, PDF-S. 26.",
+      "explanation": "Ein Virus ist auf die Funktionen seiner Wirtszelle angewiesen. Zum Kreis möglicher Wirte gehören Organismen beider Zelltypen. Bakterien sind Prokaryoten, Pflanzenzellen Eukaryoten. Die beiden Beispiele belegen die Möglichkeit für beide Zelltypen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Wirtsspektrum"
+        "Bakteriophagen und Wirtsspektrum"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Wirtsspektrum"
+        "Bakteriophagen und Wirtsspektrum"
       ],
-      "questionGoal": "Wirtsspektrum",
+      "questionGoal": "Eine Aussage über die mögliche Wirtsgruppe von einer Aussage über alle Vertreter dieser Gruppe unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Wirtsspektrum",
-        "correctReasoning": "Der Wirtsbegriff ist nicht auf menschliche Zellen beschränkt.",
+        "coreIdea": "Ein Virus ist auf die Funktionen seiner Wirtszelle angewiesen. Zum Kreis möglicher Wirte gehören Organismen beider Zelltypen.",
+        "correctReasoning": "Bakterien sind Prokaryoten, Pflanzenzellen Eukaryoten. Die beiden Beispiele belegen die Möglichkeit für beide Zelltypen.",
         "wrongAnswerExplanations": {
-          "A": "Phagen sind gerade bakterielle Viren.",
-          "C": "Die passende Kultur enthält ihre Wirtszellen.",
-          "D": "Virusanfälligkeit definiert keine Eukaryoten.",
-          "E": "Wirtsspezifität bleibt relevant."
-        }
+          "A": "Ein Phage besitzt keinen prokaryotischen Zellbau. Auch ein Pflanzenvirus hat keine eigene pflanzliche Zellorganisation.",
+          "C": "Die Bakterienzelle des Beispiels besitzt keinen membranumhüllten Kern.",
+          "D": "Aus der Zuordnung einer Wirtsgruppe lässt sich die Eignung jeder einzelnen Zelle dieser Gruppe nicht ableiten.",
+          "E": "Ein Bakteriophage ist das Virus. Die Bakterienzelle ist sein Wirt."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q10",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Auf einer logarithmischen Skala nimmt ein Wert um eine Zehnerpotenz zu. Welcher Faktor ist gemeint?",
+      "stem": "Die Modellobjekte X und Y haben kreisförmige Querschnitte. Welche Faktoren ergeben sich aus der Skala jeweils für Y im Vergleich zu X?",
       "options": [
         {
-          "text": "Faktor 2.",
+          "text": "Durchmesser 10-fach, Querschnittsfläche 100-fach",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Faktor 10.",
+          "text": "Durchmesser 100-fach, Querschnittsfläche 10’000-fach",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Faktor 100.",
+          "text": "Durchmesser 100-fach, Querschnittsfläche 100-fach",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Faktor 1000.",
+          "text": "Durchmesser 100-fach, Querschnittsfläche 1’000’000-fach",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine additive Zunahme um genau 10 Einheiten.",
+          "text": "Durchmesser 1’000-fach, Querschnittsfläche 1’000’000-fach",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist eine Verdopplung, keine Zehnerpotenz. B: Eine Potenzstufe zur Basis zehn entspricht Verzehnfachung. C: Dies entspricht zwei Zehnerpotenzen. D: Dies entspricht drei Zehnerpotenzen. E: Eine Potenzänderung bezeichnet einen Multiplikationsfaktor. Quelle: Originalunterlagen, PDF-S. 14.",
+      "explanation": "Bei einer logarithmischen Zehnerskala entspricht jeder Hauptschritt dem Faktor zehn. Eine Kreisfläche wächst mit dem Quadrat des Durchmessers. 100 nm sind 0,1 µm. Der Quotient 10 µm geteilt durch 0,1 µm ergibt 100. Für die Kreisfläche folgt 100² = 10’000.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Grössenskala"
+        "Logarithmischer Grössenvergleich"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Grössenskala"
+        "Logarithmischer Grössenvergleich"
       ],
-      "questionGoal": "Grössenskala",
+      "questionGoal": "Zwei unterschiedliche Einheiten angleichen und Längen- von Flächenverhältnissen trennen",
       "structuredExplanation": {
-        "coreIdea": "Grössenskala",
-        "correctReasoning": "Eine Potenzstufe zur Basis zehn entspricht Verzehnfachung.",
+        "coreIdea": "Bei einer logarithmischen Zehnerskala entspricht jeder Hauptschritt dem Faktor zehn. Eine Kreisfläche wächst mit dem Quadrat des Durchmessers.",
+        "correctReasoning": "100 nm sind 0,1 µm. Der Quotient 10 µm geteilt durch 0,1 µm ergibt 100. Für die Kreisfläche folgt 100² = 10’000.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist eine Verdopplung, keine Zehnerpotenz.",
-          "C": "Dies entspricht zwei Zehnerpotenzen.",
-          "D": "Dies entspricht drei Zehnerpotenzen.",
-          "E": "Eine Potenzänderung bezeichnet einen Multiplikationsfaktor."
+          "A": "Das wären die Faktoren für einen Hauptschritt. Zwischen X und Y liegen zwei.",
+          "C": "Das Längenverhältnis stimmt. Die Querschnittsfläche ist proportional zum Quadrat der Länge.",
+          "D": "Die dritte Potenz wäre bei geometrisch ähnlichen Körpern für das Volumen relevant. Gefragt ist die Fläche.",
+          "E": "Der Umrechnungsfaktor zwischen µm und nm beträgt 1’000. Die beiden Ausgangszahlen 10 und 100 müssen jedoch ebenfalls in den Quotienten eingehen."
+        },
+        "references": [
+          {
+            "title": "NIST · SI Measurement System · Vorsätze für Einheiten",
+            "url": "https://www.nist.gov/document/sp304a-2017-simeasurementsystemchart-web-bwpdf#page=1"
+          },
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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",
+          "alt": "Die Achse für den Durchmesser zeigt in gleichen Abständen 10 nm, 100 nm, 1 µm, 10 µm und 100 µm. X steht bei 100 nm und Y bei 10 µm."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb20_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Warum kann eine Antibiotikaresistenz die Behandlung bakterieller Infektionen erschweren?",
+      "stem": "In einem fiktiven Spitalbericht sind 20 von 100 untersuchten Bakterienisolaten einer Art gegenüber einem bestimmten Antibiotikum als resistent eingestuft. Angaben zu den behandelten Personen fehlen. Was lässt sich folgern?",
       "options": [
         {
-          "text": "Resistenz bedeutet fehlende Immunität des Menschen gegen den Wirkstoff.",
+          "text": "Bei 20 % der behandelten Personen ist die Therapie nachweislich gescheitert.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Resistenz gegen ein Mittel bedeutet automatisch Resistenz gegen alle Klassen.",
+          "text": "20 % der Patientinnen und Patienten im Spital tragen diese Bakterienart.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Wirksamkeit eines betroffenen Antibiotikums gegen den Erreger ist vermindert.",
+          "text": "Bei einem Fünftel der Isolate ist die Wirksamkeit des geprüften Mittels eingeschränkt.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Resistenz bedeutet ausschliesslich eine Arzneimittelallergie des Wirts.",
+          "text": "Für ein Fünftel der Isolate kommt kein Antibiotikum mehr infrage.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Jede Resistenz vermindert gleichzeitig zwingend die Vermehrungsfähigkeit auf null.",
+          "text": "Bei einem Fünftel der Betroffenen ist eine Unverträglichkeit des Mittels zu erwarten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie betrifft hier die Bakterien-Wirkstoff-Beziehung. B: Resistenzmechanismen sind nicht zwangsläufig universell. C: Dadurch können passende Behandlungsmöglichkeiten begrenzt sein. D: Allergie ist ein anderer Mechanismus. E: Resistente Populationen können weiter wachsen. Quelle: Originalunterlagen, PDF-S. 29.",
+      "explanation": "Die Bezugsgruppe eines Resistenzanteils sind hier die untersuchten Isolate einer bestimmten Art. 20 von 100 entsprechen 20 %. Die Angabe bezieht sich auf diese Kombination von Isolaten und Wirkstoff. Resistenzen können die Behandlungsmöglichkeiten einschränken.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Resistenzfolgen"
+        "Aussagekraft einer Resistenzhäufigkeit"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Resistenzfolgen"
+        "Aussagekraft einer Resistenzhäufigkeit"
       ],
-      "questionGoal": "Resistenzfolgen",
+      "questionGoal": "Eine Resistenzangabe auf die richtige Gruppe beziehen und ihre klinische Bedeutung begrenzen",
       "structuredExplanation": {
-        "coreIdea": "Resistenzfolgen",
-        "correctReasoning": "Dadurch können passende Behandlungsmöglichkeiten begrenzt sein.",
+        "coreIdea": "Die Bezugsgruppe eines Resistenzanteils sind hier die untersuchten Isolate einer bestimmten Art.",
+        "correctReasoning": "20 von 100 entsprechen 20 %. Die Angabe bezieht sich auf diese Kombination von Isolaten und Wirkstoff. Resistenzen können die Behandlungsmöglichkeiten einschränken.",
         "wrongAnswerExplanations": {
-          "A": "Sie betrifft hier die Bakterien-Wirkstoff-Beziehung.",
-          "B": "Resistenzmechanismen sind nicht zwangsläufig universell.",
-          "D": "Allergie ist ein anderer Mechanismus.",
-          "E": "Resistente Populationen können weiter wachsen."
-        }
+          "A": "Die Zahl der Behandelten und ihre Verläufe wurden nicht angegeben. Ein Resistenzanteil ist keine klinische Versagensrate.",
+          "B": "Der Nenner umfasst Isolate und keine repräsentative Stichprobe aller Personen im Spital.",
+          "D": "Die Auswertung betrifft nur ein Mittel. Sie enthält keine Aussage über sämtliche anderen Wirkstoffe.",
+          "E": "Die Resistenz betrifft die Empfindlichkeit des Bakteriums. Eine Unverträglichkeit ist eine Reaktion des Menschen."
+        },
+        "references": [
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q12",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -763,181 +872,216 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Was verdeutlicht die Betrachtung des Menschen zusammen mit seinen mikrobiellen Gemeinschaften besonders?",
+      "stem": "Ein Teil der Nahrungsfasern erreicht unverdaut den Dickdarm. Dort bilden Darmmikroben daraus kurzkettige Fettsäuren, die von Epithelzellen aufgenommen werden. Welche Aussage stützt dieser Befund?",
       "options": [
         {
-          "text": "Alle Mikroorganismen sind für den Menschen stets ausschliesslich schädlich.",
+          "text": "Die Epithelzellen bauen die Nahrungsfasern selbst zu den beschriebenen Fettsäuren ab.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Gemeinschaft ist an allen Körperstellen identisch zusammengesetzt.",
+          "text": "Die Aufnahme der Fettsäuren zeigt für die beteiligten Mikrobenarten denselben Nutzen an.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jede Wechselwirkung muss jederzeit beide Partner begünstigen.",
+          "text": "Aus der Konzentration einer Fettsäure folgt direkt die Zahl der vorhandenen Mikrobenarten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Wirtsfunktionen können durch mikrobielle Stoffwechselleistungen beeinflusst werden.",
+          "text": "Der mikrobielle Abbau erweitert das für den Wirt verfügbare Stoffangebot.",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Nur mikrobielle Gene, aber nie deren Stoffwechselprodukte beeinflussen den Wirt.",
+          "text": "Die beteiligten Gene für den Faserabbau sind ein Teil des menschlichen Genoms.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Viele Beziehungen können nützen oder kontextabhängig sein. B: Lokale Bedingungen unterscheiden sich. C: Auch neutrale und schädliche Beziehungen sind möglich. D: Der Organismus lebt in funktionellen Wechselbeziehungen. E: Produkte und andere Interaktionen können beitragen. Quelle: Originalunterlagen, PDF-S. 16,20.",
+      "explanation": "Eine mikrobielle Gemeinschaft kann dem Wirt Stoffwechselprodukte zugänglich machen, die er aus dem Ausgangsstoff allein kaum gewinnt. Die Fasern entgehen zunächst der Verdauung. Erst die mikrobielle Umsetzung liefert Stoffe, die das Epithel aufnehmen kann.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Symbiose"
+        "Stoffwechselleistung der Darmgemeinschaft"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Symbiose"
+        "Stoffwechselleistung der Darmgemeinschaft"
       ],
-      "questionGoal": "Symbiose",
+      "questionGoal": "Aus der Herkunft und Aufnahme eines Stoffwechselprodukts eine funktionelle Beziehung herleiten",
       "structuredExplanation": {
-        "coreIdea": "Symbiose",
-        "correctReasoning": "Der Organismus lebt in funktionellen Wechselbeziehungen.",
+        "coreIdea": "Eine mikrobielle Gemeinschaft kann dem Wirt Stoffwechselprodukte zugänglich machen, die er aus dem Ausgangsstoff allein kaum gewinnt.",
+        "correctReasoning": "Die Fasern entgehen zunächst der Verdauung. Erst die mikrobielle Umsetzung liefert Stoffe, die das Epithel aufnehmen kann.",
         "wrongAnswerExplanations": {
-          "A": "Viele Beziehungen können nützen oder kontextabhängig sein.",
-          "B": "Lokale Bedingungen unterscheiden sich.",
-          "C": "Auch neutrale und schädliche Beziehungen sind möglich.",
-          "E": "Produkte und andere Interaktionen können beitragen."
-        }
+          "A": "Im beschriebenen Fall stammt das aufgenommene Produkt aus dem mikrobiellen Abbau der Fasern.",
+          "B": "Die Aufnahme durch den Wirt lässt keinen solchen Vergleich zwischen den beteiligten Arten zu.",
+          "C": "Mehrere Arten können dasselbe Produkt bilden oder weiterverwenden. Die Konzentration hängt zudem von der Aufnahme ab.",
+          "E": "Die beteiligten Enzyme können von mikrobiellen Genen codiert sein, obwohl der Wirt ihre Produkte aufnimmt."
+        },
+        "references": [
+          {
+            "title": "Gut microbiota, metabolites and host immunity · Übersichtsarbeit",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541232/"
+          },
+          {
+            "title": "OpenStax · Microbiology 4.1 · Lebensräume und Mikrobiota",
+            "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
-        "lo1"
+        "lo1",
+        "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Mikroorganismen werden nach Zellhülle, Zellkern und Organisationsform verglichen. Welche Aussagen sind richtig?",
+      "stem": "Eine Bakterienzelle, eine Hefezelle und ein behülltes Virus besitzen jeweils eine lipidhaltige Begrenzung. Beurteile, was aus dieser Gemeinsamkeit und den weiteren Strukturmerkmalen folgt.",
       "options": [
         {
-          "text": "Bakterien besitzen eine Plasmamembran.",
+          "text": "Bei Bakterien trennt die Plasmamembran den zytoplasmatischen Raum von der Umgebung.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ein Virus besitzt dieselbe vollständige Zellorganisation wie eine Bakterienzelle.",
+          "text": "Die lipidhaltige Hülle des Virus lässt auf ein eigenes Zytoplasma mit Ribosomen schliessen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Jeder mikroskopisch kleine Erreger ist prokaryotisch.",
+          "text": "Eine kleine Zelle mit membranumhülltem Zellkern zählt wegen ihrer Grösse zu den Prokaryoten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Alle einzelligen Pilze gehören deshalb zu den Prokaryoten.",
+          "text": "Die Zellwand eines einzelligen Hefepilzes spricht für einen prokaryotischen Zellbau.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Diese grenzt ihren Zellraum ab. B: Viren sind azellulär. C: Auch eukaryotische Erreger können mikroskopisch sein. D: Einzelligkeit macht eine eukaryotische Hefe nicht prokaryotisch. Quelle: Originalunterlagen, PDF-S. 8–12.",
+      "explanation": "Eine lipidhaltige Begrenzung allein weist keine Zelle nach. Bei der Bakterienzelle begrenzt die Plasmamembran einen eigenen Zellraum. Für die Einordnung sind ausser der Begrenzung die innere Organisation und das Vorhandensein zellulärer Strukturen entscheidend. Die fehlende Kernhülle betrifft die Trennung von Erbmaterial und Zytoplasma. Sie hebt die äussere Zellgrenze nicht auf. Behüllte Viren bleiben azelluläre Partikel. Ihre Hülle ist kein Beleg für einen zellulären Translationsapparat. Die Grössenbereiche können sich überschneiden. Ein echter membranumhüllter Zellkern ist ein strukturelles Kennzeichen von Eukaryoten. Auch Pilze besitzen eine Zellwand. Der eukaryotische Zellkern unterscheidet die Hefezelle von der Bakterienzelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Zelltypenvergleich"
+        "Aussagewert einer äusseren Hülle"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Zelltypenvergleich"
+        "Aussagewert einer äusseren Hülle"
       ],
-      "questionGoal": "Zelltypenvergleich",
+      "questionGoal": "Bei ähnlicher äusserer Begrenzung zwischen Zellmembran, Virushülle und Zellkern unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Zelltypenvergleich",
-        "correctReasoning": "Diese grenzt ihren Zellraum ab.",
+        "coreIdea": "Eine lipidhaltige Begrenzung allein weist keine Zelle nach.",
+        "correctReasoning": "Bei der Bakterienzelle begrenzt die Plasmamembran einen eigenen Zellraum. Für die Einordnung sind ausser der Begrenzung die innere Organisation und das Vorhandensein zellulärer Strukturen entscheidend.",
         "wrongAnswerExplanations": {
-          "A": "Diese grenzt ihren Zellraum ab.",
-          "B": "Viren sind azellulär.",
-          "C": "Auch eukaryotische Erreger können mikroskopisch sein.",
-          "D": "Einzelligkeit macht eine eukaryotische Hefe nicht prokaryotisch."
-        }
+          "A": "Die fehlende Kernhülle betrifft die Trennung von Erbmaterial und Zytoplasma. Sie hebt die äussere Zellgrenze nicht auf.",
+          "B": "Behüllte Viren bleiben azelluläre Partikel. Ihre Hülle ist kein Beleg für einen zellulären Translationsapparat.",
+          "C": "Die Grössenbereiche können sich überschneiden. Ein echter membranumhüllter Zellkern ist ein strukturelles Kennzeichen von Eukaryoten.",
+          "D": "Auch Pilze besitzen eine Zellwand. Der eukaryotische Zellkern unterscheidet die Hefezelle von der Bakterienzelle."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          },
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein unbekannter mikroskopischer Organismus wird systematisch eingeordnet. Welche Aussagen zur Einteilung sind richtig?",
+      "stem": "In einem Bestimmungsschema stehen Zellgrösse, Zellwand und Kernhülle nebeneinander. Eine Zelle misst etwa 10 µm. Beurteile die Grenzen einer Einteilung nach diesen Merkmalen.",
       "options": [
         {
-          "text": "Mycoplasmen besitzen keine typische Peptidoglycanzellwand.",
+          "text": "Mykoplasmen werden trotz fehlender Peptidoglykanwand den Bakterien zugeordnet.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Archaeen und Bakterien sind verschiedene Gruppen mit prokaryotischer Zellorganisation.",
+          "text": "Bakterien und Archaeen lassen sich nach dem Zellbau gemeinsam als Prokaryoten beschreiben und dennoch als getrennte Gruppen führen.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Protozoen sind eukaryotische Einzeller.",
+          "text": "Ein einzelliges Protozoon mit einer Kernhülle gehört zu den Eukaryoten.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die geringe Grösse allein beweist eine bakterielle Abstammung.",
+          "text": "Bei 10 µm lässt sich eine bakterielle Herkunft schon anhand des Durchmessers ausschliessen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie zeigen die Grenze einer pauschalen Zellwandaussage. B: Beide besitzen keinen eukaryotischen membranumhüllten Kern. C: Sie unterscheiden sich von Bakterien in der Zellorganisation. D: Grösse ist kein hinreichendes Klassifikationsmerkmal. Quelle: Originalunterlagen, PDF-S. 9–12.",
+      "explanation": "Die mikroskopische Grösse beschreibt die Dimension eines Organismus, die Kernhülle seinen Zellbau. Eine fehlende Zellwand widerlegt eine bakterielle Zugehörigkeit nicht. Einzellige Eukaryoten und die getrennten Gruppen von Prokaryoten zeigen die Grenzen einer Einteilung allein nach der Grösse. Mykoplasmen gehören zu den Bakterien, besitzen aber keine typische Zellwand aus Peptidoglykan. Der gemeinsame Bauplan ohne membranumhüllten Kern legt keine Identität der beiden Abstammungsgruppen fest. Die Einzelligkeit ist mit einem echten Zellkern vereinbar. Die Zuordnung folgt aus der Zellorganisation. Der Wert liegt nahe dem Übergangsbereich typischer Zellgrössen. Solche Bereiche sind keine trennscharfen Artgrenzen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Abgrenzung von Gruppen"
+        "Grenzen der Klassifikation"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Abgrenzung von Gruppen"
+        "Grenzen der Klassifikation"
       ],
-      "questionGoal": "Abgrenzung von Gruppen",
+      "questionGoal": "Die Aussagekraft von Zellwand, Grösse und Kernhülle für die Gruppenzuordnung abschätzen",
       "structuredExplanation": {
-        "coreIdea": "Abgrenzung von Gruppen",
-        "correctReasoning": "Sie zeigen die Grenze einer pauschalen Zellwandaussage. Beide besitzen keinen eukaryotischen membranumhüllten Kern. Sie unterscheiden sich von Bakterien in der Zellorganisation.",
+        "coreIdea": "Die mikroskopische Grösse beschreibt die Dimension eines Organismus, die Kernhülle seinen Zellbau.",
+        "correctReasoning": "Eine fehlende Zellwand widerlegt eine bakterielle Zugehörigkeit nicht. Einzellige Eukaryoten und die getrennten Gruppen von Prokaryoten zeigen die Grenzen einer Einteilung allein nach der Grösse.",
         "wrongAnswerExplanations": {
-          "A": "Sie zeigen die Grenze einer pauschalen Zellwandaussage.",
-          "B": "Beide besitzen keinen eukaryotischen membranumhüllten Kern.",
-          "C": "Sie unterscheiden sich von Bakterien in der Zellorganisation.",
-          "D": "Grösse ist kein hinreichendes Klassifikationsmerkmal."
-        }
+          "A": "Mykoplasmen gehören zu den Bakterien, besitzen aber keine typische Zellwand aus Peptidoglykan.",
+          "B": "Der gemeinsame Bauplan ohne membranumhüllten Kern legt keine Identität der beiden Abstammungsgruppen fest.",
+          "C": "Die Einzelligkeit ist mit einem echten Zellkern vereinbar. Die Zuordnung folgt aus der Zellorganisation.",
+          "D": "Der Wert liegt nahe dem Übergangsbereich typischer Zellgrössen. Solche Bereiche sind keine trennscharfen Artgrenzen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          },
+          {
+            "title": "OpenStax · Microbiology 3.3 · Aufbau prokaryotischer Zellen",
+            "url": "https://openstax.org/books/microbiology/pages/3-3-unique-characteristics-of-prokaryotic-cells"
+          }
+        ]
       }
     },
     {
@@ -951,115 +1095,143 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Mikroorganismen werden in Stoffkreisläufen und zur industriellen Synthese genutzt. Welche Aussagen sind richtig?",
+      "stem": "Eine Übersicht stellt die Photosynthese von Mikroalgen, die Bildung von Penicillin und den Abbau abgestorbener Pflanzenreste nebeneinander. Beurteile die Funktionen.",
       "options": [
         {
-          "text": "Mikrobielle Primärproduzenten können Nahrungsketten unterstützen.",
+          "text": "Mikroalgen stehen am Anfang vieler Nahrungsketten, weil sie aus anorganischem Kohlenstoff Biomasse bilden.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Antibiotika können grundsätzlich nicht von Mikroorganismen gebildet werden.",
+          "text": "Die antibakterielle Wirkung von Penicillin weist auf ein Bakterium als ursprünglichen Produzenten hin.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Mikroorganismen können organische Verbindungen industriell herstellen.",
+          "text": "Die Gewinnung organischer Verbindungen durch mikrobielle Gärung ist ein Beispiel für industrielle Stoffproduktion.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Zersetzung organischer Stoffe ist für chemische Kreisläufe bedeutungslos.",
+          "text": "Der Abbau abgestorbener Pflanzenreste ist als Primärproduktion einzuordnen, weil dabei Mineralstoffe entstehen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie erzeugen organisches Material aus geeigneten Ausgangsstoffen. B: Einige Mikroorganismen produzieren solche Substanzen. C: Ihre Stoffwechselwege werden biotechnologisch genutzt. D: Sie ist ein zentraler Recyclingprozess. Quelle: Originalunterlagen, PDF-S. 15–19.",
+      "explanation": "Mikroorganismen übernehmen je nach Stoffwechsel unterschiedliche Rollen in natürlichen Kreisläufen und bei der Gewinnung organischer Stoffe. Photosynthetische Mikroorganismen bauen organisches Material auf. Biotechnologisch genutzte Stoffwechselprodukte können auch aus einzelligen oder fadenförmigen Pilzen stammen. Bei der Photosynthese entsteht organische Substanz, die Konsumenten als Nahrung dienen kann. Das Wirkungsspektrum beschreibt die Zielorganismen. Das klassische Beispiel für die natürliche Bildung von Penicillin ist ein Schimmelpilz. Mikrobielle Enzyme setzen Ausgangsstoffe in nutzbare Produkte wie organische Säuren um. Zersetzer bauen bereits vorhandene organische Stoffe ab. Primärproduktion bezeichnet den Aufbau organischer Substanz aus anorganischem Kohlenstoff.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Mikrobielle Leistungen"
+        "Mikrobielle Stoffumwandlungen"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mikrobielle Leistungen"
+        "Mikrobielle Stoffumwandlungen"
       ],
-      "questionGoal": "Mikrobielle Leistungen",
+      "questionGoal": "Die jeweilige Leistung von Primärproduzenten, Zersetzern und technisch genutzten Mikroorganismen bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Mikrobielle Leistungen",
-        "correctReasoning": "Sie erzeugen organisches Material aus geeigneten Ausgangsstoffen. Ihre Stoffwechselwege werden biotechnologisch genutzt.",
+        "coreIdea": "Mikroorganismen übernehmen je nach Stoffwechsel unterschiedliche Rollen in natürlichen Kreisläufen und bei der Gewinnung organischer Stoffe.",
+        "correctReasoning": "Photosynthetische Mikroorganismen bauen organisches Material auf. Biotechnologisch genutzte Stoffwechselprodukte können auch aus einzelligen oder fadenförmigen Pilzen stammen.",
         "wrongAnswerExplanations": {
-          "A": "Sie erzeugen organisches Material aus geeigneten Ausgangsstoffen.",
-          "B": "Einige Mikroorganismen produzieren solche Substanzen.",
-          "C": "Ihre Stoffwechselwege werden biotechnologisch genutzt.",
-          "D": "Sie ist ein zentraler Recyclingprozess."
-        }
+          "A": "Bei der Photosynthese entsteht organische Substanz, die Konsumenten als Nahrung dienen kann.",
+          "B": "Das Wirkungsspektrum beschreibt die Zielorganismen. Das klassische Beispiel für die natürliche Bildung von Penicillin ist ein Schimmelpilz.",
+          "C": "Mikrobielle Enzyme setzen Ausgangsstoffe in nutzbare Produkte wie organische Säuren um.",
+          "D": "Zersetzer bauen bereits vorhandene organische Stoffe ab. Primärproduktion bezeichnet den Aufbau organischer Substanz aus anorganischem Kohlenstoff."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 8.7 · Biogeochemical Cycles",
+            "url": "https://openstax.org/books/microbiology/pages/8-7-biogeochemical-cycles"
+          },
+          {
+            "title": "OpenStax · Microbiology 14.1 · Entdeckung von Penicillin",
+            "url": "https://openstax.org/books/microbiology/pages/14-1-history-of-chemotherapy-and-antimicrobial-discovery"
+          },
+          {
+            "title": "OpenStax · Microbiology 8.4 · Fermentation",
+            "url": "https://openstax.org/books/microbiology/pages/8-4-fermentation"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q16",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein Keim wird an verschiedenen Körperstellen mit und ohne Symptome gefunden. Welche Aussagen zur Bedeutung sind richtig?",
+      "stem": "Eine bakterielle Art wird auf gesunder Haut wiederholt nachgewiesen. Bei einer anderen Person findet sie sich in einer Gewebeprobe aus einem entzündeten Bereich. Beurteile die Aussagekraft der Befunde.",
       "options": [
         {
-          "text": "Eine Besiedelung führt bei jedem Menschen zwingend zu derselben Erkrankung.",
+          "text": "Bei beiden Personen ist dieselbe Art als Ursache einer Entzündung nachgewiesen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Bedeutung eines Keims hängt auch vom besiedelten Ort ab.",
+          "text": "Für die Einordnung des Fundes spielt der Unterschied zwischen Hautoberfläche und entzündetem Gewebe eine Rolle.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Kolonisation und invasive Infektion setzen denselben Gewebeschaden voraus.",
+          "text": "Die längerfristige Besiedelung der Haut setzt den gleichen Gewebeschaden voraus wie eine invasive Erkrankung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Mikrobielle Gemeinschaften können permanent oder vorübergehend vorkommen.",
+          "text": "Für einen einzelnen Hautbefund kommen sowohl länger ansässige als auch vorübergehend vorhandene Mikroorganismen infrage.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Wirt, Ort und Erregereigenschaften wirken zusammen. B: Wirtsumgebung und Barrieren beeinflussen Folgen. C: Besiedelung ist nicht gleich invasiver Erkrankung mit entsprechendem Schaden. D: Besiedelung kann unterschiedliche Dauer haben. Quelle: Originalunterlagen, PDF-S. 20–24,32.",
+      "explanation": "Ort, zeitlicher Verlauf und Reaktion des Wirts bestimmen mit, wie ein mikrobieller Nachweis zu gewichten ist. Wiederholte Hautnachweise passen zu einer örtlichen Besiedelung. Der Nachweis im entzündeten Gewebe muss im Zusammenhang mit weiteren Befunden beurteilt werden. Eine Person zeigt keine beschriebene Entzündung. Auch im zweiten Fall reicht der Artname allein nicht für den Kausalnachweis. Anatomische Barrieren trennen verschiedene Lebensräume. Hinzu kommt im zweiten Fall die örtliche Entzündungsreaktion. Mikroorganismen können Oberflächen über längere Zeit ohne typische invasive Gewebeschäden besiedeln. Die Haut trägt eine residente Mikrobiota. Ein einzelner Nachweis kann daneben einen vorübergehenden Kontakt abbilden.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Mikrobiota und Krankheit"
+        "Mikrobiota und klinischer Kontext"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mikrobiota und Krankheit"
+        "Mikrobiota und klinischer Kontext"
       ],
-      "questionGoal": "Mikrobiota und Krankheit",
+      "questionGoal": "Aus Ort und Zeitpunkt eines Nachweises zulässige Aussagen zu Besiedelung und Erkrankung ableiten",
       "structuredExplanation": {
-        "coreIdea": "Mikrobiota und Krankheit",
-        "correctReasoning": "Wirtsumgebung und Barrieren beeinflussen Folgen. Besiedelung kann unterschiedliche Dauer haben.",
+        "coreIdea": "Ort, zeitlicher Verlauf und Reaktion des Wirts bestimmen mit, wie ein mikrobieller Nachweis zu gewichten ist.",
+        "correctReasoning": "Wiederholte Hautnachweise passen zu einer örtlichen Besiedelung. Der Nachweis im entzündeten Gewebe muss im Zusammenhang mit weiteren Befunden beurteilt werden.",
         "wrongAnswerExplanations": {
-          "A": "Wirt, Ort und Erregereigenschaften wirken zusammen.",
-          "B": "Wirtsumgebung und Barrieren beeinflussen Folgen.",
-          "C": "Besiedelung ist nicht gleich invasiver Erkrankung mit entsprechendem Schaden.",
-          "D": "Besiedelung kann unterschiedliche Dauer haben."
-        }
+          "A": "Eine Person zeigt keine beschriebene Entzündung. Auch im zweiten Fall reicht der Artname allein nicht für den Kausalnachweis.",
+          "B": "Anatomische Barrieren trennen verschiedene Lebensräume. Hinzu kommt im zweiten Fall die örtliche Entzündungsreaktion.",
+          "C": "Mikroorganismen können Oberflächen über längere Zeit ohne typische invasive Gewebeschäden besiedeln.",
+          "D": "Die Haut trägt eine residente Mikrobiota. Ein einzelner Nachweis kann daneben einen vorübergehenden Kontakt abbilden."
+        },
+        "references": [
+          {
+            "title": "CDC · Infection Control Basics · Kolonisation und Infektion",
+            "url": "https://www.cdc.gov/infection-control/about/"
+          },
+          {
+            "title": "OpenStax · Microbiology · Kapitel 15, Infektion und Erkrankung",
+            "url": "https://openstax.org/books/microbiology/pages/15-summary"
+          },
+          {
+            "title": "OpenStax · Microbiology 4.1 · Lebensräume und Mikrobiota",
+            "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes"
+          }
+        ]
       }
     },
     {
@@ -1073,61 +1245,71 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Viruspartikel werden mit eigenständig lebenden Zellen verglichen. Welche Aussagen zu Bestandteilen und Vermehrung sind richtig?",
+      "stem": "Ein infektiöses Partikel enthält Erbinformation, zeigt aber ausserhalb einer Zelle keinen eigenen Stoffumsatz. Welche Aussagen passen zu einem typischen Virion?",
       "options": [
         {
-          "text": "Viren besitzen generell einen eigenen vollständigen Kohlenstoffstoffwechsel.",
+          "text": "Ein Virion besitzt aufgrund seiner Erbinformation einen eigenen, abgeschlossenen Kohlenstoffstoffwechsel.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Infektiosität beweist allein eine vollständige zelluläre Organisation.",
+          "text": "Seine Infektiosität reicht als Nachweis einer eigenen zellulären Organisation aus.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Viren enthalten Nucleinsäure und Protein.",
+          "text": "Zu seinen Bestandteilen gehören eine Nukleinsäure und Proteine.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Wirtsabhängigkeit begrenzt die autonome Vermehrung.",
+          "text": "Für die Bildung von Nachkommen ist eine geeignete lebende Wirtszelle erforderlich.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie nutzen zelluläre Stoffwechselfunktionen. B: Auch azelluläre Einheiten können infektiös sein. C: Diese sind grundlegende Bestandteile infektiöser Partikel. D: Eine lebende geeignete Zelle ist erforderlich. Quelle: Originalunterlagen, PDF-S. 26–27.",
+      "explanation": "Vererbbare Information und zelluläre Eigenständigkeit sind getrennte Eigenschaften. Das Virion enthält ein Genom und Proteine. Die Entstehung neuer Partikel hängt von den Leistungen lebender Wirtszellen ab. Genetische Information kann mithilfe zellulärer Prozesse weitergegeben werden, ohne dass das Partikel selbst einen solchen Stoffwechsel besitzt. Auch azelluläre Einheiten können infektiös sein. Infektiosität beschreibt eine Wirkung und keinen Zellbau. Die Nukleinsäure trägt die genetische Information. Proteine bilden unter anderem die schützende Struktur um das Genom. Dem Virion fehlen zentrale Systeme für eine selbständige Biosynthese, insbesondere eine eigene ribosomale Translation.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Viren und Leben"
+        "Viruspartikel und Zelle"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Viren und Leben"
+        "Viruspartikel und Zelle"
       ],
-      "questionGoal": "Viren und Leben",
+      "questionGoal": "Vererbung und Infektiosität von eigener Zellstruktur und eigenem Stoffwechsel trennen",
       "structuredExplanation": {
-        "coreIdea": "Viren und Leben",
-        "correctReasoning": "Diese sind grundlegende Bestandteile infektiöser Partikel. Eine lebende geeignete Zelle ist erforderlich.",
+        "coreIdea": "Vererbbare Information und zelluläre Eigenständigkeit sind getrennte Eigenschaften.",
+        "correctReasoning": "Das Virion enthält ein Genom und Proteine. Die Entstehung neuer Partikel hängt von den Leistungen lebender Wirtszellen ab.",
         "wrongAnswerExplanations": {
-          "A": "Sie nutzen zelluläre Stoffwechselfunktionen.",
-          "B": "Auch azelluläre Einheiten können infektiös sein.",
-          "C": "Diese sind grundlegende Bestandteile infektiöser Partikel.",
-          "D": "Eine lebende geeignete Zelle ist erforderlich."
-        }
+          "A": "Genetische Information kann mithilfe zellulärer Prozesse weitergegeben werden, ohne dass das Partikel selbst einen solchen Stoffwechsel besitzt.",
+          "B": "Auch azelluläre Einheiten können infektiös sein. Infektiosität beschreibt eine Wirkung und keinen Zellbau.",
+          "C": "Die Nukleinsäure trägt die genetische Information. Proteine bilden unter anderem die schützende Struktur um das Genom.",
+          "D": "Dem Virion fehlen zentrale Systeme für eine selbständige Biosynthese, insbesondere eine eigene ribosomale Translation."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          },
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -1135,122 +1317,146 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Pilze, Bakterien und Viren sollen anhand ihrer grundlegenden Organisation unterschieden werden. Welche Aussagen sind richtig?",
+      "stem": "Befund X zeigt eine Hefezelle mit Zellkern, Y eine Zelle mit Nukleoid und Z ein Viruspartikel. Alle drei stammen aus Berichten über Erkrankungen. Beurteile die Zuordnungen.",
       "options": [
         {
-          "text": "Ein Pilz und ein Bakterium gehören unterschiedlichen Zellorganisationstypen an.",
+          "text": "Die räumliche Trennung von Kern-DNA und Zytoplasma unterscheidet X von Y.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Jeder einzellige Organismus muss ein Bakterium sein.",
+          "text": "Als Einzeller haben X und typische Bakterien denselben Hauptbestandteil in der Zellwand.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Auch eukaryotische Mikroorganismen können Krankheiten verursachen.",
+          "text": "Unter den einzelligen Pilzen mit Zellkern gibt es auch Krankheitserreger.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Viren vermehren sich regulär durch Zweiteilung eines vollständigen Virions.",
+          "text": "Z vermehrt sich durch Teilung eines zuvor gewachsenen Partikels in zwei Tochterpartikel.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Pilze sind eukaryotisch, Bakterien prokaryotisch. B: Es gibt zahlreiche eukaryotische Einzeller. C: Pathogenität ist nicht auf Bakterien beschränkt. D: Neue Partikel werden aus Komponenten aufgebaut. Quelle: Originalunterlagen, PDF-S. 8–12,24–26.",
+      "explanation": "Krankheiten können durch Organismen mit unterschiedlichem Zellbau und durch azelluläre Erreger verursacht werden. X gehört zu den Eukaryoten. Y weist einen prokaryotischen Bauplan auf. Aus dem jeweiligen Aufbau ergeben sich verschiedene Formen der Vermehrung. Bei X grenzt die Kernhülle die DNA des Zellkerns ab. Das Nukleoid von Y besitzt diese Hülle nicht. Die Zahl der Zellen legt die Wandchemie nicht fest. Pilzwände enthalten unter anderem Glukane und Chitin, typische Bakterienwände Peptidoglykan. Bestimmte Pilze können Erkrankungen verursachen. Das Vorhandensein eines Zellkerns steht dem nicht entgegen. Neue Viruspartikel entstehen durch Zusammenbau von Komponenten in einem zellabhängigen Prozess. Ein Virion teilt sich nicht wie eine Zelle.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Erregergruppen"
+        "Zelltyp und Erregergruppe"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Erregergruppen"
+        "Zelltyp und Erregergruppe"
       ],
-      "questionGoal": "Erregergruppen",
+      "questionGoal": "Aus dem Zellbau auf die Erregergruppe schliessen, ohne Krankheitsfähigkeit mit Abstammung gleichzusetzen",
       "structuredExplanation": {
-        "coreIdea": "Erregergruppen",
-        "correctReasoning": "Pilze sind eukaryotisch, Bakterien prokaryotisch. Pathogenität ist nicht auf Bakterien beschränkt.",
+        "coreIdea": "Krankheiten können durch Organismen mit unterschiedlichem Zellbau und durch azelluläre Erreger verursacht werden.",
+        "correctReasoning": "X gehört zu den Eukaryoten. Y weist einen prokaryotischen Bauplan auf. Aus dem jeweiligen Aufbau ergeben sich verschiedene Formen der Vermehrung.",
         "wrongAnswerExplanations": {
-          "A": "Pilze sind eukaryotisch, Bakterien prokaryotisch.",
-          "B": "Es gibt zahlreiche eukaryotische Einzeller.",
-          "C": "Pathogenität ist nicht auf Bakterien beschränkt.",
-          "D": "Neue Partikel werden aus Komponenten aufgebaut."
-        }
+          "A": "Bei X grenzt die Kernhülle die DNA des Zellkerns ab. Das Nukleoid von Y besitzt diese Hülle nicht.",
+          "B": "Die Zahl der Zellen legt die Wandchemie nicht fest. Pilzwände enthalten unter anderem Glukane und Chitin, typische Bakterienwände Peptidoglykan.",
+          "C": "Bestimmte Pilze können Erkrankungen verursachen. Das Vorhandensein eines Zellkerns steht dem nicht entgegen.",
+          "D": "Neue Viruspartikel entstehen durch Zusammenbau von Komponenten in einem zellabhängigen Prozess. Ein Virion teilt sich nicht wie eine Zelle."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 1.3 · Types of Microorganisms",
+            "url": "https://openstax.org/books/microbiology/pages/1-3-types-of-microorganisms"
+          },
+          {
+            "title": "OpenStax · Microbiology 6.1 · Viruses",
+            "url": "https://openstax.org/books/microbiology/pages/6-1-viruses"
+          },
+          {
+            "title": "OpenStax · Microbiology · Kapitel 15, Infektion und Erkrankung",
+            "url": "https://openstax.org/books/microbiology/pages/15-summary"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ausbrüche und Resistenzentwicklungen werden epidemiologisch eingeordnet. Welche Aussagen und Grenzen sind richtig?",
+      "stem": "Ein Bericht nennt für Jahr 1 insgesamt 20 resistente von 200 untersuchten Isolaten und für Jahr 2 insgesamt 15 von 100. Zusätzlich erwähnt er einen Virusausbruch im zweiten Jahr. Angaben zur Testhäufigkeit in der Bevölkerung fehlen. Beurteile die Schlüsse aus den Zahlen und die möglichen Folgen von Ausbrüchen und Resistenzen.",
       "options": [
         {
-          "text": "Neue Virusausbrüche können Gesundheitsversorgung und Überwachung herausfordern.",
+          "text": "Für die Überwachung des Virusausbruchs sind zusätzlich zeitlich und räumlich zugeordnete Falldaten nötig.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Resistenzen können Behandlungen verlängern oder erschweren.",
+          "text": "Eine eingeschränkte Auswahl wirksamer Antibiotika kann die Behandlungsdauer bakterieller Infektionen verlängern.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Eine hohe Resistenzhäufigkeit bedeutet automatisch eine geringere klinische Bedeutung.",
+          "text": "Der Anteil resistenter Isolate ist im zweiten Jahr geringer als im ersten.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Vergangene Fallzahlen sind ohne Datum stets unveränderte aktuelle Angaben.",
+          "text": "Das Erkrankungsrisiko der Bevölkerung ist von Jahr 1 auf Jahr 2 nachweislich um fünf Prozentpunkte gestiegen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Erregerdynamik ist kein rein historisches Phänomen. B: Sie können die Zahl wirksamer Optionen vermindern. C: Sie kann die Versorgung stärker belasten. D: Epidemiologische Daten sind zeitgebunden. Quelle: Originalunterlagen, PDF-S. 28–31.",
+      "explanation": "Absolute Zahlen, Anteile unter untersuchten Isolaten und Erkrankungsrisiken der Bevölkerung haben unterschiedliche Bezugsgrössen. Die Zahl resistenter Isolate ist gesunken, ihr Anteil ist gestiegen. Ein zusätzlicher Ausbruch kann die Versorgung belasten, erklärt aber für sich die Resistenzentwicklung nicht. Für die Einordnung eines Ausbruchs braucht es zeitlich und räumlich zugeordnete Beobachtungen. Die Isolatzahlen allein bilden ihn nicht ab. Resistenz kann die Behandlung erschweren. Ob sich die Dauer in diesen beiden Jahren tatsächlich verändert hat, wurde nicht erfasst. Der Nenner sinkt stärker als der Zähler. Der Anteil steigt von 20/200 = 10 % auf 15/100 = 15 %. Der Unterschied von fünf Prozentpunkten gilt für den Anteil resistenter Isolate unter den untersuchten Isolaten. Eine Bezugsbevölkerung und Erkrankungszahlen fehlen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Infektiologische Herausforderungen"
+        "Resistenzanteile und zeitlicher Vergleich"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Infektiologische Herausforderungen"
+        "Resistenzanteile und zeitlicher Vergleich"
       ],
-      "questionGoal": "Infektiologische Herausforderungen",
+      "questionGoal": "Anteile und absolute Häufigkeiten in unterschiedlich grossen Stichproben voneinander trennen",
       "structuredExplanation": {
-        "coreIdea": "Infektiologische Herausforderungen",
-        "correctReasoning": "Erregerdynamik ist kein rein historisches Phänomen. Sie können die Zahl wirksamer Optionen vermindern.",
+        "coreIdea": "Absolute Zahlen, Anteile unter untersuchten Isolaten und Erkrankungsrisiken der Bevölkerung haben unterschiedliche Bezugsgrössen.",
+        "correctReasoning": "Die Zahl resistenter Isolate ist gesunken, ihr Anteil ist gestiegen. Ein zusätzlicher Ausbruch kann die Versorgung belasten, erklärt aber für sich die Resistenzentwicklung nicht.",
         "wrongAnswerExplanations": {
-          "A": "Erregerdynamik ist kein rein historisches Phänomen.",
-          "B": "Sie können die Zahl wirksamer Optionen vermindern.",
-          "C": "Sie kann die Versorgung stärker belasten.",
-          "D": "Epidemiologische Daten sind zeitgebunden."
-        }
+          "A": "Für die Einordnung eines Ausbruchs braucht es zeitlich und räumlich zugeordnete Beobachtungen. Die Isolatzahlen allein bilden ihn nicht ab.",
+          "B": "Resistenz kann die Behandlung erschweren. Ob sich die Dauer in diesen beiden Jahren tatsächlich verändert hat, wurde nicht erfasst.",
+          "C": "Der Nenner sinkt stärker als der Zähler. Der Anteil steigt von 20/200 = 10 % auf 15/100 = 15 %.",
+          "D": "Der Unterschied von fünf Prozentpunkten gilt für den Anteil resistenter Isolate unter den untersuchten Isolaten. Eine Bezugsbevölkerung und Erkrankungszahlen fehlen."
+        },
+        "references": [
+          {
+            "title": "WHO Europa · Antimicrobial resistance",
+            "url": "https://www.who.int/europe/news-room/fact-sheets/item/antimicrobial-resistance"
+          },
+          {
+            "title": "CDC · Field Epidemiology Manual · Describing Epidemiologic Data",
+            "url": "https://www.cdc.gov/field-epi-manual/php/chapters/describing-epi-data.html"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb20_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2",
@@ -1258,54 +1464,72 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB20",
-      "stem": "Ein mikrobieller Stamm wird auf Nutzen und mögliches Krankheitspotenzial beurteilt. Welche Aussagen sind richtig?",
+      "stem": "Für einen Darmstamm ist die Bildung eines vom Menschen nutzbaren Stoffwechselprodukts belegt. Bei einer anderen Person wird in einem entzündeten Gewebe dieselbe Art nachgewiesen. Ob es derselbe Stamm ist, bleibt offen. Beurteile die Folgerungen.",
       "options": [
         {
-          "text": "Derselbe Artname genügt nicht immer zur Aussage über Pathogenität eines Stamms.",
+          "text": "Der gemeinsame Artname lässt das stammspezifische Krankheitsrisiko für den Darmstamm offen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Biotechnologische Nutzung schliesst jede mögliche pathogene Eigenschaft aus.",
+          "text": "Die mögliche technische Nutzung des Darmstamms wäre ein ausreichender Beleg für seine Unbedenklichkeit an anderen Körperstellen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Ein Mikroorganismus kann nützliche Stoffwechselprodukte liefern.",
+          "text": "Ein Stoffwechselprodukt des Darmstamms kann eine Funktion des Wirts beeinflussen, ohne dass der Stamm ins Gewebe eindringt.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Derselbe Stamm muss bei Nachweis im Darmlumen und im Liquor dieselbe klinische Bedeutung haben.",
+          "text": "Wenn die beiden Stämme identisch wären, hätte der Fund im entzündeten Gewebe denselben Aussagewert wie im Darmlumen.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Eigenschaften können stammspezifisch sein. B: Nutzung und Gefährdung sind getrennt zu bewerten. C: Mikrobielle Aktivität ist nicht nur schädlich. D: Die Bedeutung hängt neben dem Stamm auch vom Fundort und klinischen Kontext ab. Quelle: Originalunterlagen, PDF-S. 16,19–20.",
+      "explanation": "Die Artzugehörigkeit, die Eigenschaften eines einzelnen Stamms und die Bedeutung eines klinischen Befunds liegen auf verschiedenen Ebenen. Der dokumentierte Nutzen betrifft den untersuchten Darmstamm. Für die Zuordnung einer Erkrankung müssen Ort, Reaktion des Wirts und Eigenschaften des nachgewiesenen Organismus berücksichtigt werden. Innerhalb einer Art können sich Stämme unterscheiden. Zudem ist in der Gewebeprobe noch keine Krankheitsursache belegt. Die Bildung eines nützlichen Produkts ist kein Sicherheitsnachweis für einen anderen anatomischen Ort. Produkte aus dem Darmlumen können von Epithelzellen aufgenommen werden. Dafür muss der Mikroorganismus selbst die Barriere nicht überqueren. Selbst bei identischem Stamm unterscheiden sich die anatomischen Barrieren und die klinischen Begleitbefunde.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB20",
-        "Kontextabhängigkeit"
+        "Nutzen und Krankheitsbezug"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "clinical_reasoning",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Kontextabhängigkeit"
+        "Nutzen und Krankheitsbezug"
       ],
-      "questionGoal": "Kontextabhängigkeit",
+      "questionGoal": "Evidenz zu einem Stamm, einer Art und einem anatomischen Ort getrennt gewichten",
       "structuredExplanation": {
-        "coreIdea": "Kontextabhängigkeit",
-        "correctReasoning": "Eigenschaften können stammspezifisch sein. Mikrobielle Aktivität ist nicht nur schädlich.",
+        "coreIdea": "Die Artzugehörigkeit, die Eigenschaften eines einzelnen Stamms und die Bedeutung eines klinischen Befunds liegen auf verschiedenen Ebenen.",
+        "correctReasoning": "Der dokumentierte Nutzen betrifft den untersuchten Darmstamm. Für die Zuordnung einer Erkrankung müssen Ort, Reaktion des Wirts und Eigenschaften des nachgewiesenen Organismus berücksichtigt werden.",
         "wrongAnswerExplanations": {
-          "A": "Eigenschaften können stammspezifisch sein.",
-          "B": "Nutzung und Gefährdung sind getrennt zu bewerten.",
-          "C": "Mikrobielle Aktivität ist nicht nur schädlich.",
-          "D": "Die Bedeutung hängt neben dem Stamm auch vom Fundort und klinischen Kontext ab."
-        }
+          "A": "Innerhalb einer Art können sich Stämme unterscheiden. Zudem ist in der Gewebeprobe noch keine Krankheitsursache belegt.",
+          "B": "Die Bildung eines nützlichen Produkts ist kein Sicherheitsnachweis für einen anderen anatomischen Ort.",
+          "C": "Produkte aus dem Darmlumen können von Epithelzellen aufgenommen werden. Dafür muss der Mikroorganismus selbst die Barriere nicht überqueren.",
+          "D": "Selbst bei identischem Stamm unterscheiden sich die anatomischen Barrieren und die klinischen Begleitbefunde."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Microbiology 4.1 · Lebensräume und Mikrobiota",
+            "url": "https://openstax.org/books/microbiology/pages/4-1-prokaryote-habitats-relationships-and-microbiomes"
+          },
+          {
+            "title": "CDC · Infection Control Basics · Kolonisation und Infektion",
+            "url": "https://www.cdc.gov/infection-control/about/"
+          },
+          {
+            "title": "Gut microbiota, metabolites and host immunity · Übersichtsarbeit",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5541232/"
+          },
+          {
+            "title": "OpenStax · Microbiology · Kapitel 15, Infektion und Erkrankung",
+            "url": "https://openstax.org/books/microbiology/pages/15-summary"
+          }
+        ]
       }
     }
   ]

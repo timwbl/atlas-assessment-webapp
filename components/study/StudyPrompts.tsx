@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { semesterConfig } from "@/lib/studyProgram";
+import { BrandContext } from "../BrandContext";
 import { AtlasDialog } from "../ui/AtlasDialog";
 import { ChristmasGreeting, greetingVisit } from "./ChristmasGreeting";
 import dynamic from "next/dynamic";
@@ -14,6 +15,8 @@ import { useUserStudyContext } from "./UserStudyProvider";
 const ReleaseNotice=dynamic(()=>import("./ReleaseNotice").then(module=>module.ReleaseNotice));
 const SemesterAnnouncementDialog=dynamic(()=>import("./SemesterAnnouncementDialog").then(module=>module.SemesterAnnouncementDialog));
 
+const FirstYearRevision = dynamic(() => import("./FirstYearRevision").then(module => module.FirstYearRevision));
+
 export function StudyPrompts() {
   const {
     hydrated,
@@ -24,6 +27,8 @@ export function StudyPrompts() {
     authenticated,
     profile,
     releaseUser,
+    firstYearRevisionUser,
+    dismissFirstYearRevision,
     dismissReleaseNotice,
     semesterAnnouncement,
     dismissSemesterAnnouncement,
@@ -32,10 +37,11 @@ export function StudyPrompts() {
     selectSemester,
     setProfileEditorOpen
   } = useUserStudyContext();
+  const { plan, introActive } = useContext(BrandContext);
   const pathname = usePathname();
   const router = useRouter();
   const [postponed,setPostponed]=useState(false);
-  const interrupted=onboardingOpen || semesterPromptOpen || !!semesterAnnouncement || !!releaseUser;
+  const interrupted=onboardingOpen || semesterPromptOpen || !!semesterAnnouncement || !!releaseUser || !!firstYearRevisionUser;
   useEffect(()=>{
     if (!interrupted) return;
     // Defer lower-priority announcements without recording them as acknowledged.
@@ -53,9 +59,15 @@ export function StudyPrompts() {
   if (!hydrated || pathname==="/downloads/anki") return null;
   const readyForNotice = studyRoute && authenticated && !onboardingOpen && !semesterPromptOpen && !profileEditorOpen;
 
+  const homeNotice = readyForNotice && !postponed && pathname === "/" && !releaseUser && !semesterAnnouncement;
+
   return (
     <>
-      {readyForNotice && !postponed && profile && pathname === "/" && !releaseUser && !semesterAnnouncement && (
+      {homeNotice && firstYearRevisionUser && !introActive && plan.mode !== "loading" && plan.mode !== "error" && (
+        <FirstYearRevision key={firstYearRevisionUser} account={firstYearRevisionUser}
+          onDismiss={() => { setPostponed(true); dismissFirstYearRevision(); }} />
+      )}
+      {homeNotice && profile && !firstYearRevisionUser && (
         <ChristmasGreeting key={profile.id} account={profile.id} />
       )}
       {readyForNotice && !postponed && releaseUser && !semesterAnnouncement && (

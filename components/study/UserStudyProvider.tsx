@@ -35,6 +35,7 @@ import {
 import { writeTab } from "@/lib/learningLocation";
 import { APP_VERSION } from "@/lib/appVersion";
 import { dismissRelease, noticeStorageKey, pendingRelease } from "@/lib/releaseNotice";
+import { acknowledgeFirstYearRevision, pendingFirstYearRevision, watchFirstYearRevision } from "@/lib/firstYearRevision";
 
 import { parseChoice } from "../companion/companionStorage";
 import type { AriChoice } from "../companion/companion.types";
@@ -63,6 +64,8 @@ type StudyContextValue = {
   saveStudyProfile: (next: UserStudySettings) => Promise<void>;
   releaseUser: string | null;
   dismissReleaseNotice: () => void;
+  firstYearRevisionUser: string | null;
+  dismissFirstYearRevision: () => void;
   semesterAnnouncement: SemesterAnnouncement | null;
   dismissSemesterAnnouncement: () => void;
   updateSettings: (next: UserStudySettings) => void;
@@ -87,12 +90,19 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   const isAdmin = profile?.role === "admin";
   const [currentUserId, setCurrentUserId] = useState<string | null>(null);
   const [releaseUser,setReleaseUser] = useState<string|null>(null);
+  const [revisionOwner, setRevisionOwner] = useState<string | null>(null);
+  const firstYearRevisionUser = revisionOwner && settings.studyYear === "year1" && revisionOwner === getStoredSession()?.user.id
+    ? revisionOwner : null;
   const [semesterAnnouncement, setSemesterAnnouncement] = useState<SemesterAnnouncement | null>(null);
   const loadGeneration = useRef(0);
+  const changedYearGeneration = useRef(0);
+  const reconnectGeneration = useRef(0);
+  const retryOwner = useRef<string | null>(null);
 
-  const loadSettings = useCallback(async () => {
+  const loadSettings = useCallback(async function load() {
     const generation = loadGeneration.current + 1;
     loadGeneration.current = generation;
+    retryOwner.current = null;
     setOnboardingOpen(false);
     setSemesterPromptOpen(false);
     setSuggestedSemester(null);
@@ -126,7 +136,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
         const hasAccountLocalSettings = localSettingsExist(user.id);
         if (hasRemoteSettings) {
           next = remote;
-          saveLocalSettings(next, user.id);
+          if (generation === loadGeneration.current && generation !== changedYearGeneration.current)
+            saveLocalSettings(next, user.id);
         } else if (hasAccountLocalSettings) {
           next = accountLocal;
           void updateCurrentUserStudySettings(accountLocal).catch(() => undefined);
@@ -142,12 +153,22 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     }
 
     if (generation !== loadGeneration.current) return;
+    if (cachedId && (!noticeUser || !loadedProfile)) {
+      // A timeout can finish after the browser has already emitted "online".
+      if (reconnectGeneration.current === generation && getStoredSession()?.user.id === cachedId) {
+        void load();
+        return;
+      }
+      retryOwner.current = cachedId;
+    }
     setSettings(next);
     setAriChoice(parseChoice(noticeUser?.user_metadata?.atlas_ari));
     setProfile(loadedProfile);
     setAuthenticated(!!userId);
     setCurrentUserId(userId);
     setReleaseUser(noticeUser ? pendingRelease(noticeUser,APP_VERSION) : null);
+    setRevisionOwner(generation === changedYearGeneration.current ? null :
+      pendingFirstYearRevision(noticeUser, loadedProfile, next.studyYear));
     setSemesterAnnouncement(announcement);
     setHydrated(true);
 
@@ -162,9 +183,31 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
+    function retryAfterReconnect() {
+      reconnectGeneration.current = loadGeneration.current;
+      if (retryOwner.current && retryOwner.current === getStoredSession()?.user.id) void loadSettings();
+    }
+    function changedYear(event: StorageEvent) {
+      if (!event.key?.startsWith(SETTINGS_KEY + ":")) return;
+      const owner = getStoredSession()?.user.id;
+      if (!owner || event.key !== settingsKey(owner)) return;
+      try {
+        if (JSON.parse(event.newValue || "null")?.studyYear === "year1") return;
+      } catch { return; }
+      // A stale profile read must not reopen this notice or acknowledge it.
+      changedYearGeneration.current = loadGeneration.current;
+      setRevisionOwner(current => current === owner ? null : current);
+    }
     void loadSettings();
     window.addEventListener(AUTH_SESSION_CHANGED_EVENT, loadSettings);
-    return () => window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, loadSettings);
+    window.addEventListener("online", retryAfterReconnect);
+    window.addEventListener("storage", changedYear);
+    return () => {
+      reconnectGeneration.current = 0;
+      window.removeEventListener(AUTH_SESSION_CHANGED_EVENT, loadSettings);
+      window.removeEventListener("online", retryAfterReconnect);
+      window.removeEventListener("storage", changedYear);
+    };
   }, [loadSettings]);
 
   const applySettings = useCallback((nextValue: UserStudySettings) => {
@@ -251,6 +294,19 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     return () => window.removeEventListener("storage",closeOtherTab);
   },[releaseUser]);
 
+  const dismissFirstYearRevision = useCallback(() => {
+    if (!firstYearRevisionUser) return;
+    acknowledgeFirstYearRevision(firstYearRevisionUser);
+    setRevisionOwner(null);
+  }, [firstYearRevisionUser]);
+
+  useEffect(() => {
+    if (!currentUserId) return;
+    return watchFirstYearRevision(currentUserId, () => {
+      setRevisionOwner(owner => owner === currentUserId ? null : owner);
+    });
+  }, [currentUserId]);
+
   const dismissSemesterAnnouncement = useCallback(() => {
     if (!semesterAnnouncement) return;
     acknowledgeSemesterAnnouncement(semesterAnnouncement.userId);
@@ -273,6 +329,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     saveStudyProfile,
     releaseUser,
     dismissReleaseNotice,
+    firstYearRevisionUser,
+    dismissFirstYearRevision,
     semesterAnnouncement,
     dismissSemesterAnnouncement,
     updateSettings,
@@ -296,6 +354,8 @@ export function UserStudyProvider({ children }: { children: ReactNode }) {
     selectSemester,
     releaseUser,
     dismissReleaseNotice,
+    firstYearRevisionUser,
+    dismissFirstYearRevision,
     semesterAnnouncement,
     semesterPromptOpen,
     settings,

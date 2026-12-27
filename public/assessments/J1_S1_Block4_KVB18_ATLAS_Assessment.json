@@ -5,7 +5,7 @@
   "block": "Block 4",
   "subject": "Biochemie",
   "active": true,
-  "sourceSummary": "Universität Bern, 1. Studienjahr, HS2025. KVB18_DNA Replikation_2025. 20 eigenständig formulierte Übungsfragen (12 Typ A, 8 K-Prim), an Originalunterlagen und Lernzielen orientiert. Redaktionell selbstgeprüft; Schwierigkeit eingeschätzt, nicht empirisch kalibriert. Artspezifische Reparaturmechanismen sind ausdrücklich gekennzeichnet. Telomerase wird als Endverlängerungsenzym und nicht als allgemeines Reparatursystem behandelt. Die pauschale Folienaussage, somatische Zellen hätten niemals Telomerase, ist nicht übernommen. Didaktischer Korrekturrun: fachnahe Distraktoren redaktionell überarbeitet.",
+  "sourceSummary": "Universität Bern · Humanmedizin · 1. Studienjahr · HS2025 · KVB18 · DNA-Replikation und Reparatur. Redaktionell geprüfte Übungsfragen. Die Schwierigkeit ist didaktisch eingeschätzt.",
   "learningObjectives": [
     {
       "id": "lo1",
@@ -32,43 +32,43 @@
     {
       "id": "j1_s1_b4_kvb18_q01",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Bakterien werden von schwerem auf leichtes Stickstoffmedium umgesetzt. Welche DNA-Zusammensetzung erwartet man nach genau einer Replikation?",
+      "stem": "Ein DNA-Doppelstrang besteht aus zwei markierten Einzelsträngen. Alle neu gebildeten Stränge bleiben unmarkiert. Wie verteilt sich die Markierung nach zwei vollständigen Replikationsrunden ohne Strangaustausch?",
       "options": [
         {
-          "text": "Jede Doppelhelix enthält einen alten und einen neuen Strang.",
+          "text": "Zwei der vier Doppelhelices enthalten je einen markierten Strang.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Nur Doppelhelices aus zwei neuen Strängen.",
+          "text": "Alle vier Doppelhelices enthalten je einen markierten Strang.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Nur unveränderte schwere DNA.",
+          "text": "Eine der vier Doppelhelices enthält einen markierten Strang.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Jeder Einzelstrang enthält abwechselnd alte und neue Abschnitte.",
+          "text": "Alle acht Einzelstränge enthalten einzelne markierte Abschnitte.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine vollständig alte und eine vollständig neue Doppelhelix.",
+          "text": "Eine der vier Doppelhelices enthält beide markierten Stränge.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist die semikonservative Verteilung der Elternstränge. B: Die alten Stränge bleiben als Matrizen erhalten. C: Im leichten Medium werden neue Stränge synthetisiert. D: Dies beschreibt ein dispersives Modell. E: Dies entspräche konservativer Replikation. Quelle: Originalunterlagen, PDF-S. 4.",
+      "explanation": "Jeder Elternstrang dient bei der semikonservativen Replikation als Matrize für einen neuen Gegenstrang. Nach der ersten Runde gibt es zwei gemischt markierte Doppelhelices. In der zweiten Runde wird jeder der zwei ursprünglichen Stränge an genau eine der vier Doppelhelices weitergegeben.",
       "trap": "",
       "tags": [
         "J1",
@@ -83,58 +83,68 @@
       "concepts": [
         "Semikonservative Replikation"
       ],
-      "questionGoal": "Semikonservative Replikation",
+      "questionGoal": "Die Zahl der Doppelhelices mit ursprünglichem Strang nach zwei Replikationsrunden bestimmen",
       "structuredExplanation": {
-        "coreIdea": "Semikonservative Replikation",
-        "correctReasoning": "Dies ist die semikonservative Verteilung der Elternstränge.",
+        "coreIdea": "Jeder Elternstrang dient bei der semikonservativen Replikation als Matrize für einen neuen Gegenstrang.",
+        "correctReasoning": "Nach der ersten Runde gibt es zwei gemischt markierte Doppelhelices. In der zweiten Runde wird jeder der zwei ursprünglichen Stränge an genau eine der vier Doppelhelices weitergegeben.",
         "wrongAnswerExplanations": {
-          "B": "Die alten Stränge bleiben als Matrizen erhalten.",
-          "C": "Im leichten Medium werden neue Stränge synthetisiert.",
-          "D": "Dies beschreibt ein dispersives Modell.",
-          "E": "Dies entspräche konservativer Replikation."
-        }
+          "B": "Dafür wären vier markierte Einzelstränge erforderlich. Bei der Neusynthese kommt keine Markierung hinzu.",
+          "C": "Beide ursprünglichen Stränge bleiben erhalten. Sie liegen nach der ersten Runde bereits getrennt vor.",
+          "D": "Eine Verteilung alter Abschnitte auf alle Einzelstränge entspräche einer dispersiven Verdopplung.",
+          "E": "Das Ausgangsmolekül bliebe nur bei konservativer Replikation als markiertes Paar zusammen."
+        },
+        "references": [
+          {
+            "title": "OpenStax · Biology 2e · Kapitel 14, DNA und Replikation",
+            "url": "https://openstax.org/books/biology-2e/pages/14-chapter-summary"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q02",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Ein DNA-Primer wird verlängert. Welche Gruppe greift das nächste eingebaute Nucleotid an?",
+      "stem": "Eine DNA-Polymerase verlängert einen DNA-Primer. Welche Gruppe des Primers reagiert dabei mit dem eintretenden Desoxyribonukleosidtriphosphat?",
       "options": [
         {
-          "text": "Die freie 3′-OH-Gruppe des Primers.",
+          "text": "Die freie 3′-OH-Gruppe der letzten Desoxyribose",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Das 3′-Ende des Matrizenstrangs.",
+          "text": "Die Aminogruppe der letzten Purinbase",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die freie 5′-Phosphatgruppe des Primers.",
+          "text": "Die Phosphatgruppe am 5′-Ende des Primers",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die 2′-OH-Gruppe der Desoxyribose.",
+          "text": "Die 2′-OH-Gruppe der letzten Desoxyribose",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Eine Aminogruppe der Matrizenbase.",
+          "text": "Der Ringsauerstoff der letzten Desoxyribose",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Kette wächst dadurch in 5′→3′-Richtung. B: Verlängert wird der neu synthetisierte Strang. C: Die Verlängerung erfolgt nicht am 5′-Ende. D: Desoxyribose besitzt dort keine OH-Gruppe. E: Basenpaarung positioniert; das Rückgrat wird verlängert. Quelle: Originalunterlagen, PDF-S. 7–8.",
+      "explanation": "Die DNA-Kette wächst an ihrem 3′-Ende. Der Sauerstoff der freien 3′-OH-Gruppe greift das α-Phosphat des eintretenden Bausteins an. Die neue Phosphodiesterbindung verlängert die Kette in 5′→3′-Richtung.",
       "trap": "",
       "tags": [
         "J1",
@@ -144,21 +154,27 @@
         "Synthesepolarität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "understanding",
       "reviewStatus": "reviewed",
       "concepts": [
         "Synthesepolarität"
       ],
-      "questionGoal": "Synthesepolarität",
+      "questionGoal": "Das chemische Ende des wachsenden Strangs zuordnen",
       "structuredExplanation": {
-        "coreIdea": "Synthesepolarität",
-        "correctReasoning": "Die Kette wächst dadurch in 5′→3′-Richtung.",
+        "coreIdea": "Die DNA-Kette wächst an ihrem 3′-Ende.",
+        "correctReasoning": "Der Sauerstoff der freien 3′-OH-Gruppe greift das α-Phosphat des eintretenden Bausteins an. Die neue Phosphodiesterbindung verlängert die Kette in 5′→3′-Richtung.",
         "wrongAnswerExplanations": {
-          "B": "Verlängert wird der neu synthetisierte Strang.",
-          "C": "Die Verlängerung erfolgt nicht am 5′-Ende.",
-          "D": "Desoxyribose besitzt dort keine OH-Gruppe.",
-          "E": "Basenpaarung positioniert; das Rückgrat wird verlängert."
-        }
+          "B": "Die Base bestimmt über ihre Paarung die Zuordnung zur Matrize. Sie knüpft die Bindung im Zucker-Phosphat-Rückgrat nicht.",
+          "C": "Das 5′-Ende bleibt bei der Verlängerung am anderen Kettenende unverändert.",
+          "D": "Die Desoxyribose eines DNA-Primers trägt am 2′-Kohlenstoff ein Wasserstoffatom anstelle einer OH-Gruppe.",
+          "E": "Der Ringsauerstoff gehört zum Zuckergerüst. Er ist keine freie Hydroxylgruppe für den nächsten Bindungsschritt."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -175,32 +191,32 @@
       "stem": "Warum kann eine Primase die Replikation einleiten, obwohl eine replikative DNA-Polymerase dazu allein nicht ausreicht?",
       "options": [
         {
-          "text": "Sie öffnet Doppelstrang-DNA am Origin.",
+          "text": "Sie legt durch Trennung der Elternstränge die Matrize frei.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Sie entfernt bereits vorhandene RNA-Primer.",
+          "text": "Sie entfernt das RNA-Stück am Anfang des vorigen Fragments.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Sie verbindet benachbarte DNA-Fragmente.",
+          "text": "Sie verknüpft die Enden benachbarter DNA-Fragmente.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Sie korrigiert ausschliesslich endständige Fehlpaarungen.",
+          "text": "Sie stabilisiert die Bindung der Polymerase an die Matrize.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Sie synthetisiert einen RNA-Primer mit verlängerbarem 3′-OH.",
+          "text": "Sie bildet an der Matrize eine kurze RNA mit freiem 3′-OH.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies ist vor allem die Helicasefunktion. B: Primerentfernung leitet keine neue Kette ein. C: Dies übernimmt die Ligase. D: Proofreading liefert keinen Startprimer. E: Die DNA-Polymerase benötigt einen vorhandenen Startpunkt. Quelle: Originalunterlagen, PDF-S. 8.",
+      "explanation": "Eine replikative DNA-Polymerase kann eine bestehende Kette verlängern, aber keine neue Kette beginnen. Die Primase beginnt die RNA ohne vorbestehenden Primer. Deren gepaartes 3′-Ende kann die DNA-Polymerase anschliessend verlängern.",
       "trap": "",
       "tags": [
         "J1",
@@ -215,16 +231,26 @@
       "concepts": [
         "Primase"
       ],
-      "questionGoal": "Primase",
+      "questionGoal": "Die Voraussetzung für den ersten Verlängerungsschritt erklären",
       "structuredExplanation": {
-        "coreIdea": "Primase",
-        "correctReasoning": "Die DNA-Polymerase benötigt einen vorhandenen Startpunkt.",
+        "coreIdea": "Eine replikative DNA-Polymerase kann eine bestehende Kette verlängern, aber keine neue Kette beginnen.",
+        "correctReasoning": "Die Primase beginnt die RNA ohne vorbestehenden Primer. Deren gepaartes 3′-Ende kann die DNA-Polymerase anschliessend verlängern.",
         "wrongAnswerExplanations": {
-          "A": "Dies ist vor allem die Helicasefunktion.",
-          "B": "Primerentfernung leitet keine neue Kette ein.",
-          "C": "Dies übernimmt die Ligase.",
-          "D": "Proofreading liefert keinen Startprimer."
-        }
+          "A": "Diese Aufgabe übernimmt die Helikase. Eine freie Matrize allein bietet noch kein gepaartes Starterende.",
+          "B": "Die Primerentfernung folgt auf die Synthese eines Fragments und erklärt den ersten Start nicht.",
+          "C": "Die Ligase schliesst einen Bruch im Rückgrat. Am Anfang fehlen noch die zu verbindenden DNA-Stücke.",
+          "D": "Der Gleitring verlängert die Verweildauer einer aktiven Polymerase an der DNA. Er ersetzt den Startpunkt nicht."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "Cooper · The Cell · DNA Replication",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9940/"
+          }
+        ]
       }
     },
     {
@@ -238,59 +264,65 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Nach Öffnung eines Replikationsursprungs paaren sich die Einzelstränge sofort wieder. Welche fehlende Funktion passt besonders gut?",
+      "stem": "Am Replikationsursprung öffnet die Helikase die DNA wie erwartet. Kurz danach paaren sich die komplementären Elternstränge hinter der Helikase wieder. Welcher Vorgang ist am ehesten beeinträchtigt?",
       "options": [
         {
-          "text": "Hydrolyse von ATP durch DNA-Ligase.",
+          "text": "Die ATP-abhängige Trennung der Basenpaare an der Gabel",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Entfernung der Primer durch Exonucleasen.",
+          "text": "Die Entspannung der Doppelhelix vor der Gabel",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Stabilisierung der Einzelstränge durch bindende Proteine.",
+          "text": "Die Bindung stabilisierender Proteine an Einzelstränge",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Verknüpfung benachbarter Okazaki-Fragmente.",
+          "text": "Die Verbindung der benachbarten DNA-Fragmente",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Verlängerung linearer Telomersequenzen.",
+          "text": "Die Entfernung der RNA am Anfang eines Fragments",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Ligation stabilisiert keine freigelegten Einzelstränge. B: Diese wirkt später bei der Fragmentreifung. C: SSB beziehungsweise RPA halten freigelegte DNA zugänglich. D: Sie betrifft bereits synthetisierte DNA. E: Dies erklärt die Wiederpaarung am Origin nicht. Quelle: Originalunterlagen, PDF-S. 9–10.",
+      "explanation": "Freigelegte Einzelstränge bleiben durch die Bindung spezieller Proteine für die Synthese zugänglich. Ohne schützende Bindung können sich die Basen der beiden Elternstränge erneut paaren. Dadurch geht die zugängliche Matrize verloren.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Initiation"
+        "Stabilisierung der Einzelstränge"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Initiation"
+        "Stabilisierung der Einzelstränge"
       ],
-      "questionGoal": "Initiation",
+      "questionGoal": "Aus einer erneuten Basenpaarung auf die fehlende Funktion schliessen",
       "structuredExplanation": {
-        "coreIdea": "Initiation",
-        "correctReasoning": "SSB beziehungsweise RPA halten freigelegte DNA zugänglich.",
+        "coreIdea": "Freigelegte Einzelstränge bleiben durch die Bindung spezieller Proteine für die Synthese zugänglich.",
+        "correctReasoning": "Ohne schützende Bindung können sich die Basen der beiden Elternstränge erneut paaren. Dadurch geht die zugängliche Matrize verloren.",
         "wrongAnswerExplanations": {
-          "A": "Ligation stabilisiert keine freigelegten Einzelstränge.",
-          "B": "Diese wirkt später bei der Fragmentreifung.",
-          "D": "Sie betrifft bereits synthetisierte DNA.",
-          "E": "Dies erklärt die Wiederpaarung am Origin nicht."
-        }
+          "A": "Dieser Schritt ist bereits gelungen. Er erklärt die anschliessende Wiederpaarung hinter der Helikase weniger gut.",
+          "B": "Eine gestörte Topoisomerase erhöht vor allem die Torsionsspannung im noch gepaarten Abschnitt.",
+          "D": "Eine Störung der Ligase hinterlässt Unterbrechungen im neu synthetisierten Strang.",
+          "E": "Ein Fehler bei der Primerentfernung hinterlässt RNA im Tochterstrang und betrifft eine spätere Phase."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -304,35 +336,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Vor einer aktiven Replikationsgabel nimmt die Verdrillung zu. Welche Enzymfunktion baut diesen Stress ab?",
+      "stem": "Vor einer Replikationsgabel nimmt die Verdrillung zu, weil die DNA nicht frei rotieren kann. Welcher Vorgang entlastet den noch doppelsträngigen Abschnitt unmittelbar?",
       "options": [
         {
-          "text": "Trennung der Basenpaare durch Helicase allein.",
+          "text": "Die Helikase löst weitere Wasserstoffbrücken zwischen den beiden Elternsträngen.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Synthese zusätzlicher RNA-Primer durch Primase.",
+          "text": "Die Primase bildet kurze RNA-Abschnitte auf der freien Matrize.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Schliessen von Einzelstranglücken durch Ligase allein.",
+          "text": "Die Ligase verbindet benachbarte Stücke des Tochterstrangs.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Stabilisierung offener DNA durch SSB allein.",
+          "text": "Einzelstrangproteine binden an freiliegende Abschnitte der Elternstränge.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Vorübergehendes Schneiden und Wiederverknüpfen von DNA durch Topoisomerasen.",
+          "text": "Eine Topoisomerase trennt das Rückgrat vorübergehend und schliesst es wieder.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie öffnet DNA, beseitigt aber die Torsion nicht allein. B: Primerbildung verändert die Topologie nicht entsprechend. C: Ligation ersetzt keine topoisomeraseabhängige Entspannung. D: SSB verhindern Wiederpaarung, beseitigen aber keine Torsion. E: Dies verändert die topologische Spannung. Quelle: Originalunterlagen, PDF-S. 11–14.",
+      "explanation": "Beim Öffnen einer fixierten Doppelhelix steigt die Torsionsspannung vor der Gabel. Während der kurzzeitigen Unterbrechung kann sich die DNA entspannen. Das Enzym stellt anschliessend die kovalente Verbindung wieder her.",
       "trap": "",
       "tags": [
         "J1",
@@ -347,58 +379,65 @@
       "concepts": [
         "Torsionsspannung"
       ],
-      "questionGoal": "Torsionsspannung",
+      "questionGoal": "Die Entlastung einer räumlich fixierten Doppelhelix erklären",
       "structuredExplanation": {
-        "coreIdea": "Torsionsspannung",
-        "correctReasoning": "Dies verändert die topologische Spannung.",
+        "coreIdea": "Beim Öffnen einer fixierten Doppelhelix steigt die Torsionsspannung vor der Gabel.",
+        "correctReasoning": "Während der kurzzeitigen Unterbrechung kann sich die DNA entspannen. Das Enzym stellt anschliessend die kovalente Verbindung wieder her.",
         "wrongAnswerExplanations": {
-          "A": "Sie öffnet DNA, beseitigt aber die Torsion nicht allein.",
-          "B": "Primerbildung verändert die Topologie nicht entsprechend.",
-          "C": "Ligation ersetzt keine topoisomeraseabhängige Entspannung.",
-          "D": "SSB verhindern Wiederpaarung, beseitigen aber keine Torsion."
-        }
+          "A": "Weitere Helixöffnung erhöht die Verdrillung im noch geschlossenen Abschnitt, sofern kein Spannungsausgleich erfolgt.",
+          "B": "Das Anlegen von Primern ändert die Verknüpfung der beiden Elternstränge vor der Gabel nicht.",
+          "C": "Eine geschlossene Naht im Tochterstrang baut die Torsion der elterlichen Doppelhelix vor der Gabel nicht ab.",
+          "D": "Sie halten freie Matrizen zugänglich. Die zusätzliche Verdrillung sitzt weiter vorn im Doppelstrang."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q06",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
-        "lo2"
+        "lo2",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Warum entsteht der Folgestrang stückweise?",
+      "stem": "Die Abbildung zeigt zwei Elternstränge. Auf welcher Matrize entstehen Okazaki-Fragmente und in welche Richtung wächst jedes einzelne Fragment im gezeichneten Abschnitt?",
       "options": [
         {
-          "text": "DNA-Polarität und ausschliessliche 5′→3′-Synthese machen wiederholtes Starten erforderlich.",
+          "text": "Auf Y, nach links entgegen der Gabelbewegung.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Nur der Folgestrang benötigt einen Startprimer.",
+          "text": "Auf X, nach rechts in Richtung der Gabelbewegung.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Die Folgestrangsynthese verläuft grundsätzlich 3′→5′.",
+          "text": "Auf X, nach links entgegen der Gabelbewegung.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Die Helicase öffnet die Folgestrangmatrize nur nach jedem Ligationsschritt.",
+          "text": "Auf Y, nach rechts in Richtung der Gabelbewegung.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ligase zerlegt einen zunächst durchgehenden Folgestrang.",
+          "text": "Auf beiden Matrizen, jeweils zum offenen Gabelrand hin.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die Synthese verläuft dort entgegen der Gabelbewegung. B: Auch der Leitstrang benötigt initial einen Primer. C: Auch sie synthetisiert 5′→3′. D: Die Diskontinuität folgt aus den Synthesepolaritäten. E: Ligase verbindet statt zerschneidet Fragmente. Quelle: Originalunterlagen, PDF-S. 15–17.",
+      "explanation": "Die Polymerase liest ihre Matrize von 3′ nach 5′. Ein neuer Strang wächst von 5′ nach 3′. Auf Y liegt das 3′-Ende rechts. Die Polymerase liest Y nach links und verlängert das neue Stück von der Gabel weg. Mit jedem neu freigelegten Abschnitt wird ein weiterer Start nötig.",
       "trap": "",
       "tags": [
         "J1",
@@ -408,22 +447,38 @@
         "Okazaki-Fragmente"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
         "Okazaki-Fragmente"
       ],
-      "questionGoal": "Okazaki-Fragmente",
+      "questionGoal": "Aus der Polarität der Matrizen auf Ort und Richtung der diskontinuierlichen Synthese schliessen",
       "structuredExplanation": {
-        "coreIdea": "Okazaki-Fragmente",
-        "correctReasoning": "Die Synthese verläuft dort entgegen der Gabelbewegung.",
+        "coreIdea": "Die Polymerase liest ihre Matrize von 3′ nach 5′. Ein neuer Strang wächst von 5′ nach 3′.",
+        "correctReasoning": "Auf Y liegt das 3′-Ende rechts. Die Polymerase liest Y nach links und verlängert das neue Stück von der Gabel weg. Mit jedem neu freigelegten Abschnitt wird ein weiterer Start nötig.",
         "wrongAnswerExplanations": {
-          "B": "Auch der Leitstrang benötigt initial einen Primer.",
-          "C": "Auch sie synthetisiert 5′→3′.",
-          "D": "Die Diskontinuität folgt aus den Synthesepolaritäten.",
-          "E": "Ligase verbindet statt zerschneidet Fragmente."
+          "B": "Auf X kann die Polymerase der Gabel kontinuierlich folgen. Das ist die Leitstrangsynthese.",
+          "C": "Nach links würde die Polymerase X von 5′ nach 3′ ablesen. Die Leserichtung wäre vertauscht.",
+          "D": "Eine Bewegung nach rechts entspräche auf Y der 5′→3′-Richtung der Matrize. Das freie 3′-Ende des Tochterfragments wächst nach links.",
+          "E": "Die antiparallele Orientierung der Matrizen erlaubt nur einer Polymerase die kontinuierliche Synthese zur Gabel hin."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "Cooper · The Cell · DNA Replication",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9940/"
+          }
+        ]
+      },
+      "images": [
+        {
+          "src": "data:image/png;base64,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LKOk+MlVP+n3qptGDQznKDgAAIDuhQDdOcK9fW+MHaE/o1ul1by68Y9/rPo5p7zMcIFKo1kZd2T+5x/sz8rQPxPo6vbExKlWFhadNAUAAABcCdRAdw65TPbw+MnH805vTD4hkUgaNZov9u743+F9Ed6+3g5OtarGpIIzZyorDNe72Ni+NnchfeUAAAC6HQJ0p3G3s//4ulse//XHdYnHhbMlznUq1cHszIuv9HV0envhDXMjozvviwMAAOAKoYSjM/k4On13693vLryhv5tHixfYKZW3DR+96eGnSM8AAADdlFTfDgKdq1GjPpiduScjLbOkuLqxwVKu8HZ0HOTrPzE41NPegdUGAADovgjQAAAAgAiUcAAAAAAiEKABAAAAEQjQAAAAgAgEaAAAAEAEAjQAAAAgAgEaAAAAEIEADQAAAIhAgAYAAABEIEADAAAAIhCgAQAAABEI0AAAAIAIBGgAAABABAI0AAAAIAIBGgAAABCBAA0AAACIQIAGAAAARCBAAwAAACIQoAEAAAARCNAAAACACARoAAAAQAQCNAAAACACARoAAAAQgQANAAAAiECABgAAAEQgQAMAAAAiEKABAAAAEQjQAAAAgAgEaAAAAEAEAjQAAAAgAgEaAAAAEIEADQAAAIhAgAYAAABEIEADAAAAIhCgAQAAABEI0AAAAIAIBGgAAABABAI0AAAAIAIBGgAAABCBAA0AAACIQIAGAAAARCBAAwAAACIQoAEAAAARCNAAAACACARoAAAAQAQCNAAAACACARoAAAAQgQANAAAAiECABgAAAEQgQAMAAAAiEKABAAAAEQjQAAAAgAgEaAAAAEAEAjQAAAAgAgEaAAAAEIEADQAAAIhAgAYAAABEIEADAAAAIhCgAQAAABEI0AAAAIAIBGgAAABABAI0AAAAIAIBGgAAABCBAA0AAACIQIAGAAAACNAAAACAabADDQAAAIhAgAYAAAAk7ff/ZXNyMCOZKe4AAAAASUVORK5CYII=",
+          "alt": "Die Gabel bewegt sich nach rechts. Die obere Matrize X verläuft von links nach rechts von 3′ nach 5′, die untere Matrize Y von 5′ nach 3′. Rechts sind beide Matrizen noch gepaart."
         }
-      }
+      ]
     },
     {
       "id": "j1_s1_b4_kvb18_q07",
@@ -436,35 +491,35 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Eine Polymerase entfernt direkt nach dem Einbau ein falsch gepaartes endständiges Nucleotid. Welche Aktivität ist gemeint?",
+      "stem": "Unmittelbar nach einem Fehleinbau stockt die DNA-Synthese. Dasselbe Polymeraseenzym entfernt das zuletzt eingebaute Nukleotid und setzt dann die Synthese fort. Welche Aktivität ermöglicht die Entfernung?",
       "options": [
         {
-          "text": "Helicaseaktivität.",
+          "text": "Eine Endonuklease schneidet beidseits der Fehlpaarung.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "RNA-abhängige DNA-Synthese.",
+          "text": "Eine 5′→3′-Exonuklease verkürzt den neuen Strang.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "DNA-Ligaseaktivität.",
+          "text": "Eine Glykosylase entfernt die falsch gepaarte Base.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "5′→3′-Polymeraseaktivität.",
+          "text": "Die 5′→3′-Polymeraseaktivität verlängert die Kette.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "3′→5′-Exonucleaseaktivität.",
+          "text": "Eine 3′→5′-Exonuklease verkürzt den neuen Strang.",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Sie trennt die beiden Matrizenstränge. B: Diese bezeichnet reverse Transkription. C: Sie schliesst Unterbrechungen im Rückgrat. D: Sie fügt Nucleotide hinzu. E: Sie korrigiert rückwärts am wachsenden Ende. Quelle: Originalunterlagen, PDF-S. 18.",
+      "explanation": "Das zuletzt eingebaute Nukleotid liegt am wachsenden 3′-Ende. Sie entfernt den Baustein entgegen der Syntheserichtung. Das nun wieder korrekt gepaarte 3′-OH erlaubt die Fortsetzung der Synthese.",
       "trap": "",
       "tags": [
         "J1",
@@ -479,58 +534,68 @@
       "concepts": [
         "Proofreading"
       ],
-      "questionGoal": "Proofreading",
+      "questionGoal": "Die Richtung der Korrektur am frisch verlängerten Kettenende herleiten",
       "structuredExplanation": {
-        "coreIdea": "Proofreading",
-        "correctReasoning": "Sie korrigiert rückwärts am wachsenden Ende.",
+        "coreIdea": "Das zuletzt eingebaute Nukleotid liegt am wachsenden 3′-Ende.",
+        "correctReasoning": "Sie entfernt den Baustein entgegen der Syntheserichtung. Das nun wieder korrekt gepaarte 3′-OH erlaubt die Fortsetzung der Synthese.",
         "wrongAnswerExplanations": {
-          "A": "Sie trennt die beiden Matrizenstränge.",
-          "B": "Diese bezeichnet reverse Transkription.",
-          "C": "Sie schliesst Unterbrechungen im Rückgrat.",
-          "D": "Sie fügt Nucleotide hinzu."
-        }
+          "A": "Ein beidseitiger Schnitt würde einen längeren Abschnitt freisetzen. Der Fehler liegt hier schon am freien Ende.",
+          "B": "Sie würde vom gegenüberliegenden Ende aus abbauen. Das zuletzt eingefügte Nukleotid sitzt am 3′-Ende.",
+          "C": "Damit bliebe zunächst ein basenloser Zucker zurück. Beim Korrekturlesen wird das ganze endständige Nukleotid entfernt.",
+          "D": "Die Syntheseaktivität fügt Bausteine an und übernimmt erst nach der Entfernung wieder."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q08",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 2,
+      "difficultyLevel": "easy",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
         "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Nach Entfernung eines bakteriellen RNA-Primers ist die Lücke mit DNA gefüllt, aber eine Unterbrechung im Rückgrat bleibt. Was fehlt?",
+      "stem": "Nach dem Ersatz eines RNA-Primers liegen aufeinanderfolgende DNA-Stücke lückenlos an der Matrize. Zwischen einem 3′-OH und dem direkt benachbarten 5′-Phosphat fehlt noch eine kovalente Bindung. Welches Enzym schliesst sie?",
       "options": [
         {
-          "text": "Einzelstrangbindendes Protein.",
+          "text": "RNase H",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Telomerase.",
+          "text": "DNA-Polymerase I",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Primase.",
+          "text": "Primase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Helicase.",
+          "text": "Topoisomerase I",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "DNA-Ligase.",
+          "text": "DNA-Ligase",
           "correct": true,
           "id": "E"
         }
       ],
-      "explanation": "A: Eine Bindung allein bildet keine Phosphodiesterbindung. B: Es handelt sich nicht um ein Chromosomenende. C: Ein neuer RNA-Primer würde die Unterbrechung nicht versiegeln. D: Sie öffnet DNA statt sie zu verschliessen. E: Sie verknüpft benachbarte 3′-OH- und 5′-Phosphatenden. Quelle: Originalunterlagen, PDF-S. 19–20.",
+      "explanation": "Bei der Reifung eines Okazaki-Fragments sind das Auffüllen einer Lücke und das Versiegeln des Rückgrats zwei verschiedene Schritte. Die Ligase bildet die fehlende Phosphodiesterbindung zwischen den benachbarten Enden. Sie braucht dafür kein weiteres Nukleotid in die Kette einzubauen.",
       "trap": "",
       "tags": [
         "J1",
@@ -540,63 +605,74 @@
         "Fragmentreifung"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Fragmentreifung"
       ],
-      "questionGoal": "Fragmentreifung",
+      "questionGoal": "Eine fehlende Bindung von einer Lücke mit fehlenden Nukleotiden unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Fragmentreifung",
-        "correctReasoning": "Sie verknüpft benachbarte 3′-OH- und 5′-Phosphatenden.",
+        "coreIdea": "Bei der Reifung eines Okazaki-Fragments sind das Auffüllen einer Lücke und das Versiegeln des Rückgrats zwei verschiedene Schritte.",
+        "correctReasoning": "Die Ligase bildet die fehlende Phosphodiesterbindung zwischen den benachbarten Enden. Sie braucht dafür kein weiteres Nukleotid in die Kette einzubauen.",
         "wrongAnswerExplanations": {
-          "A": "Eine Bindung allein bildet keine Phosphodiesterbindung.",
-          "B": "Es handelt sich nicht um ein Chromosomenende.",
-          "C": "Ein neuer RNA-Primer würde die Unterbrechung nicht versiegeln.",
-          "D": "Sie öffnet DNA statt sie zu verschliessen."
-        }
+          "A": "Sie baut RNA in RNA-DNA-Hybriden ab. An der beschriebenen Stelle liegt bereits DNA vor.",
+          "B": "Für den Einbau eines weiteren Nukleotids fehlt hier eine freie Matrizenposition. Die Basenfolge ist schon komplett.",
+          "C": "Die Primase liefert einen Startabschnitt aus RNA. Dieser wurde bereits ersetzt.",
+          "D": "Sie schliesst den von ihr selbst erzeugten vorübergehenden Schnitt zur Entspannung der DNA."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "Cooper · The Cell · DNA Replication",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9940/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q09",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
-        "lo5"
+        "lo5",
+        "lo3"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Warum kann die Entfernung des äussersten Folgestrangprimers bei linearer DNA zu einer Verkürzung führen?",
+      "stem": "Zwei RNA-Primer werden von einem neu gebildeten Folgestrang entfernt. Die innere Lücke kann die DNA-Polymerase schliessen, die Lücke am äussersten 5′-Ende dieses Strangs dagegen nicht. Worin liegt der Unterschied?",
       "options": [
         {
-          "text": "Das terminale DNA-Stück enthält keine Matrizeninformation.",
+          "text": "Am Chromosomenende fehlt die Sequenzinformation auf dem Elternstrang.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Die Primase kann grundsätzlich nur am Leitstrang wirken.",
+          "text": "An der inneren Lücke kann die Polymerase mit dem 5′-Phosphat beginnen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Für das Auffüllen fehlt vor dieser Lücke ein verlängerbares 3′-OH-Ende.",
+          "text": "Am äusseren Rand fehlt ein vorgelagertes 3′-OH des Tochterstrangs.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Ligase kann die fehlenden Nucleotide selbst synthetisieren.",
+          "text": "Nur am äusseren Rand liegt die Matrize einzelsträngig vor.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Die Polymerase verlängert jeden frei liegenden 5′-Phosphatrest.",
+          "text": "An der inneren Lücke kann die Ligase die fehlenden Bausteine einsetzen.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Das Problem ist der fehlende Startpunkt. B: Sie erzeugt gerade viele Folgestrangprimer. C: Eine DNA-Polymerase kann dort nicht neu beginnen. D: Sie verknüpft vorhandene Enden. E: Sie benötigt ein geeignetes 3′-OH-Ende. Quelle: Originalunterlagen, PDF-S. 21–23.",
+      "explanation": "Bei der DNA-Synthese müssen eine Matrize und ein verlängerbares Gegenstück räumlich zusammenpassen. An einer inneren Lücke liefert das benachbarte DNA-Stück den Startpunkt. Jenseits des letzten Primers gibt es kein solches Stück.",
       "trap": "",
       "tags": [
         "J1",
@@ -611,16 +687,26 @@
       "concepts": [
         "Endreplikation"
       ],
-      "questionGoal": "Endreplikation",
+      "questionGoal": "Das Auffüllen einer inneren Lücke mit der Situation am äussersten 5′-Ende vergleichen",
       "structuredExplanation": {
-        "coreIdea": "Endreplikation",
-        "correctReasoning": "Eine DNA-Polymerase kann dort nicht neu beginnen.",
+        "coreIdea": "Bei der DNA-Synthese müssen eine Matrize und ein verlängerbares Gegenstück räumlich zusammenpassen.",
+        "correctReasoning": "An einer inneren Lücke liefert das benachbarte DNA-Stück den Startpunkt. Jenseits des letzten Primers gibt es kein solches Stück.",
         "wrongAnswerExplanations": {
-          "A": "Das Problem ist der fehlende Startpunkt.",
-          "B": "Sie erzeugt gerade viele Folgestrangprimer.",
-          "D": "Sie verknüpft vorhandene Enden.",
-          "E": "Sie benötigt ein geeignetes 3′-OH-Ende."
-        }
+          "A": "Der Elternstrang überragt gerade den verkürzten Tochterstrang. Die zu kopierende Information ist vorhanden.",
+          "B": "Auch im Inneren setzt die Polymerase an einem 3′-OH an. Das 5′-Phosphat wird erst bei der Ligation benötigt.",
+          "D": "Auch über einer inneren Lücke ist die Matrize einzelsträngig. Das ist die Voraussetzung dafür, dass sie abgelesen werden kann.",
+          "E": "Eine Ligase kann eine Naht verschliessen. Fehlende Nukleotide ergänzt die Polymerase."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Initiation und Abschluss der DNA-Replikation",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26826/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -630,39 +716,40 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
-        "lo5"
+        "lo5",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Ein Enzym verlängert eine Telomersequenz mithilfe einer fest assoziierten RNA. Welche Einordnung passt?",
+      "stem": "Ein Chromosomenende trägt neu angefügte Desoxyribonukleotide. Deren Abfolge ist komplementär zu einem Teil der RNA, die fest zum verlängernden Enzymkomplex gehört. Welche Enzymklasse erklärt beide Befunde?",
       "options": [
         {
-          "text": "DNA-abhängige DNA-Polymerase.",
+          "text": "DNA-abhängige DNA-Polymerase",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "DNA-abhängige RNA-Polymerase.",
+          "text": "DNA-abhängige RNA-Polymerase",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "RNA-abhängige RNA-Polymerase.",
+          "text": "RNA-abhängige RNA-Polymerase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "RNA-abhängige DNA-Polymerase.",
+          "text": "RNA-abhängige DNA-Polymerase",
           "correct": true,
           "id": "D"
         },
         {
-          "text": "Matrizenunabhängige Poly-A-Polymerase.",
+          "text": "Matrizenunabhängige DNA-Polymerase",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Die beschriebene Matrize ist RNA. B: Das Produkt ist DNA, nicht RNA. C: Das Produkt ist kein RNA-Strang. D: Die RNA dient als interne Matrize der Telomerase. E: Sie verlängert RNA und nutzt keine solche Matrize. Quelle: Originalunterlagen, PDF-S. 23.",
+      "explanation": "Bei einer Polymerase bezeichnet die Abhängigkeit die Vorlage, die zweite Angabe das entstehende Produkt. Die Telomerase liest ihre eigene RNA ab und verlängert das 3′-Ende der chromosomalen DNA. Sie ist damit eine reverse Transkriptase.",
       "trap": "",
       "tags": [
         "J1",
@@ -672,63 +759,69 @@
         "Telomerase"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
         "Telomerase"
       ],
-      "questionGoal": "Telomerase",
+      "questionGoal": "Aus der verwendeten Vorlage auf die Richtung des Informationsflusses schliessen",
       "structuredExplanation": {
-        "coreIdea": "Telomerase",
-        "correctReasoning": "Die RNA dient als interne Matrize der Telomerase.",
+        "coreIdea": "Bei einer Polymerase bezeichnet die Abhängigkeit die Vorlage, die zweite Angabe das entstehende Produkt.",
+        "correctReasoning": "Die Telomerase liest ihre eigene RNA ab und verlängert das 3′-Ende der chromosomalen DNA. Sie ist damit eine reverse Transkriptase.",
         "wrongAnswerExplanations": {
-          "A": "Die beschriebene Matrize ist RNA.",
-          "B": "Das Produkt ist DNA, nicht RNA.",
-          "C": "Das Produkt ist kein RNA-Strang.",
-          "E": "Sie verlängert RNA und nutzt keine solche Matrize."
-        }
+          "A": "Das Produkt wäre DNA, aber seine Sequenz würde direkt von einer DNA-Matrize vorgegeben.",
+          "B": "Diese Zuordnung vertauscht die Rollen. Hier bilden Desoxyribonukleotide das Produkt.",
+          "C": "Die RNA-Vorlage passt. Das Produkt müsste dann jedoch aus Ribonukleotiden bestehen.",
+          "E": "Eine solche Aktivität erklärt die gezielte Komplementarität zwischen RNA und neu gebildeter DNA nicht."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Initiation und Abschluss der DNA-Replikation",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26826/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q11",
       "type": "A",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Nach Cytosindesaminierung entsteht Uracil in DNA. Welcher Reparaturbeginn passt zur Basenexzisionsreparatur?",
+      "stem": "Durch Desaminierung ist aus Cytosin in der DNA Uracil geworden. In einem frühen Reparaturzwischenprodukt fehlt die Base, das Zucker-Phosphat-Rückgrat ist an dieser Stelle noch intakt. Was ist bereits geschehen?",
       "options": [
         {
-          "text": "Eine Nuclease entfernt zuerst einen längeren DNA-Abschnitt beidseits der Läsion.",
+          "text": "Eine AP-Endonuklease hat die Verbindung zum nächsten Zucker gespalten.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine Mismatch-Reparatur identifiziert zuerst den neu synthetisierten Strang.",
+          "text": "Die Fehlpaarungsreparatur hat den fehlerhaften Strangabschnitt entfernt.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine DNA-Glycosylase entfernt die betroffene Base.",
+          "text": "Eine DNA-Glykosylase hat die Bindung zwischen Uracil und Desoxyribose gelöst.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Polymerase entfernt nur ein terminales Fehlpaar durch Proofreading.",
+          "text": "Die Polymerase hat das letzte Nukleotid durch Korrekturlesen entfernt.",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Ligase verschliesst die DNA ohne vorherige Basenentfernung.",
+          "text": "Die Nukleotidexzision hat die DNA beidseits des Uracils geschnitten.",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: Dies entspricht eher der NER. B: BER beginnt mit der erkannten beschädigten Base. C: Danach werden Zuckerrest und Rückgrat repariert. D: Die Läsion muss nicht am wachsenden Ende liegen. E: Damit bliebe das Uracil erhalten. Quelle: Originalunterlagen, PDF-S. 24,26–27.",
+      "explanation": "Die Basenexzisionsreparatur kann die beschädigte Base vom Zucker lösen, bevor das Rückgrat geöffnet wird. Die Spaltung der N-glykosidischen Bindung hinterlässt einen basenlosen Zucker im Strang. Diese AP-Stelle wird erst anschliessend weiterverarbeitet.",
       "trap": "",
       "tags": [
         "J1",
@@ -738,21 +831,27 @@
         "Basenexzision"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
         "Basenexzision"
       ],
-      "questionGoal": "Basenexzision",
+      "questionGoal": "Aus einer basenlosen Zwischenstufe den vorangegangenen Reparaturschritt ableiten",
       "structuredExplanation": {
-        "coreIdea": "Basenexzision",
-        "correctReasoning": "Danach werden Zuckerrest und Rückgrat repariert.",
+        "coreIdea": "Die Basenexzisionsreparatur kann die beschädigte Base vom Zucker lösen, bevor das Rückgrat geöffnet wird.",
+        "correctReasoning": "Die Spaltung der N-glykosidischen Bindung hinterlässt einen basenlosen Zucker im Strang. Diese AP-Stelle wird erst anschliessend weiterverarbeitet.",
         "wrongAnswerExplanations": {
-          "A": "Dies entspricht eher der NER.",
-          "B": "BER beginnt mit der erkannten beschädigten Base.",
-          "D": "Die Läsion muss nicht am wachsenden Ende liegen.",
-          "E": "Damit bliebe das Uracil erhalten."
-        }
+          "A": "Dieser Schnitt würde das Rückgrat bereits unterbrechen. Die AP-Stelle liegt hier noch vor diesem Schritt vor.",
+          "B": "Nach Entfernung eines ganzen Abschnitts würden auch die zugehörigen Zucker-Phosphat-Reste fehlen.",
+          "D": "Das Korrekturlesen verkürzt ein Kettenende um ein ganzes Nukleotid. Es hinterlässt keinen inneren basenlosen Zucker.",
+          "E": "Zwei Schnitte wären mit der beobachteten Kontinuität des Rückgrats unvereinbar."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          }
+        ]
       }
     },
     {
@@ -766,66 +865,72 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "UV-Licht hat eine sperrige Läsion mit Helixverformung erzeugt. Welche Reparaturstrategie passt am besten?",
+      "stem": "In der Kern-DNA einer menschlichen Hautzelle sind nach UV-Exposition zwei benachbarte Pyrimidine kovalent verknüpft. Die Helix ist fern von beiden Strangenden verformt. Welcher Vorgang beseitigt die Läsion typischerweise?",
       "options": [
         {
-          "text": "Ein DNA-Abschnitt um die Läsion wird ausgeschnitten und neu synthetisiert.",
+          "text": "Ausschneiden des DNA-Stücks um die Läsion und Auffüllen der Lücke",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Ausschliesslich Entfernung eines terminal falsch eingebauten Nucleotids.",
+          "text": "Rückwärtsabbau vom wachsenden 3′-Ende durch die replizierende Polymerase",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Primär Spaltung der N-glycosidischen Bindung einer einzelnen Uracilbase.",
+          "text": "Herauslösen einer einzelnen Base durch eine Uracil-DNA-Glykosylase",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Ausschliesslich Ligation des unverändert beschädigten Strangs.",
+          "text": "Wiederverknüpfen der betroffenen Nachbarn durch eine DNA-Ligase",
           "correct": false,
           "id": "D"
         },
         {
-          "text": "Nur Vermehrung der beschädigten Sequenz durch Replikation.",
+          "text": "Austausch des gegenüberliegenden Strangabschnitts nach einer Fehlpaarung",
           "correct": false,
           "id": "E"
         }
       ],
-      "explanation": "A: NER bearbeitet strukturverzerrende Schäden. B: Proofreading erfasst diese interne sperrige Läsion nicht. C: Dies beschreibt typische BER, nicht die sperrige Läsion. D: Der Schaden bliebe bestehen. E: Das ist keine Schadensentfernung. Quelle: Originalunterlagen, PDF-S. 24,28.",
+      "explanation": "Die Nukleotidexzisionsreparatur entfernt einen kurzen Strangabschnitt, der die sperrige Läsion enthält. Beide verknüpften Basen werden im selben Abschnitt entfernt. Der unversehrte Gegenstrang gibt die Sequenz beim Auffüllen vor.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Nucleotidexzision"
+        "Nukleotidexzision"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Nucleotidexzision"
+        "Nukleotidexzision"
       ],
-      "questionGoal": "Nucleotidexzision",
+      "questionGoal": "Die Reparatur einer sperrigen inneren UV-Läsion von der Einzelbasenreparatur abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Nucleotidexzision",
-        "correctReasoning": "NER bearbeitet strukturverzerrende Schäden.",
+        "coreIdea": "Die Nukleotidexzisionsreparatur entfernt einen kurzen Strangabschnitt, der die sperrige Läsion enthält.",
+        "correctReasoning": "Beide verknüpften Basen werden im selben Abschnitt entfernt. Der unversehrte Gegenstrang gibt die Sequenz beim Auffüllen vor.",
         "wrongAnswerExplanations": {
-          "B": "Proofreading erfasst diese interne sperrige Läsion nicht.",
-          "C": "Dies beschreibt typische BER, nicht die sperrige Läsion.",
-          "D": "Der Schaden bliebe bestehen.",
-          "E": "Das ist keine Schadensentfernung."
-        }
+          "B": "Proofreading erfasst einen Fehleinbau am aktuellen Kettenende. Das Dimer liegt im Inneren des Strangs.",
+          "C": "Dieses Enzym erkennt Uracil in DNA. Die kovalente Verbindung benachbarter Pyrimidine erfordert einen anderen Reparaturweg.",
+          "D": "Die Läsion ist eine zusätzliche Bindung zwischen Basen. Das Versiegeln des Rückgrats lässt diese Verbindung bestehen.",
+          "E": "Damit ginge die intakte Vorlage verloren, während das Dimer im geschädigten Strang erhalten bliebe."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q13",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo1",
       "learningObjectiveIds": [
         "lo1",
@@ -833,176 +938,203 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "DNA wird semikonservativ an verschiedenen Ursprüngen repliziert. Welche Aussagen zu Polarität und Startvoraussetzungen sind richtig?",
+      "stem": "Eine Replikationsblase in einem menschlichen Kernchromosom wächst in beide Richtungen. Die obere Elternmatrize verläuft von links nach rechts von 3′ nach 5′. Beurteile die folgenden Aussagen.",
       "options": [
         {
-          "text": "Jedes eukaryotische Chromosom besitzt regulär nur einen einzigen Replikationsursprung.",
+          "text": "Die beiden Gabeln der Blase gehen auf zwei getrennte Replikationsursprünge zurück.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Replikative DNA-Polymerasen beginnen ohne Primer de novo.",
+          "text": "Mit der Öffnung am Ursprung erhält die DNA-Polymerase ein gepaartes 3′-OH am neuen Strang.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Das zentrale Dogma verbietet jede RNA→DNA-Übertragung.",
+          "text": "Bei der Verlängerung eines Telomers dient die chromosomale DNA als Vorlage für die RNA der Telomerase.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Neu synthetisierte DNA verläuft antiparallel zur Matrize.",
+          "text": "An der rechten Gabel entsteht auf der oberen Matrize der Leitstrang.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Eukaryotische Chromosomen nutzen viele Origins. B: Ein vorhandenes 3′-OH ist erforderlich. C: Reverse Transkription ist möglich. D: Dies folgt aus komplementärer Basenpaarung und Polarität. Quelle: Originalunterlagen, PDF-S. 3,6–9.",
+      "explanation": "Die beiden Gabeln laufen auseinander. Die chemische Syntheserichtung bleibt an beiden gleich. Auf der oberen Matrize kann die Polymerase nur nach rechts lesen. Daher wird dort an der rechten Gabel der Leitstrang gebildet. An einem einzelnen bidirektionalen Ursprung entstehen zwei Gabeln. Ein Chromosom kann mehrere solcher Ursprünge enthalten. Die Öffnung trennt die Elternstränge. Ein neuer Strang mit verlängerbarem Ende muss erst angelegt werden. Die RNA ist Teil der Telomerase und gibt die Reihenfolge der angefügten DNA-Bausteine vor. Die Information fliesst hier von RNA zu DNA. Die Polymerase liest die Matrize in Richtung der sich nach rechts öffnenden Gabel. Sie kann den neuen Strang daher kontinuierlich verlängern.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Informationsfluss und Polymerasen"
+        "Replikationsblase und Polarität"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Informationsfluss und Polymerasen"
+        "Replikationsblase und Polarität"
       ],
-      "questionGoal": "Informationsfluss und Polymerasen",
+      "questionGoal": "Die Richtung des Informationsflusses von der räumlichen Orientierung beider Gabeln unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Informationsfluss und Polymerasen",
-        "correctReasoning": "Dies folgt aus komplementärer Basenpaarung und Polarität.",
+        "coreIdea": "Die beiden Gabeln laufen auseinander. Die chemische Syntheserichtung bleibt an beiden gleich.",
+        "correctReasoning": "Auf der oberen Matrize kann die Polymerase nur nach rechts lesen. Daher wird dort an der rechten Gabel der Leitstrang gebildet.",
         "wrongAnswerExplanations": {
-          "A": "Eukaryotische Chromosomen nutzen viele Origins.",
-          "B": "Ein vorhandenes 3′-OH ist erforderlich.",
-          "C": "Reverse Transkription ist möglich.",
-          "D": "Dies folgt aus komplementärer Basenpaarung und Polarität."
-        }
+          "A": "An einem einzelnen bidirektionalen Ursprung entstehen zwei Gabeln. Ein Chromosom kann mehrere solcher Ursprünge enthalten.",
+          "B": "Die Öffnung trennt die Elternstränge. Ein neuer Strang mit verlängerbarem Ende muss erst angelegt werden.",
+          "C": "Die RNA ist Teil der Telomerase und gibt die Reihenfolge der angefügten DNA-Bausteine vor. Die Information fliesst hier von RNA zu DNA.",
+          "D": "Die Polymerase liest die Matrize in Richtung der sich nach rechts öffnenden Gabel. Sie kann den neuen Strang daher kontinuierlich verlängern."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Initiation und Abschluss der DNA-Replikation",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26826/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q14",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo2",
       "learningObjectiveIds": [
         "lo2"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "An einer Replikationsgabel arbeiten Polymerase, Gleitring und Primer zusammen. Welche Aussagen sind richtig?",
+      "stem": "Zwei Polymerasen bewegen sich mit derselben Replikationsgabel. Eine Matrize bildet dabei vorübergehend eine Schleife. Beurteile die Aussagen zur Arbeitsteilung.",
       "options": [
         {
-          "text": "Bakterielle DNA-Polymerase III ist eine wichtige replikative Polymerase.",
+          "text": "Im Modell von E. coli übernimmt DNA-Polymerase III die Hauptsynthese an beiden Strängen.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Okazaki-Fragmente sind Abschnitte des Leitstrangs vor Beginn der Replikation.",
+          "text": "Durch die Schleife kann derselbe Folgestrangprimer die Synthese bis zum Ende der Replikation tragen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Auch die eukaryotische Folgestrangsynthese beginnt wiederholt an Primern.",
+          "text": "Bei der menschlichen Kernreplikation verlängert Polymerase δ überwiegend wiederholt gestartete Stücke.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Gleitringstruktur erhöht die Prozessivität.",
+          "text": "Der Gleitring erhöht im Mittel die Zahl der Einbauschritte pro Polymerasebindung.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie verlängert neu gebildete DNA-Stränge. B: Sie entstehen bei diskontinuierlicher Folgestrangsynthese. C: Die 5′→3′-Polymerase benötigt vorhandene Startenden. D: Sie hält die Polymerase an der DNA. Quelle: Originalunterlagen, PDF-S. 6,16–17.",
+      "explanation": "Die räumliche Kopplung der Enzyme erlaubt gleichzeitige Synthese trotz antiparalleler Matrizen. Das Schleifenmodell bringt die Enzyme räumlich zusammen. Die wiederholten Starts am Folgestrang und die stabilisierende Funktion des Gleitrings bleiben erforderlich. Verschiedene aktive Einheiten der replizierenden Polymerase verlängern Leitstrang und Okazaki-Fragmente. Die Schleife verändert die räumliche Führung der Matrize. Für neu freigelegte Abschnitte muss die Synthese weiterhin neu starten. Polymerase δ ist im Standardmodell vor allem dem Folgestrang zugeordnet. Polymerase ε trägt den grössten Teil der Leitstrangsynthese. Der Ring hält das Enzym an der DNA. Die Zahl der angefügten Bausteine vor dem Ablösen beschreibt die Prozessivität.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Replikationsmaschine"
-      ],
-      "sourceReliability": "high",
-      "bloomLevel": "understanding",
-      "reviewStatus": "reviewed",
-      "concepts": [
-        "Replikationsmaschine"
-      ],
-      "questionGoal": "Replikationsmaschine",
-      "structuredExplanation": {
-        "coreIdea": "Replikationsmaschine",
-        "correctReasoning": "Sie verlängert neu gebildete DNA-Stränge. Die 5′→3′-Polymerase benötigt vorhandene Startenden. Sie hält die Polymerase an der DNA.",
-        "wrongAnswerExplanations": {
-          "A": "Sie verlängert neu gebildete DNA-Stränge.",
-          "B": "Sie entstehen bei diskontinuierlicher Folgestrangsynthese.",
-          "C": "Die 5′→3′-Polymerase benötigt vorhandene Startenden.",
-          "D": "Sie hält die Polymerase an der DNA."
-        }
-      }
-    },
-    {
-      "id": "j1_s1_b4_kvb18_q15",
-      "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo3",
-      "learningObjectiveIds": [
-        "lo3"
-      ],
-      "blockId": "block4",
-      "lectureId": "KVB18",
-      "stem": "Vor und an der Replikationsgabel müssen Verdrillung und Einzelstränge kontrolliert werden. Welche Aussagen zu den Komponenten sind richtig?",
-      "options": [
-        {
-          "text": "Einzelstrangbindungsproteine besitzen als Hauptfunktion die Ligation von Okazaki-Fragmenten.",
-          "correct": false,
-          "id": "A"
-        },
-        {
-          "text": "Jede Topoisomerase durchtrennt obligatorisch beide DNA-Stränge.",
-          "correct": false,
-          "id": "B"
-        },
-        {
-          "text": "Topoisomerasen erzeugen vorübergehende Strangunterbrechungen.",
-          "correct": true,
-          "id": "C"
-        },
-        {
-          "text": "Die Helicase trennt die beiden Stränge.",
-          "correct": true,
-          "id": "D"
-        }
-      ],
-      "explanation": "A: SSB stabilisieren offene DNA; Ligase verbindet Fragmente. B: Typ-I- und Typ-II-Enzyme unterscheiden sich darin. C: Anschliessende Wiederverknüpfung erhält das Rückgrat. D: Sie löst die Basenpaarung unter Energieverbrauch. Quelle: Originalunterlagen, PDF-S. 10–14.",
-      "trap": "",
-      "tags": [
-        "J1",
-        "Semester 1",
-        "Block 4",
-        "KVB18",
-        "Helicase und Topoisomerase"
+        "Arbeitsteilung an der Replikationsgabel"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Helicase und Topoisomerase"
+        "Arbeitsteilung an der Replikationsgabel"
       ],
-      "questionGoal": "Helicase und Topoisomerase",
+      "questionGoal": "Enzymzuordnung, Prozessivität und wiederholte Starts aus dem Gabelmodell ableiten",
       "structuredExplanation": {
-        "coreIdea": "Helicase und Topoisomerase",
-        "correctReasoning": "Anschliessende Wiederverknüpfung erhält das Rückgrat. Sie löst die Basenpaarung unter Energieverbrauch.",
+        "coreIdea": "Die räumliche Kopplung der Enzyme erlaubt gleichzeitige Synthese trotz antiparalleler Matrizen.",
+        "correctReasoning": "Das Schleifenmodell bringt die Enzyme räumlich zusammen. Die wiederholten Starts am Folgestrang und die stabilisierende Funktion des Gleitrings bleiben erforderlich.",
         "wrongAnswerExplanations": {
-          "A": "SSB stabilisieren offene DNA; Ligase verbindet Fragmente.",
-          "B": "Typ-I- und Typ-II-Enzyme unterscheiden sich darin.",
-          "C": "Anschliessende Wiederverknüpfung erhält das Rückgrat.",
-          "D": "Sie löst die Basenpaarung unter Energieverbrauch."
+          "A": "Verschiedene aktive Einheiten der replizierenden Polymerase verlängern Leitstrang und Okazaki-Fragmente.",
+          "B": "Die Schleife verändert die räumliche Führung der Matrize. Für neu freigelegte Abschnitte muss die Synthese weiterhin neu starten.",
+          "C": "Polymerase δ ist im Standardmodell vor allem dem Folgestrang zugeordnet. Polymerase ε trägt den grössten Teil der Leitstrangsynthese.",
+          "D": "Der Ring hält das Enzym an der DNA. Die Zahl der angefügten Bausteine vor dem Ablösen beschreibt die Prozessivität."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          },
+          {
+            "title": "PNAS · Arbeitsteilung der DNA-Polymerasen δ und ε",
+            "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7084062/"
+          }
+        ]
+      }
+    },
+    {
+      "id": "j1_s1_b4_kvb18_q15",
+      "type": "KPRIM",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
+      "learningObjectiveId": "lo3",
+      "learningObjectiveIds": [
+        "lo3",
+        "lo2"
+      ],
+      "blockId": "block4",
+      "lectureId": "KVB18",
+      "stem": "Bei der Replikation einer rotationsgehemmten DNA liegen ein geöffneter Bereich und eine überdrehte Doppelhelix nebeneinander vor. Beurteile die Aufgaben der beteiligten Proteine.",
+      "options": [
+        {
+          "text": "SSB entspannt den überdrehten Doppelstrang direkt durch Bindung an die freie Matrize.",
+          "correct": false,
+          "id": "A"
+        },
+        {
+          "text": "Die Topoisomerase I der menschlichen Kern-DNA führt einen DNA-Doppelstrang durch einen Doppelstrangbruch.",
+          "correct": false,
+          "id": "B"
+        },
+        {
+          "text": "Nach der Entspannung der DNA schliesst die Topoisomerase die zuvor getrennte Rückgratbindung wieder.",
+          "correct": true,
+          "id": "C"
+        },
+        {
+          "text": "Die Helikase trennt die beiden Elternstränge und lässt deren Zucker-Phosphat-Ketten intakt.",
+          "correct": true,
+          "id": "D"
         }
+      ],
+      "explanation": "Basenpaarung, kovalentes Rückgrat und räumliche Verdrillung betreffen verschiedene Eigenschaften der DNA. Die Helikase öffnet die Doppelhelix. Topoisomerasen erlauben eine Änderung der Verdrillung, während Einzelstrangproteine die getrennten Matrizen stabilisieren. SSB hält die freigelegten Bereiche einzelsträngig. Um die Torsion vor der Gabel zu lösen, muss sich die räumliche Verknüpfung ändern. Dieses Typ-I-Enzym öffnet einen Strang und erlaubt eine Drehbewegung. Die Passage eines Doppelstrangs durch einen Doppelstrangbruch kennzeichnet Typ II. Das Enzym hält die geschnittenen DNA-Enden während des Vorgangs gebunden und verknüpft sie wieder. Sie löst die Wechselwirkungen zwischen den komplementären Strängen unter Energieverbrauch. Die Ketten selbst bleiben intakt.",
+      "trap": "",
+      "tags": [
+        "J1",
+        "Semester 1",
+        "Block 4",
+        "KVB18",
+        "Helikase und Topoisomerasen"
+      ],
+      "sourceReliability": "high",
+      "bloomLevel": "mechanism",
+      "reviewStatus": "reviewed",
+      "concepts": [
+        "Helikase und Topoisomerasen"
+      ],
+      "questionGoal": "Einzelstrangschutz, Entwindung und vorübergehende Rückgratspaltung räumlich einordnen",
+      "structuredExplanation": {
+        "coreIdea": "Basenpaarung, kovalentes Rückgrat und räumliche Verdrillung betreffen verschiedene Eigenschaften der DNA.",
+        "correctReasoning": "Die Helikase öffnet die Doppelhelix. Topoisomerasen erlauben eine Änderung der Verdrillung, während Einzelstrangproteine die getrennten Matrizen stabilisieren.",
+        "wrongAnswerExplanations": {
+          "A": "SSB hält die freigelegten Bereiche einzelsträngig. Um die Torsion vor der Gabel zu lösen, muss sich die räumliche Verknüpfung ändern.",
+          "B": "Dieses Typ-I-Enzym öffnet einen Strang und erlaubt eine Drehbewegung. Die Passage eines Doppelstrangs durch einen Doppelstrangbruch kennzeichnet Typ II.",
+          "C": "Das Enzym hält die geschnittenen DNA-Enden während des Vorgangs gebunden und verknüpft sie wieder.",
+          "D": "Sie löst die Wechselwirkungen zwischen den komplementären Strängen unter Energieverbrauch. Die Ketten selbst bleiben intakt."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -1012,58 +1144,69 @@
       "difficultyLevel": "medium",
       "learningObjectiveId": "lo3",
       "learningObjectiveIds": [
-        "lo3"
+        "lo3",
+        "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Nach der Folgestrangsynthese werden Primer ersetzt und Fragmente verbunden. Welche Aussagen sind richtig?",
+      "stem": "Am Folgestrang von E. coli finden sich zunächst kurze RNA-Abschnitte und später Unterbrechungen zwischen zwei lückenlos aneinanderliegenden DNA-Stücken. Welche Aussagen erklären die Beobachtungen?",
       "options": [
         {
-          "text": "RNA-Primer müssen durch DNA ersetzt werden.",
+          "text": "RNase H spaltet RNA in einem RNA-DNA-Hybrid.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Proofreading und Primerentfernung sind identische Funktionen jeder Polymerase.",
+          "text": "Die 3′→5′-Korrekturaktivität entfernt den Primer am 5′-Ende des nächsten Fragments.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Eine Ligase bildet eine Phosphodiesterbindung.",
+          "text": "Die Ligase verknüpft ein freies 3′-OH mit einem benachbarten 5′-Phosphat.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Die Ligation ersetzt die gesamte vorangehende DNA-Synthese.",
+          "text": "Bei einer Lücke von zwei Nukleotiden stellt die Ligase auch die fehlende Basenfolge her.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Dauerhafte Primerreste gehören nicht zum regulären DNA-Endprodukt. B: Sie unterscheiden sich in Substrat und Richtung. C: Sie versiegelt benachbarte DNA-Enden. D: Sie verknüpft vorhandene Abschnitte. Quelle: Originalunterlagen, PDF-S. 18–20.",
+      "explanation": "Die RNA-Starter müssen entfernt, die fehlenden DNA-Bausteine ergänzt und die Nahtstellen geschlossen werden. Nach dem Primerersatz bleibt eine Bindung im Rückgrat herzustellen. Die Ligase kann diese Aufgabe übernehmen, sobald die beiden DNA-Enden direkt benachbart sind. Das Enzym greift den RNA-Anteil des Hybrids an. In E. coli trägt auch die DNA-Polymerase I zur Primerentfernung bei. Diese Aktivität greift am wachsenden 3′-Ende an. Die Entfernung eines vor der Polymerase liegenden Primers ist eine andere Funktion. Nach Aktivierung des Phosphats entsteht eine Phosphodiesterbindung zwischen den DNA-Stücken. Die Polymerase liest die freie Matrize und ergänzt die Bausteine. Erst dann kann die Ligase die verbleibende Naht schliessen.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Primer und Ligation"
+        "Primerersatz und Ligation"
       ],
       "sourceReliability": "high",
       "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Primer und Ligation"
+        "Primerersatz und Ligation"
       ],
-      "questionGoal": "Primer und Ligation",
+      "questionGoal": "Einen verbliebenen RNA-Abschnitt von einem Fehler bei der Ligation unterscheiden",
       "structuredExplanation": {
-        "coreIdea": "Primer und Ligation",
-        "correctReasoning": "Dauerhafte Primerreste gehören nicht zum regulären DNA-Endprodukt. Sie versiegelt benachbarte DNA-Enden.",
+        "coreIdea": "Die RNA-Starter müssen entfernt, die fehlenden DNA-Bausteine ergänzt und die Nahtstellen geschlossen werden.",
+        "correctReasoning": "Nach dem Primerersatz bleibt eine Bindung im Rückgrat herzustellen. Die Ligase kann diese Aufgabe übernehmen, sobald die beiden DNA-Enden direkt benachbart sind.",
         "wrongAnswerExplanations": {
-          "A": "Dauerhafte Primerreste gehören nicht zum regulären DNA-Endprodukt.",
-          "B": "Sie unterscheiden sich in Substrat und Richtung.",
-          "C": "Sie versiegelt benachbarte DNA-Enden.",
-          "D": "Sie verknüpft vorhandene Abschnitte."
-        }
+          "A": "Das Enzym greift den RNA-Anteil des Hybrids an. In E. coli trägt auch die DNA-Polymerase I zur Primerentfernung bei.",
+          "B": "Diese Aktivität greift am wachsenden 3′-Ende an. Die Entfernung eines vor der Polymerase liegenden Primers ist eine andere Funktion.",
+          "C": "Nach Aktivierung des Phosphats entsteht eine Phosphodiesterbindung zwischen den DNA-Stücken.",
+          "D": "Die Polymerase liest die freie Matrize und ergänzt die Bausteine. Erst dann kann die Ligase die verbleibende Naht schliessen."
+        },
+        "references": [
+          {
+            "title": "Cooper · The Cell · DNA Replication",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9940/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
@@ -1077,238 +1220,278 @@
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Basenschäden und verbliebene Replikationsfehler werden über verschiedene Wege korrigiert. Welche Zuordnungen sind richtig?",
+      "stem": "Ein UV-Schaden, ein desaminiertes Cytosin und ein verbliebener Einbaufehler betreffen unterschiedliche Stellen derselben DNA. Beurteile die Zuordnungen.",
       "options": [
         {
-          "text": "NER erkennt ausschliesslich falsche Basen am freien 3′-Ende.",
+          "text": "Für die Entfernung eines inneren UV-Dimers greift die Korrekturaktivität der Polymerase am frisch gebildeten 3′-Ende an.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Eine Basenglycosylase spaltet zunächst die Bindung zwischen Base und Zucker.",
+          "text": "Bei der Basenexzision trennt eine DNA-Glykosylase die geschädigte Base vom Zucker.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "BER entfernt grundsätzlich zuerst lange DNA-Oligonucleotide beidseits jeder Läsion.",
+          "text": "Ein längeres, beidseits der Läsion ausgeschnittenes Oligonukleotid ist das typische erste Produkt der Basenexzision.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Mismatch-Reparatur kann nach der Replikation verbliebene Fehlpaarungen korrigieren.",
+          "text": "Eine nach der Synthese verbliebene Fehlpaarung ist ein mögliches Substrat der Mismatch-Reparatur.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Sie erkennt unter anderem sperrige Helixverformungen. B: Dies leitet viele BER-Wege ein. C: Das beschreibt eher NER; BER startet mit Basenentfernung. D: Sie ergänzt die Genauigkeit der Polymerase. Quelle: Originalunterlagen, PDF-S. 24–28.",
+      "explanation": "Die Art des Schadens bestimmt, wie die Reparatur eingeleitet wird. Einzelne geschädigte Basen können gezielt entfernt werden. Bei einer verbliebenen Fehlpaarung muss zusätzlich der zu korrigierende Strang bestimmt werden. Das fehlerhafte Strangende ist das Substrat des Korrekturlesens. Ein inneres Dimer kann zusammen mit einem umgebenden DNA-Stück entfernt werden. Die N-glykosidische Bindung wird gelöst. Der Zucker verbleibt zunächst als Teil einer AP-Stelle im Rückgrat. Ein solches Fragment kennzeichnet die Nukleotidexzision. Bei der Basenexzision wird zuerst die einzelne Base freigesetzt. Dieser Weg kann Fehler erfassen, die der Kontrolle am wachsenden Ende entgangen sind.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Reparaturvergleich"
+        "Erkennung von DNA-Schäden"
       ],
       "sourceReliability": "high",
       "bloomLevel": "application",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Reparaturvergleich"
+        "Erkennung von DNA-Schäden"
       ],
-      "questionGoal": "Reparaturvergleich",
+      "questionGoal": "Die Reparaturentscheidung aus der Art des Schadens ableiten",
       "structuredExplanation": {
-        "coreIdea": "Reparaturvergleich",
-        "correctReasoning": "Dies leitet viele BER-Wege ein. Sie ergänzt die Genauigkeit der Polymerase.",
+        "coreIdea": "Die Art des Schadens bestimmt, wie die Reparatur eingeleitet wird.",
+        "correctReasoning": "Einzelne geschädigte Basen können gezielt entfernt werden. Bei einer verbliebenen Fehlpaarung muss zusätzlich der zu korrigierende Strang bestimmt werden.",
         "wrongAnswerExplanations": {
-          "A": "Sie erkennt unter anderem sperrige Helixverformungen.",
-          "B": "Dies leitet viele BER-Wege ein.",
-          "C": "Das beschreibt eher NER; BER startet mit Basenentfernung.",
-          "D": "Sie ergänzt die Genauigkeit der Polymerase."
-        }
+          "A": "Das fehlerhafte Strangende ist das Substrat des Korrekturlesens. Ein inneres Dimer kann zusammen mit einem umgebenden DNA-Stück entfernt werden.",
+          "B": "Die N-glykosidische Bindung wird gelöst. Der Zucker verbleibt zunächst als Teil einer AP-Stelle im Rückgrat.",
+          "C": "Ein solches Fragment kennzeichnet die Nukleotidexzision. Bei der Basenexzision wird zuerst die einzelne Base freigesetzt.",
+          "D": "Dieser Weg kann Fehler erfassen, die der Kontrolle am wachsenden Ende entgangen sind."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "Strand discrimination in DNA mismatch repair · Übersichtsarbeit",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34171627/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q18",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
       "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
         "lo4"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Mismatch-Reparatur soll den neu gebildeten Strang berichtigen. Welche Aussagen zur Strangunterscheidung sind richtig?",
+      "stem": "Im klassischen E.-coli-Modell trägt ein alter Strang an einer Stelle G, der neue dort irrtümlich T. Eine benachbarte GATC-Stelle ist erst auf dem alten Strang methyliert. Beurteile die möglichen Folgen.",
       "options": [
         {
-          "text": "Die Korrektur soll den neu synthetisierten Strang treffen.",
+          "text": "Würde das alte G mit dem neuen T als Vorlage ersetzt, entstünde ein reguläres, aber verändertes Basenpaar.",
           "correct": true,
           "id": "A"
         },
         {
-          "text": "Eine Fehlpaarung beweist, welche der beiden Basen ursprünglich korrekt war.",
+          "text": "Aus der chemischen Struktur des G–T-Paars allein lässt sich der neu gebildete Strang erkennen.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Im E.-coli-Modell kann verzögerte DNA-Methylierung zur Strangunterscheidung beitragen.",
+          "text": "Die nachlaufende Methylierung schafft ein begrenztes Zeitfenster für die Zuordnung des neuen Strangs.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Bei menschlichen Zellen wird derselbe GATC-Methylierungsmechanismus obligatorisch verwendet.",
+          "text": "In menschlichen Zellen übernimmt die verzögerte Adeninmethylierung an GATC dieselbe Leitfunktion.",
           "correct": false,
           "id": "D"
         }
       ],
-      "explanation": "A: Sonst könnte die ursprüngliche Information verändert werden. B: Zusätzliche Stranginformation ist erforderlich. C: Dies ist ein artspezifischer Mechanismus. D: Eukaryotische Strangsignale unterscheiden sich davon. Quelle: Originalunterlagen, PDF-S. 25.",
+      "explanation": "Die Fehlpaarung zeigt den Konflikt an. Ein zusätzliches Signal weist dem Reparatursystem den zu ersetzenden Strang zu. Wählt das System den neuen Strang, dient G als Vorlage für C. Bei vertauschter Strangwahl würde T die Ergänzung durch A vorgeben. Die Ergänzung von T durch A erzeugt A–T. Die Fehlpaarung wäre beseitigt, die ursprüngliche G–C-Information jedoch verloren. G und T können jeweils die ursprünglich vorhandene Base gewesen sein. Das Alter der Stränge lässt sich aus dem Paar allein nicht bestimmen. Solange nur der Elternstrang markiert ist, weist die fehlende Methylierung im E.-coli-Modell auf den neuen Strang hin. Bei der menschlichen Mismatch-Reparatur tragen unter anderem Strangunterbrechungen und die Orientierung der Replikationsklammer zur Strangwahl bei.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Strangwahl bei MMR"
+        "Strangwahl bei der Mismatch-Reparatur"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "mechanism",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Strangwahl bei MMR"
+        "Strangwahl bei der Mismatch-Reparatur"
       ],
-      "questionGoal": "Strangwahl bei MMR",
+      "questionGoal": "Aus einer Fehlpaarung und einer zeitlich begrenzten Strangmarkierung den möglichen Reparaturausgang herleiten",
       "structuredExplanation": {
-        "coreIdea": "Strangwahl bei MMR",
-        "correctReasoning": "Sonst könnte die ursprüngliche Information verändert werden. Dies ist ein artspezifischer Mechanismus.",
+        "coreIdea": "Die Fehlpaarung zeigt den Konflikt an. Ein zusätzliches Signal weist dem Reparatursystem den zu ersetzenden Strang zu.",
+        "correctReasoning": "Wählt das System den neuen Strang, dient G als Vorlage für C. Bei vertauschter Strangwahl würde T die Ergänzung durch A vorgeben.",
         "wrongAnswerExplanations": {
-          "A": "Sonst könnte die ursprüngliche Information verändert werden.",
-          "B": "Zusätzliche Stranginformation ist erforderlich.",
-          "C": "Dies ist ein artspezifischer Mechanismus.",
-          "D": "Eukaryotische Strangsignale unterscheiden sich davon."
-        }
+          "A": "Die Ergänzung von T durch A erzeugt A–T. Die Fehlpaarung wäre beseitigt, die ursprüngliche G–C-Information jedoch verloren.",
+          "B": "G und T können jeweils die ursprünglich vorhandene Base gewesen sein. Das Alter der Stränge lässt sich aus dem Paar allein nicht bestimmen.",
+          "C": "Solange nur der Elternstrang markiert ist, weist die fehlende Methylierung im E.-coli-Modell auf den neuen Strang hin.",
+          "D": "Bei der menschlichen Mismatch-Reparatur tragen unter anderem Strangunterbrechungen und die Orientierung der Replikationsklammer zur Strangwahl bei."
+        },
+        "references": [
+          {
+            "title": "Strand discrimination in DNA mismatch repair · Übersichtsarbeit",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/34171627/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q19",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
+      "difficulty": 4,
+      "difficultyLevel": "hard",
       "learningObjectiveId": "lo5",
       "learningObjectiveIds": [
         "lo5"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Lineare Chromosomen besitzen repetitive Enden und einen besonderen Verlängerungsmechanismus. Welche Aussagen sind richtig?",
+      "stem": "An einem linearen Chromosom ist der neu gebildete Folgestrang nach Entfernung des letzten Primers kürzer als seine Vorlage. Welche Aussagen zur Funktion der Telomere treffen zu?",
       "options": [
         {
-          "text": "Telomerase muss deshalb ein RNA-Produkt statt DNA herstellen.",
+          "text": "Die Telomerase verlängert den verkürzten Folgestrang direkt an dessen 5′-Ende.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Telomer-DNA enthält repetitive Endsequenzen.",
+          "text": "Der Verlust eines Teils der endständigen Wiederholungen lässt die Basenfolge eines weiter innen gelegenen Gens intakt.",
           "correct": true,
           "id": "B"
         },
         {
-          "text": "Die Entfernung eines internen Primers verursacht zwangsläufig dasselbe Endproblem.",
+          "text": "Eine innere Primerlücke bleibt trotz benachbartem, korrekt gepaartem 3′-OH aus demselben Grund offen.",
           "correct": false,
           "id": "C"
         },
         {
-          "text": "Telomerase bringt eine RNA-Matrize im Komplex mit.",
+          "text": "Die RNA der Telomerase kann im Komplex verbleiben, während das Chromosomenende um mehrere Wiederholungen wächst.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Matrize und Produkt sind verschiedene Moleküle. B: Diese gehören zur Organisation linearer Chromosomenenden. C: Interne Lücken besitzen ein angrenzendes verlängerbares Ende. D: Diese ermöglicht die passende DNA-Verlängerung. Quelle: Originalunterlagen, PDF-S. 21–23.",
+      "explanation": "Repetitive Endsequenzen puffern Verluste ab. Telomerase kann das überstehende 3′-Ende der DNA verlängern. Die verlängerte Vorlage schafft Raum für die ergänzende Strangsynthese. Am äussersten 5′-Ende bleibt die gewöhnliche DNA-Polymerase auf ein geeignetes Startende angewiesen. Die Telomerase verlängert das überstehende 3′-Ende des Gegenstrangs. Sie kehrt die Synthesepolarität nicht um. Die repetitiven Abschnitte liegen zwischen dem Chromosomenende und den weiter innen gelegenen Genen. Bei einer inneren Lücke steht genau das Startende zur Verfügung, das am äussersten 5′-Rand fehlt. Die RNA dient als wiederverwendbare Matrize. Anders als der RNA-Primer eines Okazaki-Fragments wird sie dabei kein kovalenter Teil des wachsenden Strangs.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Telomerfunktion"
+        "Funktion der Telomere"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "understanding",
+      "bloomLevel": "mechanism",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Telomerfunktion"
+        "Funktion der Telomere"
       ],
-      "questionGoal": "Telomerfunktion",
+      "questionGoal": "Den Informationsschutz am Ende linearer Chromosomen aus dem Synthesemechanismus ableiten",
       "structuredExplanation": {
-        "coreIdea": "Telomerfunktion",
-        "correctReasoning": "Diese gehören zur Organisation linearer Chromosomenenden. Diese ermöglicht die passende DNA-Verlängerung.",
+        "coreIdea": "Repetitive Endsequenzen puffern Verluste ab. Telomerase kann das überstehende 3′-Ende der DNA verlängern.",
+        "correctReasoning": "Die verlängerte Vorlage schafft Raum für die ergänzende Strangsynthese. Am äussersten 5′-Ende bleibt die gewöhnliche DNA-Polymerase auf ein geeignetes Startende angewiesen.",
         "wrongAnswerExplanations": {
-          "A": "Matrize und Produkt sind verschiedene Moleküle.",
-          "B": "Diese gehören zur Organisation linearer Chromosomenenden.",
-          "C": "Interne Lücken besitzen ein angrenzendes verlängerbares Ende.",
-          "D": "Diese ermöglicht die passende DNA-Verlängerung."
-        }
+          "A": "Die Telomerase verlängert das überstehende 3′-Ende des Gegenstrangs. Sie kehrt die Synthesepolarität nicht um.",
+          "B": "Die repetitiven Abschnitte liegen zwischen dem Chromosomenende und den weiter innen gelegenen Genen.",
+          "C": "Bei einer inneren Lücke steht genau das Startende zur Verfügung, das am äussersten 5′-Rand fehlt.",
+          "D": "Die RNA dient als wiederverwendbare Matrize. Anders als der RNA-Primer eines Okazaki-Fragments wird sie dabei kein kovalenter Teil des wachsenden Strangs."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Initiation und Abschluss der DNA-Replikation",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26826/"
+          },
+          {
+            "title": "Cooper · The Cell · DNA Replication",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK9940/"
+          }
+        ]
       }
     },
     {
       "id": "j1_s1_b4_kvb18_q20",
       "type": "KPRIM",
-      "difficulty": 3,
-      "difficultyLevel": "medium",
-      "learningObjectiveId": "lo1",
+      "difficulty": 5,
+      "difficultyLevel": "very_hard",
+      "learningObjectiveId": "lo4",
       "learningObjectiveIds": [
-        "lo1",
-        "lo4"
+        "lo4",
+        "lo1"
       ],
       "blockId": "block4",
       "lectureId": "KVB18",
-      "stem": "Eine DNA-Probe wird auf Replikationsfehler und nachträgliche Basenschäden untersucht. Welche Aussagen sind richtig?",
+      "stem": "In einem Modell verbleibt nach dem Korrekturlesen im Mittel ein Fehler pro 10⁷ eingebaute Nukleotide, nach der anschliessenden Reparatur einer pro 10¹⁰. Beide Raten beziehen sich auf dieselben Einbauvorgänge. Beurteile die Aussagen.",
       "options": [
         {
-          "text": "Eine hohe Replikationstreue schliesst spätere DNA-Schäden aus.",
+          "text": "Die zweite Rate gibt zugleich die Wahrscheinlichkeit einer späteren Depurinierung pro Nukleotid an.",
           "correct": false,
           "id": "A"
         },
         {
-          "text": "Depurinierung entfernt den Zucker-Phosphat-Rest, lässt aber die Purinbase kovalent gebunden.",
+          "text": "Nach einer Depurinierung bleibt die Purinbase am Zucker gebunden, während das Rückgrat unterbrochen ist.",
           "correct": false,
           "id": "B"
         },
         {
-          "text": "Mehrere aufeinanderfolgende Kontrollstufen erhöhen die Replikationstreue.",
+          "text": "Unter den bereits dem Korrekturlesen entgangenen Fehlern bleibt im Mittel einer von tausend bestehen.",
           "correct": true,
           "id": "C"
         },
         {
-          "text": "Desaminierung kann eine chemisch veränderte Base erzeugen.",
+          "text": "Die Desaminierung des Cytosins führt auch nach fehlerfreier Synthese von einem C–G-Paar zu einem U–G-Paar.",
           "correct": true,
           "id": "D"
         }
       ],
-      "explanation": "A: Schäden können auch nach der Replikation auftreten. B: Dabei geht die Purinbase verloren und eine AP-Stelle entsteht. C: Proofreading und nachgeschaltete Reparatur ergänzen sich. D: Cytosin kann beispielsweise zu Uracil werden. Quelle: Originalunterlagen, PDF-S. 18,24,26.",
+      "explanation": "Fehler beim Einbau und spätere chemische Veränderungen sind verschiedene Quellen von DNA-Schäden. Im Modell bleiben nach der zweiten Kontrolle 0,1 % der zuvor verbliebenen Fehler übrig. Auch korrekt eingebaute Basen können später chemisch verändert werden. Die Rate zählt verbliebene Replikationsfehler. Für den späteren hydrolytischen Verlust einer Base fehlen hier Zeit- und Schadensdaten. Die Bindung zwischen Purinbase und Zucker wird hydrolysiert. Zunächst bleibt ein basenloser Zucker im Rückgrat. Das Verhältnis der beiden Raten beträgt 10⁻¹⁰ geteilt durch 10⁻⁷, also 10⁻³. Beide beziehen sich auf dieselbe Zahl eingebauter Nukleotide. Cytosin kann nachträglich in Uracil übergehen. Damit entsteht ein neues Substrat für die Basenexzisionsreparatur.",
       "trap": "",
       "tags": [
         "J1",
         "Semester 1",
         "Block 4",
         "KVB18",
-        "Mutationsvermeidung"
+        "Replikationstreue und spätere Schäden"
       ],
       "sourceReliability": "high",
-      "bloomLevel": "application",
+      "bloomLevel": "transfer",
       "reviewStatus": "reviewed",
       "concepts": [
-        "Mutationsvermeidung"
+        "Replikationstreue und spätere Schäden"
       ],
-      "questionGoal": "Mutationsvermeidung",
+      "questionGoal": "Bedingte Fehleranteile berechnen und unabhängige chemische Schäden davon abgrenzen",
       "structuredExplanation": {
-        "coreIdea": "Mutationsvermeidung",
-        "correctReasoning": "Proofreading und nachgeschaltete Reparatur ergänzen sich. Cytosin kann beispielsweise zu Uracil werden.",
+        "coreIdea": "Fehler beim Einbau und spätere chemische Veränderungen sind verschiedene Quellen von DNA-Schäden.",
+        "correctReasoning": "Im Modell bleiben nach der zweiten Kontrolle 0,1 % der zuvor verbliebenen Fehler übrig. Auch korrekt eingebaute Basen können später chemisch verändert werden.",
         "wrongAnswerExplanations": {
-          "A": "Schäden können auch nach der Replikation auftreten.",
-          "B": "Dabei geht die Purinbase verloren und eine AP-Stelle entsteht.",
-          "C": "Proofreading und nachgeschaltete Reparatur ergänzen sich.",
-          "D": "Cytosin kann beispielsweise zu Uracil werden."
-        }
+          "A": "Die Rate zählt verbliebene Replikationsfehler. Für den späteren hydrolytischen Verlust einer Base fehlen hier Zeit- und Schadensdaten.",
+          "B": "Die Bindung zwischen Purinbase und Zucker wird hydrolysiert. Zunächst bleibt ein basenloser Zucker im Rückgrat.",
+          "C": "Das Verhältnis der beiden Raten beträgt 10⁻¹⁰ geteilt durch 10⁻⁷, also 10⁻³. Beide beziehen sich auf dieselbe Zahl eingebauter Nukleotide.",
+          "D": "Cytosin kann nachträglich in Uracil übergehen. Damit entsteht ein neues Substrat für die Basenexzisionsreparatur."
+        },
+        "references": [
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Repair",
+            "url": "https://www.ncbi.nlm.nih.gov/books/NBK26879/"
+          },
+          {
+            "title": "Alberts et al. · Molecular Biology of the Cell · DNA Replication Mechanisms",
+            "url": "https://www.ncbi.nlm.nih.gov/sites/books/NBK26850/"
+          }
+        ]
       }
     }
   ]
