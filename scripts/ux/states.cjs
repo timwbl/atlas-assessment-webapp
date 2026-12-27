@@ -125,6 +125,18 @@ suite("zugang",async run=>{
   await p.route(accessTable,r=>allowed?r.fallback():reply(r,[]));
   await visit(p,"/altfragen?year=year4&exam=EKP");await p.locator(dataLink(exam.id)).first().waitFor();
   assert.equal(await p.locator(dataLink(self.id)).count(),0);
+  const card=p.locator(".ekp-catalog");
+  const row=card.locator('a[href*="quick=random"]');
+  await row.waitFor();
+  for(const width of [1440,320,390]){
+   await p.setViewportSize({width,height:844});
+   const count=await card.locator(".ekp-catalog-count").boundingBox();
+   const header=await card.locator("section > strong").boundingBox();
+   const choice=await row.boundingBox();
+   assert.ok(Math.abs(header.x-count.x)<1 && Math.abs(choice.x-count.x)<1,"EKP: Einzug links bei "+width);
+   assert.ok(Math.abs(choice.x+choice.width-count.x-count.width)<1,"EKP: Einzug rechts bei "+width);
+   assert.ok(choice.height>=44 && await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1),"EKP: Breite und Touchziel bei "+width);
+  }
   await save(p,"ekp-altpruefung");
   await p.locator(dataLink(exam.id)).first().click();
   await checkText(p,"Training starten");await checkText(p,/Altprüfungsfragen/);

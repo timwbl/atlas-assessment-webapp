@@ -12,7 +12,8 @@ export function EkpCatalogCard({assessment,progress}:{assessment:AssessmentSumma
   const ekp = ekpCatalog(assessment.id);
   if (ekp?.tag!=="Altfrage") return null;
   const seen = assessment.questionIds.filter(id => (progress?.questionStats?.[id]?.seen ?? 0) > 0).length;
-  const percent = assessment.questionCount ? Math.round((seen / assessment.questionCount) * 100) : 0;
+  const percent = assessment.questionCount ? Math.min(100, 100 * seen / assessment.questionCount) : 0;
+  const percentLabel = percent > 0 && percent < 1 ? "<1" : percent > 99 && percent < 100 ? ">99" : Math.round(percent);
   const href = "/assessment/"+assessment.id+"?origin=altfragen";
   const title = "Altprüfungsfragen";
   const heading = `catalog-${assessment.id}`;
@@ -24,10 +25,10 @@ export function EkpCatalogCard({assessment,progress}:{assessment:AssessmentSumma
         <span className="ekp-catalog-open"><span>Öffnen</span><AtlasIcon name="arrowRight" size={17} /></span>
         <div className="ekp-catalog-count">
           <span>{seen} von {assessment.questionCount} Fragen gesehen</span>
-          <strong>{percent} %</strong>
+          <strong>{percentLabel} %</strong>
         </div>
         <div className="altfragen-practice-progress" aria-hidden="true">
-          <span style={{ width: `${Math.min(percent, 100)}%` }} />
+          <span style={{ width: `${percent}%` }} />
         </div>
       </Link>
       {currentPlan().mode!=="free" && assessment.questionCount >= ROUND_SIZE && (

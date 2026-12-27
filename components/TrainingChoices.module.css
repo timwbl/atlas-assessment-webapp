@@ -7,6 +7,15 @@
   color:var(--atlas-text);
   font-size:.96rem;
 }
+:global(.ekp-catalog) > .panel {
+  padding:var(--catalog-pad) var(--catalog-pad) .5rem;
+  border-top:1px solid var(--atlas-hairline);
+}
+:global(.ekp-catalog) .choices a > span:nth-child(2) {
+  color:var(--atlas-secondary-text);
+  font-size:.875rem;
+  white-space:nowrap;
+}
 .panel strong { font-weight:650; letter-spacing:-.012em; }
 .panel small, .panel p { display:block; font-size:.85rem; font-weight:460; line-height:1.45; }
 .panel p, .choices small { color:var(--atlas-secondary-text); }

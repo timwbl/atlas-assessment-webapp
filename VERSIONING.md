@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.3.0`
+Aktuelle sichtbare WebApp-Version: `6.3.1`
+
+6.3.1 richtet das Kurztraining der EKP-Altprüfungsfragen am Kartenkopf aus. Der Fortschrittsbalken zeigt bereits die erste gesehene Frage. Erst wenn alle Fragen gesehen wurden, zeigt die Karte 100 % an.
 
 6.3.0 vereinheitlicht Übungen, Altfragen, Unterlagen und Prüfungsfortschritt. Das durchsuchbare Register trennt alle 15 Blöcke nach Studienjahr und Semester. Die Blockauswahl bleibt beim Wechsel zwischen den vier Bereichen erhalten. Bisherige Katalog-, Download- und Trainingskennungen bleiben gültig.
 
