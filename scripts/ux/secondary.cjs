@@ -205,7 +205,7 @@ suite("nebenwege", async (run) => {
     await checkText(p, /Offline/);
     await p.context().setOffline(false);
     await visit(p, "library");
-    await checkText(p, /4\. Semester/);
+    await checkText(p, "2. Studienjahr · FS");
     return { writes };
   });
   await run("wartung", { role: "guest" }, async (p) => {

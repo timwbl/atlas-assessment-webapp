@@ -147,13 +147,18 @@ export const blockRegistry = curriculum.map(([year, term, number, exam, name, ic
 
 export type StudyBlock = (typeof blockRegistry)[number];
 
-// Dated IDs stay stable for stored documents and URLs. The curriculum shows
-// the semester number and season, independently of a student's cohort.
-export const teachingTerms = [...new Set(curriculum.map(([, term]) => term))].map((id, index) => ({
-  id,
-  order: index + 1,
-  title: `${index + 1}. Semester · ${id.slice(0, 2)}`,
-}));
+// Stored documents and URLs keep their dated IDs. Labels use the study year.
+const termYears = new Map(curriculum.map(([year, term]) => [term, year] as const));
+export const teachingTerms = [...termYears].map(([id, year], index) => {
+  const season = id.slice(0, 2);
+  const order = index + 1;
+  return {
+    id,
+    order,
+    title: `${year}. Studienjahr · ${order}. Semester (${season})`,
+    shortTitle: `${year}. Studienjahr · ${season}`,
+  };
+});
 
 const index = new Map<string, StudyBlock>();
 for (const b of blockRegistry) {

@@ -93,8 +93,9 @@ suite("bloecke", async (run) => {
         await btn(p,"Blockregister").click();
         const register=p.getByRole("dialog",{name:"Blockregister"});
         assert.deepEqual(await register.locator("h3").allTextContents(), [
-          "1. Semester · HS", "2. Semester · FS", "3. Semester · HS",
-          "4. Semester · FS", "5. Semester · HS", "6. Semester · FS",
+          "1. Studienjahr · 1. Semester (HS)", "1. Studienjahr · 2. Semester (FS)",
+          "2. Studienjahr · 3. Semester (HS)", "2. Studienjahr · 4. Semester (FS)",
+          "3. Studienjahr · 5. Semester (HS)", "3. Studienjahr · 6. Semester (FS)",
         ]);
         await register.getByRole("searchbox").fill("Signalentstehung");
         await register.getByRole("button",{name:/Signalentstehung/}).click();

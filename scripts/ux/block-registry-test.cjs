@@ -32,10 +32,17 @@ assert.deepEqual(
   ["HS2025", "FS2026", "HS2026", "FS2027", "HS2027", "FS2028"].map((t) => downloadBlocksForSemester(t).length),
   [4, 5, 3, 3, 5, 6],
 );
-assert.deepEqual(DOWNLOAD_SEMESTERS.map(({id})=>semesterTitle(id)), [
-  "1. Semester · HS", "2. Semester · FS", "3. Semester · HS",
-  "4. Semester · FS", "5. Semester · HS", "6. Semester · FS",
+assert.deepEqual(DOWNLOAD_SEMESTERS.map(({shortTitle}) => shortTitle), [
+  "1. Studienjahr · HS", "1. Studienjahr · FS",
+  "2. Studienjahr · HS", "2. Studienjahr · FS",
+  "3. Studienjahr · HS", "3. Studienjahr · FS",
 ]);
+for (const { id, order } of DOWNLOAD_SEMESTERS) {
+  const { studyYear, semester } = studyProfileForLegacyId(id);
+  const examTerm = examTerms.find(t => t.year === studyYear && t.semester === semester);
+  assert.equal(semesterTitle(id), examTerm.label);
+  assert.equal(semesterTitle(id), `${studyYear.slice(4)}. Studienjahr · ${order}. Semester (${semester.toUpperCase()})`);
+}
 assert.equal(blockRegistry.length, 26);
 assert.equal(blockAreas.length, 4);
 for (const key of ["id", "atlasId", "downloadId", "catalogId", "name"]) {

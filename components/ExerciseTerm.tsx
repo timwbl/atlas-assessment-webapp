@@ -32,7 +32,7 @@ export function useExerciseTerm() {
 export function ExerciseTerm({term}:{term:ReturnType<typeof useExerciseTerm>}) {
   const {year,semester,select}=term;
   const options=[
-      ...DOWNLOAD_SEMESTERS.map(({id,title})=>({value:id, label:title})),
+      ...DOWNLOAD_SEMESTERS.map(({id,title,shortTitle})=>({value:id, label:title, shortLabel:shortTitle})),
       {value:"year4",label:"4. Studienjahr · EKP"}
     ];
   const value=semester || year || "";

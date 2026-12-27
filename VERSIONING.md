@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.4.0`
+Aktuelle sichtbare WebApp-Version: `6.4.1`
+
+6.4.1 zeigt in der Semesterwahl und im Blockregister wieder das Studienjahr. Die Kurzansicht zeigt «3. Studienjahr · HS», die Auswahlliste und das Register zeigen «3. Studienjahr · 5. Semester (HS)». Kalenderjahre bleiben ausgeblendet.
 
 6.4.0 ergänzt die elf Themenblöcke des 3. Studienjahres im 5. und 6. Fachsemester. Übungen, geschützte Altfragen, Unterlagen und Prüfungsfortschritt unterscheiden Block 9a, 9b und 10. Leere Blöcke bleiben ohne Readiness-Wertung. Die Semesterwahl und das Blockregister zeigen in allen Studienjahren die Semesternummer mit HS oder FS ohne Kalenderjahr.
 

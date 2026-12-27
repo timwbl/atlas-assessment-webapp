@@ -106,17 +106,17 @@ suite("lernwege",async run=>{
  await run("semester",{open:false},async p=>{
     const writes=[];p.on("request",r=>{if(r.method()==="PUT"&&r.url().includes("/auth/v1/user"))writes.push(r.url())});
     await visit(p,"/assessments?semester=HS2025",search);
-    await checkText(p,/1\. Semester/);
+    await checkText(p,"1. Studienjahr · HS");
     await main(p).getByRole("combobox").first().click();
-    await p.getByRole("option",{name:/^2\. Semester · FS$/}).click();await checkText(p,/2\. Semester/);
+    await p.getByRole("option",{name:"1. Studienjahr · 2. Semester (FS)",exact:true}).click();await checkText(p,"1. Studienjahr · FS");
     await p.locator('nav a[href="/downloads"]:visible').first().click();await p.locator("main input[name=atlas-summary-download-search]").waitFor();
-    await checkText(p,/2\. Semester/);
+    await checkText(p,"1. Studienjahr · FS");
     await main(p).getByRole("link",{name:"Anki-Stapel"}).click();
-    await p.locator("main input[name=atlas-anki-search]").waitFor();await checkText(p,/2\. Semester/);
+    await p.locator("main input[name=atlas-anki-search]").waitFor();await checkText(p,"1. Studienjahr · FS");
     await p.locator('nav a[href^="/assessments"]:visible').first().click();
-    await p.locator("[data-block-id=j1-block5]").first().waitFor();await checkText(p,/2\. Semester/);
+    await p.locator("[data-block-id=j1-block5]").first().waitFor();await checkText(p,"1. Studienjahr · FS");
     assert.equal(writes.length,0);
-    await visit(p,"/assessments?year=year2&semester=HS2026",search);await checkText(p,/3\. Semester/);
+    await visit(p,"/assessments?year=year2&semester=HS2026",search);await checkText(p,"2. Studienjahr · HS");
     await p.locator(search).fill("KV 16");await p.locator(result).waitFor();
  });
  for (const [name,options,n,total] of [["kurz",{open:"short"},4,5],["tablet",{width:820,height:1180},8,20],["gross",{width:1728,height:1100,size:200},8,20]]){
@@ -169,7 +169,7 @@ suite("lernwege",async run=>{
  await run("kein-verlauf",{size:0},async p=>{
    await visit(p,"/","main [data-next]");
    assert.match(await body(p),/erste Vorlesung/);assert.doesNotMatch(await body(p),/Letzter Fokus|Fehler wiederholen/);
-   await main(p).locator("[data-next]").click();await p.locator(search).waitFor();await checkText(p,/3\. Semester/);
+   await main(p).locator("[data-next]").click();await p.locator(search).waitFor();await checkText(p,"2. Studienjahr · HS");
  });
  await run("leere-bloecke",{year:"year3",open:false},async p=>{
    await visit(p,"/assessments?year=year3","[data-block-id=j3-block1]");

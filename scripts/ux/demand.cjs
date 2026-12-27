@@ -278,7 +278,7 @@ suite("bedarf", async (run) => {
     await visit(p, "library", search, 10);
     const semester = main(p).getByRole("combobox").first();
     await semester.click();
-    await p.getByRole("option", { name: /^2\. Semester · FS$/ }).click();
+    await p.getByRole("option", { name: "1. Studienjahr · 2. Semester (FS)", exact: true }).click();
     await p.locator("[data-exercise]").first().waitFor();
     await p.waitForTimeout(1750);
     assert.ok(!(await p.locator("[data-exercise*='j2_block']").count()));
