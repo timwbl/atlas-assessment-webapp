@@ -3,7 +3,7 @@ import { isStale, loadAssessmentSummaries, loadEkpSelfTestSummary, StudyLoadErro
 import { completeQuestionIndex, normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
 import { currentPlan, PLAN_CHANGED_EVENT } from "./plusClient";
 import { AUTH_SESSION_CHANGED_EVENT, ensureSession, getStoredSession } from "./supabaseClient";
-import { mc2Catalog } from "./semesterFour";
+import { catalogFamily, managedCatalog } from "./managedAltfragen";
 import { isYearOneCatalog, mc1Catalog } from "./mc1Altfragen";
 import { blockMatchesExam, catalogMatchesExam, examPool, type AltfragenExamId } from "./altfragenCatalog";
 import { ekpCatalog, isEkpPractice } from "./ekpAltfragen";
@@ -16,13 +16,7 @@ export type ExamScope = { term: ExamTerm; exam: AltfragenExamId };
 export type Supplement = { access: boolean; extra: AssessmentSummary[] };
 
 export function examFamily(term: ExamTerm) {
-  return term.year === "year1"
-    ? "year1"
-    : term.year === "year4"
-      ? "ekp"
-      : term.year === "year2"
-        ? term.semester === "fs" ? "mc2" : "mc1"
-        : undefined;
+  return catalogFamily(term.year, term.exams[0]);
 }
 
 type Family = NonNullable<ReturnType<typeof examFamily>>;
@@ -102,10 +96,9 @@ async function readFamily(family: Family, token: string): Promise<Supplement> {
       !isAltfragenValue(a.block) ||
       !(family === "mc1"
         ? mc1Catalog(a.id)
-        : family === "mc2" ? mc2Catalog(a.id)
-        : family === "year1"
-          ? isYearOneCatalog(a.id)
-          : ekpCatalog(a.id)?.tag === "Altfrage")
+        : family === "year1" ? isYearOneCatalog(a.id)
+        : family === "ekp" ? ekpCatalog(a.id)?.tag === "Altfrage"
+        : managedCatalog(a.id)?.family === family)
     )
       throw new Error("Unvollständige Altfragen");
     seen.add(a.id);

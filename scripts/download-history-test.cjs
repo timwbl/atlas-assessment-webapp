@@ -84,4 +84,36 @@ async function run() {
   assert.equal(requests.length, 3);
   console.log("Passed: PDF, multipart Anki, incomplete files, retry ID, test downloads, guest and account switch.");
 }
-run().catch(error => { console.error(error); process.exitCode = 1; });
+// Verify both new databases and upgrades from the previous four-semester schema.
+async function checkSemesters() {
+  const { PGlite } = require("@electric-sql/pglite");
+  const db = new PGlite();
+  const schema = fs.readFileSync("supabase/schema.sql", "utf8");
+  const upgrade = fs.readFileSync("supabase/year-three.sql", "utf8");
+  const { blockRegistry } = require("../lib/blockRegistry");
+  const tables = schema.slice(schema.indexOf("create table if not exists public.summary_downloads"),
+    schema.indexOf("create table if not exists public.assessment_reviews"));
+  async function insert(b) {
+    await db.query("insert into summary_downloads (id,title,semester,block_id,block_title,file_name,file_type,file_size) values ($1,$2,$3,$1,$2,'test.pdf','application/pdf',1)",
+      [b.downloadId,b.label,b.term]);
+    await db.query("insert into assessment_block_recommendations (id,semester,block_id,block_title) values ($1,$2,$1,$3)",
+      [b.downloadId,b.term,b.label]);
+  }
+  try {
+    await db.exec(tables);
+    for (const b of blockRegistry) await insert(b);
+    await db.exec("drop table summary_downloads,summary_links,assessment_block_recommendations");
+    await db.exec(tables.replaceAll(", 'HS2027', 'FS2028'", ""));
+    for (const b of blockRegistry.filter(b => b.year < 3)) await insert(b);
+    await assert.rejects(insert(blockRegistry.at(-1)), /semester_check/);
+    await db.exec(upgrade);
+    for (const b of blockRegistry.filter(b => b.year === 3)) await insert(b);
+    await db.exec(upgrade);
+    for (const table of ["summary_downloads", "assessment_block_recommendations"]) {
+      assert.equal((await db.query("select id from "+table)).rows.length,blockRegistry.length);
+      await assert.rejects(db.exec("update "+table+" set semester='unknown'"), /semester_check/);
+    }
+    console.log("PostgreSQL: all six semesters, existing documents, repeat upgrade and invalid terms verified.");
+  } finally { await db.close(); }
+}
+run().then(checkSemesters).catch(error => { console.error(error); process.exitCode = 1; });

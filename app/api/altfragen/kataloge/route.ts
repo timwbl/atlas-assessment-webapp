@@ -1,8 +1,8 @@
 import {digest, enabled, fixture, liveKey, readManifest, version} from "@/lib/editorial/storage";
 import {cookies} from "next/headers";
 import {ADMIN_SESSION_COOKIE,verifyAdminSessionToken} from "@/lib/adminSession";
-import { loadMc2Assessment } from "@/lib/serverMc2Altfragen";
-import { semesterFour } from "@/lib/semesterFour";
+import { loadManagedAssessment } from "@/lib/serverManagedAltfragen";
+import { managedCatalogs } from "@/lib/managedAltfragen";
 import { EKP_CATALOGS } from "@/lib/ekpAltfragen";
 import { NextResponse } from "next/server";
 import { loadEkpAssessment, saveEkpAssessment, validateEkpCatalog } from "@/lib/serverEkpAltfragen";
@@ -25,7 +25,9 @@ export async function GET(request: Request) {
     const params = new URL(request.url).searchParams;
     const family = params.get("family");
     const readiness = params.get("view") === "readiness";
-    if ((family !== null || readiness) && !["mc1","mc2","year1","ekp"].includes(family || ""))
+    const slots = managedCatalogs.filter(slot => family === null || slot.family === family);
+    const managed = family !== null && slots.length > 0;
+    if ((family !== null || readiness) && !managed && !["mc1","year1","ekp"].includes(family || ""))
       return error("Unbekannte Prüfung.",400);
     const status = await authenticateAltfragen(request);
     if (!status) return error("Bitte melde dich mit deinem ATLAS-Konto an.", 401);
@@ -36,19 +38,17 @@ export async function GET(request: Request) {
     // One publication snapshot for this response. Summaries need neither
     // per-question digests nor the quiz rules and answer explanations.
     const [{data:manifest}, catalogs, ...ekp] = await Promise.all([
-      readManifest(), family === "mc2" ? [] : loadStudyCatalogs(family, true, readiness),
+      readManifest(), managed ? [] : loadStudyCatalogs(family, true, readiness),
       ...(family && family !== "ekp" ? [] : EKP_CATALOGS.filter(item => item.tag === "Altfrage")
         .map(({ id }) => loadEkpAssessment(id, true, true, readiness)))
     ]);
     const now = Date.now();
-    // eMC2 has no base files. Never use a draft as a fallback for a missing publication.
-    const spring = !family || family === "mc2" ? semesterFour : [];
-    const rows = await Promise.all([...catalogs, ...ekp, ...spring].map(async base => {
+    const rows = await Promise.all([...catalogs, ...ekp, ...slots].map(async base => {
       if (!base) return null;
       const state = manifest.sets["catalogId" in base ? base.catalogId : base.id];
       if (state?.hidden) return null;
       const key = liveKey(state, now);
-      const current = "catalogId" in base ? await loadMc2Assessment(base.catalogId, manifest, now)
+      const current = "catalogId" in base ? await loadManagedAssessment(base.catalogId, manifest, now)
         : key ? await version(key, base.id) : base;
       if (!current || current.active === false) return null;
       const paused = new Set(state?.paused);

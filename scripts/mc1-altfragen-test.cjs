@@ -363,7 +363,7 @@ async function main() {
   failCatalog=true;
   assert.equal((await score("approved")).status,503,"no stale IDs on failed revalidation");
   failCatalog=false;
-  for (const [family, expected] of [["mc1",4], ["mc2",0], ["year1",9], ["ekp",0]]) {
+  for (const [family, expected] of [["mc1",4], ["mc2",0], ["j3mc1",0], ["j3mc2",0], ["year1",9], ["ekp",0]]) {
     const filtered = token => new Request(`https://atlas.fixture.invalid?family=${family}`, { headers:request(token).headers });
     assert.equal((await list.GET(filtered("pending"))).status,403);
     const response = await list.GET(filtered("approved"));
@@ -385,7 +385,8 @@ async function main() {
     const {empty,digest}=load("lib/editorial/storage.ts");
     const data=empty();
     testManifest={etag:"test",data};
-    const { semesterFour } = load("lib/semesterFour.ts");
+    const { managedCatalogs } = load("lib/managedAltfragen.ts");
+    const semesterFour = managedCatalogs.filter(s=>s.family==="mc2");
     const { family, study } = load("lib/editorial/model.ts");
     const { isProtectedAltfragenCatalog, catalogMatchesExam } = load("lib/altfragenCatalog.ts");
     const { activeCreated } = load("lib/editorial/storage.ts");
@@ -432,6 +433,36 @@ async function main() {
     assert.equal((await get("altfragen_mix_year2_eMC2","pending")).status,403);
     for (const slot of semesterFour) delete data.sets[slot.catalogId];
     assert.deepEqual(await springList(),[]);
+    const yearThree = managedCatalogs.filter(s=>s.year==="year3");
+    assert.equal(yearThree.length,11);
+    for (const slot of yearThree) {
+      const id=slot.catalogId;
+      const entry={...ekpSample({id,tag:"Altfrage"}),block:slot.catalogBlock};
+      const hash=digest(entry);
+      testVersions.set("v/"+hash,entry);
+      const state=data.sets[id]={created:hash,draft:hash};
+      assert.equal(study(entry).term,slot.exam==="eMC1"?"5. Fachsemester":"6. Fachsemester");
+      assert.equal(study(entry).block,slot.blockId);
+      assert.equal(family(id),"Altfrage");
+      assert.equal((await get(id,"approved")).status,404);
+      state.published=hash;
+      assert.equal((await get(id,"pending")).status,403);
+      assert.equal((await get(id,"approved")).status,200);
+      assert.equal(await loadServerAssessmentById(id),null);
+    }
+    assert.deepEqual(await springList(),[]);
+    for(const [key,exam,count] of [["j3mc1","eMC1",5],["j3mc2","eMC2",6]]) {
+      const ids=yearThree.filter(s=>s.exam===exam).map(s=>s.catalogId);
+      assert.equal(ids.length,count);
+      assert.deepEqual((await (await score("approved",key)).json()).assessments.map(r=>r.assessment.id),ids);
+      const pool="altfragen_mix_year3_"+exam;
+      assert.equal((await get(pool,"pending")).status,403);
+      const rows=(await (await get(pool,"approved")).json()).assessment.questions;
+      assert.equal(rows.length,count*20);
+      assert.ok(rows.every(q=>ids.includes(q.sourceAssessmentId)));
+    }
+    assert.ok(!(await loadAssessmentSummaries()).some(row=>row.assessment?.id.startsWith("altfragen_j3_")));
+    for (const slot of yearThree) delete data.sets[slot.catalogId];
     const [a,b,c]=assessments.map(row=>row.assessment);
     data.sets[a.id]={hidden:true};
     data.sets[b.id]={paused:[b.questionIds[0]]};
@@ -531,7 +562,8 @@ async function main() {
     assert.equal(profileTerm(saved).id,"year2-hs");
     assert.deepEqual(profileTerm(settingsForSemester(base,"fs","year2")).exams,["eMC2"]);
     assert.deepEqual(profileTerm(settingsForSemester(base,"fs","year1")).exams,["eMC3","eMC4"]);
-    assert.deepEqual(examTerms.find(t=>t.year==="year3").exams,[]);
+    assert.deepEqual(examTerms.filter(t=>t.year==="year3").map(t=>[t.id,t.exams]),
+      [["year3-hs",["eMC1"]],["year3-fs",["eMC2"]]]);
     assert.deepEqual(examTerms.find(t=>t.year==="year4").exams,["EKP"]);
     const { examCountdown } = load("lib/examCountdown.ts");
     const winter = Date.parse("2026-12-20T15:30:00Z");
@@ -544,6 +576,8 @@ async function main() {
       [single, winter, "eMC2", "2027-01-14"],
       [saved, winter, "eMC1", "2027-01-25"],
       [third, winter, "MC1", "2027-01-15"],
+      [settingsForSemester(base,"hs","year3"), winter, "MC1", "2027-01-15"],
+      [settingsForSemester(base,"fs","year3"), spring, "MC2", "2027-06-19"],
       [fourth, winter, "EKP", "2027-01-26"],
       [settingsForSemester(base, "fs", "year1"), spring, "eMC3 + eMC4", "2027-06-21"],
       [secondFS, spring, "eMC2", "2027-06-07"],

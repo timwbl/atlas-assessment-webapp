@@ -57,10 +57,6 @@ export function LibraryClient() {
         <div className={styles.series}>
           <Pending shape="list" layout="table" label="Fachsemester laden"/>
         </div>
-      ) : term.year === "year3" ? (
-        <p className={styles.notice} role="status">
-          Für das 3. Studienjahr gibt es noch keine Übungen. Wähle oben ein anderes Studienjahr.
-        </p>
       ) : !term.semester && term.year !== "year4" ? (
         <p className={styles.notice}>Wähle oben dein Fachsemester, um eine Vorlesung zu finden.</p>
       ) : (

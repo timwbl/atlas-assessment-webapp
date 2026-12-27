@@ -107,7 +107,7 @@ async function run(loadModule) {
     "./semesterBilling": { academicSemester: () => ({ acceptedIds: ["current"] }), plusActive: () => paidMode },
     "./serverAssessments": { loadAssessmentSummaries: async () => [{ assessment: catalog }] },
     "./serverAuth": serverAuth, "./serverEkpAltfragen": {},
-    "./serverMc2Altfragen": { loadMc2Catalogs: async () => { springReads++; return []; } },
+    "./serverManagedAltfragen": { loadManagedCatalogs: async () => { springReads++; return []; } },
     "./serverMc1Altfragen": { loadStudyCatalogs: async () => [{ id: "past", block: "Altfragen" }] },
     "./studyProgram": {
       examLabel: x => x, isAltfragenValue: x => x === "Altfragen", isThreeDContent: () => false,

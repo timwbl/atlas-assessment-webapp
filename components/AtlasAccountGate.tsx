@@ -60,7 +60,7 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
 // credentialed request goes to the existing same-origin plan endpoint. No
 // account data enters the HTML or a URL. Other routes use the usual resolver.
 const terms = Object.fromEntries(
-  (["year1", "year2"] as const).flatMap((year) =>
+  (["year1", "year2", "year3"] as const).flatMap((year) =>
     (["hs", "fs"] as const).map((term) => [year + ":" + term, legacySemesterId(term, year)]),
   ),
 );

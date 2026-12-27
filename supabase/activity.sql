@@ -204,7 +204,7 @@ begin
           or meta->>'mode' not in ('training','exam','review')
           or meta->>'quick' not in ('','single','random','wrong','marked','adaptive','unseen','weak')
           or meta->>'year' !~ '^[1-6]$' or meta->>'semester' not in ('hs','fs')
-          or meta->>'block' !~ '^((j2-)?block[1-9]|mixed)$' or meta->>'exam' !~ '^(eMC[1-4]|EKP)$' then
+          or meta->>'block' !~ '^((j2-)?block[1-9]|j3-block([1-8]|9[ab]|10)|mixed)$' or meta->>'exam' !~ '^(eMC[1-4]|EKP)$' then
         raise invalid_parameter_value;
       end if;
       select * into previous_round from atlas_activity.rounds where person=who and round_id=rid;

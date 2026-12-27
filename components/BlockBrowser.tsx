@@ -6,7 +6,7 @@ import Link from "./LearningLink";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { searchWords } from "@/lib/lectureSearch";
 import { AtlasIcon } from "./AtlasIcon";
-import { blockRegistry, type StudyBlock } from "@/lib/blockRegistry";
+import { blockRegistry, teachingTerms, type StudyBlock } from "@/lib/blockRegistry";
 import { blockAreas, blockHref, type BlockArea } from "@/lib/blockNavigation";
 import styles from "./BlockBrowser.module.css";
 
@@ -34,13 +34,11 @@ function Identity({ block }: { block: StudyBlock }) {
   );
 }
 
-const terms = [...new Set(blockRegistry.map((b) => b.term))];
-
 function Register({ onPick, onClose }: { onPick: (block: StudyBlock) => void; onClose: () => void }) {
   const [query, setQuery] = useState("");
   const words = searchWords(query).split(" ");
   const matches = blockRegistry.filter((b) => {
-    const text = searchWords([b.label, b.name, b.exam, b.term, b.id].join(" "));
+    const text = searchWords([b.label, b.name, b.exam, b.term, b.id, b.year === 3 ? "TB" + b.number : ""].join(" "));
     return words.every((word) => text.includes(word));
   });
   return (
@@ -65,13 +63,11 @@ function Register({ onPick, onClose }: { onPick: (block: StudyBlock) => void; on
             </label>
           </div>
           <div className={styles.matches}>
-            {terms.map((term, i) => {
+            {teachingTerms.map(({ id: term, title }) => {
               const group = matches.filter((b) => b.term === term);
               return group.length ? (
                 <section key={term}>
-                  <h3>
-                    {i + 1}. Semester · {term}
-                  </h3>
+                  <h3>{title}</h3>
                   {group.map((block) => (
                     <button key={block.id} type="button" onClick={() => onPick(block)}>
                       <Identity block={block} />

@@ -8,10 +8,13 @@ export function resolveTerm(params:Pick<URLSearchParams,"get">, profile: UserStu
   const value=params.get("year");
   const year=value==="year1" || value==="year2" || value==="year3" || value==="year4" ? value : null;
   if (explicit && (!year || year===explicit.studyYear)) return {year:explicit.studyYear,semester:id as SemesterId};
-  if (!year && previous && (previous.year==="year3" || previous.year==="year4" ||
+  if (!year && previous && (previous.year==="year4" ||
       studyProfileForLegacyId(previous.semester)?.studyYear===previous.year)) return previous;
-  const selected=year || profile.studyYear;
-  return {year:selected,semester:selected===profile.studyYear ? legacySemesterId(profile.semester,selected) || "" : ""};
+  const legacyYear = previous?.year === "year3" && !previous.semester ? previous.year : null;
+  const selected=year || legacyYear || profile.studyYear;
+  const semester = selected === profile.studyYear ? legacySemesterId(profile.semester, selected) : null;
+  // Older third-year links and profiles only stored the year.
+  return {year:selected,semester:semester || (selected==="year3" ? legacySemesterId("hs",selected)! : "")};
 }
 
 export function termQuery(term:Term) {

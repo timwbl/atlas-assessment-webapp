@@ -1,5 +1,5 @@
 import type { Assessment } from "../types";
-import { mc2Catalog } from "../semesterFour";
+import { managedCatalog } from "../managedAltfragen";
 import { isAltfragenBlock } from "../altfragenBlock";
 import { validateAssessment } from "../assessmentValidator";
 import { validateEkpCatalog } from "../serverEkpAltfragen";
@@ -385,10 +385,10 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
       id = a.id;
     if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{2,160}$/.test(id) || id in m.sets || items.has(id))
       throw new Failure("Ungültige oder bereits belegte Set-ID.", 409);
-    const spring = mc2Catalog(id);
-    if (spring) {
-      if (a.block !== spring.catalogBlock || a.questions.some(q => q.blockId && q.blockId !== spring.blockId))
-        throw new Failure("Der eMC2-Katalog gehört zu " + spring.catalogBlock + ".");
+    const slot = managedCatalog(id);
+    if (slot) {
+      if (a.block !== slot.catalogBlock || a.questions.some(q => q.blockId && q.blockId !== slot.blockId))
+        throw new Failure("Der Altfragenkatalog gehört zu " + slot.catalogBlock + ".");
     } else if (
       family(id) !== "Übung" ||
       isAltfragenBlock(a.block) ||
@@ -412,7 +412,7 @@ export async function handle(c: Command, actor: string, token: string, scale = 0
         throw new Failure("Ungültiges Format der internen Nachweise.", 422);
       const ids = new Set(a.questions.map(q => q.id));
       for (const [qid, provided] of Object.entries(c.evidence)) {
-        const entry = spring && provided && typeof provided === "object"
+        const entry = slot && provided && typeof provided === "object"
           ? { ...provided, anki: provided.anki ?? "", comparison: provided.comparison ?? "" }
           : provided;
         if (!ids.has(qid) || !entry || typeof entry !== "object" ||

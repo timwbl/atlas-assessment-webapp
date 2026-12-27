@@ -31,7 +31,8 @@ export function examCountdown(settings: UserStudySettings, now: number) {
   // semesterPeriod reads local date fields. Supply the Swiss calendar date even abroad.
   const period = semesterPeriod(new Date(today + "T12:00:00"));
   if (!period || (semester && semester !== period.semester)) return null;
-  if (!semester && semestersForStudyYear(studyYear).length) return null;
+  // Older third-year profiles stored only the year. Keep their current countdown.
+  if (!semester && studyYear !== "year3" && semestersForStudyYear(studyYear).length) return null;
 
   const entry = exams[studyYear]?.[period.id];
   if (!entry || entry.date < today) return null;

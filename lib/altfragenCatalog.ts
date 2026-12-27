@@ -1,7 +1,7 @@
 import { EKP_CATALOG, ekpCatalog } from "./ekpAltfragen";
 import { blockHref } from "./blockNavigation";
 import { registeredBlock } from "./blockRegistry";
-import { mc2Catalog } from "./semesterFour";
+import { managedCatalog } from "./managedAltfragen";
 import { blockColor } from "./blockColors";
 import { isYearOneCatalog, mc1Catalog, mc1CatalogBlockLabel } from "./mc1Altfragen";
 import { examForBlock, examsForSemester, type StudyYear, type ExamId } from "./studyProgram";
@@ -17,13 +17,12 @@ function normalizedLabel(value: string): string {
 
 function legacyBlock(value: string): string | null {
   const label = normalizedLabel(value).replace(/[_-]+/g, " ");
-  const match = label.match(/^(?:alt(?:fragen)?[\s·]+)?(?:(j2|year\s*2)\s+)?block\s*([1-9])(?:\s*·.+)?$/);
-  if (!match || (match[1] && Number(match[2]) > 6)) return null;
-  return `${match[1] ? "j2-" : ""}block${match[2]}`;
+  const match = label.match(/^(?:alt(?:fragen)?[\s·]+)?((?:(?:j|year\s*)[23]\s+)?(?:block|tb)\s*\d+[ab]?)(?:\s*·.+)?$/);
+  return match ? registeredBlock(match[1])?.atlasId ?? null : null;
 }
 
 export function isProtectedAltfragenCatalog(id: string): boolean {
-  return isYearOneCatalog(id) || !!ekpCatalog(id) || !!mc1Catalog(id) || !!mc2Catalog(id) || !!examPool(id);
+  return isYearOneCatalog(id) || !!ekpCatalog(id) || !!mc1Catalog(id) || !!managedCatalog(id) || !!examPool(id);
 }
 
 export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
@@ -31,20 +30,20 @@ export function altfragenCatalogBlocks(assessment: Catalog): readonly string[] {
   if (isYearOneCatalog(assessment.id)) return [registeredBlock(assessment.id)!.atlasId];
   const known = mc1Catalog(assessment.id);
   if (known) return known.blocks;
-  const spring = mc2Catalog(assessment.id);
-  if (spring) return [spring.blockId];
+  const slot = managedCatalog(assessment.id);
+  if (slot) return [slot.blockId];
 
   const labels = [assessment.block, assessment.title, assessment.lectureCode];
   const mixed = labels.some((value) => {
     const label = normalizedLabel(value);
     return /\b(blockubergreifend|blockuebergreifend|blocke|bloecke|querschnitt|mischserie|gemischt)\b/.test(label)
-      || /\bblock\s*\d+\s*(?:[-–—/,+&]|und\b|oder\b|bis\b)\s*(?:block\s*)?\d/.test(label);
+      || /\b(?:block|tb)\s*\d+[ab]?\s*(?:[-–—/,+&]|und\b|oder\b|bis\b)\s*(?:(?:block|tb)\s*)?\d/.test(label);
   });
   if (mixed) return [];
 
   const candidates = [...new Set(labels.map(legacyBlock).filter((id): id is string => !!id))];
   if (candidates.length <= 1) return candidates;
-  const [explicitYear] = candidates.filter((id) => id.startsWith("j2-"));
+  const [explicitYear] = candidates.filter((id) => id.startsWith("j"));
   if (candidates.length === 2 && explicitYear && candidates.includes(explicitYear.slice(3))) {
     return [explicitYear];
   }
@@ -61,7 +60,7 @@ export function altfragenCatalogBlockLabel(assessment: Catalog): string | null {
   const knownLabel = mc1CatalogBlockLabel(assessment.id);
   if (knownLabel) return knownLabel;
   const [block] = altfragenCatalogBlocks(assessment);
-  return block ? `Block ${block.slice(-1)}` : null;
+  return block ? `Block ${registeredBlock(block)!.number}` : null;
 }
 
 export function altfragenBlockAccent(blocks: readonly string[]): string {
@@ -92,7 +91,7 @@ export function examPoolId(year: StudyYear, exam: AltfragenExamId) {
 }
 
 export function examPool(id: string) {
-  const match = /^altfragen_mix_(year[12])_(eMC[1-4])$/.exec(id);
+  const match = /^altfragen_mix_(year[123])_(eMC[1-4])$/.exec(id);
   if (!match) return null;
   const year = match[1] as StudyYear;
   const exam = match[2] as ExamId;

@@ -108,7 +108,7 @@ suite("lernwege",async run=>{
     await visit(p,"/assessments?semester=HS2025",search);
     await checkText(p,/1\. Semester/);
     await main(p).getByRole("combobox").first().click();
-    await p.getByRole("option",{name:/2\. Semester · FS 2026/}).click();await checkText(p,/2\. Semester/);
+    await p.getByRole("option",{name:/^2\. Semester · FS$/}).click();await checkText(p,/2\. Semester/);
     await p.locator('nav a[href="/downloads"]:visible').first().click();await p.locator("main input[name=atlas-summary-download-search]").waitFor();
     await checkText(p,/2\. Semester/);
     await main(p).getByRole("link",{name:"Anki-Stapel"}).click();
@@ -171,8 +171,9 @@ suite("lernwege",async run=>{
    assert.match(await body(p),/erste Vorlesung/);assert.doesNotMatch(await body(p),/Letzter Fokus|Fehler wiederholen/);
    await main(p).locator("[data-next]").click();await p.locator(search).waitFor();await checkText(p,/3\. Semester/);
  });
- await run("kein-angebot",{year:"year3",open:false},async p=>{
-   await visit(p,"/assessments?year=year3","main");
-   await checkText(p,/noch keine Übungen/);
+ await run("leere-bloecke",{year:"year3",open:false},async p=>{
+   await visit(p,"/assessments?year=year3","[data-block-id=j3-block1]");
+   await checkText(p,/Noch keine Übungen/);
+   assert.equal(await main(p).locator("[data-readiness],[data-exercise]").count(),0);
  });
 }).catch(e=>{console.error(e);process.exitCode=1});

@@ -104,7 +104,7 @@ export function normalizeAssessmentSubject(
     "philosoph", "was ist eine krankheit", "medizinische evidenz"
   ])) return "Medical Humanities";
 
-  const blockNumber = normalizeText(assessment.block || "").match(/\bblock\s*([5-9])\b/)?.[1];
+  const blockNumber = normalizedBlockId(assessment.block || "")?.match(/^block([5-9])$/)?.[1];
   if (blockNumber === "5") return "Medical Humanities";
   if (blockNumber === "6") return "Public Health / Epidemiologie";
   if (blockNumber === "7") return "Psychosoziale Medizin";

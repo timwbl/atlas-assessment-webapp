@@ -10,28 +10,33 @@ const {
   examForBlock,
   studyProfileForLegacyId,
   semesterConfig,
+  legacySemesterId, defaultStudySettings, settingsForSemester, matchesStudyProfile,
 } = require("../../lib/studyProgram");
 const { practiceScope, blockPoolId } = require("../../lib/practicePool");
 const { assessmentMatchesLibraryBlock } = require("../../lib/assessmentCatalog");
 const { exerciseLibraryHref } = require("../../lib/librarySelection");
 const {
-  altfragenCatalogBlocks,
+  altfragenCatalogBlocks, altfragenCatalogBlockLabel, examPool,
   catalogMatchesExam,
   isProtectedAltfragenCatalog,
   examSelection,
 } = require("../../lib/altfragenCatalog");
 const {
-  getSummaryBlock,
+  createAltfragenBlockAssignment, getSummaryBlock, DOWNLOAD_SEMESTERS, semesterTitle,
   getAltfragenDocumentBlock,
   downloadBlocksForSemester,
 } = require("../../lib/summaryDownloads");
 const { examTerms } = require("../../lib/examSemester");
 
 assert.deepEqual(
-  ["HS2025", "FS2026", "HS2026", "FS2027"].map((t) => downloadBlocksForSemester(t).length),
-  [4, 5, 3, 3],
+  ["HS2025", "FS2026", "HS2026", "FS2027", "HS2027", "FS2028"].map((t) => downloadBlocksForSemester(t).length),
+  [4, 5, 3, 3, 5, 6],
 );
-assert.equal(blockRegistry.length, 15);
+assert.deepEqual(DOWNLOAD_SEMESTERS.map(({id})=>semesterTitle(id)), [
+  "1. Semester · HS", "2. Semester · FS", "3. Semester · HS",
+  "4. Semester · FS", "5. Semester · HS", "6. Semester · FS",
+]);
+assert.equal(blockRegistry.length, 26);
 assert.equal(blockAreas.length, 4);
 for (const key of ["id", "atlasId", "downloadId", "catalogId", "name"]) {
   assert.equal(new Set(blockRegistry.map((b) => b[key])).size, blockRegistry.length, key);
@@ -40,7 +45,7 @@ for (const b of blockRegistry) {
   const { year, number, term, studyYear, exam, atlasId, id } = b;
   assert.equal(id, "j" + year + "-block" + number);
   assert.equal(atlasId, year === 1 ? "block" + number : id);
-  const old = (year === 1 ? "" : "J2 ") + "Block " + number;
+  const old = (year === 1 ? "" : "J" + year + " ") + "Block " + number;
   for (const value of [id, atlasId, b.downloadId, b.catalogId, old, b.label, blockTitle(id)]) {
     assert.equal(registeredBlock(value), b, value);
     assert.equal(normalizedBlockId(value), atlasId, value);
@@ -49,6 +54,10 @@ for (const b of blockRegistry) {
   }
   const profile = studyProfileForLegacyId(term);
   assert.equal(profile.studyYear, studyYear);
+  assert.equal(legacySemesterId(profile.semester, studyYear), term);
+  const settings = settingsForSemester(defaultStudySettings(), profile.semester, studyYear);
+  assert.equal(normalizedBlockId("KV01 · " + old + " · Test"),atlasId);
+  assert.equal(examPool("altfragen_mix_" + studyYear + "_" + exam).year, studyYear);
   assert.equal(examForBlock(old), exam);
   assert.ok(examBlocks(studyYear, exam).includes(b));
   assert.ok(semesterConfig(profile.semester, studyYear).exams[exam].blocks.includes(atlasId));
@@ -61,10 +70,14 @@ for (const b of blockRegistry) {
   assert.equal(exerciseLibraryHref({ id: "exercise", block: old }), blockHref("exercises", b));
   const past = { id: b.catalogId, block: "Altfragen", title: "", lectureCode: "" };
   assert.deepEqual(altfragenCatalogBlocks(past), [atlasId]);
+  assert.equal(altfragenCatalogBlockLabel(past), "Block " + number);
+  assert.equal(createAltfragenBlockAssignment(["altfragen-" + b.downloadId]).blockTitle, "Block " + number);
+  assert.deepEqual(altfragenCatalogBlocks({...past,id:"legacy",block:"Altfragen · " + old}), [atlasId]);
   assert.equal(examSelection(past), blockHref("past", b));
   assert.ok(catalogMatchesExam(past, studyYear, exam));
   assert.ok(!catalogMatchesExam(past, year === 1 ? "year2" : "year1", exam));
   for (const other of blockRegistry) {
+    assert.equal(matchesStudyProfile({block:other.atlasId,title:"",lectureCode:""},settings),other.term===term);
     assert.equal(assessmentMatchesLibraryBlock({ block: other.id }, file), other === b);
   }
   for (const area of blockAreas) {
@@ -90,7 +103,13 @@ assert.equal(registeredBlock("j2-block2").icon, "metabolism");
 for (const invalid of [
   "j2-block7",
   "HS2026-block-5",
-  "J3 Block 1",
+  "J3 Block 9",
+  "J3 Block 11",
+  "J3 Block 9c",
+  "TB9",
+  "j2-block9a",
+  "Block 10",
+  "J4 Block 2",
   "2. Jahr · Block 8",
   "eMC1",
   "KV 1",
@@ -101,6 +120,29 @@ for (const invalid of [
   assert.equal(normalizedBlockId(invalid), null, invalid);
 }
 assert.deepEqual(examBlocks("year4", "EKP"), []);
-console.log(
-  "15 blocks, 60 menu routes, 225 document assignments, legacy scopes, names and protected catalogue IDs verified.",
-);
+const third = blockRegistry.filter(b=>b.year===3);
+assert.deepEqual(third.map(b=>b.number),[1,2,3,4,5,6,7,8,"9a","9b",10]);
+assert.deepEqual(third.map(b=>b.color), [
+  "#A40848","#BF1818","#ED5E00","#F89E15","#1E7022","#005B4D","#007783","#0957B9","#182588","#351796","#5C0D8F",
+]);
+const {exerciseExamPools,practiceExamId}=require("../../lib/practicePool");
+const {resolveTerm}=require("../../lib/learningLocation");
+const {managedCatalog,catalogFamily}=require("../../lib/managedAltfragen");
+const {blockChoices}=require("../../lib/editorial/model");
+for (const b of third) {
+  const n=b.number;
+  assert.ok(blockChoices.includes("J3 Block "+n));
+  assert.equal(registeredBlock("TB"+n),b);
+  assert.equal(normalizedBlockId("TB"+n+" - "+b.name),b.atlasId);
+  assert.equal(normalizedBlockId("assessment_j3_block"+n+"_kv01"),b.atlasId);
+  assert.equal(catalogFamily(b.studyYear,b.exam),managedCatalog(b.catalogId).family);
+  assert.equal(practiceScope(practiceExamId("year3",b.exam)).year,"year3");
+  assert.deepEqual(resolveTerm(new URL(blockHref("files",b),"https://atlas.test").searchParams,defaultStudySettings()),
+    {year:"year3",semester:b.term});
+}
+const samples=blockRegistry.map(b=>({id:"exercise-"+b.id,block:b.atlasId,active:true,lectureCode:"KV01",title:"",questionIds:["q"]}));
+assert.deepEqual(exerciseExamPools("FS2028",null,samples)[0].blocks,["6","7","8","9a","9b","10"]);
+assert.deepEqual(exerciseExamPools("HS2027",null,[]),[]);
+assert.throws(()=>createAltfragenBlockAssignment(["altfragen-HS2027-block-2","altfragen-FS2028-block-9a"]));
+assert.deepEqual(altfragenCatalogBlocks({id:"legacy",block:"Altfragen · J3 Block 9a",title:"TB9a/9b",lectureCode:""}),[]);
+console.log("26 blocks, 104 menu routes, 676 document assignments, semester filters, legacy scopes and protected catalogue IDs verified.");

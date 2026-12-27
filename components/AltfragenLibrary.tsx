@@ -49,7 +49,7 @@ import { useUserStudyContext } from "./study/UserStudyProvider";
 import { readTab, type Term } from "@/lib/learningLocation";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { semesterFour } from "@/lib/semesterFour";
+import { catalogFamily, managedCatalogs } from "@/lib/managedAltfragen";
 import type {
   AssessmentProgress,
   AssessmentSummary,
@@ -91,8 +91,8 @@ export function AltfragenLibrary() {
     }
   }, [hydrated,settings.studyYear]);
 
-  const spring = year === "year2" && scope === "eMC2";
-  const family = year === "year1" ? "year1" : year === "year2" ? (spring ? "mc2" : "mc1") : year === "year4" ? "ekp" : null;
+  const family = catalogFamily(year, scope);
+  const slots = managedCatalogs.filter(slot => slot.family === family);
   const selectedFamily=scope ? family : null;
   const [loadedFamily, setLoadedFamily] = useState("");
   const [catalogError, setCatalogError] = useState("");
@@ -365,7 +365,7 @@ export function AltfragenLibrary() {
                 <p className="eyebrow">{STUDY_YEARS.find(({ id }) => id === year)?.label}</p>
                 <h2 className="text-3xl font-black">{examLabel(scope)}</h2>
               </div>
-              {spring ? <span className="pill">{examCatalogs.length} von {semesterFour.length} Katalogen verfügbar</span>
+              {slots.length > 0 ? <span className="pill">{examCatalogs.length} von {slots.length} Katalogen verfügbar</span>
                 : <span className="pill">{filtered.length} {scope === "EKP"
                 ? filtered.length === 1 ? "Katalog" : "Kataloge"
                 : filtered.length === 1 ? "Übung" : "Übungen"}</span>}

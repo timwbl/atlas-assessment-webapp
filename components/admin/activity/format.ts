@@ -1,3 +1,4 @@
+import { registeredBlock } from "@/lib/blockRegistry";
 import type { Context, Metric, Period, Status } from "@/lib/activity/reports";
 
 const zone = "Europe/Zurich";
@@ -70,7 +71,8 @@ export function description(item:Context) {
 }
 export function blockName(id?:string) {
   if (!id) return "";
-  return id==="mixed" ? "Blockübergreifend" : (id.startsWith("j2-")?"J2":"J1")+" · Block "+id.slice(-1);
+  const block = registeredBlock(id);
+  return block ? `J${block.year} · Block ${block.number}` : id==="mixed" ? "Blockübergreifend" : id;
 }
 export function modeName(item:Context) {
   return item.mode ? modes[item.mode] : "–";

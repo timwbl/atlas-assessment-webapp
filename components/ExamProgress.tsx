@@ -12,6 +12,7 @@ import {
   type ReadinessComponent,
 } from "@/lib/examInsights";
 import { learningPhase, profileExams, profileTerm, type ExamTerm } from "@/lib/examSemester";
+import { registeredBlock } from "@/lib/blockRegistry";
 import { examLabel } from "@/lib/studyProgram";
 import { useUserStudyContext } from "./study/UserStudyProvider";
 import { useExamSupplement } from "./useExamSupplement";
@@ -204,7 +205,7 @@ function BlockHint({ focus, exam }: { focus: ExamFocus; exam: string }) {
     <Link prefetch={false} href={focus.href} className={styles.blockHint}>
       <div>
         <strong>
-          {exam} · Block {focus.block.slice(-1)} wiederholen
+          {exam} · Block {registeredBlock(focus.block)?.number} wiederholen
         </strong>
         <span>
           Bei {focus.missed} von {focus.total} Fragen war deine letzte Antwort falsch. Gezählt werden die letzten

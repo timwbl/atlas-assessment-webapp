@@ -6,7 +6,7 @@ import {
   STUDY_YEARS,
 } from "../studyProgram";
 import { ekpCatalog, isEkpSelfTest, isEkpPractice } from "../ekpAltfragen";
-import { mc2Catalog } from "../semesterFour";
+import { managedCatalog } from "../managedAltfragen";
 import { mc1Catalog, yearOneCatalogIds } from "../mc1Altfragen";
 import type { Assessment, AssessmentQuestion, QuestionReviewStatus } from "../types";
 import type { QuestionReport } from "../questionReports";
@@ -15,7 +15,7 @@ import type { QuestionQualityFlag as Flag } from "../questionQuality";
 export const blockChoices = STUDY_YEARS.filter((y) => y.available).flatMap(({ id }) =>
   semestersForStudyYear(id).flatMap((term) =>
     Object.values(semesterConfig(term, id)?.exams || {}).flatMap(
-      (exam) => exam?.blocks.map((b) => b.replace(/^j(\d+)-/, "J$1 ").replace(/block(\d+)$/, "Block $1")) || [],
+      (exam) => exam?.blocks.map((b) => b.replace(/^j(\d+)-/, "J$1 ").replace(/block(\d+[ab]?)$/, "Block $1")) || [],
     ),
   ),
 );
@@ -23,7 +23,7 @@ export const ruleVersion = "2026.12.25";
 export type Group = "Übung" | "Altfrage" | "EKP-Prüfung" | "EKP-Selbsttest";
 export function family(id: string): Group {
   if (ekpCatalog(id)) return isEkpSelfTest(id) ? "EKP-Selbsttest" : "EKP-Prüfung";
-  return mc1Catalog(id) || mc2Catalog(id) || yearOneCatalogIds.includes(id) ? "Altfrage" : "Übung";
+  return mc1Catalog(id) || managedCatalog(id) || yearOneCatalogIds.includes(id) ? "Altfrage" : "Übung";
 }
 export function identity(id: string, q: string) {
   return JSON.stringify([family(id), id, q]);
@@ -33,7 +33,7 @@ export function study(a: Pick<Assessment, "id" | "title" | "block" | "lectureCod
   if (ekpCatalog(a.id)) return { year: "J4", term: "EKP", exam: "EKP", block: "", scope: "EKP" };
   const blocks = mc1Catalog(a.id)?.blocks;
   const yearOne = yearOneCatalogIds.indexOf(a.id);
-  const id = blocks?.[0] || mc2Catalog(a.id)?.blockId || (yearOne >= 0 ? "block" + (yearOne + 1) : blockIdForContent(a));
+  const id = blocks?.[0] || managedCatalog(a.id)?.blockId || (yearOne >= 0 ? "block" + (yearOne + 1) : blockIdForContent(a));
   const exam = id ? examForBlock(id) : null;
   for (const y of STUDY_YEARS.filter((y) => y.available)) {
     for (const sem of semestersForStudyYear(y.id)) {

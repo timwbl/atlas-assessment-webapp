@@ -270,7 +270,6 @@ function StudySettings() {
     </div>
     <p className={styles.hint}>
       {studyYear === "year4" ? "EKP-Übungsfragen und den Selbsttest findest du unter «Übungen». Für Altprüfungsfragen brauchst du eine separate Freigabe." :
-       studyYear === "year3" ? "Inhalte für das 3. Studienjahr folgen. Du kannst die Übungen anderer Studienjahre öffnen." :
        !studyYear ? "Wähle ein Studienjahr, um deine Prüfungsübersicht einzurichten." :
        !semester ? "Wähle dein Semester für die Prüfungsübersicht." :
        isAdmin ? "Die Auswahl gilt für deine Prüfungsübersicht. Als Admin siehst du weiterhin alle Studienjahre." :

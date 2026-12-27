@@ -3,8 +3,8 @@ import { NextResponse } from "next/server";
 import { renderAssessmentPdf, renderAssessmentReviewPdf } from "./assessmentPdf";
 import { canExportAssessment, authenticateRequest } from "./serverAuth";
 import { loadServerAssessmentById } from "./serverAssessments";
-import { mc2Catalog } from "./semesterFour";
-import { loadMc2Assessment } from "./serverMc2Altfragen";
+import { managedCatalog } from "./managedAltfragen";
+import { loadManagedAssessment } from "./serverManagedAltfragen";
 import { loadMc1Assessment } from "./serverMc1Altfragen";
 import { ekpCatalog } from "./ekpAltfragen";
 import { loadEkpAssessment } from "./serverEkpAltfragen";
@@ -106,7 +106,7 @@ export async function handleAssessmentReviewPdfExport(request: Request, id: stri
 function loadExportAssessment(id: string, includeDraft: boolean,headers:Headers) {
   if (examPool(id)) return loadExamPool(id,sourceHeader(headers));
   if (ekpCatalog(id)) return loadEkpAssessment(id, includeDraft);
-  if (mc2Catalog(id)) return loadMc2Assessment(id);
+  if (managedCatalog(id)) return loadManagedAssessment(id);
   return (mc1Catalog(id) || isYearOneCatalog(id)) ? loadMc1Assessment(id) : loadServerAssessmentById(id);
 }
 

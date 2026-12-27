@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { QuizEngine } from "@/components/QuizEngine";
 import { AdminAltfragenCatalogImport } from "@/components/AdminMc1CatalogImport";
-import { mc2Catalog, semesterFour } from "@/lib/semesterFour";
+import { managedCatalog, managedCatalogs } from "@/lib/managedAltfragen";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { effective, type Data, type Detail, type ListResult, type Evidence } from "@/lib/editorial/model";
 import type { Assessment } from "@/lib/types";
@@ -97,13 +97,13 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
         </details>
       )}
       <details className={s.surface}>
-        <summary>{past ? "eMC2-Altfragen als Entwurf importieren" : "Neue Übung als Entwurf importieren"}</summary>
+        <summary>{past ? "Block-Altfragen als Entwurf importieren" : "Neue Übung als Entwurf importieren"}</summary>
         {past ? (
           <>
             <p>Pro Block eine JSON-Datei mit der passenden Kennung und Blockbezeichnung importieren. Der Entwurf bleibt bis zur Freigabe privat.</p>
-            {semesterFour.map(slot => (
+            {managedCatalogs.map(slot => (
               <div className={s.rule} key={slot.catalogId}>
-                <strong>Block {slot.number} · {slot.subtitle}</strong>
+                <strong>{slot.label} · {slot.exam} · {slot.subtitle}</strong>
                 <small>{!sets ? "Wird geprüft" : sets.some(a => a.id === slot.catalogId) ? "Bereits angelegt" : "Noch leer"}</small>
                 <span className="break-words"><code>{slot.catalogId}</code> · {slot.catalogBlock}</span>
               </div>
@@ -114,7 +114,7 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
           Stapel, halte das im Nachweis fest. Bis zur Freigabe bleibt der Entwurf privat.
         </p>}
         <input
-          aria-label={past ? "eMC2-Altfragen importieren" : "Neue Übung importieren"}
+          aria-label={past ? "Block-Altfragen importieren" : "Neue Übung importieren"}
           type="file"
           accept=".json,application/json"
           onChange={async (e) => {
@@ -130,10 +130,10 @@ export default function Catalogs({ type }: { type: "altfragen" | "assessment" })
               if (!r.ok) throw Error(r.errors.slice(0, 8).join(" · "));
               if (!raw.id || raw.questions.some((q: { id?: string }) => !q.id))
                 throw Error("Stabile IDs für Set und Fragen sind erforderlich.");
-              const slot = mc2Catalog(r.value.id);
+              const slot = managedCatalog(r.value.id);
               if (past && (!slot || r.value.block !== slot.catalogBlock))
-                throw Error("Kennung und Block müssen zum selben eMC2-Katalog gehören.");
-              if (!past && slot) throw Error("eMC2-Altfragen unter «Altfragen» importieren.");
+                throw Error("Kennung und Block müssen zum selben Altfragenkatalog gehören.");
+              if (!past && slot) throw Error("Block-Altfragen unter «Altfragen» importieren.");
               if (sets?.some((a) => a.id === r.value.id))
                 throw Error(
                   "Set besteht bereits. Unter Freigabe → Import und Export die Fassungen vergleichen.",

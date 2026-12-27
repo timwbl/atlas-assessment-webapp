@@ -1,7 +1,7 @@
-import { blockTitle } from "./blockRegistry";
+import { blockTitle, registeredBlock } from "./blockRegistry";
 import { blockMatchesExam, examPool, isProtectedAltfragenCatalog, type AltfragenExamId } from "./altfragenCatalog";
 import {
-  examForBlock, examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
+  examsForSemester, isAltfragenValue, isThreeDContent, normalizedBlockId,
   studyProfileForLegacyId, type ExamId, type StudyYear, type UserStudySettings
 } from "./studyProgram";
 import { EKP_CATALOG, isEkpExercise } from "./ekpAltfragen";
@@ -16,13 +16,12 @@ export const practiceExamId = (year:StudyYear,exam:AltfragenExamId) => `exam-rea
 export function practiceScope(segment:string):PracticeScope | null {
   // App Router page params can retain encoded colons, API params may be decoded.
   const id = segment.replace(/%3a/gi,":");
-  const block = /^block-readiness:((?:j2-)?block[1-9])$/.exec(id)?.[1];
-  if (block) {
-    const year = block.startsWith("j2-") ? "year2" : "year1";
-    const exam = examForBlock(block);
-    return exam && blockMatchesExam(block,year,exam) ? {id,block,year,exam} : null;
+  if (id.startsWith("block-readiness:")) {
+    const block = id.slice("block-readiness:".length);
+    const entry = registeredBlock(block);
+    return entry?.atlasId === block ? {id, block, year: entry.studyYear, exam: entry.exam} : null;
   }
-  const parts = /^exam-readiness:(year[12]):(eMC[1-4])$/.exec(id);
+  const parts = /^exam-readiness:(year[123]):(eMC[1-4])$/.exec(id);
   if (!parts) return null;
   const pool = examPool(`altfragen_mix_${parts[1]}_${parts[2]}`);
   return pool ? {id,...pool} : null;
@@ -77,7 +76,7 @@ export function exerciseExamPools(semester:string, exam:ExamId|null, catalogs:As
     if (!scope) return [];
     const sources=catalogs.filter(item=>matchesScope(item,scope) && item.questionIds.length>0);
     if (!sources.length) return [];
-    const blocks=[...new Set(sources.map(item=>practiceBlock(item)!.slice(-1)))].sort();
+    const blocks=[...new Set(sources.map(item=>String(registeredBlock(practiceBlock(item))!.number)))].sort((a,b)=>a.localeCompare(b,"de",{numeric:true}));
     return [{id:scope.id,exam:name,sources,blocks}];
   });
 }
@@ -119,7 +118,7 @@ export function buildPracticeRound(scope:PracticeScope,items:Assessment[],ids:st
     }
   }
   if (questions.size!==ids.length) return null;
-  return {id:scope.id,block:scope.block ? `Block ${scope.block.slice(-1)}` : scope.exam,lectureCode:scope.exam,
+  return {id:scope.id,block:scope.block ? `Block ${registeredBlock(scope.block)!.number}` : scope.exam,lectureCode:scope.exam,
     title:`${practiceTitle(scope)} · Kurztraining`,sourceSummary:"Übungsfragen aus dem gewählten Bereich",
     questions:ids.map(id=>questions.get(id)!),learningObjectives:[...labels].map(([id,text])=>({id,text}))};
 }

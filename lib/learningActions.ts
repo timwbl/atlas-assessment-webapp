@@ -2,7 +2,8 @@ import { isEkpSelfTest, isEkpExercise } from "./ekpAltfragen";
 import { formatBlockLabel } from "./blockLabels";
 import { practiceHistory } from "./practiceHistory";
 import { practiceExamId, practiceHref, practiceScope, practiceTitle, matchesScope } from "./practicePool";
-import { blockIdForContent, examForBlock } from "./studyProgram";
+import { registeredBlock } from "./blockRegistry";
+import { blockIdForContent, STUDY_PROGRAM_CONFIG } from "./studyProgram";
 import { matchesReview } from "./training";
 import type { AssessmentProgress, AssessmentSummary } from "./types";
 
@@ -26,9 +27,7 @@ export function openRounds(items: AssessmentSummary[], progress: Progress) {
         : practiceTitle(scope!) + " · Kurztraining";
       const context = item
         ? formatBlockLabel(item.block)
-        : scope!.year === "year1"
-          ? "1. Studienjahr"
-          : "2. Studienjahr";
+        : STUDY_PROGRAM_CONFIG[scope!.year].label;
       return [
         {
           id: s.assessmentId,
@@ -64,17 +63,15 @@ export const reviewKinds = [
 
 export function studyActions(items: AssessmentSummary[], progress: Progress) {
   const history = practiceHistory(items, progress);
-  const multiYear = new Set(items.map((a) => blockIdForContent(a)?.startsWith("j2-"))).size > 1;
+  const multiYear = new Set(items.map((a) => registeredBlock(blockIdForContent(a))?.year)).size > 1;
   const groups = new Map<string, { label: string; items: AssessmentSummary[] }>();
   for (const item of items) {
-    const block = blockIdForContent(item),
-      exam = block && examForBlock(block);
-    const year = block?.startsWith("j2-") ? "year2" : "year1";
-    const id = exam ? practiceExamId(year, exam) : item.id;
+    const block = registeredBlock(blockIdForContent(item));
+    const id = block ? practiceExamId(block.studyYear, block.exam) : item.id;
     const scope = practiceScope(id);
     if (!isEkpExercise(id) && (!scope || !matchesScope(item, scope))) continue;
     const group = groups.get(id) || {
-      label: exam ? (multiYear ? (year === "year1" ? "1. Jahr · " : "2. Jahr · ") : "") + exam : isEkpSelfTest(id) ? "EKP · Selbsttest" : "EKP · Übungsfragen",
+      label: block ? (multiYear ? block.year + ". Jahr · " : "") + block.exam : isEkpSelfTest(id) ? "EKP · Selbsttest" : "EKP · Übungsfragen",
       items: [],
     };
     group.items.push(item);

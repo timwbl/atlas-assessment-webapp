@@ -1,4 +1,4 @@
-import { examBlocks, registeredBlock } from "./blockRegistry";
+import { blockRegistry, examBlocks, registeredBlock, type BlockTerm } from "./blockRegistry";
 import { isEkpExercise } from "./ekpAltfragen";
 import type { AssessmentSummary } from "./types";
 
@@ -84,8 +84,21 @@ export const STUDY_PROGRAM_CONFIG = {
   },
   year3: {
     label: "3. Studienjahr",
-    available: false,
-    semesters: {}
+    available: true,
+    semesters: {
+      hs: {
+        label: "5. Fachsemester",
+        shortLabel: "HS · eMC1",
+        exams: { eMC1: { label: "eMC1", blocks: examBlocks("year3", "eMC1").map(b => b.atlasId) } },
+        defaultExamGroup: ["eMC1"]
+      },
+      fs: {
+        label: "6. Fachsemester",
+        shortLabel: "FS · eMC2",
+        exams: { eMC2: { label: "eMC2", blocks: examBlocks("year3", "eMC2").map(b => b.atlasId) } },
+        defaultExamGroup: ["eMC2"]
+      }
+    }
   },
   year4: {
     label: "4. Studienjahr",
@@ -97,7 +110,7 @@ export const STUDY_PROGRAM_CONFIG = {
 export const STUDY_YEARS: Array<{ id: StudyYear; label: string; available: boolean }> = [
   { id: "year1", label: "1. Studienjahr", available: true },
   { id: "year2", label: "2. Studienjahr", available: true },
-  { id: "year3", label: "3. Studienjahr", available: false },
+  { id: "year3", label: "3. Studienjahr", available: true },
   { id: "year4", label: "4. Studienjahr", available: true }
 ];
 
@@ -237,11 +250,12 @@ export function normalizedBlockId(value: string): string | null {
   if (known) return known.atlasId;
   const normalized = normalizeText(value);
   if (/^(?:hs|fs)\d{4} block /.test(normalized)) return null;
-  const j2Match = normalized.match(/\bj2[\s-]*block\s*([1-6])\b/)
-    || normalized.match(/\byear\s*2[\s-]*block\s*([1-6])\b/)
-    || normalized.match(/\b2\.\s*(?:studien)?jahr[\s\S]*?\bblock\s*([1-6])\b/);
-  if (j2Match) return `j2-block${j2Match[1]}`;
-  if (/\b(?:j[2-9]|year\s*[2-9]|[2-9]\.\s*(?:studien)?jahr)\b/.test(normalized)) return null;
+  const scoped = normalized.match(/\b(?:j|sj|year\s*)([2-9])\s*(?:block|tb)\s*(\d+[ab]?)\b/)
+    || normalized.match(/\b([2-9])\.\s*(?:studien)?jahr[\s\S]*?\b(?:block|tb)\s*(\d+[ab]?)\b/);
+  if (scoped) return registeredBlock(`j${scoped[1]}-block${scoped[2]}`)?.atlasId ?? null;
+  if (/\b(?:(?:j|sj|year\s*)[2-9]|[2-9]\.\s*(?:studien)?jahr)\b/.test(normalized)) return null;
+  const topic = normalized.match(/\btb\s*(\d+[ab]?)\b/);
+  if (topic) return registeredBlock("tb" + topic[1])?.atlasId ?? null;
 
   const match = normalized.match(/\bblock\s*([1-9])\b/) || normalized.match(/^([1-9])$/);
   return match ? `block${match[1]}` : null;
@@ -252,22 +266,16 @@ export function studySemesterForLegacyId(value: string): StudySemester | null {
 }
 
 export function studyProfileForLegacyId(value: string): { studyYear: StudyYear; semester: StudySemester } | null {
-  if (value === "HS2025") return { studyYear: "year1", semester: "hs" };
-  if (value === "FS2026") return { studyYear: "year1", semester: "fs" };
-  if (value === "HS2026") return { studyYear: "year2", semester: "hs" };
-  if (value === "FS2027") return { studyYear: "year2", semester: "fs" };
-  return null;
+  const block = blockRegistry.find(b => b.term === value);
+  return block ? { studyYear: block.studyYear, semester: value.startsWith("HS") ? "hs" : "fs" } : null;
 }
 
 export function legacySemesterId(
   value: StudySemester | null,
   studyYear: StudyYear | null = "year1"
-): "HS2025" | "FS2026" | "HS2026" | "FS2027" | null {
-  if (studyYear === "year1" && value === "hs") return "HS2025";
-  if (studyYear === "year1" && value === "fs") return "FS2026";
-  if (studyYear === "year2" && value === "hs") return "HS2026";
-  if (studyYear === "year2" && value === "fs") return "FS2027";
-  return null;
+): BlockTerm | null {
+  if (!value || !studyYear) return null;
+  return blockRegistry.find(b => b.studyYear === studyYear && b.term.startsWith(value.toUpperCase()))?.term ?? null;
 }
 
 // EKP has one public exercise set across the entire year. Keep this scope

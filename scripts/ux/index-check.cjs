@@ -73,7 +73,7 @@ const same = async (label) => {
   await same("Basis");
   const all = (await api.loadAssessmentFiles()).flatMap((row) => (row.assessment ? [row.assessment] : []));
   const classified = new Set();
-  for (const term of ["HS2025", "FS2026", "HS2026", "FS2027"]) {
+  for (const term of ["HS2025", "FS2026", "HS2026", "FS2027", "HS2027", "FS2028"]) {
     const p = studyProfileForLegacyId(term);
     const settings = settingsForSemester(defaultStudySettings(), p.semester, p.studyYear);
     const selected = all.filter((a) => matchesStudyProfile(a, settings));

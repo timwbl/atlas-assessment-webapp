@@ -109,7 +109,7 @@ export function ExamDashboard({initialTerm,initialExam,initialFocus}:{initialTer
   const resume=today && progress[today.id]?.activeSession;
   const running=!!progress[mix]?.activeSession?.questionOrder.length;
   function selectTerm(id:string, selectedExam?:string) {
-    if ((id!==term?.id || selectedExam!==exam) && /^year[12]-/.test(id)) animateBlockGroup("progress");
+    if ((id!==term?.id || selectedExam!==exam) && /^year[123]-/.test(id)) animateBlockGroup("progress");
     setChoice({id,exam:selectedExam,owner});
     setFocus("");
     const params = new URLSearchParams({term:id});

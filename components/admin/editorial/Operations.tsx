@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { exams } from "@/lib/examCountdown";
+import { semesterTitle } from "@/lib/summaryDownloads";
 import { SALE_START, SALE_END } from "@/lib/christmasOffer";
 import { zurich } from "@/lib/editorial/time";
 import { identity, type Data, type ListResult } from "@/lib/editorial/model";
@@ -358,7 +359,7 @@ export function AssetVersions({
                     ))}
                   </select>
                   <p>
-                    <b>{v.title}</b> · {v.semester} · {v.block}
+                    <b>{v.title}</b> · {semesterTitle(v.semester)} · {v.block}
                   </p>
                   <p>
                     {v.file || v.rating + " / 10"} · {v.description}

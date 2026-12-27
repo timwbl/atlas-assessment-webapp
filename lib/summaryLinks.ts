@@ -237,19 +237,19 @@ function scoreSummaryCandidate(download: SummaryDownload, assessment: LectureIde
 function candidateBlockIds(assessment: LectureIdentity): Set<string> {
   // Block numbers repeat between study years. Determine the curriculum first;
   // title similarity or upload dates must never bridge those years.
-  const explicitYear2 = [assessment.block, assessment.id]
+  const scopedBlock = [assessment.block, assessment.id]
     .map((value) => blockIdForContent(value))
-    .find((id) => id?.startsWith("j2-block"));
-  const canonicalId = explicitYear2 || blockIdForContent(assessment);
+    .find((id) => id?.startsWith("j"));
+  const canonicalId = scopedBlock || blockIdForContent(assessment);
   if (!canonicalId) return new Set();
   return new Set(SUMMARY_BLOCKS
     .filter((block) => (block.canonicalBlockId || `block${extractBlockNumber(block.id)}`) === canonicalId)
     .map((block) => block.id));
 }
 
-function extractBlockNumber(value: unknown): number | null {
-  const match = String(value || "").match(/(?:block|j2-block|alt-block)[\s_-]*(\d+)/i);
-  return match ? Number(match[1]) : null;
+function extractBlockNumber(value: unknown): string | null {
+  const match = String(value || "").match(/(?:block|tb)[\s_-]*(\d+[ab]?)\b/i);
+  return match ? match[1].toLowerCase() : null;
 }
 
 function normalizePage(value?: number): number | undefined {

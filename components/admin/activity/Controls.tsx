@@ -4,14 +4,13 @@ import { useState, type ReactNode } from "react";
 import { CalendarDays, ChevronDown, ListFilter, X } from "lucide-react";
 import { AtlasDialog } from "@/components/ui/AtlasDialog";
 import type { Filters, Period } from "@/lib/activity/reports";
+import { blockRegistry } from "@/lib/blockRegistry";
 import { blockName, formats, keyDay, modes, periods } from "./format";
 import s from "./Activity.module.css";
 
 type Props={filters:Filters; update:(f:Filters)=>void};
 const years=Object.fromEntries([1,2,3,4,5,6].map(n=>[n,n+". Studienjahr"]));
-const blocks=Object.fromEntries(["","j2-"].flatMap(prefix=>Array.from({length:prefix?6:9},(_,i)=>{
-  const id=prefix+"block"+(i+1);return [id,blockName(id)];
-})));
+const blocks=Object.fromEntries(blockRegistry.map(({atlasId})=>[atlasId,blockName(atlasId)]));
 const fields = [
   ["year","Studienjahr",{...years,unknown:"Ohne Angabe"}],
   ["semester","Semester",{hs:"Herbstsemester",fs:"Frühlingssemester"}],

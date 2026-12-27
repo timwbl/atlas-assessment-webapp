@@ -93,7 +93,7 @@ function Files({term,downloads,settings,hydrated,error,reload,title,anki}:{
   function chooseExam(value:ExamId|null){setExam(value);setFocus("",value);}
   return <>
     <div className={styles.controls}>
-      <ExerciseTerm term={term} compact/>
+      <ExerciseTerm term={term}/>
       <label className={styles.search}>
         <Search aria-hidden size={20}/>
         <input type="search" aria-label={title+" suchen"} name={anki?"atlas-anki-search":"atlas-summary-download-search"}

@@ -1,6 +1,6 @@
 "use client";
 
-import { blockRegistry, type BlockTerm } from "./blockRegistry";
+import { blockRegistry, teachingTerms, type BlockTerm } from "./blockRegistry";
 import { getCurrentProfile } from "./cloudProgress";
 import { ensureSession, getStoredSession, getSupabaseConfig, isSupabaseConfigured, publicStorageUrl, restRequest, storageRequest } from "./supabaseClient";
 
@@ -94,12 +94,7 @@ type ChunkManifest = {
   fileSize: number;
 };
 
-export const DOWNLOAD_SEMESTERS: Array<{ id: SemesterId; title: string; order: number }> = [
-  { id: "HS2025", title: "1. Fachsemester", order: 1 },
-  { id: "FS2026", title: "2. Fachsemester", order: 2 },
-  { id: "HS2026", title: "3. Fachsemester", order: 3 },
-  { id: "FS2027", title: "4. Fachsemester", order: 4 }
-];
+export const DOWNLOAD_SEMESTERS = teachingTerms;
 
 export const SUMMARY_BLOCKS: SummaryBlock[] = DOWNLOAD_SEMESTERS.flatMap(({ id: semester }) => {
   const blocks: SummaryBlock[] = blockRegistry.filter(b => b.term === semester).map((b,index) => ({

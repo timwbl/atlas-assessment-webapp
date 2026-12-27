@@ -29,15 +29,11 @@ export function useExerciseTerm() {
   return {year,semester,select,owner,params} as const;
 }
 
-export function ExerciseTerm({term,compact=false}:{term:ReturnType<typeof useExerciseTerm>;compact?:boolean}) {
+export function ExerciseTerm({term}:{term:ReturnType<typeof useExerciseTerm>}) {
   const {year,semester,select}=term;
   const options=[
-      ...DOWNLOAD_SEMESTERS.map(item=>({
-        value:item.id as string,
-        shortLabel:item.order+". Semester"+(compact?"":" · "+item.id.slice(0,2)+item.id.slice(-2)),
-        label:item.order+". Semester · "+item.id.slice(0,2)+" "+item.id.slice(2)
-      })),
-      {value:"year3",label:"3. Studienjahr"},{value:"year4",label:"4. Studienjahr · EKP"}
+      ...DOWNLOAD_SEMESTERS.map(({id,title})=>({value:id, label:title})),
+      {value:"year4",label:"4. Studienjahr · EKP"}
     ];
   const value=semester || year || "";
   const current=options.find(item=>item.value===value);
@@ -47,7 +43,7 @@ export function ExerciseTerm({term,compact=false}:{term:ReturnType<typeof useExe
     onChange={(value:string)=>{
       const profile=studyProfileForLegacyId(value);
       if(profile)select(profile.studyYear,value as SemesterId);
-      else if(value==="year3"||value==="year4")select(value);
+      else if(value==="year4")select(value);
     }} />;
 }
 

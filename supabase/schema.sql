@@ -21,7 +21,7 @@ create table if not exists public.user_progress (
 create table if not exists public.summary_downloads (
   id text primary key,
   title text not null,
-  semester text not null check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027')),
+  semester text not null check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027', 'HS2027', 'FS2028')),
   block_id text not null,
   block_title text not null,
   description text,
@@ -55,7 +55,7 @@ create table if not exists public.summary_links (
 
 create table if not exists public.assessment_block_recommendations (
   id text primary key,
-  semester text not null check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027')),
+  semester text not null check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027', 'HS2027', 'FS2028')),
   block_id text not null,
   block_title text not null,
   rating integer check (rating between 1 and 10),
@@ -113,11 +113,11 @@ alter table public.summary_downloads alter column file_data drop not null;
 alter table public.summary_downloads drop constraint if exists summary_downloads_semester_check;
 alter table public.summary_downloads
   add constraint summary_downloads_semester_check
-  check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027'));
+  check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027', 'HS2027', 'FS2028'));
 alter table public.assessment_block_recommendations drop constraint if exists assessment_block_recommendations_semester_check;
 alter table public.assessment_block_recommendations
   add constraint assessment_block_recommendations_semester_check
-  check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027'));
+  check (semester in ('HS2025', 'FS2026', 'HS2026', 'FS2027', 'HS2027', 'FS2028'));
 
 insert into storage.buckets (id, name, public, file_size_limit)
 values ('summary-downloads', 'summary-downloads', true, 314572800)

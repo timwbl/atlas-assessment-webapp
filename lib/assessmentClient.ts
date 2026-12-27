@@ -13,6 +13,7 @@ import type {
 } from "./types";
 import { validateAssessment } from "./assessmentValidator";
 import { completeQuestionIndex, normalizeLoadedAssessmentSummaries } from "./assessmentSummary";
+import type { CatalogFamily } from "./managedAltfragen";
 import { isProtectedAltfragenCatalog } from "./altfragenCatalog";
 import { EKP_SELF_TEST_ID, isEkpSelfTest, isEkpPractice } from "./ekpAltfragen";
 import { isAltfragenBlock } from "./altfragenBlock";
@@ -447,7 +448,7 @@ export function prepareEkpSelfTest() {
   });
 }
 
-export async function loadProtectedAltfragenSummaries(family?: "ekp" | "mc1" | "mc2" | "year1", strict=false): Promise<LoadedAssessmentSummary[]> {
+export async function loadProtectedAltfragenSummaries(family?: CatalogFamily, strict=false): Promise<LoadedAssessmentSummary[]> {
   const session = await ensureSession();
   if (!session) {
     if (strict) throw new StudyLoadError(401,"Melde dich erneut an, um die Altfragen zu öffnen.");

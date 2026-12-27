@@ -21,8 +21,7 @@ export function practiceHistory(assessments: AssessmentSummary[], progress: Reco
       Math.max(stamp(result.lastAttemptAt), stamp(session?.lastOpenedAt)));
     if (!last && !seen && !marked && !session) return [];
     const block = blockIdForContent(assessment);
-    const year = block?.startsWith("j2-") ? "2. Jahr" : block ? "1. Jahr" : null;
-    const meta = [year, formatBlockLabel(assessment.block), block && examForBlock(block), assessment.lectureCode]
+    const meta = [formatBlockLabel(block || assessment.block), block && examForBlock(block), assessment.lectureCode]
       .filter(Boolean).join(" · ");
     return [{ assessment, meta, last, seen, wrong, marked, session, score: result.lastScore ?? null }];
   }).sort((a, b) => b.last - a.last || a.assessment.title.localeCompare(b.assessment.title, "de"));

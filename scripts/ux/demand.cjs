@@ -150,7 +150,6 @@ suite("bedarf", async (run) => {
     ["home", { role: "guest" }],
     ["settings", {}],
     ["downloads", {}],
-    ["/assessments?year=year3", {}],
   ]) {
     await run("ohne-katalog-" + (route.includes("year") ? route.slice(-5) : route), options, async (p) => {
       const requests = record(p);
@@ -161,6 +160,18 @@ suite("bedarf", async (run) => {
       return requests;
     });
   }
+  await run("drittes-jahr", {}, async (p) => {
+    const requests = record(p);
+    await visit(p,"/assessments?year=year3","[data-block-id=j3-block1]");
+    assert.deepEqual(courses(requests),[catalog + "?semester=HS2027"]);
+    assert.equal(await main(p).locator("[data-block-id]").count(),5);
+    await visit(p,"/assessments?year=year3&semester=FS2028","[data-block-id=j3-block9a]");
+    assert.equal(await main(p).locator("[data-block-id]").count(),6);
+    await main(p).locator("[data-block-id=j3-block9b]").click();
+    await main(p).locator("section[aria-label*='Psychopathologie']:visible").waitFor();
+    assert.equal(new URL(p.url()).searchParams.get("focus"),"j3-block9b");
+    return requests;
+  });
   await run("nur-ekp", { year: "year4", semester: null }, async (p) => {
     const requests = record(p);
     await visit(p, "/assessments?year=year4", "main", 650);
@@ -267,7 +278,7 @@ suite("bedarf", async (run) => {
     await visit(p, "library", search, 10);
     const semester = main(p).getByRole("combobox").first();
     await semester.click();
-    await p.getByRole("option", { name: /2\. Semester · FS 2026/ }).click();
+    await p.getByRole("option", { name: /^2\. Semester · FS$/ }).click();
     await p.locator("[data-exercise]").first().waitFor();
     await p.waitForTimeout(1750);
     assert.ok(!(await p.locator("[data-exercise*='j2_block']").count()));

@@ -38,6 +38,10 @@ function manual(summaryId, blockId = old.blockId) {
  assert.deepEqual(links.findCandidateSummaries(assessment('J2 Block 4'),[doc('old4','HS2025',4),doc('next4','FS2027',4)]).map(d=>d.id),['next4']);
  assert.deepEqual(links.findCandidateSummaries(a,[{...current,semester:'HS2025'}]),[],'Inconsistent semester metadata is rejected');
  assert.deepEqual(links.findCandidateSummaries(a,[{...current,blockId:'altfragen-HS2026-block-2'}]),[]);
+ const third = [doc('old9','FS2026',9), ...['9a','9b',10].map(n=>doc('new'+n,'FS2028',n))];
+ for (const n of ['9a','9b',10]) {
+   assert.deepEqual(links.findCandidateSummaries(assessment('J3 Block '+n, 'assessment_j3_block'+n+'_kv01'), third).map(d=>d.id),['new'+n]);
+ }
  const existing = {summaryId:'old',pageStart:42,pageEnd:45,sectionTitle:'Alter Abschnitt'};
  const draft = links.createDraftSummaryLink(a,current,existing);
  assert.equal(draft.pageStart,undefined); assert.equal(draft.pageEnd,undefined); assert.equal(draft.sectionTitle,a.title);
