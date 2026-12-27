@@ -88,7 +88,7 @@ const route=load("app/api/billing/christmas/route.ts");
 const admin=load("app/api/admin/christmas/route.ts");
 const webhook=load("app/api/billing/webhook/route.ts");
 const billing=load("lib/christmasBilling.ts");
-const {offer,remaining,SALE_END}=load("lib/christmasOffer.ts");
+const {offer,remaining,SALE_END,SALE_CAPACITY}=load("lib/christmasOffer.ts");
 const req=(n,data,base=origin)=>new Request(origin+"/api/billing/christmas",{method:data?"POST":"GET",
   headers:{Authorization:String(n),Origin:base,"Content-Type":"application/json"},body:data?JSON.stringify(data):undefined});
 const get=async n=>(await route.GET(req(n))).json();
@@ -151,7 +151,8 @@ async function main() {
   assert.match((await totals()).status,/nicht freigeschaltet/);env.ATLAS_XMAS_FS27_ENABLED="true";
   assert.match((await totals()).status,/Vorverkauf aktiv/);
   assert.equal(sessions.size,0);
-  assert.equal((await totals()).remaining,75);
+  assert.equal(SALE_CAPACITY,50);
+  assert.equal((await totals()).remaining,SALE_CAPACITY);
   assert.equal((await sql("select count(*) as n from atlas_xmas27_prompts"))[0].n,0);
   ok("Geschützte Stripe-Prüfung ohne Checkout, Reservierung oder Einblendung");
   for(const invalid of [{priceRappen:1},{semesterId:"HS2026"},{email:email(2)},{accepted:false},{test:false}])
@@ -208,7 +209,7 @@ async function main() {
   charge.amount_refunded=400;charge.refunded=true;
   await emit("charge.refunded",charge); await emit("payment_intent.succeeded",paid.payment_intent);
   assert.equal(await rights(1),"refunded");
-  assert.deepEqual(await rpc("admin",id(9)),{reserved:0,sold:1,remaining:74,gross:400,refunds:400});
+  assert.deepEqual(await rpc("admin",id(9)),{reserved:0,sold:1,remaining:49,gross:400,refunds:400});
   assert.equal((await sql("select status from atlas_semester_orders where semester_id='HS2026'"))[0].status,"paid");
   ok("Doppelklick, Rückkehr ohne Zahlung, Abbruch mit/ohne Stripe-Bestätigung, Signatur, Wiederholungen, Teil- und Vollerstattung, HS unverändert");
   const revoked=await open(17);
@@ -256,18 +257,36 @@ async function main() {
   assert.equal(await rights(13),undefined);assert.equal(refunds.size,3);
   ok("Zürcher Mitternacht, Ablauf, Session-Schliessung, verspäteter Webhook und Rückzahlung nach Frist");
   await clock("2026-12-30T13:56:00Z");
-  for(let i=20;i<90;i++){const session=await open(i);pay(session);assert.equal(await emit("checkout.session.completed",session),200);}
-  assert.equal((await totals()).sold,74);
+  for(let i=20;i<65;i++){const session=await open(i);pay(session);assert.equal(await emit("checkout.session.completed",session),200);}
+  assert.equal((await totals()).sold,49);
+  // Upgrade an existing ledger, including a pending checkout and refunded orders.
+  const pending=await open(65);
+  await db.exec("alter table atlas_xmas27 drop constraint atlas_xmas27_slot_check, add constraint atlas_xmas27_slot_check check(slot between 1 and 75)");
+  await db.exec(migration.replaceAll("clock_timestamp()","current_setting('test.clock')::timestamptz"));
+  assert.equal((await totals()).remaining,0);
+  assert.equal((await totals()).sold,49);
+  assert.equal((await get(139)).closed,false);
+  assert.equal((await checkout(139)).status,409);
+  assert.equal((await open(65)).id,pending.id);
+  await assert.rejects(sql("insert into atlas_xmas27(account,live,slot,expires_at) values($1,false,51,now())",[id(139)]),/atlas_xmas27_slot_check/);
+  await post(65,{action:"cancel",attempt:pending.metadata.atlas_attempt_id});
+  assert.equal((await totals()).remaining,1);
+  ok("Bestehende Bestellungen und Checkout übernommen, Platz 51 gesperrt, letzter Platz nach Abbruch wieder frei");
   const race=await Promise.all(Array.from({length:32},(_,i)=>checkout(i+90)));
   assert.equal(race.filter(r=>r.status===200).length,1);
+  assert.equal(race.filter(r=>r.status===409).length,31);
   assert.equal((await totals()).reserved,1);
   assert.match((await totals()).status,/reserviert/);
   const winner=sessions.get((await race.find(r=>r.status===200).json()).url.split("/").pop());
   pay(winner);await emit("checkout.session.completed",winner);
-  assert.deepEqual(await totals(),{sold:75,remaining:0,gross:30000,refunds:800,reserved:0,test:true,status:"Ausverkauft."});
+  assert.deepEqual(await totals(),{sold:50,remaining:0,gross:20000,refunds:800,reserved:0,test:true,status:"Ausverkauft."});
   assert.equal((await checkout(139)).status,409);
   assert(!(await get(139)).available);assert.equal((await get(139)).closed,true);
   assert.equal((await rpc("admin",id(9),{},true)).sold,0);
-  ok("74 Verkäufe + 32 parallele HTTP-Anfragen → 1 Platz, 75 Verkäufe, CHF 300 brutto, ausverkauft, Test/Live getrennt");
+  assert.equal((await rpc("admin",id(9),{},true)).remaining,50);
+  await db.exec("delete from atlas_xmas27_changes where account='00000000-0000-0000-0000-000000000000'");
+  await db.exec(migration.replaceAll("clock_timestamp()","current_setting('test.clock')::timestamptz"));
+  assert.equal((await get(139)).closed,true);
+  ok("49 Verkäufe + 32 parallele HTTP-Anfragen → 1 Platz, 50 Verkäufe, CHF 200 brutto, ausverkauft, Test/Live getrennt");
 }
 main().catch(e=>{console.error(e);process.exitCode=1;}).finally(()=>db.close());

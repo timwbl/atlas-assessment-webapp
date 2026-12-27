@@ -6,7 +6,7 @@ import { ensureSession } from "@/lib/supabaseClient";
 import { readAdminOverview, type AdminOverview } from "@/lib/adminInsights";
 import type { Data, Row } from "@/lib/editorial/model";
 import { labels, identity } from "@/lib/editorial/model";
-import { inSale } from "@/lib/christmasOffer";
+import { inSale, SALE_CAPACITY } from "@/lib/christmasOffer";
 import { useReport } from "./activity/shared";
 import { UsageChart } from "./activity/UsageChart";
 import { DetailSheet } from "./activity/People";
@@ -439,7 +439,7 @@ export function ChristmasStats({
         <div>
           <h2 id="christmas-stats">Weihnachtsvorverkauf · FS 2027{data?.test ? " · Test" : ""}</h2>
           {data && !error && <p role="status">{data.status}</p>}
-          <p>75 Plätze insgesamt. Erstattete Verkäufe bleiben mitgezählt.</p>
+          <p>{SALE_CAPACITY} Plätze insgesamt. Erstattete Verkäufe bleiben mitgezählt.</p>
         </div>
         <button type="button" className="btn-secondary" onClick={refresh}>
           Aktualisieren

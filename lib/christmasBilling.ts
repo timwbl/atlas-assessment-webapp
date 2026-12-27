@@ -2,7 +2,7 @@ import { billingMode } from "./semesterBilling";
 import { publicContactAddress } from "./legal";
 import { supabaseConfig, type AuthenticatedRequest } from "./serverAuth";
 import { BillingProblem, checkoutOrigin, requiredMode, stripe, stripeCheckoutUrl, type StripeEvent } from "./stripeSemesterCheckout";
-import { inSale, offer, SALE_END, SALE_START, type DealStatus } from "./christmasOffer";
+import { inSale, offer, SALE_CAPACITY, SALE_END, SALE_START, type DealStatus } from "./christmasOffer";
 
 type Reservation = {
   attempt: string; account: string; live: boolean; expires_at: string;
@@ -81,7 +81,7 @@ async function verifyPrice() {
 export async function adminSaleStatus(stats: {sold:number; remaining:number}) {
   if (Date.now() < SALE_START) return "Der Vorverkauf hat noch nicht begonnen.";
   if (Date.now() >= SALE_END) return "Der Vorverkauf ist beendet.";
-  if (stats.sold >= 75) return "Ausverkauft.";
+  if (stats.sold >= SALE_CAPACITY) return "Ausverkauft.";
   if (stats.remaining === 0) return "Alle übrigen Plätze sind derzeit reserviert.";
   try {
     if (!released()) return "Vorverkauf nicht freigeschaltet.";

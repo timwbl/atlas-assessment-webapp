@@ -1,11 +1,11 @@
 -- After semester-billing.sql, profile-membership.sql and plus-grants.sql.
 -- The ledger is independent of the auth.users lifecycle. Deleting an account
--- must never replenish the 75 lifetime sales. No client access to either table.
+-- must never replenish the 50 lifetime sales. No client access to either table.
 begin;
 create table if not exists public.atlas_xmas27 (
   attempt uuid primary key default gen_random_uuid(),
   account uuid not null, live boolean not null,
-  slot smallint not null check (slot between 1 and 75),
+  slot smallint not null,
   state text not null default 'creating' check (state in
     ('creating','open','processing','paid','refunded','released','reversing','reversed')),
   created_at timestamptz not null default clock_timestamp(),
@@ -16,6 +16,11 @@ create table if not exists public.atlas_xmas27 (
     (session_id is not null and intent is not null and paid_at is not null
       and paid_at >= '2026-12-23 22:23+01' and paid_at < '2027-01-01 00:00+01'))
 );
+-- CREATE TABLE IF NOT EXISTS alone would leave the previous limit in place.
+-- Validate existing rows in the same transaction, without deleting any orders.
+alter table public.atlas_xmas27
+  drop constraint if exists atlas_xmas27_slot_check,
+  add constraint atlas_xmas27_slot_check check (slot between 1 and 50);
 create unique index if not exists xmas27_capacity on public.atlas_xmas27(live,slot)
   where state not in ('released','reversed');
 create unique index if not exists xmas27_one_per_account on public.atlas_xmas27(live,account)
@@ -53,6 +58,12 @@ begin
   end if;
 end $$;
 
+-- Also signal sold out if the limit is already reached when upgrading.
+insert into public.atlas_xmas27_changes(account,live)
+  select '00000000-0000-0000-0000-000000000000',live from public.atlas_xmas27
+  where state in ('paid','refunded') group by live having count(*)=50
+  on conflict do nothing;
+
 -- This RPC is callable only by the billing server. Never forward browser JSON.
 create or replace function public.atlas_xmas27_run(
   op text, production boolean, uid uuid default null, args jsonb default '{}'
@@ -63,6 +74,7 @@ declare
   moment timestamptz;
   deadline constant timestamptz := '2027-01-01 00:00+01';
   today date;
+  sale_limit constant integer := 50;
   free_slot smallint;
   eligible boolean;
   may_show boolean;
@@ -84,7 +96,7 @@ begin
     return (select jsonb_build_object(
       'sold',count(*) filter(where state in ('paid','refunded')),
       'reserved',count(*) filter(where state not in ('paid','refunded')),
-      'remaining',75-count(*),
+      'remaining',sale_limit-count(*),
       'gross',400*count(*) filter(where state in ('paid','refunded')),
       'refunds',coalesce(sum(refunded) filter(where state in ('paid','refunded')),0)
     ) from public.atlas_xmas27 where live=production and state not in ('released','reversed'));
@@ -147,7 +159,7 @@ begin
       update public.atlas_xmas27 set state=target, intent=args->>'intent', paid_at=stamp,
         refunded=amount_returned where attempt=item.attempt returning * into item;
       if target in ('paid','refunded') and
-          (select count(*) from public.atlas_xmas27 where live=production and state in ('paid','refunded'))=75 then
+          (select count(*) from public.atlas_xmas27 where live=production and state in ('paid','refunded'))=sale_limit then
         -- The all-zero key sends one non-identifying sold-out notification.
         insert into public.atlas_xmas27_changes(account,live)
           values('00000000-0000-0000-0000-000000000000',production) on conflict do nothing;
@@ -170,7 +182,7 @@ begin
       where live=production and account=uid;
     return 'true';
   end if;
-  select n into free_slot from generate_series(1,75) n where not exists (
+  select n into free_slot from generate_series(1,sale_limit) n where not exists (
     select 1 from public.atlas_xmas27 where live=production and slot=n and state not in ('released','reversed')
   ) order by n limit 1;
   eligible := moment >= '2026-12-23 22:23+01' and moment<deadline and

@@ -94,6 +94,8 @@ function mount({mobile=false,study=normal,plan="off",path="/",ready=true,welcome
       }else{
         const i=ix;
         const body=content.type(content.props);ix=i;hooks.length=i;
+        const note=body.props.children[1].props.children[3];
+        assert.match([note.props.children].flat().join(""),/Insgesamt 50 Plätze/);
         const x=body.props.children[0];
         assert.equal(x.props["aria-label"],"Schliessen");
         x.props.onClick();

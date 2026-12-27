@@ -1,6 +1,7 @@
 import { TERMS_VERSION } from "./legal";
 import { academicSemester, PLUS_START } from "./semesterBilling";
 
+export const SALE_CAPACITY = 50;
 export const SALE_START = Date.parse("2026-12-23T22:23:00+01:00");
 export const SALE_END = Date.parse("2027-01-01T00:00:00+01:00");
 export const inSale = (now: number) => now >= SALE_START && now < SALE_END;

@@ -3,7 +3,7 @@
 import { useContext, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Gift, Snowflake, X } from "lucide-react";
-import { offer, remaining, SALE_START, SALE_END, type DealStatus } from "@/lib/christmasOffer";
+import { offer, remaining, SALE_CAPACITY, SALE_START, SALE_END, type DealStatus } from "@/lib/christmasOffer";
 import { AUTH_SESSION_CHANGED_EVENT, getStoredSession } from "@/lib/supabaseClient";
 import { channelName, dealRequest, notifyPurchase, watchPurchase } from "@/lib/christmasClient";
 import { CONTACT_EMAIL, PROVIDER } from "@/lib/legal";
@@ -217,7 +217,7 @@ function DealContent({account,status,close,heading}:{account:string;status:DealS
       </div>
       <h2 ref={heading}>Dein Weihnachtsdeal für <AtlasPlusMark reveal/></h2>
       <p>Sichere dir ATLAS+ fürs Frühlingssemester 2027 für <strong>CHF 4.–</strong> statt <s>CHF 5.–</s>. Du bezahlst einmalig und sparst <strong>20 %</strong>.</p>
-      <div className={styles.note}>75 Plätze · bis 31. Dezember · solange verfügbar</div>
+      <div className={styles.note}>Insgesamt {SALE_CAPACITY} Plätze · bis 31. Dezember · solange verfügbar</div>
       <button className="btn-primary" type="button" onClick={()=>setReview(true)}>ATLAS+ für CHF 4.– sichern</button>
       <small>Kein Abo · Keine automatische Verlängerung</small>
     </> : <>

@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.5.0`
+Aktuelle sichtbare WebApp-Version: `6.5.1`
+
+6.5.1 begrenzt den Weihnachtsvorverkauf für das FS 2027 auf insgesamt 50 Plätze. Bereits verkaufte Plätze zählen mit.
 
 6.5.0 enthält 60 überarbeitete Übungssets für das Herbstsemester im 1. Studienjahr. Zu allen 1’200 Fragen gibt es Begründungen für jede Antwortoption. 115 Aufgaben enthalten eine Abbildung. Studierende im 1. Jahr sehen beim Start einen kurzen Hinweis. Sobald sie ihn schliessen, merkt sich ATLAS die Bestätigung für ihr Konto. Die bisherigen Versionskennungen bleiben für laufende Runden verfügbar.
 

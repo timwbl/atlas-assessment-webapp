@@ -178,7 +178,8 @@ async function run() {
     assert.equal(test.reserved, 1);
     assert.equal(test.sold, 3);
     assert.equal(test.refunds, 400);
-    assert.equal(test.remaining, 71);
+    assert.equal(test.remaining, 46);
+    assert.equal(live.remaining, 50);
     assert.equal(live.sold, 0);
     assert.equal(links.missing.length, 1);
     await as(null, null);

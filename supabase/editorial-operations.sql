@@ -163,7 +163,7 @@ begin
     from public.atlas_xmas27 x left join public.atlas_semester_orders o on o.user_id=x.account and o.livemode=x.live and o.semester_id='FS2027'
     left join public.profiles p on p.id=x.account where x.state not in ('released','reversed')
   )
-  select jsonb_agg(jsonb_build_object('live',m.live,'sold',m.sold,'reserved',m.reserved,'remaining',75-m.sold-m.reserved,
+  select jsonb_agg(jsonb_build_object('live',m.live,'sold',m.sold,'reserved',m.reserved,'remaining',50-m.sold-m.reserved,
     'refunds',m.refunds,'issues',m.issues,'orders',(select coalesce(jsonb_agg(to_jsonb(z)),'[]') from
      (select semester_id semester,status,count(*) total from public.atlas_semester_orders where livemode=m.live group by semester_id,status order by semester_id desc,status) z)))
   into result from (select mode.live,count(*) filter(where state in ('paid','refunded')) sold,
