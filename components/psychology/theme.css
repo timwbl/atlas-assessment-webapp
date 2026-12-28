@@ -1,0 +1,87 @@
+/* A mounted workspace (including portals) or its own sign-in screen opts in.
+   Never write a theme into a member's stored appearance preferences. */
+html:root:has([data-atlas-psychology]) {
+  --atlas-blue: #00694b;
+  --atlas-active-text: #005c41;
+  --atlas-blue-soft: rgb(0 121 83 / 10%);
+  --atlas-action: #00694b;
+  --atlas-focus: #006040;
+  --atlas-accent-tint: #e6f6ee;
+  --atlas-accent-rgb: 0, 105, 75;
+  --atlas-accent-fill: var(--atlas-action);
+  --atlas-accent-hover: color-mix(in srgb, var(--atlas-action) 86%, black);
+  --atlas-accent-ink: var(--atlas-active-text);
+  --atlas-badge-gradient: var(--atlas-action);
+  --atlas-press: color-mix(in srgb, var(--atlas-blue) 12%, var(--atlas-panel-tint));
+  --atlas-pink: var(--atlas-blue);
+  --atlas-violet: var(--atlas-blue);
+  --atlas-violet-soft: var(--atlas-blue-soft);
+  --atlas-green: var(--atlas-blue);
+  --accent: var(--atlas-blue);
+  --accent-soft: var(--atlas-blue-soft);
+  --page-glow-accent: var(--atlas-blue-soft);
+  --atlas-secondary-text: #50595a;
+  --atlas-tertiary-text: #586361;
+  accent-color: var(--atlas-action);
+}
+@media (prefers-color-scheme: dark) {
+  html:root:has([data-atlas-psychology]) {
+    --atlas-blue: #7be3bd;
+    --atlas-active-text: #8debc8;
+    --atlas-blue-soft: rgb(73 208 155 / 15%);
+    --atlas-action: #087357;
+    --atlas-focus: #7be3bd;
+    --atlas-accent-tint: #193c31;
+    --atlas-accent-rgb: 123, 227, 189;
+    --atlas-secondary-text: #b6c2be;
+    --atlas-tertiary-text: #a9b5b1;
+  }
+}
+html:root:has([data-atlas-psychology]) :is(button, a, summary, input, select, textarea):focus-visible {
+  outline: 3px solid var(--atlas-focus) !important;
+  outline-offset: 3px;
+}
+html:root:has([data-atlas-psychology]) .input:focus {
+  border-color: var(--atlas-focus) !important;
+  box-shadow: 0 0 0 3px var(--atlas-blue-soft) !important;
+}
+html:root:has([data-atlas-psychology]) .auth-remember-row input:checked + .auth-checkbox {
+  color: white;
+  background: var(--atlas-action);
+  border-color: var(--atlas-action);
+}
+html:root:has([data-atlas-psychology]) .auth-remember-row input:focus-visible + .auth-checkbox {
+  outline: 3px solid var(--atlas-focus);
+  outline-offset: 3px;
+}
+.account-gate[data-atlas-psychology] {
+  background: var(--atlas-bg);
+}
+.account-gate[data-atlas-psychology] .auth-tabs button.is-active {
+  color: var(--atlas-active-text) !important;
+  box-shadow: inset 0 -2px 0 var(--atlas-active-text);
+}
+html:root:has([data-atlas-psychology]) .question-figure-expand {
+  position: static;
+  width: auto;
+  height: auto;
+  display: flex;
+  gap: .375rem;
+  align-items: center;
+  padding-top: .5rem;
+  border: 0;
+  color: var(--atlas-active-text);
+  background: transparent;
+  font-size: .875rem;
+  font-weight: 540;
+}
+html:root:has([data-atlas-psychology]) .question-figure-expand::after {
+  content: "Vergrössern";
+}
+html:root:has([data-atlas-psychology]) .question-figure-trigger img {
+  max-height: min(27rem, 55vh);
+}
+html:root:has([data-atlas-psychology]) .input::placeholder {
+  color: var(--atlas-secondary-text);
+  opacity: 1;
+}

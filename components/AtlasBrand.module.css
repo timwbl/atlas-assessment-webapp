@@ -11,32 +11,47 @@
   }
 }
 
-/* On mobile the brand belongs to the horizontal header, even after a resize. */
+/* The symbol belongs to the logo, independent of the height of the word mark. */
+.mark {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
 @media (min-width: 901px) {
-  .psychology:global(.atlas-brand) {
+  :global(.atlas-account-chrome) .psychology:global(.atlas-brand) {
+    height: 64px;
     min-height: 64px;
+    align-items: center;
+    padding-block: 0;
   }
-
-  :global(body.atlas-sidebar-collapsed) .psychology {
+  .psychology .mark,
+  .psychology .mark :global(.atlas-brand-logo) {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  :global(body.atlas-sidebar-collapsed .atlas-account-chrome) .psychology:global(.atlas-brand) {
+    flex-direction: row;
+    justify-content: center;
     padding-inline: 0;
   }
-
   :global(body.atlas-sidebar-collapsed) .psychology :global(.atlas-brand-copy) {
     display: none;
   }
-
-  :global(body.atlas-sidebar-collapsed) .psychology::after {
+  :global(body.atlas-sidebar-collapsed) .psychology .mark::after {
     content: "Ψ";
     position: absolute;
-    top: calc(50% + 3px);
-    left: calc(50% + 3px);
+    right: -4px;
+    bottom: -4px;
     display: grid;
     place-items: center;
     width: 18px;
     height: 18px;
     border-radius: 50%;
-    box-shadow: 0 0 0 2px var(--atlas-sidebar-bg);
-    background: linear-gradient(160deg, #ed3e91, #ad105c);
+    box-shadow: 0 0 0 2px var(--atlas-sidebar-bg, var(--atlas-panel-strong));
+    background: #b41665;
     color: white;
     font: 750 12px/1 var(--atlas-font-ui);
     pointer-events: none;

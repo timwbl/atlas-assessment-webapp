@@ -108,7 +108,7 @@ type InitialQuizState = {
 export function QuizEngine(props: Props) {
   const { assessment, preview, resume, quick, onDailyFinish } = props;
   const [saved] = useState(() => preview || quick === "single"
-    ? undefined : getProgressSnapshot()[assessment.id]?.activeSession);
+    ? undefined : getProgressSnapshot(assessment.id.startsWith("psy_") ? "psychology" : "medicine")[assessment.id]?.activeSession);
   const [replacing, setReplacing] = useState(false);
   const stale = saved && resume && !canRestore(assessment, saved);
   if (saved && !replacing && (!resume || stale)) {
@@ -957,7 +957,7 @@ function selectQuestions(
     return assessment.questions.filter(q => ids.has(q.id)).slice(0, limit || 10);
   }
   if (quick === "unseen" || quick === "weak" || quick === "adaptive") {
-    const all = getProgressSnapshot();
+    const all = getProgressSnapshot(assessment.id.startsWith("psy_") ? "psychology" : "medicine");
     const mixed = isMixedRound(assessment.id);
     return chooseRound(assessment.questions, q => mixed && q.sourceAssessmentId && q.sourceQuestionId
       ? all[q.sourceAssessmentId]?.questionStats[q.sourceQuestionId]

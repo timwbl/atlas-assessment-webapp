@@ -111,7 +111,20 @@ export type ContentVersions = {
   sourceVersions?: Record<string,string>;
 };
 
+export type PsychologyPlacement = {
+  blockId: string;
+  blockTitle: string;
+  blockOrder: number;
+  areaId: string;
+  areaTitle: string;
+  areaName?: string;
+  areaOrder: number;
+  lectureId: string;
+  lectureOrder: number;
+};
+
 export type Assessment = {
+  psychology?: PsychologyPlacement;
   contentVersion?: string;
   quiz?: QuizDefaults;
   id: string;
@@ -128,6 +141,7 @@ export type Assessment = {
 };
 
 export type AssessmentSummary = {
+  psychology?: PsychologyPlacement;
   contentVersion?: string;
   id: string;
   lectureCode: string;

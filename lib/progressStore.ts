@@ -1,5 +1,6 @@
 "use client";
 
+import { psychologyId } from "./studyArea";
 import { mc1Destination, isLegacyMc1Series } from "./mc1Altfragen";
 import { clearReadiness } from "./readinessPreview";
 import { isMixedRound } from "./practicePool";
@@ -169,8 +170,24 @@ export function getProgress(assessmentId: string): AssessmentProgress {
 
 // Rendering and selection may share this snapshot. Writes replace the affected records.
 // Keep getAllProgress() as a defensive deep copy for exports and mutable consumers.
-export function getProgressSnapshot(): Readonly<Record<string, AssessmentProgress>> {
-  return readAll();
+type Snapshot = Readonly<Record<string, AssessmentProgress>>;
+let snapshotOwner: Snapshot | undefined;
+let split: { medicine: Snapshot; psychology: Snapshot } | undefined;
+
+// An admin can switch areas on the same account. Select from one immutable
+// account snapshot, and leave the complete record available to cloud sync.
+export function getProgressSnapshot(area: "medicine" | "psychology" = "medicine"): Snapshot {
+  const source = readAll();
+  if (!split || snapshotOwner !== source) {
+    const medicine: Record<string, AssessmentProgress> = {};
+    const psychology: Record<string, AssessmentProgress> = {};
+    for (const [id, row] of Object.entries(source)) {
+      (psychologyId(id) ? psychology : medicine)[id] = row;
+    }
+    split = { medicine, psychology };
+    snapshotOwner = source;
+  }
+  return split[area];
 }
 
 export function getAllProgress(): Record<string, AssessmentProgress> {
@@ -528,8 +545,8 @@ export function clearActiveQuizSession(assessmentId: string): AssessmentProgress
   return progress;
 }
 
-export function getLatestActiveSession(): ActiveQuizSession | null {
-  return Object.values(readAll())
+export function getLatestActiveSession(area: "medicine" | "psychology" = "medicine"): ActiveQuizSession | null {
+  return Object.values(getProgressSnapshot(area))
     .map((progress) => progress.activeSession)
     .filter((session): session is ActiveQuizSession => !!session)
     .sort((a, b) => new Date(b.lastOpenedAt).getTime() - new Date(a.lastOpenedAt).getTime())[0] || null;

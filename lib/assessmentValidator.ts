@@ -1,3 +1,4 @@
+import { psychologyPlacement } from "./psychologyCatalog";
 import type {
   Assessment,
   AssessmentQuestion,
@@ -230,14 +231,19 @@ export function validateAssessment(raw: unknown): ValidationResult<Assessment> {
   const lectureCode = stringValue(raw.lectureCode) || extractLectureCode(legacyTitle);
   const title = stringValue(raw.title) || stripLectureCode(legacyTitle, lectureCode);
   const block = stringValue(raw.block);
+  const placement = psychologyPlacement(raw.psychology);
+  if (raw.psychology !== undefined && (!placement || block !== "Psychologie")) {
+    errors.push("Die Hierarchie der Psychologie-Übung ist ungültig.");
+  }
   const assessment: Assessment = {
+    ...(placement ? { psychology: placement } : {}),
     ...(typeof raw.contentVersion==="string"?{contentVersion:raw.contentVersion}:{}),
     ...(isRecord(raw.quiz)?{quiz:raw.quiz as Assessment["quiz"]}:{}),
     id: stringValue(raw.id) || legacyAssessmentId(block, lectureCode, title),
     lectureCode,
     title,
     block: stringValue(raw.block),
-    subject: normalizeAssessmentSubject(
+    ...(block === "Psychologie" ? {} : {subject: normalizeAssessmentSubject(
       raw.subject || raw.fach,
       {
         lectureCode,
@@ -248,7 +254,7 @@ export function validateAssessment(raw: unknown): ValidationResult<Assessment> {
         lecture: raw.lecture,
         assessmentTitle: raw.assessment_title
       }
-    ),
+    )}),
     sourceSummary: stringValue(raw.sourceSummary) || stringValue(raw.course) || stringValue(raw.source),
     ...(stringValue(raw.sourceCitation) ? {sourceCitation:stringValue(raw.sourceCitation)} : {}),
     ...(stringValue(raw.scopeNote) ? {scopeNote:stringValue(raw.scopeNote)} : {}),

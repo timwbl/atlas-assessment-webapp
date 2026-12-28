@@ -104,8 +104,8 @@ export function analyzeQuestionQuality(
   questionIndex = 0,
   duplicateConcepts: Set<string> = new Set()
 ): QuestionQualityAnalysis {
-  const blockId = blockIdForContent(assessment);
-  const rule = blockQuestionDesignRule(blockId);
+  const blockId = assessment.block === "Psychologie" ? assessment.psychology?.blockId ?? null : blockIdForContent(assessment);
+  const rule = assessment.block === "Psychologie" ? null : blockQuestionDesignRule(blockId);
   const flags = new Set<QuestionQualityFlag>(validateKPrimQuestion(question));
   const combinedText = `${question.stem} ${question.options.map((option) => option.text).join(" ")}`;
   const normalizedStem = normalizeText(question.stem);
@@ -133,9 +133,9 @@ export function analyzeQuestionQuality(
     || isRecallStem(normalizedStem)
     || !!rule?.recallSignals.some((pattern) => pattern.test(question.stem));
   if (recallSignal) flags.add("too_recall_heavy");
-  if ((blockId === "block5" || blockId === "block6") && isNameRecallQuestion(combinedText)) flags.add("name_recall");
+  if (assessment.block !== "Psychologie" && (blockId === "block5" || blockId === "block6") && isNameRecallQuestion(combinedText)) flags.add("name_recall");
   if (difficulty === "easy" || question.difficulty <= 1) flags.add("too_easy");
-  if (["block5", "block6", "block7", "block8", "block9"].includes(blockId || "")
+  if (assessment.block !== "Psychologie" && ["block5", "block6", "block7", "block8", "block9"].includes(blockId || "")
     && !["application", "mechanism", "transfer", "clinical_reasoning"].includes(bloomLevel)) {
     flags.add("insufficient_transfer");
   }
@@ -192,7 +192,7 @@ export function analyzeAssessmentQuality(assessment: Assessment): AssessmentQual
     title: assessment?.title || "Unvollständiges Assessment",
     lectureCode: assessment?.lectureCode || "",
     block: assessment?.block || "",
-    blockId: blockIdForContent(assessment),
+    blockId: assessment?.block === "Psychologie" ? assessment.psychology?.blockId ?? null : blockIdForContent(assessment),
     questions: questions.map((question, index) => (
       analyzeQuestionQuality(assessment, question, index, duplicateConcepts)
     ))

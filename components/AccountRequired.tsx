@@ -1,5 +1,6 @@
 "use client";
 
+import "./psychology/theme.css";
 import brand from "./AtlasBrand.module.css";
 
 import { ActionLabel } from "@/components/ui/Pending";
@@ -96,7 +97,7 @@ export default function AccountRequired({ psychology = false }: { psychology?: b
   }
 
   return (
-    <main className={`account-gate ${auth.page}`}>
+    <main data-atlas-psychology={psychology || undefined} className={`account-gate ${auth.page}`}>
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
           <span className="account-gate-logo"><AtlasLogo size={58} priority /></span>

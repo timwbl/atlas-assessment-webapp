@@ -1,3 +1,4 @@
+import { psychologyPlacement } from "./psychologyCatalog";
 import { retiredSimulationExam } from "./studyProgram";
 import { normalizeAssessmentSubject } from "./assessmentCatalog";
 import { validateAssessment } from "./assessmentValidator";
@@ -19,7 +20,9 @@ export function summarizeAssessment(assessment: Assessment): AssessmentSummary {
     lectureCode: assessment.lectureCode,
     title: assessment.title,
     block: assessment.block,
-    subject: assessment.subject,
+    ...(assessment.block === "Psychologie"
+      ? (assessment.psychology ? { psychology: assessment.psychology } : {})
+      : { subject: assessment.subject }),
     sourceSummary: "",
     questionCount: assessment.questions.length,
     questionIds: assessment.questions.map((question) => question.id),
@@ -72,6 +75,9 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
     }
     if (raw.active === false) return unavailable(["Assessment ist deaktiviert."]);
 
+    const placement = psychologyPlacement(raw.psychology);
+    if (raw.psychology !== undefined && (!placement || block !== "Psychologie"))
+      return unavailable(["Ungültiger Vorlesungspfad."]);
     const sourceSummary = text(raw.sourceSummary);
     return {
       file,
@@ -81,7 +87,9 @@ export function normalizeLoadedAssessmentSummaries(value: unknown): LoadedAssess
         lectureCode,
         title,
         block,
-        subject: normalizeAssessmentSubject(raw.subject, { lectureCode, title, block, sourceSummary }),
+        ...(block === "Psychologie"
+          ? (placement ? { psychology: placement } : {})
+          : { subject: normalizeAssessmentSubject(raw.subject, { lectureCode, title, block, sourceSummary }) }),
         sourceSummary: "",
         questionCount,
         questionIds,

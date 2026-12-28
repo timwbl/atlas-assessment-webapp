@@ -43,6 +43,7 @@ type Props = {
   reviewCount?: number;
   defaults?: QuizDefaults;
   depth?: number;
+  minutesPerQuestion?: number;
   mode?: "training" | "exam";
 };
 
@@ -56,6 +57,7 @@ export function TrainingChoices({
   defaults,
   catalogLabel,
   depth,
+  minutesPerQuestion,
   mode = "training",
 }: Props) {
   const [pool, setPool] = useState<RoundSource[] | null>(null);
@@ -151,7 +153,9 @@ export function TrainingChoices({
               </span>
               <span>
                 {amount} {amount === 1 ? "Frage" : "Fragen"}
-                {depth && <small>ca. {estimatedMinutes(depth, amount)} Min.</small>}
+                {depth && (!id.startsWith("psy_") || minutesPerQuestion) && (
+                  <small>ca. {minutesPerQuestion ? amount * minutesPerQuestion : estimatedMinutes(depth, amount)} Min.</small>
+                )}
               </span>
               <AtlasIcon name="chevronRight" size={16} />
             </Link>

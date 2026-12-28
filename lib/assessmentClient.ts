@@ -1,5 +1,6 @@
 "use client";
 
+import { psychologyUser, psychologyId } from "./studyArea";
 import { isStudyMenu, toStudyMenu, type StudyMenu } from "./studyMenu";
 import { sameContent, versionHeaders } from "./roundContent";
 import { isYearOneCatalog } from "./mc1Altfragen";
@@ -40,7 +41,7 @@ export class StudyLoadError extends Error {
 }
 
 function mayCache(a:Assessment | AssessmentSummary | StudyMenu) {
-  return !isProtectedAltfragenCatalog(a.id) && !isAltfragenBlock(a.block) &&
+  return a.block !== "Psychologie" && !psychologyId(a.id) && !isProtectedAltfragenCatalog(a.id) && !isAltfragenBlock(a.block) &&
     !a.id.startsWith("atlas_day_") && !a.id.startsWith("altfragen_") && a.active !== false;
 }
 const studyContext = () => {
@@ -64,6 +65,7 @@ export type ActiveAssessmentLoadResult = {
 };
 
 export async function loadAssessments(): Promise<LoadedAssessment[]> {
+  if (psychologyUser(getStoredSession()?.user)) return [];
   const mode=currentPlan().mode;
   if (mode==="free") return [];
   if (mode==="plus") return requestAssessmentList();
@@ -125,6 +127,7 @@ function scopedRows(rows: LoadedAssessmentSummary[], semester: string) {
 }
 
 export function previewAssessmentSummaries(semester = "") {
+  if (psychologyUser(getStoredSession()?.user)) return Promise.resolve([]);
   if (semester) return Promise.resolve(termLists.get(semester)?.rows ?? []);
   if (warmSummaries.length) return Promise.resolve(warmSummaries);
   localSummaries ||= readCachedAssessmentSummaries().then(normalizeLoadedAssessmentSummaries)
@@ -133,6 +136,7 @@ export function previewAssessmentSummaries(semester = "") {
 }
 
 export async function loadAssessmentSummaries(semester = ""): Promise<LoadedAssessmentSummary[]> {
+  if (psychologyUser(getStoredSession()?.user)) return [];
   if (catalogTransition?.key === studyContext()+":"+semester && catalogTransition.until > Date.now()) {
     const next = catalogTransition;
     catalogTransition = undefined;
@@ -225,6 +229,7 @@ export function beginCatalogNavigation(semester: string) {
 // A public lecture menu needs counts and identities, never stems, answers or
 // solutions. Access-controlled catalogues retain their dedicated server paths.
 export async function loadStudyMenu(id: string): Promise<StudyMenu | Assessment | null> {
+  if (psychologyUser(getStoredSession()?.user) || psychologyId(id)) return null;
   if (!id.startsWith("assessment_") || isProtectedAltfragenCatalog(id) ||
       !["off","included"].includes(currentPlan().mode)) return loadStudyAssessment(id);
   if (menuTransition?.key === studyContext()+":"+id && menuTransition.until > Date.now()) {
@@ -302,6 +307,7 @@ export async function loadActiveAssessmentsWithDiagnostics(): Promise<ActiveAsse
 }
 
 export async function loadAssessmentById(id: string): Promise<Assessment | null> {
+  if (psychologyUser(getStoredSession()?.user) || psychologyId(id)) return null;
   if (currentPlan().mode==="free") return null;
   if (isProtectedAltfragenCatalog(id) || currentPlan().mode==="plus") return requestProtectedAssessment(id);
   const key = studyContext()+":"+id;
@@ -425,6 +431,7 @@ if (typeof window !== "undefined") {
 
 // The editor continues to use loadAssessmentById for a fresh read including drafts.
 export async function loadStudyAssessment(id: string) {
+  if (psychologyUser(getStoredSession()?.user) || psychologyId(id)) return null;
   if (!isEkpSelfTest(id)) {
     const context=studyContext();
     if (studyTransition?.key===context+":"+id && studyTransition.until>Date.now()) {
@@ -454,6 +461,7 @@ export function prepareEkpSelfTest() {
 }
 
 export async function loadProtectedAltfragenSummaries(family?: CatalogFamily, strict=false): Promise<LoadedAssessmentSummary[]> {
+  if (psychologyUser(getStoredSession()?.user)) return [];
   const session = await ensureSession();
   if (!session) {
     if (strict) throw new StudyLoadError(401,"Melde dich erneut an, um die Altfragen zu öffnen.");

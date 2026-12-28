@@ -1,6 +1,7 @@
+import { placementConflict, psychologyOrder, psychologyPlacement } from "./psychologyCatalog";
 import type { Assessment, AssessmentSummary } from "./types";
 import { summarizeAssessment } from "./assessmentSummary";
-import { validateAssessment } from "./assessmentValidator";
+import { explanationErrors, validateAssessment } from "./assessmentValidator";
 import { psychologyId } from "./studyArea";
 import { store, Failure, conflict, digest } from "./editorial/storage";
 
@@ -20,12 +21,23 @@ function parse(value: unknown): Assessment {
       (q) =>
         !psychologyId(q.id) ||
         q.sourceAssessmentId ||
+        q.sourceQuestionId ||
+        (a.psychology && ((q.blockId && q.blockId !== a.psychology.blockId) ||
+          (q.lectureId && q.lectureId !== a.psychology.lectureId))) ||
         q.images?.some((image) => image.src.startsWith("/") && !image.src.startsWith("/psychology/")),
     )
   )
     throw new Failure(
       "Nur Psychologie-Sets mit Block Psychologie, eigenen psy_-IDs und eigenen Bildern sind zulässig.",
     );
+  if (a.psychology) {
+    const goals = new Set(a.learningObjectives.map(item => item.id));
+    if (goals.size !== a.learningObjectives.length ||
+        a.questions.some(q => !goals.has(q.learningObjectiveId) || q.learningObjectiveIds?.some(id => !goals.has(id))))
+      throw new Failure("Jede Frage braucht ein eindeutiges Lernziel dieser Vorlesung.");
+    const missing = explanationErrors(a);
+    if (missing.length) throw new Failure(missing.slice(0, 3).join(" "));
+  }
   // The medical subject classifier is not used in this catalogue.
   delete a.subject;
   delete a.contentVersion;
@@ -42,6 +54,8 @@ async function load(edition: Edition) {
   const a = (await registry().get("revision/" + edition.key, { type: "json" })) as Assessment | null;
   if (!a || a.id !== edition.summary.id || digest(a) !== edition.key)
     throw new Failure("Fassung fehlt.", 503);
+  if (a.psychology && !psychologyPlacement(a.psychology))
+    throw new Failure("Vorlesungspfad fehlt.", 503);
   return { ...a, contentVersion: edition.key };
 }
 
@@ -68,11 +82,18 @@ export async function psychologyAction(admin: boolean, body: Record<string, unkn
   const { sets, version } = await index();
   if (writing) {
     if (!admin || body.version !== version) conflict();
+    const checkPlacement = (item: AssessmentSummary) => {
+      const peers = Object.values(sets).flatMap(e => [e.live, e.draft].flatMap(r => r ? [r.summary] : []));
+      const warning = placementConflict(item, peers);
+      if (warning) throw new Failure(warning);
+    };
     if (action === "import") {
       const a = parse(body.set);
       const key = digest(a);
+      const summary = summarizeAssessment({ ...a, contentVersion: key });
+      checkPlacement(summary);
       await registry().setJSON("revision/" + key, a, { onlyIfNew: true });
-      sets[a.id] = { ...sets[a.id], draft: { key, summary: summarizeAssessment(a) } };
+      sets[a.id] = { ...sets[a.id], draft: { key, summary } };
     } else {
       if (typeof id !== "string" || !psychologyId(id) || !sets[id]) throw new Failure("Übung fehlt.");
       const entry = sets[id];
@@ -80,6 +101,7 @@ export async function psychologyAction(admin: boolean, body: Record<string, unkn
       else {
         const next = entry.draft || entry.live;
         if (!next) throw new Failure("Entwurf fehlt.");
+        checkPlacement(next.summary);
         await load(next);
         sets[id] = { live: next };
       }
@@ -93,17 +115,18 @@ export async function psychologyAction(admin: boolean, body: Record<string, unkn
     return psychologyAction(admin, { action: "list" });
   }
   const rows = Object.values(sets);
+  const summary = (e: Edition) => ({...e.summary, contentVersion: e.key});
   return {
     admin,
-    catalog: rows.flatMap((e) => (e.live && !e.hidden ? [e.live.summary] : [])),
+    catalog: rows.flatMap((e) => (e.live && !e.hidden ? [summary(e.live)] : [])).sort(psychologyOrder),
     ...(admin
       ? {
           version,
           entries: rows.map((e) => ({
-            summary: (e.draft || e.live)!.summary,
+            summary: summary((e.draft || e.live)!),
             draft: !!e.draft,
             live: !!e.live && !e.hidden,
-          })),
+          })).sort((a, b) => psychologyOrder(a.summary, b.summary)),
         }
       : {}),
   };

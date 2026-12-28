@@ -31,7 +31,7 @@ export function toStudyMenu(item: Assessment): StudyMenu {
     title,
     block,
     lectureCode,
-    subject,
+    ...(block === "Psychologie" ? (item.psychology ? { psychology:item.psychology } : {}) : {subject}),
     contentVersion,
     quiz,
     active,

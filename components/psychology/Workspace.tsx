@@ -12,7 +12,11 @@ import { MobileNav } from "../MobileNav";
 import { DashboardHeading } from "../DashboardHeader";
 import { ReadinessRing } from "../ReadinessRing";
 import { CloudProgressSync } from "../CloudProgressSync";
-import { AssessmentCard } from "../AssessmentCard";
+import { CourseBrowser, CourseOptions } from "./CourseBrowser";
+import { matchesPsychology } from "@/lib/psychologyCatalog";
+import { QuestionImages } from "../QuestionImages";
+import { QuestionExplanationPanel } from "../QuestionExplanationPanel";
+import "./theme.css";
 import { Detail } from "../AssessmentDetailClient";
 import { TrainingChoices } from "../TrainingChoices";
 import { QuizEngine } from "../QuizEngine";
@@ -133,6 +137,7 @@ function Area() {
   const nav = { pathname: path, isAltfragenContext: false, psychology: true, admin: data.admin };
   return (
     <BrandContext.Provider value={{ variant: "standard", plan: { mode: "included" }, entryRings }}>
+      <span hidden data-atlas-psychology="" />
       {!quiz && (
         <>
           <MainNav {...nav} />
@@ -240,38 +245,38 @@ function Library({
   name: string;
   mobile: boolean;
 }) {
-  const [progress, setProgress] = useState(getProgressSnapshot);
+  const [snapshot, setProgress] = useState(() => getProgressSnapshot("psychology"));
   const [search, setSearch] = useState("");
   const [selected, select] = useState("");
   const [depth, setDepth] = useState(10);
   const [exam, setExam] = useState(false);
   useEffect(() => {
-    const update = () => setProgress(getProgressSnapshot());
+    const update = () => setProgress(getProgressSnapshot("psychology"));
     window.addEventListener(PROGRESS_CHANGED_EVENT, update);
     update();
     return () => window.removeEventListener(PROGRESS_CHANGED_EVENT, update);
   }, []);
-  const { catalog } = data;
-  const { index, last, totals, today } = catalogInsights(catalog, progress);
+  const catalog = data.catalog.filter(a => matchesPsychology(a, ""));
+  const progress = Object.fromEntries(catalog.filter(a => snapshot[a.id]).map(a => [a.id, snapshot[a.id]]));
+  const { index: score, last, totals, today } = catalogInsights(catalog, progress);
+  const index = totals.seen ? score : 0;
   const open = catalog.find((a) => progress[a.id]?.activeSession);
   const next = open || catalog.find((a) => a.id === today?.id) || catalog[0];
   const current = catalog.find((a) => a.id === selected) || next;
   const home = path === "/";
   const train = path === "/train";
   const showProgress = path === "/progress";
-  const filtered = catalog.filter((a) =>
-    [a.lectureCode, a.title, ...a.tags].join(" ").toLowerCase().includes(search.trim().toLowerCase()),
-  );
+  const filtered = catalog.filter((a) => matchesPsychology(a, search));
   const summary = (
     <section className={"card " + styles.score}>
-      <ReadinessRing score={index} label="Readiness" size="detail" entryKey="psychology" />
+      <ReadinessRing score={index} label={"Readiness · " + index + " von 100"} size="detail" />
       <div>
         <h2>Readiness</h2>
         <p>
           {totals.seen} von {totals.total} Fragen gesehen
         </p>
         <p>
-          {last.known ? Math.round((100 * last.correct) / last.known) + " % richtig" : "Noch keine Antworten"}
+          {last.known ? Math.round((100 * last.correct) / last.known) + " % vollständig richtig" : "Noch keine Antworten"}
         </p>
         {home && (
           <Link className="learn-link" href={root + "/progress"}>
@@ -335,29 +340,7 @@ function Library({
           {showProgress && (
             <>
               {summary}
-              <h2>Deine Übungen</h2>
-              {catalog.map((a) => {
-                const p = progress[a.id];
-                const info = catalogInsights([a], progress);
-                return (
-                  <Link className={"card " + styles.row} href={root + "/assessment/" + a.id} key={a.id}>
-                    <ReadinessRing score={info.index} label={a.title} />
-                    <div>
-                      <h3>{a.title}</h3>
-                      <p>
-                        {info.totals.seen} von {a.questionCount} gesehen · {p?.attempts.length || 0}{" "}
-                        {p?.attempts.length === 1 ? "Runde" : "Runden"}
-                      </p>
-                      {p?.attempts.length ? (
-                        <p>
-                          Zuletzt {p.lastScore} % · Bestwert {p.bestScore} %
-                        </p>
-                      ) : null}
-                    </div>
-                    <AtlasIcon name="chevronRight" />
-                  </Link>
-                );
-              })}
+              <CourseBrowser catalog={catalog} progress={progress} showProgress />
             </>
           )}
           {train && current && (
@@ -365,18 +348,14 @@ function Library({
               <label>
                 Übung
                 <select className="input" value={current.id} onChange={(e) => select(e.target.value)}>
-                  {catalog.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.title}
-                    </option>
-                  ))}
+                  <CourseOptions catalog={catalog} />
                 </select>
               </label>
               <div className={styles.actions}>
                 <label>
                   Fragen
-                  <select className="input" value={depth} onChange={(e) => setDepth(Number(e.target.value))}>
-                    {[5, 10, 20, 40, 60, 80].map((n) => (
+                  <select className="input" value={Math.min(depth, current.questionCount)} onChange={(e) => setDepth(Number(e.target.value))}>
+                    {Array.from(new Set([5, 10, 20, 40, 60, 80].map(n => Math.min(n, current.questionCount)))).map((n) => (
                       <option key={n}>{n}</option>
                     ))}
                   </select>
@@ -393,14 +372,18 @@ function Library({
                   </select>
                 </label>
               </div>
+              {current.psychology?.blockId === "diagnostik" && (
+                <p>Als Richtwert gelten drei Minuten pro Frage. Plane für die Erklärungen zusätzlich Zeit ein.</p>
+              )}
               <TrainingChoices
                 key={current.id}
                 id={current.id}
                 sources={[{ id: current.id, questionIds: current.questionIds }]}
                 progress={progress}
-                depth={depth}
+                depth={Math.min(current.questionCount, depth)}
                 mode={exam ? "exam" : "training"}
                 title={current.title}
+                minutesPerQuestion={current.psychology?.blockId === "diagnostik" ? 3 : undefined}
               />
             </section>
           )}
@@ -415,12 +398,10 @@ function Library({
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <div className={styles.grid}>
-                {filtered.map((a) => (
-                  <AssessmentCard assessment={a} progress={progress[a.id]} key={a.id} />
-                ))}
-              </div>
-              {!filtered.length && <p>Keine passende Übung gefunden.</p>}
+              <p className={styles.result} role="status">
+                {search.trim() ? filtered.length ? filtered.length + " Treffer" : "Keine passende Übung gefunden." : ""}
+              </p>
+              <CourseBrowser catalog={filtered} progress={progress} />
             </>
           )}
         </>
@@ -431,12 +412,15 @@ function Library({
 
 function Admin({ initial }: { initial: Catalog }) {
   const [data, setData] = useState(initial);
+  const drafts = data.entries?.filter(entry => entry.draft).length || 0;
   const [preview, setPreview] = useState<Assessment>();
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
+  const [failed, setFailed] = useState(false);
   async function run(action: string, id?: string, file?: File) {
     setBusy(true);
     setStatus("");
+    setFailed(false);
     try {
       const set = file ? JSON.parse(await file.text()) : undefined;
       const result = await api({ action, id, version: data.version, set });
@@ -453,6 +437,7 @@ function Admin({ initial }: { initial: Catalog }) {
         );
       }
     } catch (e) {
+      setFailed(true);
       setStatus(
         e instanceof SyntaxError
           ? "Die Datei enthält kein gültiges JSON."
@@ -470,7 +455,7 @@ function Admin({ initial }: { initial: Catalog }) {
       <section className={"card " + styles.stack}>
         <h2>Psychologie-Übungen</h2>
         <p>
-          {data.catalog.length} veröffentlicht · {data.entries?.filter((e) => e.draft).length || 0} Entwürfe
+          {data.catalog.length} veröffentlicht · {drafts} {drafts === 1 ? "Entwurf" : "Entwürfe"}
         </p>
         <label>
           ATLAS-Fragenset als Entwurf importieren
@@ -490,10 +475,11 @@ function Admin({ initial }: { initial: Catalog }) {
           <p>
             ATLAS-JSON mit dem Block «Psychologie». Die Kennungen des Sets und jeder Frage beginnen mit psy_.
             Dieselbe Set-Kennung aktualisiert den Entwurf. Die bisherige Fassung bleibt bis zur Freigabe
-            online.
+            online. Die optionale Gruppe «psychology» enthält je eine Kennung und Position für Block, Fachgebiet
+            und Vorlesung sowie die Namen von Block und Fachgebiet. Ohne sie erscheint der Eintrag unter «Weitere Übungen».
           </p>
         </details>
-        <span role="status">{busy ? "Wird geladen …" : status}</span>
+        <span role={failed ? "alert" : "status"}>{busy ? "Wird geladen …" : (failed ? "Fehler · " : "") + status}</span>
       </section>
       <section className={"card " + styles.stack}>
         <h2>Fragenmeldungen</h2>
@@ -501,16 +487,18 @@ function Admin({ initial }: { initial: Catalog }) {
           openPsychology={async (id) => (await api({ action: "open", id })).assessment?.questions || []}
         />
       </section>
-      {data.entries?.map(({ summary: a, draft, live }) => (
-        <section key={a.id} className={"card " + styles.stack}>
-          <h2>{a.title}</h2>
+      <CourseBrowser catalog={data.entries?.map(entry => entry.summary) || []} adminRow={a => {
+        const { draft, live } = data.entries!.find(entry => entry.summary.id === a.id)!;
+        return <section key={a.id} className={styles.adminEntry} data-lecture-id={a.id}>
+          <h3>{a.title}</h3>
           <p>
             {a.lectureCode} · {a.questionCount} Fragen · {live ? "Veröffentlicht" : "Ausgeblendet"}
             {draft ? " · Entwurf" : ""}
           </p>
           <div className={styles.actions}>
-            <button className="btn-secondary" disabled={busy} onClick={() => void run("preview", a.id)}>
-              Vorschau
+            <button className="btn-secondary" disabled={busy} aria-expanded={preview?.id === a.id}
+              onClick={() => preview?.id === a.id ? setPreview(undefined) : void run("preview", a.id)}>
+              {preview?.id === a.id ? "Vorschau schliessen" : "Vorschau"}
             </button>
             {live && (
               <button className="btn-secondary" disabled={busy} onClick={() => void run("hide", a.id)}>
@@ -520,18 +508,20 @@ function Admin({ initial }: { initial: Catalog }) {
           </div>
           {preview?.id === a.id && (
             <>
-              <ol className={styles.stack}>
+              <ol className={styles.preview}>
                 {preview.questions.map((q, i) => (
-                  <li key={q.id}>
+                  <li key={q.id} data-preview-question={q.id}>
+                    <span className={styles.code}>{q.type === "KPRIM" ? "K-prim" : "Einfachauswahl"} · {q.reviewStatus === "reviewed" || q.reviewStatus === "verified" ? "Geprüft" : "Fachprüfung offen"}</span>
                     <strong>
                       {i + 1}. {q.stem}
                     </strong>
+                    <QuestionImages images={q.images} />
                     {q.options.map((o) => (
                       <p key={o.id}>
-                        {o.correct ? "✓" : "×"} {o.text}
+                        <strong>{o.id} · {o.correct ? "Richtig" : "Falsch"}</strong> · {o.text}
                       </p>
                     ))}
-                    <p>{q.structuredExplanation?.correctReasoning || q.explanation}</p>
+                    <QuestionExplanationPanel question={q} objective={preview.learningObjectives.find(o => o.id === q.learningObjectiveId)?.text} />
                   </li>
                 ))}
               </ol>
@@ -542,8 +532,8 @@ function Admin({ initial }: { initial: Catalog }) {
               )}
             </>
           )}
-        </section>
-      ))}
+        </section>;
+      }} />
     </main>
   );
 }

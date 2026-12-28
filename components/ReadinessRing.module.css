@@ -36,3 +36,11 @@
 @media(forced-colors:active) {
   .ring .arc,.ring .gold { stroke:Highlight; }
 }
+@media (forced-colors: none) {
+  :global(html:has([data-atlas-psychology])) .ring :is(.arc, .gold) {
+    stroke: var(--atlas-blue);
+  }
+  :global(html:has([data-atlas-psychology])) .ring strong {
+    color: var(--atlas-active-text);
+  }
+}

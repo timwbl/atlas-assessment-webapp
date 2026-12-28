@@ -5,7 +5,7 @@ import { ListTree, Search } from "lucide-react";
 import Link from "./LearningLink";
 import { AtlasDialog } from "./ui/AtlasDialog";
 import { searchWords } from "@/lib/lectureSearch";
-import { AtlasIcon } from "./AtlasIcon";
+import { AtlasIcon, type AtlasIconName } from "./AtlasIcon";
 import { blockRegistry, teachingTerms, type StudyBlock } from "@/lib/blockRegistry";
 import { blockAreas, blockHref, type BlockArea } from "@/lib/blockNavigation";
 import styles from "./BlockBrowser.module.css";
@@ -20,7 +20,19 @@ type Props = {
   children: (block: StudyBlock) => ReactNode;
 };
 
-function Identity({ block }: { block: StudyBlock }) {
+type BrowserBlock = {
+  id: string; atlasId: string; name: string; label: string; color: string; icon: AtlasIconName;
+};
+type BrowserProps<T extends BrowserBlock> = {
+  area: BlockArea | "psychology";
+  entries: {block: T; status: ReactNode}[];
+  selected: string;
+  onSelect: (key: string) => void;
+  children: (block: T) => ReactNode;
+  medical?: { resolve: (block: T) => StudyBlock; onLocate: Props["onLocate"] };
+};
+
+function Identity({ block }: { block: BrowserBlock }) {
   return (
     <span className={styles.identity}>
       <span className={styles.icon} style={{ "--course": block.color } as CSSProperties}>
@@ -98,7 +110,17 @@ export function animateBlockGroup(area: BlockArea) {
 let transition: { href: string; top: number; time: number; from: number } | undefined;
 const ease = "cubic-bezier(.2,.8,.2,1)";
 
-export function BlockBrowser({ area, entries, selected, onSelect, onLocate, children }: Props) {
+export function BlockBrowser({onLocate, ...props}: Props) {
+  return <BlockView<StudyBlock> {...props} medical={{resolve: block => block, onLocate}} />;
+}
+
+// Uses the same keyboard, narrow-screen and focus behaviour without exposing
+// the medical registry or its navigation destinations.
+export function PsychologyBlockBrowser(props: Omit<BrowserProps<BrowserBlock>, "area" | "medical">) {
+  return <BlockView {...props} area="psychology" />;
+}
+
+function BlockView<T extends BrowserBlock>({ area, entries, selected, onSelect, medical, children }: BrowserProps<T>) {
   const id = useId();
   const [showRegister, setShowRegister] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -137,7 +159,7 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
     const move = located ? { key: selected, back: false } : intent.current;
     intent.current = null;
     const route =
-      transition &&
+      area !== "psychology" && transition &&
       transition.href === window.location.pathname + window.location.search &&
       performance.now() - transition.time < 10000
         ? transition
@@ -145,7 +167,7 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
     if (!move && !route && !groupChanged) return;
     const narrow = node.clientWidth <= 740;
     if (route) {
-      transition = undefined;
+      if (area !== "psychology") transition = undefined;
       node.querySelector<HTMLElement>('[aria-current="page"]')?.focus({ preventScroll: true });
       const delta = node.getBoundingClientRect().top - Math.max(64, route.top);
       if (Math.abs(delta) > 1) window.scrollBy({ top: delta, behavior: "instant" });
@@ -213,10 +235,10 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
         }
       }}
     >
-      <div className={styles.nav} role="navigation" aria-label="Lernbereiche dieses Blocks">
+      {medical && <div className={styles.nav} role="navigation" aria-label="Lernbereiche dieses Blocks">
         <span ref={line} className={styles.line} style={{ transform: "translateX(" + position * 100 + "%)" }} />
         {blockAreas.map((a) => {
-          const href = blockHref(a.id, current.block, open || !compact);
+          const href = blockHref(a.id, medical.resolve(current.block), open || !compact);
           const label = (
             <>
               <AtlasIcon name={a.icon} />
@@ -248,13 +270,13 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
             </Link>
           );
         })}
-      </div>
+      </div>}
       <div className={styles.split} ref={split} data-open={open}>
         <div
           className={styles.sidebar}
           ref={sidebar}
           role="group"
-          aria-label="Blöcke"
+          aria-label={medical ? "Blöcke" : "Fachgebiete"}
           onKeyDown={(event) => {
             const buttons = Array.from(event.currentTarget.querySelectorAll<HTMLButtonElement>("[data-block-id]"));
             const at = buttons.indexOf(event.target as HTMLButtonElement);
@@ -292,7 +314,7 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
               <span className={styles.stat}>{status}</span>
             </button>
           ))}
-          <button
+          {medical && <button
             className={styles.indexButton}
             type="button"
             aria-haspopup="dialog"
@@ -300,7 +322,7 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
           >
             <ListTree size={17} aria-hidden />
             Blockregister
-          </button>
+          </button>}
         </div>
         <section
           ref={detail}
@@ -310,7 +332,7 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
         >
           <button className={styles.back} ref={back} type="button" onClick={() => pick("")}>
             <AtlasIcon name="arrowLeft" size={16} />
-            Alle Blöcke
+            {medical ? "Alle Blöcke" : "Alle Fachgebiete"}
           </button>
           <div className={styles.dtitle}>
             <Identity block={current.block} />
@@ -321,20 +343,20 @@ export function BlockBrowser({ area, entries, selected, onSelect, onLocate, chil
           </div>
         </section>
       </div>
-      {showRegister && (
+      {showRegister && medical && area !== "psychology" && (
         <Register
           onClose={() => setShowRegister(false)}
           onPick={(block) => {
             setShowRegister(false);
             if (entries.some((e) => e.block.id === block.id)) {
-              if (active?.block === block) {
+              if (active && medical.resolve(active.block) === block) {
                 sidebar.current?.querySelector<HTMLButtonElement>('[data-block-id="' + block.id + '"]')?.focus();
                 return;
               }
               pick(block.atlasId);
             } else {
               jump = { area, id: block.id, time: performance.now() };
-              onLocate(block);
+              medical.onLocate(block);
             }
           }}
         />

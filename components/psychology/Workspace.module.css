@@ -49,13 +49,11 @@
   font-weight: 400;
 }
 .stack,
-.score,
-.row {
+.score {
   padding: clamp(1.1rem, 1.85vw, 1.65rem);
 }
 .actions,
-.score,
-.row {
+.score {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -70,19 +68,10 @@
   align-self: stretch;
   gap: clamp(0.8rem, 2vw, 2rem);
 }
-.score > div:last-child,
-.row > div {
+.score > div:last-child {
   display: grid;
   gap: 0.35rem;
   min-width: 0;
-}
-.row > svg {
-  margin-left: auto;
-}
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
 }
 .page summary {
   cursor: pointer;
@@ -98,12 +87,10 @@
   cursor: pointer;
 }
 @media (max-width: 520px) {
-  .score,
-  .row {
+  .score {
     flex-wrap: wrap;
   }
-  .score > div:last-child,
-  .row > div:nth-child(2) {
+  .score > div:last-child {
     flex: 1 1 8rem;
   }
   .stack {
@@ -113,3 +100,102 @@
     font-size: 1.12rem;
   }
 }
+
+.course {
+  min-width: 0;
+}
+.result:empty {
+  display: none;
+}
+.page .result {
+  margin-top: -.65rem;
+  font-size: var(--atlas-type-caption);
+}
+.lecture,
+.adminEntry {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding-block: 1.18rem;
+  color: var(--atlas-text);
+  min-width: 0;
+  text-decoration: none;
+}
+.lecture:has(> [role="img"]) {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+.lecture + .lecture,
+.adminEntry + .adminEntry {
+  border-top: 1px solid var(--atlas-hairline);
+}
+.lecture h3,
+.adminEntry h3 {
+  font-size: 1.06rem;
+  letter-spacing: -.018em;
+  line-height: 1.32;
+  margin: .18rem 0;
+  text-wrap: pretty;
+  hyphens: auto;
+}
+.lecture p,
+.adminEntry > p {
+  font-size: .875rem;
+}
+.lecture > svg,
+.code {
+  color: var(--atlas-active-text);
+}
+.code {
+  font-variant-numeric: tabular-nums;
+  font-size: .85rem;
+  font-weight: 650;
+}
+.lecture:hover h3 {
+  color: var(--atlas-active-text);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.lecture progress {
+  display: block;
+  margin-top: .65rem;
+  width: min(100%, 16rem);
+  height: .35rem;
+  background: var(--atlas-hairline);
+  appearance: none;
+  border: 0;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.lecture progress::-webkit-progress-bar { background: transparent; }
+.lecture progress::-webkit-progress-value { background: var(--atlas-blue); }
+.lecture progress::-moz-progress-bar { background: var(--atlas-blue); }
+.adminEntry, .preview, .preview li {
+  grid-template-columns: minmax(0, 1fr);
+  display: grid;
+  gap: .8rem;
+}
+.preview {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.preview li {
+  padding-block: 1rem;
+  border-top: 1px solid var(--atlas-hairline);
+}
+.preview li > p { color: var(--atlas-text); }
+@container exercises (max-width: 380px) {
+  .lecture:has(> [role="img"]) {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .6rem;
+  }
+  .lecture > [role="img"] { grid-column: 1 / -1; }
+}
+
+.info {
+  max-width: 56ch;
+  font-size: .88rem;
+}
+.info summary { color: var(--atlas-active-text); }
+.info p { margin-top: .6rem; }

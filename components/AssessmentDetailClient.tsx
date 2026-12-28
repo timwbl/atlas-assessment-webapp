@@ -1,5 +1,6 @@
 "use client";
 
+import { psychologyLibraryLink } from "@/lib/psychologyCatalog";
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "./LearningLink";
 import { AtlasIcon } from "./AtlasIcon";
@@ -71,13 +72,13 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
   const sources = sourceDetails(assessment);
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
   const isAltfragen = isAltfragenBlock(assessment.block);
-  const backHref = psychology ? "/psychology/assessments" : isAltfragen
+  const backHref = psychology ? psychologyLibraryLink(assessment.psychology) : isAltfragen
     ? examSelection(assessment)
     : returnToLibrary(getStoredSession()?.user.id || "", id, exerciseLibraryHref(assessment));
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
   const blocks = isAltfragen ? altfragenCatalogBlocks(assessment) : [];
-  const blockLabel = blocks.length === 1 ? formatBlockLabel(blocks[0])
+  const blockLabel = psychology && assessment.psychology ? assessment.psychology.blockTitle + " · " + assessment.psychology.areaTitle : blocks.length === 1 ? formatBlockLabel(blocks[0])
     : isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
 
   return (
@@ -112,6 +113,10 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
           {!!counts.review && <span>{counts.review} zur Wiederholung</span>}
         </p>
         {description && <p>{description}</p>}
+        {psychology && <details>
+          <summary className="learn-link">So zählt ATLAS im Training</summary>
+          <p>Bei Typ A zählt die richtige Wahl einen Punkt. Bei K-prim zählen vier richtige Urteile einen Punkt, drei einen halben und weniger als drei null. Die offizielle Prüfungswertung kann abweichen.</p>
+        </details>}
       </header>
 
       <div
