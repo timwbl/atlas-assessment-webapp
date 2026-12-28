@@ -100,7 +100,7 @@ export default function AccountRequired({ psychology = false }: { psychology?: b
     <main data-atlas-psychology={psychology || undefined} className={`account-gate ${auth.page}`}>
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
-          <span className="account-gate-logo"><AtlasLogo size={58} priority /></span>
+          <span className="account-gate-logo"><AtlasLogo size={58} priority psychology={psychology} /></span>
           <div><strong>ATLAS</strong><small className={psychology ? brand.label : undefined}>{psychology ? "Psychologie" : "Humanmedizin · Bern"}</small></div>
         </div>
 

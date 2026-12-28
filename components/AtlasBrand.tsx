@@ -54,15 +54,14 @@ export function AtlasBrand({ inline = false, variant, psychology }: { psychology
   const ownMember = useBrandMember(inline);
   const brand = variant ?? brandVariant(ownMember, false);
   const name = brand === "plus" ? "ATLAS+" : brand === "circle" ? "ATLAS Close-Circle" : "ATLAS";
+  const logo = <AtlasLogo size={31} className="atlas-brand-logo" psychology={psychology} />;
   return (
     <Link prefetch={false}
       aria-label={psychology ? "ATLAS Psychologie Startseite" : `${name} Startseite`}
       className={`atlas-brand${inline ? " atlas-brand--inline" : ""}${psychology && !inline ? " " + styles.psychology : ""}`}
       href={psychology ? "/psychology" : "/"}
     >
-      {psychology && !inline
-        ? <span className={styles.mark} aria-hidden="true"><AtlasLogo size={31} className="atlas-brand-logo" /></span>
-        : <AtlasLogo size={31} className="atlas-brand-logo" />}
+      {psychology && !inline ? <span className={styles.mark} aria-hidden="true">{logo}</span> : logo}
       <span className="atlas-brand-copy">
         <span className="atlas-brand-word">
           {brand === "plus" ? <AtlasPlusMark /> : <>ATLAS<MembershipSign variant={brand} /></>}
