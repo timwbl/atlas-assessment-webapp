@@ -112,7 +112,7 @@ export function QuizEngine(props: Props) {
   const [replacing, setReplacing] = useState(false);
   const stale = saved && resume && !canRestore(assessment, saved);
   if (saved && !replacing && (!resume || stale)) {
-    const url = practiceHref(assessment.id);
+    const url = assessment.id.startsWith("psy_") ? "/psychology/quiz/"+assessment.id : practiceHref(assessment.id);
     return <main className="shell page-state-shell">
       <section className="card page-state-card">
         <h1>{stale ? "Die Fragen haben sich geändert" : "Laufende Runde ersetzen?"}</h1>
@@ -125,7 +125,7 @@ export function QuizEngine(props: Props) {
           {stale && practiceScope(assessment.id)
             ? <Link prefetch={false} className="btn-secondary" href={url}>Andere Auswahl</Link>
             : <button className="btn-secondary" type="button" onClick={()=>setReplacing(true)}>Neue Runde starten</button>}
-          <Link prefetch={false} className="learn-link" href={onDailyFinish ? "/train" : practiceScope(assessment.id) ? url : "/assessment/"+encodeURIComponent(assessment.id)}>Zurück</Link>
+          <Link prefetch={false} className="learn-link" href={assessment.id.startsWith("psy_") ? "/psychology/assessment/"+assessment.id : onDailyFinish ? "/train" : practiceScope(assessment.id) ? url : "/assessment/"+encodeURIComponent(assessment.id)}>Zurück</Link>
         </div>
       </section>
     </main>;
@@ -143,7 +143,7 @@ function QuizSession({
   limit: requestedLimit = 0
 }: Props) {
   const [owner] = useState(() => getStoredSession()?.user.id);
-  const readiness=useRoundReadiness(assessment, owner, preview);
+  const readiness=useRoundReadiness(assessment, owner, preview || assessment.id.startsWith("psy_"));
   const practice = practiceScope(assessment.id);
   const mixed = isMixedRound(assessment.id) || !!onDailyFinish;
   const resumed = useMemo(() => resume ? getProgress(assessment.id).activeSession : undefined,
@@ -235,7 +235,7 @@ function QuizSession({
   }, [assessment, initialMode, limit, quick, resume, resumed, selectedIds, restarted]);
 
   useEffect(() => {
-    if (process.env.NEXT_PUBLIC_ATLAS_ACTIVITY !== "1" || preview || !owner || !questions.length ||
+    if (assessment.id.startsWith("psy_") || process.env.NEXT_PUBLIC_ATLAS_ACTIVITY !== "1" || preview || !owner || !questions.length ||
         owner !== getStoredSession()?.user.id || window.location.pathname.startsWith("/admin")) return;
     try {
       const action = result ? "finish" : round.action;
@@ -454,7 +454,7 @@ function QuizSession({
 
   const steps = useMemo(() => questions.map((item) =>
     questionState(item, answers[item.id], mode, !!revealed[item.id])), [answers, mode, questions, revealed]);
-  const detailHref = practice ? practiceHref(assessment.id) : onDailyFinish ? "/train" : quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
+  const detailHref = assessment.id.startsWith("psy_") ? "/psychology/assessment/"+assessment.id : practice ? practiceHref(assessment.id) : onDailyFinish ? "/train" : quick === "single" ? "/progress/journal" : mixed ? examSelection(assessment) : isAltfragenAssessment(assessment)
     ? `/assessment/${assessment.id}?origin=altfragen`
     : `/assessment/${assessment.id}`;
 
@@ -764,7 +764,7 @@ function QuizSession({
               >
                 {stat?.priority === "high" ? "Priorität entfernen" : "Frage priorisieren"}
               </button>
-              {optionsVisited && <SummaryLinkButton assessment={assessment} />}
+              {!assessment.id.startsWith("psy_") && optionsVisited && <SummaryLinkButton assessment={assessment} />}
               <button className="btn-secondary" onClick={(event) => requestFinish(event.detail > 0)} type="button">Jetzt abgeben</button>
             </div>
           </div>

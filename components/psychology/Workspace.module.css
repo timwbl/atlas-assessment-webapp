@@ -1,0 +1,115 @@
+.page,
+.stack {
+  display: grid;
+  gap: 1.125rem;
+  align-content: start;
+  grid-template-columns: minmax(0, 1fr);
+  color: var(--atlas-text);
+}
+.page h1,
+.page h2,
+.page h3,
+.page p,
+.stack p,
+.stack h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.page > h1 {
+  font-size: clamp(1.65rem, 3vw, 2.15rem);
+  font-weight: 690;
+  letter-spacing: -0.04em;
+}
+.page h2,
+.stack h2 {
+  font-size: 1.3rem;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  font-weight: 670;
+}
+.page h3 {
+  font-weight: 650;
+}
+.page p,
+.stack p {
+  color: var(--atlas-secondary-text);
+  line-height: 1.55;
+}
+.page label {
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.94rem;
+  font-weight: 560;
+  min-width: 0;
+}
+.page select,
+.page input {
+  max-width: 100%;
+  width: 100%;
+  font-weight: 400;
+}
+.stack,
+.score,
+.row {
+  padding: clamp(1.1rem, 1.85vw, 1.65rem);
+}
+.actions,
+.score,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.actions {
+  flex-wrap: wrap;
+}
+.actions label {
+  flex: 1;
+}
+.score {
+  align-self: stretch;
+  gap: clamp(0.8rem, 2vw, 2rem);
+}
+.score > div:last-child,
+.row > div {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.row > svg {
+  margin-left: auto;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1rem;
+}
+.page summary {
+  cursor: pointer;
+  font-weight: 550;
+}
+.stack input::file-selector-button {
+  padding: 0.55rem 0.8rem;
+  color: var(--atlas-text);
+  background: var(--atlas-panel-strong);
+  border: 1px solid var(--atlas-hairline);
+  border-radius: 0.7rem;
+  margin-right: 0.65rem;
+  cursor: pointer;
+}
+@media (max-width: 520px) {
+  .score,
+  .row {
+    flex-wrap: wrap;
+  }
+  .score > div:last-child,
+  .row > div:nth-child(2) {
+    flex: 1 1 8rem;
+  }
+  .stack {
+    padding: 1rem;
+  }
+  .score h2 {
+    font-size: 1.12rem;
+  }
+}

@@ -21,7 +21,13 @@ function Pending() {
 
 // Menus, exercises and search results use the same navigation behaviour on
 // touch, mouse and keyboard. Never fetch targets just for entering the viewport.
-export default function LearningLink({
+export default function LearningLink(props: Omit<ComponentProps<typeof Link>, "onNavigate">) {
+  if (typeof props.href === "string" && props.href.startsWith("/psychology"))
+    return <Link {...props} prefetch={false} data-learning-link="">{props.children}<Pending /></Link>;
+  return <StudyLink {...props}/>;
+}
+
+function StudyLink({
   children,
   href,
   ...props

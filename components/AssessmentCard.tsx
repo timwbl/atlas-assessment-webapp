@@ -29,14 +29,14 @@ export function AssessmentCard({ assessment, progress }: Props) {
   return (
     <Link
       className="catalog-card catalog-card--assessment"
-      href={`/assessment/${assessment.id}`}
+      href={`${assessment.id.startsWith("psy_") ? "/psychology" : ""}/assessment/${assessment.id}`}
       onClick={selfTest ? prepareEkpSelfTest : undefined}
       prefetch={false}
       style={{ "--catalog-accent": blockColor(assessment.block) } as CSSProperties}
     >
       <CatalogCardHeader
         badge={`${percent}% gesehen`}
-        description={selfTest ? undefined : getAssessmentSubject(assessment)}
+        description={selfTest || assessment.id.startsWith("psy_") ? undefined : getAssessmentSubject(assessment)}
         icon={selfTest ? "clipboard" : blockIcons[blockIdForContent(assessment) || ""] || "book"}
         label={selfTest ? `${EKP_CATALOG.yearLabel} · ${EKP_CATALOG.title}` : `${assessment.lectureCode} · ${formatBlockLabel(assessment.block)}`}
         title={selfTest ? "Selbsttestfragen" : assessment.title}

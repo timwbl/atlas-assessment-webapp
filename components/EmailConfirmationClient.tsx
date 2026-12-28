@@ -39,6 +39,7 @@ export function EmailConfirmationClient() {
         const existingSession = getStoredSession();
 
         if (!tokenHash && !accessToken && existingSession) {
+          if (existingSession.user.app_metadata?.atlas_area === "psychology") {window.location.replace("/psychology");return;}
           setEmail(existingSession.user.email || "");
           setState("success");
           setMessage("Danke, deine E-Mail-Adresse wurde bestätigt.");
@@ -71,6 +72,10 @@ export function EmailConfirmationClient() {
         }
 
         saveSession(toCloudSession(session));
+        if (session.user.app_metadata?.atlas_area === "psychology") {
+          window.location.replace("/psychology");
+          return;
+        }
         await upsertCurrentProfile(session.user);
         void refreshCloudProgress().catch(() => undefined);
         window.history.replaceState({}, document.title, "/auth/confirm");

@@ -1,3 +1,6 @@
+import { publishedPsychology } from "@/lib/psychology";
+import { psychologyId } from "@/lib/studyArea";
+import { authenticatePsychology } from "@/lib/serverAuth";
 import { createHash } from "node:crypto";
 import {enabled,historical,store as privateStore,readManifest} from "@/lib/editorial/storage";
 import {ADMIN_SESSION_COOKIE,verifyAdminSessionToken} from "@/lib/adminSession";
@@ -18,8 +21,8 @@ export const dynamic = "force-dynamic";
 function response(value: unknown, status = 200) {
   return NextResponse.json(value, { status, headers: { "Cache-Control": "private, no-store", Vary: "Authorization" } });
 }
-function store() {
-  return privateStore("atlas-question-reports");
+function store(psychology:boolean) {
+  return privateStore(psychology ? "atlas-psychology-reports" : "atlas-question-reports");
 }
 async function input(request: Request) {
   if (Number(request.headers.get("content-length")) > 6000) return null;
@@ -30,23 +33,25 @@ async function input(request: Request) {
 const unavailable = () => response({ error: "Meldungen sind momentan nicht verfügbar." }, 503);
 
 export async function POST(request: Request) {
-  const auth = await authenticateRequest(request);
+  const psychology=new URL(request.url).searchParams.get("area")==="psychology";
+  const auth = psychology ? await authenticatePsychology(request) : await authenticateRequest(request);
   if (!auth) return response({ error: "Bitte erneut anmelden." }, 401);
   const { assessmentId, questionId, reason, note, optionId, sourceVersion } = await input(request) || {};
   if (typeof assessmentId !== "string" || typeof questionId !== "string" || typeof reason !== "string"
     || !reportReasons.some((item) => item === reason) || typeof note !== "string" || note.length > 600)
     return response({ error: "Bitte prüfe deine Angaben." }, 400);
   try {
+    if(psychology !== psychologyId(assessmentId))return response({},404);
     const ekp = ekpCatalog(assessmentId);
     const mc1 = mc1Catalog(assessmentId) || isYearOneCatalog(assessmentId);
     const managed = managedCatalog(assessmentId);
     const protectedContent = !!(ekp || mc1 || managed) && !isEkpSelfTest(assessmentId);
     if (protectedContent && !await canAccessAltfragen(auth)) return response({}, 403);
-    const loaded = ekp ? await loadEkpAssessment(assessmentId)
+    const loaded = psychology ? null : ekp ? await loadEkpAssessment(assessmentId)
       : managed ? await loadManagedAssessment(assessmentId)
       : mc1 ? await loadMc1Assessment(assessmentId) : await loadServerAssessmentById(assessmentId);
     if(sourceVersion&&(typeof sourceVersion!=="string"||!/^[0-9a-f]{32}$/.test(sourceVersion)))return response({error:"Fassung ungültig."},400);
-    const assessment=loaded&&await historical(loaded,typeof sourceVersion==="string"?sourceVersion:null);
+    const assessment=psychology ? await publishedPsychology(assessmentId,typeof sourceVersion==="string"?sourceVersion:null) : loaded&&await historical(loaded,typeof sourceVersion==="string"?sourceVersion:null);
     if (assessment && !protectedContent && isAltfragenBlock(assessment.block) && !await canAccessAltfragen(auth))
       return response({}, 403);
     const question = assessment?.questions.find((item) => item.id === questionId);
@@ -57,36 +62,38 @@ export async function POST(request: Request) {
     const report: QuestionReport = { id, assessmentId, questionId, title: assessment.title,
       version:question.contentVersion,...(typeof optionId==="string"&&optionId?{optionId}:{}),
       stem: question.stem, reason, note: note.trim(), updatedAt: new Date().toISOString(), resolved: false };
-    await store().setJSON(id, report);
+    await store(psychology).setJSON(id, report);
     return response({ ok: true });
   } catch { return unavailable(); }
 }
 
 export async function GET(request: Request) {
-  const auth = await authenticateRequest(request);
+  const psychology=new URL(request.url).searchParams.get("area")==="psychology";
+  const auth = psychology ? await authenticatePsychology(request) : await authenticateRequest(request);
   if (auth?.profile.role !== "admin") return response({ error: "Adminzugang erforderlich." }, 403);
   try {
-    if(enabled()&&!verifyAdminSessionToken((await cookies()).get(ADMIN_SESSION_COOKIE)?.value))return response({},401);
-    const {data:m}=await readManifest();
-    const storage = store();
+    if(!psychology&&enabled()&&!verifyAdminSessionToken((await cookies()).get(ADMIN_SESSION_COOKIE)?.value))return response({},401);
+    const m=psychology ? null : (await readManifest()).data;
+    const storage = store(psychology);
     const { blobs } = await storage.list();
     const reports: QuestionReport[] = [];
     for (let i = 0; i < blobs.length; i += 12) {
       const batch = await Promise.all(blobs.slice(i, i + 12).map(({ key }:{key:string}) => storage.get(key, { type: "json" })));
-      for (const report of batch) if (report) reports.push({...report,resolved:report.resolved||m.resolved[report.id]?.stamp===report.updatedAt});
+      for (const report of batch) if (report) reports.push({...report,resolved:report.resolved||m?.resolved[report.id]?.stamp===report.updatedAt});
     }
     return response({ reports: reports.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)) });
   } catch { return unavailable(); }
 }
 
 export async function PATCH(request: Request) {
-  const auth = await authenticateRequest(request);
+  const psychology=new URL(request.url).searchParams.get("area")==="psychology";
+  const auth = psychology ? await authenticatePsychology(request) : await authenticateRequest(request);
   if (auth?.profile.role !== "admin") return response({}, 403);
-  if(enabled())return response({error:"Meldungen im Prüffall mit Begründung abschliessen."},409);
+  if(!psychology&&enabled())return response({error:"Meldungen im Prüffall mit Begründung abschliessen."},409);
   const { id, resolved, updatedAt } = await input(request) || {};
   if (typeof id !== "string" || !/^[a-f0-9]{64}$/.test(id) || typeof resolved !== "boolean") return response({}, 400);
   try {
-    const storage = store();
+    const storage = store(psychology);
     const entry = await storage.getWithMetadata(id, { type: "json" });
     if (!entry) return response({}, 404);
     if (entry.data.updatedAt !== updatedAt) return response({ error: "Meldung wurde geändert. Bitte neu laden." }, 409);

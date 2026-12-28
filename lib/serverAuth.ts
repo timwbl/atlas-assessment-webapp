@@ -1,3 +1,4 @@
+import {psychologyUser} from "./studyArea";
 import {isProtectedAltfragenCatalog} from "./altfragenCatalog";
 import {isEkpSelfTest} from "./ekpAltfragen";
 import type { Assessment } from "./types";
@@ -7,6 +8,7 @@ type CloudUser = {
   id: string;
   email?: string;
   email_confirmed_at?: string;
+  app_metadata?: Record<string, unknown>;
   user_metadata?: Record<string, unknown>;
 };
 
@@ -41,12 +43,23 @@ function rejected(error:unknown, strict:boolean) {
   return null;
 }
 
-async function verifyIdentity(request: Request, strict=false) {
+export async function authenticatePsychology(request:Request) {
+  const identity = await verifyIdentity(request, false, true);
+  if (!identity?.user.email_confirmed_at) return null;
+  const auth = await loadProfile(identity);
+  return auth && (psychologyUser(auth.user) || auth.profile.role === "admin") ? auth : null;
+}
+
+export async function medicineIdentity(request:Request) {
+  return !!(await verifyIdentity(request));
+}
+
+async function verifyIdentity(request: Request, strict=false, allowPsychology=false) {
   const token = bearerToken(request);
   if (!token) return null;
 
   const user = await supabaseAuthRequest<CloudUser>("user", token).catch(error => rejected(error, strict));
-  return user?.id ? { user, token } : null;
+  return user?.id && (allowPsychology || !psychologyUser(user)) ? { user, token } : null;
 }
 
 async function loadProfile({user,token}: Pick<AuthenticatedRequest,"user"|"token">, strict=false) {

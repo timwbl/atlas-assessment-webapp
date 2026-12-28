@@ -1,3 +1,6 @@
+import {psychologyId} from "./studyArea";
+import {publishedPsychology} from "./psychology";
+import {authenticatePsychology} from "./serverAuth";
 import {historical,sourceHeader} from "./editorial/storage";
 import { NextResponse } from "next/server";
 import { renderAssessmentPdf, renderAssessmentReviewPdf } from "./assessmentPdf";
@@ -16,13 +19,13 @@ import type { QuizAttempt, StoredQuestionResult, UserAnswer } from "./types";
 type ExportKind = "questions" | "solutions";
 
 export async function handleAssessmentPdfExport(request: Request, id: string, kind: ExportKind): Promise<Response> {
-  const auth = await authenticateRequest(request);
+  const auth = psychologyId(id) ? await authenticatePsychology(request) : await authenticateRequest(request);
   if (!auth) {
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const loaded=await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
-  const assessment=loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
+  const loaded=psychologyId(id) ? null : await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
+  const assessment=psychologyId(id) ? await publishedPsychology(id,request.headers.get("x-atlas-version")) : loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }
@@ -51,13 +54,13 @@ export async function handleAssessmentPdfExport(request: Request, id: string, ki
 }
 
 export async function handleAssessmentReviewPdfExport(request: Request, id: string): Promise<Response> {
-  const auth = await authenticateRequest(request);
+  const auth = psychologyId(id) ? await authenticatePsychology(request) : await authenticateRequest(request);
   if (!auth) {
     return NextResponse.json({ error: "Bitte melde dich an, um PDFs zu exportieren." }, { status: 401 });
   }
 
-  const loaded=await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
-  const assessment=loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
+  const loaded=psychologyId(id) ? null : await loadExportAssessment(id,auth.profile.role==="admin",request.headers);
+  const assessment=psychologyId(id) ? await publishedPsychology(id,request.headers.get("x-atlas-version")) : loaded&&await historical(loaded,request.headers.get("x-atlas-version"));
   if (!assessment) {
     return NextResponse.json({ error: "Assessment wurde nicht gefunden." }, { status: 404 });
   }

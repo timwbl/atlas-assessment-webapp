@@ -11,7 +11,12 @@ const items = [
   { href: "/altfragen", icon: "archive", label: "Altfragen" }
 ] as const;
 
+export function psychologyItems(admin?:boolean) {
+  return [...items.slice(0,4), ...(admin ? [{href:"/admin",icon:"shield",label:"Admin"} as const] : [])];
+}
 type NavProps = {
+  psychology?: boolean;
+  admin?: boolean;
   free?: boolean;
   locked?: boolean;
   isAltfragenContext: boolean;
@@ -30,13 +35,13 @@ export function MainNav(props: NavProps) {
 
   return (
     <nav className="main-nav" id="atlas-main-nav" aria-label="Hauptnavigation">
-      {items.map((item) => {
+      {(props.psychology ? psychologyItems(props.admin) : items).map((item) => {
         const active = location === item.href;
         return (
           <Link prefetch={false}
             aria-current={active ? (props.pathname === item.href ? "page" : "location") : undefined}
             className={active ? "main-nav-item is-active" : "main-nav-item"}
-            href={item.href}
+            href={props.psychology ? "/psychology" + (item.href === "/" ? "" : item.href) : item.href}
             key={item.href}
             title={item.label}
           >

@@ -4,6 +4,7 @@ export type CloudUser = {
   id: string;
   email?: string;
   last_sign_in_at?: string;
+  app_metadata?: Record<string, unknown>;
   user_metadata?: Record<string, unknown>;
 };
 

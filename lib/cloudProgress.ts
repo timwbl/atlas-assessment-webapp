@@ -79,7 +79,8 @@ export async function signUpWithPassword(
   email: string,
   password: string,
   displayName: string,
-  remember = true
+  remember = true,
+  psychology = false
 ): Promise<SignUpResult> {
   const name = displayName.trim();
   if (!name) throw new Error("Bitte gib deinen Namen ein.");
@@ -93,7 +94,7 @@ export async function signUpWithPassword(
     body: JSON.stringify({
       email,
       password,
-      data: { name }
+      data: { name, ...(psychology ? {atlas_registration:"psychology"} : {}) }
     })
     }
   );

@@ -71,12 +71,17 @@ export async function loadAssessments(): Promise<LoadedAssessment[]> {
   return fullListRequest;
 }
 
+async function medicineHeaders():Promise<Record<string,string>> {
+  const session = await ensureSession();
+  return session ? { Authorization: "Bearer " + session.access_token } : {};
+}
+
 async function requestAssessmentList(): Promise<LoadedAssessment[]> {
   try {
     const response = await fetch("/api/assessments/full", {
       cache: "no-store",
       headers: {
-        Accept: "application/json"
+        Accept: "application/json", ...await medicineHeaders()
       }
     });
     if (!response.ok) throw new Error("Assessments konnten nicht geladen werden.");
@@ -161,7 +166,7 @@ function takeCurrentTerm(semester: string) {
 async function requestAssessmentSummaries(semester = ""): Promise<LoadedAssessmentSummary[]> {
   const url = "/api/assessments/summaries" + (semester ? "?semester=" + encodeURIComponent(semester) : "");
   try {
-    const response = await (takeCurrentTerm(semester) ?? fetch(url, {signal:AbortSignal.timeout(20_000)}));
+    const response = await (takeCurrentTerm(semester) ?? fetch(url, {headers:await medicineHeaders(), signal:AbortSignal.timeout(20_000)}));
     if (!response?.ok) {
       if (response && response.status < 500) throw new StudyLoadError(response.status,"Katalog nicht verfügbar.");
       throw new Error("Assessment-Katalog konnte nicht geladen werden.");
@@ -232,7 +237,7 @@ export async function loadStudyMenu(id: string): Promise<StudyMenu | Assessment 
 
 async function fetchLecture(url: string) {
   const early = currentPlan().mode === "off" ? await initialStudyRequest(url, getStoredSession()) : null;
-  return early ?? fetch(url, {cache:"no-store",signal:AbortSignal.timeout(20_000)});
+  return early ?? fetch(url, {headers:await medicineHeaders(), cache:"no-store",signal:AbortSignal.timeout(20_000)});
 }
 
 async function requestStudyMenu(id: string): Promise<StudyMenu | null> {
@@ -609,7 +614,7 @@ async function recoverAssessmentListFromDetails(): Promise<LoadedAssessment[]> {
           const response = await fetch(`/api/assessments/${encodeURIComponent(id)}`, {
             cache: "no-store",
             headers: {
-              Accept: "application/json"
+              Accept: "application/json", ...await medicineHeaders()
             }
           });
           if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -22,11 +22,11 @@ export function DashboardHeader({ name, mobile = false, ready }: { name: string;
 }
 
 export function DashboardHeading({ name, settings, mobile, ready = false, preview = false }: {
-  name: string; settings: UserStudySettings; mobile: boolean; ready?: boolean; preview?: boolean;
+  name: string; settings?: UserStudySettings; mobile: boolean; ready?: boolean; preview?: boolean;
 }) {
   const { variant } = useContext(BrandContext);
   const now = useExamClock();
-  const exam = examCountdown(settings, now);
+  const exam = settings && examCountdown(settings, now);
   const day = <p className="eyebrow">{today.format(now)}</p>;
   const garland = <ChristmasGarland preview={preview} accent={variant === "heart" ? "pink" : "gold"} />;
   const greeting = <h1>{name ? `Hallo ${name}` : "Deine Lernübersicht"}</h1>;

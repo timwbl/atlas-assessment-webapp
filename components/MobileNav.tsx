@@ -1,7 +1,7 @@
 import Link from "./LearningLink";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./LearningLink.module.css";
-import { mainNavLocation } from "./MainNav";
+import { mainNavLocation, psychologyItems } from "./MainNav";
 
 const items = [
   { href: "/", icon: "dashboard", label: "Übersicht" },
@@ -17,13 +17,13 @@ export function MobileNav(props: Parameters<typeof mainNavLocation>[0]) {
 
   return (
     <nav className={"mobile-nav " + styles.dock} aria-label="Mobile Hauptnavigation">
-      {items.map((item) => {
+      {(props.psychology ? psychologyItems(props.admin) : items).map((item) => {
         const active = activeHref === item.href;
         return (
           <Link
             aria-current={active ? (props.pathname === item.href ? "page" : "location") : undefined}
             className={active ? "mobile-nav-item is-active" : "mobile-nav-item"}
-            href={item.href}
+            href={props.psychology ? "/psychology" + (item.href === "/" ? "" : item.href) : item.href}
             key={item.href}
             prefetch={false}
           >

@@ -31,7 +31,7 @@ export function AssessmentDetailClient({ id }: { id: string }) {
   return <StudyAssessment id={id}>{(assessment) => <Detail key={id} assessment={assessment} />}</StudyAssessment>;
 }
 
-function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
+export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
   const menu = useMemo(() => ("questions" in assessment ? toStudyMenu(assessment) : assessment), [assessment]);
   const id = assessment.id;
   const [reviewRef, showReviews] = useVisibleSection<HTMLDivElement>();
@@ -66,11 +66,12 @@ function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
   );
   const tags = menu.tags.filter(learningTag);
   const progressPercent = menu.questionIds.length ? Math.round((counts.seen / menu.questionIds.length) * 100) : 0;
-  const description = learningDescription(assessment);
+  const psychology = id.startsWith("psy_");
+  const description = psychology ? assessment.sourceSummary : learningDescription(assessment);
   const sources = sourceDetails(assessment);
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
   const isAltfragen = isAltfragenBlock(assessment.block);
-  const backHref = isAltfragen
+  const backHref = psychology ? "/psychology/assessments" : isAltfragen
     ? examSelection(assessment)
     : returnToLibrary(getStoredSession()?.user.id || "", id, exerciseLibraryHref(assessment));
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
@@ -137,7 +138,7 @@ function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
               reviewCount={counts.review}
             />
           </div>
-          <SummaryLinkPanel assessment={assessment} />
+          {!psychology && <SummaryLinkPanel assessment={assessment} />}
         </aside>
 
         <section className={styles.score} aria-label="Dein Lernstand">
@@ -267,7 +268,7 @@ function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
           )}
         </section>
       </div>
-      <div ref={reviewRef}>{showReviews && <AssessmentPublicReviews assessmentId={id} />}</div>
+      <div ref={reviewRef}>{!psychology && showReviews && <AssessmentPublicReviews assessmentId={id} />}</div>
       {"questions" in assessment && (isAltfragen || isEkpSelfTest(assessment.id)) && progress?.questionHistory && (
         <EkpHistoryList assessment={assessment} history={progress.questionHistory} />
       )}

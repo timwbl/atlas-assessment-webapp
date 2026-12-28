@@ -20,7 +20,7 @@ import {
 
 type Mode = "signin" | "signup" | "check-email";
 
-export default function AccountRequired() {
+export default function AccountRequired({ psychology = false }: { psychology?: boolean }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
   const requestedFocus = useRef(false);
   const [mode, setMode] = useState<Mode>("signin");
@@ -62,7 +62,7 @@ export default function AccountRequired() {
       await action();
     } catch (error) {
       setUnconfirmed(error instanceof Error && /email not confirmed/i.test(error.message));
-      setStatus(friendlyAuthError(error));
+      setStatus(friendlyAuthError(error, psychology));
     } finally {
       setBusy(false);
     }
@@ -79,7 +79,7 @@ export default function AccountRequired() {
     event.preventDefault();
     void run(async () => {
       if (mode === "signup") {
-        const result = await signUpWithPassword(email.trim(), password, name.trim(), remember);
+        const result = await signUpWithPassword(email.trim(), password, name.trim(), remember, psychology);
         if (result.requiresEmailConfirmation) {
           showMode("check-email");
           return;
@@ -98,13 +98,13 @@ export default function AccountRequired() {
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
           <span className="account-gate-logo"><AtlasLogo size={58} priority /></span>
-          <div><strong>ATLAS</strong><small>Humanmedizin · Bern</small></div>
+          <div><strong>ATLAS</strong><small>{psychology ? "Psychologie" : "Humanmedizin · Bern"}</small></div>
         </div>
 
         {mode === "check-email" ? (
           <div className={auth.confirm}>
             <h1 id="account-gate-title" ref={headingRef} tabIndex={-1}>Prüfe dein Postfach</h1>
-            <p>Öffne den Bestätigungslink, den wir an <strong>{email.trim()}</strong> geschickt haben. Danach kannst du dein Studienjahr auswählen.</p>
+            <p>Öffne den Bestätigungslink, den wir an <strong>{email.trim()}</strong> geschickt haben.{" "}{psychology ? "Danach gelangst du direkt zu ATLAS Psychologie." : "Danach kannst du dein Studienjahr auswählen."}</p>
             <button className="btn-primary" onClick={() => showMode("signin")} type="button">Zur Anmeldung</button>
             <button aria-busy={busy} className="auth-text-button" disabled={busy} onClick={() => void resendConfirmation()} type="button">
               <ActionLabel busy={busy}>Bestätigungslink erneut senden</ActionLabel>
@@ -116,13 +116,13 @@ export default function AccountRequired() {
           <>
             <div className={auth.heading}>
               <h1 id="account-gate-title" ref={headingRef} className="sr-only" tabIndex={-1}>{mode === "signup" ? "ATLAS-Konto erstellen" : "Bei ATLAS anmelden"}</h1>
-              {mode === "signup" && <p>Du kannst kostenlos starten. Dein Studienjahr wählst du nach der Anmeldung.</p>}
+              {mode === "signup" && <p>{psychology ? "Erstelle dein Konto für ATLAS Psychologie." : "Du kannst kostenlos starten. Dein Studienjahr wählst du nach der Anmeldung."}</p>}
             </div>
             <div className="auth-tabs" role="group" aria-label="Zugang">
               <button disabled={busy} aria-pressed={mode === "signin"} className={mode === "signin" ? "is-active" : ""} onClick={() => showMode("signin")} type="button">Anmelden</button>
               <button disabled={busy} aria-pressed={mode === "signup"} className={mode === "signup" ? "is-active" : ""} onClick={() => showMode("signup")} type="button">Registrieren</button>
             </div>
-            <div className="auth-provider-grid">
+            {!psychology && <><div className="auth-provider-grid">
               {OAUTH_PROVIDERS.map((provider) => (
                 <button className="auth-provider-button" disabled={busy} key={provider.provider} onClick={() => void run(() => signInWithOAuthProvider(provider.provider, remember))} type="button">
                   <span><Image alt="" src="/google-sign-in-mark.png" width={20} height={20} /></span>
@@ -130,7 +130,7 @@ export default function AccountRequired() {
                 </button>
               ))}
             </div>
-            <div className="auth-divider"><span>oder mit E-Mail</span></div>
+            <div className="auth-divider"><span>oder mit E-Mail</span></div></>}
 
             <form className="auth-form account-gate-form" onSubmit={submit}>
               {mode === "signup" && <label><span>Name</span><input className="input" autoComplete="name" value={name} onChange={(event) => setName(event.target.value)} placeholder="Vorname Nachname" required /></label>}
@@ -158,7 +158,7 @@ export default function AccountRequired() {
                 </span>
               </label>
               <p className="auth-legal">
-                Mit der Kontoerstellung, auch über Google, akzeptierst du die{" "}
+                Mit der Kontoerstellung{!psychology && ", auch über Google,"} akzeptierst du die{" "}
                 <a href="/nutzungsbedingungen" target="_blank" rel="noopener noreferrer">Nutzungsbedingungen</a>.{" "}
                 <a href="/datenschutz" target="_blank" rel="noopener noreferrer">Datenschutz</a>
               </p>
@@ -169,7 +169,7 @@ export default function AccountRequired() {
           </>
         )}
         <footer>
-          {mode === "check-email" ? <><a href="/datenschutz">Datenschutz</a><span>·</span><a href="/nutzungsbedingungen">Nutzungsbedingungen</a></>
+          {psychology || mode === "check-email" ? <><a href="/datenschutz">Datenschutz</a><span>·</span><a href="/nutzungsbedingungen">Nutzungsbedingungen</a></>
             : <Link prefetch={false} href="/downloads/anki">Anki-Stapel ohne Anmeldung ansehen</Link>}
         </footer>
       </section>
@@ -177,12 +177,12 @@ export default function AccountRequired() {
   );
 }
 
-function friendlyAuthError(error: unknown): string {
+function friendlyAuthError(error: unknown, psychology = false): string {
   const message = error instanceof Error ? error.message : "Anmeldung fehlgeschlagen.";
   const normalized = message.toLowerCase();
   if (error instanceof TypeError || /failed to fetch|networkerror|load failed|timeout|aborted/.test(normalized))
     return "Die Verbindung ist unterbrochen. Prüfe dein Netz und versuche es erneut.";
-  if (normalized.includes("invalid login credentials")) return "Prüfe E-Mail-Adresse und Passwort. Für ein Google-Konto wähle «Mit Google fortfahren».";
+  if (normalized.includes("invalid login credentials")) return psychology ? "Prüfe E-Mail-Adresse und Passwort." : "Prüfe E-Mail-Adresse und Passwort. Für ein Google-Konto wähle «Mit Google fortfahren».";
   if (normalized.includes("already registered")) return "Für diese E-Mail existiert bereits ein Account.";
   if (normalized.includes("email not confirmed")) return "Bitte bestätige zuerst deine E-Mail-Adresse.";
   if (normalized.includes("password") && normalized.includes("weak")) return "Bitte wähle ein längeres Passwort.";

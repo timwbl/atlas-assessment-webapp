@@ -64,7 +64,7 @@ export function TrainingChoices({
   const mixed = !!examPool(id);
   const saved = progress[id]?.activeSession;
   const session = saved?.questionOrder.length ? saved : null;
-  const path = `/quiz/${encodeURIComponent(id)}?`;
+  const path = (id.startsWith("psy_") ? "/psychology" : "") + `/quiz/${encodeURIComponent(id)}?`;
   const origin = altfragen ? "&origin=altfragen" : "";
   const counts = roundCounts(mixed ? (pool ?? []) : sources, progress, depth || ROUND_SIZE);
   const loading = mixed && !pool;

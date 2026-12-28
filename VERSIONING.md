@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.5.1`
+Aktuelle sichtbare WebApp-Version: `6.6.0`
+
+6.6.0 ergänzt einen getrennten Übungsbereich mit eigenem Fragenbestand und gemeinsamer ATLAS-Anmeldung.
 
 6.5.1 begrenzt den Weihnachtsvorverkauf für das FS 2027 auf insgesamt 50 Plätze. Bereits verkaufte Plätze zählen mit.
 

@@ -143,7 +143,7 @@ function useAltfragenRouteContext(pathname: string): boolean {
   return assessmentContext === "altfragen";
 }
 
-function AppTopbar({
+export function AppTopbar({
   collapsed,
   isAltfragenContext,
   onToggleSidebar,
@@ -175,6 +175,7 @@ function AppTopbar({
 }
 
 function topbarLabel(pathname: string, isAltfragenContext: boolean): string {
+  if (pathname === "/admin") return "Admin";
   if (pathname === "/") return "Übersicht";
   if (pathname.startsWith("/assessment/") && isAltfragenContext) return "Altfragen";
   if (pathname.startsWith("/assessments") || pathname.startsWith("/assessment/") || pathname.startsWith("/blocks/")) {

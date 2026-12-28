@@ -1,6 +1,6 @@
 import { getSemesterAccess } from "./lib/semesterAccess";
 import { plusActive, requiresSemesterAccess, semesterAccessRequired } from "./lib/semesterBilling";
-import { authenticateRequest, canAccessAltfragen } from "./lib/serverAuth";
+import { medicineIdentity, authenticateRequest, canAccessAltfragen } from "./lib/serverAuth";
 import { hasPriorityAccess, MEMBER_SESSION_COOKIE } from "./lib/memberAccess";
 import { NextRequest, NextResponse } from "next/server";
 import {
@@ -56,7 +56,21 @@ function isMaintenanceBypassPath(pathname: string): boolean {
 
 async function semesterAccessResponse(request: NextRequest): Promise<NextResponse> {
   const { pathname, search } = request.nextUrl;
-  if (!semesterAccessRequired() || !requiresSemesterAccess(pathname)) return NextResponse.next();
+  // Psychology PDFs have their own account and publication check in the route.
+  if (/^\/api\/assessments\/psy_[a-z0-9_-]+\/export\/(questions|solutions|review)-pdf$/.test(pathname))
+    return NextResponse.next();
+  const catalog = pathname === "/api/assessments" || pathname.startsWith("/api/assessments/") ||
+    (pathname.startsWith("/assessments/") && pathname.toLowerCase().endsWith(".json"));
+  const gated = semesterAccessRequired() && requiresSemesterAccess(pathname);
+  if (catalog && (!gated || pathname.endsWith("/summaries") || pathname.endsWith("/counts"))) {
+    const cookie = request.cookies.get(MEMBER_SESSION_COOKIE)?.value;
+    const authorization = request.headers.get("authorization") || (cookie ? "Bearer " + cookie : "");
+    const verified = authorization && await medicineIdentity(new Request(request.url,{headers:{Authorization:authorization}}));
+    if (!verified && (authorization || !await hasValidAdminSession(request)))
+      return new NextResponse(null,{status:401,headers:{"Cache-Control":"private, no-store"}});
+    return NextResponse.next({headers:{"Cache-Control":"private, no-store"}});
+  }
+  if (!gated) return NextResponse.next();
 
   const headers = { "Cache-Control": "private, no-store" };
   const daily = plusActive();

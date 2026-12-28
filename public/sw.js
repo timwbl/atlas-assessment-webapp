@@ -1,4 +1,4 @@
-const CACHE_NAME = "atlas-mobile-ux-630-1";
+const CACHE_NAME = "atlas-mobile-ux-660-1";
 const APP_SHELL = [
   "/manifest.webmanifest",
   "/atlas-logo.svg"
@@ -31,7 +31,7 @@ self.addEventListener("fetch", (event) => {
   if (["/abo", "/datenschutz", "/nutzungsbedingungen"].includes(url.pathname)) return;
 
   if (request.mode === "navigate") {
-    if (/^\/(admin|auth|api)(\/|$)/.test(url.pathname) || url.searchParams.has("token")) return;
+    if (/^\/(admin|auth|api|psychology)(\/|$)/.test(url.pathname) || url.searchParams.has("token")) return;
     respond(event,networkFirst(request, "/"));
     return;
   }
@@ -41,10 +41,6 @@ self.addEventListener("fetch", (event) => {
   // when a previously opened page requests a chunk that no longer exists.
   if (url.pathname.startsWith("/_next/")) return;
 
-  if (url.pathname === "/api/assessments/summaries") {
-    respond(event,networkFirst(request));
-    return;
-  }
 
   if (
     url.pathname.startsWith("/assets/")

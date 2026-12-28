@@ -1,7 +1,7 @@
 "use client";
 
 import { Pending, ActionLabel } from "@/components/ui/Pending";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ensureSession } from "@/lib/supabaseClient";
 import { reportReasons, type QuestionReport } from "@/lib/questionReports";
 import { loadAssessmentById } from "@/lib/assessmentClient";
@@ -10,10 +10,10 @@ import { AtlasDialog } from "./ui/AtlasDialog";
 import { QuestionExplanationPanel } from "./QuestionExplanationPanel";
 import { QuestionImages } from "./QuestionImages";
 
-async function reports(method: "GET" | "POST" | "PATCH", body?: unknown) {
+async function reports(method: "GET" | "POST" | "PATCH", body?: unknown, psychology=false) {
   const session = await ensureSession();
   if (!session) throw new Error("Bitte erneut anmelden.");
-  const result = await fetch("/api/question-reports", {
+  const result = await fetch(psychology ? "/api/question-reports?area=psychology" : "/api/question-reports", {
     method, cache: "no-store",
     headers: { Authorization: `Bearer ${session.access_token}`, "Content-Type": "application/json" },
     body: body ? JSON.stringify(body) : undefined
@@ -40,7 +40,7 @@ export function ReportQuestion({ assessmentId, questionId,options,sourceVersion 
           setBusy(true);
           setError("");
           try {
-            await reports("POST", { assessmentId, questionId, sourceVersion, reason: form.get("reason"), note: form.get("note"),optionId:form.get("option") });
+            await reports("POST", { assessmentId, questionId, sourceVersion, reason: form.get("reason"), note: form.get("note"),optionId:form.get("option") },assessmentId.startsWith("psy_"));
             setSent(true);
             dismiss();
           } catch (e) { setError(e instanceof Error ? e.message : "Senden fehlgeschlagen."); }
@@ -73,32 +73,33 @@ export function ReportQuestion({ assessmentId, questionId,options,sourceVersion 
   );
 }
 
-export function AdminReports() {
+export function AdminReports({openPsychology}:{openPsychology?:(id:string)=>Promise<AssessmentQuestion[]>}={}) {
   const [items, setItems] = useState<QuestionReport[]>([]);
   const [resolved, setResolved] = useState(false);
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState("");
   const [question, setQuestion] = useState<AssessmentQuestion | null>(null);
-  async function refresh() {
+  const psychology=!!openPsychology;
+  const refresh=useCallback(async () => {
     setBusy(true);
     setError("");
-    try { setItems((await reports("GET")).reports); }
+    try { setItems((await reports("GET",undefined,psychology)).reports); }
     catch (e) { setError(e instanceof Error ? e.message : "Laden fehlgeschlagen."); }
     finally { setBusy(false); }
-  }
-  useEffect(() => { void refresh(); }, []);
+  },[psychology]);
+  useEffect(() => { void refresh(); }, [refresh]);
   const filtered = items.filter((item) => item.resolved === resolved);
   async function handle(item: QuestionReport, open: boolean) {
     setError("");
     setBusy(true);
     try {
       if (open) {
-        const assessment = await loadAssessmentById(item.assessmentId);
+        const assessment = openPsychology ? {questions: await openPsychology(item.assessmentId)} : await loadAssessmentById(item.assessmentId);
         const q = assessment?.questions.find((q) => q.id === item.questionId);
         if (!q) throw new Error("Frage ist nicht mehr verfügbar.");
         setQuestion(q);
       } else {
-        const { report } = await reports("PATCH", { id: item.id, updatedAt: item.updatedAt, resolved: !item.resolved });
+        const { report } = await reports("PATCH", { id: item.id, updatedAt: item.updatedAt, resolved: !item.resolved },!!openPsychology);
         setItems((list) => list.map((row) => row.id === report.id ? report : row));
       }
     } catch (e) { setError(e instanceof Error ? e.message : "Bitte erneut versuchen."); }

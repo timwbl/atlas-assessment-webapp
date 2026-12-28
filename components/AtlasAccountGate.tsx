@@ -1,5 +1,6 @@
 "use client";
 
+import { psychologyUser } from "@/lib/studyArea";
 import { Pending } from "@/components/ui/Pending";
 import { usePathname } from "next/navigation";
 import { Fragment, lazy, Suspense, type ReactNode, useEffect, useState } from "react";
@@ -21,8 +22,9 @@ const PUBLIC_PATHS = [
   "/admin"
 ];
 
-export function AtlasAccountGate({ children }: { children: ReactNode }) {
+export function AtlasAccountGate({ children, separate }: { children: ReactNode; separate?: ReactNode }) {
   const pathname = usePathname();
+  const psychology = pathname === "/psychology" || pathname.startsWith("/psychology/");
   const isPublicPath = pathname === "/downloads/anki" || PUBLIC_PATHS.some((path) => pathname === path || pathname.startsWith(`${path}/`));
   const [checked, setChecked] = useState(false);
   const [user, setUser] = useState<CloudUser | null>(null);
@@ -47,13 +49,19 @@ export function AtlasAccountGate({ children }: { children: ReactNode }) {
     };
   }, [user?.id]);
 
-  if (isPublicPath) return children;
+  const redirect = psychologyUser(user) && !psychology && !pathname.startsWith("/auth/") &&
+    !["/datenschutz", "/nutzungsbedingungen", "/maintenance"].includes(pathname);
+  useEffect(() => {
+    if (redirect) window.location.replace("/psychology");
+  }, [redirect]);
+  if (redirect) return null;
+  if (isPublicPath && (checked || pathname.startsWith("/auth/") || ["/datenschutz","/nutzungsbedingungen","/maintenance"].includes(pathname))) return children;
   if (!checked) return <AccountGateLoading home={pathname === "/"}
     initialEntry={entryPaths.includes(pathname) || lecturePath.test(pathname)} />;
   if (!user) return <Suspense fallback={<AccountGateLoading home={pathname === "/"}/>}>
-    <AccountRequired/>
+    <AccountRequired psychology={psychology}/>
   </Suspense>;
-  return <Fragment key={user.id}>{children}</Fragment>;
+  return <Fragment key={user.id}>{psychology ? separate : children}</Fragment>;
 }
 
 // Direct entries can start their normal GET before hydration. The only
@@ -79,6 +87,7 @@ const startEntry = `try { (() => {
   if (!lecture && (!${JSON.stringify(entryPaths)}.includes(path) || query)) return;
   const key = "atlas-supabase-session-v1";
   const session = JSON.parse(localStorage.getItem(key) || sessionStorage.getItem(key) || "null");
+  if (session?.user?.app_metadata?.atlas_area === "psychology") return;
   const owner = session?.user?.id;
   const token = session?.access_token;
   if (typeof token !== "string" || !token || typeof owner !== "string" || !owner) return;
@@ -94,7 +103,7 @@ const startEntry = `try { (() => {
   const plus = ${process.env.NEXT_PUBLIC_ATLAS_PLUS_PREVIEW === "true"} || Date.now() >= ${PLUS_START};
   if (plus || lecture) {
     const url = plus ? "/api/plus" : "/api/assessments/" + lecture[2] + (lecture[1] === "assessment" ? "?view=menu" : "");
-    const headers = plus ? {"Content-Type":"application/json", Authorization:"Bearer " + token} : {"x-atlas-practice-only":"1"};
+    const headers = plus ? {"Content-Type":"application/json", Authorization:"Bearer " + token} : {"x-atlas-practice-only":"1",Authorization:"Bearer "+token};
     const until = Date.now() + 10000;
     const request = fetch(url, {
       mode:"same-origin", cache:"no-store", redirect:"error", priority:"low", headers, signal:AbortSignal.timeout(20000)
@@ -127,7 +136,7 @@ const startEntry = `try { (() => {
   const semester = profile.studyYear === "year4" ? "EKP" : ${JSON.stringify(terms)}[profile.studyYear + ":" + profile.semester];
   if (!semester) return;
   const request = fetch("/api/assessments/summaries?semester=" + semester,
-    { priority: "low", signal: AbortSignal.timeout(20000) }).catch(() => null);
+    { headers:{Authorization:"Bearer "+token}, priority: "low", signal: AbortSignal.timeout(20000) }).catch(() => null);
   const start = window.__atlasTermStart = { path, owner, semester, request };
   setTimeout(() => { if (window.__atlasTermStart === start) delete window.__atlasTermStart; }, 20000);
 })() } catch {}`;

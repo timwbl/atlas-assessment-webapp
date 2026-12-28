@@ -48,7 +48,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="de" data-app-version={APP_VERSION} suppressHydrationWarning>
       <body>
         <ChunkRecovery />
-        <AtlasAccountGate>
+        <AtlasAccountGate separate={children}>
           <UserStudyProvider>
             <CompanionProvider>
               <AppChrome>{children}</AppChrome>

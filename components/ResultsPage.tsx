@@ -147,7 +147,7 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
           {daily ? <Link prefetch={false} className="btn-primary" href="/train">Zum Training</Link> : <button className={practiceCount||unsure.size ? "btn-secondary" : "btn-primary"} type="button" onClick={onRestart}>
             {practice ? "Neue Runde" : random ? "Neue Zufallsrunde" : "Erneut starten"}
           </button>}
-          <Link prefetch={false} className="btn-secondary" href={practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : returnToLibrary(getStoredSession()?.user.id||"",assessment.id,exerciseLibraryHref(assessment))}>
+          <Link prefetch={false} className="btn-secondary" href={assessment.id.startsWith("psy_") ? "/psychology/assessments" : practice ? practiceHref(assessment.id) : altfragen ? examSelection(assessment) : returnToLibrary(getStoredSession()?.user.id||"",assessment.id,exerciseLibraryHref(assessment))}>
             {practice ? "Zur Readiness" : altfragen ? "Zu den Altfragen" : "Zu den Übungen"}
           </Link>
         </div>
@@ -220,7 +220,7 @@ export function ResultsPage({ readiness, daily, practiceSummary, saveWarning, sy
         )}
       </section>
       {!daily && !practice && <div className="mt-6"><CompletedAssessmentPdfExport assessment={assessment} attempt={attempt} /></div>}
-      {!daily && !pool && !practice && <AssessmentReviewPrompt assessment={assessment} />}
+      {!assessment.id.startsWith("psy_") && !daily && !pool && !practice && <AssessmentReviewPrompt assessment={assessment} />}
     </main>
   );
 }
