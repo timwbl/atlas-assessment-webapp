@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.6.1`
+Aktuelle sichtbare WebApp-Version: `6.7.0`
+
+6.7.0 ordnet die Psychologie-Übungen in «Diagnostik · HS2026» nach Fachgebiet und Vorlesung. Jedes der sieben Fachgebiete erhält ein eigenes Symbol und eine feste Farbe. Übungen, Fortschritt und Administration verwenden dieselbe Reihenfolge. Bereits importierte Diagnostik-Entwürfe behalten ihren bisherigen Freigabestatus.
 
 6.6.1 zeigt «Psychologie» unter dem ATLAS-Schriftzug in Pink. Bei eingeklappter Seitenleiste erscheint ein kleines Ψ am Logo.
 
