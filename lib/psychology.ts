@@ -1,4 +1,5 @@
 import { placementConflict, psychologyOrder, psychologyPlacement } from "./psychologyCatalog";
+import { restoreCourse } from "./psychologyLegacy";
 import type { Assessment, AssessmentSummary } from "./types";
 import { summarizeAssessment } from "./assessmentSummary";
 import { explanationErrors, validateAssessment } from "./assessmentValidator";
@@ -13,7 +14,7 @@ const registry = () => store("atlas-psychology");
 function parse(value: unknown): Assessment {
   const result = validateAssessment(value);
   if (!result.ok) throw new Failure(result.errors.slice(0, 3).join(" "));
-  const a = result.value;
+  const a = restoreCourse(result.value);
   if (
     a.block !== "Psychologie" ||
     !psychologyId(a.id) ||
@@ -56,7 +57,7 @@ async function load(edition: Edition) {
     throw new Failure("Fassung fehlt.", 503);
   if (a.psychology && !psychologyPlacement(a.psychology))
     throw new Failure("Vorlesungspfad fehlt.", 503);
-  return { ...a, contentVersion: edition.key };
+  return { ...restoreCourse(a), contentVersion: edition.key };
 }
 
 export async function publishedPsychology(id: string, version?: string | null) {
@@ -84,7 +85,7 @@ export async function psychologyAction(admin: boolean, body: Record<string, unkn
     if (!admin || body.version !== version) conflict();
     const checkPlacement = (item: AssessmentSummary) => {
       const peers = Object.values(sets).flatMap(e => [e.live, e.draft].flatMap(r => r ? [r.summary] : []));
-      const warning = placementConflict(item, peers);
+      const warning = placementConflict(restoreCourse(item), peers.map(restoreCourse));
       if (warning) throw new Failure(warning);
     };
     if (action === "import") {
@@ -115,7 +116,7 @@ export async function psychologyAction(admin: boolean, body: Record<string, unkn
     return psychologyAction(admin, { action: "list" });
   }
   const rows = Object.values(sets);
-  const summary = (e: Edition) => ({...e.summary, contentVersion: e.key});
+  const summary = (e: Edition) => ({...restoreCourse(e.summary), contentVersion: e.key});
   return {
     admin,
     catalog: rows.flatMap((e) => (e.live && !e.hidden ? [summary(e.live)] : [])).sort(psychologyOrder),

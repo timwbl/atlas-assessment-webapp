@@ -104,6 +104,38 @@
 .course {
   min-width: 0;
 }
+.courseTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .85rem;
+}
+.courseTools > div:first-child:has([role="combobox"]) {
+  flex: 0 1 16rem;
+  margin: 0;
+  max-width: 100%;
+}
+.courseTools > div:has(input) {
+  flex: 1 1 19rem;
+}
+.courseTools > div :global(.atlas-dropdown-trigger) {
+  min-height: 3.125rem;
+}
+.courseTools > div:has(input:focus-visible) {
+  outline: 3px solid var(--atlas-focus);
+  outline-offset: 3px;
+}
+.course > [data-block-area] {
+  margin-block: 0;
+}
+@media (max-width: 700px) {
+  .courseTools > div:first-child:has([role="combobox"]) {
+    flex: 1 1 100%;
+  }
+  .courseTools > div:first-child > :global(.atlas-dropdown) {
+    max-width: 100%;
+  }
+}
 .result:empty {
   display: none;
 }

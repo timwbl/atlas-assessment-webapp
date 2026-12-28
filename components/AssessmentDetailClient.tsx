@@ -1,6 +1,6 @@
 "use client";
 
-import { psychologyLibraryLink } from "@/lib/psychologyCatalog";
+import { courseLabel, psychologyLibraryLink } from "@/lib/psychologyCatalog";
 import { currentQuestionStats } from "@/lib/currentQuestionStats";
 import Link from "./LearningLink";
 import { AtlasIcon } from "./AtlasIcon";
@@ -78,7 +78,7 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
   const backLabel = isAltfragen ? "Zu den Altfragen" : "Zu den Übungen";
   const altfragenExam = isAltfragen ? altfragenCatalogExam(assessment) : null;
   const blocks = isAltfragen ? altfragenCatalogBlocks(assessment) : [];
-  const blockLabel = psychology && assessment.psychology ? assessment.psychology.blockTitle + " · " + assessment.psychology.areaTitle : blocks.length === 1 ? formatBlockLabel(blocks[0])
+  const blockLabel = psychology && assessment.psychology ? courseLabel(assessment.psychology) + " · " + assessment.psychology.areaTitle : blocks.length === 1 ? formatBlockLabel(blocks[0])
     : isAltfragen ? altfragenCatalogBlockLabel(assessment) : formatBlockLabel(assessment.block);
 
   return (

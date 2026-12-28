@@ -246,7 +246,6 @@ function Library({
   mobile: boolean;
 }) {
   const [snapshot, setProgress] = useState(() => getProgressSnapshot("psychology"));
-  const [search, setSearch] = useState("");
   const [selected, select] = useState("");
   const [depth, setDepth] = useState(10);
   const [exam, setExam] = useState(false);
@@ -266,7 +265,6 @@ function Library({
   const home = path === "/";
   const train = path === "/train";
   const showProgress = path === "/progress";
-  const filtered = catalog.filter((a) => matchesPsychology(a, search));
   const summary = (
     <section className={"card " + styles.score}>
       <ReadinessRing score={index} label={"Readiness · " + index + " von 100"} size="detail" />
@@ -390,18 +388,7 @@ function Library({
           {!train && !showProgress && (
             <>
               {home && <h2>Übungen</h2>}
-              <input
-                type="search"
-                className="input"
-                aria-label="Übungen durchsuchen"
-                placeholder="Vorlesung oder Thema suchen"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-              <p className={styles.result} role="status">
-                {search.trim() ? filtered.length ? filtered.length + " Treffer" : "Keine passende Übung gefunden." : ""}
-              </p>
-              <CourseBrowser catalog={filtered} progress={progress} />
+              <CourseBrowser catalog={catalog} progress={progress} />
             </>
           )}
         </>
@@ -476,7 +463,8 @@ function Admin({ initial }: { initial: Catalog }) {
             ATLAS-JSON mit dem Block «Psychologie». Die Kennungen des Sets und jeder Frage beginnen mit psy_.
             Dieselbe Set-Kennung aktualisiert den Entwurf. Die bisherige Fassung bleibt bis zur Freigabe
             online. Die optionale Gruppe «psychology» enthält je eine Kennung und Position für Block, Fachgebiet
-            und Vorlesung sowie die Namen von Block und Fachgebiet. Ohne sie erscheint der Eintrag unter «Weitere Übungen».
+            und Vorlesung sowie die Namen von Block und Fachgebiet. «term» bezeichnet das Semester, zum Beispiel HS2026.
+            Übungen ohne bekannte Zuordnung erscheinen unter «Weitere Übungen».
           </p>
         </details>
         <span role={failed ? "alert" : "status"}>{busy ? "Wird geladen …" : (failed ? "Fehler · " : "") + status}</span>

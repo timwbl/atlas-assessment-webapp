@@ -9,15 +9,20 @@ const ordinal = (v: unknown): v is number => Number.isSafeInteger(v) && (v as nu
 
 export function psychologyPlacement(raw: unknown): PsychologyPlacement | undefined {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return;
-  const { blockId, blockTitle, blockOrder, areaId, areaTitle, areaName, areaOrder, lectureId, lectureOrder } =
+  const { blockId, blockTitle, blockOrder, term, areaId, areaTitle, areaName, areaOrder, lectureId, lectureOrder } =
     raw as Record<string, unknown>;
   if (!key(blockId) || !key(areaId) || !key(lectureId) ||
+      (term !== undefined && (typeof term !== "string" || !/^(?:HS|FS)\d{4}$/.test(term))) ||
       !label(blockTitle) || !label(areaTitle) || (areaName !== undefined && !label(areaName)) ||
       !ordinal(blockOrder) || !ordinal(areaOrder) || !ordinal(lectureOrder)) return;
   return {
-    blockId, blockTitle: blockTitle.trim(), blockOrder, areaId, areaTitle: areaTitle.trim(),
+    blockId, blockTitle: blockTitle.trim(), blockOrder, ...(term ? {term} : {}), areaId, areaTitle: areaTitle.trim(),
     ...(typeof areaName === "string" ? {areaName: areaName.trim()} : {}), areaOrder, lectureId, lectureOrder
   };
+}
+
+export function courseLabel(x: Pick<PsychologyPlacement, "blockTitle" | "term">) {
+  return x.term ? x.blockTitle + " · " + x.term : x.blockTitle;
 }
 
 export function psychologyOrder(a: AssessmentSummary, b: AssessmentSummary) {
@@ -38,11 +43,11 @@ export function placementConflict(candidate: AssessmentSummary, existing: Assess
     const y = peer.psychology;
     if (!x || !y) continue;
     if (x.blockId !== y.blockId) {
-      if (x.blockOrder === y.blockOrder || x.blockTitle === y.blockTitle) return "Der Block ist nicht eindeutig.";
+      if (x.blockOrder === y.blockOrder || courseLabel(x) === courseLabel(y)) return "Der Block ist nicht eindeutig.";
       continue;
     }
-    if (x.blockTitle !== y.blockTitle || x.blockOrder !== y.blockOrder)
-      return "Blockname und Reihenfolge müssen innerhalb eines Blocks übereinstimmen.";
+    if (x.blockTitle !== y.blockTitle || x.blockOrder !== y.blockOrder || x.term !== y.term)
+      return "Name, Semester und Reihenfolge müssen innerhalb eines Kurses übereinstimmen.";
     if (x.lectureId === y.lectureId || candidate.lectureCode.toLowerCase() === peer.lectureCode.toLowerCase())
       return "Für diese Vorlesung existiert bereits eine Übung mit anderer Kennung.";
     if (x.areaId !== y.areaId) {
@@ -72,7 +77,7 @@ export function psychologyGroups(catalog: AssessmentSummary[]) {
     if (!x) { legacy.push(item); continue; }
     let block = blocks.get(x.blockId);
     if (!block) {
-      block = { id: x.blockId, title: x.blockTitle, areas: [] };
+      block = { id: x.blockId, title: courseLabel(x), areas: [] };
       blocks.set(x.blockId, block);
     }
     const key = x.blockId + "/" + x.areaId;
@@ -100,6 +105,6 @@ export function matchesPsychology(item: AssessmentSummary, query: string) {
   const x = item.psychology;
   const norm = (s: string) => s.toLocaleLowerCase("de-CH").normalize("NFD").replace(/\p{M}/gu, "")
     .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  const text = norm([x?.blockTitle, x?.areaName, x?.areaTitle, item.lectureCode, item.title, ...item.tags].join(" "));
+  const text = norm([x?.blockTitle, x?.term, x?.areaName, x?.areaTitle, item.lectureCode, item.title, ...item.tags].join(" "));
   return norm(query).split(" ").every((word) => text.includes(word));
 }

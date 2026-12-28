@@ -115,6 +115,7 @@ export type PsychologyPlacement = {
   blockId: string;
   blockTitle: string;
   blockOrder: number;
+  term?: string;
   areaId: string;
   areaTitle: string;
   areaName?: string;

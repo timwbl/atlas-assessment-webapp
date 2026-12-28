@@ -41,7 +41,33 @@ function sample(area, lecture) {
   return { raw, summary, value };
 }
 const { raw, summary, value } = sample(1, 1);
+const { restoreCourse } = require("../../lib/psychologyLegacy.ts");
+const known = ["Standards1", "IRT1", "IRT2", "IRT3", "IRT4", "CFA1", "CFA2",
+  "MTMM1", "Fairness1", "Krit1", "Krit2", "ML1"].map((lectureCode, i) => {
+  const id = "psy_hs26_diag_" + lectureCode.toLowerCase();
+  const old = {...summary, id, lectureCode, psychology: undefined, questionIds: [id + "_q01"]};
+  const updated = restoreCourse(old);
+  assert.equal(old.psychology, undefined);
+  assert.equal(updated.psychology.term, "HS2026");
+  assert.equal(updated.psychology.lectureOrder, i + 1);
+  assert.equal(restoreCourse({...old, lectureCode: "Fremd"}).psychology, undefined);
+  assert.equal(restoreCourse({...old, block: "Medizin"}).psychology, undefined);
+  assert.equal(restoreCourse({...old, questionIds: ["psy_other_q01"]}).psychology, undefined);
+  assert.equal(restoreCourse({...old, psychology: raw.psychology}).psychology, raw.psychology);
+  assert(matchesPsychology(updated, "HS2026 " + lectureCode));
+  return updated;
+});
+const restored = psychologyGroups([...known].reverse()).blocks;
+assert.equal(restored.length, 1);
+assert.equal(restored[0].title, "Diagnostik · HS2026");
+assert.deepEqual(restored[0].areas.map(a => a.items.length), [1, 4, 2, 1, 1, 2, 1]);
+assert.deepEqual(restored[0].areas.flatMap(a => a.items), known);
+assert(placementConflict(known[0], [{...known[1], psychology: {...known[1].psychology, term:"FS2027"}}]));
+assert.equal(placementConflict(known[0], [{...known[1], psychology: {
+  ...known[1].psychology, blockId:"diagnostik_27", blockOrder:2, term:"HS2027"
+}}]), undefined);
 for (const patch of [{ areaId: "../folder" }, { lectureId: "" }, { areaOrder: 0 }, { blockOrder: -1 },
+  { term: "2026" }, { term: "HS26" }, { term: 42 }, { term: "HS2026 " },
   { blockTitle: "a::b" }, { areaName: " " }, { lectureOrder: 0.4 }, { blockId: "a/b" }]) {
   const psychology = { ...raw.psychology, ...patch };
   assert.equal(psychologyPlacement(psychology), undefined);

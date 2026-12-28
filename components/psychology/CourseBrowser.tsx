@@ -1,14 +1,17 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { Search } from "lucide-react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import type { AssessmentProgress, AssessmentSummary } from "@/lib/types";
-import { areaLabel, psychologyGroups, type PsychologyBlock } from "@/lib/psychologyCatalog";
+import { areaLabel, matchesPsychology, psychologyGroups, type PsychologyBlock } from "@/lib/psychologyCatalog";
 import { catalogInsights } from "@/lib/examInsights";
 import { PsychologyBlockBrowser } from "../BlockBrowser";
 import { ReadinessRing } from "../ReadinessRing";
 import { AtlasIcon, type AtlasIconName } from "../AtlasIcon";
+import { AtlasDropdown } from "../ui/AtlasDropdown";
+import library from "../Library.module.css";
 import styles from "./Workspace.module.css";
 
 type Progress = Readonly<Record<string, AssessmentProgress>>;
@@ -19,10 +22,16 @@ type Props = {
   adminRow?: (item: AssessmentSummary) => ReactNode;
 };
 
-const icons: Record<string, AtlasIconName> = {
-  standards: "shield", irt: "chart", cfa: "layers", mtmm: "group",
-  fairness: "scale", krit: "target", ml: "epidemiology"
-};
+// Key colours by subject so partial releases and searches keep the same gradient.
+const subjects = new Map<string, {icon: AtlasIconName; color: string}>([
+  ["standards", {icon: "shield",      color: "#50810f"}],
+  ["irt",       {icon: "itemCurve",   color: "#168246"}],
+  ["cfa",       {icon: "factorModel", color: "#008269"}],
+  ["mtmm",      {icon: "matrix",      color: "#007c88"}],
+  ["fairness",  {icon: "scale",       color: "#066da9"}],
+  ["krit",      {icon: "target",      color: "#305bc5"}],
+  ["ml",        {icon: "neuro",       color: "#5840b4"}],
+]);
 
 function Lecture({ item, progress, showProgress }: {item: AssessmentSummary; progress: Progress; showProgress?: boolean}) {
   const p = progress[item.id];
@@ -46,20 +55,19 @@ function Lecture({ item, progress, showProgress }: {item: AssessmentSummary; pro
 
 function Group({ block, progress, showProgress, adminRow }: Omit<Props, "catalog"> & {block: PsychologyBlock}) {
   const params = useSearchParams();
-  const [selected, select] = useState(params.get("gebiet") || "");
+  const selected = params.get("gebiet") || "";
   const entries = block.areas.map(({ key, placement: x, items }) => {
     const totals = progress && catalogInsights(items, progress).totals;
     return {
-      block: {id: key, atlasId: key, color: "var(--atlas-blue)", name: areaLabel(x),
-        label: block.title, icon: Object.hasOwn(icons, x.areaId) ? icons[x.areaId] : "book" as AtlasIconName},
+      block: {id: key, atlasId: key, name: areaLabel(x), label: "Fachgebiet " + x.areaOrder,
+        ...(subjects.get(x.areaId) ?? {icon: "book" as const, color: "var(--atlas-blue)"})},
       status: <>{items.length} {items.length === 1 ? "Vorlesung" : "Vorlesungen"}
         {totals && " · " + totals.seen + "/" + totals.total + " gesehen"}</>
     };
   });
   return (
     <section className={styles.course} aria-label={block.title} data-psychology-block={block.id}>
-      <h2>{block.title}</h2>
-      <PsychologyBlockBrowser entries={entries} selected={selected} onSelect={select}>
+      <PsychologyBlockBrowser entries={entries} selected={selected} onSelect={area => choose(block.id, area)}>
         {(focus) => block.areas.find(area => area.key === focus.id)!.items.map((item) =>
           adminRow ? adminRow(item) : <Lecture item={item} key={item.id} progress={progress || {}} showProgress={showProgress} />
         )}
@@ -68,11 +76,47 @@ function Group({ block, progress, showProgress, adminRow }: Omit<Props, "catalog
   );
 }
 
+// Keep links shareable and route-local. Never change a medical semester preference.
+function choose(course: string, area = "") {
+  const url = new URL(window.location.href);
+  url.searchParams.set("kurs", course);
+  if (area) url.searchParams.set("gebiet", area);
+  else url.searchParams.delete("gebiet");
+  window.history.replaceState(null, "", url);
+}
+
 export function CourseBrowser({ catalog, ...props }: Props) {
-  const {blocks, legacy} = psychologyGroups(catalog);
+  const params = useSearchParams();
+  const [search, setSearch] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const {blocks} = psychologyGroups(catalog);
+  const requested = params.get("gebiet");
+  const current = blocks.find(b => b.areas.some(a => a.key === requested))
+    || blocks.find(b => b.id === params.get("kurs")) || blocks[0];
+  const searchable = !props.adminRow && !props.showProgress;
+  const filtered = catalog.filter(a => (!a.psychology || a.psychology.blockId === current?.id)
+    && matchesPsychology(a, search));
+  const {blocks: visible, legacy} = psychologyGroups(filtered);
   return (
     <>
-      {blocks.map(block => <Group key={block.id} block={block} {...props} />)}
+      {(current || searchable) && <div className={styles.courseTools}>
+        {current && <div className={library.bar}>
+          <AtlasDropdown ariaLabel={"Fachsemester ändern, " + current.title}
+            value={current.id} options={blocks.map(b => ({value: b.id, label: b.title}))}
+            onChange={id => { setSearch(""); choose(id); }} />
+        </div>}
+        {searchable && <div className={library.search}>
+          <Search size={18} aria-hidden />
+          <input ref={input} type="search" aria-label="Übungen durchsuchen" placeholder="Vorlesung oder Thema"
+            value={search} onChange={event => setSearch(event.target.value)} />
+          {search && <button type="button" className={library.clear} aria-label="Suche löschen"
+            onClick={() => { setSearch(""); input.current?.focus(); }}><AtlasIcon name="x" size={17} /></button>}
+        </div>}
+      </div>}
+      {searchable && <p className={styles.result} role="status">
+        {search.trim() ? filtered.length ? filtered.length + " Treffer" : "Keine passende Übung gefunden." : ""}
+      </p>}
+      {visible.map(block => <Group key={block.id} block={block} {...props} />)}
       {!!legacy.length && <section className={"card " + styles.stack}>
         <h2>Weitere Übungen</h2>
         {legacy.map((item) => props.adminRow ? props.adminRow(item)

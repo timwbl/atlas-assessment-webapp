@@ -33,6 +33,7 @@ import {
   FlaskConical,
   Folder,
   Globe,
+  Grid3X3,
   GripHorizontal,
   Handshake,
   Heart,
@@ -87,7 +88,29 @@ const Stomach = createLucideIcon({
   ],
 });
 
+const ItemCurve = createLucideIcon({
+  name: "item-curve",
+  size: 24,
+  node: [
+    ["path", { d: "M3 3v18h18", key: "axes" }],
+    ["path", { d: "M6 17c5 0 6-2 7.5-6S16 5 21 5", key: "curve" }],
+  ],
+});
+
+const FactorModel = createLucideIcon({
+  name: "factor-model",
+  size: 24,
+  node: [
+    ["circle", { cx: "12", cy: "5.5", r: "3.5", key: "factor" }],
+    ["path", { d: "M9.5 8 4 16 M12 9v7 M14.5 8l5.5 8", key: "loadings" }],
+    ["path", { d: "M2 16h4v5H2z M10 16h4v5h-4z M18 16h4v5h-4z", key: "items" }],
+  ],
+});
+
 const icons = {
+  itemCurve: ItemCurve,
+  factorModel: FactorModel,
+  matrix: Grid3X3,
   dashboard: LayoutDashboard,
   book: BookOpen,
   spark: Sparkles,

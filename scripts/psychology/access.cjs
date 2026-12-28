@@ -99,6 +99,28 @@ async function test() {
   await admin("hide", updated.version);
   assert.equal(await publishedPsychology(id), null);
   await assert.rejects(student("open"));
+  // Seed a pre-hierarchy 6.6.1 draft directly in the ephemeral fixture.
+  const { digest } = require("../../lib/editorial/storage.ts");
+  const oldId = "psy_hs26_diag_irt2";
+  const old = { ...set, id: oldId, lectureCode: "IRT2", questions: [{...set.questions[0], id: oldId + "_q01"}] };
+  const key = digest(old);
+  const oldIndex = rows.get("/test/atlas-psychology/index");
+  const oldSummary = { ...old, questions: undefined, questionIds: [old.questions[0].id], questionCount: 1, tags: [] };
+  oldIndex.data[oldId] = { draft: { key, summary: oldSummary }};
+  rows.set("/test/atlas-psychology/" + encodeURIComponent("revision/" + key), { data: old, etag: "prior" });
+  const before = await admin("list");
+  const restored = before.entries.find(e => e.summary.id === oldId);
+  assert.equal(restored.summary.psychology.areaId, "irt");
+  assert.equal(restored.summary.psychology.term, "HS2026");
+  assert.equal(restored.live, false);
+  assert.equal(await publishedPsychology(oldId), null);
+  const draftPreview = (await psychologyAction(true, {action:"preview", id:oldId})).assessment;
+  assert.deepEqual(draftPreview.psychology, restored.summary.psychology);
+  assert.equal(draftPreview.contentVersion, key);
+  await psychologyAction(true, {action:"publish", version:before.version, id:oldId});
+  assert.deepEqual(await publishedPsychology(oldId, key), draftPreview);
+  assert.equal(digest(old), key);
+  assert.equal(old.psychology, undefined);
   console.log(
     "Access, direct links, independent drafts, revision checks, publication, Readiness and withdrawal passed",
   );

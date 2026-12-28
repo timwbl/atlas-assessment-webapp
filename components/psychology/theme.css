@@ -37,7 +37,7 @@ html:root:has([data-atlas-psychology]) {
     --atlas-tertiary-text: #a9b5b1;
   }
 }
-html:root:has([data-atlas-psychology]) :is(button, a, summary, input, select, textarea):focus-visible {
+html:root:has([data-atlas-psychology]) :is(button, a, summary, input:not([type="search"]), select, textarea):focus-visible {
   outline: 3px solid var(--atlas-focus) !important;
   outline-offset: 3px;
 }
@@ -81,7 +81,13 @@ html:root:has([data-atlas-psychology]) .question-figure-expand::after {
 html:root:has([data-atlas-psychology]) .question-figure-trigger img {
   max-height: min(27rem, 55vh);
 }
-html:root:has([data-atlas-psychology]) .input::placeholder {
+html:root:has([data-atlas-psychology]) :is(.input, input[type="search"])::placeholder {
   color: var(--atlas-secondary-text);
   opacity: 1;
+}
+/* Psychology has four learner destinations. The admin tab adds a fifth. */
+html:root:has([data-atlas-psychology]) .mobile-nav {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
 }
