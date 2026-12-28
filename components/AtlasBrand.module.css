@@ -1,0 +1,44 @@
+/* Match the ATLAS pink accent without changing navigation or button colours. */
+.label,
+:global(.account-gate-brand) small.label {
+  color: #bf176f;
+}
+
+@media (prefers-color-scheme: dark) {
+  .label,
+  :global(.account-gate-brand) small.label {
+    color: #ff85bf;
+  }
+}
+
+/* On mobile the brand belongs to the horizontal header, even after a resize. */
+@media (min-width: 901px) {
+  .psychology:global(.atlas-brand) {
+    min-height: 64px;
+  }
+
+  :global(body.atlas-sidebar-collapsed) .psychology {
+    padding-inline: 0;
+  }
+
+  :global(body.atlas-sidebar-collapsed) .psychology :global(.atlas-brand-copy) {
+    display: none;
+  }
+
+  :global(body.atlas-sidebar-collapsed) .psychology::after {
+    content: "Ψ";
+    position: absolute;
+    top: calc(50% + 3px);
+    left: calc(50% + 3px);
+    display: grid;
+    place-items: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px var(--atlas-sidebar-bg);
+    background: linear-gradient(160deg, #ed3e91, #ad105c);
+    color: white;
+    font: 750 12px/1 var(--atlas-font-ui);
+    pointer-events: none;
+  }
+}

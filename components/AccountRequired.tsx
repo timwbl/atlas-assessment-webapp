@@ -1,5 +1,7 @@
 "use client";
 
+import brand from "./AtlasBrand.module.css";
+
 import { ActionLabel } from "@/components/ui/Pending";
 import Image from "next/image";
 import { AtlasLogo } from "./ChristmasDecorations";
@@ -98,7 +100,7 @@ export default function AccountRequired({ psychology = false }: { psychology?: b
       <section className="account-gate-card" aria-labelledby="account-gate-title">
         <div className="account-gate-brand">
           <span className="account-gate-logo"><AtlasLogo size={58} priority /></span>
-          <div><strong>ATLAS</strong><small>{psychology ? "Psychologie" : "Humanmedizin · Bern"}</small></div>
+          <div><strong>ATLAS</strong><small className={psychology ? brand.label : undefined}>{psychology ? "Psychologie" : "Humanmedizin · Bern"}</small></div>
         </div>
 
         {mode === "check-email" ? (

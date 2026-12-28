@@ -8,6 +8,7 @@ import { MembershipSign } from "./MembershipSign";
 import { AtlasLogo } from "./ChristmasDecorations";
 import { brandVariant, type BrandVariant } from "@/lib/brandAssets";
 import Link from "next/link";
+import styles from "./AtlasBrand.module.css";
 
 export function useBrandMember(enabled: boolean) {
   const [member, setMember] = useState<MemberStatus | null>();
@@ -55,8 +56,8 @@ export function AtlasBrand({ inline = false, variant, psychology }: { psychology
   const name = brand === "plus" ? "ATLAS+" : brand === "circle" ? "ATLAS Close-Circle" : "ATLAS";
   return (
     <Link prefetch={false}
-      aria-label={`${name} Startseite`}
-      className={`atlas-brand${inline ? " atlas-brand--inline" : ""}`}
+      aria-label={psychology ? "ATLAS Psychologie Startseite" : `${name} Startseite`}
+      className={`atlas-brand${inline ? " atlas-brand--inline" : ""}${psychology && !inline ? " " + styles.psychology : ""}`}
       href={psychology ? "/psychology" : "/"}
     >
       <AtlasLogo size={31} className="atlas-brand-logo" />
@@ -64,7 +65,7 @@ export function AtlasBrand({ inline = false, variant, psychology }: { psychology
         <span className="atlas-brand-word">
           {brand === "plus" ? <AtlasPlusMark /> : <>ATLAS<MembershipSign variant={brand} /></>}
         </span>
-        {psychology && <span className="atlas-member-badge atlas-member-badge--circle">Psychologie</span>}
+        {psychology && <span className={`atlas-member-badge ${styles.label}`}>Psychologie</span>}
         {brand === "admin" && <span className="atlas-member-badge atlas-member-badge--admin">ADMIN</span>}
         {brand === "circle" && <span className="atlas-member-badge atlas-member-badge--circle">Close-Circle</span>}
       </span>

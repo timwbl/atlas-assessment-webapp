@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.6.0`
+Aktuelle sichtbare WebApp-Version: `6.6.1`
+
+6.6.1 zeigt «Psychologie» unter dem ATLAS-Schriftzug in Pink. Bei eingeklappter Seitenleiste erscheint ein kleines Ψ am Logo.
 
 6.6.0 ergänzt einen getrennten Übungsbereich mit eigenem Fragenbestand und gemeinsamer ATLAS-Anmeldung.
 
