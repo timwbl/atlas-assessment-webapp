@@ -197,6 +197,49 @@ suite("uebersicht", async (run) => {
     await status(p, 2);
     assert.equal(await p.locator("[role=progressbar]").first().getAttribute("aria-valuemax"), "5");
   });
+  for (const [page, width] of [["home", 1440], ["train", 390]]) {
+    await run("ohne-wertung-" + page, { width, height: 850, motion: page === "train" ? "reduce" : "no-preference" }, async p => {
+      await visit(p, page, start);
+      const card = main(p).getByRole("region", { name: "Runde fortsetzen" });
+      const close = card.getByRole("button", { name: /^Runde ohne Wertung schliessen/ });
+      const dialog = p.getByRole("dialog", { name: /ohne Wertung schliessen/ });
+      const before = await local(p);
+      const secondary = Object.keys(before).find(id => id !== target.id && before[id].activeSession);
+      assert.ok(secondary);
+      const [box] = await coords(close.first());
+      assert.ok(box.visible && box.width >= 44 && box.height >= 44);
+      await close.first().press("Enter");
+      await dialog.waitFor();
+      await p.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
+      assert.deepEqual(await local(p), before);
+      await card.getByText(/weitere (offene )?Runde/).click();
+      assert.equal(await close.count(), 2);
+      const chosen = page === "train" ? secondary : target.id;
+      const kept = page === "train" ? target.id : secondary;
+      await close.nth(page === "train" ? 1 : 0).click();
+      await dialog.waitFor();
+      await hasOverflow(p);
+      await dialog.getByRole("button", { name: "Ohne Wertung schliessen" }).click();
+      await dialog.waitFor({ state: "hidden" });
+      const after = await local(p);
+      const { activeSession, activeSessionClearedAt, ...retained } = after[chosen];
+      assert.equal(activeSession, undefined);
+      assert.ok(activeSessionClearedAt);
+      const { activeSession: draft, ...scored } = before[chosen];
+      assert.ok(draft);
+      assert.deepEqual(retained, scored);
+      assert.deepEqual(after[kept], before[kept]);
+      assert.equal(await close.count(), 1);
+      assert.equal(await card.locator("[data-next]").getAttribute("href"), "/quiz/" + kept + "?resume=1");
+      await visit(p, page === "home" ? "train" : "home", start);
+      assert.equal(await close.count(), 1);
+      await close.first().click();
+      await dialog.getByRole("button", { name: "Ohne Wertung schliessen" }).click();
+      await card.waitFor({ state: "hidden" });
+      assert.equal((await history(p, kept)).activeSession, undefined);
+    });
+  }
   for (const used of [0, 6]) {
     await run("tageskontingent-" + used, { size: 0 }, async (p) => {
       const rounds = Array.from({ length: used }, (_, i) => ({

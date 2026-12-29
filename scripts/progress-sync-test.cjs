@@ -185,6 +185,65 @@ async function main() {
   await phone.refreshCloudProgress(true);
   await mac.refreshCloudProgress();
   assert.equal(mac.getProgress("fast").activeSession.currentQuestionIndex, 7);
+  // Discard a partially answered draft, never the scored history. Closing
+  // offline must survive reload, a stale remote copy, and a second device.
+  const draft = {
+    assessmentId: id, roundId: "discard", startedAt: "2026-12-15T10:06:00.000Z",
+    lastOpenedAt: "2026-12-15T10:07:00.000Z", currentQuestionIndex: 1,
+    questionOrder: ["q","k"], answers: { q: { selected: "a" }, k: { kprim: { a: false } } }
+  };
+  phone.saveActiveQuizSession(id, draft);
+  await phone.refreshCloudProgress(true);
+  await mac.refreshCloudProgress();
+  const original = mac.getProgress(id);
+  const scored = ({ activeSession, activeSessionClearedAt, ...rest }) => JSON.parse(JSON.stringify(rest));
+  const other = mac.getProgress("fast");
+  assert.equal(mac.clearActiveQuizSession(id, { ...draft, roundId: "wrong" }), false);
+  assert.equal(mac.clearActiveQuizSession(id, { ...draft, lastOpenedAt: draft.startedAt }), false);
+  assert.equal(mac.clearActiveQuizSession(id, undefined), false);
+  assert.equal(mac.clearActiveQuizSession("fast", draft), false);
+  assert.deepEqual(mac.pendingProgressIds(), []);
+  assert.equal(mac.clearActiveQuizSession(id, original.activeSession), true);
+  assert.equal(mac.clearActiveQuizSession(id, original.activeSession), false);
+  assert.deepEqual(mac.getProgress("fast"), other);
+  assert.deepEqual(mac.pendingProgressIds(), [id]);
+  assert.deepEqual(scored(mac.getProgress(id)), scored(original));
+  assert.equal(mac.saveActiveQuizSession(id, draft).activeSession, undefined);
+  beforeWrite = () => { throw new Error("offline"); };
+  await assert.rejects(mac.refreshCloudProgress(true), /offline/);
+  beforeWrite = null;
+  const reloaded = device(mac.storage);
+  await reloaded.refreshCloudProgress();
+  await phone.refreshCloudProgress();
+  assert.equal(phone.getProgress(id).activeSession, undefined);
+  assert.deepEqual(scored(phone.getProgress(id)), scored(original));
+  assert.deepEqual(reloaded.pendingProgressIds(), []);
+  assert.equal(rows.get("test/" + id).progress.activeSession, undefined);
+
+  // Closing the old revision must not swallow a newer round already on a
+  // different device, even when its clock is behind the closing device.
+  const newer = { ...draft, roundId: "next", startedAt: "2026-12-15T10:08:00.000Z",
+    lastOpenedAt: "2026-12-15T10:09:00.000Z", answers: {} };
+  assert.deepEqual(phone.saveActiveQuizSession(id, newer).activeSession, newer);
+  assert.equal(phone.clearActiveQuizSession(id, draft), false);
+  await phone.refreshCloudProgress(true);
+  await mac.refreshCloudProgress();
+  assert.deepEqual(mac.getProgress(id).activeSession, newer);
+  assert.deepEqual(attempts(mac), [5,4,3,2,1]);
+  assert.equal(mac.getProgress(id).lastScore, 100);
+
+  // A reserved daily slot can appear before the quiz first autosaves.
+  const dailyId = "atlas_day_reserved";
+  assert.equal(phone.clearActiveQuizSession(dailyId, undefined), true);
+  assert.equal(phone.clearActiveQuizSession(dailyId, undefined), false);
+  await phone.refreshCloudProgress(true);
+  await mac.refreshCloudProgress();
+  assert.ok(mac.getProgress(dailyId).activeSessionClearedAt);
+  assert.deepEqual(mac.getProgress(dailyId).attempts, []);
+  assert.equal(mac.saveActiveQuizSession(dailyId, { ...draft, assessmentId: dailyId,
+    lastOpenedAt: "2099-12-01T10:00:00.000Z" }).activeSession, undefined);
+  console.log("Passed: discard without grading, revision guard, offline close, new round and daily slot.");
+
   beforeRead = () => { beforeRead = null; mac.login("other"); };
   assert.equal(await mac.syncAssessmentProgress(id), false);
   assert.deepEqual(mac.getAllProgress(), {});

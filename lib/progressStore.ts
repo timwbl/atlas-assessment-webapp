@@ -282,7 +282,8 @@ export function mergeProgress(local: AssessmentProgress, remote: AssessmentProgr
   );
   const activeSession = newestActiveSession(local.activeSession, remote.activeSession);
   const clearedAfterSession = activeSessionClearedAt
-    && (!activeSession || new Date(activeSessionClearedAt).getTime() >= new Date(activeSession.lastOpenedAt).getTime());
+    && (!activeSession || activeSession.assessmentId?.startsWith("atlas_day_") ||
+      Date.parse(activeSessionClearedAt) >= Date.parse(activeSession.lastOpenedAt));
 
   return {
     assessmentId: local.assessmentId || remote.assessmentId,
@@ -530,19 +531,36 @@ export function saveActiveQuizSession(
 ): AssessmentProgress {
   const previous = readAll()[assessmentId];
   if (previous?.activeSession === session || (previous?.activeSession && previous.activeSession.lastOpenedAt > session.lastOpenedAt)) return previous;
-  if (previous?.activeSessionClearedAt && previous.activeSessionClearedAt >= session.lastOpenedAt) return previous;
+  if (previous?.activeSessionClearedAt && (assessmentId.startsWith("atlas_day_") ||
+    Date.parse(previous.activeSessionClearedAt) >= Date.parse(session.lastOpenedAt))) return previous;
   const progress = { ...(previous || emptyProgress(assessmentId)), activeSession: session };
   delete progress.activeSessionClearedAt;
   saveProgress(progress);
   return progress;
 }
 
-export function clearActiveQuizSession(assessmentId: string): AssessmentProgress {
-  const progress = getProgress(assessmentId);
+// Only discard the draft shown when the user opened the confirmation. A
+// cloud refresh or another tab can have updated/replaced it in the meantime.
+export function clearActiveQuizSession(assessmentId: string, expected: ActiveQuizSession | undefined): boolean {
+  const previous = readAll()[assessmentId];
+  const current = previous?.activeSession;
+  const daily = assessmentId.startsWith("atlas_day_");
+  if (current) {
+    if (!expected || expected.assessmentId !== assessmentId || current.assessmentId !== assessmentId ||
+      current.roundId !== expected.roundId || current.startedAt !== expected.startedAt ||
+      current.lastOpenedAt !== expected.lastOpenedAt) return false;
+  } else if (expected || !daily || previous?.activeSessionClearedAt || previous?.attempts.length) {
+    return false;
+  }
+
+  // Clear through the observed revision, so a newer unseen round from another
+  // device survives the merge. A daily grant has a unique ID even before its
+  // first autosave and cannot be reused. Its quota is independent of scoring.
+  const progress = { ...(previous || emptyProgress(assessmentId)) };
   delete progress.activeSession;
-  progress.activeSessionClearedAt = new Date().toISOString();
+  progress.activeSessionClearedAt = current?.lastOpenedAt || new Date().toISOString();
   saveProgress(progress);
-  return progress;
+  return true;
 }
 
 export function getLatestActiveSession(area: "medicine" | "psychology" = "medicine"): ActiveQuizSession | null {

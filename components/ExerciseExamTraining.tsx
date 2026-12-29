@@ -45,7 +45,7 @@ export function ExerciseExamTraining({semester,exam,catalogs,progress}:Props) {
           </span>
           <span className={styles.examIndex}>Übungs-Readiness {data.index}/100</span>
           <span className={styles.examAction}>
-            {open ? "Schliessen" : session?.questionOrder.length
+            {open ? "Auswahl ausblenden" : session?.questionOrder.length
               ? `Laufende Runde · ${session.currentQuestionIndex+1}/${session.questionOrder.length}`
               : "Runde wählen"}
           </span>

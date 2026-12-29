@@ -42,3 +42,11 @@
 }
 
 .list li[id] {scroll-margin-top:5rem}
+
+.roundHeading, .roundRow { display:flex; align-items:center; gap:.65rem; width:100%; }
+.roundHeading { align-items:flex-start; }
+.roundHeading > div, .roundRow > a { flex:1; min-width:0; overflow-wrap:anywhere; }
+.roundHeading > button { margin:-6px -8px 0 0; }
+.roundRow > button { margin-inline-end:-8px; }
+.list .roundRow { gap:0; padding-inline-end:1rem; }
+.list .roundRow a { padding-inline-end:.25rem; }

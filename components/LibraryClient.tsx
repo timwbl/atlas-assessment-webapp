@@ -25,6 +25,7 @@ import {
 import { blockPoolId, exerciseExamFilter } from "@/lib/practicePool";
 import { blocksForSemester } from "@/lib/summaryDownloads";
 import type { AssessmentSummary } from "@/lib/types";
+import { CloseRoundButton } from "./CloseRoundButton";
 import { AtlasIcon } from "./AtlasIcon";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 import { ExerciseTerm, useExerciseTerm } from "./ExerciseTerm";
@@ -274,7 +275,7 @@ function Catalog({ term }: { term: Term }) {
                 ? "Frage " + (active.currentQuestionIndex + 1) + " von " + active.questionOrder.length
                 : "";
               return (
-                <li key={a.id}>
+                <li key={a.id} className={position && !free ? styles.running : undefined}>
                   <ExerciseLink item={a} onOpen={() => remember(a.id)}>
                     <span className={styles.code}>
                       {!ekp && !showBlocks && <i style={{ backgroundColor: blockColor(a.block) }} />}
@@ -289,8 +290,9 @@ function Catalog({ term }: { term: Term }) {
                       </span>
                     </span>
                     {position && <span className={styles.resume}>{position}</span>}
-                    <AtlasIcon name="chevronRight" size={18} />
+                    {(!position || free) && <AtlasIcon name="chevronRight" size={18} />}
                   </ExerciseLink>
+                  {position && !free && <CloseRoundButton id={a.id} title={a.lectureCode + " · " + a.title} session={active}/>}
                 </li>
               );
             })}

@@ -1,0 +1,58 @@
+.close {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--atlas-secondary-text);
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+.close:hover:not(:disabled) { transform:none; }
+.close > span {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--atlas-text) 7%, transparent);
+  transition: transform 160ms var(--atlas-press-ease), background-color 120ms ease;
+}
+@media (hover: hover) {
+  .close:hover > span { color: var(--atlas-text); background: var(--atlas-hairline); }
+}
+.close:active > span {
+  background: var(--atlas-hairline);
+  transform: scale(.92);
+  transition-duration: 80ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .close > span, .close:active > span { transform: none; transition: none; }
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .close > span { border: 1px solid currentColor; }
+}
+
+:global(.atlas-dialog) .dialog {
+  max-width: 28rem;
+  padding: 1.5rem;
+  border: 1px solid var(--atlas-hairline);
+  border-radius: var(--atlas-radius-lg);
+  overflow-wrap: anywhere;
+}
+.dialog h2 { margin: 0; font-size: 1.32rem; font-weight: 680; line-height: 1.2; letter-spacing: -.025em; }
+.dialog p { margin: .55rem 0 0; font-size: .96rem; line-height: 1.45; color: var(--atlas-secondary-text); }
+.dialog .title { color: var(--atlas-text); font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1.35rem; }
+.actions button { flex: 1 1 auto; min-height: 44px; white-space: normal; line-height: 1.25; padding: .7rem .85rem; }
+.actions button:last-child, .dialog [role="alert"] { color: var(--atlas-answer-wrong); }
+.actions button:last-child { background: color-mix(in srgb, currentColor 10%, transparent); border: 0; }
+.actions button:last-child:active { background: color-mix(in srgb, currentColor 18%, transparent); transition-duration: 0s; }
+@media (max-width: 760px) {
+  :global(.atlas-dialog) .dialog { padding: .125rem 1.125rem calc(1rem + env(safe-area-inset-bottom)); }
+  .actions { flex-direction: column; }
+}

@@ -137,6 +137,7 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
               key={assessment.id}
               id={assessment.id}
               altfragen={isAltfragen}
+              title={assessment.title}
               defaults={assessment.quiz}
               sources={[{ id: assessment.id, questionIds: menu.questionIds }]}
               progress={{ [assessment.id]: progress }}

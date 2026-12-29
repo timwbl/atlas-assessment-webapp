@@ -70,8 +70,11 @@
 .context {
   font-weight: 560;
 }
-.context span {
+.context > span {
   display: flex;
+}
+.context > button {
+  margin: -10px -8px -10px auto;
 }
 .position {
   gap: 1rem;
@@ -131,9 +134,11 @@
 .more[aria-expanded="true"] svg {
   transform: rotate(180deg);
 }
+.others > div {
+  border-top: 1px solid var(--atlas-hairline);
+}
 .others a {
   display: block;
-  border-top: 1px solid var(--atlas-hairline);
   padding: 0.65rem 0;
 }
 .others a span {

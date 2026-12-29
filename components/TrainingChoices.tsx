@@ -8,6 +8,7 @@ import { examPool, ROUND_SIZE } from "@/lib/altfragenCatalog";
 import { estimatedMinutes } from "@/lib/practicePool";
 import { roundCounts } from "@/lib/training";
 import type { AssessmentProgress, ActiveQuizSession, QuizDefaults } from "@/lib/types";
+import { CloseRoundButton } from "./CloseRoundButton";
 import { AtlasIcon } from "./AtlasIcon";
 import styles from "./TrainingChoices.module.css";
 
@@ -170,16 +171,19 @@ export function TrainingChoices({
         <strong>Kurztraining{(catalogLabel || title) && " · " + (catalogLabel || title)}</strong>
       )}
       {session && (
-        <Link className={styles.resume} prefetch={false} href={path + "resume=1" + origin}>
-          <AtlasIcon name="play" size={21} />
-          <span>
-            <strong>Runde fortsetzen</strong>
-            <small>
-              {sessionName(session)} · Frage {session.currentQuestionIndex + 1} von {session.questionOrder.length}
-            </small>
-          </span>
-          <AtlasIcon name="arrowRight" size={18} />
-        </Link>
+        <div className={styles.resumeRow}>
+          <Link className={styles.resume} prefetch={false} href={path + "resume=1" + origin}>
+            <AtlasIcon name="play" size={21} />
+            <span>
+              <strong>Runde fortsetzen</strong>
+              <small>
+                {sessionName(session)} · Frage {session.currentQuestionIndex + 1} von {session.questionOrder.length}
+              </small>
+            </span>
+            <AtlasIcon name="arrowRight" size={18} />
+          </Link>
+          <CloseRoundButton id={id} title={title || catalogLabel || sessionName(session)} session={session}/>
+        </div>
       )}
       {!session && defaultChoices}
       {lecture || session ? (

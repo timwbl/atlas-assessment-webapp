@@ -19,7 +19,7 @@ editorialStorage.readManifest=async()=>({data:editorialStorage.empty(),etag:""})
 const {loadAssessmentFiles}=require("../lib/serverAssessments");
 const {summarizeAssessment}=require("../lib/assessmentSummary");
 const {validateAssessment}=require("../lib/assessmentValidator");
-const {getAllProgress,recordAttempt,saveActiveQuizSession}=require("../lib/progressStore");
+const {getAllProgress,recordAttempt,saveActiveQuizSession,clearActiveQuizSession}=require("../lib/progressStore");
 const {catalogInsights,examInsights}=require("../lib/examInsights");
 
 async function main(){
@@ -159,6 +159,26 @@ async function main(){
   assert.equal(examInsights(list,progress,"year1",scope.exam).totals.seen,0);
   assert.deepEqual(practiceSelection(scope,list,progress,"weak",35),[ids[0]]);
   assert(!practiceSelection(scope,list,progress,"unseen",35).some(id=>ids.slice(0,20).includes(id)));
+  // Discarding a mixed exam must leave each source's history, including
+  // the independent lecture draft, identical and preserve the full score.
+  const {openRounds}=require("../lib/learningActions");
+  const examId=practiceExamId(scope.year,scope.exam);
+  const draft={assessmentId:examId,roundId:"mixed",mode:"exam",questionOrder:ids,currentQuestionIndex:1,
+    startedAt:"2026-12-24T12:15:00.000Z",lastOpenedAt:"2026-12-24T12:16:00.000Z",
+    answers:{[ids[0]]:{selected:"A"}}};
+  const before=examInsights(list,progress,scope.year,scope.exam);
+  saveActiveQuizSession(examId,draft);
+  assert.ok(openRounds(list,getAllProgress()).some(r=>r.id===examId));
+  assert.ok(clearActiveQuizSession(examId,draft));
+  const after=getAllProgress();
+  assert.equal(openRounds(list,after).some(r=>r.id===examId),false);
+  assert.equal(after[examId].lastScore,null);
+  assert.deepEqual(after[examId].attempts,[]);
+  assert.deepEqual(after[examId].questionStats,{});
+  assert.deepEqual(examInsights(list,after,scope.year,scope.exam),before);
+  delete after[examId];
+  assert.deepEqual(after,progress);
+  console.log("Passed: closing a mixed exam keeps scores, source data and active lecture intact.");
   console.log("Passed",list.length,"catalogues,",blocks.length,"blocks,",scopes.size-blocks.length,
     "exams, three depths, timing, source records, incomplete answers, year separation, deduplication and resume.");
 }

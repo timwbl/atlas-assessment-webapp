@@ -2,6 +2,7 @@
 
 import { Pending } from "@/components/ui/Pending";
 import Link from "./LearningLink";
+import { CloseRoundButton } from "./CloseRoundButton";
 import { useMemo, useState } from "react";
 import { Bookmark, ChevronRight, ArrowUpRight } from "lucide-react";
 import { practiceHistory, practiceView, views, type PracticeView } from "@/lib/practiceHistory";
@@ -44,7 +45,7 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
         {visible.slice(0, limit).map(({ assessment, meta, seen, wrong, marked, score, session }) => {
           const id = encodeURIComponent(assessment.id);
           const resume = view === "running" && session;
-          return <li key={assessment.id}>
+          return <li key={assessment.id} className={session ? styles.running : undefined}>
             <Link className={styles.row} href={resume ? `/quiz/${id}?resume=1` : `/assessment/${id}`}>
               <div className={styles.title}>
                 <strong>{assessment.title}</strong>
@@ -60,8 +61,9 @@ export function PracticeHistory({ data }: { data: MobileLearningData }) {
               <span className={wrong ? styles.wrong : styles.done}>{wrong ? `${wrong} Fehler` : seen ? "Fehlerfrei" : ""}</span>
               <span className={styles.score}>{session ? <span className={styles.active}>{resume ? "Fortsetzen" : "Läuft"}</span>
                 : score !== null ? <><span className={styles.sr}>Zuletzt </span>{score} %</> : null}</span>
-              <ChevronRight size={16} className={styles.arrow} aria-hidden/>
+              {!session && <ChevronRight size={16} className={styles.arrow} aria-hidden/>}
             </Link>
+            {session && <CloseRoundButton id={assessment.id} title={assessment.lectureCode + " · " + assessment.title} session={session}/>}
           </li>;
         })}
       </ul>

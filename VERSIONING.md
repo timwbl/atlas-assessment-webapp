@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.7.1`
+Aktuelle sichtbare WebApp-Version: `6.8.0`
+
+6.8.0 lässt dich offene Runden direkt in der Übersicht, im Training und im Übungsmenü ohne Wertung schliessen. Nur der gewählte Zwischenstand entfällt. Frühere Ergebnisse, Markierungen und Readiness bleiben erhalten. Bei kostenlosen Tagesrunden zählt der Start weiterhin zum Tageslimit.
 
 6.7.1 zeigt das grüne ATLAS-Logo bei der Anmeldung, in der Navigation und im Browser-Tab von ATLAS Psychologie. Der Schriftzug «Psychologie» und das kleine Ψ bleiben pink.
 

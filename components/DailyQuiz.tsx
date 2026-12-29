@@ -24,9 +24,14 @@ export function DailyQuiz({ id }: { id: string }) {
     async function open() {
       await waitForInitialProgress();
       if (!current()) return;
-      if (getProgress(id).attempts.length) {
+      const progress = getProgress(id);
+      if (progress.attempts.length) {
         setError({message: "Diese Runde ist abgeschlossen.", retry: false});
         void plusRequest({kind: "finish", target: id}).catch(() => undefined);
+        return;
+      }
+      if (progress.activeSessionClearedAt && !progress.activeSession) {
+        setError({message: "Du hast diese Runde ohne Wertung geschlossen.", retry: false});
         return;
       }
       const {assessment} = await plusRequest({kind: "open", target: id});

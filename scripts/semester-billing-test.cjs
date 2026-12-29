@@ -44,6 +44,7 @@ async function main() {
   const auth = { user: { id: "student", email:"test@example.com", email_confirmed_at:"2026-01-01" }, profile: { role: "student", close_circle: false }, token: "valid" };
   let approved = false;
   const server = {
+    medicineIdentity: async request => !!(await server.authenticateRequest(request)),
     canAccessAltfragen: async () => approved,
     authenticateRequest: async (request) => request.headers.get("authorization") === "Bearer valid" ? auth : null,
     supabaseConfig: () => ({ url: "https://supabase.example" }),

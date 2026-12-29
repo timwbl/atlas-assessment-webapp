@@ -22,7 +22,8 @@
 .panel p { margin:.8rem 0 .25rem; }
 .panel a { display:flex; gap:.7rem; text-align:left; align-items:center; text-decoration:none; line-height:1.35; }
 .panel svg { flex:none; }
-.panel .resume { color:var(--atlas-active-text); background:var(--atlas-blue-soft); border-radius:var(--atlas-radius-md); padding:1rem; }
+.resumeRow { display:flex; align-items:center; gap:.25rem; min-width:0; }
+.panel .resume { flex:1; min-width:0; overflow-wrap:anywhere; color:var(--atlas-active-text); background:var(--atlas-blue-soft); border-radius:var(--atlas-radius-md); padding:1rem; }
 .panel .resume span, .choices a > span:first-child { flex:1; }
 .start { display:grid; gap:.55rem; }
 .start a { justify-content:flex-start; min-height:4rem; padding:.75rem 1rem; white-space:normal; }
@@ -39,5 +40,7 @@
 }
 @container (max-width:19rem) {
   .choices a { gap:.3rem; }
+  .panel .resume { padding:.75rem; gap:.4rem; }
+  .resume > svg:last-of-type { display:none; }
   .choices a > svg { display:none; }
 }

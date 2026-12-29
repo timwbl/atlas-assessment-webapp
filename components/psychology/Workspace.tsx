@@ -21,6 +21,7 @@ import { Detail } from "../AssessmentDetailClient";
 import { TrainingChoices } from "../TrainingChoices";
 import { QuizEngine } from "../QuizEngine";
 import { Pending } from "../ui/Pending";
+import { CloseRoundButton } from "../CloseRoundButton";
 import { AtlasIcon } from "../AtlasIcon";
 import { ensureSession, getStoredSession } from "@/lib/supabaseClient";
 import { signOut } from "@/lib/cloudProgress";
@@ -317,7 +318,10 @@ function Library({
           {home && (
             <div className={dashboard.overview}>
               <section className={dashboard.current}>
-                <p className="eyebrow">{open ? "Weiterlernen" : "Nächste Übung"}</p>
+                <div className={dashboard.context}>
+                  <p className="eyebrow">{open ? "Weiterlernen" : "Nächste Übung"}</p>
+                  {open && <CloseRoundButton key={open.id} id={open.id} title={open.title} session={progress[open.id].activeSession}/>}
+                </div>
                 <h2>{next.title}</h2>
                 <p>
                   {next.lectureCode} · {next.questionCount} Fragen

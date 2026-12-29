@@ -8,6 +8,7 @@ import { isEkpSelfTest, isEkpPractice } from "@/lib/ekpAltfragen";
 import { dailyTrainingScope, isAltfragenValue, isThreeDContent } from "@/lib/studyProgram";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { useMobileLearningData } from "./mobile/useMobileLearningData";
+import { CloseRoundButton } from "./CloseRoundButton";
 import { AtlasDropdown } from "./ui/AtlasDropdown";
 type FreePlan=Extract<Plan,{mode:"free"}>;
 const refresh=()=>window.dispatchEvent(new Event(quotasChanged));
@@ -23,7 +24,7 @@ export function FreeTraining({plan,selectedId,PlusCard}:{
   selectedId?: string;
   PlusCard: ComponentType<{alt?: boolean}>;
 }) {
-  const {allAssessments,assessments,loading,error,ekpFailed,stale,catalogsPending}=useMobileLearningData({includeEkp:isEkpSelfTest(selectedId) ? true : undefined});
+  const {allAssessments,assessments,progress,loading,error,ekpFailed,stale,catalogsPending}=useMobileLearningData({includeEkp:isEkpSelfTest(selectedId) ? true : undefined});
   const router=useRouter();
   const [block,setBlock]=useState("");
   const [busy,setBusy]=useState(false);
@@ -31,6 +32,7 @@ export function FreeTraining({plan,selectedId,PlusCard}:{
   const pending=useRef({selection:"",attempt:""});
   const normal=plan.rounds.find(r=>r.kind==="practice");
   const short=plan.rounds.filter(r=>r.kind==="short");
+  const exercise=allAssessments.find(a=>a.id===normal?.target);
   const selected=allAssessments.find(a=>a.id===selectedId);
   const blocks = new Map<string,{value:string;label:string;count:number}>();
   for(const a of assessments){
@@ -79,8 +81,12 @@ export function FreeTraining({plan,selectedId,PlusCard}:{
     <p>Deine kostenlosen Runden werden täglich um Mitternacht Schweizer Zeit erneuert.</p>
     <section className={styles.card}>
       <h2>Übungsrunde <small>{normal ? "0" : "1"} von 1 übrig</small></h2>
-      {normal ? normal.finished ? <p>Du hast deine heutige Übungsrunde abgeschlossen.</p> :
-        <Link prefetch={false} className="btn-primary" href={`/quiz/${normal.id}`}>Heutige Übung fortsetzen</Link> :
+      {normal ? normal.finished || progress[normal.id]?.attempts.length ? <p>Du hast deine heutige Übungsrunde abgeschlossen.</p> :
+        progress[normal.id]?.activeSessionClearedAt ? <p>Du hast die heutige Übungsrunde ohne Wertung geschlossen.</p> :
+        <div className={styles.round}>
+          <Link prefetch={false} className="btn-primary" href={`/quiz/${normal.id}`}>Heutige Übung fortsetzen</Link>
+          <CloseRoundButton id={normal.id} title={exercise?.title || "Heutige Übung"} session={progress[normal.id]?.activeSession}/>
+        </div> :
         selected ? <><p>{isEkpPractice(selected.id)
             ? "Zufallsauswahl aus " + selected.questionCount + " Fragen mit direktem Feedback."
             : selected.questionCount + " Fragen mit direktem Feedback."} Erst der Start zählt als deine heutige Runde.</p>
@@ -90,8 +96,14 @@ export function FreeTraining({plan,selectedId,PlusCard}:{
     {!selectedId && <section className={styles.card}>
       <h2>Kurzrunden <small>{5-short.length} von 5 übrig</small></h2>
       <p>Je fünf zufällige Fragen aus dem gewählten Block. Bereits gestartete Runden kannst du heute kostenlos fortsetzen.</p>
-      {short.filter(row=>!row.finished).map(row=><Link prefetch={false} className="learn-link" key={row.id} href={`/quiz/${row.id}`}>
-        Runde {short.indexOf(row)+1} · {blocks.get(row.target)?.label || row.target} fortsetzen</Link>)}
+      {short.map((row,index)=>{
+        if (row.finished || progress[row.id]?.activeSessionClearedAt) return null;
+        const label = "Runde " + (index+1) + " · " + (blocks.get(row.target)?.label || row.target);
+        return <div className={styles.round} key={row.id}>
+          <Link prefetch={false} className="learn-link" href={`/quiz/${row.id}`}>{label} fortsetzen</Link>
+          <CloseRoundButton id={row.id} title={label} session={progress[row.id]?.activeSession}/>
+        </div>;
+      })}
       {short.length<5 && (current ? <>
         <AtlasDropdown ariaLabel="Bereich für die Kurzrunde" value={current.value} options={choices} onChange={setBlock}/>
         <button className="btn-primary" disabled={busy} onClick={()=>start("short",current.value)}>5 zufällige Fragen starten</button>

@@ -15,6 +15,7 @@ import type { ActiveQuizSession } from "@/lib/types";
 import { formatBlockLabel } from "@/lib/blockLabels";
 import { termQuery } from "@/lib/learningLocation";
 import { useUserStudyContext } from "./study/UserStudyProvider";
+import { CloseRoundButton } from "./CloseRoundButton";
 import { AtlasIcon } from "./AtlasIcon";
 import type { MobileLearningData } from "./mobile/useMobileLearningData";
 import styles from "./LearningActions.module.css";
@@ -30,17 +31,18 @@ export function useStudyActions(data: MobileLearningData) {
   const semester = legacySemesterId(settings.semester, settings.studyYear);
   const term = termQuery({ year: settings.studyYear, semester: semester || "" });
   const library = term.size ? "/assessments?" + term : "/assessments";
+  const shorts = plan.mode === "free" ? plan.rounds.filter(r => r.kind === "short") : [];
   const allowance =
     plan.mode === "free"
       ? {
           practice: plan.rounds.some((r) => r.kind === "practice") ? 0 : 1,
-          short: Math.max(0, 5 - plan.rounds.filter((r) => r.kind === "short").length),
+          short: Math.max(0, 5 - shorts.length),
         }
       : null;
   const daily =
     plan.mode === "free"
       ? plan.rounds
-          .filter((r) => !r.finished)
+          .filter((r) => !r.finished && !data.progress[r.id]?.activeSessionClearedAt)
           .reverse()
           .map((r) => {
             const saved = data.progress[r.id]?.activeSession;
@@ -49,7 +51,9 @@ export function useStudyActions(data: MobileLearningData) {
               id: r.id,
               href: practiceHref(r.id),
               mode: "Training",
-              name: r.kind === "short" ? "Kurzrunde" : item ? item.lectureCode + " · " + item.title : "Tagesrunde",
+              name: r.kind === "short"
+                ? "Kurzrunde " + (shorts.indexOf(r) + 1)
+                : item ? item.lectureCode + " · " + item.title : "Tagesrunde",
               context: item ? formatBlockLabel(item.block) : "Heute",
               last: saved ? Date.parse(saved.lastOpenedAt) || 0 : 0,
               label: saved?.questionOrder.length
@@ -71,6 +75,7 @@ export function useStudyActions(data: MobileLearningData) {
     review: daily ? [] : review,
     rounds: daily || rounds,
     daily: !!daily,
+    allSubmitted: plan.mode === "free" && plan.rounds.every(r => r.finished || data.progress[r.id]?.attempts.length),
     semester,
   };
 }
@@ -97,7 +102,7 @@ export function NextRound({ data, actions, training = false }: Props) {
   const active = primary && data.progress[primary.id]?.activeSession;
   const unavailable = !data.totalQuestions && !daily && !primary;
   const title = exhausted
-    ? "Alle Tagesrunden abgeschlossen"
+    ? actions.allSubmitted ? "Alle Tagesrunden abgeschlossen" : "Alle Tagesrunden genutzt"
     : unavailable
       ? "Keine Übungen in diesem Semester"
       : primary?.name ||
@@ -170,6 +175,16 @@ export function NextRound({ data, actions, training = false }: Props) {
       </section>
     );
   if (training && !primary) return null;
+  const close = primary && <CloseRoundButton key={primary.id} id={primary.id} title={primary.name} session={active}/>;
+  const moreRounds = rounds.slice(1).map(r => (
+    <div className={styles.roundRow} key={r.id}>
+      <Link href={r.href} prefetch={false}>
+        {r.name}
+        <span>{r.context} · {r.mode} · {r.label}</span>
+      </Link>
+      <CloseRoundButton id={r.id} title={r.name} session={data.progress[r.id]?.activeSession}/>
+    </div>
+  ));
   if (!training)
     return (
       <section className={home.current} aria-label={primary ? "Runde fortsetzen" : "Nächster Schritt"}>
@@ -182,6 +197,7 @@ export function NextRound({ data, actions, training = false }: Props) {
               />
             </span>
             {[primary.context, lecture?.lectureCode, primary.mode].filter(Boolean).join(" · ")}
+            {close}
           </div>
         )}
         <h2>{lecture ? lecture.title : title}</h2>
@@ -208,14 +224,7 @@ export function NextRound({ data, actions, training = false }: Props) {
               <AtlasIcon name="chevronDown" size={16} />
             </button>
             <div id={otherId} className={home.others} hidden={!expanded}>
-              {rounds.slice(1).map((r) => (
-                <Link key={r.id} href={r.href} prefetch={false}>
-                  {r.name}
-                  <span>
-                    {r.context} · {r.mode} · {r.label}
-                  </span>
-                </Link>
-              ))}
+              {moreRounds}
             </div>
           </>
         )}
@@ -223,9 +232,12 @@ export function NextRound({ data, actions, training = false }: Props) {
     );
   return (
     <section className={styles.next} aria-label={primary ? "Runde fortsetzen" : "Nächster Schritt"}>
-      <div>
-        <h2>{title}</h2>
-        <p>{description}</p>
+      <div className={styles.roundHeading}>
+        <div>
+          <h2>{title}</h2>
+          <p>{description}</p>
+        </div>
+        {close}
       </div>
       {data.stale && <p role="status">Gespeicherte Übersicht. Der Katalog ist möglicherweise veraltet.</p>}
       <Link data-next className="btn-primary" href={href} prefetch={false}>
@@ -237,14 +249,7 @@ export function NextRound({ data, actions, training = false }: Props) {
           <summary>
             {rounds.length === 2 ? "Eine weitere offene Runde" : rounds.length - 1 + " weitere offene Runden"}
           </summary>
-          {rounds.slice(1).map((r) => (
-            <Link key={r.id} href={r.href} prefetch={false}>
-              {r.name}
-              <span>
-                {r.context} · {r.label}
-              </span>
-            </Link>
-          ))}
+          {moreRounds}
         </details>
       )}
     </section>
@@ -348,7 +353,7 @@ export function StudyList({ data, actions }: Props) {
           </Link>
         </li>
         {more && session && !daily && (
-          <li>
+          <li className={styles.roundRow}>
             <Link href={practiceHref(more.id) + "?resume=1"} prefetch={false}>
               <AtlasIcon name="play" />
               <span>
@@ -360,6 +365,7 @@ export function StudyList({ data, actions }: Props) {
               </span>
               <AtlasIcon name="chevronRight" />
             </Link>
+            <CloseRoundButton key={more.id} id={more.id} title={more.lectureCode + " · " + more.title} session={session}/>
           </li>
         )}
       </ul>
