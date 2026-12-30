@@ -69,6 +69,9 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
   const progressPercent = menu.questionIds.length ? Math.round((counts.seen / menu.questionIds.length) * 100) : 0;
   const psychology = id.startsWith("psy_");
   const description = psychology ? assessment.sourceSummary : learningDescription(assessment);
+  const startsWithBasics = id.startsWith("assessment_j3_block") && menu.questionIds.length === 25 &&
+    menu.questionIds.slice(0, 5).every((key, i) => key.endsWith("_g0" + (i + 1))) &&
+    menu.quiz?.order !== "zufällig" && (!menu.quiz?.limit || menu.quiz.limit >= 25);
   const sources = sourceDetails(assessment);
   const lastScoreLabel = typeof progress?.lastScore === "number" ? `${progress.lastScore}%` : "-";
   const isAltfragen = isAltfragenBlock(assessment.block);
@@ -112,6 +115,7 @@ export function Detail({ assessment }: { assessment: Assessment | StudyMenu }) {
           )}
           {!!counts.review && <span>{counts.review} zur Wiederholung</span>}
         </p>
+        {startsWithBasics && <p>Im Training startest du mit fünf Grundlagenfragen. Danach folgen 20 Fragen zur Vertiefung und Anwendung.</p>}
         {description && <p>{description}</p>}
         {psychology && <details>
           <summary className="learn-link">So zählt ATLAS im Training</summary>

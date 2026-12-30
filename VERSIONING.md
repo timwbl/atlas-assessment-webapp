@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.9.0`
+Aktuelle sichtbare WebApp-Version: `6.10.0`
+
+6.10.0 ergänzt 42 Vorlesungsübungen im 3. Studienjahr um je fünf Grundlagenfragen. Im regulären Training bearbeitest du sie vor den bisherigen 20 Aufgaben. Begonnene Runden behalten ihre ursprünglichen Fragen. Im Herbstsemester stehen damit 2’450 Fragen in 112 Übungen bereit.
 
 6.9.0 ergänzt 112 Übungssets mit 2’240 Fragen in den fünf Herbstblöcken des 3. Studienjahres. Zu den Bildaufgaben gehören mikroskopische Präparate, EKGs und Diagramme. Die Bildlegenden stehen auch im Fragen-PDF. Du kannst nach Fach und Vorlesung suchen. Bei einer Doppelvorlesung führen beide Kürzel zur gleichen Übung und zum selben Lernstand.
 

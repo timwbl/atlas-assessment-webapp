@@ -5,6 +5,7 @@ import { validateAssessment } from "./assessmentValidator";
 import type { LoadedAssessmentSummary } from "./types";
 
 type IndexedSummary = LoadedAssessmentSummary & { revision?: string };
+type BaseRequest = { file: string; assessment: { id: string } | null; revision?: string };
 let index: Promise<IndexedSummary[] | null> | undefined;
 
 // The index travels with a single immutable deployment. Development, test
@@ -21,7 +22,7 @@ export function assessmentIndex() {
 // applies the current publication, pauses and quiz rules *after* this read.
 // Keep at most a few rounds and share concurrent reads of the same file.
 const recent = new Map<string, ReturnType<typeof readBase>>();
-export function indexedBase(row: IndexedSummary) {
+export function indexedBase(row: BaseRequest) {
   if (process.env.NODE_ENV !== "production" || !row.revision) return readBase(row);
   const key = row.file + ":" + row.revision;
   const previous = recent.get(key);
@@ -37,8 +38,8 @@ export function indexedBase(row: IndexedSummary) {
   return request;
 }
 
-async function readBase(row: IndexedSummary) {
-  // Only a name from the private build index can ever become a filesystem path.
+async function readBase(row: BaseRequest) {
+  // File names come only from the build index or the approved J3 release list.
   const data = await fs.readFile(assessmentPath(row.file), "utf8");
   const parsed = validateAssessment(JSON.parse(data));
   if (!parsed.ok || parsed.value.active === false || parsed.value.id !== row.assessment?.id)

@@ -4,6 +4,8 @@ import type { Assessment } from "../types";
 import type { Manifest, SetState } from "./model";
 import { effective, identity, family } from "./model";
 import { isEkpPractice } from "../ekpAltfragen";
+import { j3Hashes, j3Introductions } from "../assessmentFiles";
+import { indexedBase } from "../assessmentIndex";
 // Only this server module accesses the private revision store. No browser key or public file writes.
 export const fixture = () =>
   !process.env.NETLIFY &&
@@ -204,7 +206,19 @@ export async function historical(current: Assessment, key: string | null) {
   const { data: m } = await readManifest();
   const state = m.sets[current.id];
   if (key === current.contentVersion && !state?.paused?.length) return current;
-  if (!state || !key.match(/^[a-f0-9]{32}$/) || state.hidden) return null;
+  if (!key.match(/^[a-f0-9]{32}$/) || state?.hidden) return null;
+  // The original J3 edition was published as a base, without a revision
+  // store entry. Rebuild it from the approved file, never from a live edit.
+  const prior = Object.hasOwn(j3Introductions, current.id) && j3Introductions[current.id];
+  if (prior && key === prior.revision && Object.hasOwn(j3Hashes, prior.file)) {
+    const base = await indexedBase({
+      file: prior.file, assessment: { id: current.id }, revision: j3Hashes[prior.file],
+    });
+    const original = { ...base, questions: base.questions.slice(5) };
+    if (original.questions.length !== 20 || digest(original) !== key) return null;
+    return applyRules(original, m, key, false);
+  }
+  if (!state) return null;
   if (
     current.contentVersion !== key &&
     state.original !== key &&

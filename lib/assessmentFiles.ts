@@ -1,12 +1,15 @@
 import { existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import release from "../plugins/atlas-j3/files.json";
+import introductions from "../plugins/atlas-j3/introductions.json";
 
 // Only names in the approved release can resolve to the server-only directory.
 // Metadata, content revisions and order stay the same as for the base catalogue.
 const legacy = path.join(process.cwd(), "public", "assessments");
 const privateBase = path.join(process.cwd(), ".atlas-build", "j3-hs26");
 export const j3Hashes: Record<string, string> = release;
+// Hash of the validated 20-question edition, before the five new questions.
+export const j3Introductions: Record<string, { file: string; revision: string }> = introductions;
 
 export function assessmentPath(file: string) {
   if (file !== path.basename(file) || !file.endsWith(".json")) throw new Error("Ungültiger Katalogpfad.");

@@ -168,3 +168,52 @@ test("a mismatch never trusts the summary or falls back to a stale base on corru
   await assert.rejects(api.loadServerAssessmentById("example"), { status: 503 });
   assert.equal(reads.filter(k => k.startsWith("v/")).length, 3);
 });
+
+test("an approved J3 base keeps the exact old round, including mixed sources, after five introductions", async () => {
+  const now = { value: 1000 };
+  const seed = sample("lecture", "J3 Block 1");
+  const questions = Array.from({ length: 25 }, (_, i) => ({
+    ...seed.questions[0], id: i < 5 ? "g" + i : "q" + (i - 5),
+  }));
+  const current = { ...seed, questions };
+  const original = { ...seed, questions: questions.slice(5) };
+  let base = current;
+  const manifest = { sets: {}, rules: {} };
+  const backend = {
+    async getWithMetadata(key) {
+      assert.equal(key, "active");
+      return { data: structuredClone(manifest), etag: "test" };
+    },
+    async get() { assert.fail("A local base revision must not read unrelated versions"); },
+  };
+  const approvals = { j3Hashes: { "lecture.json": "verified" }, j3Introductions: {} };
+  const storage = load("editorial/storage", {
+    "@netlify/blobs": { getStore: () => backend },
+    "../assessmentFiles": approvals,
+    "../assessmentIndex": { async indexedBase(row) {
+      assert.deepEqual(row, { file: "lecture.json", assessment: { id: "lecture" }, revision: "verified" });
+      return base;
+    } },
+  }, now);
+  const expected = storage.digest(original);
+  approvals.j3Introductions.lecture = { file: "lecture.json", revision: expected };
+  const live = await storage.active(current, manifest);
+  const before = await storage.active(original, manifest);
+  assert.equal(live.questions.length, 25);
+  assert.equal(before.questions.length, 20);
+  assert.deepEqual(await storage.historical(live, expected), before);
+  assert.deepEqual(await storage.pinSources([live], { lecture: expected }), [before]);
+  assert.equal(await storage.historical(live, "0".repeat(32)), null);
+  assert.equal(await storage.historical({ ...live, id: "other" }, expected), null);
+  assert.equal(await storage.historical(live, live.contentVersion), live);
+  manifest.sets.lecture = { paused: ["q1"], history: [] };
+  const paused = await storage.historical(live, expected);
+  assert.equal(paused.questions.length, 19);
+  assert(!paused.questions.some(q => q.id === "q1"));
+  manifest.sets.lecture.hidden = true;
+  assert.equal(await storage.historical(live, expected), null);
+  await assert.rejects(storage.pinSources([live], { lecture: expected }), { status: 409 });
+  delete manifest.sets.lecture;
+  base = { ...current, questions: current.questions.map(q => q.id === "q0" ? { ...q, stem: "changed" } : q) };
+  assert.equal(await storage.historical(live, expected), null);
+});
