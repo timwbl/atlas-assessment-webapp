@@ -20,7 +20,7 @@ import {
   effective,
   changedFields,
 } from "@/lib/editorial/model";
-import { checkSet } from "@/lib/editorial/validation";
+import { checkSet, mc1ImportEvidence } from "@/lib/editorial/validation";
 import { validateAssessment } from "@/lib/assessmentValidator";
 import { clearEkpSelfTest } from "@/lib/assessmentClient";
 import { ensureSession } from "@/lib/supabaseClient";
@@ -990,8 +990,13 @@ export default function Case({ caseKey, tab, close, next, refresh }: Props) {
                     const parsed = validateAssessment(raw);
                     if (!parsed.ok) throw Error(parsed.errors.join(" · "));
                     if (raw.id !== a.id) throw Error("Anderes Set. Die aktive Fassung bleibt erhalten.");
-                    if (confirm("Lokalen Entwurf durch " + parsed.value.questions.length + " Fragen ersetzen?"))
+                    const added = mc1ImportEvidence(a, parsed.value, raw.editorialEvidence);
+                    const n = Object.keys(added).length;
+                    const note = n ? " Neue interne Nachweise werden übernommen (" + n + ")." : "";
+                    if (confirm("Lokalen Entwurf durch " + parsed.value.questions.length + " Fragen ersetzen?" + note)) {
+                      if (n) record({ ...added, ...evidence });
                       change(parsed.value);
+                    }
                   } catch (err) {
                     fail((err as Error).message);
                   }

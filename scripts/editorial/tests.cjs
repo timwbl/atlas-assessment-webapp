@@ -30,7 +30,35 @@ function checkEkpPractice() {
     assert.ok(checkSet(b, a).errors.some((m) => m.includes("Kennzeichnung")));
   }
 }
+function checkMc1Provenance() {
+  const { mc1ImportEvidence } = require("../../lib/editorial/validation");
+  const a = example("altfragen_j2_mc1_block_1", 2, "Altfrage");
+  Object.assign(a.questions[0], { id: a.id + "_h01", sourceQuestionId: "H01" });
+  Object.assign(a.questions[1], { id: "altfragen_j2_mc1_mischserie_a_a03", sourceQuestionId: "A03" });
+  assert.deepEqual(checkSet(a).errors, []);
+  const blocked = (b, base = a, first = false) =>
+    assert.ok(checkSet(b, base, {}, false, first).errors.some((m) => m.includes("Mischrunde")));
+  blocked(a, a, true);
+  blocked(a, { ...a, questions: [] });
+  for (const patch of [{ sourceQuestionId: "H02" }, { sourceQuestionId: undefined },
+    { sourceAssessmentId: a.id }, { sourceVersion: "v1" }, { stem: "Anderer Stamm?" }]) {
+    const b = structuredClone(a);
+    Object.assign(b.questions[0], patch);
+    blocked(b);
+  }
+  const wrong = { ...a, id: "altfragen_j2_mc1_block_2" };
+  blocked(wrong, wrong);
+  const extra = { ...a.questions[0], id: "new", sourceQuestionId: undefined };
+  const next = { ...a, questions: [...a.questions, extra] };
+  const proof = { source: "S. 1", date: "2026-01-01" };
+  const entries = mc1ImportEvidence(a, next, { new: proof, [a.questions[0].id]: proof, unknown: proof });
+  assert.deepEqual(Object.keys(entries), ["new"]);
+  assert.ok(checkSet(next, a, {}, true).errors.some(m => m.includes("Nachweis")));
+  assert.deepEqual(checkSet(next, a, entries, true).errors, []);
+  assert.equal(mc1ImportEvidence(a, next, { new: { ...proof, date: "invalid" } }).new, undefined);
+}
 async function run() {
+  checkMc1Provenance();
   checkEkpPractice();
   for (const a of [
     example(),

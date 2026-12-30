@@ -4,6 +4,35 @@ import type { Assessment, AssessmentQuestion } from "../types";
 import { ekpCatalog, isEkpPractice } from "../ekpAltfragen";
 import { managedCatalog } from "../managedAltfragen";
 import { isAltfragenBlock } from "../altfragenBlock";
+import { mc1Catalog, mc1Destination } from "../mc1Altfragen";
+
+// In the original J2 MC1 catalogues the short source code is provenance.
+// It is never a licence to import a session or change a historical question.
+function historicalMc1Code(catalogId: string, q: AssessmentQuestion) {
+  const match = /^altfragen_j2_mc1_(block_1_h|block_2_v|block_3_n|querschnitt_q|mischserie_a_a|mischserie_b_b)([0-9]{2})$/.exec(q.id);
+  if (!match || q.sourceQuestionId !== q.id.slice(-3).toUpperCase()) return false;
+  const source = q.id.slice(0, -4);
+  const slot = mc1Catalog(source);
+  return !!slot && Number(match[2]) > 0 && Number(match[2]) <= slot.count &&
+    (mc1Destination(q.id) ?? source) === catalogId;
+}
+
+// Only new J2 originals may bring a private citation into an existing set.
+// Never replace a previous review or copy private evidence to the assessment.
+export function mc1ImportEvidence(base: Assessment, next: Assessment, raw: unknown): Record<string, Evidence> {
+  const entries: Record<string, Evidence> = Object.create(null);
+  if (base.id !== next.id || !mc1Catalog(base.id) || !raw || typeof raw !== "object" || Array.isArray(raw))
+    return entries;
+  const existing = new Set(base.questions.map((q) => q.id));
+  for (const q of next.questions) {
+    if (existing.has(q.id) || q.id in Object.prototype || !Object.hasOwn(raw, q.id)) continue;
+    const e = (raw as Record<string, Partial<Evidence>>)[q.id];
+    if (typeof e?.source !== "string" || !e.source.trim() || typeof e.date !== "string" ||
+        !Number.isFinite(Date.parse(e.date))) continue;
+    entries[q.id] = { source: e.source.trim(), date: e.date, anki: "", comparison: "" };
+  }
+  return entries;
+}
 
 export function checkSet(
   a: Assessment,
@@ -59,7 +88,8 @@ export function checkSet(
       add(q.id, "Blockzuordnung stimmt nicht mit dem Altfragenkatalog überein");
     if (isEkpPractice(a.id) && (!q.tags.includes("Übungsfrage") || q.tags.includes("Altfrage") || q.tags.includes("Selbsttest")))
       add(q.id, "EKP-Übung braucht eine eigenständige Kennzeichnung");
-    if (q.sourceAssessmentId || q.sourceQuestionId || q.sourceVersion)
+    const unchangedMc1 = !first && !!prev && !fields.length && historicalMc1Code(base.id, q);
+    if (q.sourceAssessmentId || q.sourceVersion || ((q.sourceQuestionId || prev?.sourceQuestionId) && !unchangedMc1))
       add(q.id, "Mischrunde statt Originalfrage");
     if (!["A", "KPRIM"].includes(q.type)) add(q.id, "Ungültiger Typ");
     if (
