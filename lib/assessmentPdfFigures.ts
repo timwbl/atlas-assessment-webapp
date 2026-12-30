@@ -18,7 +18,7 @@ async function localImage(src: string) {
   return null;
 }
 
-export async function pdfFigures(questions: AssessmentQuestion[]): Promise<Figures> {
+export async function pdfFigures(questions: AssessmentQuestion[], compactPhotos = false): Promise<Figures> {
   const result: Figures = new Map();
   const sources = new Set(questions.flatMap(question => question.images?.map(image => image.src) ?? []));
   for (const src of sources) {
@@ -31,9 +31,16 @@ export async function pdfFigures(questions: AssessmentQuestion[]): Promise<Figur
       const { data, info } = await sharp(file, { limitInputPixels: 36_000_000 })
         .rotate().resize(1360, 850, { fit: "inside", withoutEnlargement: true })
         .flatten({ background: "#ffffff" }).png().toBuffer({ resolveWithObject: true });
+      // Large microscopy and radiology photos inflate when converted to PNG.
+      // Prefer PNG for diagrams. Only compress dense images if this saves at least 25%.
+      let bytes = data;
+      if (compactPhotos && data.length > 200_000 && data.length > info.width * info.height * 0.5) {
+        const photo = await sharp(data).jpeg({ quality: 93, chromaSubsampling: "4:4:4" }).toBuffer();
+        if (photo.length < data.length * 0.75) bytes = photo;
+      }
       const scale = Math.min(475 / info.width, 230 / info.height, 1);
       // The standalone PDFKit build uses its own Buffer implementation.
-      result.set(src, { bytes: Uint8Array.from(data).buffer, width: info.width * scale, height: info.height * scale });
+      result.set(src, { bytes: Uint8Array.from(bytes).buffer, width: info.width * scale, height: info.height * scale });
     } catch {
       // The PDF will identify a missing illustration explicitly.
     }

@@ -1,6 +1,8 @@
 # ATLAS WebApp Versionierung
 
-Aktuelle sichtbare WebApp-Version: `6.8.0`
+Aktuelle sichtbare WebApp-Version: `6.9.0`
+
+6.9.0 ergänzt 112 Übungssets mit 2’240 Fragen in den fünf Herbstblöcken des 3. Studienjahres. Zu den Bildaufgaben gehören mikroskopische Präparate, EKGs und Diagramme. Die Bildlegenden stehen auch im Fragen-PDF. Du kannst nach Fach und Vorlesung suchen. Bei einer Doppelvorlesung führen beide Kürzel zur gleichen Übung und zum selben Lernstand.
 
 6.8.0 lässt dich offene Runden direkt in der Übersicht, im Training und im Übungsmenü ohne Wertung schliessen. Nur der gewählte Zwischenstand entfällt. Frühere Ergebnisse, Markierungen und Readiness bleiben erhalten. Bei kostenlosen Tagesrunden zählt der Start weiterhin zum Tageslimit.
 

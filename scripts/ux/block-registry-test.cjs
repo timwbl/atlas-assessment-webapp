@@ -153,3 +153,70 @@ assert.deepEqual(exerciseExamPools("HS2027",null,[]),[]);
 assert.throws(()=>createAltfragenBlockAssignment(["altfragen-HS2027-block-2","altfragen-FS2028-block-9a"]));
 assert.deepEqual(altfragenCatalogBlocks({id:"legacy",block:"Altfragen · J3 Block 9a",title:"TB9a/9b",lectureCode:""}),[]);
 console.log("26 blocks, 104 menu routes, 676 document assignments, semester filters, legacy scopes and protected catalogue IDs verified.");
+
+// A cross-block discipline is a filter, not an additional source of questions.
+{
+  const {
+    assessmentSubjectsForBlock, availableAssessmentSubjects, librarySubjectsForAssessment, normalizeAssessmentSubject,
+  } = require("../../lib/assessmentCatalog");
+  const { searchLectures } = require("../../lib/lectureSearch");
+  const { catalogInsights } = require("../../lib/examInsights");
+  const make = (lectureCode, n, subject) => ({
+    id: "exercise-" + lectureCode, title: lectureCode, lectureCode, block: "J3 Block " + n,
+    active: true, tags: [], questionIds: [lectureCode + "-q1"], questionCount: 1,
+    subject: normalizeAssessmentSubject(subject, { block: "J3 Block " + n, lectureCode }),
+  });
+  const pathology = make("PAT05/PAT06", 1, "Pathologie");
+  const mechanism = make("PNA01", 2, "Pathophysiologie");
+  const first = make("PHA01", 1, "Pharmakologie");
+  const later = make("PHA10", 3, "Pharmakologie");
+  const early = make("HAE01 FP", 3, "Hämatologie");
+  const all = [later, first, mechanism, early, pathology];
+  const transfusion = make("HAE02 FP", 3, "Hämatologie");
+  const coagulation = make("HAE2", 3, "Hämatologie");
+  const dual = make("NEP02/PAT16", 4, "Nephrologie");
+  const shared = make("SPM/PSM", 1, "Public Health / Epidemiologie");
+  const extra = [transfusion, coagulation, dual, shared];
+  dual.tags = ["Nephrologie", "Pathologie", "Pathologie", "Physiologie der Niere"];
+  shared.tags = ["Psychosoziale Medizin"];
+  assert.deepEqual(librarySubjectsForAssessment(dual), ["Nephrologie", "Pathologie"]);
+  assert.deepEqual(availableAssessmentSubjects([dual]), ["Pathologie", "Nephrologie"]);
+  assert.deepEqual(librarySubjectsForAssessment(shared), ["Public Health / Epidemiologie", "Psychosoziale Medizin"]);
+  assert.deepEqual(librarySubjectsForAssessment({ ...first, block: "J2 Block 3", subject: "Histologie", tags: ["Pathologie"] }), ["Histologie"]);
+  assert.deepEqual(librarySubjectsForAssessment({ ...first, block: "J3 Block 6", subject: "Sonstiges", tags: ["Immunologie"] }), ["Sonstiges"]);
+  // Text search includes block titles. The subject filter keeps only subject matches.
+  const byText = searchLectures(extra, "Pathologie");
+  assert.deepEqual(byText, [dual, shared]);
+  assert.deepEqual(byText.filter(item => librarySubjectsForAssessment(item).includes("Pathologie")), [dual]);
+  assert.deepEqual(searchLectures(extra, "PAT16 Pathologie"), [dual]);
+  assert.equal(catalogInsights([dual, dual], {}).totals.total, 1);
+  assert.deepEqual(searchLectures(extra, "HAE02"), [transfusion]);
+  assert.deepEqual(searchLectures(extra, "HAE2"), [coagulation]);
+  assert.deepEqual(searchLectures(extra, "PAT16"), [dual]);
+  assert.deepEqual(searchLectures(extra, "PAT"), [dual]);
+  assert.deepEqual(searchLectures(extra, "PSM"), [shared]);
+  assert.equal(mechanism.subject, "Pathophysiologie");
+  assert.equal(pathology.subject, "Pathologie");
+  assert.equal(early.subject, "Hämatologie");
+  for (const b of ["J3 Block 1", "TB2", "j3-block5"]) {
+    for (const name of assessmentSubjectsForBlock(b)) {
+      assert.equal(normalizeAssessmentSubject(name, { block: b }), name);
+    }
+  }
+  for (const b of ["Block 1", "J2 Block 3", "J3 Block 6", "EKP"]) {
+    assert(!assessmentSubjectsForBlock(b).includes("Pathophysiologie"));
+    assert.equal(normalizeAssessmentSubject("Pathophysiologie", { block: b }), "Physiologie");
+  }
+  assert.deepEqual(searchLectures(all, "PAT 6"), [pathology]);
+  assert.deepEqual(searchLectures(all, "PAT05/06"), [pathology]);
+  assert.deepEqual(searchLectures(all, "PHA1"), [first]);
+  assert.deepEqual(searchLectures(all, "HAE01"), [early]);
+  assert.deepEqual(searchLectures(all, "Pharmakologie"), [first, later]);
+  assert.deepEqual(searchLectures([later, early], ""), [early, later]);
+  assert.deepEqual(availableAssessmentSubjects([first, later]), ["Pharmakologie"]);
+  assert.equal(catalogInsights([...all, first, later], {}).totals.total, 5);
+  assert.deepEqual(exerciseExamPools("HS2027", "eMC1", all)[0].sources, all);
+  assert.deepEqual(exerciseExamPools("HS2026", "eMC1", all), []);
+  assert.deepEqual(exerciseExamPools("FS2028", null, all), []);
+  assert.equal(new URL(exerciseLibraryHref(early), "https://atlas.test").searchParams.get("focus"), "j3-block3");
+}

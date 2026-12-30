@@ -2,7 +2,7 @@ import { assessmentIndex, indexedBase } from "./assessmentIndex";
 import {enabled, fixture, store, readManifest, active, activeCreated, liveKey} from "./editorial/storage";
 import { isEkpPractice } from "./ekpAltfragen";
 import { promises as fs } from "fs";
-import path from "path";
+import { assessmentFiles, assessmentPath } from "./assessmentFiles";
 import sourceIndex from "./lectureSources.json";
 import { learningDescription } from "./learningSources";
 import { validateAssessment } from "./assessmentValidator";
@@ -107,20 +107,11 @@ export async function loadBaseFiles(refresh=false): Promise<LoadedAssessment[]> 
 }
 
 async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
-  const directory = path.join(process.cwd(), "public", "assessments");
-
-  let files: string[] = [];
-  try {
-    files = (await fs.readdir(directory))
-      .filter((file) => file.toLowerCase().endsWith(".json"))
-      .sort((a, b) => a.localeCompare(b, "de", { numeric: true, sensitivity: "base" }));
-  } catch {
-    return [];
-  }
+  const files = assessmentFiles();
 
   async function read(file:string):Promise<LoadedAssessment> {
     try {
-      const raw = JSON.parse(await fs.readFile(path.join(directory,file),"utf8")) as unknown;
+      const raw = JSON.parse(await fs.readFile(assessmentPath(file),"utf8")) as unknown;
       const result = validateAssessment(raw);
       if (!result.ok) return {file,assessment:null,errors:result.errors,warnings:[]};
       const inactive = result.value.active===false;

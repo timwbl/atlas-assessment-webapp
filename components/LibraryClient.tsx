@@ -5,7 +5,7 @@ import Link from "./LearningLink";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { isEkpSelfTest } from "@/lib/ekpAltfragen";
-import { availableAssessmentSubjects, getAssessmentSubject } from "@/lib/assessmentCatalog";
+import { availableAssessmentSubjects, librarySubjectsForAssessment } from "@/lib/assessmentCatalog";
 import { searchLectures } from "@/lib/lectureSearch";
 import { blockHref } from "@/lib/blockNavigation";
 import { blockColor } from "@/lib/blockColors";
@@ -133,7 +133,7 @@ function Catalog({ term }: { term: Term }) {
     [groups, visibleId],
   );
   const filtered = candidates.filter(
-    (item) => permitted.has(item) && (!filters.subject || filters.subject === getAssessmentSubject(item)),
+    (item) => permitted.has(item) && (!filters.subject || librarySubjectsForAssessment(item).some((subject) => subject === filters.subject)),
   );
   const pageCount = showBlocks ? 1 : Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const page = Math.min(pageCount, filters.page);
@@ -262,7 +262,7 @@ function Catalog({ term }: { term: Term }) {
                 (s) => s.seen > 0,
               ).length;
               const active = data.progress[a.id]?.activeSession;
-              const subject = getAssessmentSubject(a);
+              const subject = librarySubjectsForAssessment(a).join(" · ");
               const topic = !ekp && subject !== "Sonstiges" ? subject : "";
               const n = a.questionCount;
               const amount = n + (n === 1 ? " Frage" : " Fragen");

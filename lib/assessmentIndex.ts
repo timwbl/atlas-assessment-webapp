@@ -1,5 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
+import { assessmentPath } from "./assessmentFiles";
 import { validateAssessment } from "./assessmentValidator";
 import type { LoadedAssessmentSummary } from "./types";
 
@@ -38,7 +39,7 @@ export function indexedBase(row: IndexedSummary) {
 
 async function readBase(row: IndexedSummary) {
   // Only a name from the private build index can ever become a filesystem path.
-  const data = await fs.readFile(path.join(process.cwd(), "public", "assessments", row.file), "utf8");
+  const data = await fs.readFile(assessmentPath(row.file), "utf8");
   const parsed = validateAssessment(JSON.parse(data));
   if (!parsed.ok || parsed.value.active === false || parsed.value.id !== row.assessment?.id)
     throw new Error("Der Übungsindex passt nicht zur ausgelieferten Datei.");

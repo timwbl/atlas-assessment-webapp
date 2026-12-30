@@ -1,16 +1,24 @@
 // Construct a private directory of immutable, validated base files. Never connect
 // to the live revision store from a build. Live state is checked on every read.
-const { readFileSync, writeFileSync, readdirSync, mkdirSync } = require("node:fs");
+const { readFileSync, writeFileSync, mkdirSync } = require("node:fs");
 require("./ts-loader.cjs");
 const { createHash } = require("node:crypto");
 const { validateAssessment } = require("../../lib/assessmentValidator");
 const { summarizeAssessment } = require("../../lib/assessmentSummary");
+const { assessmentFiles, assessmentPath, j3Hashes } = require("../../lib/assessmentFiles");
 const ids = new Set();
-const rows = readdirSync("public/assessments")
-  .filter((file) => file.toLowerCase().endsWith(".json"))
-  .sort((a, b) => a.localeCompare(b, "de", { numeric: true, sensitivity: "base" }))
+const rows = assessmentFiles()
   .map((file) => {
-    const result = validateAssessment(JSON.parse(readFileSync("public/assessments/" + file, "utf8")));
+    const bytes = readFileSync(assessmentPath(file));
+    const privateSet = Object.hasOwn(j3Hashes, file);
+    if (privateSet && createHash("sha256").update(bytes).digest("hex") !== j3Hashes[file]) {
+      throw new Error("J3-Prüfsumme stimmt nicht: " + file);
+    }
+    const result = validateAssessment(JSON.parse(bytes.toString("utf8")));
+    if (privateSet && (!result.ok || !result.value.active || result.value.questions.length !== 20 ||
+        result.value.block !== "J3 Block " + /^J3_Block([1-5])_/.exec(file)?.[1])) {
+      throw new Error("Ungültige J3-Übung: " + file);
+    }
     if (!result.ok) return { file, assessment: null, errors: result.errors, warnings: [] };
     const { value, warnings } = result;
     if (value.active === false)

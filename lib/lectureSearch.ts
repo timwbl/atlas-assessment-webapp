@@ -1,11 +1,15 @@
-import { compareAssessmentsByNumber, getAssessmentSubject } from "./assessmentCatalog";
+import { autumnSeries, compareAssessmentsByNumber, getAssessmentSubject, isThirdYearAutumn } from "./assessmentCatalog";
 import { blockTitle } from "./blockRegistry";
 import type { AssessmentSummary } from "./types";
 
 // Treat a lecture identifier as a structured field. "KV1" must never match KV16,
 // a neighbouring lecture's tags, or a KVB, KVC, KVP or KVSW series.
 const series = "(?:KVBS|KVSW|KVB|KVC|KVP|KV|SV|SCIV|FPC|FPB|FPP|FPREG|FPNERV|FPPSIGNAL|FPMOL|FP|SE)";
-const codePattern = new RegExp("^(" + series + ")[\\s._–—-]*([0-9]+)(?:\\s*[/+&–—-]\\s*(?:(?:("+series+"))[\\s._-]*)?([0-9]+))?(?=$|\\s)", "i");
+const autumn = "(?:" + autumnSeries.join("|") + ")";
+const makePattern = (series: string) => new RegExp("^(" + series + ")[\\s._–—-]*([0-9]+)(?:\\s*[/+&–—-]\\s*(?:(?:("+series+"))[\\s._-]*)?([0-9]+))?(?=$|\\s)", "i");
+const codePattern = makePattern(series);
+const autumnPattern = makePattern(autumn);
+const bareAutumnSeries = new RegExp("^" + autumn + "$", "i");
 const bareSeries = new RegExp("^"+series+"$","i");
 
 export function searchWords(value: string) {
@@ -16,12 +20,15 @@ export function searchWords(value: string) {
     .replace(/[^\p{Letter}\p{Number}]+/gu, " ").trim();
 }
 
-export function lectureParts(value: string) {
+export function lectureParts(value: string, includeAutumn = false) {
   const clean = value.toUpperCase().trim().replace(/^([A-Z]+)\s*(?:NR\.?|#)\s*(?=\d)/,"$1");
-  const m = codePattern.exec(clean);
-  if (!m) return { code: "", codes: [] as string[], rest: clean, series: bareSeries.test(clean) ? clean : "" };
-  const codes = [m[1]+Number(m[2])];
-  if (m[4]) codes.push((m[3] || m[1])+Number(m[4]));
+  const m = codePattern.exec(clean) || (includeAutumn ? autumnPattern.exec(clean) : null);
+  if (!m) return { code: "", codes: [] as string[], rest: clean, series: bareSeries.test(clean) || (includeAutumn && bareAutumnSeries.test(clean)) ? clean : "" };
+  // In Bern, HAE02 FP (transfusion) and HAE2 (haemostasis) are distinct.
+  const code = (name: string, value: string) =>
+    includeAutumn && name === "HAE" && /^0[23]$/.test(value) ? name + value : name + Number(value);
+  const codes = [code(m[1], m[2])];
+  if (m[4]) codes.push(code(m[3] || m[1], m[4]));
   return { code: codes.join("/"), codes, rest: clean.slice(m[0].length).trim(), series:m[1] };
 }
 
@@ -38,14 +45,14 @@ function index(a:AssessmentSummary) {
   const cached=fields.get(a);
   if (cached) return cached;
   const title=searchWords(a.title);
-  const keywords=[a.title,getAssessmentSubject(a),blockTitle(a.block),...a.tags.filter(learningTag)];
-  const row={code:lectureParts(a.lectureCode), title, terms:searchWords(keywords.join(" "))};
+  const keywords=[a.title,getAssessmentSubject(a),...(isThirdYearAutumn(a.block) ? [a.lectureCode] : []),blockTitle(a.block),...a.tags.filter(learningTag)];
+  const row={code:lectureParts(a.lectureCode, isThirdYearAutumn(a.block)), title, terms:searchWords(keywords.join(" "))};
   fields.set(a,row);
   return row;
 }
 
 export function searchLectures(items: AssessmentSummary[], value: string) {
-  const query=lectureParts(value);
+  const query=lectureParts(value, items.some(item => isThirdYearAutumn(item.block)));
   const terms=searchWords(query.rest);
   const words=terms.split(" ").filter(Boolean);
   if (!value.trim()) return [...items].sort((a,b)=>a.block.localeCompare(b.block,"de",{numeric:true})||compareAssessmentsByNumber(a,b));
@@ -54,7 +61,12 @@ export function searchLectures(items: AssessmentSummary[], value: string) {
     const row=index(item);
     if (query.code && !query.codes.every(code=>row.code.codes.includes(code))) return [];
     if (query.series && !query.code) {
-      if(row.code.series!==query.series && item.lectureCode.trim().toUpperCase()!==query.series)return [];
+      const sameSeries = row.code.series === query.series || item.lectureCode.trim().toUpperCase() === query.series;
+      if (!sameSeries) {
+        if (!isThirdYearAutumn(item.block)) return [];
+        const segments = [...row.code.codes, ...item.lectureCode.toUpperCase().split("/")];
+        if (!segments.some(part => part.trim().replace(/\d+$/, "") === query.series)) return [];
+      }
     } else if(!words.every(word=>row.terms.includes(word)))return [];
     const rank=query.code ? Number(query.code!==row.code.code)
       : row.title===terms ? 0 : row.title.startsWith(terms)?1:row.title.includes(terms)?2:3;

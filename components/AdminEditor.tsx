@@ -15,7 +15,7 @@ import { isProtectedAltfragenCatalog } from "@/lib/altfragenCatalog";
 import { EKP_CATALOGS, EKP_SELF_TEST_ID, ekpCatalog, isEkpSelfTest } from "@/lib/ekpAltfragen";
 import { explanationErrors, validateAssessment } from "@/lib/assessmentValidator";
 import { analyzeAssessmentQuality } from "@/lib/questionQuality";
-import { ASSESSMENT_SUBJECTS, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
+import { assessmentSubjectsForBlock, compareAssessmentsByNumber, getAssessmentSubject } from "@/lib/assessmentCatalog";
 import {
   applyStoredQuestionQualityReviews,
   consumeAdminQuestionTarget,
@@ -326,7 +326,7 @@ function LegacyEditor({contentType}:{contentType:"assessment"|"altfragen"}){
               ariaLabel="Fach auswählen"
               value={getAssessmentSubject(draft)}
               onChange={(subject) => updateDraft({ ...draft, subject: subject as Assessment["subject"] })}
-              options={ASSESSMENT_SUBJECTS.map((subject) => ({ value: subject, label: subject }))}
+              options={assessmentSubjectsForBlock(draft.block).map((subject) => ({ value: subject, label: subject }))}
             />
           </label>
           <label>

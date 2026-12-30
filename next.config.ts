@@ -47,8 +47,8 @@ const nextConfig: NextConfig = {
     ];
   },
   outputFileTracingIncludes: {
-    "/api/assessments/**": ["./.atlas-build/assessments.json", "./public/assessments/*.json"],
-    "/api/admin/profile-preview": ["./public/assessments/*.json"],
+    "/api/assessments/**": ["./.atlas-build/assessments.json", "./.atlas-build/j3-hs26/*.json", "./public/assessments/*.json"],
+    "/api/admin/profile-preview": ["./public/assessments/*.json", "./.atlas-build/j3-hs26/*.json"],
     "/api/assessments/[id]/export/questions-pdf": [
       "./public/question-images/*",
       "./public/images/assessments/*",

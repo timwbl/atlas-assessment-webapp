@@ -1,6 +1,10 @@
 [context.production.environment]
   NEXT_PUBLIC_ATLAS_ACTIVITY = "1"
   ATLAS_EDITORIAL = "1"
+  ATLAS_PRIVATE_J3 = "1"
+
+[[plugins]]
+  package = "./plugins/atlas-j3"
 
 [[redirects]]
   from = "http://atlas-mc-fragen.netlify.app/*"

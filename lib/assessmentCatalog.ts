@@ -1,4 +1,5 @@
 import type { Assessment, AssessmentSubject, AssessmentSummary } from "./types";
+import { registeredBlock } from "./blockRegistry";
 import { normalizedBlockId } from "./studyProgram";
 
 export const ASSESSMENT_SUBJECTS: readonly AssessmentSubject[] = [
@@ -27,6 +28,35 @@ export type AssessmentSortKey = {
 };
 
 const CODE_GROUP_ORDER = ["KV", "KVB", "KVC", "KVP", "SV", "FP"];
+// HS2027 is the registered fifth semester. Preserve older imports and their revisions.
+export function isThirdYearAutumn(block?: string) {
+  return registeredBlock(block)?.term === "HS2027";
+}
+
+const AUTUMN_SUBJECTS: Array<[AssessmentSubject, string[]]> = [
+  ["Pathologie", ["pathologie", "pathology"]],
+  ["Pathophysiologie", ["pathophysiologie", "pathophysiology"]],
+  ["Pharmakologie", ["pharmakologie", "pharmacology"]],
+  ["Klinische Epidemiologie", ["klinische epidemiologie", "clinical epidemiology"]],
+  ["Mikrobiologie", ["mikrobiologie", "microbiology"]],
+  ["Immunologie", ["immunologie", "immunology"]],
+  ["Hämatologie", ["hamatologie", "haematologie", "hematology", "haematology"]],
+  ["Radiologie", ["radiologie", "radiology"]],
+  ["Radioonkologie", ["radioonkologie", "radio onkologie", "radiation oncology"]],
+  ["Labormedizin", ["labormedizin", "laboratory medicine"]],
+  ["Kardiologie", ["kardiologie", "cardiology"]],
+  ["Angiologie", ["angiologie", "angiology"]],
+  ["Nephrologie", ["nephrologie", "nephrology"]],
+  ["Pneumologie", ["pneumologie", "pulmonology"]],
+  ["Infektiologie", ["infektiologie", "infectious diseases"]],
+];
+
+const extendedSubjects = [...ASSESSMENT_SUBJECTS.slice(0, -1), ...AUTUMN_SUBJECTS.map(([name]) => name), "Sonstiges"] as const;
+
+export function assessmentSubjectsForBlock(block: string): readonly AssessmentSubject[] {
+  return isThirdYearAutumn(block) ? extendedSubjects : ASSESSMENT_SUBJECTS;
+}
+
 const SUBJECT_ALIASES: Array<[AssessmentSubject, string[]]> = [
   ["Embryologie", ["embryologie", "embryology", "anatomie", "anatomy"]],
   ["Histologie", ["histologie", "histology"]],
@@ -52,7 +82,8 @@ export function normalizeAssessmentSubject(
     assessmentTitle?: unknown;
   }
 ): AssessmentSubject {
-  const explicit = canonicalSubject(rawSubject);
+  const autumn = isThirdYearAutumn(assessment.block);
+  const explicit = canonicalSubject(rawSubject, autumn);
   if (explicit) return explicit;
 
   const code = normalizeText(assessment.lectureCode || "");
@@ -64,7 +95,7 @@ export function normalizeAssessmentSubject(
   const structuredMetadataSubject = canonicalSubject([
     assessment.course,
     assessment.lecture
-  ].filter(Boolean).join(" "));
+  ].filter(Boolean).join(" "), autumn);
   if (structuredMetadataSubject && structuredMetadataSubject !== "Sonstiges") {
     return structuredMetadataSubject;
   }
@@ -75,6 +106,10 @@ export function normalizeAssessmentSubject(
     assessment.sourceSummary
   ].filter(Boolean).join(" "));
 
+  if (autumn) {
+    const match = AUTUMN_SUBJECTS.find(([, aliases]) => containsAny(metadata, aliases));
+    if (match) return match[0];
+  }
   if (containsAny(metadata, ["histolog", "gewebedynamik", "gewebelehre"])) return "Histologie";
   if (containsAny(metadata, [
     "biochem", "oxidative phosphorylierung", "energiebereitstellung",
@@ -158,10 +193,42 @@ export function parseAssessmentSortKey(
   };
 }
 
+// Keep the official order across disciplines, including the early FP lectures.
+// A shared lecture occupies its first time slot.
+const autumnCodes = [
+  "PAT01", "PAT02", "MIK01", "PAT03", "PAT04", "PAT05", "PAT06", "PAT07", "PAT08", "HAE01",
+  "RIM01", "MIK02", "MIK03", "PHA01", "MIK04", "MIK05", "PHA02", "PHA03", "PNA01", "PNA02",
+  "PNA03", "PHA04", "RAD01", "RAD02", "PHA05", "PHA06", "RAO01", "PSM02", "RIM02", "RIM03",
+  "PAT09", "PHA07", "PHA08", "PNA04", "PNA05", "PNA06", "PAT10", "PNA07", "RIM04", "MIK06",
+  "MIK07", "SPM01", "RAD03", "LAB01", "LAB02", "PHA09", "PNA08", "PNA09", "HAE02", "KAR01",
+  "KAR02", "PAT11", "HAE03", "PAT12", "ANG01", "PHA10", "KAR03", "ANG02", "KAR04", "KAR05",
+  "PAT13", "KAR08", "PAT14", "PHA11", "PHA12", "KAR09", "KAR06", "KAR07", "KAR13", "KAR12",
+  "KAR10", "KAR11", "PHA13", "KAR14", "KAR15", "KAR16", "KAR17", "PHA14", "SPM02", "KAR19",
+  "KAR18", "INF01", "INF02", "HAE04", "HAE05", "HAE06", "HAE07", "PAT15", "PSM03", "PSM04",
+  "NEP01", "RIM05", "LAB03", "INF03", "NEP03", "NEP04", "NEP05", "NEP06", "NEP02", "PAT16",
+  "INF04", "NEP07", "NEP08", "NEP09", "PHA15", "PHA16", "PSM05", "NEP10", "PHA17", "NEP11",
+  "SPM03", "SPM04", "SPM05", "SPM06", "SPM07", "SPM08", "SPM09", "SPM10", "PA1", "PA2",
+  "PA3", "PA4", "IMM", "KLCH", "HAE2", "HAE3", "SPM",
+];
+export const autumnSeries = [...new Set(autumnCodes.map(code => code.replace(/\d+$/, "")))];
+const autumnOrder = new Map(autumnCodes.map((code, index) => [code, index]));
+
+function autumnRank(item: AssessmentCatalogItem) {
+  const code = item.lectureCode.trim().toUpperCase().split(/[ +/–-]/)[0];
+  return autumnOrder.get(code) ?? Number.MAX_SAFE_INTEGER;
+}
+
 export function compareAssessmentsByNumber(
   left: AssessmentCatalogItem,
   right: AssessmentCatalogItem
 ): number {
+  const leftAutumn = isThirdYearAutumn(left.block);
+  const rightAutumn = isThirdYearAutumn(right.block);
+  if (leftAutumn !== rightAutumn) return leftAutumn ? 1 : -1;
+  if (leftAutumn) {
+    const difference = autumnRank(left) - autumnRank(right);
+    if (difference) return difference;
+  }
   const leftKey = parseAssessmentSortKey(left);
   const rightKey = parseAssessmentSortKey(right);
 
@@ -181,18 +248,34 @@ export function compareAssessmentsByNumber(
   });
 }
 
-export function availableAssessmentSubjects(
-  assessments: readonly AssessmentCatalogItem[]
-): AssessmentSubject[] {
-  const available = new Set(assessments.map(getAssessmentSubject));
-  return ASSESSMENT_SUBJECTS.filter((subject) => available.has(subject));
+type LibraryItem = AssessmentCatalogItem & { tags?: readonly string[] };
+
+// Only exact subject labels on J3 autumn sets add a filter. Their primary
+// subject, block and question IDs still determine progress and exam membership.
+export function librarySubjectsForAssessment(item: LibraryItem): AssessmentSubject[] {
+  const primary = getAssessmentSubject(item);
+  if (!isThirdYearAutumn(item.block) || !item.tags?.length) return [primary];
+  const additional = extendedSubjects.filter(
+    name => name !== primary && name !== "Sonstiges" && item.tags?.includes(name)
+  );
+  return [primary, ...additional];
 }
 
-function canonicalSubject(value: unknown): AssessmentSubject | null {
+export function availableAssessmentSubjects(
+  assessments: readonly LibraryItem[]
+): AssessmentSubject[] {
+  const available = new Set(assessments.flatMap(librarySubjectsForAssessment));
+  return extendedSubjects.filter((subject) => available.has(subject));
+}
+
+function canonicalSubject(value: unknown, autumn: boolean): AssessmentSubject | null {
   const normalized = normalizeText(typeof value === "string" ? value : "");
   if (!normalized) return null;
-  for (const [subject, aliases] of SUBJECT_ALIASES) {
-    if (aliases.some((alias) => normalized === alias || normalized.includes(alias))) return subject;
+  const subjects = autumn ? [...AUTUMN_SUBJECTS, ...SUBJECT_ALIASES] : SUBJECT_ALIASES;
+  const exact = subjects.find(([, aliases]) => aliases.includes(normalized));
+  if (exact) return exact[0];
+  for (const [subject, aliases] of subjects) {
+    if (aliases.some((alias) => normalized.includes(alias))) return subject;
   }
   return null;
 }

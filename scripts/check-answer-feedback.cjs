@@ -9,9 +9,8 @@ require.extensions[".ts"] = (mod,file) => mod._compile(ts.transpileModule(fs.rea
 }).outputText,file);
 const {validateAssessment,explanationErrors} = require("../lib/assessmentValidator");
 const original = require("./legacy-question-files.json");
-const folder = "public/assessments";
-const paths = process.argv.length>2 ? process.argv.slice(2) :
-  fs.readdirSync(folder).filter(f=>f.endsWith(".json")).map(f=>path.join(folder,f));
+const {assessmentFiles, assessmentPath} = require("../lib/assessmentFiles");
+const paths = process.argv.length>2 ? process.argv.slice(2) : assessmentFiles().map(assessmentPath);
 for(const file of paths) {
   const bytes = fs.readFileSync(file);
   if (process.argv.length===2 && original[path.basename(file)]===createHash("sha256").update(bytes).digest("hex")) continue;

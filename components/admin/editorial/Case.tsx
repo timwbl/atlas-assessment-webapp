@@ -10,7 +10,7 @@ import { QuestionImages } from "@/components/QuestionImages";
 import { analyzeAssessmentQuality, qualityFlagLabel } from "@/lib/questionQuality";
 import { createSessionQuestions } from "@/lib/sessionQuestions";
 import { correctAnswerLabel, evaluateQuestion, isAnswered } from "@/lib/score";
-import { ASSESSMENT_SUBJECTS } from "@/lib/assessmentCatalog";
+import { assessmentSubjectsForBlock } from "@/lib/assessmentCatalog";
 import {
   blockChoices,
   type Detail,
@@ -590,7 +590,7 @@ export default function Case({ caseKey, tab, close, next, refresh }: Props) {
                     value={draft.subject}
                     onChange={(ev) => change({ ...draft, subject: ev.target.value as Assessment["subject"] })}
                   >
-                    {ASSESSMENT_SUBJECTS.map((x) => (
+                    {assessmentSubjectsForBlock(draft.block).map((x) => (
                       <option key={x}>{x}</option>
                     ))}
                   </select>

@@ -17,7 +17,7 @@ import type {
 
 type ExportPdfKind = "questions" | "solutions";
 type PdfKind = ExportPdfKind | "review";
-const preparedFigures = new WeakMap<PDFKit.PDFDocument, Figures>();
+const printLayout = new WeakMap<PDFKit.PDFDocument, { figures: Figures; j3Handout: boolean }>();
 type FontFace = "regular" | "bold";
 
 const colors = {
@@ -50,8 +50,36 @@ const fonts: Record<FontFace, string> = {
   bold: "NotoSansBold"
 };
 
-export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPdfKind): Promise<Buffer> {
-  const figures = await pdfFigures(assessment.questions);
+// The bundled Noto Sans files lack several mathematical glyphs. A missing
+// minus sign changes the answer. Substitute only on the J3 paper copy.
+function formula(value: string) {
+  return value.replace(/−/g, "-").replace(/≈/g, "~").replace(/∝/g, "ist proportional zu")
+    .replace(/√([A-Za-z]+|\d+(?:[.,]\d+)?)/g, "sqrt($1)").replace(/√/g, "sqrt")
+    .replace(/∶/g, ":").replace(/↔/g, "<=>").replace(/①/g, "(1)").replace(/②/g, "(2)");
+}
+
+async function preparePrint(source: Assessment) {
+  // These sets have neutral legends with units and group assignments which
+  // are needed before answering. Other editions retain their existing layout.
+  const j3Handout = /^assessment_j3_block[1-5]_[a-z0-9_]+_hs2026$/.test(source.id);
+  const assessment = !j3Handout ? source : {
+    ...source,
+    questions: source.questions.map(q => ({
+      ...q,
+      stem: formula(q.stem),
+      options: q.options.map(option => ({ ...option, text: formula(option.text) })),
+      images: q.images?.map(image => ({
+        ...image, alt: formula(image.alt), caption: image.caption && formula(image.caption)
+      })),
+      explanation: formula(q.explanation || q.structuredExplanation?.correctReasoning || "")
+    }))
+  };
+  const figures = await pdfFigures(assessment.questions, j3Handout);
+  return { assessment, layout: { figures, j3Handout } };
+}
+
+export async function renderAssessmentPdf(source: Assessment, kind: ExportPdfKind): Promise<Buffer> {
+  const { assessment, layout } = await preparePrint(source);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
@@ -70,7 +98,7 @@ export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPd
     doc.on("error", reject);
     doc.on("end", () => resolve(Buffer.concat(chunks)));
 
-    preparedFigures.set(doc, figures);
+    printLayout.set(doc, layout);
     registerFonts(doc);
     doc.y = page.contentTop;
 
@@ -86,10 +114,10 @@ export async function renderAssessmentPdf(assessment: Assessment, kind: ExportPd
 }
 
 export async function renderAssessmentReviewPdf(
-  assessment: Assessment,
+  source: Assessment,
   attempt: QuizAttempt
 ): Promise<Buffer> {
-  const figures = await pdfFigures(assessment.questions);
+  const { assessment, layout } = await preparePrint(source);
   return new Promise((resolve, reject) => {
     const doc = new PDFDocument({
       size: "A4",
@@ -108,7 +136,7 @@ export async function renderAssessmentReviewPdf(
     doc.on("error", reject);
     doc.on("end", () => resolve(Buffer.concat(chunks)));
 
-    preparedFigures.set(doc, figures);
+    printLayout.set(doc, layout);
     registerFonts(doc);
     doc.y = page.contentTop;
 
@@ -135,7 +163,10 @@ function renderSolutionsDocument(doc: PDFKit.PDFDocument, assessment: Assessment
 
   assessment.questions.forEach((question, index) => {
     const height = estimateQuestionBlockHeight(doc, question, "solutions");
-    keepTogetherOrStartPage(doc, height, introHeight(doc, question) + 48);
+    // Start the first solution on the title page. A long list of references
+    // may flow to the next page after the answer.
+    const minimum = introHeight(doc, question) + 48;
+    keepTogetherOrStartPage(doc, index === 0 && printLayout.get(doc)?.j3Handout ? minimum : height, minimum);
     drawQuestionBlock(doc, question, index, "solutions");
   });
 }
@@ -511,6 +542,32 @@ function drawReviewConclusion(
 }
 
 function drawCoverTitle(doc: PDFKit.PDFDocument, assessment: Assessment, title: string, questionsOnly=false): void {
+  if (printLayout.get(doc)?.j3Handout) {
+    // The citation already ends with the full title. Keep the first task
+    // and its diagram on the opening sheet instead of repeating the title.
+    const suffix = " · " + assessment.title;
+    const citation = assessment.sourceCitation || assessment.lectureCode;
+    const label = citation.endsWith(suffix) ? citation.slice(0, -suffix.length) : citation;
+    setFont(doc, "bold", 17);
+    doc.fillColor(colors.text).text(cleanText(title), page.marginX, doc.y, { width: contentWidth() });
+    doc.y += 5;
+    setFont(doc, "regular", 9);
+    doc.fillColor(colors.muted).text(
+      [label, assessment.questions.length + " Fragen", new Date().toLocaleDateString("de-CH")].join(" · "),
+      page.marginX, doc.y, { width: contentWidth(), lineGap: 2 }
+    );
+    if (!questionsOnly) {
+      const details = sourceDetails(assessment).filter(value => value !== citation);
+      if (details.length) {
+        doc.y += 3;
+        doc.text(cleanText(details.join(" · ")), page.marginX, doc.y, { width: contentWidth(), lineGap: 2 });
+      }
+    }
+    doc.y += 12;
+    drawRule(doc, colors.accent, 1.2);
+    doc.y += 14;
+    return;
+  }
   setFont(doc, "bold", 21);
   doc
     .fillColor(colors.text)
@@ -595,9 +652,10 @@ function drawQuestionBlock(
 
 function drawFigures(doc: PDFKit.PDFDocument, question: AssessmentQuestion, questionsOnly: boolean) {
   for (const image of question.images ?? []) {
-    const figure = preparedFigures.get(doc)?.get(image.src);
+    const layout = printLayout.get(doc);
+    const figure = layout?.figures.get(image.src);
     const description = !figure ? "Abbildung nur in ATLAS verfügbar. " + image.alt :
-      questionsOnly ? "" : image.caption || "";
+      questionsOnly && !layout?.j3Handout ? "" : image.caption || "";
     const text = cleanText(description);
     setFont(doc, "regular", 8.5);
     const caption = text ? doc.heightOfString(text, { width: contentWidth(), lineGap: 2 }) + 7 : 0;
@@ -754,7 +812,8 @@ function renderPageChrome(doc: PDFKit.PDFDocument, assessment: Assessment, kind:
 function keepTogetherOrStartPage(doc: PDFKit.PDFDocument, totalHeight: number, minimumHeight: number): void {
   const remaining = remainingHeight(doc);
   if (totalHeight <= remaining) return;
-  if (minimumHeight > remaining) addContentPage(doc);
+  const fitsNewPage = totalHeight <= page.contentBottom - page.contentTop;
+  if (minimumHeight > remaining || (printLayout.get(doc)?.j3Handout && fitsNewPage)) addContentPage(doc);
 }
 
 function ensurePageSpace(doc: PDFKit.PDFDocument, needed: number): void {
@@ -814,8 +873,14 @@ function introHeight(doc: PDFKit.PDFDocument, question: AssessmentQuestion): num
   setFont(doc, "bold", 11.6);
   const title = doc.heightOfString(cleanText(question.stem), { width: contentWidth(), lineGap: 3 });
   const first = question.images?.[0];
-  const figure = first && preparedFigures.get(doc)?.get(first.src);
-  return 30 + title + (figure ? figure.height + 42 : 0);
+  const layout = printLayout.get(doc);
+  const figure = first && layout?.figures.get(first.src);
+  let extra = 0;
+  if (layout?.j3Handout && first?.caption) {
+    setFont(doc, "regular", 8.5);
+    extra = doc.heightOfString(cleanText(first.caption), { width: contentWidth(), lineGap: 2 }) + 7;
+  }
+  return 30 + title + (figure ? figure.height + 42 + extra : 0);
 }
 
 function firstOptionsHeight(doc: PDFKit.PDFDocument, question: AssessmentQuestion, count: number): number {
