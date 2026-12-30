@@ -5,7 +5,7 @@ require("./ts-loader.cjs");
 const { createHash } = require("node:crypto");
 const { validateAssessment } = require("../../lib/assessmentValidator");
 const { summarizeAssessment } = require("../../lib/assessmentSummary");
-const { assessmentFiles, assessmentPath, j3Hashes, j3Introductions } = require("../../lib/assessmentFiles");
+const { assessmentBytes, assessmentFiles, assessmentPath, j3Hashes, j3Introductions } = require("../../lib/assessmentFiles");
 const ids = new Set();
 const digest = value => createHash("sha256").update(JSON.stringify(value)).digest("hex").slice(0, 32);
 const introduced = new Set();
@@ -25,7 +25,8 @@ function validJ3(file, value) {
 }
 const rows = assessmentFiles()
   .map((file) => {
-    const bytes = readFileSync(assessmentPath(file));
+    const source = assessmentPath(file);
+    const bytes = assessmentBytes(source, readFileSync(source));
     const privateSet = Object.hasOwn(j3Hashes, file);
     if (privateSet && createHash("sha256").update(bytes).digest("hex") !== j3Hashes[file]) {
       throw new Error("J3-Prüfsumme stimmt nicht: " + file);

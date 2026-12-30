@@ -2,7 +2,7 @@ import { assessmentIndex, indexedBase } from "./assessmentIndex";
 import {enabled, fixture, store, readManifest, active, activeCreated, liveKey} from "./editorial/storage";
 import { isEkpPractice } from "./ekpAltfragen";
 import { promises as fs } from "fs";
-import { assessmentFiles, assessmentPath } from "./assessmentFiles";
+import { assessmentBytes, assessmentFiles, assessmentPath } from "./assessmentFiles";
 import sourceIndex from "./lectureSources.json";
 import { learningDescription } from "./learningSources";
 import { validateAssessment } from "./assessmentValidator";
@@ -111,7 +111,9 @@ async function readAssessmentFiles(): Promise<LoadedAssessment[]> {
 
   async function read(file:string):Promise<LoadedAssessment> {
     try {
-      const raw = JSON.parse(await fs.readFile(assessmentPath(file),"utf8")) as unknown;
+      const filename = assessmentPath(file);
+      const bytes = assessmentBytes(filename, await fs.readFile(filename));
+      const raw = JSON.parse(bytes.toString("utf8")) as unknown;
       const result = validateAssessment(raw);
       if (!result.ok) return {file,assessment:null,errors:result.errors,warnings:[]};
       const inactive = result.value.active===false;

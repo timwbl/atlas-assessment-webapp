@@ -217,3 +217,14 @@ test("an approved J3 base keeps the exact old round, including mixed sources, af
   base = { ...current, questions: current.questions.map(q => q.id === "q0" ? { ...q, stem: "changed" } : q) };
   assert.equal(await storage.historical(live, expected), null);
 });
+
+test("compressed private sets preserve their JSON bytes and reject invalid or oversized data", () => {
+  const { gzipSync } = require("node:zlib");
+  const { assessmentBytes } = require("../../lib/assessmentFiles");
+  const source = Buffer.from(JSON.stringify(sample("lecture", "J3 Block 1")));
+  assert.deepEqual(assessmentBytes("local.json", source), source);
+  assert.deepEqual(assessmentBytes("lecture.json.gz", gzipSync(source)), source);
+  assert.throws(() => assessmentBytes("lecture.json.gz", Buffer.from("uncompressed")));
+  const oversized = gzipSync(Buffer.alloc(8 * 1024 * 1024 + 1));
+  assert.throws(() => assessmentBytes("lecture.json.gz", oversized), { code: "ERR_BUFFER_TOO_LARGE" });
+});

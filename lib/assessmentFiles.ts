@@ -1,4 +1,5 @@
 import { existsSync, readdirSync } from "node:fs";
+import { gunzipSync } from "node:zlib";
 import path from "node:path";
 import release from "../plugins/atlas-j3/files.json";
 import introductions from "../plugins/atlas-j3/introductions.json";
@@ -13,21 +14,32 @@ export const j3Introductions: Record<string, { file: string; revision: string }>
 
 export function assessmentPath(file: string) {
   if (file !== path.basename(file) || !file.endsWith(".json")) throw new Error("Ungültiger Katalogpfad.");
-  return path.join(Object.hasOwn(j3Hashes, file) ? privateBase : legacy, file);
+  if (!Object.hasOwn(j3Hashes, file)) return path.join(legacy, file);
+  const source = path.join(privateBase, file);
+  return existsSync(source + ".gz") ? source + ".gz" : source;
+}
+
+// Keep compressed private sets in the function bundle. Validate and identify
+// the original JSON bytes, independent of the on-disk representation.
+export function assessmentBytes(filename: string, bytes: Buffer) {
+  return filename.endsWith(".gz") ? gunzipSync(bytes, { maxOutputLength: 8 * 1024 * 1024 }) : bytes;
 }
 
 export function assessmentFiles() {
-  const files = readdirSync(legacy).filter(file => file.toLowerCase().endsWith(".json"));
-  if (files.some(file => /^J3_Block[1-5]_/i.test(file))) {
+  const entries = readdirSync(legacy);
+  if (entries.some(file => /^J3_Block[1-5]_/i.test(file))) {
     throw new Error("Die J3-Herbstübungen dürfen nicht unter public liegen.");
   }
+  const files = entries.filter(file => file.toLowerCase().endsWith(".json"));
   // A public code checkout can build without the private teaching material.
   // Netlify production must always contain the complete approved release.
   const required = process.env.ATLAS_PRIVATE_J3 === "1" ||
     (process.env.NETLIFY === "true" && process.env.CONTEXT === "production");
   if (existsSync(privateBase)) {
-    const local = readdirSync(privateBase).filter(file => file.toLowerCase().endsWith(".json"));
-    if (local.length !== 112 || local.length !== Object.keys(j3Hashes).length ||
+    const local = readdirSync(privateBase)
+      .filter(file => /\.json(?:\.gz)?$/i.test(file))
+      .map(file => file.replace(/\.gz$/, ""));
+    if (local.length !== 112 || new Set(local).size !== local.length || local.length !== Object.keys(j3Hashes).length ||
         local.some(file => !Object.hasOwn(j3Hashes, file))) {
       throw new Error("Der private J3-Katalog ist unvollständig oder enthält unerwartete Dateien.");
     }

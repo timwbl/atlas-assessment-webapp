@@ -27,7 +27,7 @@ module.exports = {
         if (!data) throw new Error("Fehlende J3-Datei: " + name);
         const raw = gunzipSync(new Uint8Array(data), { maxOutputLength: 8 * 1024 * 1024 });
         if (createHash("sha256").update(raw).digest("hex") !== hash) throw new Error("Abweichende J3-Datei: " + name);
-        await fs.writeFile(path.join(destination, name), raw, { mode: 0o600 });
+        await fs.writeFile(path.join(destination, name + ".gz"), new Uint8Array(data), { mode: 0o600 });
       }));
     }
     console.log("ATLAS · 112 private J3-Sets vor dem Build geprüft.");

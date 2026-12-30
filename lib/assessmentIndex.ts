@@ -1,6 +1,6 @@
 import { promises as fs } from "node:fs";
 import path from "node:path";
-import { assessmentPath } from "./assessmentFiles";
+import { assessmentBytes, assessmentPath } from "./assessmentFiles";
 import { validateAssessment } from "./assessmentValidator";
 import type { LoadedAssessmentSummary } from "./types";
 
@@ -40,8 +40,9 @@ export function indexedBase(row: BaseRequest) {
 
 async function readBase(row: BaseRequest) {
   // File names come only from the build index or the approved J3 release list.
-  const data = await fs.readFile(assessmentPath(row.file), "utf8");
-  const parsed = validateAssessment(JSON.parse(data));
+  const filename = assessmentPath(row.file);
+  const data = assessmentBytes(filename, await fs.readFile(filename));
+  const parsed = validateAssessment(JSON.parse(data.toString("utf8")));
   if (!parsed.ok || parsed.value.active === false || parsed.value.id !== row.assessment?.id)
     throw new Error("Der Übungsindex passt nicht zur ausgelieferten Datei.");
   return parsed.value;
