@@ -40,3 +40,20 @@ Die 112 Ausgangsdateien liegen im privaten Speicher der ATLAS-Site. In Git stehe
 Die Serverfunktion enthält die 112 privaten Dateien komprimiert mit der Endung `.json.gz`. Der Build vergleicht die Prüfsummen mit den entpackten JSON-Daten. Die Lernstände und Revisionskennungen bleiben so unabhängig von der Kompression. Lokal ist pro Set genau eine der beiden Formen `.json` oder `.json.gz` zulässig.
 
 Ein öffentlicher Checkout kann ohne die Kursunterlagen gebaut werden. Für die lokale J3-Prüfung die freigegebenen Originaldateien unter `.atlas-build/j3-hs26/` hinterlegen und `ATLAS_PRIVATE_J3=1 npm run build` ausführen. Keine privaten Inhalte unter `public/` ablegen. Frühere Versionen im Speicher für einen Rückweg erhalten. Bei einer neuen Freigabe die Datei unter ihrem neuen Schlüssel ablegen, den Inhalt zurücklesen, die Prüfsumme in der Liste aktualisieren und die Abnahme wiederholen. Eine App-Veröffentlichung verändert den aktiven Redaktionsstand nicht.
+
+## J3 · Altfragen eMC1
+
+Am 1. Januar 2027 wurden für das dritte Studienjahr fünf geschützte Kataloge mit 272 Altfragen freigegeben. Der [Einstieg in ATLAS](https://atlas-app.ch/altfragen?year=year3&exam=eMC1) setzt die persönliche Altfragen-Freigabe voraus.
+
+| Block | Typ A | KPRIM | Gesamt |
+| --- | ---: | ---: | ---: |
+| 1 · Pathologie | 78 | 19 | 97 |
+| 2 · Störungen des Atemapparates | 37 | 13 | 50 |
+| 3 · Herz, Kreislauf, Blut | 50 | 33 | 83 |
+| 4 · Störungen der Homöostase durch die Niere | 21 | 9 | 30 |
+| 5 · Klinische Epidemiologie | 12 | 0 | 12 |
+| **Gesamt** | **198** | **74** | **272** |
+
+Die fünf Kataloge der Familie `j3mc1` liegen in der geschützten Redaktion. Die Mischrunde greift auf dieselben Fragen zu. Für Ergänzungen die aktive Fassung und offene Entwürfe des jeweiligen Blocks vergleichen. Unveränderte Fragen und Optionen behalten ihre Kennungen. Quellenbelege bleiben im internen Freigabeverlauf.
+
+Bei einer nötigen Rücknahme im Prüffall «Set archivieren» wählen und den Grund erfassen. Danach die Blockauswahl und eine neue Mischrunde prüfen. «Set wieder aktivieren» macht die freigegebene Fassung erneut verfügbar. Ein Rollback der App allein ändert den Katalogbestand nicht.
