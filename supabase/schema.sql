@@ -335,10 +335,12 @@ for delete
 using (public.is_admin());
 
 drop policy if exists "assessment_block_recommendations_select_public" on public.assessment_block_recommendations;
-create policy "assessment_block_recommendations_select_public"
+drop policy if exists "assessment_block_recommendations_select_admin" on public.assessment_block_recommendations;
+create policy "assessment_block_recommendations_select_admin"
 on public.assessment_block_recommendations
 for select
-using (true);
+to authenticated
+using (public.is_admin());
 
 drop policy if exists "assessment_block_recommendations_insert_admin" on public.assessment_block_recommendations;
 create policy "assessment_block_recommendations_insert_admin"
